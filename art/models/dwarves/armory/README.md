@@ -42,3 +42,32 @@ python3 verify.py <light>
   within 4% of the approved sides.
 - For the animation: `pieces.load()` gives every piece with its part, group and place in each stage, and
   `make_light.py -- <out> places` writes them with their place on the picture.
+
+## The armory going up (T394)
+
+One number, progress 0 to 1, gives the place of every piece, so the work stops anywhere and runs backwards. Stage 1 is
+0.30 and stage 2 is 0.56, as in the Tower and the Citadel; both are the approved stages, checked corner by corner.
+
+| File | What it does |
+|---|---|
+| `make_light.py -- <work> places` | `places.pickle`: every piece (half a minute) |
+| `align_places.py <places.pickle> <light>` | Puts the pieces where the approved models have them on the picture: Blender packs it differently at every run. Always after `places` |
+| `going_up.py` | Every piece with start, end and path; the crane; numpy only |
+| `empty_ground.py`, `<work> before`, `site` or `after` | The meadow of the approved pictures, empty, for the film (Cycles, 2 to 4 minutes each) |
+| `make_going_up.py` | Shade, GLB, stills, films, and the Smiths (`MEN`: ways and jobs) |
+| `run_going_up.sh <mesh, glb, still, film or back> ...` | Runs it; `film` is the whole work, `back` stops and takes it down again |
+| `verify_going_up.py <places.pickle> <light> [glb]` | Empty at 0, the stages, the light model at 1, no jumps, the load over everything under it |
+
+- `<light>` holds the three approved GLB files; the pictures `armory_{color,orm,normal}.png` are those of `run_light.sh`.
+- Clay: a cell of wall grows out of the one below, on the faces of the finished building; pillars, buttresses and turrets
+  rise in closed layers. When a wall is complete the finished piece takes its place, on the same surface.
+- Moulds and shutters climb by copies, each coming from the place of the one before. So only wheel, jib and load need
+  curves, and the game needs fewer kinds than for the Tower.
+- Nothing flies: dome in 24 plates, iron balls in 12, after they waited on the ground. The last load of the crane is a stack
+  of plates of the dome. The turret on the crane's side gets its last layers when that load is in.
+- New against the approved stages, only after 0.56: two more platforms, also over the gate, ladders, a mast 1.5 m higher,
+  and the smaller balls of the turrets on the cradles that those of the pillars left.
+- `armory-going-up.glb`: 80,043 triangles, 25,768 at most at once, only while it is built. Hours and paths as in the
+  Tower's (UV2 to UV5); kinds: 1 wheel, 2 jib, 3 load. The `.json` has their movement for 961 steps.
+- The Smiths use their approved clips and are only in the film: in the game the builder disappears (T217). The change of
+  the meadow (trodden, then green again) is only in the film too.
