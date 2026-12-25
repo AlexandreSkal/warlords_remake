@@ -1,0 +1,29 @@
+PARTS:
+1. Small roof dome - KEEP.
+2. Roof disc - KEEP: with its four steps.
+3. Roof floor - KEEP: packed clay with straw.
+4. Roof ring - ADAPT: the same ring as a painted iron band, worn team BLUE, one row of flat rivets above and one outside, held by eight dark iron clamps; the Tower wears the same bands.
+5. Line under the ring - KEEP: pale clay.
+6. Main body - ADAPT: same cut cone; the clay in deep, wavy, broken level layers, as on the Armory.
+7. Two great windows - ADAPT: same pointed arches and size; thick rounded frame of worn orange copper, a sill of pale clay, where the ramps of level 2 will start.
+8. Wing domes - KEEP: smooth, bare.
+9. Rims of the wings - ADAPT: thicker, so that the pale line reads from above.
+10. Two wings - ADAPT: same shape, layered as 6.
+11. Slits of the wings - ADAPT: same places; the copper almond windows of the Armory and the Tower.
+12. Gate tower - ADAPT: same shape, finer layers.
+13. Dome of the gate tower - KEEP.
+14. Rim of the gate tower - ADAPT: as 9.
+15. Four slits - KEEP: black, no frame, cut into the clay.
+16. Two side slits - ADAPT: as 11.
+17. Door frame - ADAPT: same pointed arch, a little broader, of 14 rough blocks painted worn team BLUE, chipped, as on the Armory.
+18. Notch - KEEP.
+19. Door - KEEP.
+20. Knocker - ADAPT: larger, copper.
+21. Foot line - ADAPT: same brick red, twice as high, of rough fired clay against the damp.
+22. Path posts - ADAPT: same drums, a little larger, with an iron hoop.
+23. Iron rings - ADAPT: thicker posts on small foot plates, thicker rail, larger balls, to read from above and to survive the light model.
+24. Banners - ADAPT: same shield shape, larger, heavy worn blue cloth.
+25. Emblem - REPLACE: by the flat black anvil of our dwarves.
+26. Pole and crossbar - ADAPT: thicker oak, small iron balls at the ends.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, as one of the family of the approved clay Armory and Tower. Add nothing that is not in the list.
