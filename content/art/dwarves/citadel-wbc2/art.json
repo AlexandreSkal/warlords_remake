@@ -999,6 +999,776 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:09.656Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 510.686 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1956678,
+              "sha256": "a3929a6bd557a74bdc3f6011b9ad713485d2395feb00e6b08d2b49160ffbbea3"
+            },
+            {
+              "name": "high-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1476088,
+              "sha256": "2b0cdbef9f6aa32911a48acb6b9ccb0104d8818ab0ecfde8b37d5951a00a0fb8"
+            },
+            {
+              "name": "high-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5540890,
+              "sha256": "3f17bb4505582d6035c86e35d072df9e4bfcd22e994f0c59d7e4cc4f3485a427"
+            },
+            {
+              "name": "citadel-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 39245056,
+              "sha256": "51ef7d04299634885f64b1320b751365f67150e6674ab6b7b6a53e43dbf9b43c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Citadel pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:13.201Z",
+          "author": "claude",
+          "note": "7,781 triangles, two materials (citadel, and team for the roof ring and the banners), one picture set of 4096 px shared with the stages; iron rings, banners and path posts are an object of their own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3882964,
+              "sha256": "5f6f354346c111ede6ae2732955c49fc8fcd91bcdaa0bcff46c6be50e74df2af"
+            },
+            {
+              "name": "light-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1976211,
+              "sha256": "130a8bdea80f2cb6813cac76806be94caf4f685f18a0dbddde8d0ad083dfbc64"
+            },
+            {
+              "name": "light-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1665401,
+              "sha256": "f9998452e56ffd926d6030d4eb4fa99fb8cf3d19e84faf28e1e677b81519d0b4"
+            },
+            {
+              "name": "light-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5533705,
+              "sha256": "0c68a1edc0e50d77133516a94f958e31eb8fe85fe4fa635a17ddb0118a6471bc"
+            },
+            {
+              "name": "citadel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12821136,
+              "sha256": "0b2fd0f18048cdf6cebcb9f24f2ce3777b687c8025bac81bb2fde8a24919d50a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.7% of the approved sides and colour within 3%; the clay keeps its layers"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Citadel pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:14.179Z",
+          "author": "claude",
+          "note": "6,841 triangles with crane and stock: walls of the light model cut at about 1.1 to 1.7 m, same surface and same picture; objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4588717,
+              "sha256": "a6e2eea4cab44342982a389b13854901033d3053e3a70b0d498ed4e3f85bccb7"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1695417,
+              "sha256": "03a98bbdca9c2991ccc59c9ac07035acb121544bac642c7b22f32f3e2e5427cc"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 813066,
+              "sha256": "0ce51c7ee1ccfe1fbe08b5921c59e5639ca46e96e6d581307ea1aea03737ff9c"
+            },
+            {
+              "name": "citadel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13002948,
+              "sha256": "940f0f7abd8e2f46d087630c56a76e0140f8f7c0b0079e6fd3943617146fa12f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:15.068Z",
+          "author": "claude",
+          "note": "12,835 triangles with scaffolding, crane and stock: walls of the light model cut at about 3.7 to 5.6 m, same surface and same picture; objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4577860,
+              "sha256": "605b9f93ef989005466ea6fe9aeab79aaf39d137a13de9cddcf850805469ac67"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2583274,
+              "sha256": "726573cc8e51f8ee0b1124a2ff8195ccbebceffe07914cc611bba308cf80fe3a"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1018978,
+              "sha256": "5867309948c590f6e24891ee8b561bf8b2cd69ec1fa1278d276055891dc76b3c"
+            },
+            {
+              "name": "citadel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13581028,
+              "sha256": "e3908bbec20551a490a69c6ae456d78777146559c90869a5d95b61bbd71a69c0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; compared with the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meio construída"
+    },
+    "model/level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:17.313Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 1.028.400 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2230269,
+              "sha256": "e708a987a32110f89e5637144be28d447a0fa2096a3a456fc2506b786917aa14"
+            },
+            {
+              "name": "high-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1915067,
+              "sha256": "5f2362e6506596f7d85a74862edd4e0031b8c89318e276ddd3b789bf8e202be9"
+            },
+            {
+              "name": "high-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5709866,
+              "sha256": "e9b5a404d20e8bb683de1ecde6b50e189d17a4ca3789cf409b1ba285dd7805a3"
+            },
+            {
+              "name": "citadel-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 61212088,
+              "sha256": "3595ec976e342c96972929c852f047a9e10302fc88f5baabd8f6206ad7f374a4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2, alto detalhe"
+    },
+    "model/level-2-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:32:18.449Z",
+          "author": "claude",
+          "note": "10,721 triangles, two materials (citadel, team), a picture set of 4096 px of its own; what stays from level 1 has the same corners at the same place. below-2.png: level 1 and level 2 from one camera",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3866091,
+              "sha256": "835128e100753741e6bd252052b2b0027319287e6922ca782d8ef9003cb535c3"
+            },
+            {
+              "name": "light-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2219021,
+              "sha256": "d192c0ff2ca43000970d1ddf573d64765364670988aceffe42940ccf7ee5aa33"
+            },
+            {
+              "name": "below-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2663222,
+              "sha256": "f629d93f485e0e3c456f3a73dfb0f3e3e377bbf3a622fc6e1f2f930ba2223be8"
+            },
+            {
+              "name": "light-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1917518,
+              "sha256": "e2d69023fd5d14390a49c4b221d3abcf56a94c19ca9e0beff4f3a0d29ab92ed5"
+            },
+            {
+              "name": "light-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5496355,
+              "sha256": "287c0aed7ab18cc65a0c87416784558dfa1c8436e889cb213d8609509846bd18"
+            },
+            {
+              "name": "citadel-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12831164,
+              "sha256": "8ec3a3732f087aca34f6e387a3609a6cc4252c6dcc6811c630148f8cf6c204ae"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes, also that nothing of level 1 jumps; outline 99.8% of the approved sides and colour within 1%"
+          },
+          "sources": [
+            "model/level-2@v001",
+            "views/level-2@v001",
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2 para o jogo"
+    },
+    "model/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:20.093Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 1.305.098 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-3-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2746713,
+              "sha256": "01d803b8117116528a4d0b47049984127b15d7c094c11723b3b484fab7cfd73c"
+            },
+            {
+              "name": "high-3-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2101178,
+              "sha256": "fd8136cb38cd16252c53c62babbf9f777839432da4a78e74b5cc5d83f8a3fcd4"
+            },
+            {
+              "name": "high-3-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5808499,
+              "sha256": "db44f948dc4400118e90b0e7a90293658c50d20209f515ddb3ea8b5bcb074887"
+            },
+            {
+              "name": "citadel-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 71630468,
+              "sha256": "856338a4b18047ec059d44332ceb41c6bf2752efd9dfe2f154f5d0ca7b5dcefc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3, alto detalhe"
+    },
+    "model/level-3-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:20.807Z",
+          "author": "claude",
+          "note": "12,186 triangles, two materials (citadel, team), a picture set of 4096 px of its own; what stays from level 2 has the same corners at the same place. below-3.png: level 2 and level 3 from one camera",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-3-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3853286,
+              "sha256": "bbefef5e5312cd3c7f8cea61d38bddd9e95c64c768df84ee588a5aa07473a8b8"
+            },
+            {
+              "name": "light-3-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2746715,
+              "sha256": "13f5147065a7b23a40f362ce6c8a60586f7193f6f87eb663314aa618f0858ceb"
+            },
+            {
+              "name": "below-3.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3063685,
+              "sha256": "ee6acb8fb1b1b292c9a2fe794874683542ff1aa7a9c145da2bbd721a3af47900"
+            },
+            {
+              "name": "light-3-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2101023,
+              "sha256": "5eb5a89a3cba27360a33d1cd865b3d8ceaca8a234f24a3fc554dd6221e405a3b"
+            },
+            {
+              "name": "light-3-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5931039,
+              "sha256": "fcf2fbf5c0f98b6162774a9f061bbf5a53bb0d089e88bb88c1a7c42547ed2ea9"
+            },
+            {
+              "name": "citadel-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14544124,
+              "sha256": "5214feaceaa940768fbd0c32dac40c2bfc93f0c195d3f7eb9303a70f43f9f1cb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes, also that nothing level 2 keeps jumps; outline 99.7% of the approved sides and colour within 2%"
+          },
+          "sources": [
+            "model/level-3@v001",
+            "views/level-3@v001",
+            "model/level-2-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3 para o jogo"
+    },
+    "model/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:22.395Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 1.499.088 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-4-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2871172,
+              "sha256": "faf7f9b8d973fad984850cf1fe29e63c2168faccfbeedc8f4e1c2b200883e9c4"
+            },
+            {
+              "name": "high-4-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2202122,
+              "sha256": "ee6802c897966d26d91ffdf9c82bba39eb574124d7f278f3309ffc70da63ac02"
+            },
+            {
+              "name": "high-4-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5987063,
+              "sha256": "386aa0791f69573f5b815c10b576afda60a3a85a4f00e0a3df4b7039f7e9bee4"
+            },
+            {
+              "name": "citadel-level-4-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 76283844,
+              "sha256": "53aa85615e26bab0b6c60e8a490014929f07db540720966085a1fc343b331069"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/level-4@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4, alto detalhe"
+    },
+    "model/level-4-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:22.933Z",
+          "author": "claude",
+          "note": "12,302 triangles, two materials (citadel, team), a picture set of 4096 px of its own; what stays from level 3 has the same corners at the same place. below-4.png: level 3 and level 4 from one camera",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-4-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3875431,
+              "sha256": "0d7ae6e8d82c15e05301a2df2aaf260d05e1f4c3bb0f1c58696677aa2023fc99"
+            },
+            {
+              "name": "light-4-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2874018,
+              "sha256": "6a95eda408b840bcfa94363ddb3c0e42338782210381eb726476beed62f46875"
+            },
+            {
+              "name": "below-4.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3295543,
+              "sha256": "c7fbc07addf924fcdc71bd426f45653e1c8cb5f837f68a39643fe78f034f38b0"
+            },
+            {
+              "name": "light-4-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203360,
+              "sha256": "973bd7fb96d0c4727df0a6f54431cd8d7046e2688bbd4f35f62d339d2d7e0819"
+            },
+            {
+              "name": "light-4-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6045528,
+              "sha256": "3c7c18d54c5f2a9ed17aa15e4dc955a17835ae6e1a685904ae710022a880f87f"
+            },
+            {
+              "name": "citadel-level-4-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15118812,
+              "sha256": "9566b78dd085850d05ce078134297a95a476f42a486e4a864bff73c73577f146"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes, also that nothing level 3 keeps jumps; outline 99.7% of the approved sides and colour within 2%"
+          },
+          "sources": [
+            "model/level-4@v001",
+            "views/level-4@v001",
+            "model/level-3-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4 para o jogo"
+    },
+    "model/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:24.167Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 1.610.906 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-5-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3188311,
+              "sha256": "ebab4d07e44948cd45f2b90fc55557267202f67b86f077fa3ca9535afaadb1c4"
+            },
+            {
+              "name": "high-5-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2237300,
+              "sha256": "c806c9339b1cb41a130d548e52649bb2937c94441e441e9e7129b46fd4f895f3"
+            },
+            {
+              "name": "high-5-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5721319,
+              "sha256": "f9ad964c19300a980704b70e72f20cb316df73c9515b8396bcfde2f39a6a44f7"
+            },
+            {
+              "name": "citadel-level-5-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 79979824,
+              "sha256": "6acf871ee26eab802d617ffde5cee97b88958103926099c6cc8c80f67f7a34df"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.9% the same, colour within 5%, layers and cracks of the clay there"
+          },
+          "sources": [
+            "views/level-5@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5, alto detalhe"
+    },
+    "model/level-5-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T21:41:25.277Z",
+          "author": "claude",
+          "note": "12,450 triangles, two materials (citadel, team), a picture set of 4096 px of its own; what stays from level 4 has the same corners at the same place. below-5.png: level 4 and level 5 from one camera",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-5-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4632238,
+              "sha256": "d8c2bccb388b8bf96645b6884e868fa696e50a95a667c20fc909cb8dd3cb82f4"
+            },
+            {
+              "name": "light-5-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3190633,
+              "sha256": "3ccd852ae6d31ce327de5849ac3f81b937a868a26882bc810eec244a1d9d1e25"
+            },
+            {
+              "name": "below-5.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3449719,
+              "sha256": "7ad2ac8dcd03a5d765764a0fcf55c3dc7043ab5338764e138c0fb29b4dd0d5fd"
+            },
+            {
+              "name": "light-5-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2240688,
+              "sha256": "6ef7f49cbdadbc826fab984d6b362c057593d3d820d96596329edb71e49ecaf9"
+            },
+            {
+              "name": "light-5-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5798014,
+              "sha256": "6435c15ac8a1433e916ac1304262969bcb5af5ba24ba21d019965c7359d328ad"
+            },
+            {
+              "name": "citadel-level-5-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15393816,
+              "sha256": "fb6d077cd4cedf833ab3942c247e6ab81946acbd3f88bf54d53624964039b819"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/citadel-wbc2/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes, also that nothing level 4 keeps jumps; outline 99.7% of the approved sides and colour within 2%"
+          },
+          "sources": [
+            "model/level-5@v001",
+            "views/level-5@v001",
+            "model/level-4-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5 para o jogo"
     }
   },
   "steps": {
@@ -1019,6 +1789,16 @@
     },
     "construction": {
       "done": "2026-12-25T19:36:01.737Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T22:29:01.117Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T22:29:01.117Z",
       "by": "owner",
       "concept": "v001"
     }

@@ -1018,8 +1018,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1074,8 +1074,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1137,8 +1137,8 @@
       ]
     },
     "animation/jog": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1200,8 +1200,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1263,8 +1263,8 @@
       ]
     },
     "animation/idle-lean": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1326,8 +1326,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1568,8 +1568,8 @@
       "title": "Voice"
     },
     "animation/sprint": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1660,6 +1660,16 @@
     },
     "blender": {
       "done": "2026-12-24T11:27:55.853Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-25T21:35:31.274Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "unreal": {
+      "done": "2026-12-25T21:35:31.274Z",
       "by": "owner",
       "concept": "v002"
     }
