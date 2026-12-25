@@ -71,13 +71,13 @@ who is faster (Speed 10: 4.7 m/s).
 - The game holds two ways to move. The five now have Jog and Sprint there: nobody walks
   under 167 cm/s on level ground, so the Walk (80) would play at twice its speed.
   The Walk stays in the Hub and is imported, but not played.
-Unreal, in this worktree: the six units imported again, GPU instances and
-audit written by the scripts. `check_light_unit.py` for each of the five: 20 of
-20 drawn on the GPU, a click finds 20 of 20, run at 333 cm/s (RuneLord 286),
-`LOOK DONE`. `build_and_test.sh Warlords` after the import: tests passed, 141
-Success. Pictures of the run of each looked at (three frames): gear in the
-hands, legs whole, no broken limbs seen. Not verified: the films in motion,
-sliding feet by eye, a real match, a Hero at 465 cm/s (1.21 is computed only).
+- Unreal, in this worktree: the six units imported again, GPU instances and
+  audit written by the scripts. `check_light_unit.py` for each of the five: 20 of
+  20 drawn on the GPU, a click finds 20 of 20, run at 333 cm/s (RuneLord 286),
+  `LOOK DONE`. `build_and_test.sh Warlords` after the import: tests passed, 141
+  Success. Pictures of the run of each looked at (three frames): gear in the
+  hands, legs whole, no broken limbs seen. Not verified: the films in motion,
+  sliding feet by eye, a real match, a Hero at 465 cm/s (1.21 is computed only).
 - Playwright `unit-standard.spec.js`: the changed test passes. `Home and the art pages
   warn...` and one test of `art-steps.spec.js` fail here also without this change:
   the page stays blank after a second navigation.
