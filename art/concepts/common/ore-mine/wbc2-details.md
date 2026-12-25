@@ -54,3 +54,30 @@ the cart.
 
 Guesses: all of the back; the left side; material of the vat and of the stack; rod, rope or
 chain; the exact form of the three pointed stones.
+
+## Level 3 (BRM2)
+
+Sources: the game picture `Brm2.rle` (213 x 191 pixels without its shadow; level 1 has 191 x 171) and the
+portrait `BRM2i.RLE`; for what is new at each step, level 2 `Brm1.rle`. Pyramid, hoist, vat, tunnel,
+three stones, buttresses, tubes and rocks have the same size in pixels at all levels, so they stay
+as at level 1 (parts 1-5, 7-10, 12, 17-21): the mine grows by what is added round them.
+
+| # | Part | Shape | Colour and material | Place and size | New at |
+|---|---|---|---|---|---|
+| 1 | **ID** Chimney | The cap opened: a thick stone frame round a square hole, one tongue of fire | Grey stone, orange fire | Tip of the pyramid | 2 |
+| 2 | **ID** Two tall hoods | Smooth cone, cut off and open above, narrower there; fire in the mouth, a ring of fire below | Light grey metal, rust in streaks | One over each crucible, 0.4 P high; the mouth near the height of the hoist | 2, low there: 0.16 P; taller at 3 |
+| 3 | Short props | Thin upright bars all round | Brown iron | Between the crucible and its hood | 2 |
+| 4 | **ID** Second crucible | As part 19 | Light orange clay | Behind at the left, the mirror image of the first; only its hood shows behind the hoist | 2 |
+| 5 | **ID** Bench | Long top of dark grooved boards, a rail at each long side, four posts that rise over it | Dark grey-brown top, olive-brown wood | Before the right crucible, away from it to the front right; 0.2 x 0.35 P | 3 |
+| 6 | **ID** Three carts | The cart of level 1 with a short tongue and a cross grip, spoked wheels | As parts 13-16 | A fan before the tunnel, tongues outwards: one on the track, one on the ground at each side | 2 has the two at the sides and an empty track |
+| 7 | Kegs | As part 11 | Orange-brown wood | Both on the right of the tunnel | 2 |
+
+New against level 2: the hoods are more than twice as tall, a third cart stands on the track, and
+there is the bench. New against level 1: all of the table.
+
+At a glance: **three fires** (pyramid and two tall grey hoods) and **three carts**. Level 1 has one low
+glowing tub and one cart.
+
+Guesses: use of the bench (casting or sorting); the back of the left crucible; stones round it.
+Different from the picture: the bench stands a little nearer to the crucible, to stay in 6 cells;
+the ore is that of level 1 in all carts (WBC2 has upright splinters in two of them).
