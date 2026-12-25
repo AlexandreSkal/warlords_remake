@@ -3,6 +3,9 @@ import json, os, sys
 import bpy
 import numpy as np
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
+
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]
 info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
 GAITS = [c for c in info if 'strideMetres' in info[c]]                            # the clips that move him
@@ -76,6 +79,8 @@ check(reach[hit - 1] > reach.max() - .01, f'Attack: right fist is at full reach 
 fore = at(B, 'hand_r')[hit - 1] - at(B, 'lowerarm_r')[hit - 1]; check(abs(fore[2]) / np.linalg.norm(fore) < .25, 'Attack: forearm is level at the hit frame')
 B, V = data['IdleStretch']; low = max(V[:, main == f'hand_{s}', 2].min() for s in 'lr'); check(low < .03, f'IdleStretch: hands reach the ground ({low * 100:.1f} cm)')
 B, V = data['Death']; check(at(B, 'head')[-1, 2] < .3 and np.percentile(V[-1][:, 2], 99) < .42, 'Death: ends flat on the ground')
+own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
+check(*pace.fitting(own, pace.of_unit('dwarf-runner')))
 bones = {b.name for b in rig.data.bones}; tris = sum(len(p.vertices) - 2 for p in mesh.data.polygons)
 for path in fbx:
     c = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path)

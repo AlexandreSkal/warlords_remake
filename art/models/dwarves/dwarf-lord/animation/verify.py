@@ -5,7 +5,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -83,9 +84,8 @@ for c in GAITS:
     for s in 'lr':
         on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= (.25 if c == 'Jog' else .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ bind['head'].T @ [0, 0, 1] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/dwarf-lord.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
+check(*pace.fitting(own, pace.of_unit('dwarf-lord')))
 
 g = np.array(rig.data.bones['weapon_r'].head_local); ahead = bind['weapon_r'][:, 1]; along = (co0 - g) @ ahead; head, butt = np.flatnonzero(wood & (along > .45)), np.flatnonzero(wood & (along < -.70))
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))

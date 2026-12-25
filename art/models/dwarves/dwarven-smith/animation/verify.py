@@ -5,7 +5,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -72,9 +73,8 @@ for c in GAITS:
         d = [foot[i + 1, low[i], 1] - foot[i, low[i], 1] for i in range(n)]; on = [i for i in range(n) if sole[i] < .004 and sole[i + 1] < .004]
         check(len(on) >= (.2 if c == 'Jog' else .4) * n and max(abs(d[i] - speed) for i in on) < .02, f'{c}: foot_{s} moves with the ground, {len(on)} of {n} steps, worst {max(abs(d[i] - speed) for i in on) * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ lean['head'] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/dwarven-smith.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
+check(*pace.fitting(own, pace.of_unit('dwarven-smith')))
 
 B, V, _ = data['Attack']; hit = info['Attack']['events']['hit'] - 1; mid = V[:, part == 3].mean(1); co = np.array([v.co for v in mesh.data.vertices]); far = np.flatnonzero(part == 3)[np.argsort(co[part == 3][:, 1])[:12]]      # head end of the haft
 head = V[:, far].mean(1); top = head[:hit, 2].argmax(); check(head[top, 2] > 1.65, f'Attack: the hammer goes over his head ({head[top, 2]:.2f} m at frame {top + 1})')

@@ -5,6 +5,9 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
+
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]
 info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
 GAITS = [c for c in info if 'strideMetres' in info[c]]                            # the clips that move him
@@ -88,6 +91,8 @@ for f in range(len(B)): t = BVHTree.FromPolygons([Vector(c) for c in V[f]], shie
 check(best[0] < .02, f'IdleShield: the axe touches the shield ({best[0] * 100:.1f} cm at frame {best[1]})')
 B, V, _ = data['Death']; check(at(B, 'head')[-1, 2] < .35 and np.percentile(V[-1][part < 2][:, 2], 99) < .5, f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {np.percentile(V[-1][part < 2][:, 2], 99):.2f} m)')
 for k, name in ((2, 'axe'), (3, 'shield')): check(V[-1][part == k][:, 2].min() < .03, f'Death: the {name} lies on the ground ({V[-1][part == k][:, 2].min() * 100:.1f} cm)')
+own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
+check(*pace.fitting(own, pace.of_unit('dwarf-infantry')))
 bones = {b.name for b in rig.data.bones}; tris = sum(len(p.vertices) - 2 for p in mesh.data.polygons)
 for path in fbx:
     c = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path)

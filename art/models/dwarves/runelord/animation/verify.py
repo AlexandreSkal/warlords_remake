@@ -5,7 +5,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -86,9 +87,8 @@ for c in GAITS:
 for c in info:                                                                   # the staff leaves the hand only when he dies
     B = data[c][0]; far = np.array([np.linalg.norm(b['hand_r'][:3, :3] @ bind['hand_r'].T @ hold0 + b['hand_r'][:3, 3] - b['weapon_r'][:3, 3]) for b in B])
     check(far.max() < .002 if c != 'Death' else far[:11].max() < .002 and far[-1] > .15, f'{c}: the staff is {far.max() * 100:.0f} cm from the hand at most')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/runelord.json')['stats']['speed'] * move['cmPerSpeed']
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: ' + ', '.join(f'{c} {v:.0f} cm/s' for c, v in own.items()))
+check(*pace.fitting(own, pace.of_unit('runelord')))
 
 grip = np.array(rig.data.bones['hand_r'].head_local); far = np.linalg.norm(co0 - grip, axis=1); W = np.flatnonzero(wood); y = co0[W, 1]; head, butt = W[y < y.min() + .30], W[y > y.max() - .05]
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))

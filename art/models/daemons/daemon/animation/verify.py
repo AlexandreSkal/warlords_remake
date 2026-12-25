@@ -9,7 +9,8 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../..')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools'))
+import pace
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p)); only = [a[5:] for a in fbx if a.startswith('only=')]; info = load(os.path.join(out, 'clips.json')); fbx = [a for a in fbx if a.endswith('.fbx') and (not only or only[0] in a)]; bad = []
 
 
@@ -74,8 +75,8 @@ if 'Attack' in data:
     fast = np.linalg.norm(np.diff(T, axis=0), axis=1); print('     tip', ' '.join(f'{i + 1}:{-t[1]:.1f},{t[2]:.1f}' for i, t in enumerate(T)), 'fastest', fast.argmax() + 1, f'{fast.max():.2f} m')
 if 'Death' in data:
     B, C, _ = data['Death']; check(gap(stand, B[0]) < 1e-3, 'Death: starts on Idle frame 1'); top = np.percentile(C[-1][skin][:, 2], 99); lash = C[-1][main == 'whip_03'][:, 2].max(); check(top < .95 and lash < .15 and np.abs(C[-1] - C[-5]).max() < .005, f'Death: lies still on the ground (body {top:.2f} m high, lash {lash:.2f} m)')
-move = load(ROOT + '/content/art/unit-standard.json')['movement']; need = load(ROOT + '/content/balance/units/daemon.json')['stats']['speed'] * move['cmPerSpeed']; own = {c: i['flySpeed'] for c, i in info.items() if 'flySpeed' in i}
-check(len(own) >= move['gaits'] and any(move['slowest'] <= need / v <= move['fastest'] for v in own.values()), f'two ways to move and one fits {need} cm/s: {own}')
+own = {c: i['flySpeed'] for c, i in info.items() if 'flySpeed' in i}
+check(*pace.fitting(own, pace.of_unit('daemon')))
 bones = {b.name for b in rig.data.bones}
 for path in fbx:
     c = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); r = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); n = r.animation_data.action.frame_range; sc = bpy.context.scene
