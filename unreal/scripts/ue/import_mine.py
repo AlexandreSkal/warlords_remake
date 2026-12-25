@@ -4,7 +4,7 @@
 
 The finished mine (three versions by distance), its return (one mesh whose pieces M_<Name>Site and M_<Name>TeamSite
 put where the table T_<Name>Move says for the progress of the work), and BP_<Name>, a thin Blueprint of
-RTSBuilding (C++). Safe to run again. `--look` only remakes the materials, `--meshes` leaves the pictures as they are.
+RTSBuilding (C++). `fires` of the export become flames that show when the mine is whole. Safe to run again. `--look` only remakes the materials, `--meshes` leaves the pictures as they are.
 A mine over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -104,6 +104,47 @@ def surface(path, textures, team, moves):
     return m
 
 
+def flames(path):
+    """Tongues of fire on upright cards that turn to the camera (T410): yellow at the foot, red and torn at the tip."""
+    m = matgraph.material(path)
+    m.set_editor_property("blend_mode", M.BlendMode.BLEND_TRANSLUCENT)
+    m.set_editor_property("shading_model", M.MaterialShadingModel.MSM_UNLIT)
+    m.set_editor_property("two_sided", True)
+    g = matgraph.Graph(m)
+    uv, hour, wide = (g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=i) for i in range(3))
+    time, local = g.node(M.MaterialExpressionTime), g.node(M.MaterialExpressionLocalPosition)
+    progress = g.node(M.MaterialExpressionScalarParameter, parameter_name="progress", default_value=1.0, use_custom_primitive_data=True, primitive_data_index=0)
+    move = g.hlsl("""
+float2 size = float2(W.x, H.y) * 100, q = float2(UV.x - .5, 1 - UV.y);
+float3 foot = L - float3(0, -q.x * size.x, q.y * size.y);
+float3 right = mul(ResolvedView.ViewRight, (float3x3)DFHackToFloat(GetPrimitiveData(Parameters).WorldToLocal));
+float grown = saturate((P - .945) / .04);  // the hours of the approved film
+return foot + (normalize(float3(right.xy, 0)) * q.x * size.x + float3(0, 0, q.y * size.y * (.9 + .1 * sin(T * 5 + H.x * 40)))) * grown - L;""",
+                  {"UV": (uv, ""), "H": (hour, ""), "W": (wide, ""), "T": (time, ""), "L": (local, ""), "P": (progress, "")}, {"move": 3})
+    world = g.node(M.MaterialExpressionTransform, transform_source_type=M.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,
+                   transform_type=M.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    g.link(move, "", world, "")
+    g.out(world, P.MP_WORLD_POSITION_OFFSET)
+    look = g.hlsl("""
+struct Cloud {
+    float at(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+    float soft(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f);
+        return lerp(lerp(at(i), at(i + float2(1, 0)), f.x), lerp(at(i + float2(0, 1)), at(i + 1), f.x), f.y); }
+} cloud;
+float x = (UV.x - .5) * 2, t = 1 - UV.y;
+float n = cloud.soft(float2(x * 1.3 + H.x * 57, t * 2.2 - T * 2.1)) * .65 + cloud.soft(float2(x * 3.1 + H.x * 91, t * 5 - T * 3.7)) * .35;
+float body = .78 * pow(sin(3.1416 * min(1, .28 + .72 * t)), .9) * (1 - .25 * t) + .02;
+float inside = 1 - abs(x + (n - .5) * 1.1 * t) / body;
+Thick = smoothstep(0, .4, inside) * smoothstep(1.02, .6, t + (n - .5) * .7) * smoothstep(0, .06, t) * .92;
+float heat = saturate(t * 1.05 + (.45 - inside) * .5);
+return lerp(lerp(float3(1, .60, .14), float3(1, .24, .02), smoothstep(.05, .55, heat)), float3(.7, .06, .006), smoothstep(.55, 1, heat)) * S;""",
+                  {"UV": (uv, ""), "H": (hour, ""), "T": (time, ""), "S": (g.scalar("fire strength", 1.6), "")}, {"look": 3, "Thick": 1})
+    g.out(look, P.MP_EMISSIVE_COLOR, "return")
+    g.out(look, P.MP_OPACITY, "Thick")
+    matgraph.finish(m)
+    return m
+
+
 def materials(textures):
     return {(team, moves): surface(f"{ROOT}/M_{NAME}{'Team' if team else ''}{'Site' if moves else ''}", textures, team, moves)
             for team in (False, True) for moves in (False, True)}
@@ -157,7 +198,7 @@ def read_mesh(name):
     return mesh
 
 
-def blueprint(finished, site):
+def blueprint(finished, site, fire):
     where = f"{ROOT}/BP_{NAME}"
     if eal.does_asset_exist(where):
         bp = eal.load_asset(where)
@@ -169,7 +210,7 @@ def blueprint(finished, site):
     lamps = [matgraph.struct(unreal.RTSBuildingLight, place=unreal.Vector(*light["position"]), candelas=8.0 * light["strength"], lit_from=light["from"])
              for light in INFO["lights"]]
     # build_seconds is for the whole way from empty ground; a mine begins at its ruin.
-    for key, value in dict(finished=finished, site=site, smoke_puffs=None, lights=lamps, build_seconds=INFO["returnSeconds"] / (1 - INFO["ruin"]), ruin=INFO["ruin"]).items():
+    for key, value in dict(finished=finished, site=site, smoke_puffs=fire, lights=lamps, build_seconds=INFO["returnSeconds"] / (1 - INFO["ruin"]), ruin=INFO["ruin"]).items():
         cdo.set_editor_property(key, value)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
@@ -209,11 +250,20 @@ def build():
         raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
     if not 200 < finished.get_bounds().box_extent.x < 1500:
         raise RuntimeError("the model came in at a wrong scale")
-    blueprint(finished, site)
+    fire = None
+    if INFO.get("fires"):
+        fire = read_mesh(f"SM_{NAME}Fire")
+        fire.set_material(0, flames(f"{ROOT}/M_{NAME}Fire"))
+        for side in ("positive", "negative"):  # the shader turns the cards round
+            fire.set_editor_property(f"{side}_bounds_extension", unreal.Vector(60, 60, 20))
+        eal.save_loaded_asset(fire, only_if_is_dirty=False)
+    blueprint(finished, site, fire)
     print(f"{NAME} ready")
 
 
 if "--look" in sys.argv:
     materials(load_pictures())
+    if INFO.get("fires"):
+        flames(f"{ROOT}/M_{NAME}Fire")
 else:
     build()

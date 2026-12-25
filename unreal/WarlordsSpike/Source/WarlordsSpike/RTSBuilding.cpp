@@ -124,7 +124,7 @@ void ARTSBuilding::Show()
 	Body->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
 	Body->SetCustomPrimitiveDataVector3(BannerSlot, FVector(Banners.R, Banners.G, Banners.B));
 	Body->SetCustomPrimitiveDataFloat(FireSlot, bFire ? 1.f : 0.f);
-	Smoke->SetVisibility(Progress >= SmokeFrom);
+	Smoke->SetVisibility(bFire && Progress >= SmokeFrom);
 	const float Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.f;
 	for (int32 Index = 0; Index < Lamps.Num() && Index < Lights.Num(); ++Index)
 	{
