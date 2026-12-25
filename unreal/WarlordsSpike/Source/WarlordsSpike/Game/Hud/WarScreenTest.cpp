@@ -110,6 +110,19 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
 		Screen.PressKey(EKeys::Escape);
 	}
+	UWarBuilding* Eyrie = Test.Building(TEXT("eyrie"), 1, 9000.f, 0.f);
+	Citadel->Level = 3;
+	Test.Player->Select({Eyrie});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::E) : Screen.Pick(TEXT("eagle"));
+		TestTrue(TEXT("an Eagle"), Test.Last(TEXT("train"), TEXT("eagle")) && Test.Asked.Last().Subject == Eyrie);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
+	Citadel->Level = 1;
+	Test.Player->Select({Works});
 	Screen.PressKey(EKeys::K);
 	const int32 Before = Test.Asked.Num();
 	Screen.Pick(TEXT("catapult"));

@@ -134,3 +134,17 @@ test('loads the files, and says when no audit was made', async t => {
   assert.equal(after.movement.gaits, 2);
   assert.equal(after.steps.length, 10);
 });
+
+test('art named by its WBC2 id takes the speed of the unit that refers to it', async t => {
+  const content = await mkdtemp(join(tmpdir(), 'warlords-standard-'));
+  t.after(() => rm(content, { recursive: true, force: true }));
+  for (const folder of ['art', 'mechanics', 'balance/units']) await mkdir(join(content, folder), { recursive: true });
+  const eagle = '/Game/Warlords/Eagle/BP_EagleUnit';
+  await writeFile(join(content, 'art/unit-standard.json'), JSON.stringify({ ...standard, art: { [eagle]: 'dwarves/aaeg' } }));
+  await writeFile(join(content, 'art/unreal-units.json'), JSON.stringify({ units: [{ ...light, blueprint: eagle }] }));
+  await writeFile(join(content, 'mechanics/move-speed.json'), JSON.stringify({ tables: [{ id: 'step', rows: steps.map((ms, speed) => [speed, ms]) }] }));
+  await writeFile(join(content, 'balance/units/eagle.json'), JSON.stringify({ id: 'eagle', reference: 'AAEG', stats: { speed: 8 } }));
+  const [unit] = (await loadUnitStandard(content)).units;
+  assert.deepEqual(unit.problems, []);
+  assert.equal(unit.movement.speed, 8);
+});

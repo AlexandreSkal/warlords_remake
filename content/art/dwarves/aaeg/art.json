@@ -650,6 +650,50 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T16:03:54.021Z",
+          "author": "claude",
+          "note": "In the Unreal game: a flock trained at the Eyrie flies over the base beside other Dwarves, then attacks a Dwarf Lord (T378). Frames of a real match; the plain shapes are buildings without a model yet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2621637,
+              "sha256": "ecab9422a5bbf5e864e13cbfa356fbca89defb1cffdff0dc11469e3e88610510"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3723980,
+              "sha256": "8e040b2086e1b3f9a281d6c769949e1aaf79330158e3b10b212dbeac7142b0bb"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2260215,
+              "sha256": "3cf9001fc69bf429a19f5482b39cbf765c5edd86faf63a0820b5ac9bf6afce1b"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "settings": "unreal/units/eagle.json; L_Match, camera of the game 20 to 24 m wide"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings, shadow on the ground, life bar over it. It still goes round buildings and enemies as one who walks; seen from behind, the claws of the attack hardly show"
+          },
+          "sources": [
+            "model/assembled@v001",
+            "animation/run@v001",
+            "animation/attack@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1028,6 +1072,11 @@
     "animation": {
       "done": "2026-12-25T15:16:07.119Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-25T16:03:54.230Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

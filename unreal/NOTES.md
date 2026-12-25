@@ -473,6 +473,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   does not know them: a machine still takes every lane a man fits through.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
+- A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+  no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
+  life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
+  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`).
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
