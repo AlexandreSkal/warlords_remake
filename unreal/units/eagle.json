@@ -9,7 +9,7 @@
   "attack": "Attack",
   "death": "Death",
   "fly_speeds": "art/models/dwarves/aaeg/animation/clips.json",
-  "capsule": {"radius": 50, "half_height": 140},
+  "capsule": {"radius": 75, "half_height": 140},
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
 }

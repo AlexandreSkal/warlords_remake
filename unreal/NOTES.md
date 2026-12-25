@@ -467,6 +467,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   at twice its speed. The Walk is imported too, but not played.
 - All of a race again: make the clips of each unit, then `export_light_unit.py`, then one
   `headless.sh` with one import per unit and `gpu_units.py` at the end.
+- A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+  no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
+  life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
+  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`).
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.

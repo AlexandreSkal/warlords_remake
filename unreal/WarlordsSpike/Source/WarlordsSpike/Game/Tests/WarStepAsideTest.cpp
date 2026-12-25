@@ -68,6 +68,28 @@ namespace
 	}
 }
 
+WAR_TEST(FWarTallBodyTest, "Base.StepAside.Tall")
+bool FWarTallBodyTest::RunTest(const FString&)
+{
+	// The body of a flier reaches from the ground up to its back (T378). What a man passes below is no ground for it.
+	FLane Test(false);
+	UWarUnit* Flier = Test.Runner(-500.f);
+	constexpr float Half = 140.f;
+	Flier->Character()->GetCapsuleComponent()->SetCapsuleHalfHeight(Half);
+	Flier->GetOwner()->AddActorWorldOffset(FVector(0.f, 0.f, Half - 88.f));
+	AStaticMeshActor* Roof = Test.World->SpawnActor<AStaticMeshActor>(FVector(0.f, 0.f, 120.f), FRotator::ZeroRotator);
+	Roof->SetMobility(EComponentMobility::Movable);
+	Roof->GetStaticMeshComponent()->SetCanEverAffectNavigation(false);
+	Roof->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+	Roof->SetActorScale3D(FVector(3.f, 3.f, 0.1f));
+	Test.Send(*Flier, 500.f);
+	double Highest = -MAX_dbl;
+	Test.Until([&] { Highest = FMath::Max(Highest, Flier->Place().Z - Half); return !Flier->Now(); }, 20.f);
+	TestTrue(TEXT("it got there"), Flier->Place().X > 400.0);
+	TestTrue(FString::Printf(TEXT("and stayed on the ground: %.0f cm over it at most"), Highest), Highest < 20.0);
+	return true;
+}
+
 WAR_TEST(FWarStepAsideLaneTest, "Base.StepAside.Lane")
 bool FWarStepAsideLaneTest::RunTest(const FString&)
 {

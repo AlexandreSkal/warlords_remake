@@ -24,6 +24,8 @@ python3 film.py <out dir> <renders> Attack
 
 ## For steps 9 and 10
 
+In Unreal since T378 (`unreal/units/eagle.json`), which does the first two points.
+
 - No feet on the ground to measure: the import must take the speeds from `flySpeed` in `clips.json`.
 - Life bar and click area must go up to it; a shadow on the ground shows where it is.
 - In Attack it comes down to 0.7 m; look at it against flying enemies too.
