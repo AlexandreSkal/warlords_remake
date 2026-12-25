@@ -1,7 +1,7 @@
 ---
 id: T345
 title: Eagle in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T345-eagle-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the 3D of the Eagle in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ unit standard (art step 6).
 - [x] Light set of the same shape, at most 6,000 triangles together.
 - [x] `verify.py` passes; the light set looks the same at game size.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts the high detail and light models.
+- [x] Owner accepts the high detail and light models (Hub, 2026-12-25).
 
 ## Implementer report
 

@@ -1,6 +1,11 @@
 """Final concept of the Ore Mine (T343): option A (VA01) built as a solid in real materials.
 
-    blender -b --factory-startup -t 8 -P character.py -- <views: front,high,back,game> <out_dir> [scale 0..1] [dwarf.glb]
+    blender -b --factory-startup -t 8 -P character.py -- <views> <out_dir> [scale 0..1] [dwarf.glb or -] [stage] [samples]
+
+views: front, high, back and game for the concept; side-front, side-left, side-back and side-right
+are the four sides (T353), all in one scale with one ground line. Left is the mine's own left: its
+front points to the left of the picture, as units do. stage: 1 the ruin, 2 half restored, 3
+finished; stages.py takes the finished mine apart, so pieces, places and materials are the same.
 
 Codex and Antigravity had no image quota, so the pictures are rendered, not drawn. Numbers in
 brackets are the parts of wbc2-details.md. Sizes, places and cameras are those of
@@ -10,6 +15,7 @@ import math
 import random
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import bmesh
 import bpy
@@ -17,7 +23,9 @@ from mathutils import Matrix, Vector, noise
 
 VIEWS, OUT, *rest = sys.argv[sys.argv.index("--") + 1:]
 Q = float(rest[0]) if rest else 1.0
-DWARF = rest[1] if len(rest) > 1 else None
+DWARF = rest[1] if len(rest) > 1 and rest[1] != "-" else None
+STAGE = int(rest[2]) if len(rest) > 2 else 3
+SAMPLES = int(rest[3]) if len(rest) > 3 else max(20, int(80 * Q))
 GROUNDS = Path.home() / "Projects/warlords/unreal/WarlordsSpike/SourceArt/PolyHaven"  # CC0, not in git
 K, HEIGHT = .82, 1.40
 SPOTS = [(-7.6, -.8), (-6.6, -4.4), (-2.4, -6.6), (1.4, -5.9), (4.6, -4.6), (6.8, -2.2), (8.4, 1.2), (-6.0, 2.6)]
@@ -28,6 +36,13 @@ scene = bpy.context.scene
 root = bpy.data.objects.new("ore-mine", None)
 scene.collection.objects.link(root)
 root.scale = (K, K, K)
+GROUP = "all"
+
+
+def group(name):
+    """The name of the pieces that follow; stages.py finds them by it."""
+    global GROUP
+    GROUP = name
 
 
 # ---------------------------------------------------------------- materials
@@ -199,8 +214,11 @@ def paint(name, under):
     """[10, 14] The colour of the owner, scraped off at the edges."""
     g = Graph(name)
     cloud, fine = g.noise(1.8, 4), g.noise(10, 7, .68)
-    c = g.mix(g.step(cloud, .35, .65), (.018, .070, .250), (.032, .112, .350))
-    c = g.mix(g.mul(g.step(fine, .52, .72), .4), c, (.014, .040, .130))
+    dark, light, worn = (.018, .070, .250), (.032, .112, .350), (.014, .040, .130)
+    if STAGE < 3:  # grey while nobody owns the mine
+        dark, light, worn = (.105, .102, .097), (.150, .146, .139), (.060, .058, .055)
+    c = g.mix(g.step(cloud, .35, .65), dark, light)
+    c = g.mix(g.mul(g.step(fine, .52, .72), .4), c, worn)
     off = g.step(g.add(fine, g.mul(g.edge, .20)), .70, .725)
     c = g.mix(off, c, under)
     return g.finish(g.crevice(c, .08, .6), .62, g.math("SUBTRACT", g.mul(fine, .4), g.mul(off, .5)), .010)
@@ -222,6 +240,12 @@ def molten():
     skin = g.step(g.add(g.mul(g.noise(3.2, 5, .6), .7), g.mul(g.noise(9, 5, .6), .3)), .50, .60)
     c = g.mix(skin, (1.0, .30, .030), (.80, .085, .006))
     c = g.mix(g.step(g.noise(4.2, 4), .52, .66), c, (1.0, .52, .10))
+    if STAGE < 3:  # a black crust; the fire only shows in its cracks
+        crack = g.step(g.math("ABSOLUTE", g.math("SUBTRACT", g.noise(2.6, 3, .5), .5)), *((.022, .006) if STAGE == 1 else (.060, .022)))
+        g.put(g.bsdf.inputs["Emission Color"], (1.0, .16, .012) if STAGE == 1 else (1.0, .26, .025))
+        g.put(g.bsdf.inputs["Emission Strength"], g.mul(crack, .55 if STAGE == 1 else 1.4))
+        rough = g.noise(7, 6, .65)
+        return g.finish(g.mix(rough, (.030, .026, .025), (.095, .080, .074)), .6, g.math("SUBTRACT", rough, crack), .03)
     g.put(g.bsdf.inputs["Emission Color"], c)
     g.bsdf.inputs["Emission Strength"].default_value = 1.7
     return g.finish((.2, .04, .01), .5, skin, .02)
@@ -263,6 +287,7 @@ def link(name, verts, faces, mat, grain=None, edge=None, smooth=True):
     m.attributes.new("edge", "FLOAT", "POINT").data.foreach_set("value", edge or [0.0] * n)
     m.attributes.new("grain", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", [c for v in (grain or verts) for c in v])
     o = bpy.data.objects.new(name, m)
+    o["group"] = GROUP
     scene.collection.objects.link(o)
     o.parent = root
     return o
@@ -380,8 +405,10 @@ def frustum(mat, low, high, z, name):
 
 def pyramid():
     """[7] Eleven courses of long flat blocks that run round the corners, over a dark core."""
+    group("core")
     core = frustum("gap", [v - .09 for v in half(0)], [v - .09 for v in half(CAP)], (0, CAP), "core")
     cut = [(s * tunnel(z), y, z) for y in (-4, -.6) for z in (-.2, 1.95) for s in (-1, 1)]
+    group("cutter")
     cutter = link("cutter", cut, [(0, 1, 3, 2), (5, 4, 6, 7), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], "hole", smooth=False)
     b = core.modifiers.new("tunnel", "BOOLEAN")
     b.object, b.solver, b.operation = cutter, "EXACT", "DIFFERENCE"
@@ -417,6 +444,7 @@ def pyramid():
                     u = a(zz) + JOINT / 2 + (b(zz) - a(zz) - JOINT) * x / w
                     v = -(half(zz)[deep] + out - y)
                     return (u * c - v * s, u * s + v * c, zz)
+                group(f"course-{i}")
                 block(size, where, "clay", r=.024, rough=.022)
 
 
@@ -429,6 +457,7 @@ def cap():
             def where(x, y, z):
                 h = [v + .06 for v in half(CAP + z)]
                 return (h[0] * (2 * (i + .01 + .98 * x / size[0]) / 2 - 1), h[1] * (j + .01 + .98 * y / size[1] - 1), CAP + z)
+            group(f"cap-{i}{j}")
             block(size, where, "cap", r=.05, rough=.022, step=.10)
 
 
@@ -438,9 +467,11 @@ def gate():
     for s in (-1, 1):
         foot, head = Vector((s * 1.50, face(0, .08), .06)), Vector((s * .90, face(2.35, .08), 2.35))
         for i in range(9):
+            group(f"jamb-{'lr'[s > 0]}{i}")
             a, b = foot.lerp(head, i / 9 + .004), foot.lerp(head, (i + 1) / 9 - .004)
             beam("jamb", a, b, .36 + rnd.uniform(-.02, .03), .66 + rnd.uniform(-.02, .03), r=.035, rough=.014, step=.08)
     for x, low, high, lean in ((-.57, 1.80, 2.78, -.05), (0, 1.86, 3.28, 0), (.57, 1.80, 2.78, .05)):
+        group(f"stone-{'lmr'[(x > 0) + (x >= 0)]}")
         base, tip = Vector((x, face(low, .20), low)), Vector((x + lean, face(high, .14), high))
         up, h = (tip - base).normalized(), (tip - base).length
         side = Vector((1, 0, 0)) - up * up.x
@@ -452,6 +483,7 @@ def gate():
         o = link("blue", v, f, "blue", smooth=False)
         m = o.modifiers.new("worn", "BEVEL")
         m.width, m.segments = .022, 2
+    group("dark")
     box("hole", (-1.25, 1.25), (-.75, -.62), (0, 2.1))
 
 
@@ -469,7 +501,9 @@ def stacks():
                     w = .36 - .09 * k
                     px = inner + (outer - inner) * x / 1.3
                     return (s * px, y + s * (2 * w * v / .66 - w), zz)
+                group(f"buttress-{'lr'[s > 0]}{'fb'[y > 0]}{i}")
                 block((1.3, .66, z1 - z0), where, "clay", r=.032, rough=.014)
+            group(f"buttress-{'lr'[s > 0]}{'fb'[y > 0]}3")
             block((.80, .60, .13), lambda x, v, z: (s * (2.98 + x), y + s * (v - .30), 1.20 + z), "light", r=.03, rough=.010)
         for row in range(4):
             for i in range(5 - row % 2):
@@ -477,6 +511,7 @@ def stacks():
                 end = 4.15 - .22 * row + rnd.uniform(-.05, .05)
                 long = end - 2.4
                 line = [(.148, 0), (.148, long - .012), (.138, long), (.104, long), (.096, long - .012), (.092, long - .55), (0, long - .56)]
+                group(f"tube-{'lr'[s > 0]}{row}{i}")
                 lathe("tube", line, (s * 2.4, y, .155 + .272 * row), (s, 0, 0), 28, .004)
 
 
@@ -484,27 +519,34 @@ def hoist():
     """[1-5] The round vat and the open four-legged hoist over it, roller from left to right."""
     y0, rim, axle = 4.0, 2.8, 6.3
     wall = [(1.77, 0), (1.77, .35), (1.775, .9), (1.77, 1.5), (1.77, 2.1), (1.77, rim - .05), (1.73, rim), (1.34, rim), (1.29, rim - .05), (1.28, 1.9), (1.28, 1.0), (0, .98)]
+    group("vat")
     lathe("vat", wall, (0, y0, 0), seg=128, wobble=.022)
+    group("vat-dark")
     lathe("hole", [(1.279, 1.55), (0, 1.55)], (0, y0, 0))
     for sx in (-1, 1):
         for sy in (-1, 1):
             top, knee = Vector((sx * .56, y0 + sy * .10, axle)), Vector((sx * 1.31, y0 + sy * 1.31, rim + .10))
             foot = Vector((sx * 1.36, y0 + sy * 1.36, 0))
+            group("upper-" + "fb"[sy > 0] + "lr"[sx > 0])
             rod("iron", top, knee, .13)
+            group("lower-" + "fb"[sy > 0] + "lr"[sx > 0])
             rod("iron", knee, foot, .13)
             lump("iron", knee, .15, 1, 40)
             up = (top - knee).normalized()
             rod("ring", knee - Vector((0, 0, .26)), knee - Vector((0, 0, .10)), .175)
             rod("ring", foot, foot + Vector((0, 0, .10)), .20)
     for sy in (-1, 1):
+        group("bars-" + "fb"[sy > 0])
         for t in (.42, .80):
             p = Vector((.56 + .75 * t, y0 + sy * (.10 + 1.21 * t), axle - (axle - rim - .10) * t))
             rod("iron", (-p.x, p.y, p.z), p, .065)
+    group("roller")
     rod("dark", (-.86, y0, axle), (.86, y0, axle), .155)
     rod("copper", (-.27, y0, axle), (.27, y0, axle), .26, 40)
     tooth = lambda a: 1.0 if (a * 20 / math.tau) % 1 < .5 else .86
     for s in (-1, 1):
         lathe("dark", [(0, 0), (.35, 0), (.37, .02), (.37, .16), (.35, .18), (0, .18)], (s * .25, y0, axle), (s, 0, 0), 160, 0, tooth)
+    group("line")
     rod("copper", (.05, y0 - .24, axle), (.05, y0 - .24, 1.5), .06)
 
 
@@ -522,8 +564,11 @@ def crucible():
                 a = a0 + arc * (.006 + .988 * x / size[0])
                 return (x0 + r * math.sin(a), y0 - r * math.cos(a), z0 + z)
             size = (arc * outer(z0), outer(z0) - inner, z1 - z0)
+            group(f"tub-{i}{j}")
             block(size, where, "light", r=.03, rough=.012, step=.09)
+    group("metal")
     lathe("molten", [(.70, 1.075), (0, 1.075)], (x0, y0, 0))
+    group("rocks")
     for x, y, r in ((2.2, 3.55, .42), (2.78, 3.75, .38), (3.0, 3.25, .30), (3.35, 4.12, .25), (3.75, 4.5, .23), (4.02, 4.98, .21), (4.12, 5.5, .27),
                     (4.0, 6.1, .29), (3.75, 6.6, .22), (3.85, 2.55, .29), (4.1, 2.12, .24), (4.5, 1.6, .26), (-3.3, 3.2, .30), (-2.7, 3.5, .36)):
         lump("rock", (x, y, r * .62), r)
@@ -533,11 +578,15 @@ def cart():
     """[11-16] The track out of the tunnel, the plank cart with its blue rim and dark ore, two kegs."""
     for i in range(10):
         y = -6.35 + .56 * i
+        group(f"sleeper-{i}")
         box("wood", (-1.0 + rnd.uniform(-.05, .05), 1.0 + rnd.uniform(-.05, .05)), (y - .14, y + .14), (0, .13), r=.025)
     for s in (-1, 1):
+        group("rail-" + "lr"[s > 0])
         box("dark", sorted((s * .63, s * .81)), (-6.65, -.7), (.12, .30), r=.02, rough=.004)
         keg = [(0, .80), (.20, .80), (.205, .85), (.235, .85), *((.235 + .085 * math.cos(math.pi * (t / 10 - .5)), .85 - .085 * t) for t in range(1, 10)), (.235, 0)]
+        group("keg-" + "lr"[s > 0])
         lathe("keg", keg, (s * 1.95, -3.55, 0), seg=112, wobble=.006, shape=lambda a: 1 - .035 * max(0, 1 - abs((a * 14 / math.tau) % 1 - .5) / .07))
+    group("cart")
     c, low, high = -4.35, .62, 1.27
     wide = lambda z: (.50 + .13 * (z - low) / (high - low), 1.10 + .13 * (z - low) / (high - low))
     for i in range(3):
@@ -557,7 +606,9 @@ def cart():
                 a = math.tau * q / 6 + y
                 rod("dark", (s * .74, y, .635), (s * .74, y + .28 * math.cos(a), .635 + .28 * math.sin(a)), .032, 10, 0)
             rod("dark", (s * .68, y, .635), (s * .86, y, .635), .10)
+    group("ore-fill")
     box("ore", (-.50, .50), (c - 1.12, c + 1.12), (1.0, 1.24))
+    group("ore")
     for layer, (n, wx, wy, z, r) in enumerate(((46, .44, 1.04, 1.30, .17), (26, .30, .80, 1.45, .17), (10, .14, .50, 1.58, .16))):
         for i in range(n):
             t = (i + .5) / n
@@ -566,6 +617,17 @@ def cart():
 
 
 pyramid(), cap(), gate(), stacks(), hoist(), crucible(), cart()
+group("all")
+if STAGE < 3:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stages
+    stages.take_apart(STAGE, SimpleNamespace(**globals()))
+mine = [o for o in scene.objects if o.type == "MESH" and not o.hide_render]
+bpy.context.view_layer.update()
+for label, some in (("vat", [o for o in mine if o["group"] == "vat"]), ("foot", [o for o in mine if o["group"] == "course-0"]), ("all", mine)):
+    points = [o.matrix_world @ v.co for o in some for v in o.data.vertices]
+    print(f"SIZE {label} " + " ".join(f"{f(q[i] for q in points):.2f}" for i in range(3) for f in (min, max)))
+print("PIECES", len(mine))
 
 
 # ---------------------------------------------------------------- the field, only for `game`
@@ -664,7 +726,7 @@ def field():
 # ---------------------------------------------------------------- light and cameras
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples, scene.cycles.adaptive_threshold = max(20, int(80 * Q)), .03
+scene.cycles.samples, scene.cycles.adaptive_threshold = SAMPLES, .03
 scene.cycles.use_denoising, scene.cycles.max_bounces = True, 4
 scene.view_settings.view_transform = "Standard"
 scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGBA"
@@ -705,5 +767,11 @@ for view in VIEWS.split(","):
         scene.render.film_transparent = True
         bg.inputs["Strength"].default_value, sun.energy, sun.angle = .62, 2.9, math.radians(20)
         cam.type, cam.ortho_scale = "ORTHO", 11.0
+        if view.startswith("side-"):
+            cam.ortho_scale = 12.2
+            shot(view, 0, {"front": 0, "left": 90, "back": 180, "right": 270}[view[5:]], (0, .1, 4.6), 40, (2048, 2048))
+            continue
         pitch, turn = {"front": (0, 0), "high": (38, 45), "back": (38, 225)}[view]
-        shot(view, pitch, turn, (.6, .6, 2.3) if turn else (0, 0, 2.3), 40, (1350, 1140))
+        cam.ortho_scale = 11.0 if STAGE == 3 else 15.0
+        middle = (.6, .6, 2.3) if STAGE == 3 else (0, 0, 1.7)  # the stages lie lower and wider
+        shot(view, pitch, turn, middle if turn else (0, 0, 2.3), 40, (1350, 1140))

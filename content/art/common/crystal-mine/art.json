@@ -192,6 +192,288 @@
         }
       ],
       "title": "Pedra da Runa"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:28:49.709Z",
+          "author": "claude",
+          "note": "Four sides without perspective of the solid of VA02, one scale for all stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1029172,
+              "sha256": "bb2636c48083ee47a90378a78114fb52e78f06a81fbeb06a6b7c086c9a805ef3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104804,
+              "sha256": "ada371a486be29c11a783c6ba70a477d4ec83fef1d5d1b278a5c4ca146b55e8e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1025133,
+              "sha256": "07639022569e05c0b0baef089087899a1aae13714adc276cf7ddbdf3ac969929"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1108007,
+              "sha256": "19179be68463e7699fc64e4bc8fffb9b3652324a59dcf972ab9bacea370ac5b9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRC0d (razed mine)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished mine"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:28:50.145Z",
+          "author": "claude",
+          "note": "The razed mine, as in WBC2: foot and rubble in place, the stone broken at the neck and fallen over the crystals and the crushed cart; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1747557,
+              "sha256": "5227d926ebc47f48f8d5bca691c47b83b333e0ba2bb46731d183d824aed3e417"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3698821,
+              "sha256": "8f49708db71f0677b2c44f8fb89bc95adf8cc7239f78fdcb948db5184413dbad"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRC0d (razed mine)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished mine; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:28:50.452Z",
+          "author": "claude",
+          "note": "The lower third of the stone stands again, the piece with the sign and the tip wait beside it; crystals half grown, cart on three wheels; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2032364,
+              "sha256": "8cd8a062958150bff37999081b9fea6fe39783307a9a59b8e52eb96aed65841c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3691460,
+              "sha256": "3ee68609f6019fdbb508587d8968eca90739be7c04930d0e5af65c1976b8863c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRC0d (razed mine)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished mine; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:28:50.674Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 513162,
+              "sha256": "ad50c85c798754f24e93a5183abc171a07e1b11a13acf971daa8e5c90ed5b1c8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 894560,
+              "sha256": "db759007cccbabf9ae1f621ffbec48e80d593bfb2bee9fa0f6c7d90c04bb584e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 518292,
+              "sha256": "75ae0254f7efd5a58682eb09031cc5370df9473fe449df4b31bb532b5e3e38a5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 895642,
+              "sha256": "f42fba2bbca08757606367ba49219fb85d88357fe6ac8befbeff1593efd8d77e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRC0d (razed mine)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ruin"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:28:51.311Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished mine",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 877588,
+              "sha256": "ccc7e055fbaffaae9ead11cd45f1da978052a3fafa3d5945920cd066a30df775"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 869817,
+              "sha256": "3a40a30f7c16c97ada482a9747ef20bb700b0a26f0dfca449bdd614bc4183ac0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 879911,
+              "sha256": "cc6534124f207308c241ca4cf4913fad96c7efc3994b2a129967df2b9e834406"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 872611,
+              "sha256": "110fd875b5dbd2e7f1891de4b338d016cb2a710c8a1eb2833ab516f498211b75"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRC0d (razed mine)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Half restored"
     }
   },
   "steps": {

@@ -120,3 +120,25 @@ soft colours. `fortress/stone_transfer.py <v002.glb> <out.glb> [<dir for check s
 - `SCALES` makes the stones larger; `worn` in `finish` fades the joints here and there; the foot takes the big stones.
 - The points of the mesh move with the relief and the normal picture gives the rest. Same mesh, same places on the picture.
 - Pictures: `look.py <out.glb> <dir> -90` (the gate of a Tripo model is at +X).
+
+## The fortress going up (T350)
+
+In `fortress/`. One number, progress 0 to 1, gives the place of every piece, so the work stops anywhere and runs
+backwards. Stage 1 is 0.30, stage 2 is 0.56, as before; both are the approved stages, checked piece by piece.
+
+| File | What it does |
+|---|---|
+| `going_up.py` | Every piece with start, end, path; the crane; numpy only |
+| `make_going_up.py` | Shade, GLB, stills, films, and the Smiths (`MEN`: ways and jobs) |
+| `run_going_up.sh <mesh, glb, still, film or back> ...` | Runs it; `film` is the whole work, `back` stops and takes it down again |
+| `verify_going_up.py` | Empty at 0, the stages, the light model at 1, no stone before the one under it |
+
+- `mesh` first (a minute), then the others from its `.npz`. After a change of hours only: `KEEP_SHADE=1`. A film takes
+  about five minutes. Pictures: `tex` of `run_light.sh`; ground: `ground_*.jpg` as for `pictures.py`.
+- Walls: blocks of two courses, on the faces of the finished walls. Domes go up plate by plate from the rim, so nothing
+  flies; the dome that waits on its cradle is taken there in plates. The crane turns, lifts one stone a cycle (`crane`).
+- `citadel-going-up.glb` (about 38,400 triangles, only while it is built) carries the hours: UV2 start and end, UV3 and
+  UV4 path and duration, alpha of the colour the kind; numbers of the crane in the `.json`. Unreal needs a new rule for the
+  kinds `jib`, `rope`, `load` and `stone`, and both sides of the faces drawn, since the domes are seen from inside.
+- The Smiths use their approved clips and are only in the film: the owner's rule is that the builder disappears (T217).
+- If the light model is made again from `model/body` v007, run `mesh`, `film` and `back` again.

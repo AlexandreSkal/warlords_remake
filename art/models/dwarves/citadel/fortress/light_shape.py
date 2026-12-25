@@ -669,7 +669,7 @@ def ground(m, n=36):
 
 
 # ---------------------------------------------------------------- what is hidden
-def drop_hidden(m):
+def seen(m):
     """Faces inside a closed body are never seen."""
     co = np.concatenate(m.co)
     inside = np.zeros(co.shape[:2], bool)
@@ -680,8 +680,12 @@ def drop_hidden(m):
         q = np.hypot(whole[..., 0] - b.x, whole[..., 1] - b.y) < b.r(whole[..., 2]) - .06
         use &= ~(q & (whole[..., 2] < b.high + .02)).all(1)
     use &= ~((np.hypot(whole[..., 0], whole[..., 1] - KY) < 4.05) & (whole[..., 2] < 5.0)).all(1)
-    use |= deep
-    m.co, m.no, m.st = [co[use]], [np.concatenate(m.no)[use]], [np.concatenate(m.st)[use]]
+    return use | deep
+
+
+def drop_hidden(m):
+    use = seen(m)
+    m.co, m.no, m.st = [np.concatenate(m.co)[use]], [np.concatenate(m.no)[use]], [np.concatenate(m.st)[use]]
     for k in ("ch", "tone", "kind"):
         setattr(m, k, [v for v, u in zip(getattr(m, k), use) if u])
 
@@ -810,25 +814,44 @@ def ladder(m, foot, head, wide=.5, rungs=8):
         beam(m, c - (wide / 2, 0, 0), c + (wide / 2, 0, 0), .06, ends=False, board=i)
 
 
+MAST, TALL = np.array((3.2, -6.6, 0)), 8.2
+TIP, TAIL = MAST + (-1.6, 3.4, TALL + 1.0), MAST + (.85, -1.8, TALL - .5)
+WHEEL = MAST + (1.75, .1, 1.72)
+
+
 def crane(m, load):
     """The one treadwheel crane, in the yard at the right of the way to the door, as in the approved stages."""
-    b, tall = np.array((3.2, -6.6, 0)), 8.2
+    for part in (crane_mast, crane_jib, crane_wheel, crane_axle):
+        part(m)
+    crane_rope(m, load)
+    crane_load(m, load)
+    cut_stone(m, 1, (TIP[0], TIP[1], load), 0, 1.5, 1.02, "wood")
+
+
+def crane_mast(m):
+    b, tall = MAST, TALL
     for i, (x, y) in enumerate(((-1.2, -1.2), (1.2, -1.2), (1.2, 1.2), (-1.2, 1.2))):
         beam(m, b + (x, y, .16), b + (x * .06, y * .06, 3.4), .22, board=i)
         cut_stone(m, 1, b + (x, y, 0), 45, .7, kind="wood")
     for d in ((1.35, 1.35), (1.35, -1.35)):
         beam(m, b + (-d[0], -d[1], .26), b + (d[0], d[1], .26), .26, board=2)
     beam(m, b, b + (0, 0, tall), .42, board=3)
-    tip, tail = b + (-1.6, 3.4, tall + 1.0), b + (.85, -1.8, tall - .5)
-    beam(m, tail, tip, .32, board=1)
-    beam(m, b + (0, 0, tall - 2.2), b + (-.75, 1.6, tall + .3), .2, board=4, ends=False)
-    along = tip - tail
     for z in (3.4, 5.4, 7.6):
         iron(m, b + (0, 0, z), (0, 0, 1), .47, .2)
+
+
+def crane_jib(m):
+    """What swings on the mast."""
+    beam(m, TAIL, TIP, .32, board=1)
+    beam(m, MAST + (0, 0, TALL - 2.2), MAST + (-.75, 1.6, TALL + .3), .2, board=4, ends=False)
     for f in (.1, .45, .93):
-        iron(m, tail + along * f, along, .37, .16)
-    # The wheel, turning on Y: men walk inside it.
-    w, r, n = b + (1.75, .1, 1.72), 1.5, 12
+        iron(m, TAIL + (TIP - TAIL) * f, TIP - TAIL, .37, .16)
+    beam(m, TIP, MAST + (0, 0, TALL + .25), .05, ch="rope", ends=False)
+
+
+def crane_wheel(m):
+    """The wheel, turning on Y: men walk inside it."""
+    w, r, n = WHEEL, 1.5, 12
     at = lambda a, q, y: w + np.array((q * math.cos(a), y, q * math.sin(a)))
     for i in range(n):
         a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
@@ -840,18 +863,26 @@ def crane(m, load):
         if i % 2 == 0:
             for y in (-.5, .5):
                 beam(m, w + (0, y, 0), at(a0, r, y), .09, up=(0, 1, 0), board=i, ends=False)
+
+
+def crane_axle(m):
+    w = WHEEL
     beam(m, w - (0, .95, 0), w + (0, .95, 0), .2, board=2)
     for y in (-.8, .8):
         for x in (-.7, .7):
             beam(m, (w[0] + x, w[1] + y, 0), w + (0, y, 0), .16, board=3)
-    hook = np.array((tip[0], tip[1], load + 1.35))
-    beam(m, hook, tip - (0, 0, .1), .055, ch="rope", ends=False)
-    beam(m, tip, b + (0, 0, tall + .25), .05, ch="rope", ends=False)
-    beam(m, b + (0, 0, tall + .25), w + (0, 0, .1), .05, ch="rope", ends=False)
-    c = np.array((tip[0], tip[1], load))
+    beam(m, MAST + (0, 0, TALL + .25), w + (0, 0, .1), .05, ch="rope", ends=False)
+
+
+def crane_rope(m, load):
+    beam(m, (TIP[0], TIP[1], load + 1.35), TIP - (0, 0, .1), .055, ch="rope", ends=False)
+
+
+def crane_load(m, load):
+    c = np.array((TIP[0], TIP[1], load))
+    hook = c + (0, 0, 1.35)
     for x, y in ((-.36, -.28), (.36, -.28), (.36, .28), (-.36, .28)):
         beam(m, c + (x, y, .5), hook, .035, ch="rope", ends=False)
-    cut_stone(m, 1, c, 0, 1.5, 1.02, "wood")
 
 
 def pallet(m, x, y, w, d, z=0.0):
@@ -941,14 +972,22 @@ def steps(hs, cut, n, seed, limit=99.0):
     return np.minimum(hs[np.clip(k + out, 1, len(hs) - 1)], limit)
 
 
-def ring_stage(m, stage):
+def ring_columns():
+    """The ring wall stops inside the gatehouses."""
     a = ring_angles()
     a = a[(a > math.radians(21.2)) & (a < math.radians(338.8))]
-    a = np.concatenate([[math.radians(21.2)], a, [math.radians(338.8)]])
+    return np.concatenate([[math.radians(21.2)], a, [math.radians(338.8)]])
+
+
+def ring_tops(stage):
+    n = len(ring_columns()) - 1
     if stage == 1:
-        tops = np.where((np.arange(len(a) - 1) // 5) % 3 == 1, .36, .73)
-    else:
-        tops = steps(beds("ring wall out"), 1.27, len(a) - 1, SEED["ring"])
+        return np.where((np.arange(n) // 5) % 3 == 1, .36, .73)
+    return steps(beds("ring wall out"), 1.27, n, SEED["ring"])
+
+
+def ring_stage(m, stage):
+    a, tops = ring_columns(), ring_tops(stage)
     cuts = lambda top: [(d, h) for d, h in FACE if h < top - .01] + [(float(np.interp(top, [h for _, h in FACE], [d for d, _ in FACE])), top)]
     for j, top in enumerate(tops):
         for sign, name in ((1, "ring out"), (-1, "ring in")):
@@ -976,21 +1015,27 @@ def ring_stage(m, stage):
                 m.sheet("ring out 0", P, way, [[3, 4.3]], [[.9], [.9 + top - low]], kind="wall")
 
 
+def shell_tops(name, stage):
+    """Height of each column of a wall in a stage."""
+    w = walls()[name]
+    tops = steps(beds(name), CUT[stage][name], len(w.base) - 1, SEED[name] * 10 + stage)
+    if w.door:
+        c, low, half, spring, top = w.door
+        if CUT[stage][name] > top + .1:
+            tops[-1] = tops[[0, -2]].min()  # The arch is closed: the wall goes on over it.
+            tops[[0, -2]] = tops[-1]
+        else:
+            near = beds(name)[np.argmin(np.abs(beds(name) - min(spring, CUT[stage][name])))]
+            tops[[0, 1, -3, -2]] = np.minimum(tops[[0, 1, -3, -2]], near)
+            tops[-1] = low if low > .15 else 0
+    return tops
+
+
 def shells(m, stage):
     for name, w in walls().items():
         if name == "drum":
             continue
-        n = len(w.base) - 1
-        tops = steps(beds(name), CUT[stage][name], n, SEED[name] * 10 + stage)
-        if w.door:
-            c, low, half, spring, top = w.door
-            if CUT[stage][name] > top + .1:
-                tops[-1] = tops[[0, -2]].min()  # The arch is closed: the wall goes on over it.
-                tops[[0, -2]] = tops[-1]
-            else:
-                near = beds(name)[np.argmin(np.abs(beds(name) - min(spring, CUT[stage][name])))]
-                tops[[0, 1, -3, -2]] = np.minimum(tops[[0, 1, -3, -2]], near)
-                tops[-1] = low if low > .15 else 0
+        tops = shell_tops(name, stage)
         P = w.ring(.5)[0]
         mid = (P[:-1] + P[1:]) / 2
         drop = None
@@ -1005,67 +1050,87 @@ def frame(m, x, y, w, h, t=.2):
     beam(m, (x - w * .62, y, h + t / 2), (x + w * .62, y, h + t / 2), t, board=2)
 
 
-def stage(k):
-    pack()
-    m = Mesh()
-    ground(m)
+def floors(m):
+    """Trodden earth inside the unfinished walls."""
     a = np.linspace(0, 2 * np.pi, 21)
     for i, b in enumerate((*high.YARD, *GATES)):
         r = np.array((float(b.r(.3)) - THICK[b.name] * .6, .01))[:, None]
         P = np.stack([b.x + r * np.sin(a), b.y - r * np.cos(a), .03 + .002 * i + 0 * r * a], -1)
         m.sheet("floor", P, (0, 0, 1), 3 + r * np.sin(a) * .58, 3 - r * np.cos(a) * .58, kind="ground")
+
+
+def footing(m):
+    """Timber and lines of the foundation."""
+    frame(m, 0, -4.42, 1.45, 2.3)
+    for s in (-1, 1):  # Low trestles by the keep.
+        c = np.array((s * 3.3, -3.75, 0))
+        for e in (-1, 1):
+            for d in (-.25, .25):
+                beam(m, c + (e, d, 0), c + (e * .95, d * .4, .72), .1, board=1)
+        for d in (-.17, .17):
+            beam(m, c + (-1.35, d, .77), c + (1.35, d, .77), .31, .09, board=2 + int(d > 0))
+    for i, (p, q) in enumerate((((-1.3, -13.2), (-1.3, -8.4)), ((1.3, -13.2), (1.3, -8.4)))):  # String lines of the gate.
+        for e in (p, q):
+            beam(m, (*e, 0), (*e, .6), .08, board=i)
+        beam(m, (*p, .5), (*q, .5), .03, ch="rope", ends=False)
+
+
+def scaffolds(m, levels=(1.45, 2.85), top=4.05, low=0.0):
+    polar = lambda c, r, d: (c[0] + r * math.cos(math.radians(d)), c[1] + r * math.sin(math.radians(d)))
+
+    def run(parts):
+        outer, inner = [], [[] for _ in levels]
+        for b, r, arc in parts:
+            for d in arc:
+                outer.append(polar((b.x, b.y), r, d))
+                for i, z in enumerate(levels):
+                    inner[i].append(polar((b.x, b.y), max(float(b.r(z)) + .1, r - 1.15), d))
+        scaffold(m, outer, inner, levels, top, low)
+    run([(EAST, 2.95, (-46, -14, 18, 50)), (KEEP, 6.0, (52, 71, 90, 109, 128)), (WEST, 2.95, (130, 162, 194, 226))])
+    run([(KEEP, 5.95, (229, 240, 251))])
+    run([(KEEP, 5.95, (289, 300, 311))])
+
+
+def ladders(m):
+    ladder(m, (-3.15, -4.75, 0), (-3.0, -3.15, 3.55))
+    ladder(m, (3.15, -4.75, 0), (3.0, -3.15, 3.55))
+
+
+def gate_centring(m):
+    for s in (-1, 1):
+        beam(m, (s * 1.12, -11.9, 0), (s * 1.12, -11.9, 1.5), .22, board=1)
+        iron(m, (s * 1.12, -11.9, .5), (0, 0, 1), .26, .12)
+    f = np.linspace(0, math.pi, 9)
+    for i, (a, b) in enumerate(zip(f, f[1:])):
+        beam(m, (1.12 * math.cos(a), -11.9, 1.5 + 1.12 * math.sin(a)), (1.12 * math.cos(b), -11.9, 1.5 + 1.12 * math.sin(b)), .24, .2, up=(0, 1, 0), board=i, ends=False)
+    beam(m, (-1.12, -11.9, 1.5), (1.12, -11.9, 1.5), .14, board=3, ends=False)
+    iron(m, (0, -11.9, 2.62), (1, 0, 0), .3, .16)
+
+
+def door_centring(m):
+    """Forge and quarters wait for their arches on timber centring."""
+    for b, (c, low, half, spring, top) in ((FORGE, HOLES["forge"][0]), (HOME, HOLES["quarters"][0])):
+        p = b.at(c, spring, -.12)
+        s = np.array((math.cos(math.radians(c)), math.sin(math.radians(c)), 0))
+        for e in (-1, 1):
+            beam(m, p + s * e * (half - .08) - (0, 0, spring - low), p + s * e * (half - .08), .12, board=2)
+        g = np.linspace(0, math.pi, 6)
+        at = lambda t: p + s * (half - .06) * math.cos(t) + (0, 0, (top - spring - .04) * math.sin(t))
+        for i, (a, d) in enumerate(zip(g, g[1:])):
+            beam(m, at(a), at(d), .14, .3, up=np.cross(s, (0, 0, 1)), board=i, ends=False)
+
+
+def stage(k):
+    pack()
+    m = Mesh()
+    ground(m)
+    floors(m)
     ring_stage(m, k)
     shells(m, k)
     crane(m, 2.2 if k == 1 else 4.75)
     stock(m, k)
-    if k == 1:
-        frame(m, 0, -4.42, 1.45, 2.3)
-        for s in (-1, 1):  # Low trestles by the keep.
-            c = np.array((s * 3.3, -3.75, 0))
-            for e in (-1, 1):
-                for d in (-.25, .25):
-                    beam(m, c + (e, d, 0), c + (e * .95, d * .4, .72), .1, board=1)
-            for d in (-.17, .17):
-                beam(m, c + (-1.35, d, .77), c + (1.35, d, .77), .31, .09, board=2 + int(d > 0))
-        for i, (p, q) in enumerate((((-1.3, -13.2), (-1.3, -8.4)), ((1.3, -13.2), (1.3, -8.4)))):  # String lines of the gate.
-            for e in (p, q):
-                beam(m, (*e, 0), (*e, .6), .08, board=i)
-            beam(m, (*p, .5), (*q, .5), .03, ch="rope", ends=False)
-    else:
-        doors_stage(m)
-        polar = lambda c, r, d: (c[0] + r * math.cos(math.radians(d)), c[1] + r * math.sin(math.radians(d)))
-        levels = (1.45, 2.85)
-        def run(parts, top):
-            outer, inner = [], [[] for _ in levels]
-            for b, r, arc in parts:
-                for d in arc:
-                    outer.append(polar((b.x, b.y), r, d))
-                    for i, z in enumerate(levels):
-                        inner[i].append(polar((b.x, b.y), max(float(b.r(z)) + .1, r - 1.15), d))
-            scaffold(m, outer, inner, levels, top)
-        run([(EAST, 2.95, (-46, -14, 18, 50)), (KEEP, 6.0, (52, 71, 90, 109, 128)), (WEST, 2.95, (130, 162, 194, 226))], 4.05)
-        run([(KEEP, 5.95, (229, 240, 251))], 4.05)
-        run([(KEEP, 5.95, (289, 300, 311))], 4.05)
-        ladder(m, (-3.15, -4.75, 0), (-3.0, -3.15, 3.55))
-        ladder(m, (3.15, -4.75, 0), (3.0, -3.15, 3.55))
-        for s in (-1, 1):  # Centring of the gate arch.
-            beam(m, (s * 1.12, -11.9, 0), (s * 1.12, -11.9, 1.5), .22, board=1)
-            iron(m, (s * 1.12, -11.9, .5), (0, 0, 1), .26, .12)
-        f = np.linspace(0, math.pi, 9)
-        for i, (a, b) in enumerate(zip(f, f[1:])):
-            beam(m, (1.12 * math.cos(a), -11.9, 1.5 + 1.12 * math.sin(a)), (1.12 * math.cos(b), -11.9, 1.5 + 1.12 * math.sin(b)), .24, .2, up=(0, 1, 0), board=i, ends=False)
-        beam(m, (-1.12, -11.9, 1.5), (1.12, -11.9, 1.5), .14, board=3, ends=False)
-        iron(m, (0, -11.9, 2.62), (1, 0, 0), .3, .16)
-        # Forge and quarters wait for their arches on timber centring.
-        for b, (c, low, half, spring, top) in ((FORGE, HOLES["forge"][0]), (HOME, HOLES["quarters"][0])):
-            p = b.at(c, spring, -.12)
-            s = np.array((math.cos(math.radians(c)), math.sin(math.radians(c)), 0))
-            for e in (-1, 1):
-                beam(m, p + s * e * (half - .08) - (0, 0, spring - low), p + s * e * (half - .08), .12, board=2)
-            g = np.linspace(0, math.pi, 6)
-            at = lambda t: p + s * (half - .06) * math.cos(t) + (0, 0, (top - spring - .04) * math.sin(t))
-            for i, (a, d) in enumerate(zip(g, g[1:])):
-                beam(m, at(a), at(d), .14, .3, up=np.cross(s, (0, 0, 1)), board=i, ends=False)
+    for part in (footing,) if k == 1 else (doors_stage, scaffolds, ladders, gate_centring, door_centring):
+        part(m)
     return m
 
 
