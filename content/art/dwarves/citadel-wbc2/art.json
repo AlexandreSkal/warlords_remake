@@ -147,8 +147,8 @@
       "title": "Moderna: Taipa e Vigas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -196,8 +196,8 @@
       "title": "Fiel: Barro e Anel Azul"
     },
     "concept/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -245,8 +245,8 @@
       "title": "Nível 2: Quatro Torres"
     },
     "concept/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -294,8 +294,8 @@
       "title": "Nível 3: Alas Altas"
     },
     "concept/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -343,8 +343,8 @@
       "title": "Nível 4: Cúpulas Abertas"
     },
     "concept/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -437,6 +437,11 @@
       "done": "2026-12-25T16:26:38.086Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T17:58:04.351Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
