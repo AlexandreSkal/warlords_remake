@@ -56,6 +56,8 @@ match in place of the plain shapes, takes the colour of its owner, and when raze
   engines of one checkout cannot write the same cache file (`CachedAssetRegistry`) at once; run after each other they pass.
 - `unreal/scripts/blender/export_mine.py` makes the same table before and after the merge with the other mines.
 
+- Imported and tested (`Warlords.Game`, 153 tests) in the primary checkout too.
+
 Not done: no independent critic ran. No dust when it falls.
 
 ## Review
