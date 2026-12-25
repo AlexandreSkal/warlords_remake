@@ -144,6 +144,56 @@
         }
       ],
       "title": "Moderna: Degraus e Cunhas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T12:23:07.067Z",
+          "author": "claude",
+          "note": "Final concept from VA01: broken rock instead of thatch, natural boulders with slabs, angular skirt of different sizes, slabs in the cart. Modelled in Blender in the size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2560546,
+              "sha256": "588942a576dc7460acc4b994f67af5ef5b571791d4df103ba95f0a2d550867ea"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3896189,
+              "sha256": "da67dcd2c820345ec98bcffc931f9f16581fe6dab8d7b2eb6cec7b32ae585095"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/character.py (render_character.sh)",
+            "references": [
+              "concept/option-a v001",
+              "scale guide, art/concepts/common/quarry/scale",
+              "WBC2 Quarry level 1 (BRS0), portrait and game picture, enlarged",
+              "crystal-mine character v001 (wood, cart, meadow)",
+              "dwarf-infantry animated model"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 20 parts of the WBC2 list and of VA01 are there, and the faults of VA01 are corrected; size as in the scale guide. The peak of the large boulder is softer than in VA01. It is a render of a solid, not a drawn picture, because the image tools were at their limit."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Colina Cortada"
     }
   },
   "steps": {

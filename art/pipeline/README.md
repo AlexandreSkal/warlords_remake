@@ -336,7 +336,8 @@ notes. Put them in the version's notes.
 5. Rig on the shared body skeleton (one skeleton per body type so
    animations are shared). Humanoids: `skeletons/humanoid.json`, built by
    `tools/humanoid_rig.py`, which also copies old clips to it (T168). A machine has its own bones, `root`, `body` and
-   `wheel_*` first (T314, `art/models/dwarves/ballista/rig/`). Gear as separate objects parented to bones.
+   `wheel_*` first (T314, `art/models/dwarves/ballista/rig/`). A bird has the bones of
+   `art/models/dwarves/aaeg/rig/bird.py` (T351). Gear as separate objects parented to bones.
    A weapon that slides in the hands or flies off gets one extra bone, `weapon_r` under `hand_r`,
    origin at the grip, +Y to its head (T218, T219; example `art/models/dwarves/dwarf-lord/rig/free_axe.py`).
    Not tested in Unreal yet.

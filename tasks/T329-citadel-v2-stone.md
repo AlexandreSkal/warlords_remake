@@ -1,7 +1,7 @@
 ---
 id: T329
 title: Citadel VA07, the look of VA02 with real stone at the foot of the walls
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T329-citadel-v2-stone
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body v007 (VA07) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
