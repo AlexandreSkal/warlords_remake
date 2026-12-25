@@ -1836,6 +1836,72 @@
         }
       ],
       "title": "Construção"
+    },
+    "animation/level-2-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:23:19.875Z",
+          "author": "claude",
+          "note": "From level 1 to level 2, 28 s, in the game camera (T413): the iron rings go, four corner towers and one behind rise, then domes and bridges. The Citadel itself stands. Second film: the upgrade is cancelled and runs all the way back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 8460207,
+              "sha256": "9176059940e0305f98630b7f67fa7cebe2eb5405fafb453a21cbd3c78d0de4f8"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4179333,
+              "sha256": "4a9a2b88378bd0d53c8aa8b4275be51026ec6de7a393a9fc8480b7e9818888b6"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 30724242,
+              "sha256": "36e7065ef535d4c376fdfe42a2ca3978d3b983d414ede6dd96112071437b10f7"
+            },
+            {
+              "name": "citadel-level-2-upgrade.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14781616,
+              "sha256": "c1e86618a901b149de11d67ddd1d2cb8a9776f9e768279f2a254ea4be6915a1b"
+            },
+            {
+              "name": "citadel-level-2-upgrade.json",
+              "kind": "file",
+              "store": "media",
+              "size": 44814,
+              "sha256": "20d93cf37a32b9607404a984d61f0e62435380d22591eb50f1ab6fd2b67b851f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "upgrades.py",
+            "settings": "art/models/dwarves/citadel-wbc2/run_going_up.sh, level 2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved level 1 at the start and level 2 at the end, no jumps. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/level-2-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Melhoria para o nível 2"
     }
   },
   "steps": {
