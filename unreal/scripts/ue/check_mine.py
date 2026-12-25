@@ -1,25 +1,28 @@
-"""In a window-less -game run of a match (T381): a mine of level 1 beside the first start, in the game camera.
+"""In a window-less -game run of a match (T381): a mine beside the first start, in the game camera.
   LOOK_CHECK=check_mine.py LOOK_MAP="/Game/Warlords/Maps/L_Match?Computers=3?Hero=none?Fog=none" LOOK_PART=... scripts/capture_look.sh <out-dir> "" <frames>
   LOOK_PART=looks   nobody's, blue, red, the largest one of its kind on the map, and dry, from near and as a match is played
   LOOK_PART=stages  one picture for each number of BUILD_AT (progress), from the ruin on
   LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
   LOOK_PART=walk    Dwarves are sent through it and must go round
-Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told: gold, crystal, stone."""
+Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told: gold, crystal, stone. MINE_LEVEL is 1 unless told: 2 or 3."""
 import math
 import os
 
 import unreal
 
 OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "looks").split()
+PART.sort(key=lambda part: part == "looks")  # last: it leaves the mine dry, and a dry one that is razed is gone for good
 KIND = os.environ.get("MINE_KIND", "metal")
-MODEL = dict(gold="GoldMine", metal="OreMine", crystal="CrystalMine", stone="Quarry")[KIND]
+LEVEL = int(os.environ.get("MINE_LEVEL", "1"))
+MODEL = dict(gold="GoldMine", metal="OreMine", crystal="CrystalMine", stone="Quarry")[KIND] + (str(LEVEL) if LEVEL > 1 else "")
+PLOT = 5 if LEVEL == 1 else 6  # m from the middle to the edge: "Cells across" in content/mechanics/mine.json
 FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
 RIGHT, UP = (float(x) for x in os.environ.get("MINE_AT", "-52 -30").split())
-NEAR, FAR = 3300 if KIND == "crystal" else 2500, 4600  # cm across the view
+NEAR, FAR = 3300 if KIND == "crystal" else 2500 if LEVEL == 1 else 2900, 4600  # cm across the view
 LIFT = 3.8 if KIND == "crystal" else 1  # m up the view: its stone is tall
-PROP = {"metal": (-455, -209), "crystal": (485, -20)}.get(KIND)  # what stands out of the round plot (cm of Unreal): walked round too
+PROP = {"metal": (-455, -209), "crystal": (485, -20)}.get(KIND) if LEVEL == 1 else None  # what stands out of the round plot (cm of Unreal): walked round too
 s = {"n": 0}
 
 
@@ -78,7 +81,7 @@ def start():
     a = math.radians(135)
     x, y = big.x / 100, big.y / 100
     s["largest"] = -x * math.sin(a) + y * math.cos(a) - RIGHT, x * math.cos(a) + y * math.sin(a) - UP
-    command(f"warlords.Mine {KIND} 1 0 {at.x:.0f} {at.y:.0f}")
+    command(f"warlords.Mine {KIND} {LEVEL} 0 {at.x:.0f} {at.y:.0f}")
     s["mine"] = min(in_play(unreal.WarMineSite), key=lambda m: flat(m.get_actor_location(), at))
     if flat(s["mine"].get_actor_location(), at) > 1 or s["mine"].get_actor_location().z > 300:
         raise RuntimeError(f"no mine on the ground there: {s['mine'].get_actor_location()}")
@@ -166,7 +169,7 @@ def walk(n):
         return False
     for kind, unit, goal, near, near_prop in s["units"]:
         left = flat(unit.get_actor_location(), goal)
-        print(f"LOOK {'ok  ' if left < 2 and near > 4.8 and (near_prop > 1 or not PROP) else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_prop:.1f} from what stands out")
+        print(f"LOOK {'ok  ' if left < 2 and near > PLOT - .2 and (near_prop > 1 or not PROP) else 'FAIL'} {kind} ends {left:.1f} m from the goal; {near:.1f} m from the middle at the nearest, {near_prop:.1f} from what stands out")
     return True
 
 
