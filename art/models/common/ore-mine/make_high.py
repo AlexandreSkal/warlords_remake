@@ -1,7 +1,7 @@
 """High detail Ore Mine: the solid of its approved views with its materials baked (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <pyramid|works|front> [pixels]
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> join
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <pyramid|works|front> [pixels] [level-3]
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> join [level-3]
 
 One process for each part, each with its own picture set, so they can run together; `join` writes ore-mine-high.glb.
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with.
@@ -15,20 +15,22 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 OUT, PART, *rest = sys.argv[sys.argv.index("--") + 1:]
-SIZE = int(rest[0]) if rest else 4096
-PARTS = {"works": ("vat", "upper", "lower", "bars", "roller", "line", "tub-", "metal", "rocks"),
-         "front": ("cart", "ore", "keg", "rail", "sleeper", "jamb", "stone", "tube", "buttress")}
+LEVEL = 3 if "level-3" in rest else 1
+SIZE = next((int(a) for a in rest if a.isdigit()), 4096)
+NAME = "ore-mine-level-3-high" if LEVEL > 1 else "ore-mine-high"
+PARTS = {"works": ("vat", "upper", "lower", "bars", "roller", "line", "tub-", "metal", "rocks", "hood", "prop", "chimney"),
+         "front": ("cart", "ore", "keg", "rail", "sleeper", "jamb", "stone", "tube", "buttress", "tongue", "bench")}
 Path(OUT).mkdir(parents=True, exist_ok=True)
 if PART == "join":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for p in ("pyramid", "works", "front"):
         bpy.ops.import_scene.gltf(filepath=f"{OUT}/high-{p}.glb")
-    bpy.ops.export_scene.gltf(filepath=f"{OUT}/ore-mine-high.glb", export_format="GLB", export_image_format="JPEG", export_image_quality=88)
+    bpy.ops.export_scene.gltf(filepath=f"{OUT}/{NAME}.glb", export_format="GLB", export_image_format="JPEG", export_image_quality=88)
     print("TRIANGLES", sum(len(q.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for q in o.data.polygons))
     raise SystemExit
 import pieces as P  # noqa: E402
 
-_, mine = P.run(3, neutral=False)
+_, mine = P.run(3, neutral=False, level=LEVEL)
 part = lambda p: next((k for k, v in PARTS.items() if p.group.startswith(v)), "pyramid")
 here = []
 for p in mine:

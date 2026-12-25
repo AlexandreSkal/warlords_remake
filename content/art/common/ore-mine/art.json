@@ -1187,6 +1187,236 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:37:51.077Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 436,502 triangles, source of the detail, not the game model. Not made in Tripo. The flames of the concept are left out: in the game they are an effect",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723589,
+              "sha256": "519f2fd34f36e1ec428dff36bd40b41590353f170ba7297fa40786d075505d2a"
+            },
+            {
+              "name": "level-3-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3386806,
+              "sha256": "45dd36f1af8529fadbf98bd5445c1ae901776f82bdbec484f2d88fdf48ac70a5"
+            },
+            {
+              "name": "ore-mine-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 45651428,
+              "sha256": "73555a03d44bf852b893065980340962932f7197dbacf63546e32197697e0a05"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/ore-mine/make_high.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo detalhado"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:38:00.388Z",
+          "author": "claude",
+          "note": "14,194 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rims of the three carts) is a material of its own; the embers in the chimney and the metal in both tubs glow. The flames in the battle picture are those of the concept, an effect of the game and no part of the model. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2834060,
+              "sha256": "0b5e5f67a7fb0c434677dead8258409450a833ed62b89a61d3726fd38e303a48"
+            },
+            {
+              "name": "level-3-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2285881,
+              "sha256": "4bd38a7b4fc18d44b45abfae4d5b11f42ac7d053528911e7d18733d90a89ccb8"
+            },
+            {
+              "name": "level-3-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702432,
+              "sha256": "9ffb356fe6fe5a22813709f5b95fb752272e7c1bf9155d186e508a73a4f53b45"
+            },
+            {
+              "name": "level-3-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3247792,
+              "sha256": "bd1456db999290fab542c5b862113cfe1b299517062003c0b051f84fd8e9691c"
+            },
+            {
+              "name": "ore-mine-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13573984,
+              "sha256": "85d1fa8f2dce343cbe1d1da220d2fbefb9684f8f4f715d914800afd144457ea2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo leve"
+    },
+    "model/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:46.092Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 14,907 triangles, same picture set, standing walls in the same place; the smallest crumbs are left out. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2841826,
+              "sha256": "13799af1075438c9cc74449466b5e28b2a739cd6de8fb685bb4cd40a0eaa18ca"
+            },
+            {
+              "name": "level-3-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1442847,
+              "sha256": "329f571bb8e694a24276a952c0e2c69faa9ba09517c9b4f9f6c5432e2321752b"
+            },
+            {
+              "name": "level-3-stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3508497,
+              "sha256": "5ef76600e381fe9a4688435a95a89c259acb70b43fbd2a550be762921ae080e4"
+            },
+            {
+              "name": "ore-mine-level-3-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13631788,
+              "sha256": "6fdb54f63f640e2cfbd534e5a9d46472854d66adf848c254569654e59c8df2da"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "model/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:42:49.554Z",
+          "author": "claude",
+          "note": "The pieces of the light model, half of them back as in the approved stage: 11,119 triangles, same picture set, walls in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2808333,
+              "sha256": "74ffabeb7c8b12e7d654c4d4df9f23542c20606172a55ffdc880de3c6c6949db"
+            },
+            {
+              "name": "level-3-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1429261,
+              "sha256": "5c522478b58f83c47b787234a8f1e38504b3b727919d824a32a768c4879eed77"
+            },
+            {
+              "name": "level-3-stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3231962,
+              "sha256": "4859e0eed52674e8c9dbab48ebff241a32af6450d09bf17fa35428634124239f"
+            },
+            {
+              "name": "ore-mine-level-3-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13043436,
+              "sha256": "8ace51455c1a4b5546ae03b6cac41c0574822b7dc0235d59d6fdeb6788ac0d4b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
     }
   },
   "steps": {
