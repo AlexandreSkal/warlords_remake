@@ -14,9 +14,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import high_shape
 
-PICS, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
 BRIGHT = 1.3  # Tones go up to this; the pictures are that much brighter, since a stored tone ends at 1.
-bpy.ops.wm.read_factory_settings(use_empty=True)
+PICS = None  # Set by who calls.
 
 
 def material(name):
@@ -61,7 +60,7 @@ def material(name):
     return m
 
 
-for name, d in high_shape.build().items():
+def to_object(name, d):
     co, no, uv, tone = (np.concatenate(d[k]).astype(np.float32) for k in ("co", "no", "uv", "tone"))
     quads = np.concatenate(d["quad"]).astype(np.int32)
     me = bpy.data.meshes.new(name)
@@ -79,12 +78,20 @@ for name, d in high_shape.build().items():
     me.uv_layers.new(name="UVMap").uv.foreach_set("vector", uv[loops].ravel())
     c = me.color_attributes.new("Tone", "BYTE_COLOR", "POINT")
     c.data.foreach_set("color", np.concatenate([np.clip(tone / BRIGHT, 0, 1), np.ones((len(co), 1), np.float32)], 1).astype(np.float32).ravel())
-    me.materials.append(material(name))
+    me.materials.append(material(name.split("-")[0]))
     if me.validate():
         raise SystemExit(name + ": bad faces")
     me.normals_split_custom_set_from_vertices(no)
     o = bpy.data.objects.new("citadel-" + name, me)
     bpy.context.collection.objects.link(o)
-bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_image_format="AUTO", export_tangents=False, export_apply=False,
-                          export_vertex_color="MATERIAL", export_yup=True)
-print("SIZE", os.path.getsize(OUT) >> 20, "MB")
+    return o
+
+
+if __name__ == "__main__":
+    PICS, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for name, d in high_shape.build().items():
+        to_object(name, d)
+    bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_image_format="AUTO", export_tangents=False, export_apply=False,
+                              export_vertex_color="MATERIAL", export_yup=True)
+    print("SIZE", os.path.getsize(OUT) >> 20, "MB")
