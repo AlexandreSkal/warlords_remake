@@ -1,7 +1,7 @@
 ---
 id: T298
 title: Daemon T-pose, wing, whip and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T298-daemon-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at views/body, views/wing and views/whip (VA01) in the Hub; start the 3D or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ each. Steps `gear` and `views`.
 - [x] `concept/body`, `concept/wing` and `concept/whip`, 2048 px, strict front.
 - [x] Four sides of each in `views/`, one height per item.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; then mark `gear` and `views`.
 
 ## Implementer report
 

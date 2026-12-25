@@ -716,6 +716,263 @@
         }
       ],
       "title": "Whip, four sides"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:20:01.646Z",
+          "author": "claude",
+          "note": "Daemon in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2671893,
+              "sha256": "f62a7acb29847bd6e17815d67660910c9948c9d1fb000149c302eefda16d5c04"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1557184,
+              "sha256": "f4d698ed00f52c477f52e6ac33171c27137eb0409bcaa9f76279688e62bbee20"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31118424,
+              "sha256": "f594da961271a0311a57542d1fe7dac1b79fe79986e1948be5ececa4604a3a1f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aabd-2278-7474-b070-c9ccef56f011",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "997k triangles; matches the four views: face, teeth, scar, gold mask, belt, cloth, claws, the one spur"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body"
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:20:02.058Z",
+          "author": "claude",
+          "note": "Left wing in high detail; the right one is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3227046,
+              "sha256": "090b32d462054fa0d40337c77b25eebd32827d5951f3c9d120a4858a88447cb1"
+            },
+            {
+              "name": "wing-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1724352,
+              "sha256": "10538298eeba2847c6b5092f99843c1530dbdf025bbb750f1ea319b0b262fcad"
+            },
+            {
+              "name": "wing-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32071516,
+              "sha256": "71f6312952c4bb4c5d15fdc18c5541d3b2cf87c4b9aa1d103d931b944331a086"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aabd-2f0e-7bac-944b-7c65381b7840",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "991k triangles; bones, claws and paint right on both sides. Colours a little darker than the views, corrected in the light model"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing"
+    },
+    "model/whip": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:20:02.474Z",
+          "author": "claude",
+          "note": "Whip in high detail, kept only for the record",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "whip-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1599826,
+              "sha256": "cb3fac332474a81b9ca982a60168d95780aabfbb4d4a77ed0b9cbb8cfc0d371c"
+            },
+            {
+              "name": "whip-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2748524,
+              "sha256": "a9aaa63c8eea04bc9a9453c4dbbf49e27c1f639ee143c80d8b27d9cca712ef2a"
+            },
+            {
+              "name": "whip-multiview-hd31.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19311080,
+              "sha256": "9a6c22db859778a01ab62aa04d93b95295e0e034960216403c7bcf3602095515"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aabd-3af4-7571-8e4a-ed10513022e9",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Twice as thick as the views, holes in the braid, lumpy. Not used: the light whip is built from the approved picture"
+          },
+          "sources": [
+            "views/whip@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Whip"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:20:02.844Z",
+          "author": "claude",
+          "note": "Light Daemon with two wings and whip, 5,996 triangles (T302); pieces still apart, the whip only hangs beside the hand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1641693,
+              "sha256": "919b22ee73da33116d2e8505ecf3fa1f4dbc18ae863d5bcdaf7c5a307f184990"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10499527,
+              "sha256": "aa86431af116c6139bea00b2e9b75fb1a05441edba6bde1a2df607c27469ea2f"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 248094,
+              "sha256": "a2b037a2e19347378236c434bc474543b27d8db9043e7ee8d0ffbfae52d43b4b"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34384248,
+              "sha256": "bde230baf693c05de3062bd8a3997488edc53d70890df684b1e61c3ca6492eb7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14481668,
+              "sha256": "1a7232710d9934ff938fb73466bab8ceceee20e2dcd73f5108c58525ef75f98a"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16921728,
+              "sha256": "88188677f19d6392b4e63652f071daa18f65c2aa5b5af36a1c80af0118dd3ba5"
+            },
+            {
+              "name": "whip-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2912084,
+              "sha256": "e5f2ed2de2707f8e14ed526c048d3f70a2734006fde365a56db55da4e533f953"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13964629,
+              "sha256": "b61412119363e2fea4ec566cba781c7ea90c99e1037699fe91c025b6c5cff830"
+            },
+            {
+              "name": "wing-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16324049,
+              "sha256": "970aa94312ba0cdf03bc84db55a7f43d0cf32f70e0336bdafd4d99e499c8bffe"
+            },
+            {
+              "name": "whip-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2852435,
+              "sha256": "715811fb23f99fc59c61d8b63de07593ba8a7061758fbfe9c3415e05fa3fef2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/daemons/daemon/light: make_light_body.py, make_light_wing.py, make_light_whip.py, make_set.py; body and wing 2048 px, whip 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body and wing without holes, same look at game size; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001",
+            "views/whip@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Light model"
     }
   },
   "steps": {
