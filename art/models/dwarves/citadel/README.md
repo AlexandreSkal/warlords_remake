@@ -109,3 +109,14 @@ In `fortress/`, from the approved high model. 25 m wide, front -Y, one material,
 - Domes, straps and stones have their relief on the picture; frames, slate rows, beams, posts and gate bars are real shapes.
 - `Tone` (vertex colour) holds the shade of the large shapes on each other; it multiplies the picture.
 - `LIGHT_SIZE=2048` bakes a quick try.
+
+## VA02 with real stone (T329)
+
+The owner prefers the Tripo model `model/body` v002 to the one built stone by stone (2026-12-25): fewer bricks, moss,
+soft colours. `fortress/stone_transfer.py <v002.glb> <out.glb> [<dir for check strips>]` fixes its smooth walls:
+
+- Each round wall is rolled out flat (`BODIES`), and the smooth part (`LINE`, `FRAMES`) is filled with pieces of the
+  good outer wall of the same model: colour, relief, roughness. Pieces join along the cheapest path between them.
+- `SCALES` makes the stones larger; `worn` in `finish` fades the joints here and there; the foot takes the big stones.
+- The points of the mesh move with the relief and the normal picture gives the rest. Same mesh, same places on the picture.
+- Pictures: `look.py <out.glb> <dir> -90` (the gate of a Tripo model is at +X).
