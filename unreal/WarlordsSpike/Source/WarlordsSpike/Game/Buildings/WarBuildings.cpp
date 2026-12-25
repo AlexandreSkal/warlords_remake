@@ -25,6 +25,8 @@ namespace
 	constexpr float Reach = 100.f;         // cm from a building at which a builder is there
 	constexpr float Sky = 5000.f;          // cm above and below a place where its ground is looked for
 	constexpr float UnitRadius = 35.f;
+	constexpr float RepeatAtOnce = 1.f;    // seconds between units made over and over in a test where all comes at once
+	constexpr int32 NoArmyLimit = 9999;
 	constexpr float Between = 130.f;       // cm between two units that came out
 
 	double Value(const TCHAR* Parameter)
@@ -296,10 +298,15 @@ FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 
 FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
 {
+	const AWarSide* Side = Match->Side(Number);
+	if (Side && Side->Has(EWarCheat::Free))
+	{
+		return FWarCost();
+	}
 	const FName Merchant(TEXT("merchant"));
 	const FWarTable* Table = FWarCatalog::Get().Table(Merchant, TEXT("cost"));
 	const UWarUnit* Hero = Match->Hero(Number);
-	const int32 Fixed = FWarComputerLevel::Of(Match->Side(Number)).Merchant;
+	const int32 Fixed = FWarComputerLevel::Of(Side).Merchant;
 	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
 	FWarCost Made;
 	for (int32 Index = 0; Index < War::Resources; ++Index)
@@ -333,13 +340,14 @@ FString UWarBuildings::WhyNotBuild(int32 Number, FName Type) const
 		return TEXT("Your race does not build this");
 	}
 	const FWarBuildingLevel& First = FWarBuildingPlan::Of(Type).At(1);
-	if (BaseLevel(Number) < First.BaseLevel)
+	const bool bUnlocked = Side->Has(EWarCheat::Unlocked);
+	if (!bUnlocked && BaseLevel(Number) < First.BaseLevel)
 	{
 		return NeedsBase(First.BaseLevel);
 	}
 	for (const FName Id : Sheet->Requires)
 	{
-		if (!HasFinished(Number, Id))
+		if (!bUnlocked && !HasFinished(Number, Id))
 		{
 			return TEXT("Needs a ") + NameOf(Id);
 		}
@@ -462,7 +470,14 @@ FString UWarBuildings::Place(AWarSide& Side, const FWarCommand& Command)
 		return TEXT("Needs a unit that can build this");
 	}
 	const FString Why = WhyNotPlace(Side.Number, Command.What, Command.Place, Command.Number);
-	if (Why.IsEmpty())
+	if (Why.IsEmpty() && Side.Has(EWarCheat::Instant))
+	{
+		// It stands on the spot; the builder goes on with what he does.
+		Side.Pay(Price(Side.Number, FWarBuildingPlan::Of(Command.What).At(1).Cost));
+		SpawnBuilding(Command.What, Side.Number, Command.Place, Command.Number, true);
+		CountArmy(Side);
+	}
+	else if (Why.IsEmpty())
 	{
 		FWarOrder Order;
 		Order.Kind = EWarOrder::Build;
@@ -637,6 +652,10 @@ FString UWarBuildings::WhyNot(const UWarBuilding& Building, const FWarOffer& Off
 	{
 		return TEXT("The building belongs to nobody");
 	}
+	if (Side->Has(EWarCheat::Unlocked))
+	{
+		return FString();
+	}
 	if (Building.Level < Offer.Level)
 	{
 		return FString::Printf(TEXT("Needs a level %d %s"), Offer.Level, *NameOf(Building.Type));
@@ -664,7 +683,7 @@ FString UWarBuildings::WhyNotTrain(const UWarBuilding& Building, FName What) con
 		return Why;
 	}
 	const AWarSide& Side = *Match->Side(Building.GetSide());
-	if (Offer->Most)
+	if (Offer->Most && !Side.Has(EWarCheat::Unlocked))
 	{
 		int32 Had = Given.FindRef({Side.Number, What});
 		for (const UWarBody* Body : Match->Bodies())
@@ -718,7 +737,7 @@ FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) 
 	{
 		return Why;
 	}
-	if (Side->Known.Num() >= FWarCatalog::Get().Number(TEXT("research"), TEXT("known-most")))
+	if (!Side->Has(EWarCheat::Unlocked) && Side->Known.Num() >= FWarCatalog::Get().Number(TEXT("research"), TEXT("known-most")))
 	{
 		return TEXT("Your side knows all it can hold");
 	}
@@ -741,11 +760,16 @@ FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
 		return TEXT("In work already");
 	}
 	const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
-	return BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Price(Side->Number, Next.Cost));
+	return !Side->Has(EWarCheat::Unlocked) && BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Price(Side->Number, Next.Cost));
 }
 
 FWarCost UWarBuildings::RepairPrice(const UWarBuilding& Building, bool bFast) const
 {
+	const AWarSide* Side = Match->Side(Building.GetSide());
+	if (Side && Side->Has(EWarCheat::Free))
+	{
+		return FWarCost();
+	}
 	const FWarCatalog& Catalog = FWarCatalog::Get();
 	const FName Repairs(TEXT("repair"));
 	const FWarCost& Whole = Building.Plan().At(Building.Level).Cost;
@@ -795,7 +819,7 @@ void UWarBuildings::Add(AWarSide& Side, UWarBuilding& Building, FName What, cons
 	FWarWork& Work = Building.Queue.AddDefaulted_GetRef();
 	Work.What = What;
 	Work.Paid = Price;
-	Work.Seconds = Seconds;
+	Work.Seconds = Side.Has(EWarCheat::Instant) ? War::StepSeconds : Seconds;
 }
 
 FString UWarBuildings::Cancel(AWarSide& Side, UWarBuilding& Building, int32 Index)
@@ -904,6 +928,10 @@ void UWarBuildings::Repeat(AWarSide& Side, UWarBuilding& Building)
 		if (WhyNotTrain(Building, Offer->Id).IsEmpty())
 		{
 			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost), Offer->Seconds);
+			if (Side.Has(EWarCheat::Instant))
+			{
+				Building.Queue.Last().Seconds = RepeatAtOnce;
+			}
 			Building.NextRepeat = Index + 1;
 			CountArmy(Side);
 		}
@@ -1116,6 +1144,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));
 	Points += (Base ? Base->Plan().At(Base->Level).Army : 0) + FWarComputerLevel::Of(&Side).Army + (Command <= Bend ? Command * 0.5 : Command - Bend * 0.5);
 	Side.ArmyLimit = FMath::Min(FMath::FloorToInt32(Points * Catalog.Number(Limits, TEXT("scale"))), FMath::RoundToInt32(Catalog.Number(Limits, TEXT("most"))));
+	Side.ArmyLimit = Side.Has(EWarCheat::NoLimit) ? NoArmyLimit : Side.ArmyLimit;
 	Side.ArmyUsed = Army(Side.Number, true);
 }
 

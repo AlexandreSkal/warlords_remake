@@ -229,7 +229,7 @@ void UWarRecorder::Open(const FString& Folder, const FString& Kind)
 bool UWarRecorder::IsPlayer(int32 Number) const
 {
 	const AWarSide* Side = Match->Side(Number);
-	return Side && !Side->bComputer && KindGiven.IsEmpty();
+	return Side && !Side->bComputer && (KindGiven.IsEmpty() || KindGiven == TEXT("test"));
 }
 
 UWarRecorder::FTally& UWarRecorder::Of(const UWarBody& Body)

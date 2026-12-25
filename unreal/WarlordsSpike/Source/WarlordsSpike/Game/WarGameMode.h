@@ -61,6 +61,10 @@ private:
 	void Start(const FString& Kind);
 	/** Puts the computer sides on the map and starts the match. Level: of the computers that the options do not name one for. */
 	void Open(FName Level);
+	/** Opens the menu; what is chosen there loads its map. */
+	void AskWhatToPlay();
+	/** Some of every unit of the side's race, in rows ahead of At (T330). Returns their middle. */
+	FVector Parade(UWarMatch& Match, int32 Side, const FVector& At, int32 Each) const;
 	void FoundAt(const AWarStart& Place, bool bComputer, FName Level);
 
 	/** From this side on the computer plays. */

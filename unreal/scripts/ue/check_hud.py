@@ -279,6 +279,113 @@ expect Hero
 shot {OUT}/9-hero-again.png
 10
 """
+elif os.environ.get("HUD_MENU"):  # by play_match.sh --menu: the start menu, a test in which all comes at one click, and back
+    STEPS = f"""
+move 960 100
+60
+shot {OUT}/1-menu.png
+10
+key Two
+10
+shot {OUT}/2-build-freely.png
+10
+key Enter
+240
+on dwarven-smith
+10
+expect 'Dwarven Smith'
+key B
+10
+key C
+5
+spot
+click here
+10
+expect placing None
+shot {OUT}/3-citadel.png
+10
+key B
+10
+shot {OUT}/4-cards.png
+10
+key A
+5
+spot
+click here
+10
+key Tab
+10
+expect 'Citadel'
+key Tab
+10
+expect 'Armory'
+shot {OUT}/5-base.png
+10
+key Escape
+10
+shot {OUT}/6-pause.png
+10
+expect menu 1
+key F
+5
+key Escape
+10
+key Escape
+5
+click 952 794
+240
+expect layout 'Match' map 'Green Valley'
+click 1110 725
+5
+key M
+type My base
+5
+expect map 'Green Valley'
+shot {OUT}/7-name.png
+10
+click 1424 725
+10
+expect layout 'My base'
+shot {OUT}/8-saved.png
+10
+click 1424 725
+10
+expect layouts 7
+key Three
+10
+key Enter
+240
+shot {OUT}/9-units.png
+10
+key Escape
+10
+click 952 794
+240
+key Two
+5
+key M
+5
+expect map 'Westeros'
+key Enter
+400
+shot {OUT}/10-westeros.png
+10
+key Escape
+10
+click 952 794
+240
+key Six
+10
+expect layout '500 against 500'
+key Enter
+500
+shot {OUT}/11-battle.png
+10
+key Escape
+10
+shot {OUT}/12-battle-pause.png
+10
+"""
 elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
     STEPS = f"""
 move 960 200

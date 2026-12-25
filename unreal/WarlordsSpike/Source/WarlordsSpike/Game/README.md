@@ -60,6 +60,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `rally` | Subject, Place | where new units go |
 | `stop` | Units | forget their orders and stand |
 | `raze` | Subject | destroys an own building or mine |
+| `cheat` | What, Number | in a test: a rule of the side off (1) or on (0) |
 | `resign` | none | the side gives up and has lost |
 | `stance` | Subject, Units, What (a name of `EWarStance`) | sets the attitude |
 | `convert` | Subject | an own Citadel begins to convert what is around it |
@@ -89,6 +90,16 @@ in the window is always kept, in `~/Projects/warlords-media/matches/`; a run wit
 `-unattended` only with `-WarRecord=<folder>`. F8 marks a moment, with a picture.
 Computers against each other: `unreal/scripts/play_matches.sh 10 <name>`. Tell a new
 mechanic's news through a delegate of `UWarMatch`, then note it there.
+
+`Start/`: `UWarStartMenu` is the menu a map begins with when its address says nothing
+about what to play, and never under `-unattended` (`?Menu=1` forces it). Its layouts are in
+`content/test-layouts.json`; those the owner saves go to `Saved/TestLayouts.json`.
+A layout without a map is played on the map that is open, but never on one marked `field`. A
+layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units=5`,
+`?Computers=3` (nobody plays side 2). They set `AWarSide::Cheats` of side 1; ask
+`Side->Has(EWarCheat::Free)` where a new price, time, requirement or limit is worked out.
+`cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
+`unreal/scripts/play_match.sh --menu <folder>`.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.

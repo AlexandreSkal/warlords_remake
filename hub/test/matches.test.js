@@ -62,6 +62,14 @@ test('slow frames count only in a match by hand', () => {
   assert.deepEqual(ids(match({ samples: slow, kind: 'player' })), ['slow']);
 });
 
+test('a test with rules off is not judged as a match, but bugs count', () => {
+  const full = () => ({ stock: [1000, 1000, 1000, 1000], soldiers: 20, idle: 20, lost: 0 });
+  const test = { kind: 'test', sides: [side(1, { computer: false }), side(2, { computer: false })], samples: samples(101, full, full) };
+  assert.deepEqual(ids(match(test)), []);
+  assert.deepEqual(ids(match({ ...test, problems: [problem('stuck', { times: 4 })] })), ['stuck']);
+  assert.deepEqual(ids(match({ ...test, samples: test.samples.map(sample => ({ ...sample, frame: 45 })) })), ['slow']);
+});
+
 test('marks of the player are listed, with their picture', () => {
   const [finding] = findings(match({ kind: 'player', events: [...match().events, { t: 61, side: 1, kind: 'mark', text: 'a-1.png', at: [3, 4] }] }));
   assert.deepEqual([finding.id, finding.level, finding.t, finding.picture], ['mark', 'look', 61, 'a-1.png']);

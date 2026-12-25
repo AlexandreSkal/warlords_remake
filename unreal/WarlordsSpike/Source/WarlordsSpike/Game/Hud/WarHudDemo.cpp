@@ -8,6 +8,7 @@
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
@@ -128,8 +129,9 @@ namespace WarHudDemo
 		FString Stock;
 		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
 		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
-		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
-			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), *Now.Status());
+		const UWarStartMenu& Menu = Now.Start();
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), *Now.Status());
 	}
 
 	void Run(const TArray<FString>& Args, UWorld* World)
@@ -193,6 +195,10 @@ namespace WarHudDemo
 			FInputKeyManager::Get().GetCodesFromKey(Key, Code, Letter);
 			const FKeyEvent Event(Key, Slate.GetModifierKeys(), 0, false, Letter ? *Letter : 0, Code ? *Code : 0);
 			Word == TEXT("keydown") ? Slate.ProcessKeyDownEvent(Event) : Slate.ProcessKeyUpEvent(Event);
+		}
+		else if (Word == TEXT("type"))
+		{
+			for (const TCHAR Letter : FString::Join(MakeArrayView(Args).RightChop(1), TEXT(" "))) { Slate.ProcessKeyCharEvent(FCharacterEvent(Letter, Slate.GetModifierKeys(), 0, false)); }
 		}
 		else if (Word == TEXT("build") && Args.Num() > 3) // a finished building of side 1, "build Type X Y"
 		{

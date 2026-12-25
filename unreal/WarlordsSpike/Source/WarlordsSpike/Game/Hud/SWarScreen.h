@@ -24,6 +24,8 @@ public:
 	void Construct(const FArguments& Args);
 
 private:
+	static constexpr int32 MostLayouts = 40; // the list shows
+
 	using FWords = TFunction<FString()>;
 	using FShown = TFunction<bool()>;
 	using FColour = TFunction<FLinearColor()>;
@@ -58,6 +60,10 @@ private:
 	TSharedRef<SWidget> GroupRow();
 	TSharedRef<SWidget> StatusLine();
 	TSharedRef<SWidget> LevelChoice();
+	/** In SWarStartMenu.cpp. */
+	TSharedRef<SWidget> StartMenu();
+	/** A rule of a test, switched by Do. Index: of EWarCheat. */
+	TSharedRef<SWidget> CheatButton(int32 Index, TFunction<bool()> On, TFunction<void()> Do, float Pixels);
 	TSharedRef<SWidget> Menu();
 	TSharedRef<SWidget> HeroAtTheEnd();
 	TSharedRef<SWidget> EndOfMatch();
