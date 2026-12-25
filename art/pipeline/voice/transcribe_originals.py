@@ -9,6 +9,7 @@ hand stay; delete a line from it to hear that one again.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import librosa
@@ -16,6 +17,17 @@ from faster_whisper import WhisperModel
 
 # The kind of speech, which keeps "lad" and "aye" from becoming everyday words.
 HINT = "Short lines shouted by warriors, dwarves, elves, orcs and wizards in a fantasy game. Aye, my lord! For glory!"
+
+# What Whisper makes up for a roar or a machine: phrases of videos, or the hint itself.
+MADE_UP = re.compile(r'(thanks|thank you) for watching|to be continued|subtitle|another video|^aye, my lord!$|for glory', re.I)
+
+
+def clean(text):
+    """The text to show, or nothing for a sound without words."""
+    if MADE_UP.search(text):
+        return ''
+    text = re.sub(r'(.)\1{4,}', r'\1\1\1\1', text)  # a long roar
+    return text.capitalize() if text.isupper() else text
 
 
 def main():
@@ -39,9 +51,7 @@ def main():
         # Lines last a few seconds: a window of 10 instead of 30 takes a third of the time.
         parts = list(model.transcribe(wave, language='en', beam_size=5, initial_prompt=HINT, chunk_length=10,
                                       condition_on_previous_text=False, temperature=0)[0])
-        known[name] = ' '.join(part.text.strip() for part in parts)
-        if known[name].isupper():  # a shout
-            known[name] = known[name].capitalize()
+        known[name] = clean(' '.join(part.text.strip() for part in parts))
         print(f'{min((part.avg_logprob for part in parts), default=-9):.2f}\t{name}\t{known[name]}', flush=True)
         # Saved line by line, so it can stop and go on later.
         args.out.write_text(json.dumps(dict(sorted(known.items())), indent=1, ensure_ascii=False) + '\n')

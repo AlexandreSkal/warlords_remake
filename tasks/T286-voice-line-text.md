@@ -38,7 +38,7 @@ original audio says, out of curiosity.
 
 The ten units with a voice have their texts. Words Whisper clearly misheard were corrected by
 context, not by ear (12 lines, such as "Gouge their eyes!"); the names of the runes are a guess.
-The other units come from the same tool, about 15 seconds a line on a busy PC.
+All 1,147 lines were heard. Roars and machines, where Whisper made up a phrase, are left empty.
 
 ## Review
 
