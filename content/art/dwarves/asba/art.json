@@ -5,5 +5,73 @@
   "unit": "asba",
   "name": "Battering Ram",
   "unitId": "asba",
-  "slots": {}
+  "slots": {
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T03:21:47.676Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189010,
+              "sha256": "aea41dc14205f801cf624de319f409cd98ba11385b1fff9f2f4c3580fcd55b70"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "f56d865e099cdfa26dd86b78442964fcd6416bbd5d734c8a2f737236bc0a08dd"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "eb5a008af03d1ae5bd101cda5a73e980249852bdbb2c0e76fcd298470337dcf1"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "e4a90bdca53b0cfc05aece0459268c29e071212adefbae6dc867e9cfb8a26996"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 186626,
+              "sha256": "4d52b8183a7c74e1a19bb1c4ef6c1a5ec698b95718c29e03f5cfa07786c8cc4a"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 98542,
+              "sha256": "71e711849e2664ee1528b2111622dccea80c8dfdb0d31908d397a5360f45ff66"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    }
+  }
 }
