@@ -1165,6 +1165,56 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:44:54.813Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its colours baked: 1,700,515 triangles, source of the detail, not the game model. Not made in Tripo. In the comparison: approved concept, this model, light model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3297047,
+              "sha256": "cae6852a0f428a2111def0d38352e8e2c98934fd14f962826ff8fb2f6521db47"
+            },
+            {
+              "name": "level-3-approved-high-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2331525,
+              "sha256": "1454c22ea4f43b074b7db89586487816bcea2cb687e2ce513b91fab02982a22d"
+            },
+            {
+              "name": "quarry-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 88837980,
+              "sha256": "7f4997e47a26bd4bb08b90e87db29ecd96acef3cbbd2bccd091a05588c6aba28"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures"
+          },
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo detalhado"
     }
   },
   "steps": {
