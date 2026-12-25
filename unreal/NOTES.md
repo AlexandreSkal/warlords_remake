@@ -852,6 +852,36 @@ mode; setting only an acceleration on a sleeping unit does too.
   at the computer player first (both sides lose soldiers in defence and never
   gather a wave).
 
+## The actor of a walking unit follows a few times a second (T333)
+
+- A unit that walks by `URTSUnitMovement` keeps its true place and facing in
+  `FRTSUnitPlace`. Its actor is put there every `warlords.ActorEvery` seconds
+  (0.25; 0 = in every frame, to compare), not all units in one frame, and at
+  once when it stops, dies or is taken over by the engine.
+- **Do not read `GetActorLocation()` or `GetActorRotation()` of a unit for
+  anything that must be right in every frame.** Read `UWarBody::Place()` and
+  `Facing()` in the match, `URTSUnitMovement::Where` and `Facing` below it.
+  The picture (`URTSUnitRenderer::Move`, through `Ahead`) and the selection
+  rings already do. The capsule of a walking unit is up to 0.25 s behind:
+  nothing traces against it today (selection is done on the screen from
+  `Place()`); a trace that must hit walking units needs the true place.
+- Moving the actor from outside (`SetActorLocation`, `AddActorWorldOffset`,
+  `SetActorRotation`) still works: the unit is there at once for every reader
+  and walks on from there.
+- A unit drawn by its own meshes (`warlords.GpuUnits 0`, or a mesh without a
+  batch) has its actor moved in every frame: the renderer tells the movement
+  (`ShowsItself`).
+- Not done: a client of a network match would get the actor's place four
+  times a second; nobody plays over a network yet.
+- Measured 2026-12-25, 1,600 units, about 1,500 walking, other sessions using
+  the machine (load 16 to 42), `LOOK_MARCH="0 4000"`, two pairs of runs: game
+  thread in the march 80.3 and 43.8 ms a frame with the actor moved in every
+  frame, 33.5 and 34.4 ms with it following. `Moves` 20.3 and 11.9 ms against
+  4.6 and 4.4; `EndPhysics` 11.2 and 4.7 against 3.1 and 3.2;
+  `EndOfFrameUpdates` 6.7 and 3.8 against 1.7 and 1.6. A march now costs what
+  the same army costs standing (29 to 34 ms in those runs), so what is left is
+  not walking. `LOOK_MARCH` must stay on the map: with "0 30000" nobody walks.
+
 ## Effects (T280)
 
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout

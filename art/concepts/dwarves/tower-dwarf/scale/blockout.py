@@ -1,6 +1,9 @@
 """Scale guide of the Dwarf Tower: plain blocks seen by the game camera (T294).
 
-    blender -b --factory-startup -P blockout.py -- <dwarf.glb> <out_dir>
+    blender -b --factory-startup -P blockout.py -- <dwarf.glb> <out_dir> [modern]
+
+"modern" is option C of round 2 (T339): slate skirts behind the caps and a small
+stair turret with the door, both like the keep of the Citadel VA06.
 
 Metres, front -Y, ground at 0. Game camera: pitch 38, horizontal FOV 54, 40 m
 of ground across the middle, as in Unreal (T143). Sizes were
@@ -16,7 +19,8 @@ import sys
 import bpy
 from mathutils import Vector
 
-DWARF, OUT = sys.argv[-2:]
+DWARF, OUT, *variant = sys.argv[sys.argv.index("--") + 1:]
+MODERN = "modern" in variant
 PITCH, HFOV, GROUND, HEIGHT = 38, 54, 40.0, 1.40
 SPOTS = [(-4.6, -2.6), (-3.2, -4.4), (-0.9, -5.0), (1.5, -4.2), (4.2, -3.0), (6.4, -0.5), (-6.8, 1.0), (3.4, 4.6)]
 BRACKETS, WINDOWS = 24, 8
@@ -36,7 +40,7 @@ def material(name, color):
 
 M = {k: material(k, c) for k, c in {
     "wall": (.33, .22, .13), "bracket": (.24, .14, .08), "cap": (.5, .33, .19), "iron": (.07, .07, .08),
-    "blue": (.03, .11, .4), "frame": (.75, .27, .06), "dark": (.01, .008, .006), "ground": (.13, .15, .07)}.items()}
+    "blue": (.03, .11, .4), "frame": (.75, .27, .06), "dark": (.01, .008, .006), "ground": (.13, .15, .07), "slate": (.10, .12, .14)}.items()}
 
 
 def paint(mat):
@@ -57,11 +61,11 @@ def ring_of_brackets(z0, z1, r0, r1):
     for i in range(BRACKETS):
         a = 2 * math.pi * i / BRACKETS
         out = Vector((math.sin(a), -math.cos(a), 0))
-        for mat, z, r, h, d in (("bracket", (z0 + z1) / 2, (r0 + r1) / 2, z1 - z0, 0.30),
-                                ("cap", z1 + 0.12, r1 - 0.02, 0.28, 0.42)):
+        for mat, z, r, h, d, w in (("bracket", (z0 + z1) / 2, (r0 + r1) / 2, z1 - z0, 0.30, 0.48),
+                                ("cap", z1 + 0.10, r1 - 0.02, 0.24, 0.34, 0.34)):
             bpy.ops.mesh.primitive_cube_add(size=1, location=out * (r - 0.12) + Vector((0, 0, z)))
             o = paint(mat)
-            o.scale = (0.40, d, h)
+            o.scale = (w, d, h)
             o.rotation_euler = (lean, 0, a)
 
 
@@ -88,6 +92,15 @@ drum("wall", 7.3, 9.6, 1.84, 1.68)
 ring_of_windows(7.7, 8.7, 1.78)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.70, location=(0, 0, 9.8))
 paint("iron")
+if MODERN:
+    drum("slate", 3.30, 3.62, 2.36, 2.02)
+    drum("slate", 7.40, 7.68, 2.16, 1.82)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.95, depth=2.5, location=(0, -2.0, 1.25))
+    paint("wall")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0, location=(0, -2.0, 2.5))
+    paint("iron").scale.z = 0.85
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -2.92, 0.8))
+    paint("dark").scale = (0.8, 0.12, 1.6)
 
 bpy.ops.mesh.primitive_plane_add(size=300)
 ground = paint("ground")

@@ -8,9 +8,17 @@
   "unitId": "bwtd",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
-      "requests": [],
+      "approved": "v002",
+      "status": "approved",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-25T04:34:55.221Z",
+          "note": "Owner, 2026-12-25: gere uma torre com um concept mais proximo do v02 ou v06 da cidatel",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -49,14 +57,60 @@
             "reason": "All 13 parts of wbc2-details.md are there, with the same shape, place and colour; nothing added. Size as in the scale guide. The back is a guess: like the front."
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:34:55.359Z",
+          "author": "claude",
+          "note": "The WBC2 tower in the clay of the Citadel VA02: ochre walls with rain streaks, dark iron ball, riveted blue iron bands; the crowns are dense again as in the original",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2177004,
+              "sha256": "cf8373c93edadf8f7ff3896eddaef217dcb7593ecf97223026337b422ac6e3c7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2606708,
+              "sha256": "8c057f9eeac3db6291bc6cc190b0fff1305d80302c20b5d8a072d568245dbaf7"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex); in-game.png is a montage",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel concept/character v001 (VA02)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/round-2/option-prompt.txt + option-a.txt; in-game.png: round-2/montage.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 13 parts are there; crowns, small blocks and warm browns corrected. Faults: the two blue bands are about a fifth thinner than in WBC2, and they have rivets, taken from the Citadel VA02. in-game.png is a montage of this sheet on the battlefield of VB01, because the image tools reached their limits: size is right, light on the ground is not."
+          },
+          "code": "VA02"
         }
       ],
-      "title": "Fiel: Barro e Cobre"
+      "title": "Fiel: Barro da Citadel"
     },
     "concept/option-c": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-25T04:34:56.190Z",
+          "note": "Owner, 2026-12-25: gere uma torre com um concept mais proximo do v02 ou v06 da cidatel",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -95,14 +149,60 @@
             "reason": "All identifying details are there. Differences from the prompt: the wall came out round instead of cut in 16 faces, and the foot is a little wider than in the scale guide (check that it stays inside 6 m)."
           },
           "code": "VC01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:34:56.306Z",
+          "author": "claude",
+          "note": "An outpost of the Citadel VA06: ribbed iron dome over shooting holes, slate skirts behind the crowns, stair turret with its own dome, door and iron anvil, boulder foot",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2310754,
+              "sha256": "4af31addd901fbd2a93e22cc1e4d0a63720874bd38e88595847297a08dbd41d5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2621315,
+              "sha256": "8cf1b94edf61a67e343b1320ce862ea17793e76955f5e91ea8fbb24c1de95c4e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex); in-game.png is a montage",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel concept/character v005 (VA06)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/round-2/option-prompt.txt + option-c.txt; in-game.png: round-2/montage.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there; the front turret covers the middle of the lower band and crown. The boulders make the foot about 4.6 m wide instead of 4.2 m, still inside 6 m. in-game.png is a montage of this sheet on the battlefield of VB01, because the image tools reached their limits: size is right, light on the ground is not."
+          },
+          "code": "VC02"
         }
       ],
-      "title": "Moderna: Elmo de Guerra"
+      "title": "Moderna: Posto Avançado"
     },
     "concept/option-b": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-25T04:34:55.699Z",
+          "note": "Owner, 2026-12-25: gere uma torre com um concept mais proximo do v02 ou v06 da cidatel",
+          "from": "v001",
+          "closedBy": "v002"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -141,9 +241,97 @@
             "reason": "All identifying details are there. The first sheet had too few brackets and was corrected (20 around each crown); the game picture still shows fewer and thicker ones, to settle in the final concept."
           },
           "code": "VB01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T04:34:55.837Z",
+          "author": "claude",
+          "note": "The same tower built like the Citadel VA06: mossy granite, ribbed iron dome with a round plate, dark timber crowns with pale blocks, old copper windows, blue cloth bands clamped by iron, small arched door",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2339064,
+              "sha256": "bf3cf09097d1654f60d262bdf1e028c1e184e1825211145736e2268aebdea108"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2635539,
+              "sha256": "44b8c2c5a3a4aa1fee37cabca703960111fcfcf36702aceafa2eec1a5ad8716f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex); in-game.png is a montage",
+            "references": [
+              "WBC2 Dwarven Tower sprite (BWTD), enlarged",
+              "scale guide, art/concepts/dwarves/tower-dwarf/scale",
+              "citadel concept/character v005 (VA06)",
+              "dwarf-infantry character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/tower-dwarf/round-2/option-prompt.txt + option-b.txt; in-game.png: round-2/montage.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. The stones of the foot are smaller than asked. in-game.png is a montage of this sheet on the battlefield of VB01, because the image tools reached their limits: size is right, light on the ground is not."
+          },
+          "code": "VB02"
         }
       ],
-      "title": "Nosso estilo: Granito e Ferro"
+      "title": "Nosso estilo: Granito da Citadel"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:53:00.384Z",
+          "author": "claude",
+          "note": "Option A (VA02) as a finished building: same 13 parts, clay with rain streaks and worn patches, blue bands at the full height of WBC2, a back with its own stains. Rendered in Blender",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4784857,
+              "sha256": "b8895d17a263bdf1e59ee2502727be0145b35abd4f280175d9a50a8678f1b3fd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2563824,
+              "sha256": "e26746f306546efcaed3af3a32b138e25abc46bd364c7695dcf53c7c89b9ebcc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles; battlefield of in-game.png drawn by OpenAI ImageGen (Codex) for option-b v001",
+            "prompt": "art/concepts/dwarves/tower-dwarf/character/tower.py + compose.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 13 parts of wbc2-details.md and the details of VA02 are there, size as in the scale guide, bands corrected. Faults: rendered from a solid, not drawn, because the image tools had no quota; the clay is a little darker and less orange than in VA02; the ground and dwarves of in-game.png are the picture of VB01."
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA03"
+        }
+      ],
+      "title": "Conceito final"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:37:29.438Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }

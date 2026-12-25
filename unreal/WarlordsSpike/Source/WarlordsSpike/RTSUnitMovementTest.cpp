@@ -256,8 +256,21 @@ bool FRTSUnitWalkTest::RunTest(const FString&)
 	TestTrue(TEXT("it takes the way"), Army->Walk(*A, Goal, 5.f, false) == ERTSWalk::Walking);
 	TestTrue(TEXT("and walks"), Army->IsWalking(*A));
 	TestFalse(TEXT("at once the engine visits none of its parts"), Ticks());
-	Tick(30);
-	const FVector Halfway = A->GetActorLocation();
+	// Its true place moves in every frame; its actor follows a few times a second.
+	int32 Moved = 0, Followed = 0;
+	double Behind = 0.0;
+	for (int32 i = 0; i < 30; ++i)
+	{
+		const FVector Was = URTSUnitMovement::Where(*A), Stood = A->GetActorLocation();
+		Tick(1);
+		Moved += !URTSUnitMovement::Where(*A).Equals(Was, 0.01);
+		Followed += !A->GetActorLocation().Equals(Stood, 0.01);
+		Behind = FMath::Max(Behind, FVector::Dist2D(URTSUnitMovement::Where(*A), A->GetActorLocation()));
+	}
+	TestEqual(TEXT("its place moves in every frame"), Moved, 30);
+	TestTrue(FString::Printf(TEXT("its actor follows a few times a second: %d"), Followed), Followed >= 2 && Followed <= 6);
+	TestTrue(FString::Printf(TEXT("never far behind: %.0f cm"), Behind), Behind > 1.0 && Behind < 100.0);
+	const FVector Halfway = URTSUnitMovement::Where(*A);
 	TestTrue(FString::Printf(TEXT("after a second at 300 cm/s it is near 300 cm: %.0f"), Halfway.X), Halfway.X > 240.0 && Halfway.X < 301.0 && FMath::IsNearlyZero(Halfway.Y));
 	TestTrue(TEXT("others see its speed"), FMath::IsNearlyEqual(A->GetVelocity().X, 300.0, 1.0));
 	TestTrue(TEXT("the engine sleeps all the way"), Army->IsAsleep(*A) && !Ticks() && Mind->GetMoveStatus() == EPathFollowingStatus::Idle);
@@ -265,12 +278,13 @@ bool FRTSUnitWalkTest::RunTest(const FString&)
 	TestTrue(TEXT("what is left of its way"), Army->Way(*A, Left) && Left.Num() == 1 && FVector::Dist2D(Left[0], Goal) < 1.0);
 	Tick(90);
 	TestTrue(FString::Printf(TEXT("it arrives: %.0f"), A->GetActorLocation().X), FVector::Dist2D(A->GetActorLocation(), Goal) <= 5.0);
+	TestTrue(TEXT("where it stops its actor is"), A->GetActorLocation().Equals(URTSUnitMovement::Where(*A), 0.01));
 	TestTrue(TEXT("stops and stands"), !Army->IsWalking(*A) && A->GetVelocity().IsNearlyZero() && Army->IsAsleep(*A));
 	TestFalse(TEXT("no way is left"), Army->Way(*A, Left));
 
 	TestTrue(TEXT("a way to the side"), Army->Walk(*A, Goal + FVector(0, 600, 0), 5.f, false) == ERTSWalk::Walking);
 	Tick(30);
-	TestTrue(TEXT("it turns to its way"), FMath::IsNearlyEqual(FRotator::NormalizeAxis(A->GetActorRotation().Yaw), 90.0, 1.0) && A->GetActorLocation().Y > 200.0);
+	TestTrue(TEXT("it turns to its way"), FMath::IsNearlyEqual(FRotator::NormalizeAxis(URTSUnitMovement::Facing(*A).Yaw), 90.0, 1.0) && URTSUnitMovement::Where(*A).Y > 200.0);
 	Army->Stop(*A);
 	const FVector Stopped = A->GetActorLocation();
 	Tick(10);
@@ -287,6 +301,9 @@ bool FRTSUnitWalkTest::RunTest(const FString&)
 	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
 	Tick(5);
 	A->SetActorLocation(FVector(300, 0, 0));
+	TestTrue(TEXT("moved from outside, it is there at once"), URTSUnitMovement::Where(*A).Equals(FVector(300, 0, 0), 0.01));
+	Tick(1);
+	TestTrue(TEXT("and walks on from there"), Army->IsWalking(*A) && FVector::Dist2D(URTSUnitMovement::Where(*A), FVector(300, 0, 0)) < 15.0);
 	Tick(60);
 	TestTrue(TEXT("moved on its way, it still gets there"), FVector::Dist2D(A->GetActorLocation(), FVector::ZeroVector) <= 5.0);
 
@@ -307,9 +324,23 @@ bool FRTSUnitWalkTest::RunTest(const FString&)
 	for (int32 i = 0; i < 150; ++i)
 	{
 		Tick(1);
-		Closest = FMath::Min(Closest, FVector::Dist2D(A->GetActorLocation(), B->GetActorLocation()));
+		Closest = FMath::Min(Closest, FVector::Dist2D(URTSUnitMovement::Where(*A), B->GetActorLocation()));
 	}
 	TestTrue(FString::Printf(TEXT("it passes the other, %.0f cm apart, and arrives"), Closest), Closest > 40.0 && FVector::Dist2D(A->GetActorLocation(), Goal) <= 5.0);
+
+	// One that shows itself with its own mesh is where its actor is, in every frame.
+	Army->ShowsItself(*A, true);
+	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);
+	Tick(10);
+	Behind = 0.0;
+	for (int32 i = 0; i < 10; ++i)
+	{
+		Tick(1);
+		Behind = FMath::Max(Behind, FVector::Dist2D(URTSUnitMovement::Where(*A), A->GetActorLocation()));
+	}
+	TestTrue(FString::Printf(TEXT("one that draws itself is never behind: %.1f cm"), Behind), Behind < 0.01);
+	Army->ShowsItself(*A, false);
+	Army->Stop(*A);
 
 	// The engine asked to move it: ours lets go.
 	Army->Walk(*A, FVector(0, 0, 0), 5.f, false);

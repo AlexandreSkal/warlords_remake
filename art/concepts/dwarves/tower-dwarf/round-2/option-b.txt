@@ -1,0 +1,17 @@
+CITADEL: Take everything about its materials from here: the pale grey-green-brown granite in rough courses with moss, the domes of dark burnished iron plates with raised riveted ribs and a round plate on top, the dark timber, the faded blue cloth, the small arched door, the daylight. Do not copy its ring wall, its slate roof, its forge or its yard.
+PARTS:
+1. Dome - ADAPT: same bare ball shape and size as in image 1; made exactly like the domes of image 4: twelve curved plates of dark burnished iron between thin raised riveted ribs with brown rust along them, a flat round plate at the very top, soft real highlights. No spike.
+2. Dark joint under the dome - ADAPT: a narrow riveted iron rim that throws a shadow.
+3. Upper drum - ADAPT: same shape; the granite of image 4: rough blocks of uneven size in courses, rounded worn edges, deep joints, moss and rain stains.
+4. Upper windows - ADAPT: same ring of 8, same slim almond pointed at both ends, same place; a thick raised frame of old copper, dull orange-brown with a little green in the corners, still the warmest spots of the wall; deep black slot.
+5. Upper bracket ring - ADAPT: same crown of about 24 broad posts leaning a little outwards, of the dark weathered timber under the roof of image 4.
+6. Caps - ADAPT: one small pale stone block on each post, clearly paler than wood and wall.
+7. Upper team band - ADAPT: same place, all around; a strip of heavy worn blue cloth like the banners of image 4, faded and dirty, stretched flat round the wall and clamped by a thin riveted iron strap above and below.
+8. Middle drum - ADAPT: as 3, with bare wall between the band and the windows.
+9. Lower windows - ADAPT: as 4, a little larger, straight under the upper ones.
+10. Lower bracket ring - ADAPT: as 5, the widest part of the tower.
+11. Caps of the lower brackets - ADAPT: as 6.
+12. Lower team band - ADAPT: as 7.
+13. Foot - ADAPT: same round wall and height, of larger rough boulders like the foot of the walls of image 4, mossy at the ground. One change: in the middle of the front a small arched oak door in a ring of pale stones, 1.35 m high, top just under the blue band, like the little doors of image 4. No steps.
+OPTION:
+THIS OPTION is "Our style": the same tower, part by part, built by the masons of the Citadel of image 4. Add nothing that is not in the list: NO hanging banner, NO emblem, NO ladder, NO battlement on top, NO slate. There is no door at the back.

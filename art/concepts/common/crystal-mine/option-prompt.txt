@@ -1,0 +1,21 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the CRYSTAL MINE, LEVEL 1, a tall ancient standing stone in a ring of rubble where crystals grow out of the ground, of a dark, realistic, grown-up fantasy real-time strategy game. It is found on the map, belongs to no people, and any army can take it.
+
+REFERENCES
+Image 1 (original.png): the original mine of the old game, enlarged, seen from its front right corner. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. The flat yellow sign on the stone is the team colour: BLUE here.
+Image 2 (original-game.png): the same original as seen in the game. Also the design to follow. Bright green is the team colour: BLUE here (the rune, the two dots over it and the rim of the cart).
+Image 3 (guide-sheet.png): the same mine as plain blocks: front at eye level, front right corner from the game camera, back left corner from the game camera. Exact proportions, place of every part, and layout of sheet.png. Its flat surfaces and round-cornered lumps mean nothing.
+Image 4 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism and light. Never the design of the mine.
+@FAMILY@
+SCALE: a dwarf is 1.40 m. The top of the stone is 9.4 m above the ground, the stone is 2.2 m across at its widest and about 1.5 m at the neck, the neck is 2.7 m above the ground, the crystal group is 2.4 m high, the cart box is 2.3 m long and its rim 1.1 m high.
+
+PARTS of the original, and what to do with each one ("front" is the side with the rune and the cart, left and right as seen from the front):
+@PARTS@
+@OPTION@
+
+FOR ALL: count the parts: ONE standing stone, ONE rune with TWO dots over it, ONE foot, ONE ring of rubble, ONE group of THREE long crystals with a few buds, ONE cart with FOUR wheels, TWO barrels. The stone is one natural rock, taller than everything else, widest in its lower third, and stands on its narrow end. Realistic materials like a photograph: real rock with grain, chips, dust and a little lichen, worn wood, rust, mud at the foot. No crackle pattern over everything. Team colour one worn medium blue #2F5FA8, dull paint, only on the rune, the two dots and the rim of the cart; nothing else has this blue. The crystals are violet-blue #5B4FC4 to #8F84E6, clearly more VIOLET than the paint, clear and polished with pale lilac highlights; the crystals in the cart are of the same kind. They are minerals: they shine in daylight but do not glow. No people on the mine, no door, no walls, no timber tower, no shaft, no flag, no face or figure in the stone, no other runes, no lantern, no cartoon, no toy look, no letters, no text, no glowing magic.
+
+sheet.png: three views of the same mine side by side, same scale, laid out as in image 3, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, flat even light, no text: (1) strict front at eye level, (2) front right corner from the game camera, pitched 38 degrees down, (3) back left corner from the same game camera: the back of the stone is plain rock WITHOUT rune, the cart is behind at the right, seen from its back end.
+in-game.png: the game seen by the camera of image 4, same framing: the mine stands at the same place, turned the same way, with the same size on the screen as there, whole, its top inside the picture. Open grass with trodden mud and a path to the cart, overcast daylight. Eight Dwarf Infantry as in image 5, exactly as SMALL as the dwarves of image 4 and at about the same places, walk and stand around it, arms down, with free ground between them and the mine. No other building, no interface, no text, no health bars.

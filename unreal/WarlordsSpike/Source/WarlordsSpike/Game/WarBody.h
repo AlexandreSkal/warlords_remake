@@ -6,6 +6,7 @@
 #include "WarBody.generated.h"
 
 class UWarMatch;
+struct FRTSUnitPlace;
 struct FWarSheet;
 
 /**
@@ -43,7 +44,10 @@ public:
 	virtual const FWarSheet* Sheet() const { return nullptr; }
 	bool IsAlive() const { return Hits > 0.f; }
 	bool IsEnemyOf(const UWarBody& Other) const { return Side != Other.Side && Side != War::Neutral && Other.Side != War::Neutral; }
+	/** Where it is now. Not its actor's place: the actor of a unit that walks follows only a few times a second. */
 	FVector Place() const;
+	/** The way it faces now. */
+	FRotator Facing() const;
 	/** Distance on the ground from At to the nearest edge of the body, never below 0. */
 	virtual float DistanceTo(const FVector& At) const;
 	/** The place on the edge of the body nearest to From. */
@@ -64,6 +68,8 @@ protected:
 	/** The end of the body; UWarMatch::OnDeath follows. */
 	virtual void Die(UWarBody* By) {}
 	UWarMatch* Match() const;
+	/** Of a unit that has walked by URTSUnitMovement: where it truly is. */
+	TSharedPtr<const FRTSUnitPlace> Walked;
 
 private:
 	UPROPERTY(Replicated) int32 Side = War::Neutral;

@@ -1,0 +1,37 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them), at the highest size the tool gives. Make sheet.png first, then in-game.png with the new sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the final concept of the ORE MINE, LEVEL 1, a brick smelting furnace in the form of a cut pyramid over a mine tunnel, master picture for the 3D modeller of a dark, realistic, grown-up fantasy real-time strategy game. Neutral place: it belongs to no people.
+
+REFERENCES
+Image 1 (option-sheet.png): the DESIGN THE OWNER CHOSE. Redraw exactly this building: same outline, proportions, parts, places, colours, wall courses, the same three views in the same layout.
+Image 2 (guide-game.png): plain blocks seen by the real game camera: exact framing, place, turn and SIZE of the mine and of the dwarves in in-game.png. Its flat surfaces mean nothing.
+Image 3 (original.png): the original mine of the old game, only to check that it is recognised at once, and for the light orange clay of the crucible. Its team colour is blue here.
+Image 4 (infantry.png): approved dwarf soldiers: the units of in-game.png and the realism to reach.
+Image 5 (gold-mine.png): the approved Gold Mine, sister of this building: only its realism, wear and worn blue. Never its shape, wood tower, drums or gold.
+
+PARTS, all of them, the same in every view ("front" is the side with the tunnel, left and right as seen from the front):
+1. Hoist roller: ONE short thick copper-orange roller at the very top, axle from left to right, one almost black toothed iron collar at each end.
+2. Hoist frame: FOUR long round grey-brown iron legs with rusty orange patches, two and two meeting at the ends of the axle; at the rim of the vat they bend and go straight down outside of it to the ground; a rust-orange ring on each leg at the bend. Open: one sees through it.
+3. Cross bars: two iron bars between the two front legs, two between the two back legs, none on the left and right.
+4. ONE straight copper-orange rod from the roller down into the vat.
+5. Vat: ONE big round upright drum behind the pyramid, thick wall, dark grey-green metal with rust stains, open above, black inside.
+6. Stone cap: flat closed cap of big grey stone slabs with a thick slanted border. No hole, no smoke.
+7. Pyramid: four steep flat sides, ELEVEN high courses of long flat orange-red fired clay blocks, thin dark joints, few upright joints, staggered. Exactly the wall detail of image 1, courses running round the corners at the same height. Never smooth it, never small bricks.
+8. Tunnel: ONE tall opening in the middle of the front, narrower above, black inside.
+9. Two thick grey jambs of narrow stones that lean towards each other and stand out of the wall.
+10. THREE upright pointed wedge stones side by side over the tunnel from jamb to jamb, the middle one higher, points upwards, painted one flat worn BLUE. Seen at once from above.
+11. TWO small bulging orange-brown kegs without hoops, one outside of each jamb.
+12. Track: two straight square dark rails on orange wood sleepers whose ends stick out, from inside the tunnel straight to the front.
+13. ONE cart on the track before the tunnel: open deep box of orange-red planks, narrower below, no tongue, a flat worn BLUE band round all four upper edges, FOUR dark iron wheels with open spokes, standing on the rails.
+14. The cart is heaped over the rim with angular lumps of dark brown-grey iron ore with small violet and rust glints.
+15. At the foot of the right side TWO short thick clay buttresses with a slanted outer face and a flat light orange top; between them ONE stack of short almost black round iron tubes in FOUR rows, dark open ends outwards. The same pair and stack at the foot of the left side.
+16. Crucible: ONE low round tub on the ground behind at the right, beside the vat, wider at the foot, thick rim, three rings of courses. LIGHT ORANGE clay, clearly paler than the pyramid (in image 1 it is too red).
+17. Molten metal near the rim of the crucible, glowing orange-yellow: the one bright warm spot, seen at once from above; its light touches only its own rim.
+18. Loose grey-brown rocks: a row round the front of the crucible, a pile between it and the pyramid, THREE along the rear end of the right side.
+
+REALISM, better than in image 1: like a photograph of a real old smelting works that has run for years. Fired clay blocks slightly uneven, chipped at the edges, each a little different in tone from rusty red to dull orange; soot near the cap, the crucible and over the tunnel; soft rust in the corners of the iron; grain and splits in the wood; dark ore dust on track, cart and at the foot of the walls; paint scraped off at the edges. The colours stay as warm as in image 1. Wear follows use: no crackle pattern, no speckles, no thick outlines, no toy look, no cartoon, no plastic shine. Clean solid shapes a modeller can follow; no bar or board thinner than 6 cm. The only blue is a worn medium blue #2F5FA8 on the three stones and the cart rim. No people on or in the mine, no ladder, no lantern, no tools, no roof, no door, no window, no flag, no emblem, no carving, no letters, no runes, no text, no smoke column, no magic.
+
+SCALE: a dwarf is 1.40 m. The pyramid is 5.9 m wide, 4.9 m deep and 4.8 m high, the hoist 5.3 m, the vat 2.9 m across and 2.3 m high, the crucible 2 m across and 0.9 m high, the tunnel 1.9 m high, the cart box 2 m long.
+
+sheet.png: three views side by side, same scale, laid out as in image 1, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, soft flat light: (1) strict front at eye level, no perspective: the vat is hidden, only the roller of the hoist shows above the cap, (2) front right corner from the game camera, pitched 38 degrees down, (3) back left corner from the same camera: the vat and hoist stand in front of the pyramid, the crucible at the left of the vat, the left stack at the right, the cart far behind at the right.
+in-game.png: the game seen by the camera of image 2, same framing: the mine at the same place, turned the same way and exactly as large on the screen as the blocks there (the pyramid a little over a quarter of the picture wide, not more). Grass with trodden mud before the track, overcast daylight, soft shadows of mine and dwarves on the ground. Eight Dwarf Infantry as in image 4, exactly as SMALL as in image 2 and about at the same places, in different natural poses, turned different ways. No other building, no interface, no text.

@@ -1,0 +1,156 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "quarry",
+  "name": "Quarry",
+  "kind": "building",
+  "unitId": "brs0",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:57.159Z",
+          "author": "claude",
+          "note": "The WBC2 quarry itself with real materials: brown-grey horseshoe hill, orange ladder in the cut, skirt of blocks, cart full of stone and sign, both with blue",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2170215,
+              "sha256": "b488a744760ae227c1b2b971d56242607ca76c97f94a4445d28777200b8fd910"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2861682,
+              "sha256": "0c08b285047450035c27c505ff00a4325a8a1f328cea7899f389c9e8dab9398c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/quarry/option-prompt.txt + option-a.txt",
+            "references": [
+              "WBC2 Quarry level 1 (BRS0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/quarry/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine option-c v001 sheet (approved, same family)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 20 parts are there and at their places, but not all with the shape of the original: the two boulders at the left look like turnips with a horn, the skirt is a row of equal round stones, the stone in the cart is lumps and not slabs, few loose slabs at the mouth, and the hill looks a little like thatch. Correction written (option-a-fix.txt), not run: the image tools are at their limit."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Colina Cortada"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:57.373Z",
+          "author": "claude",
+          "note": "The WBC2 quarry in the neutral look of the mines: grey rock with moss, pale cut, weathered oak ladder tied with rope, iron-bound cart and barrels, hide stretched in the sign",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2237634,
+              "sha256": "a4d5f011e7dfa06abbb08b3a948261c71db3256a62b89fbd90141c2594ea5b0c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2810104,
+              "sha256": "56cc9c228a4fdbe6fc3695067dca948d651cab972b4548e1ef3e902eb6867278"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/quarry/option-prompt.txt + option-b.txt",
+            "references": [
+              "WBC2 Quarry level 1 (BRS0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/quarry/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine option-c v001 sheet (approved, same family)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 20 parts are there, but the wall of the cut looks like wooden planks and not like stone, and the two boulders at the left look like animal heads. The skirt is a row of equal stones. Correction written (option-b-fix.txt), not run: the image tools are at their limit."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Pedra Clara"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:34:57.568Z",
+          "author": "claude",
+          "note": "The same quarry designed today: a rock outcrop with turf worked in three steps, a slab split off with wedge holes, a stack of squared slabs, the cart of the Gold Mine and a larger sign",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2236451,
+              "sha256": "60eb6da6b9cfa0a7438f9966e5b79439fcd2875df94cc71b461c484e83c954f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2765229,
+              "sha256": "278a0602804d1664e9b53d96a131a56996eb8836cf6c3f56f475e26a16b04568"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/quarry/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Quarry level 1 (BRS0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/quarry/scale",
+              "dwarf-infantry character v005 in-game",
+              "gold-mine option-c v001 sheet (approved, same family)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying parts are there. To correct in the final concept: the large boulder stands on a narrow foot with a beak, the lower one is split in four and not in two, the skirt has a gap behind the sign, and the sheet shows a cut edge of ground (option-c-fix.txt, not run)."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Degraus e Cunhas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:40:24.180Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
+}

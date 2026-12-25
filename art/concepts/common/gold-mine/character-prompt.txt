@@ -1,0 +1,37 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them), at the highest size the tool gives. Make sheet.png first, then in-game.png with the new sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the final concept of the GOLD MINE, LEVEL 1, a timber hoisting tower over a mine shaft, master picture for the 3D modeller of a dark, realistic, grown-up fantasy real-time strategy game. Neutral place: it belongs to no people.
+
+REFERENCES
+Image 1 (option-sheet.png): the DESIGN THE OWNER CHOSE. Redraw exactly this building: same outline, proportions, parts, places, colours, the same three views in the same layout.
+Image 2 (option-in-game.png): the same design in the game: its ground, light and mood. It is drawn a little too large there.
+Image 3 (guide-game.png): plain blocks seen by the real game camera: exact framing, place, turn and SIZE of the mine and of the dwarves in in-game.png. Its shapes and surfaces mean nothing.
+Image 4 (original.png): the original mine of the old game, only to check that it is recognised at once. Its red-brown shoes are blue here.
+Image 5 (infantry.png): approved dwarf soldiers: the units of in-game.png and the realism to reach.
+
+PARTS, all of them, the same in every view:
+1. TWO big thick winding drums of cast dark iron side by side on one axle, the highest part; each has two raised rims with a groove between them and a circle of EXACTLY EIGHT round holes one can see through; the rims are rubbed bright by the rope.
+2. Coil of pale thick hemp rope between the drums, about ten neat turns side by side.
+3. Heavy iron axle from front to back, its round ends stick out of the frames.
+4. TWO black winding frames, before and behind the drums: two massive square posts that lean together a little, one heavy beam across, a riveted iron gusset plate at each joint.
+5. FOUR cast iron shoes painted worn blue round the feet of these posts, tall and broad, a quarter taller than in image 1, the upper edge dips in ONE V at the corner. Seen at once from above.
+6. The rope goes from the coil straight down through a hole in the platform and carries ONE round wooden ore bucket with iron hoops and an iron bow, hanging in the middle of the tower between the two floors.
+7. Square plank platform on a thick edge beam that sticks out over the posts, carried by short slanted struts from the corner posts. In the middle of the platform a large SQUARE HOLE, clearly visible in both high views, one looks down through it.
+8. Railing all round the platform: strong square posts and two broad boards.
+9. Trough at the LEFT side of the platform: wooden chute lined with iron, slopes down over the tip of the heap, stands on ONE prop; loose brown earth falls from its mouth.
+10. Steep cone of brown earth and broken rock on the ground at the left, touching the tower. No gold in it.
+11. FOUR heavy square corner posts that lean inwards, each on a low block of rough fieldstone.
+12. On the front right corner post two lighter repair boards bound with rope.
+13. X brace on the front and on the back with an iron plate at the crossing; left and right sides open.
+14. Lower plank floor just above the ground with a square hole, under it the BLACK mine shaft with a heavy timber collar.
+15. Low railing round the lower floor like the upper one, open in the middle of the front side.
+16. ONE cart on the ground before the left half of the front, tongue forwards and to the right: plank box with iron frame, sides lean outwards, a broad worn BLUE iron band round all four upper edges, FOUR small solid cast iron wheels without spokes, no rails, short wooden tongue with an iron cross grip.
+17. The cart is heaped high with raw gold: heavy irregular nuggets, true metal, rich yellow, the one bright warm spot.
+18. FOUR barrels with iron hoops in two pairs, a larger and a smaller one in each: one pair at the front near the front right corner, one pair at the right side near its rear end.
+
+REALISM, better than in image 1: like a photograph of a real old mine that has worked for years. Hand-hewn oak with grain, tool marks and splits along the grain, dull and grey-brown; worn iron with soft rust in the corners; tarred black posts; frayed rope fibres; dust of the spoil on the platform and dried mud at the feet; paint scraped off at the edges. Heavy, slightly uneven, built by hand. The wear follows use: no crackle pattern, no speckles, no thick outlines, no toy look, no cartoon, no plastic shine. Clean solid shapes a modeller can follow; no board or rope thinner than 6 cm. The only blue is a worn medium blue #2F5FA8 on the four shoes and the cart rim. No people on or in the mine, no ladder, no lantern, no tools, no roof, no door, no flag, no emblem, no engine, no letters, no runes, no text, no glow.
+
+SCALE: a dwarf is 1.40 m. The platform is 4.4 m wide and 4 m above the ground, the drums reach 7.2 m, the heap is 3.3 m high, the cart box is 2.2 m long.
+
+sheet.png: three views side by side, same scale, laid out as in image 1, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, soft flat light: (1) strict front at eye level, no perspective, (2) front right corner from the game camera, pitched 38 degrees down, (3) back left corner from the same camera.
+in-game.png: the game seen by the camera of image 3, same framing: the mine at the same place, turned the same way and exactly as large on the screen as the blocks there (platform a quarter of the picture wide, not more). Grass with trodden mud and cart tracks, overcast daylight. Eight Dwarf Infantry as in image 5, exactly as SMALL as in image 3 and about at the same places, in different natural poses, turned different ways. No other building, no interface, no text.
