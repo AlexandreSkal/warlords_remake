@@ -8,6 +8,7 @@ fortress/banana), game (38 degrees) and four close-ups, and prints the size and 
 """
 import json
 import math
+import os
 import sys
 
 import bpy
@@ -41,6 +42,16 @@ tris = sum(len(p.vertices) - 2 for o in meshes for p in o.data.polygons)
 print("STATS", json.dumps({"triangles": tris, "size_m": [round(v, 2) for v in hi - lo], "meshes": len(meshes)}))
 
 s = bpy.context.scene
+IDS = {}
+if os.environ.get("LOOK_IDS"):  # Flat colours that tell the materials apart, for look_colors.py.
+    for i, m in enumerate(sorted(bpy.data.materials, key=lambda m: m.name)):
+        IDS[m.name] = [(i % 3) / 2, (i // 3 % 3) / 2, (i // 9) / 2 + .25]
+        m.use_nodes = True
+        t = m.node_tree
+        t.nodes.clear()
+        e, o = t.nodes.new("ShaderNodeEmission"), t.nodes.new("ShaderNodeOutputMaterial")
+        e.inputs[0].default_value = [(v / 12.92 if v < .04045 else ((v + .055) / 1.055) ** 2.4) for v in IDS[m.name]] + [1]
+        t.links.new(e.outputs[0], o.inputs[0])
 s.world = bpy.data.worlds.new("w")
 s.world.color = (.55, .56, .6)
 sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
@@ -70,10 +81,13 @@ def shot(name, turn, pitch, width, target):
     bpy.ops.render.render(write_still=True)
 
 
-for name, turn in (("front", 0), ("left", 90), ("back", 180), ("right", 270)):
+PART = os.environ.get("LOOK_PART")  # "sides" or "close": the two halves can run at the same time.
+for name, turn in (("front", 0), ("left", 90), ("back", 180), ("right", 270)) if PART != "close" else ():
     shot(name, turn, 30, 31, (0, 0, 4))
-shot("game", 0, 38, 31, (0, 0, 4))
-shot("close-gate", 15, 30, 12, (0, -8, 2.5))
-shot("close-forge", -25, 35, 13, (-5, -2, 3.5))
-shot("close-keep", 0, 30, 12, (0, 2.2, 7))
-shot("low-keep", 40, 4, 14, (0, 2.2, 7))
+if IDS or PART == "sides":
+    CLOSE = ()
+else:
+    CLOSE = (("game", 0, 38, 31, (0, 0, 4)), ("close-gate", 15, 30, 12, (0, -8, 2.5)), ("close-forge", -25, 35, 13, (-5, -2, 3.5)),
+             ("close-keep", 0, 30, 12, (0, 2.2, 7)), ("low-keep", 40, 4, 14, (0, 2.2, 7)), ("close-wall", -30, 25, 8, (-5, -9, 1.5)))
+for args in CLOSE:
+    shot(*args)

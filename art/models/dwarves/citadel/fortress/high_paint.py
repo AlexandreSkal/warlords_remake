@@ -13,6 +13,10 @@ from PIL import Image, ImageDraw, ImageFilter
 
 SCAN, OUT = sys.argv[1:3]
 rng = np.random.default_rng(7)
+# Mean colours (sRGB), set so that the lit model gives the colours of the concept: look_colors.py compares them.
+STONE, PALE = (.565, .53, .46), (.56, .525, .445)
+IRON, RUST, BAND, BAND_RUST = (.60, .585, .595), (.44, .345, .30), (.47, .435, .405), (.49, .395, .335)
+SLATE, WOOD, MUD, CLOTH = (.46, .47, .485), (.52, .385, .28), (.54, .45, .345), (.32, .38, .485)
 
 
 def pic(name, kind, mode="RGB", size=2048):
@@ -49,47 +53,73 @@ def softer(normal, k):
     return .5 + (normal - .5) * np.array((k, k, 1))
 
 
+def field(size, power, low=1, high=None):
+    """Noise that repeats at its edges, as strong at each scale as 1 / frequency ** power; middle 0, spread 1."""
+    f = np.hypot(np.fft.fftfreq(size)[:, None], np.fft.rfftfreq(size)[None]) * size
+    keep = (f >= low) & (f <= (high or size))
+    amp = np.where(keep, 1 / np.maximum(f, 1) ** power, 0)
+    a = np.fft.irfft2(amp * np.exp(2j * np.pi * rng.random(f.shape)), (size, size))
+    return np.float32((a - a.mean()) / a.std())
+
+
+def relief(h, k):
+    """Normal picture (OpenGL) of a height field, k: its strength in pixels."""
+    dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k
+    n = np.stack([-dx, dy, np.ones_like(h)], -1)
+    return n / np.linalg.norm(n, axis=2, keepdims=True) * .5 + .5
+
+
+def hewn(name, colour, warm, cool, grain, spots):
+    """Smooth hewn stone, two metres wide, with the soft patches of the concept and no joints or pits of a scan."""
+    n = 2048
+    worn, fine, broad = field(n, 1.15, 8), field(n, .6, 120), field(n, 1.6, 2, 40)
+    tan, lichen = field(n, 1.5, 3, 60), field(n, 1.4, 5, 200)
+    pits = np.clip(-field(n, .9, 60, 420) - 2.1, 0, 1)
+    light = np.clip(1 + grain * (.55 * worn + .30 * fine + .55 * broad) - .5 * pits, .45, 1.6)
+    mix = np.clip(.5 + .35 * tan, 0, 1)[..., None]
+    c = np.array(colour) * (np.array(cool) * (1 - mix) + np.array(warm) * mix) * light[..., None]
+    k = (np.clip(lichen - 1.5, 0, 1) * spots)[..., None]
+    c = c * (1 - k) + np.array((.60, .60, .47)) * k
+    save(name, c, relief(worn * 1.3 + fine * .20 - pits * 3, .5), np.clip(.86 + .04 * fine, 0, 1), 0, np.clip(1 - pits * .6, 0, 1))
+
+
 def stone():
-    n = "white_sandstone_bricks"
-    c, ao = pic(n, "diff"), pic(n, "ao", "L")
-    save("stone", tint(c, (.59, .553, .458), .38, .9) * (.8 + .2 * ao[..., None]), softer(pic(n, "nor_gl"), .5), np.clip(pic(n, "rough", "L"), .7, 1), 0, ao)
-    save("mortar", tint(pic("brown_mud", "diff", size=1024), (.31, .295, .245), .3), pic("brown_mud", "nor_gl", size=1024), .97)
+    hewn("stone", STONE, (1.03, 1.0, .93), (.97, 1.0, 1.0), .13, .25)
+    save("mortar", tint(pic("brown_mud", "diff", size=1024), (.235, .222, .18), .3), pic("brown_mud", "nor_gl", size=1024), .97)
 
 
 def pale():
-    n = "sandstone_blocks_05"
-    save("pale", tint(pic(n, "diff"), (.57, .555, .485), .35, 1.2), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L"), .65, 1), 0, pic(n, "ao", "L"))
+    hewn("pale", PALE, (1.03, 1.0, .93), (.98, 1.0, 1.02), .10, .2)
 
 
 def slate():
     n = "grey_stone_path"
-    save("slate", tint(pic(n, "diff"), (.37, .385, .395), .25, 1.1), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L") * .8, .45, .9), 0)
+    save("slate", tint(pic(n, "diff"), SLATE, .25, 1.25), pic(n, "nor_gl"), np.clip(pic(n, "rough", "L") * .8, .45, .9), 0)
 
 
 def wood():
     n = "weathered_brown_planks"
-    save("wood", tint(pic(n, "diff"), (.29, .17, .11), .6, 1.2), pic(n, "nor_gl"), .8)
+    save("wood", tint(pic(n, "diff"), WOOD, .45, 1.2), pic(n, "nor_gl"), .8)
 
 
 def mud():
     n = "brown_mud_leaves_01"
-    save("mud", tint(pic(n, "diff"), (.34, .255, .18), .4, 1.15), pic(n, "nor_gl"), .95, 0, pic(n, "ao", "L"))
+    save("mud", tint(pic(n, "diff"), MUD, .15, .9), pic(n, "nor_gl"), .95, 0, pic(n, "ao", "L"))
 
 
 def iron():
-    base = pic("rust_coarse_01", "diff").mean(2)
-    base = base / base.mean()
-    dots = np.asarray(Image.fromarray(np.uint8(pic("rusty_metal_04", "diff")[..., 2] * 255)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
-    dots = np.clip((np.median(dots) - dots) * 4 + .25, 0, 1)
-    broad = noise(2048, 7) * .6 + noise(2048, 17) * .4
-    rust = np.clip((broad - .56) * 5, 0, 1) * dots
-    forged = .5 * noise(2048, 13) + .3 * noise(2048, 41) + .2 * noise(2048, 97)
-    steel = np.array((.46, .45, .455)) * (.80 + .38 * forged * base)[..., None]
-    streak = np.asarray(Image.fromarray(np.uint8(rng.random((2048, 2048)) * 255)).filter(ImageFilter.GaussianBlur(1)).resize((2048, 2048)), np.float32) / 255
-    color = steel * (1 + .25 * (streak - .5))[..., None] * (1 - rust[..., None]) + np.array((.30, .165, .105)) * base[..., None] * rust[..., None]
-    save("iron", color, pic("rust_coarse_01", "nor_gl"), np.clip(.33 + .20 * noise(2048, 23) + .35 * rust, 0, 1), np.clip(.62 - .5 * rust, 0, 1))
-    b = tint(pic("rust_coarse_01", "diff", size=1024), (.37, .285, .245), .35, 1.1)
-    save("band", b, pic("rust_coarse_01", "nor_gl", size=1024), .55, .35)
+    n = 2048
+    cloud, broad, fine = field(n, 1.7, 3), field(n, 1.7, 2, 24), field(n, .8, 80)
+    rust = np.clip(field(n, 1.35, 3, 500) * .5 + broad * .55 - 1.05, 0, 1)
+    blue = np.clip(.5 + .4 * field(n, 1.7, 2, 40), 0, 1)[..., None]
+    steel = np.array(IRON) * (np.array((.98, .99, 1.035)) * blue + np.array((1.02, .99, .98)) * (1 - blue))
+    c = steel * (1 + .035 * cloud + .02 * fine)[..., None]
+    r = (rust * .6)[..., None]
+    c = c * (1 - r) + np.array(RUST) * (1 + .18 * cloud + .10 * fine)[..., None] * r
+    save("iron", c, relief(cloud * 1.6 + fine * .05 + rust * 1.5, .15), np.clip(.40 + .05 * cloud + .30 * rust, .25, 1), np.clip(.45 - .4 * rust, 0, 1))
+    worn = np.clip(.5 + .4 * field(n, 1.4, 4, 300), 0, 1)[..., None]
+    c = np.array(BAND) * (1 - worn) + np.array(BAND_RUST) * worn
+    save("band", c * (1 + .12 * cloud + .06 * fine)[..., None], relief(cloud * 2 + fine * .3, .25), .62, .15)
 
 
 def cloth():
@@ -99,15 +129,18 @@ def cloth():
     anvil = np.asarray(im.filter(ImageFilter.GaussianBlur(1.5)), np.float32)[..., None] / 255
     y, x = np.mgrid[0:h, 0:w]
     weave = 1 + .10 * np.sin(x * 1.3) * np.sin(y * 1.3)
-    dirt = .72 + .45 * noise(1024, 9)[:h, :w] - .35 * (y / h) ** 3
+    dirt = .80 + .40 * noise(1024, 9)[:h, :w] - .25 * (y / h) ** 3
     hem = ((x < w * .05) | (x > w * .95) | (y < h * .025))[..., None]
-    c = np.where(hem, (.17, .19, .24), np.array((.15, .235, .42)) * (1 - anvil) + np.array((.035, .04, .05)) * anvil)
+    c = np.where(hem, np.array(CLOTH) * 1.25, np.array(CLOTH) * (1 - anvil) + np.array((.10, .11, .14)) * anvil)
     save("cloth", c * (weave * dirt)[..., None], None, .95)
 
 
 def ember():
     heat = np.clip(noise(512, 9) * .55 + noise(512, 23) * .55 - .12, 0, 1)[..., None] ** 1.6
-    save("ember", np.clip(heat * np.array((2.4, .85, .12)), 0, 1))
+    save("ember", np.clip(heat * np.array((2.4, .62, .07)), 0, 1))
+    y = np.linspace(1, 0, 512)[:, None]  # The back of the hearth: bright over the coals, dark red above.
+    glow = np.clip(1.15 - 1.5 * y + .35 * (noise(512, 7) - .5) + .3 * (noise(512, 19) - .5), 0, 1)[..., None]
+    save("fire", np.clip(np.concatenate([glow * 1.1, glow ** 2.4 * .55, glow ** 5 * .10], 2), 0, 1))
 
 
 with ThreadPoolExecutor(4) as pool:

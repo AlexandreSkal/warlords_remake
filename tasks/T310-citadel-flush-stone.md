@@ -1,7 +1,7 @@
 ---
 id: T310
 title: Citadel high detail model with flush stones and the full keep roof
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T310-citadel-flush-stone
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body v004 (VA04) in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ bricks stick out and are too marked, unlike the concept.
 - [x] Keep roof as in the concept: gallery under it, beams over the eave, flat slate sides, arched drum windows.
 - [x] No sky through the openings seen in the check pictures, also from a low angle.
 - [x] New version of `model/body` in the Hub, in review, with an honest verdict.
-- [ ] The owner approves.
+- [ ] The owner approves. A new version was asked for: T315.
 
 ## Implementer report
 

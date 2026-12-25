@@ -62,7 +62,7 @@ python3 verify.py
 game camera can see looks outwards. The game version is in `unreal/NOTES.md`,
 "Buildings".
 
-## High detail model of the fortress, stone by stone (T300, T310)
+## High detail model of the fortress, stone by stone (T300, T310, T315)
 
 `fortress/`, replaces the Tripo models of the realistic Citadel: Tripo left the walls inside the yard
 smooth twice (`model/body` v002 and a run from `views/body` v005).
@@ -73,10 +73,15 @@ smooth twice (`model/body` v002 and a run from `views/body` v005).
 | `high_paint.py` | Pictures of each material from Poly Haven scans |
 | `make_high.py` | One GLB, one object per material |
 | `run_high.sh <scans> <work>` | The three above and the check pictures of `look.py` (about a minute) |
+| `look_colors.py` | Colour of each material in the model against the four sides of the concept |
 | `verify_high.py <views/body/vNNN> <work>/look` | Stone from foot to top on every round wall, faces, outline against the four sides |
 
 Scans, 2k jpg, not in git (`https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/<asset>/<asset>_<map>_2k.jpg`,
-saved as `<asset>_<map>.jpg`): `white_sandstone_bricks`, `sandstone_blocks_05`, `grey_stone_path`,
-`weathered_brown_planks`, `brown_mud`, `brown_mud_leaves_01`, `rust_coarse_01`, `rusty_metal_04`.
+saved as `<asset>_<map>.jpg`): `grey_stone_path`,
+`weathered_brown_planks`, `brown_mud`, `brown_mud_leaves_01`. Stone and iron are made in `high_paint.py`.
 Tones are stored divided by 1.3 (`BRIGHT`), the pictures are that much brighter.
 Stones stay flush (owner, 2026-12-24): `GAP` and `JOINT` set the joints, `stain` the marks that run over the whole wall.
+Stones as in the concept (owner, 2026-12-24, T315): low courses that rise and fall (`bed_lines`), worn corners, some
+stones two courses high, thin pairs, big round stones at the foot, no scanned brick on them. Mean colours are at the
+top of `high_paint.py`; change them, build, and compare with `look_colors.py`. The views show no fire, banners or
+stock: for those look at `concept/character` v005.
