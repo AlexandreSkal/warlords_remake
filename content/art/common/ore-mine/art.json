@@ -143,6 +143,54 @@
         }
       ],
       "title": "Moderna: Caldeira e Lingotes"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T05:16:43.547Z",
+          "author": "claude",
+          "note": "The finished Ore Mine from option A: every clay block, tube, rock and plank is a real shape at the size of the scale guide; light clay crucible as in WBC2, tubes in four rows, soot and ore dust where the work is",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2402317,
+              "sha256": "87a40253c19532092a34852993e8a79b5f1a3dd8884199a3f0311be9ea922cb9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2912850,
+              "sha256": "69b673be6fd6c400db1841014b14929cbe1abd742378926bff1633d55ab1004f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/character.py, joined by compose.sh",
+            "references": [
+              "ore-mine option-a v001",
+              "scale guide, art/concepts/common/ore-mine/scale",
+              "dwarf-infantry idle-shield v002 (in-game picture)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 21 parts of wbc2-details.md at their places and at the size of the guide. Rendered from a Blender solid, not drawn: no image tool had quota. Looks a little cleaner than a photograph."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Pirâmide e Cadinho"
     }
   },
   "steps": {
