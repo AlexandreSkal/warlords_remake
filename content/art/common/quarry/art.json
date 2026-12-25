@@ -738,6 +738,64 @@
         }
       ],
       "title": "Return of the quarry"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:48:57.969Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 1: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4035370,
+              "sha256": "984bcf06ef87f165ce0830515ecce5adc0b69eab0d41b5af3051255856b81fd4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4275256,
+              "sha256": "87b5abe8da55c2837712406d1deb0257382a485eefbf85190bda87adce2d97ac"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 13931810,
+              "sha256": "1eefc2b219b18dbf744b27f5b3cc129c1ed63b00db270661046ac9cb5209dda9"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3724404,
+              "sha256": "150d4fd4593e045975a1cc34e8c45a04ab3b8fefece85b67fa5cd3ad56d6553e"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner, ruin and return. The largest quarries of the map wear this model 1.2 times as large"
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "In the game"
     }
   },
   "steps": {
