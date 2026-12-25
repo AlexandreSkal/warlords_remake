@@ -1219,6 +1219,34 @@
               "store": "content",
               "size": 823384,
               "sha256": "c2a61fa8b76a13dc04146e5b785332c6bfa680a3c866b3151a60a47850744875"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 319101,
+              "sha256": "f994b0153e6b7774f5913af44bc7c88c340cbf065e4808c8448668361ce7b098"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 561329,
+              "sha256": "8bed1308cd20e527a5de60c8ef19f9bcb6af05e4098dc7b73f92f847a1df2110"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 834424,
+              "sha256": "332f1ccd4571ce09a8e3869905e0395499cc7cfae9bc692a68643136062c642e"
+            },
+            {
+              "name": "A_Daemon_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 339868,
+              "sha256": "a73c2657ae8f956b7f164e17111376163cd66830d3318c61231a7fe90acbd5a2"
             }
           ],
           "tool": {
@@ -1251,6 +1279,34 @@
               "store": "content",
               "size": 822468,
               "sha256": "59da9f9b7f3c3e34010634f78e4c80617173e69b1ac9e59463e0aa7ed8813bb3"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 443252,
+              "sha256": "db7d9afc9edf199118818bf5f1667edb0eb1039088353ddf50d917534300a184"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 870079,
+              "sha256": "0ce2cbf4d811d5e2e6ed3c8d824d2dfb47ab5347907d6e5247f45906839acd9a"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 828664,
+              "sha256": "dcf29ab5dfb0f90f79bb3bc19de512e9b931b80e8c43064fca68a57be750d6f0"
+            },
+            {
+              "name": "A_Daemon_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315692,
+              "sha256": "da5c9ba04dc95f6e6a595bb6088518f9644c0d6a14c5e5db89b051a2b1953ee8"
             }
           ],
           "tool": {
@@ -1283,6 +1339,34 @@
               "store": "content",
               "size": 852371,
               "sha256": "e0a7804ea8f06bf7c4915bca2c5eaa7596162f43d548d7403e03b87bf6556c27"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 695012,
+              "sha256": "5e8f162d073a6c76493d8015dcd7fc865327307d85a7a05c52ead43a8da11459"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1340575,
+              "sha256": "2ef3309cd4a5b65b31480be0c2a052b7d6f5e9999e587a393cb97b3d2a1f6956"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 825212,
+              "sha256": "815ff7361cc1bc0a67d9a0b2e63c0e28920b4f44ef76d0d9bd89978d380b4624"
+            },
+            {
+              "name": "A_Daemon_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 287836,
+              "sha256": "d50f0a6c814c9b0eca951fbe1cc37ef5066c66afa82a4bad884107d965c3a27a"
             }
           ],
           "tool": {
@@ -1315,6 +1399,34 @@
               "store": "content",
               "size": 675594,
               "sha256": "080db1b0bf2483d5fc70bf5e9d7d82d5fb33ddb885c4407f6245736e29fe4e61"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 614928,
+              "sha256": "142aa76597f012720a704f3252db8f85c7c87feae73f76954872104e0a2e8802"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1155198,
+              "sha256": "9c9f99387a68cab45c7ed33b76d5845902f61bedf563e191369d9fdd0ad68e01"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 834700,
+              "sha256": "041d2c47da69ab145abd6b57a328a82680b75272f69ea7cdf5853c2d6f447eb5"
+            },
+            {
+              "name": "A_Daemon_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 341196,
+              "sha256": "dffb09b9ae935f4652de2cd87e62749957866181cc45598205bf94b868360b36"
             }
           ],
           "tool": {
@@ -1347,6 +1459,34 @@
               "store": "content",
               "size": 622061,
               "sha256": "e01fc7b9c7728306f1d19eab9e23adfe7fab4521f22d3cba92709027715df8ca"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1000527,
+              "sha256": "d5ee69de51b99ff314e96aa87d193e8302f446af5b031b9ab5e5e7ef257326da"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1515464,
+              "sha256": "20099531fa340c59a7e9164a07d8b21bdb08a06428a614d78dffc9b4508ca8c3"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 846884,
+              "sha256": "d59851a54fb2cd85a3d043d83782704d53878bca16ddd4874339f1309b69da8a"
+            },
+            {
+              "name": "A_Daemon_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 392124,
+              "sha256": "b646216c76a4ba181631d3e5cbf8f56d24a789dbf83be759dc9d56c671500edd"
             }
           ],
           "tool": {
