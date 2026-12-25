@@ -22,6 +22,7 @@ AX, DECK, AXLE = -.12, 4.05, 5.90             # sizes of build_mine.py
 ROPE, LOW, REEL = 3.28, .70, .50              # rope of the finished mine, how much deeper the bucket is caught, radius on the coil
 LOWER, PULL = (.888, .924), (.930, .966)      # the rope goes down to the bucket, and lifts it
 HEAP = ((.015, .24), (.315, .545), (.58, .975))  # the earth grows to the ruin's, the half restored and the finished heap
+BED = .50                                     # floor of a cart
 SPLIT = {"heap", "gold", "flow", "debris"}    # loose stones: each one is a part
 SPUN = {"drum-f", "drum-b", "coil", "axle"}
 
@@ -120,6 +121,17 @@ def outwards(c):
 
 
 class Return:
+    """The mine of level 1. coming_back_level.py (T407) changes the sizes, hours and ways named here."""
+    SECONDS = 24  # of the film
+    AXLE, ROPE, SPLIT, RISE, WAY = AXLE, ROPE, SPLIT, RISE, WAY
+    LOWER, PULL = LOWER, PULL
+    SEAT = {"post-fr": .362, "post-br": .372, "post-bl": .380, "post-fl": .388}  # when a broken post closes
+    TOGETHER = [("deck-l|rim-l|joist-l|top-l", 4.6)]  # what leans as one piece in the ruin comes up as one, from so deep
+    FREE = [(-2.75, -2.25, 3.2, 4.1), (-1.25, -.25, 3.2, 4.1), (.35, 2.55, 3.2, 4.1)]  # clear ground: angles between them, and how far out
+    CHUTE = (-1.62, DECK + .62), (-3.52, DECK + .10), 1.1  # the trough from, to, and how far the earth falls
+    LEAN = 6, 13, .15  # a piece that rises leans so many degrees at first, and starts so much deeper than it is high
+    SPOOL = (3.05, -.85, 0)  # the coil in the ruin
+
     def __init__(self, path):
         d = np.load(path)
         self.rnd = np.random.default_rng(359)
@@ -134,7 +146,7 @@ class Return:
         self.d, self.raw = d, (co, face_sizes, corner, uv)
         groups = {}
         for (g, key), rows in units.items():
-            if g in SPLIT or g == "line":
+            if g in self.SPLIT or g == "line":
                 continue
             groups.setdefault(g, []).append((key, rows))
         self.places = {}  # group -> stage -> matrix
@@ -173,13 +185,13 @@ class Return:
         rows = [(r.get(3) or r.get(2) or r[1])[0] for _, r in items]
         all_ = np.concatenate([self.raw[0][i] for i in rows])
         spun = g in SPUN
-        pivot = (AX, all_[:, 1].mean() if g != "axle" else 0, AXLE) if spun else (all_.min(0) + all_.max(0)) / 2
+        pivot = (AX, all_[:, 1].mean() if g != "axle" else 0, self.AXLE) if spun else (all_.min(0) + all_.max(0)) / 2
         whole = 3 in where
         torn = re.match(r"post-..$", g)  # the stump of the ruin and the whole post are two shapes
         part = self.new(g, all_, pivot, 3 if whole else 1)
         for i in rows:
             self.mesh(part, i)
-        back = q_axis((0, 1, 0), ROPE / REEL) if spun else UNIT  # taken out of its turn: spin(p) puts it back
+        back = q_axis((0, 1, 0), self.ROPE / REEL) if spun else UNIT  # taken out of its turn: spin(p) puts it back
 
         def place(s):
             m = where[s]
@@ -188,11 +200,11 @@ class Return:
             stump = self.new(g + "-stump", self.raw[0][items[0][1][1][0]])
             self.mesh(stump, items[0][1][1][0])
             self.rise(stump, (stump.pivot, UNIT, 1.0), g)
-            stump.end = part.start = self.seat(g)
+            stump.end = part.start = self.SEAT[g]
             part.go(part.start, part.start, place(3), place(3))
             return
         if g.endswith("-top"):  # it finds its stump and the post is whole again
-            t1 = self.seat(g[:-4])
+            t1 = self.SEAT[g[:-4]]
             self.rise(part, place(1), g)
             m = np.array(part.pivot)
             lean = np.array([-m[0], -m[1], 8.0]) / 8
@@ -208,7 +220,7 @@ class Return:
                     continue
                 self.travel(part, g, s, place(s - 1), place(s))
             elif here:
-                t0, row = when(WAY[s], g)
+                t0, row = when(self.WAY[s], g)
                 a = self.buried(part, place(s))
                 if part.segs:
                     part.gap = part.segs[-1][1], t0
@@ -216,24 +228,23 @@ class Return:
                     part.start = t0
                 self.move(part, t0, row, a, place(s), (0, 0, 2.6 + .35 * place(s)[0][2]))
             elif before:  # it goes back into the ground and comes again later
-                a = place(s - 1)
-                t0 = STAGES[1] + .02 + .02 * self.rnd.random()
-                part.go(t0, t0 + .06, a, (a[0] * (1, 1, 0) - (0, 0, 1.6), a[1], 1.0))
+                self.sink(part, place(s - 1))
 
-    def seat(self, post):
-        return {"post-fr": .362, "post-br": .372, "post-bl": .380, "post-fl": .388}[post]
+    def sink(self, part, a):
+        t0 = STAGES[1] + .02 + .02 * self.rnd.random()
+        part.go(t0, t0 + .06, a, (a[0] * (1, 1, 0) - (0, 0, 1.6), a[1], 1.0))
 
     def rise(self, part, b, g):
-        t0, row = when(RISE, g)
-        together = re.match(r"deck-l|rim-l|joist-l|top-l", g) is not None
-        deep = 4.6 if together else None
+        t0, row = when(self.RISE, g)
+        deep = next((far for names, far in self.TOGETHER if re.match(names, g)), None)
+        together = deep is not None
         if deep is None:
             w = q_turn(b[1][None], part.co - part.pivot)
             if g in SPUN:  # b still carries the turn of the reel
-                w = q_turn(q_mul(b[1], q_axis((0, 1, 0), -ROPE / REEL))[None], part.co - part.pivot)
-            deep = b[0][2] + w[:, 2].max() + .15
+                w = q_turn(q_mul(b[1], q_axis((0, 1, 0), -self.ROPE / REEL))[None], part.co - part.pivot)
+            deep = b[0][2] + w[:, 2].max() + self.LEAN[2]
         still = together or re.match("feet|shaft|sill|floor|patch|post-..$", g) or g in SPUN
-        lean = 0 if still else math.radians(self.rnd.uniform(6, 13))
+        lean = 0 if still else math.radians(self.rnd.uniform(*self.LEAN[:2]))
         a = self.rnd.uniform(0, 2 * math.pi)
         part.start = t0
         part.go(t0, t0 + row[2], (b[0] - (0, 0, deep), q_mul(q_axis((math.cos(a), math.sin(a), 0), lean), b[1]), 1.0), b)
@@ -242,10 +253,9 @@ class Return:
         """A place in the ground beside the tower, on the side where the piece belongs, clear of cart, heap and spool."""
         c = b[0]
         a = math.atan2(c[1], c[0]) + self.rnd.uniform(-.5, .5)
-        free = [(-2.75, -2.25), (-1.25, -.25), (.35, 2.55)]  # angles between them
-        if not any(lo <= a <= hi for lo, hi in free):
-            a = min((q for f in free for q in f), key=lambda q: abs((q - a + math.pi) % (2 * math.pi) - math.pi)) + self.rnd.uniform(-.05, .05)
-        r = self.rnd.uniform(3.2, 4.1)
+        if not any(lo <= a <= hi for lo, hi, _, _ in self.FREE):
+            a = min((q for f in self.FREE for q in f[:2]), key=lambda q: abs((q - a + math.pi) % (2 * math.pi) - math.pi)) + self.rnd.uniform(-.05, .05)
+        r = self.rnd.uniform(*min(self.FREE, key=lambda f: max(f[0] - a, a - f[1]))[2:])
         co = part.co - part.pivot
         _, _, axes = np.linalg.svd(co - co.mean(0), full_matrices=False)  # longest side first
         axes[2] = np.cross(axes[0], axes[1])
@@ -277,9 +287,9 @@ class Return:
         if s == 3 and g == "bucket":
             low = b[0] - up(LOW)
             part.go(.838, .882, a, (low, b[1], 1), up(1.6), up(1.8))
-            part.go(*PULL, (low, b[1], 1), b)
+            part.go(*self.PULL, (low, b[1], 1), b)
             return
-        t0, row = when(WAY[s], g)
+        t0, row = when(self.WAY[s], g)
         if s == 3 and g == "gate-f-beam":  # round the right side, clear of the drums
             part.go(t0, t0 + row[2], a, b, (6.5, 0, 5.5), (2.5, -2.5, 2.6))
         elif g in SPUN:  # drum, axle with its coil, drum: threaded from the front
@@ -289,7 +299,7 @@ class Return:
 
     def stones(self, group, key, stage):
         """The loose stones of a unit: rows of points and middles, in the world."""
-        i = next(i for i in range(len(self.raw[0])) if self.d["stage"][i] == stage and self.d["group"][i] == group and self.d["key"][i] == f"{group}.{key}")
+        i = next(i for i in range(len(self.raw[0])) if self.d["stage"][i] == stage and self.d["group"][i] == group and self.d["key"][i] == (key if isinstance(key, str) else f"{group}.{key}"))
         n = {8: 6, 20: 12}[int(self.d["stones"][i])]
         m = self.d["matrix"][i]
         co = self.raw[0][i] @ m[:3, :3].T + m[:3, 3]
@@ -332,51 +342,71 @@ class Return:
 
     def gold(self):
         """Nuggets on the ground jump into the cart; the gold in it rises."""
+        self.nuggets([(self.stones("gold", 1, 2)[3], lambda c: True)])
+        self.fill("gold", "gold.0", "gold.1", .895, .975)
+
+    def nuggets(self, carts, lag=.005):
+        """carts: middles of the gold that ends in it, and which nuggets jump there."""
         i1, co1, cuts1, c1 = self.stones("gold", 0, 1)
-        two, three = self.stones("gold", 1, 2), self.stones("gold", 1, 3)
         up = np.array([0, 0, 1.0])
-        floor = .50
         for n, cut in enumerate(cuts1):
             part = self.stone(i1, co1, cut, c1[n], 1, "gold nugget")
-            t0, t = .235 + .004 * n, .378 + .005 * n
+            t0, t = .235 + .004 * n * lag / .005, .378 + lag * n
+            two = next(mid for mid, its in carts if its(c1[n]))
             part.start = t0
             part.go(t0, t0 + .025, (c1[n] - up * .3, q_axis((1, .3, 0), 3), 1), (c1[n], UNIT, 1), up * 1.2, up * .8, True)
-            goal = two[3][(n * 7) % len(two[2])] * (1, 1, 0) + up * (floor + .06)
+            goal = two[(n * 7) % len(two)] * (1, 1, 0) + up * (BED + .06)
             part.go(t, t + .032, (c1[n], UNIT, 1), (goal, q_axis((.4, 1, 0), 4), 1), up * 2.4, up * 2.0, True)
             part.fade, part.end = (.445, .02), .465
-        boxes = {s: next(i for i in range(len(self.raw[0])) if self.d["stage"][i] == s and self.d["key"][i] == "gold.0" and not self.d["stones"][i]) for s in (2, 3)}
+
+    def fill(self, group, box, pile, t0, t1):
+        """The gold in a cart: half full in stage 2 if it is there, full between t0 and t1."""
+        boxes = {s: next((i for i in range(len(self.raw[0])) if self.d["stage"][i] == s and self.d["group"][i] == group and self.d["key"][i] == box), None) for s in (2, 3)}
+        half = boxes[2] is not None
         m = self.d["matrix"][boxes[3]]
         co = self.raw[0][boxes[3]]
-        pivot = np.array([0, 0, floor])
+        pivot = np.array([0, 0, BED])
         part = self.new("gold", co, pivot)
         self.mesh(part, boxes[3])
         c, q = m[:3, :3] @ pivot + m[:3, 3], q_of(m[:3, :3])
-        full = (self.raw[0][boxes[2]][:, 2].max() - floor) / (co[:, 2].max() - floor)
-        part.start, part.grow = .425, (.425, .03)
-        part.go(.425, .515, (c, q, (1, 1, .04)), (c, q, (1, 1, full)))
-        part.go(.895, .975, (c, q, (1, 1, full)), (c, q, 1))
-        base = lambda p: p * (1, 1, .12) + up * floor * .88
+        first = .425 if half else t0
+        part.start, part.grow = first, (first, .03)
+        full = (self.raw[0][boxes[2]][:, 2].max() - BED) / (co[:, 2].max() - BED) if half else .04
+        if half:
+            part.go(.425, .515, (c, q, (1, 1, .04)), (c, q, (1, 1, full)))
+        part.go(t0, t1, (c, q, (1, 1, full)), (c, q, 1))
+        base = lambda p: p * (1, 1, .12) + np.array([0, 0, 1.0]) * BED * .88
+        three = self.stones(group, pile, 3)
+        if not half:
+            i, co, cuts, mid = three
+            for n, cut in enumerate(cuts):
+                part = self.stone(i, co, cut, mid[n], 3, "gold nugget")
+                part.start, part.grow = t0, (t0, .03)
+                part.go(t0, t1, (base(mid[n]), UNIT, 1), (mid[n], UNIT, 1))
+            return
+        two = self.stones(group, pile, 2)
         for (i, co, cuts, mid), s in ((two, 2), (three, 3)):
             for n, cut in enumerate(cuts):
                 part = self.stone(i, co, cut, mid[n], s, "gold nugget")
                 other = (three if s == 2 else two)[3]
                 k = int(np.argmin(np.linalg.norm((other - mid[n])[:, :2], axis=1)))
-                swap = .905 + .06 * ((n * 7) % len(cuts)) / len(cuts)
+                swap = lambda k: t0 + .010 + .06 * ((k * 7) % len(cuts)) / len(cuts)
                 if s == 2:
                     part.start, part.grow = .425, (.425, .03)
                     part.go(.425, .515, (base(mid[n]), UNIT, 1), (mid[n], UNIT, 1))
-                    part.go(.895, .975, (mid[n], UNIT, 1), (other[k], UNIT, 1))
-                    part.fade, part.end = (.905 + .06 * ((k * 7) % len(cuts)) / len(cuts), .010), .905 + .06 * ((k * 7) % len(cuts)) / len(cuts) + .010
+                    part.go(t0, t1, (mid[n], UNIT, 1), (other[k], UNIT, 1))
+                    part.fade, part.end = (swap(k), .010), swap(k) + .010
                 else:
-                    part.start, part.grow = swap, (swap, .010)
-                    part.go(.895, .975, (other[k], UNIT, 1), (mid[n], UNIT, 1))
+                    part.start, part.grow = swap(n), (swap(n), .010)
+                    part.go(t0, t1, (other[k], UNIT, 1), (mid[n], UNIT, 1))
 
     def flow(self):
         """Earth runs down the trough and falls on the heap, last of all."""
-        head, end = np.array([-1.62, 0, DECK + .62]), np.array([-3.52, 0, DECK + .10])
+        (hx, hz), (ex, ez), fall = self.CHUTE
+        head, end = np.array([hx, 0, hz]), np.array([ex, 0, ez])
         for key in (0, 1):
             i, co, cuts, c = self.stones("flow", key, 3)
-            far = np.clip((c[:, 0] - head[0]) / (end[0] - head[0]), 0, 1) if key == 0 else np.clip((end[2] - c[:, 2]) / 1.1, 0, 1)
+            far = np.clip((c[:, 0] - head[0]) / (end[0] - head[0]), 0, 1) if key == 0 else np.clip((end[2] - c[:, 2]) / fall, 0, 1)
             for n, cut in enumerate(cuts):
                 part = self.stone(i, co, cut, c[n], 3, "earth")
                 t0 = .934 + (.020 * far[n] if key == 0 else .022 + .012 * far[n]) + self.rnd.uniform(0, .006)
@@ -413,7 +443,7 @@ class Return:
         co = self.raw[0][i]
         rings = co.reshape(-1, 4, 3)
         mid = rings.mean(1)
-        if np.linalg.norm(mid[0] - (3.05, -.85, 0)) > np.linalg.norm(mid[-1] - (3.05, -.85, 0)):
+        if np.linalg.norm(mid[0] - self.SPOOL) > np.linalg.norm(mid[-1] - self.SPOOL):
             order = range(len(mid) - 1, -1, -1)
         else:
             order = range(len(mid))
@@ -437,10 +467,10 @@ class Return:
         co = self.raw[0][i]
         top = np.array([*co[:, :2].mean(0), co[:, 2].max()])
         part = self.mesh(self.new("line", co, top), i)
-        part.start, part.grow = LOWER[0], (LOWER[0], .01)
+        part.start, part.grow = self.LOWER[0], (self.LOWER[0], .01)
         size = lambda k: (top, UNIT, (1, 1, k))
-        part.go(*LOWER, size(.01), size(1 + LOW / ROPE))
-        part.go(*PULL, size(1 + LOW / ROPE), size(1))
+        part.go(*self.LOWER, size(.01), size(1 + LOW / self.ROPE))
+        part.go(*self.PULL, size(1 + LOW / self.ROPE), size(1))
 
     def clods(self):
         """Earth that jumps where a piece leaves the ground, and falls back into it."""
@@ -515,11 +545,10 @@ class Return:
         c[none], q[none], s[none] = np.array([q_.pivot for q_ in self.parts])[none], UNIT, 1
         return c, q, s
 
-    @staticmethod
-    def spin(p):
+    def spin(self, p):
         """Turn of the reel, tied to the length of the rope; 0 when finished."""
-        long = (ROPE + LOW) * float(smooth((p - LOWER[0]) / (LOWER[1] - LOWER[0]))) - LOW * float(smooth((p - PULL[0]) / (PULL[1] - PULL[0])))
-        return (long - ROPE) / REEL
+        long = (self.ROPE + LOW) * float(smooth((p - self.LOWER[0]) / (self.LOWER[1] - self.LOWER[0]))) - LOW * float(smooth((p - self.PULL[0]) / (self.PULL[1] - self.PULL[0])))
+        return (long - self.ROPE) / REEL
 
     def at(self, p):
         c, q, s = self.pose(p)

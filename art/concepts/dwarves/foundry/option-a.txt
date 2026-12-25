@@ -1,0 +1,27 @@
+PARTS:
+1. Saw blade - KEEP: one big round flat blade of dark grey iron, about 20 large pointed teeth all slanted the same way, brown rust on one half, upright, half above its frame.
+2. Saw frame, top - KEEP: two long parallel squared beams with the blade turning in the slot between them, closed at the front end by a short cross beam; plain warm orange-brown timber.
+3. Saw frame, legs - KEEP: thick squared legs in pairs leaning outwards, the front pair close together, free on the ground at the far right.
+4. Bolts - KEEP: small round pale steel heads at the joints of the timber.
+5. Saw shaft - KEEP: a short thick stub of dark rusty iron from the rock to the middle of the blade.
+6. Rock - KEEP: rough natural crag, one high rounded hump behind, falling to the front right, pale grey, deep black cracks along its slope, a little lower than the dome.
+7. Dome - KEEP: one huge smooth dome, a little higher than a half ball, dark blue-grey polished iron, pale worn shine at the front, brown rust specks. No ribs, no plates, no seams, no spike.
+8. Cap of the dome - KEEP: inside the ring, same iron, brown rust in rays from the middle.
+9. Ring of the dome - KEEP: a flat smooth band all around, high on the dome, team BLUE instead of green.
+10. Rivets - KEEP: two rows of round pale steel heads, one inside and one outside the ring.
+11. Upper rim - KEEP: a thick smooth round roll of pale ochre-yellow clay with small dark pits, under the dome.
+12. Furnace wall - KEEP: upright round drum of red-brown to ochre-brown clay in wavy, broken, nearly level creases. No blocks, no window, no door.
+13. Foot rim - KEEP: a second, thicker pale roll on the ground, wider than the wall.
+14. Axle drum - KEEP: a thick bare iron pipe from the side of the dome to the wheel.
+15. Wheel paddles - KEEP: 12 flat separate boards standing out from the hub like the paddles of a water wheel, no outer rim, warm orange-brown planks.
+16. Wheel hub - KEEP: heavy iron collar with an open round hole, the rustiest part.
+17. Wheel hoop - KEEP: one thin round dark iron ring standing free before the paddles, half as wide as the wheel.
+18. Table - KEEP: long narrow platform of planks under the wheel; the lower paddles pass through a slot.
+19. Back beam - KEEP: squared beam along the back edge of the table.
+20. Front beam - KEEP: squared beam along the front edge, three bolts.
+21. Table legs - KEEP: two very thick squared legs leaning outwards, one thinner upright post between them.
+22. Foot of the rock - KEEP: lower cracked lumps under the table, between its legs.
+23. Barred arch - KEEP: a round arch of about seven rough pinkish white blocks in the right end of the rock.
+24. Bars - KEEP: a thick lattice of black iron bars fills the arch, dark behind.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO banner, NO emblem, NO anvil, NO chimney, NO smoke, NO fire, NO glow, NO window, NO door, NO iron straps on the timber. The ring of the dome is the only blue.

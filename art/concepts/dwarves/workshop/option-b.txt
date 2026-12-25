@@ -1,0 +1,23 @@
+PARTS:
+1. Two chimneys - ADAPT: same straight round pipes, places and height; forged dark iron, dull, soot running down from the mouths, rust streaks.
+2. Chimney caps - KEEP: smooth round end like a thumb.
+3. Chimney mouths - ADAPT: same round openings turned towards the dome, wider, with a thicker lip, black with soot, so that they read from high above.
+4. Two team bands - ADAPT: same rings under the caps, twice as high, of worn BLUE painted iron with chipped edges, like the bands of the Tower.
+5. Rivets - ADAPT: same upright rows all over, but fewer and larger heads of worn grey iron.
+6. Great dome - KEEP: smooth bare half ball of two curved iron shells, broad soft shine, orange-brown rust low on the front shell. No ribs, plates or spike.
+7. Slit - ADAPT: same open strip between the shells, a little wider; the shells show a thick iron edge; inside, brown clay and the dark of the hall.
+8. Smoke hole - KEEP: round and black at the top, half of it cut out of each shell, soot around it.
+9. Rim - ADAPT: same thick round roll, of the pale clay of the Armory and Citadel rims.
+10. Drum - ADAPT: same round wall; clay in deep, wavy, broken level layers with rain streaks, exactly as on the Armory.
+11. Window - KEEP: one, wide and low, flat sill and flat arch, open: no glass, bars or shutters.
+12. Window frame - ADAPT: same blocks on all four sides, larger and fewer (12), of pale worn clay stone.
+13. Wood shavings - ADAPT: inside, a heavy oak workbench with shavings and a row of bolt shafts.
+14. Door frame - ADAPT: same outline and place; 13 thick rough blocks painted worn team BLUE, bare stone at the chipped edges, exactly like the door of the Armory.
+15. Door - ADAPT: same wide closed double door of very dark upright planks, with two dark iron straps.
+16. Two skulls - REPLACE: by two heavy forged iron ring knockers at the same places. No skulls.
+17. Ramp - ADAPT: same broad pale ramp, five low steps with hollowed, worn middles.
+18. Upper step of the foot - KEEP: a thick round roll of clay all around the drum.
+19. Lower step of the foot - ADAPT: same low ring, of rough pale clay, damp and muddy at the ground.
+20. Three racks - ADAPT: same three places; thicker dark oak rails with iron corners, five thick crossbow bolts as tall as a dwarf in each, with big dark iron heads, clear from high above.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, as one of the family of the approved clay Armory, Citadel and Tower. Add nothing that is not in the list: NO banner, NO emblem, NO small windows.
