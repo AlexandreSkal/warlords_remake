@@ -1,7 +1,7 @@
 ---
 id: T342
 title: Sides and stages of the Gold Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T342-gold-mine-views
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the sides and the two stages of the Gold Mine in the Hub.
+waiting_on: null
 ---
 
 ## Goal
@@ -32,7 +31,7 @@ materials; the sides match. Steps `views` and `construction`.
       everything inside 10.4 m.
 - [x] No builders, scaffolding, crane, emblem or people of the mine.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `views` and `construction`.
+- [x] Owner accepts them; then mark `views` and `construction`.
 
 ## Implementer report
 
