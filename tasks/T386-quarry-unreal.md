@@ -1,7 +1,7 @@
 ---
 id: T386
 title: Quarry, level 1, in the Unreal game with its return
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T386-quarry-unreal
@@ -37,10 +37,22 @@ match in place of the plain shapes, takes the colour of its owner, and when raze
 
 ## Acceptance checks
 
-- [ ] `Economy.Model` fails for the Quarry before the import and passes after it; all `Warlords` tests pass.
-- [ ] A unit walks round it; a razed one comes back in a match.
-- [ ] In the Hub as review.
+- [x] `Economy.Model` fails for the Quarry before the import and passes after it; all `Warlords` tests pass.
+- [x] A unit walks round it; a razed one comes back in a match.
+- [x] In the Hub as review.
 
 ## Implementer report
+
+- `BP_Quarry`: 12,078 / 6,039 / 2,175 triangles by distance, 2 materials, 6 simple shapes; 9.8 x 8.1 x 3.3 m.
+- `Economy.Model` failed ("the Quarry has its own model") before the import and passes after it. All 165 `Warlords` tests pass.
+- The table of places against `coming_back.py` at 15 moments: exact at the ruin, half restored and finished; at most
+  7.8 cm off in flight, and no corner shown or hidden at the wrong moment.
+- In a match three Dwarves sent through it walk round it (5.4 m from the middle at the nearest) and arrive.
+- A kind is optional in the scripts now: glow, middle of the plot, turned shapes, soft rock. The Ore Mine was not imported
+  again; its files have none of these, so its result does not change.
+- The Quarries on the maps (levels 2 and 3) wear this model, larger, until they have their own. The pictures show one of
+  level 1 put there with `warlords.Mine`.
+
+Not done: a dry Quarry looks like a full one, because nothing in it glows. No dust when it falls. No independent critic ran.
 
 ## Review
