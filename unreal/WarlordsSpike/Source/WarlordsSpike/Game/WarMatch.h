@@ -7,6 +7,7 @@
 #include "WarMatch.generated.h"
 
 class AWarSide;
+class URTSUnitMovement;
 class UWarBody;
 class UWarUnit;
 struct FWarHero;
@@ -110,6 +111,8 @@ public:
 
 private:
 	void Step();
+	/** Which units make way for their own side, and which are solid (content/mechanics/step-aside.json). */
+	void TeachWay(URTSUnitMovement& Army) const;
 
 	UPROPERTY(Transient) TArray<TObjectPtr<AWarSide>> AllSides;
 	UPROPERTY(Transient) TArray<TObjectPtr<UWarBody>> AllBodies;

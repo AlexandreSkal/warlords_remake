@@ -154,9 +154,10 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "In Unreal use avoidance between moving units, but keep standing units solid."
+        "state": "partial",
+        "note": "RTSUnitMovement (T325): an idle unit makes way for its own side and goes back, also out of a lane for one; units with an order, in a fight or on Stand Ground and every enemy are solid. Missing: a blocked unit slides along and gives up after 5 s instead of searching for another way; two that walk toward each other in a lane still squeeze past."
       },
+      "values": "mechanics/step-aside",
       "ours": {
         "rule": "As in WBC2, but an idle unit steps aside for units of its own side that want to pass, and goes back. Units that fight, work or hold their place stay solid, and so does every enemy.",
         "decided": "owner, 2026-12-25 (T248, 46)"

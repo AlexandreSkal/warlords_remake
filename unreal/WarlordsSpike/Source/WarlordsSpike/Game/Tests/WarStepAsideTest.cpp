@@ -1,0 +1,222 @@
+#include "Components/CapsuleComponent.h"
+#include "Game/Buildings/WarBuildingsTest.h"
+#include "Game/Tests/WarTestWorld.h"
+#include "GameFramework/Character.h"
+#include "NavMesh/RecastNavMesh.h"
+#include "RTSUnitMovement.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+namespace
+{
+	/** Two fields with one lane between them, as wide as one unit: 8 m along X, through a wall across the whole land. */
+	struct FLane : FWarTestWorld
+	{
+		static constexpr float HalfLong = 400.f, HalfWide = 70.f, Land = 3000.f;
+		URTSUnitMovement* Army = World->GetSubsystem<URTSUnitMovement>();
+
+		explicit FLane(bool bWalls = true)
+		{
+			// In layers of 1 m: inside one tall hollow box the floor would count as ground to walk on.
+			for (int32 Layer = 0; bWalls && Layer < 8; ++Layer)
+			{
+				const float Side = Layer % 2 ? 1.f : -1.f;
+				AStaticMeshActor* Wall = World->SpawnActor<AStaticMeshActor>(FVector(0.f, Side * (HalfWide + Land) / 2.f, 50.f + 100.f * (Layer / 2)), FRotator::ZeroRotator);
+				Wall->SetMobility(EComponentMobility::Movable);
+				Wall->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+				Wall->SetActorScale3D(FVector(2.f * HalfLong, Land - HalfWide, 100.f) / 100.f);
+			}
+			UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
+			Nav->OnNavigationBoundsUpdated(World->SpawnActor<AWarTestNavBounds>());
+			Run(0.1f);
+			Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+		}
+
+		UWarUnit* Runner(float X, float Y = 0.f, int32 Side = 1) { return Unit(TEXT("dwarf-runner"), Side, X, Y); }
+
+		void Send(UWarUnit& Unit, float X, float Y = 0.f, EWarOrder Kind = EWarOrder::Move)
+		{
+			FWarOrder Order;
+			Order.Kind = Kind;
+			Order.Place = FVector(X, Y, 0.f);
+			Match->Order(Unit.GetSide(), {&Unit}, Order, false);
+		}
+
+		static double Between(const UWarUnit& A, const UWarUnit& B) { return FVector::Dist2D(A.Place(), B.Place()); }
+
+		/** What became of Stands while Walks went from one field to the other. */
+		struct FPassed { float Seconds = 0.f; double Closest = MAX_dbl, Moved = 0.0; };
+		FPassed Pass(UWarUnit& Walks, const UWarUnit& Stands, float X, float Most = 20.f)
+		{
+			const FVector Home = Stands.Place();
+			FPassed Seen;
+			Send(Walks, X);
+			Seen.Seconds = Until([&]
+			{
+				Seen.Closest = FMath::Min(Seen.Closest, Between(Walks, Stands));
+				Seen.Moved = FMath::Max(Seen.Moved, FVector::Dist2D(Home, Stands.Place()));
+				return !Walks.Now();
+			}, Most);
+			return Seen;
+		}
+	};
+
+	void Tell(const TCHAR* What, const FLane::FPassed& Seen, const UWarUnit& Walks, const UWarUnit& Stands)
+	{
+		UE_LOG(LogWar, Display, TEXT("%s: %.1f s, never nearer than %.0f cm, he moved %.0f cm; now the walker is at %.0f %.0f and he at %.0f %.0f"),
+			What, Seen.Seconds, Seen.Closest, Seen.Moved, Walks.Place().X, Walks.Place().Y, Stands.Place().X, Stands.Place().Y);
+	}
+}
+
+WAR_TEST(FWarStepAsideLaneTest, "Base.StepAside.Lane")
+bool FWarStepAsideLaneTest::RunTest(const FString&)
+{
+	FLane Test;
+	UWarUnit* Stands = Test.Runner(0.f);
+	UWarUnit* Walks = Test.Runner(-1500.f);
+	Test.Run(1.f);
+	const FVector Home = Stands->Place();
+	const double Touch = Stands->Radius() + Walks->Radius();
+	const FLane::FPassed Seen = Test.Pass(*Walks, *Stands, 1500.f);
+	Tell(TEXT("idle"), Seen, *Walks, *Stands);
+	TestTrue(TEXT("the walker gets through the lane"), Seen.Seconds > 0.f && FVector::Dist2D(Walks->Place(), FVector(1500.f, 0.f, 0.f)) < 60.f);
+	TestTrue(FString::Printf(TEXT("nobody walks through anybody: %.0f of %.0f cm"), Seen.Closest, Touch), Seen.Closest > 0.8 * Touch);
+	TestTrue(TEXT("he leaves the lane"), Seen.Moved > FLane::HalfLong);
+	Test.Run(6.f);
+	TestTrue(FString::Printf(TEXT("and is back in his place: %.0f cm from it"), FVector::Dist2D(Home, Stands->Place())), FVector::Dist2D(Home, Stands->Place()) < 30.0);
+	TestTrue(TEXT("asleep again"), Test.Army->IsAsleep(*Stands->Character()) && !Test.Army->IsWalking(*Stands->Character()));
+	return true;
+}
+
+WAR_TEST(FWarStepAsideOpenTest, "Base.StepAside.Open")
+bool FWarStepAsideOpenTest::RunTest(const FString&)
+{
+	FLane Test(false);
+	UWarUnit* Stands = Test.Runner(0.f);
+	UWarUnit* Walks = Test.Runner(-1500.f);
+	Test.Run(1.f);
+	const FVector Home = Stands->Place();
+	const double Yaw = Stands->GetOwner()->GetActorRotation().Yaw;
+	const FLane::FPassed Seen = Test.Pass(*Walks, *Stands, 1500.f);
+	Tell(TEXT("idle in the open"), Seen, *Walks, *Stands);
+	TestTrue(TEXT("in the open a step to the side is enough"), Seen.Seconds > 0.f && Seen.Closest > 0.9 * (Stands->Radius() + Walks->Radius()) && Seen.Moved < 200.0);
+	Test.Run(3.f);
+	TestTrue(TEXT("and he goes back to it, facing as before"), FVector::Dist2D(Home, Stands->Place()) < 30.0
+		&& FMath::Abs(FMath::FindDeltaAngleDegrees(Yaw, Stands->GetOwner()->GetActorRotation().Yaw)) < 2.0);
+	const FVector Rests = Stands->Place();
+	Test.Run(3.f);
+	TestTrue(TEXT("where he stays"), Stands->Place().Equals(Rests, 0.1) && Test.Army->Asleep() == 2);
+	return true;
+}
+
+WAR_TEST(FWarStepAsideSolidTest, "Base.StepAside.Solid")
+bool FWarStepAsideSolidTest::RunTest(const FString&)
+{
+	const auto Blocks = [&](FLane& Test, const TCHAR* What, UWarUnit& Stands)
+	{
+		UWarUnit* Walks = Test.Runner(-1500.f);
+		Walks->MaxHits = Walks->Hits = 100000.f;
+		Test.Run(1.f);
+		const FLane::FPassed Seen = Test.Pass(*Walks, Stands, 1500.f);
+		Tell(What, Seen, *Walks, Stands);
+		TestTrue(FString::Printf(TEXT("%s: he keeps his place, moved %.0f cm"), What, Seen.Moved), Seen.Moved < 5.0);
+		TestTrue(FString::Printf(TEXT("%s: nobody gets past"), What), Walks->Place().X < Stands.Place().X && Seen.Closest > 0.8 * (Stands.Radius() + Walks->Radius()));
+		TestTrue(FString::Printf(TEXT("%s: the walker gives up in the end"), What), Seen.Seconds > 0.f);
+	};
+	{
+		FLane Test;
+		UWarUnit* Stands = Test.Runner(0.f);
+		Test.Send(*Stands, 0.f, 0.f, EWarOrder::Hold);
+		Blocks(Test, TEXT("hold"), *Stands);
+		// Told to stop, he has nothing to do any more.
+		Stands->Stop();
+		UWarUnit* Next = Test.Runner(-1500.f, 300.f);
+		TestTrue(TEXT("idle again, he makes way"), Test.Pass(*Next, *Stands, 1500.f).Moved > FLane::HalfLong && Next->Place().X > 1400.f);
+	}
+	{
+		FLane Test;
+		UWarUnit* Stands = Test.Runner(0.f);
+		Stands->Stance = EWarStance::StandGround;
+		Blocks(Test, TEXT("stand ground"), *Stands);
+	}
+	{
+		FLane Test;
+		// A soldier of the other side strikes who comes near; this one does not run after him.
+		UWarUnit* Stands = Test.Runner(0.f, 0.f, 2);
+		Stands->Stance = EWarStance::StandGround;
+		Blocks(Test, TEXT("enemy"), *Stands);
+	}
+	{
+		FLane Test;
+		UWarUnit* Stands = Test.Runner(0.f);
+		UWarUnit* Foe = Test.Runner(100.f, 0.f, 2);
+		Foe->MaxHits = Foe->Hits = Stands->MaxHits = Stands->Hits = 100000.f; // a long fight
+		Test.Run(2.f);
+		Blocks(Test, TEXT("fight"), *Stands);
+	}
+	{
+		FLane Test(false);
+		UWarUnit* Stands = Test.Runner(0.f);
+		UWarUnit* Walks = Test.Runner(-1500.f);
+		Test.Send(*Stands, 0.f, 0.f, EWarOrder::Hold);
+		Test.Run(1.f);
+		const FLane::FPassed Seen = Test.Pass(*Walks, *Stands, 1500.f);
+		Tell(TEXT("hold in the open"), Seen, *Walks, *Stands);
+		TestTrue(TEXT("in the open the walker goes round him"), Walks->Place().X > 1400.f && Seen.Moved < 5.0 && Seen.Closest > 0.8 * (Stands->Radius() + Walks->Radius()));
+	}
+	return true;
+}
+
+WAR_TEST(FWarStepAsideRestTest, "Base.StepAside.Rest")
+bool FWarStepAsideRestTest::RunTest(const FString&)
+{
+	// Who still moves in the last seconds, and how far.
+	const auto Restless = [](FLane& Test, const TArray<UWarUnit*>& All, float Seconds)
+	{
+		TArray<FVector> Was;
+		for (const UWarUnit* Each : All) { Was.Add(Each->Place()); }
+		double Most = 0.0;
+		Test.Until([&]
+		{
+			for (int32 Index = 0; Index < All.Num(); ++Index) { Most = FMath::Max(Most, FVector::Dist2D(Was[Index], All[Index]->Place())); }
+			return false;
+		}, Seconds);
+		return Most;
+	};
+	{
+		FLane Test;
+		UWarUnit* Left = Test.Runner(-1500.f);
+		UWarUnit* Right = Test.Runner(1300.f);
+		Test.Run(1.f);
+		Test.Send(*Left, 0.f);
+		Test.Send(*Right, 0.f);
+		const float Took = Test.Until([&] { return !Left->Now() && !Right->Now(); }, 30.f);
+		Test.Run(6.f);
+		const double Moved = Restless(Test, {Left, Right}, 10.f);
+		UE_LOG(LogWar, Display, TEXT("both to one place: %.1f s, never nearer than 0 cm; now at %.0f and %.0f, then %.1f cm"), Took, Left->Place().X, Right->Place().X, Moved);
+		TestTrue(TEXT("two sent to one place in the lane from both ends come to rest"), Took > 0.f && Moved < 1.0 && Test.Army->Asleep() == 2);
+	}
+	{
+		FLane Test;
+		TArray<UWarUnit*> Group;
+		for (int32 Index = 0; Index < 24; ++Index)
+		{
+			Group.Add(Test.Runner(-2000.f + 110.f * (Index % 6), -200.f + 110.f * (Index / 6)));
+		}
+		Test.Run(1.f);
+		FWarOrder Order;
+		Order.Place = FVector(1500.f, 0.f, 0.f);
+		Test.Match->Order(1, Group, Order, false);
+		const float Took = Test.Until([&] { return !Group.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; }); }, 60.f);
+		Test.Run(8.f);
+		const double Moved = Restless(Test, Group, 10.f);
+		int32 Through = 0;
+		for (const UWarUnit* Each : Group) { Through += Each->Place().X > FLane::HalfLong; }
+		UE_LOG(LogWar, Display, TEXT("a group through the lane: %.1f s, never nearer than 0 cm; %d of 24 through, then %.1f cm"), Took, Through, Moved);
+		TestTrue(TEXT("a group goes through the lane, and stands still at its goal"), Took > 0.f && Through == 24 && Moved < 1.0);
+		TestEqual(TEXT("all asleep"), Test.Army->Asleep(), 24);
+	}
+	return true;
+}
+
+#endif

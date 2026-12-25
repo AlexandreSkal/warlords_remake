@@ -185,9 +185,14 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		return EWarWalk::Blocked;
 	}
 	const double Time = GetWorld()->GetTimeSeconds();
+	URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+	FVector Home;
+	if (!Now() && Army && Army->IsAside(*Body, Home) && FVector::Dist2D(Home, To) <= Within + Radius())
+	{
+		return EWarWalk::Walking; // it has left this place to let another pass, and goes back by itself
+	}
 	// On a nav mesh its steps are taken by URTSUnitMovement: the mesh leaves out what cannot be walked through.
 	// Without one the engine walks it, against the walls it meets.
-	URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
 	const bool bStopped = !(Army && Army->IsWalking(*Body)) && Controller->GetMoveStatus() == EPathFollowingStatus::Idle;
 	const bool bMayAsk = AskedAt < 0.0 || Time - AskedAt >= AskAgain;
 	if (bMayAsk && (!bWalking || bStopped || FVector::Dist2D(Goal, To) > GoalMoved))

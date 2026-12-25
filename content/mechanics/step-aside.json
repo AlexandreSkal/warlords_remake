@@ -1,0 +1,42 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "step-aside",
+  "name": "Stepping aside",
+  "status": "implemented",
+  "category": "movement",
+  "summary": "An idle unit in the way of a walking one of its own side goes to free ground, lets it pass and goes back to its place. Units with an order, in a fight or told to stand their ground are solid, and so is every unit of another side.",
+  "parameters": [
+    {
+      "id": "look-cells",
+      "type": "number",
+      "default": 2,
+      "description": "An idle unit sees one coming at this distance, from edge to edge."
+    },
+    {
+      "id": "reach-cells",
+      "type": "number",
+      "default": 10,
+      "description": "The longest way it goes to free ground. In a longer lane it stays, and the two squeeze past each other."
+    },
+    {
+      "id": "gap-cells",
+      "type": "number",
+      "default": 0.1,
+      "description": "Room it leaves between itself and the way of the other."
+    },
+    {
+      "id": "wait-seconds",
+      "type": "number",
+      "default": 0.5,
+      "description": "It waits this long after the last one has passed before it goes back, and before it looks again when it found no free ground."
+    },
+    {
+      "id": "look-seconds",
+      "type": "number",
+      "default": 0.1,
+      "description": "Time between two looks for walking units."
+    }
+  ],
+  "notes": "Owner, 2026-12-25 (T248, 46; T325). WBC2 has no such rule: there nobody makes way. All numbers are ours. Only where units walk on a nav mesh. Read by Unreal; not in the simulation."
+}

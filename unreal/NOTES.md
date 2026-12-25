@@ -846,6 +846,28 @@ mode; setting only an acceleration on a sleeping unit does too.
   at the computer player first (both sides lose soldiers in defence and never
   gather a wave).
 
+## Units step aside (T325)
+
+- `UWarMatch::TeachWay` tells `URTSUnitMovement` the side of a unit and
+  whether it is idle: no order, no victim, not on Stand Ground. Numbers:
+  `content/mechanics/step-aside.json`.
+- Ten times a second `LookForWalkers` finds idle units in the way of a walking
+  one of their side. They go beside its way; where neither side has room, to
+  the first free ground along it, past the end of the lane. They walk back when
+  nobody comes, and turn as they stood. An army at rest skips all of it.
+- A new order, a fight or any other walk ends it. While a unit is aside,
+  `UWarUnit::Walk` answers "walking" to a wish to go to its old place, so that
+  the post of `UWarCombat` does not call it back too early.
+- Other standing units are solid (`FBody::Side`, `bStands`, `bIdle`): the push
+  moves only the walker, and a walker that touches one stays on the nav mesh.
+- `warlords.StepAside 0` and `warlords.SolidUnits 0` give back what was before:
+  everybody squeezed past everybody, in a lane down to 48 of 84 cm.
+- Only on a nav mesh, and only units with `RTSUnitClips` (stand-ins are not in
+  the army). A test wall must be low or in layers: the floor inside a tall
+  hollow box counts as ground.
+- `-TestSeed=N` gives the test worlds other dice; `-dpcvars=name=0` switches a
+  console variable off for a whole test run.
+
 ## Effects (T280)
 
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout

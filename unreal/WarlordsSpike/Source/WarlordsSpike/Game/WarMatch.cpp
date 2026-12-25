@@ -2,10 +2,13 @@
 
 #include "Game/WarTiming.h"
 #include "Engine/World.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarStandIn.h"
 #include "Game/WarUnit.h"
+#include "GameFramework/Character.h"
+#include "RTSUnitMovement.h"
 #include "RTSUnitOrders.h"
 
 namespace
@@ -20,6 +23,10 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	Dice.Initialize(SeedFrom(FCommandLine::Get()));
 	UE_LOG(LogWar, Display, TEXT("The dice of this match start from -WarSeed=%d"), Dice.GetInitialSeed());
+	if (URTSUnitMovement* Army = Collection.InitializeDependency<URTSUnitMovement>())
+	{
+		TeachWay(*Army);
+	}
 	Teach(EWarOrder::Move, [](UWarUnit& Unit, FWarOrder& Order, float)
 	{
 		return Unit.Walk(Order.Place) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
@@ -41,6 +48,24 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 			}
 		}
 		return FString();
+	});
+}
+
+void UWarMatch::TeachWay(URTSUnitMovement& Army) const
+{
+	const auto Value = [](const TCHAR* Name) { return float(FWarCatalog::Get().Number(TEXT("step-aside"), Name)); };
+	const FRTSStepAside Rule = {Value(TEXT("look-cells")) * War::Cell, Value(TEXT("reach-cells")) * War::Cell, Value(TEXT("gap-cells")) * War::Cell,
+		Value(TEXT("wait-seconds")), Value(TEXT("look-seconds"))};
+	Army.MakeWay(Rule, [](const ACharacter& Character) -> FRTSStanding
+	{
+		const UWarUnit* Unit = Character.FindComponentByClass<UWarUnit>();
+		if (!Unit)
+		{
+			return {};
+		}
+		const UWarCombat* Combat = Character.GetWorld()->GetSubsystem<UWarCombat>();
+		// An order of any kind, a fight or the order to stand its ground keeps it where it is.
+		return {Unit->GetSide(), !Unit->Now() && Unit->Stance != EWarStance::StandGround && !(Combat && Combat->Victim(*Unit))};
 	});
 }
 
