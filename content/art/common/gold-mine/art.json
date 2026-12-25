@@ -6,5 +6,141 @@
   "name": "Gold Mine",
   "kind": "building",
   "unitId": "brg0",
-  "slots": {}
+  "slots": {
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:15:29.648Z",
+          "author": "claude",
+          "note": "The WBC2 mine in a neutral look: weathered grey-brown oak, black tarred winding frames, forged iron tyres and bands, feet on stones, bigger blue shoes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2358421,
+              "sha256": "8a1aa7c21c8cb06dd7dbd8774bdc93b6789ba0c449cd6ecc8765775f13a4e85d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2622843,
+              "sha256": "c716d0311af6c4898a564a4de11462a4691a455397729a55099cb87d96d8f7c6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/gold-mine/option-prompt.txt + option-b.txt + option-b-fix.txt",
+            "references": [
+              "WBC2 Gold Mine level 1 (BRG0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/gold-mine/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 23 parts are there and the identifying ones are clear. In the battle the shaft under the lower floor is not black, and in the front view the back drum looks larger than the front one; the corner view rules."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho e Alcatrão"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:15:29.769Z",
+          "author": "claude",
+          "note": "The same mine designed today: cast iron drums with open holes, trestle frames, struts under the platform, stone feet, an ore bucket on the rope and a longer trough that pours on the heap",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2348514,
+              "sha256": "7680063eaa0583e5190b8000f99ac1f2450f327bedf91910eb279c4c80534f84"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2965724,
+              "sha256": "276b00bb5b58990f8861172756d8f574ce4ded80c9220db5edbf7cbb54c40782"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/gold-mine/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Gold Mine level 1 (BRG0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/gold-mine/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 23 parts are there or adapted as asked. The mine and the dwarves are about 8% larger than the guide in the battle, and on the sheet the hole of the upper platform is hardly seen."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Balde e Calha"
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:17:30.531Z",
+          "author": "claude",
+          "note": "The WBC2 mine itself with real materials: red-brown timber tower, two black drums with the rope coil, black frames with blue shoes, trough over the spoil heap, cart full of gold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2424161,
+              "sha256": "df6854a6814f81ffab70d38a2f2506838c86a2c9d9e149151264ad62db9b518b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2595632,
+              "sha256": "d8da1196e4b76406303f5b4ca4d6f88daef19c0db7c98f10cd9800560f987398"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/gold-mine/option-prompt.txt + option-a.txt + option-a-fix.txt + option-a2-fix.txt",
+            "references": [
+              "WBC2 Gold Mine level 1 (BRG0), portrait and game picture, enlarged",
+              "scale guide, art/concepts/common/gold-mine/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 23 parts are there, at their places, after two corrections (shoes, barrels, split board, straps). The rope coil looks a little braided."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Torre do Guincho"
+    }
+  }
 }

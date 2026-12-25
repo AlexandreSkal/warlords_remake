@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Correct both pictures of one option: fix_option.sh <a|b|c> <empty work folder> <work folder of make_option.sh>
+# Correct both pictures of one option: fix_option.sh <a|a2|b> <empty work folder> <work folder of make_option.sh>
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); x=$1 work=$2 old=$3
 mkdir -p "$work"
