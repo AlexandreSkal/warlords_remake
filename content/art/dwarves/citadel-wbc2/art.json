@@ -145,6 +145,55 @@
         }
       ],
       "title": "Moderna: Taipa e Vigas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:42:30.712Z",
+          "author": "claude",
+          "note": "Final concept from VA01, same parts and size: finer wavy grain on the clay, clay instead of stretched grain on the edge of the roof disc, larger hammer on the banners, pale frames mottled with brown",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3109424,
+              "sha256": "4039fbdab7a0b9cb8a546ab822ff9b7c8a110f0777cdc64269e153ef20554b73"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3803908,
+              "sha256": "c34c98da856ec65a1cee6c25f861c1c56d69e78080391578e37b5224fcfec960"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/citadel-wbc2/levels/levels.py, level 1",
+            "references": [
+              "concept/option-a@v001 and its solid, citadel.py",
+              "WBC2 Dwarf Citadel BKD0, enlarged",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 26 parts of VA01 and of wbc2-details.md are there, same size and cameras. The stains on the pale frames are still softer than in WBC2. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Fiel: Barro e Anel Azul"
     }
   },
   "steps": {
