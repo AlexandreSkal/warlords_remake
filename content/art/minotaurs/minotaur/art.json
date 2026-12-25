@@ -776,6 +776,51 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T23:11:33.077Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: the blue Minotaur with an Infantry, a Crossbow, a Lord and a Berserker beside him runs on a click, then kills a red Infantry with the flail; a red Minotaur stands by. Same model as v001, 4 versions by distance (T414)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3825234,
+              "sha256": "4c91c2ffec7fd7b8b5591073b69bc42bf23a5bcd543d94a48935bfc3bf2dcfcc"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3560053,
+              "sha256": "aec2e51620b11b56387467d4c7a942090d267d15629211802b60266ee792a7a5"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3715115,
+              "sha256": "61a82426b8b9c9dbd7b76ab2a5f53a2c201b03cc41327b69595c441a632fd3c8"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/minotaur.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/idle-swing@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1235,6 +1280,11 @@
     "animation": {
       "done": "2026-12-25T22:30:32.319Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-25T23:11:33.400Z",
+      "by": "claude",
       "concept": "v001"
     }
   }
