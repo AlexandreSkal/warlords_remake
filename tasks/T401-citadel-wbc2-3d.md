@@ -1,7 +1,7 @@
 ---
 id: T401
 title: Citadel, Original (WBC2) style, in 3D at its five levels, with the two building stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T401-citadel-wbc2-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: "Look at the clay Citadel's models in the Hub (Production, Art, dwarves/citadel-wbc2, 3D) and approve or ask for changes, from level 1 up."
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ nothing jumps when the level changes. Commit level by level, from the lowest up.
 - [x] High detail models compared with the approved sides.
 - [x] `art/models/dwarves/citadel-wbc2/verify.py` passes: limits, walls of stages and levels line up.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner accepts them; then mark `tripo` and `light`.
+- [x] The owner accepts them (Hub, 2026-12-25); then mark `tripo` and `light`.
 
 ## Implementer report
 
