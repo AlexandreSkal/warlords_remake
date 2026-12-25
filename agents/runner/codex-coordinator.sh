@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the Codex coordinator once (profile-2). Started hourly from 18:25 to
 # 04:25 by the systemd user timer warlords-codex. Runs only on runner_host, where
-# the worktrees, Godot and the game data are, so that the older Windows scheduled
+# the worktrees and the game data are, so that the older Windows scheduled
 # task cannot start a second coordinator. Runs only in the night window, ends
 # every day at 05:00 so the Codex 5h window has reset by the morning, and stops
 # at 100% of the Codex limit.

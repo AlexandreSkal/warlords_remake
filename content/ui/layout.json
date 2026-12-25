@@ -291,43 +291,6 @@
       }
     },
     {
-      "id": "build-warning",
-      "name": "Build warning",
-      "short": "Warning",
-      "boxes": {
-        "1920x1080": [
-          12,
-          96,
-          560,
-          44
-        ],
-        "1280x720": [
-          8,
-          64,
-          373,
-          29
-        ]
-      },
-      "contents": [
-        "Out-of-date build banner"
-      ],
-      "interactions": [
-        "Read only; shown only when game/bin/build.stamp is stale"
-      ],
-      "keys": [],
-      "wbc2": null,
-      "aoe2": {
-        "screen": "hud",
-        "region": "game-notification"
-      },
-      "compare": {
-        "current": "Red text over the resource panel.",
-        "wbc2": "None.",
-        "aoe2": "Notification banner.",
-        "why": "Below the top bar so it covers no counter."
-      }
-    },
-    {
       "id": "card-dialog",
       "name": "Build and recruit dialog",
       "short": "Dialog",
@@ -892,32 +855,6 @@
       "key": "Arrows",
       "action": "Move the camera (also the screen edge)",
       "where": "Anywhere"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/ui-assets/classic-hero.png",
-      "alt": "Classic UI at 1920x1080: Hero selected, buildings dialog open",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "src": "/ui-assets/classic-building.png",
-      "alt": "Classic UI at 1920x1080: Barracks with four Pikemen queued and the produce dialog",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "src": "/ui-assets/classic-hero-1280x720.png",
-      "alt": "Classic UI at 1280x720: Hero selected, buildings dialog open",
-      "width": 1280,
-      "height": 720
-    },
-    {
-      "src": "/ui-assets/classic-building-1280x720.png",
-      "alt": "Classic UI at 1280x720: Barracks with its queue and the produce dialog",
-      "width": 1280,
-      "height": 720
     }
   ],
   "questions": [

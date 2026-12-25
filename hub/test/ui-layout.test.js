@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -77,17 +77,12 @@ test('the committed layout is the approved Classic UI at 1920x1080 and 1280x720'
     assert.ok(keys.has(key), key);
   }
   assert.ok(!layout.keyTable.some(row => /^F[1-9]$/.test(row.key)), 'F1-F9 are gone');
-  for (const shot of layout.screenshots) {
-    const name = shot.src.replace('/ui-assets/', '');
-    await stat(fileURLToPath(new URL('../../content/ui/screenshots/' + name, import.meta.url)));
-  }
 });
 
-test('a key table and screenshots must be well formed when present', () => {
+test('a key table must be well formed when present', () => {
   const layout = sample();
   layout.keyTable = [{ key: 'A', action: 'Attack', where: 'Command grid' }, { key: 'B', action: '' }];
-  layout.screenshots = [{ src: '/ui-assets/a.png', alt: 'A', width: 1920, height: 1080 }, { src: 'http://x/a.png', alt: 'B' }];
-  assert.deepEqual(validateLayout(layout).map(error => error.field), ['keyTable.1', 'screenshots.1']);
+  assert.deepEqual(validateLayout(layout).map(error => error.field), ['keyTable.1']);
 });
 
 test('every WBC2 and AoE2 region the proposal cites exists in the reference notes', async () => {

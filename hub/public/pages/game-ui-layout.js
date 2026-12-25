@@ -115,14 +115,6 @@ function keyTable(rows) {
         el('th', { scope: 'row' }, el('kbd', {}, key)), el('td', {}, action), el('td', {}, where)))))));
 }
 
-function screenshots(shots) {
-  return el('section', { class: 'panel', 'aria-labelledby': 'shots' },
-    el('h2', { id: 'shots' }, 'In game'),
-    el('p', {}, 'Captured by game/capture_hud.gd under a headless gamescope.'),
-    el('div', { class: 'ui-compare' }, shots.map(({ src, alt, width, height }) =>
-      el('figure', {}, el('img', { src, alt, width, height, class: 'layout-shot' }), el('figcaption', {}, alt)))));
-}
-
 export default async function gameUiLayout() {
   main.append(link('UI', '/game/ui'));
   const { layout, errors } = await api('/api/ui/layout');
@@ -131,7 +123,7 @@ export default async function gameUiLayout() {
   if (!layout) return main.append(empty('No layout yet. Add content/ui/layout.json.'));
   main.append(el('p', { role: 'status', class: approved ? '' : 'draft' }, approved
     ? 'Approved by the owner (' + layout.task + ').'
-    : 'Proposal (' + layout.task + ') · waiting for owner approval before it is built in Godot.'));
+    : 'Proposal (' + layout.task + ') · waiting for owner approval before it is built.'));
   if (errors.length) {
     main.append(el('div', { class: 'empty', role: 'alert' }, 'The layout file has errors: ',
       el('ul', {}, errors.map(({ field, message }) => el('li', {}, field + ': ' + message)))));
@@ -140,7 +132,6 @@ export default async function gameUiLayout() {
     el('nav', { 'aria-label': 'Sections' }, el('ul', {},
       el('li', {}, link('Wireframes', '#wireframes')), el('li', {}, link('Regions', '#regions')),
       ...(layout.keyTable ? [el('li', {}, link('Keys', '#keys'))] : []),
-      ...(layout.screenshots ? [el('li', {}, link('In game', '#shots'))] : []),
       el('li', {}, link('Side by side', '#compare')),
       ...(layout.current ? [el('li', {}, link('Current game', '#current'))] : []),
       el('li', {}, link('Open questions', '#questions')))),
@@ -155,7 +146,6 @@ export default async function gameUiLayout() {
       el('h2', { id: 'regions' }, 'Regions'),
       layout.regions.map(region => regionArticle(region, layout.resolutions))),
     ...(layout.keyTable ? [keyTable(layout.keyTable)] : []),
-    ...(layout.screenshots ? [screenshots(layout.screenshots)] : []),
     el('section', { class: 'panel', 'aria-labelledby': 'compare' },
       el('h2', { id: 'compare' }, 'Side by side'),
       el('p', {}, 'Reference pages: ', link('WBC2 user interface', '/reference/ui'), ' · ',
