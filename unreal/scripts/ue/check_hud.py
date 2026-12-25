@@ -147,6 +147,49 @@ shot {OUT}/11-aim.png
 click 960 300
 5
 expect status ''
+look runelord
+40
+build trading-post 960 330
+20
+on trading-post
+10
+expect selected 1 'Trading Post'
+shot {OUT}/11b-post.png
+10
+stock 500 400 800 300
+click 857 847
+10
+expect dialog 6
+click 655 436
+click 345 502
+click 370 568
+5
+shot {OUT}/11c-trade.png
+5
+click 660 644
+10
+expect metal 500 crystal 600 stone 300
+key E
+key S
+key X
+key T
+10
+expect metal 550 crystal 600 stone 200
+stock 500 990 800 300
+15
+shot {OUT}/11d-trade-near-limit.png
+5
+key T
+10
+expect metal 1000 crystal 800 stone 280
+key T
+10
+expect metal 1000 crystal 800 stone 280
+shot {OUT}/11e-trade-full.png
+10
+key Escape
+5
+expect dialog 0
 lose 2
 30
 shot {OUT}/12-victory.png
