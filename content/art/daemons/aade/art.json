@@ -1208,7 +1208,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T02:28:29.147Z",
+          "created": "2026-12-25T02:28:52.253Z",
           "author": "claude",
           "note": "Hangs in the air, body level, whip coiled, one soft wing beat; WBC2 only glides (T313)",
           "basedOn": null,
@@ -1230,94 +1230,6 @@
             "rig/body@v001"
           ],
           "code": "VA01"
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-25T02:28:29.203Z",
-          "author": "claude",
-          "note": "Hangs in the air, body level, whip coiled, one soft wing beat; WBC2 only glides (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Idle.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 319101,
-              "sha256": "f994b0153e6b7774f5913af44bc7c88c340cbf065e4808c8448668361ce7b098"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA02"
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-25T02:28:29.253Z",
-          "author": "claude",
-          "note": "Hangs in the air, body level, whip coiled, one soft wing beat; WBC2 only glides (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Idle-vs-wbc2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 561329,
-              "sha256": "8bed1308cd20e527a5de60c8ef19f9bcb6af05e4098dc7b73f92f847a1df2110"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA03"
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-25T02:28:29.301Z",
-          "author": "claude",
-          "note": "Hangs in the air, body level, whip coiled, one soft wing beat; WBC2 only glides (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Idle.glb",
-              "kind": "model",
-              "store": "media",
-              "size": 834424,
-              "sha256": "332f1ccd4571ce09a8e3869905e0395499cc7cfae9bc692a68643136062c642e"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA04"
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-25T02:28:29.352Z",
-          "author": "claude",
-          "note": "Hangs in the air, body level, whip coiled, one soft wing beat; WBC2 only glides (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "A_Daemon_Idle.fbx",
-              "kind": "file",
-              "store": "media",
-              "size": 339868,
-              "sha256": "a73c2657ae8f956b7f164e17111376163cd66830d3318c61231a7fe90acbd5a2"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA05"
         }
       ]
     },
@@ -1328,7 +1240,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T02:28:29.402Z",
+          "created": "2026-12-25T02:28:52.482Z",
           "author": "claude",
           "note": "Slow flight, more upright, 300 cm/s, for when he is slowed (T313)",
           "basedOn": null,
@@ -1350,94 +1262,6 @@
             "rig/body@v001"
           ],
           "code": "VA01"
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-25T02:28:29.454Z",
-          "author": "claude",
-          "note": "Slow flight, more upright, 300 cm/s, for when he is slowed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Walk.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 443252,
-              "sha256": "db7d9afc9edf199118818bf5f1667edb0eb1039088353ddf50d917534300a184"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA02"
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-25T02:28:29.501Z",
-          "author": "claude",
-          "note": "Slow flight, more upright, 300 cm/s, for when he is slowed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Walk-vs-wbc2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 870079,
-              "sha256": "0ce2cbf4d811d5e2e6ed3c8d824d2dfb47ab5347907d6e5247f45906839acd9a"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA03"
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-25T02:28:29.551Z",
-          "author": "claude",
-          "note": "Slow flight, more upright, 300 cm/s, for when he is slowed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Walk.glb",
-              "kind": "model",
-              "store": "media",
-              "size": 828664,
-              "sha256": "dcf29ab5dfb0f90f79bb3bc19de512e9b931b80e8c43064fca68a57be750d6f0"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA04"
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-25T02:28:29.599Z",
-          "author": "claude",
-          "note": "Slow flight, more upright, 300 cm/s, for when he is slowed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "A_Daemon_Walk.fbx",
-              "kind": "file",
-              "store": "media",
-              "size": 315692,
-              "sha256": "da5c9ba04dc95f6e6a595bb6088518f9644c0d6a14c5e5db89b051a2b1953ee8"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA05"
         }
       ]
     },
@@ -1448,7 +1272,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T02:28:29.644Z",
+          "created": "2026-12-25T02:28:52.723Z",
           "author": "claude",
           "note": "Level flight with a full wing beat after WBC2, 600 cm/s, his balance speed (T313)",
           "basedOn": null,
@@ -1470,94 +1294,6 @@
             "rig/body@v001"
           ],
           "code": "VA01"
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-25T02:28:29.691Z",
-          "author": "claude",
-          "note": "Level flight with a full wing beat after WBC2, 600 cm/s, his balance speed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Run.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 695012,
-              "sha256": "5e8f162d073a6c76493d8015dcd7fc865327307d85a7a05c52ead43a8da11459"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA02"
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-25T02:28:29.740Z",
-          "author": "claude",
-          "note": "Level flight with a full wing beat after WBC2, 600 cm/s, his balance speed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Run-vs-wbc2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 1340575,
-              "sha256": "2ef3309cd4a5b65b31480be0c2a052b7d6f5e9999e587a393cb97b3d2a1f6956"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA03"
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-25T02:28:29.788Z",
-          "author": "claude",
-          "note": "Level flight with a full wing beat after WBC2, 600 cm/s, his balance speed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Run.glb",
-              "kind": "model",
-              "store": "media",
-              "size": 825212,
-              "sha256": "815ff7361cc1bc0a67d9a0b2e63c0e28920b4f44ef76d0d9bd89978d380b4624"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA04"
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-25T02:28:29.838Z",
-          "author": "claude",
-          "note": "Level flight with a full wing beat after WBC2, 600 cm/s, his balance speed (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "A_Daemon_Run.fbx",
-              "kind": "file",
-              "store": "media",
-              "size": 287836,
-              "sha256": "d50f0a6c814c9b0eca951fbe1cc37ef5066c66afa82a4bad884107d965c3a27a"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA05"
         }
       ]
     },
@@ -1568,7 +1304,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T02:28:29.885Z",
+          "created": "2026-12-25T02:28:52.963Z",
           "author": "claude",
           "note": "Whip back and up while the wings beat down, then over and down in front as he dives; hit on frame 25 of 41 (T313)",
           "basedOn": null,
@@ -1590,94 +1326,6 @@
             "rig/body@v001"
           ],
           "code": "VA01"
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-25T02:28:29.933Z",
-          "author": "claude",
-          "note": "Whip back and up while the wings beat down, then over and down in front as he dives; hit on frame 25 of 41 (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Attack.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 614928,
-              "sha256": "142aa76597f012720a704f3252db8f85c7c87feae73f76954872104e0a2e8802"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA02"
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-25T02:28:29.982Z",
-          "author": "claude",
-          "note": "Whip back and up while the wings beat down, then over and down in front as he dives; hit on frame 25 of 41 (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Attack-vs-wbc2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 1155198,
-              "sha256": "9c9f99387a68cab45c7ed33b76d5845902f61bedf563e191369d9fdd0ad68e01"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA03"
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-25T02:28:30.032Z",
-          "author": "claude",
-          "note": "Whip back and up while the wings beat down, then over and down in front as he dives; hit on frame 25 of 41 (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Attack.glb",
-              "kind": "model",
-              "store": "media",
-              "size": 834700,
-              "sha256": "041d2c47da69ab145abd6b57a328a82680b75272f69ea7cdf5853c2d6f447eb5"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA04"
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-25T02:28:30.082Z",
-          "author": "claude",
-          "note": "Whip back and up while the wings beat down, then over and down in front as he dives; hit on frame 25 of 41 (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "A_Daemon_Attack.fbx",
-              "kind": "file",
-              "store": "media",
-              "size": 341196,
-              "sha256": "dffb09b9ae935f4652de2cd87e62749957866181cc45598205bf94b868360b36"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA05"
         }
       ]
     },
@@ -1688,7 +1336,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T02:28:30.130Z",
+          "created": "2026-12-25T02:28:53.200Z",
           "author": "claude",
           "note": "Struck, falls out of the air on his chest, wings open. Ours: in WBC2 he bursts into fire (T313)",
           "basedOn": null,
@@ -1710,94 +1358,6 @@
             "rig/body@v001"
           ],
           "code": "VA01"
-        },
-        {
-          "id": "v002",
-          "created": "2026-12-25T02:28:30.180Z",
-          "author": "claude",
-          "note": "Struck, falls out of the air on his chest, wings open. Ours: in WBC2 he bursts into fire (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Death.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 1000527,
-              "sha256": "d5ee69de51b99ff314e96aa87d193e8302f446af5b031b9ab5e5e7ef257326da"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA02"
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-25T02:28:30.227Z",
-          "author": "claude",
-          "note": "Struck, falls out of the air on his chest, wings open. Ours: in WBC2 he bursts into fire (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Death-vs-wbc2.mp4",
-              "kind": "video",
-              "store": "media",
-              "size": 1515464,
-              "sha256": "20099531fa340c59a7e9164a07d8b21bdb08a06428a614d78dffc9b4508ca8c3"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA03"
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-25T02:28:30.278Z",
-          "author": "claude",
-          "note": "Struck, falls out of the air on his chest, wings open. Ours: in WBC2 he bursts into fire (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "Death.glb",
-              "kind": "model",
-              "store": "media",
-              "size": 846884,
-              "sha256": "d59851a54fb2cd85a3d043d83782704d53878bca16ddd4874339f1309b69da8a"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA04"
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-25T02:28:30.326Z",
-          "author": "claude",
-          "note": "Struck, falls out of the air on his chest, wings open. Ours: in WBC2 he bursts into fire (T313)",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "A_Daemon_Death.fbx",
-              "kind": "file",
-              "store": "media",
-              "size": 392124,
-              "sha256": "b646216c76a4ba181631d3e5cbf8f56d24a789dbf83be759dc9d56c671500edd"
-            }
-          ],
-          "tool": null,
-          "verdict": null,
-          "sources": [
-            "rig/body@v001"
-          ],
-          "code": "VA05"
         }
       ]
     }
