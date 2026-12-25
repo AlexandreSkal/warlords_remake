@@ -1,7 +1,7 @@
 ---
 id: T354
 title: Sides and stages of the Dwarf Tower
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T354-tower-dwarf-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the four sides and the two construction stages of the Dwarf Tower in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ wall material; the sides match. Steps `views` and `construction`.
       of the finished tower, everything of the building inside 6 x 6 m.
 - [x] One crane, stock in rows, every worker busy; the wall ends in its own clay.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `views` and `construction`.
+- [x] Owner accepted them (2026-12-25); `views` and `construction` marked.
 
 ## Implementer report
 
