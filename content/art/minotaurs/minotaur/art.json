@@ -729,6 +729,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:08:58.039Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,996 triangles: flail in the closed right hand, left hand half closed and free (T308)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1631685,
+              "sha256": "6880f1223de9b34fdd70e496f412de45778bc5bcd46e28dc0f30ab81d09909be"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2323443,
+              "sha256": "74c50e7648a88fd76711d570f47527906de455c6f9d34bc666fc72f90469f554"
+            },
+            {
+              "name": "minotaur-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10251776,
+              "sha256": "20588dc500048d2c5875c9aebe5e35d38accbac7679abc5be7f550fba100d17b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The grip is thinner inside the fist; the thumb lies beside it"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:08:58.265Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and 7 bones for the flail, 30 in all, no fingers: the chain bends link by link; tested standing, walking, raised, striking and sweeping (T308)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2343546,
+              "sha256": "9e79346e7449bcdf1bb3457b3922a4c5918b3edaa1c8a194839bc0a186504fab"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 636070,
+              "sha256": "69883affbd4f008c73be918140a1ae5bd3f6856fad7038c1bf8a929a6b2dfb0f"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 41001,
+              "sha256": "d381d09e87613a1da5bad768c0cf019c7d8b25655579d0b20984a0163ffc2633"
+            },
+            {
+              "name": "minotaur.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10279164,
+              "sha256": "4bdb7627664e00469ac20f60f86ffb8e6f0b5d2ecdb4814f1758895122a63802"
+            },
+            {
+              "name": "SK_Minotaur.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9096620,
+              "sha256": "9d910bd938d2ad49e6f02dc45ea73c0d0fde95d4e98d473d426b2e3c7c23cb47"
+            },
+            {
+              "name": "minotaur.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9926586,
+              "sha256": "f20a518da5252ffe1aa030945d056beaf9de17d8172a8171c32c77884b7d147e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1334,
+              "sha256": "3a4818028d351907609f8950f19ce074ae784f073393bbfd85b417a8b9f9e437"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
