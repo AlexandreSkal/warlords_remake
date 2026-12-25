@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-24T14:01:47Z",
+  "audited": "2026-12-25T04:36:27Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit",
@@ -17,15 +17,15 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 200,
+      "walkSpeed": 333,
       "gaits": [
-        {
-          "clip": "Walk",
-          "speed": 80
-        },
         {
           "clip": "Jog",
           "speed": 207
+        },
+        {
+          "clip": "Sprint",
+          "speed": 361
         }
       ],
       "movingClips": []
@@ -44,15 +44,15 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 200,
+      "walkSpeed": 333,
       "gaits": [
-        {
-          "clip": "Walk",
-          "speed": 80
-        },
         {
           "clip": "Jog",
           "speed": 208
+        },
+        {
+          "clip": "Sprint",
+          "speed": 364
         }
       ],
       "movingClips": []
@@ -71,15 +71,15 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 200,
+      "walkSpeed": 333,
       "gaits": [
-        {
-          "clip": "Walk",
-          "speed": 77
-        },
         {
           "clip": "Jog",
           "speed": 208
+        },
+        {
+          "clip": "Sprint",
+          "speed": 385
         }
       ],
       "movingClips": []
@@ -98,7 +98,7 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 400,
+      "walkSpeed": 421,
       "gaits": [
         {
           "clip": "Walk",
@@ -125,15 +125,15 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 200,
+      "walkSpeed": 333,
       "gaits": [
-        {
-          "clip": "Walk",
-          "speed": 79
-        },
         {
           "clip": "Jog",
           "speed": 209
+        },
+        {
+          "clip": "Sprint",
+          "speed": 359
         }
       ],
       "movingClips": []
@@ -152,15 +152,15 @@
       "colorTexture": 2048,
       "otherTexture": 1024,
       "instanced": true,
-      "walkSpeed": 150,
+      "walkSpeed": 286,
       "gaits": [
-        {
-          "clip": "Walk",
-          "speed": 85
-        },
         {
           "clip": "Jog",
           "speed": 159
+        },
+        {
+          "clip": "Sprint",
+          "speed": 324
         }
       ],
       "movingClips": []
