@@ -1,7 +1,7 @@
 ---
 id: T331
 title: Final concept of the Gold Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T331-gold-mine-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the final concept of the Gold Mine (VC02) in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ into `concept/character`, the finished building.
       `--from concept/option-c@v001`.
 - [x] Every part of VC01 and every identifying detail of `wbc2-details.md` is there.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character` (VC02, 2026-12-25); step `concept` marked. Next: T342.
 
 ## Implementer report
 
