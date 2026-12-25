@@ -1215,6 +1215,158 @@
         }
       ],
       "title": "Nível 3: modelo detalhado"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:44:55.388Z",
+          "author": "claude",
+          "note": "13,691 triangles, two materials, one 4096 px picture set. The colour of the owner (panels of the three signs, rims of the three carts) is a material of its own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3441750,
+              "sha256": "25cdf18a12915e38428d385cc32526817074b60f29d2fe282602ef0002a9de52"
+            },
+            {
+              "name": "level-3-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3674308,
+              "sha256": "20be0d2667f65d17c79ab0bfd929ad0550651575112364763f6f822e3b4dc97e"
+            },
+            {
+              "name": "quarry-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14615548,
+              "sha256": "7a04dc691dae2c18f0751df2949dee8daf7a723ba4a254b30b57fe230fd82d84"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo leve"
+    },
+    "model/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:44:55.618Z",
+          "author": "claude",
+          "note": "14,763 triangles, same picture set. The rock that did not fall is that of the finished quarry, point by point; the fallen brow is a patch of its own, with thin dark cracks at its edge when seen up close. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3451982,
+              "sha256": "bdcfbeb60ddacf7dd6581d421ec05b2241ec04fc684fa6c51d407fcf7a39fc35"
+            },
+            {
+              "name": "level-3-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3651149,
+              "sha256": "08b38ac3d96c1eac8c6816fd1d2962ae2db616d58a04df272f6f77ab195aa304"
+            },
+            {
+              "name": "quarry-level-3-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14800128,
+              "sha256": "a203bc371e66153ec1af2527319e72197eee7e00c7693da1c800f9756c6f91fc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "model/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:44:55.845Z",
+          "author": "claude",
+          "note": "13,519 triangles, same picture set. Unchanged rock, boulders and stones stand where the finished quarry has them; thin dark cracks at the edge of the new rock when seen up close. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3447796,
+              "sha256": "676de7c1d0dd6e998ee5f49fa9f7440948806d7b03923f5897279cafe89e127e"
+            },
+            {
+              "name": "level-3-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3560457,
+              "sha256": "cdad4bf5e4c745d81d438159aae39d45980cf701e50360971fba946c1f5e496a"
+            },
+            {
+              "name": "quarry-level-3-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14586380,
+              "sha256": "5c61e0bba303ff137f64249f62a5ff496345fb602f536ace4035097654c2b330"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "views/level-3-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
     }
   },
   "steps": {
