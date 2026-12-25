@@ -13,7 +13,7 @@
 #   play_match.sh --menu <out-dir>   without one: true clicks and keys in the
 #     start menu open a test and build a base there at one click each
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
-#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map
+#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
@@ -57,7 +57,7 @@ if [ "$1" = "--hands" ]; then
   check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
 export MATCH_LOG="$log" # the script reads there that the match is over
 timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
-  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=20 "${@:3}" \
+  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
   -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
 grep -aE 'LogPython: (MATCH|HUD|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
 grep -aqE '(MATCH|HUD) DONE' "$log" && ! grep -aqE '(MATCH|HUD) FAIL' "$log"
