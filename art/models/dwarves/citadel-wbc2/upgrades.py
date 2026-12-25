@@ -270,7 +270,7 @@ def level_2(u):
         late = .004 * (s > 0)
         u.gone(cloth[::-1], .006 + late, .020 + late, (0, 0, .8))
         u.gone(ring, .024 + late, .030 + late, (0, 0, .6))
-        u.gone(rest, .030 + late, .060 + late)
+        u.gone(sorted(rest, key=lambda p: -p["co"][:, 2].min()), .030 + late, .060 + late)  # the balls, then their posts
     ways = {}
 
     def corners(s, side):
