@@ -14,7 +14,8 @@ from PIL import Image, ImageDraw, ImageFilter
 SCAN, OUT = sys.argv[1:3]
 rng = np.random.default_rng(7)
 # Mean colours (sRGB), set so that the lit model gives the colours of the concept: look_colors.py compares them.
-STONE, PALE = (.565, .53, .46), (.56, .525, .445)
+# Stone is greyer than the concept and the mortar close to it (owner, 2026-12-24, T317).
+STONE, PALE, MORTAR = (.55, .54, .51), (.55, .54, .505), (.43, .42, .395)
 IRON, RUST, BAND, BAND_RUST = (.60, .585, .595), (.44, .345, .30), (.47, .435, .405), (.49, .395, .335)
 SLATE, WOOD, MUD, CLOTH = (.46, .47, .485), (.52, .385, .28), (.54, .45, .345), (.32, .38, .485)
 
@@ -84,12 +85,12 @@ def hewn(name, colour, warm, cool, grain, spots):
 
 
 def stone():
-    hewn("stone", STONE, (1.03, 1.0, .93), (.97, 1.0, 1.0), .13, .25)
-    save("mortar", tint(pic("brown_mud", "diff", size=1024), (.235, .222, .18), .3), pic("brown_mud", "nor_gl", size=1024), .97)
+    hewn("stone", STONE, (1.02, 1.0, .96), (.98, 1.0, 1.01), .13, .15)
+    save("mortar", tint(pic("brown_mud", "diff", size=1024), MORTAR, .15, .6), pic("brown_mud", "nor_gl", size=1024), .97)
 
 
 def pale():
-    hewn("pale", PALE, (1.03, 1.0, .93), (.98, 1.0, 1.02), .10, .2)
+    hewn("pale", PALE, (1.02, 1.0, .96), (.98, 1.0, 1.02), .10, .12)
 
 
 def slate():

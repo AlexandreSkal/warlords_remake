@@ -157,10 +157,10 @@ def arch_line(hole, extra, n=80):
 def weather(h, high):
     """Tone of a stone: its age, grey, tan or olive, moss at the foot, soot under the eaves."""
     hue = np.array(((1.03, 1.0, .96), (.97, 1.0, 1.05), (.98, 1.01, .90), (1.05, 1.0, .92)))[rng.choice(4, p=(.42, .26, .18, .14))]
-    age = (.45 + .55 * hue) * np.clip(rng.normal(1.0, .15), .64, 1.30)
+    age = (.65 + .35 * hue) * np.clip(rng.normal(1.0, .15), .64, 1.30)
     damp = math.exp(-h / .45)
     k = damp * rng.uniform(.2, .7)
-    age = age * (1 - k + k * np.array((.90, .95, .76))) * (1 - .18 * damp)
+    age = age * (1 - k + k * np.array((.92, .95, .84))) * (1 - .18 * damp)
     return age * (1 - .22 * math.exp(-(high - h) / .3))
 
 
@@ -170,7 +170,7 @@ def stain(p):
     wide = np.sin(x * 1.1 + 1.7 * np.sin(z * .9 + y * .5)) * np.sin(y * 1.3 + z * .8 + 2) + .6 * np.sin(x * 2.7 - y * 2.1 + z * 1.9 + np.sin(x * 1.7))
     run = np.sin(x * 9 + 2 * np.sin(y * 3)) * np.sin(y * 8 + 1.5 * np.sin(x * 4)) * (.6 + .4 * np.sin(z * 1.3 + x))
     moss = np.clip(np.sin(x * 1.9 + 2 * np.sin(y * 1.3 + z)) * np.sin(z * 2.1 + y * 1.1 + 1) - .45, 0, 1)[..., None]
-    return (1 + .11 * wide + .05 * run)[..., None] * (1 - moss * np.array((.06, .02, .18)))
+    return (1 + .11 * wide + .05 * run)[..., None] * (1 - moss * np.array((.05, .02, .11)))
 
 
 def bed_lines(hs, turn=None):
@@ -241,7 +241,7 @@ def stone(place, sides, low, high, tone, out=0.0, step=.052, depth=JOINT, swell=
     p = place(u, low(u) + (high(u) - low(u)) * z, o)
     turn = rng.random() < .5
     uv = np.stack([-x if turn else x, y], -1) / 2 + rng.random(2)  # A picture is two metres wide.
-    grid("stone", p, uv, np.asarray(tone) * (.80 + .20 * round_)[..., None] * stain(p))
+    grid("stone", p, uv, np.asarray(tone) * (.88 + .12 * round_)[..., None] * stain(p))
 
 
 def courses(low, high, big, small, foot=0.0):

@@ -62,7 +62,7 @@ python3 verify.py
 game camera can see looks outwards. The game version is in `unreal/NOTES.md`,
 "Buildings".
 
-## High detail model of the fortress, stone by stone (T300, T310, T315)
+## High detail model of the fortress, stone by stone (T300, T310, T315, T317)
 
 `fortress/`, replaces the Tripo models of the realistic Citadel: Tripo left the walls inside the yard
 smooth twice (`model/body` v002 and a run from `views/body` v005).
@@ -85,3 +85,5 @@ Stones as in the concept (owner, 2026-12-24, T315): low courses that rise and fa
 stones two courses high, thin pairs, big round stones at the foot, no scanned brick on them. Mean colours are at the
 top of `high_paint.py`; change them, build, and compare with `look_colors.py`. The views show no fire, banners or
 stock: for those look at `concept/character` v005.
+Joints close in colour to the stones, and stones greyer than in the concept (owner, 2026-12-24, T317): `STONE`, `PALE` and
+`MORTAR` in `high_paint.py`, the dark edge of a stone at the end of `stone` in `high_shape.py`.
