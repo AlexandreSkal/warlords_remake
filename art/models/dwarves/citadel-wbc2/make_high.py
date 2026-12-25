@@ -1,0 +1,113 @@
+"""High detail clay Dwarf Citadel at one level: the solid of its approved sides with its materials baked (T401).
+
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <level 1..5> <walls|domes|small> [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <level 1..5> join
+
+The three parts, each with its own picture set, are separate runs; `join` writes citadel-high.glb or
+citadel-level-N-high.glb: metres, front -Y, ground 0. Only the source of the detail and the model to compare with:
+make_light.py bakes from the same pieces, with all their points. The turned walls leave out rows and columns here,
+to keep the file small. After the Armory's (../armory/make_high.py).
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "tower-dwarf")]
+import baking
+
+args = sys.argv[sys.argv.index("--") + 1:]
+OUT, LEVEL, PART, SIZE = Path(args[0]), int(args[1]), args[2], int(args[3]) if len(args) > 3 else 4096
+NAME = "citadel-high" if LEVEL == 1 else f"citadel-level-{LEVEL}-high"
+OUT.mkdir(parents=True, exist_ok=True)
+PARTS = ("walls", "domes", "small")
+WALLS = {"body": (4, 4), "wing": (4, 3), "tower": (5, 4), "wall": None, "inside": None}  # one row and one column of so many
+if PART == "join":
+    for part in PARTS:
+        with bpy.data.libraries.load(str(OUT / f"{LEVEL}-{part}.blend")) as (_, to):
+            to.objects = ["high-" + part]
+        o = to.objects[0]
+        bpy.context.scene.collection.objects.link(o)
+        o.data.materials.clear()
+        o.data.materials.append(baking.material("citadel-" + part, OUT / f"{LEVEL}-{part}"))
+        o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in bpy.context.scene.objects:
+        o.select_set(o.name.startswith("high-"))
+    print("TRIANGLES", sum(len(p.vertices) - 2 for o in bpy.context.selected_objects for p in o.data.polygons))
+    bpy.ops.export_scene.gltf(filepath=str(OUT / f"{NAME}.glb"), use_selection=True, export_format="GLB", export_image_format="JPEG", export_image_quality=90)
+    print("DONE join")
+    raise SystemExit
+
+import pieces  # noqa: E402
+
+
+def thin(o, dj, di):
+    """The same grid with fewer rows and columns; every value of a point goes along."""
+    me, n = o.data, o["seg"] + 1
+    rows = len(me.vertices) // n
+    js = sorted({*range(0, rows, dj), rows - 1})
+    pick = (np.array(js)[:, None] * n + np.arange(0, n, di)[None]).ravel()
+    w = len(range(0, n, di))
+    new = bpy.data.meshes.new(o.name)
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    new.from_pydata(co.reshape(-1, 3)[pick].tolist(), [], [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(len(js) - 1) for i in range(w - 1)])
+    new.polygons.foreach_set("use_smooth", [True] * len(new.polygons))
+    new.set_sharp_from_angle(angle=math.radians(50))
+    for a in me.attributes:
+        if a.domain == "POINT" and a.name != "position" and a.data_type in ("FLOAT", "FLOAT_VECTOR"):
+            key, k = ("vector", 3) if a.data_type == "FLOAT_VECTOR" else ("value", 1)
+            v = np.empty(len(me.vertices) * k, np.float32)
+            a.data.foreach_get(key, v)
+            new.attributes.new(a.name, a.data_type, "POINT").data.foreach_set(key, v.reshape(-1, k)[pick].ravel())
+    new.materials.append(me.materials[0])
+    o.data = new
+    pieces.look_out(o)
+
+
+stages, _ = pieces.load(LEVEL, site=False)
+baking.face_out = lambda me, name: None  # pieces.py has done it
+high = list(dict.fromkeys(o for p in stages[3] if p.group == "wall" for o in p.high))  # rings, banners and posts are loose props
+kind_of = lambda o: o.name.split(".")[0]  # noqa: E731
+part_of = lambda o: "walls" if kind_of(o) in WALLS else "domes" if kind_of(o) in ("dome", "rim", "ring", "edge", "floor", "disc") else "small"  # noqa: E731
+for o in high:
+    if WALLS.get(kind_of(o)):
+        thin(o, *WALLS[kind_of(o)])
+objects = [o for o in high if part_of(o) == PART]
+print(PART, len(objects), "pieces", flush=True)
+for o in bpy.context.scene.objects:  # neighbours stay: the dirt in corners comes from them
+    o.hide_render = o not in high or o in objects
+o, mats = baking.one_mesh([(x, Matrix()) for x in objects], "high-" + PART)
+for x in objects:  # joined: only its neighbours are needed from here on
+    bpy.data.objects.remove(x)
+for m in [m for m in bpy.data.meshes if not m.users]:
+    bpy.data.meshes.remove(m)
+o.name = o.data.name = "high-" + PART
+o.hide_render = False
+o.data.uv_layers.active = o.data.uv_layers.new(name="UVMap")
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.0004)
+bpy.ops.object.mode_set(mode="OBJECT")
+bpy.ops.object.select_all(action="DESELECT")
+o.select_set(True)
+bpy.context.view_layer.objects.active = o
+baking.ready().margin = 6
+for kind in baking.KINDS:
+    im = baking.picture(f"{PART}_{kind}", kind, SIZE)
+    baking.show(mats, kind)
+    for m in mats:
+        m.node_tree.nodes["target"].image = im
+        m.node_tree.nodes.active = m.node_tree.nodes["target"]
+    baking.bake(kind)
+    baking.save(im, OUT / f"{LEVEL}-{PART}_{kind}.png", kind)
+o.data.materials.clear()
+for a in [a.name for a in o.data.attributes if a.name in ("place", "metres", "height", "below", "grain", "tone", "up", "rust", "edge", "crease", "rim")]:
+    o.data.attributes.remove(o.data.attributes[a])
+bpy.data.libraries.write(str(OUT / f"{LEVEL}-{PART}.blend"), {o}, fake_user=True)
+print("DONE", PART)
