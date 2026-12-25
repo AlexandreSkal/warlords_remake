@@ -105,7 +105,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T04:36:28.269Z",
+          "created": "2026-12-25T04:36:40.553Z",
           "author": "claude",
           "note": "The same mine designed today, by the builders of the chosen Gold Mine: fieldstone base and porch, clamped cap slab, squared black hoist with a winch and a ladle over the vat, crucible with iron bands and a spout, strapped iron bars",
           "basedOn": null,
@@ -114,15 +114,15 @@
               "name": "sheet.png",
               "kind": "image",
               "store": "content",
-              "size": 241664,
-              "sha256": "0ca13332babe190c1daed98bcd3b6cc47c1c0c2797956a18b2507790c840c072"
+              "size": 2173073,
+              "sha256": "c5090c857c52a0fe455e2889a4d12df16c9da717e7cb4a7d8cd8bb544f236acf"
             },
             {
               "name": "in-game.png",
               "kind": "image",
               "store": "content",
-              "size": 0,
-              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              "size": 2944382,
+              "sha256": "8b83908c0909c892c3243627089587d614ce4ffe7af5cd5bbc220ea66669c940"
             }
           ],
           "tool": {
