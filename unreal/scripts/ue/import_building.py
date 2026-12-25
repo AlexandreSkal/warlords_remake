@@ -108,14 +108,16 @@ def dye():
     if "side" in INFO:
         side = INFO["side"]
         where, worn, share = f"if (abs(Mark.x - {side['kind']}) > 0.5) return Paint;", side["worn"], side["share"]
+        pure = side["pure"]
     else:
         (u0, v0), (u1, v1) = INFO["banner"]
         where, worn, share = f"if (any(UV < float2({u0:.6f}, {1 - v1:.6f})) || any(UV > float2({u1:.6f}, {1 - v0:.6f}))) return Paint;", 0.106, 0.22
+        pure = 0.75
     return f"""
 {where}
 float light = dot(Paint, float3(0.3, 0.59, 0.11)), blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
 float worn = light / {worn};  // 1 is the usual brightness of that cloth
-return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.75) * {share} + 0.006) * min(worn, 1.6), smoothstep(0.10, 0.30, blue));"""
+return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, {pure}) * {share} + 0.006) * min(worn, 1.6), smoothstep(0.10, 0.30, blue));"""
 
 
 DYE = dye()
@@ -156,7 +158,8 @@ def surface(path, textures, code, inputs, name=NAME):
         progress = g.node(M.MaterialExpressionScalarParameter, parameter_name="progress", default_value=1.0,
                           use_custom_primitive_data=True, primitive_data_index=0)
         given.update({"Hours": (uv[1], ""), "Path": (uv[2], ""), "More": (uv[3], ""), "Kind": (tone, "A"), "P": (progress, "")})
-        if mark:
+        if mark:  # its kind is there
+            del given["Kind"]
             given["Mark"] = (mark, "")
     move = g.hlsl(code, given, {"move": 3})
     world = g.node(M.MaterialExpressionTransform, transform_source_type=M.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,

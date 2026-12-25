@@ -86,8 +86,8 @@ works, data = site()
 fbx.write(OUT, f"SM_{NAME}Site", [fbx.to_object(f"SM_{NAME}Site", works, 1, paint, extra=data), *hulls(f"SM_{NAME}Site")])
 for kind in ("color", "normal", "orm"):
     shutil.copy(os.path.join(PICTURES, f"tower_{kind}.png"), os.path.join(OUT, f"T_{NAME}_{kind}.png"))
-# side: what the material multiplies the colour of the side with; worn: usual brightness of the blue on the picture.
-info = {"scale": 1, "triangles": len(light), "siteTriangles": len(works), "move": site_move.code().strip().split("\n"), "side": {"kind": SIDE, "worn": .068, "share": .40}, "flags": False}
+# side: share and pure (0 is grey) make of the blue of side 1 the approved blue; worn is the usual brightness of it on the picture.
+info = {"scale": 1, "triangles": len(light), "siteTriangles": len(works), "move": site_move.code().strip().split("\n"), "side": {"kind": SIDE, "worn": .068, "share": .36, "pure": .55}, "flags": False}
 json.dump(info, open(os.path.join(OUT, "building.json"), "w"), indent=1)
 low, high = light[..., :3].reshape(-1, 3).min(0), light[..., :3].reshape(-1, 3).max(0)
 print("EXPORT", json.dumps({"light": len(light), "site": len(works), "side triangles": [int((mark[:, 0, 0] == SIDE).sum()), int((data[3][:, 0, 0] == SIDE).sum())],

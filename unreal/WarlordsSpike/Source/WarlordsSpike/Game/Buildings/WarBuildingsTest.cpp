@@ -602,7 +602,7 @@ bool FWarLookTest::RunTest(const FString&)
 {
 	FTown Town;
 	TSet<FString> Outlines;
-	int32 Index = 0;
+	int32 Index = 0, Plains = 0;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
 	{
 		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
@@ -612,6 +612,7 @@ bool FWarLookTest::RunTest(const FString&)
 		{
 			continue; // it has a model
 		}
+		++Plains;
 		const FBox Box = Plain->GetComponentsBoundingBox(true);
 		TestTrue(Each.Key.ToString() + TEXT(" fills its footprint and no more"), Box.GetSize().X <= Plan.Size.X * 200.f + 10.f && Box.GetSize().Y <= Plan.Size.Y * 200.f + 10.f && Box.GetSize().Y >= Plan.Size.Y * 100.f);
 		FBox Shown(ForceInit);
@@ -628,7 +629,7 @@ bool FWarLookTest::RunTest(const FString&)
 		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part) { Half += Part->Bounds.GetBox(); });
 		TestTrue(Each.Key.ToString() + TEXT(" stands half as high at half"), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
 	}
-	TestTrue(TEXT("no two look the same"), Outlines.Num() >= 11);
+	TestEqual(TEXT("no two look the same"), Outlines.Num(), Plains);
 
 	UWarBuilding* Citadel = Town.Find(TEXT("citadel"));
 	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Citadel->GetOwner()))

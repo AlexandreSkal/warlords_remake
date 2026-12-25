@@ -40,7 +40,7 @@ check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
 [ "$1" = "--check" ] && computers+='?Fog=none' # its pictures are of the map
-[ "$1" = "--check" ] || [ "$1" = "--fog" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
+[ "$1" = "--check" ] || [ "$1" = "--fog" ] || [ "$1" = "--build" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py
   read -r one two <<< "${MATCH_LEVELS:-}" || true
   computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi

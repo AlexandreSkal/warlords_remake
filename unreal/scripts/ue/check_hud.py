@@ -491,9 +491,10 @@ measure without it again
 """
 if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a building in the hands of a player, from the key to the finished house (T380)
     TYPE, *KEYS = os.environ["HUD_BUILD"].split()  # "tower W T": its id and the keys that take it in hand
-    WIDE = os.environ.get("BUILD_WIDE", "30")  # metres across the view
+    WIDE = os.environ.get("BUILD_WIDE", "38")  # metres across the view
+    SPOT = os.environ.get("BUILD_SPOT", "1160 600")  # where on the screen: open ground of the first base
     NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
-        ("dwarf-infantry", -5, -5), ("dwarf-crossbow", -7, -3.5), ("dwarf-lord", 5, -4), ("runelord", 7, -2.5), ("dwarf-runner", 1.5, -6)))
+        ("dwarf-infantry", -9, -4), ("dwarf-crossbow", -10.5, -5.5), ("dwarf-lord", 3.5, -7.5), ("runelord", 5.5, -9), ("dwarf-runner", -1.5, -10.5)))
     STEPS = f"""
 move 960 500
 60
@@ -509,18 +510,17 @@ key {KEYS[0]}
 key {KEYS[1]}
 10
 expect placing {TYPE}
-spot
+move {SPOT}
 10
 shot {OUT}/1-ghost.png
 10
-click here
+click {SPOT}
 10
 expect placing None
 until 0.004
-look {TYPE}
+look house
 wide {WIDE}
 {NEAR}
-key Escape
 10
 move 960 500
 film 5
@@ -535,8 +535,9 @@ photo {OUT}/stage-080.png
 until 1
 50
 film 0
-on {TYPE}
+on house
 15
+expect selected 1 '{os.environ.get('BUILD_NAME', 'Dwarven Tower')}'
 shot {OUT}/in-match.png
 10
 photo {OUT}/stage-100.png
@@ -546,7 +547,7 @@ wide {float(WIDE) * 2.4}
 photo {OUT}/far.png
 10
 wide {WIDE}
-look {TYPE}
+look house
 beside {TYPE} 2 9 3
 4
 photo {OUT}/sides.png
@@ -625,13 +626,17 @@ click 640 420 right
 s = {"n": 0, "film": 0, "frame": 0, "next": 60, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
+def player():
+    return next((p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
+
+
 def world():
-    return next((p.get_world() for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()), None)
+    return player().get_world() if player() else None
 
 
 def going_up():
-    """The building of this check: the last one that came."""
-    return [b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__")][-1]
+    """The building of this check: a match begins with finished ones."""
+    return next((b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__") and b.get_editor_property("progress") < 1), None)
 
 
 def photo(path, size="1920x1080"):
@@ -669,9 +674,21 @@ def tick(_):
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
         return
+    if step in ("look house", "on house"):  # the building of this check, not the first of its type
+        at = s["house"].get_actor_location()
+        if step == "look house":  # a little up, so that a high one is in the middle
+            player().get_controlled_pawn().set_actor_location(at + unreal.Vector(-350, 350, 0), False, False)
+        else:
+            pixel = player().project_world_location_to_screen(at + unreal.Vector(0, 0, 200))
+            unreal.SystemLibrary.execute_console_command(world(), f"War.Hud click {pixel.x:.0f} {pixel.y:.0f}")
+        return
     if step.startswith("until "):  # the building stands as far as this
         if "house" not in s:
-            s["house"] = going_up()
+            found = going_up()
+            if not found:  # the builder is still on his way
+                s["steps"].insert(0, step)
+                return
+            s["house"] = found
         if s["house"].get_editor_property("progress") < float(step[6:]):
             s["steps"].insert(0, step)
         return
@@ -697,8 +714,7 @@ def tick(_):
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])
         return
     if step.startswith("wide "):  # metres across the view
-        pawn = next(p for p in unreal.ObjectIterator(unreal.PlayerController) if p.get_world() and p.get_controlled_pawn()).get_controlled_pawn()
-        pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
+        player().get_controlled_pawn().get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
         return
     unreal.SystemLibrary.execute_console_command(world(), "War.Hud " + step)
     s["next"] = s["n"] + 1
