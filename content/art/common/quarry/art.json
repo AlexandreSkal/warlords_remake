@@ -196,8 +196,8 @@
       "title": "Colina Cortada"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -258,8 +258,8 @@
       "title": "Finished quarry"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -306,8 +306,8 @@
       "title": "Ruin"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -354,8 +354,8 @@
       "title": "Half restored"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -416,8 +416,8 @@
       "title": "Ruin"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -486,6 +486,16 @@
     },
     "concept": {
       "done": "2026-12-25T13:19:26.927Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T14:08:04.583Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-25T14:08:04.626Z",
       "by": "owner",
       "concept": "v001"
     }
