@@ -13,6 +13,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/PawnMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "RTSUnitClips.h"
 #include "RTSUnitMovement.h"
@@ -29,6 +30,10 @@ namespace
 	constexpr float BlendTime = 0.2f;
 	constexpr int32 ClothFloats = 3; // custom data of an instance: the colour M_LightUnit dyes its cloth
 	constexpr float LeastStand = 5.f, MostStand = 15.f; // seconds from one IdleExtra to the next
+	// A unit that neither moved nor turned is looked at once in so many frames, for a mesh moved on it.
+	constexpr uint32 LookEvery = 8;
+	// The engine calls a thing rendered for 0.2 s after it was last marked.
+	constexpr float SeenEvery = 0.1f;
 }
 
 RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action)
@@ -69,6 +74,9 @@ void URTSUnitRenderer::Add(URTSUnitClips& Clips)
 	}
 	FUnit& Unit = Units.AddDefaulted_GetRef();
 	Unit.Clips = &Clips;
+	Unit.Owner = Clips.GetOwner();
+	Unit.Root = Owner->GetRootComponent();
+	Unit.Legs = Owner->GetMovementComponent();
 	Unit.Pieces.AddDefaulted_GetRef().Own = Owner->GetMesh();
 	Owner->ForEachComponent<USkeletalMeshComponent>(false, [&](USkeletalMeshComponent* Mesh)
 	{
@@ -223,7 +231,7 @@ void URTSUnitRenderer::Hide(FUnit& Unit)
 void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 {
 	const URTSUnitClips& Clips = *Unit.Clips;
-	RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, Clips.GetOwner()->GetVelocity().Size2D(),
+	RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, (Unit.Legs ? Unit.Legs->Velocity : Unit.Owner->GetVelocity()).Size2D(),
 		Unit.Clip.Get(), ActionOf(*Unit.Pieces[0].Own));
 	if (Play.Clip != Clips.Idle || !Clips.IdleExtra || Unit.ToExtra < -Clips.IdleExtra->GetPlayLength())
 	{
@@ -268,13 +276,33 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 	Unit.ActionTimes = Clips.ActionTimes;
 }
 
-void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army)
+void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll)
 {
+	const ACharacter* Walker = !Unit.Place && Army ? Cast<ACharacter>(Unit.Owner) : nullptr;
+	if (Walker)
+	{
+		Unit.Place = Army->PlaceOf(*Walker); // not known yet when the unit was added here
+	}
 	// A unit that walks by URTSUnitMovement is ahead of its actor, and of the meshes that hang on it.
-	const AActor* Owner = Unit.Pieces[0].Own->GetOwner();
-	FTransform Truly;
-	const bool bAhead = Army && Army->Ahead(*Owner, Truly);
-	const FTransform Lag = bAhead ? Owner->GetActorTransform().Inverse() * Truly : FTransform::Identity;
+	const FTransform& Stands = Unit.Root->GetComponentTransform();
+	const FRTSUnitPlace* Place = Unit.Place.Get();
+	const bool bOurs = Place && Place->bOurs;
+	const FVector At = bOurs ? Place->Of(*Unit.Owner) : Stands.GetLocation();
+	const FQuat Turned = bOurs ? Place->FacingOf(*Unit.Owner).Quaternion() : Stands.GetRotation();
+	const bool bGone = Unit.Owner->IsHidden() || Unit.Clips->bUnseen;
+	// Most of an army stands: nothing of such a unit changed, and its meshes are where they were.
+	if (!bAll && !Unit.bMoved && bGone == Unit.bWasGone && At == Unit.WasAt && Turned == Unit.WasTurned && Stands.GetScale3D() == Unit.WasSized)
+	{
+		return;
+	}
+	Unit.WasAt = At;
+	Unit.WasTurned = Turned;
+	Unit.WasSized = Stands.GetScale3D();
+	Unit.bWasGone = bGone;
+	Unit.bMoved = false;
+	++LookedAt;
+	const bool bAhead = bOurs && !(At == Stands.GetLocation() && Turned.Equals(Stands.GetRotation(), 1.e-6f));
+	const FTransform Lag = bAhead ? Stands.Inverse() * FTransform(Turned, At, Stands.GetScale3D()) : FTransform::Identity;
 	for (FPiece& Piece : Unit.Pieces)
 	{
 		FTransform Now = Piece.Own->GetComponentTransform();
@@ -282,7 +310,7 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army)
 		{
 			Now = Now * Lag;
 		}
-		if (Piece.Own->GetOwner()->IsHidden() || Unit.Clips->bUnseen)
+		if (bGone)
 		{
 			Now.SetScale3D(FVector::ZeroVector); // inside a building, or in the fog of war
 		}
@@ -294,6 +322,7 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army)
 		}
 		Piece.At = Now;
 		Piece.bMoved = bMoved;
+		Unit.bMoved |= bMoved;
 	}
 }
 
@@ -303,8 +332,11 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	const bool bWanted = CVarGpuUnits.GetValueOnGameThread();
 	const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
-	for (FUnit& Unit : Units)
+	LookedAt = 0;
+	++Turn;
+	for (int32 Index = 0; Index < Units.Num(); ++Index)
 	{
+		FUnit& Unit = Units[Index];
 		if (bWanted != bOnGpu)
 		{
 			bWanted ? Show(Unit) : Hide(Unit);
@@ -313,14 +345,20 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 		if (Unit.Pieces[0].Track != INDEX_NONE)
 		{
 			Animate(Unit, BlendTime, DeltaTime);
-			Move(Unit, Army);
+			Move(Unit, Army, (uint32(Index) + Turn) % LookEvery == 0);
 		}
 	}
 	bOnGpu = bWanted;
-	if (bOnGpu)
+	if (bOnGpu && (SeenIn -= DeltaTime) <= 0.f)
 	{
+		SeenIn = SeenEvery;
 		MarkSeen();
 	}
+}
+
+FVector URTSUnitRenderer::PlaceOf(const FUnit& Unit)
+{
+	return Unit.Place ? Unit.Place->Of(*Unit.Owner) : Unit.Owner->GetActorLocation();
 }
 
 /** The game asks each unit whether it was drawn (the key that selects all on
@@ -336,16 +374,16 @@ void URTSUnitRenderer::MarkSeen() const
 	}
 	const FMatrix ToScreen = View.ComputeViewProjectionMatrix();
 	const FIntRect Screen = View.GetConstrainedViewRect();
+	const float Now = GetWorld()->GetTimeSeconds();
 	for (const FUnit& Unit : Units)
 	{
-		AActor* Actor = Unit.Pieces[0].Own.IsValid() ? Unit.Pieces[0].Own->GetOwner() : nullptr;
 		// Not on the skeleton itself, or the engine would animate it again.
-		UPrimitiveComponent* Body = Actor ? Cast<UPrimitiveComponent>(Actor->GetRootComponent()) : nullptr;
+		UPrimitiveComponent* Body = Cast<UPrimitiveComponent>(Unit.Root);
 		FVector2D At;
-		if (Body && FSceneView::ProjectWorldToScreen(URTSUnitMovement::Where(*Actor), Screen, ToScreen, At)
+		if (Body && FSceneView::ProjectWorldToScreen(PlaceOf(Unit), Screen, ToScreen, At)
 			&& Screen.Contains(FIntPoint(FMath::FloorToInt(At.X), FMath::FloorToInt(At.Y))))
 		{
-			Body->SetLastRenderTime(GetWorld()->GetTimeSeconds());
+			Body->SetLastRenderTime(Now);
 		}
 	}
 }

@@ -580,6 +580,66 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	return true;
 }
 
+/** At 60 frames a second a step of the rules is three frames long: each frame plays a third of the units (T368). */
+WAR_TEST(FWarCombatSpreadTest, "Combat.Spread")
+bool FWarCombatSpreadTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	TArray<UWarUnit*> Wise;
+	for (int32 Index = 0; Index < 9; ++Index)
+	{
+		Wise.Add(Test.Unit(TEXT("runelord"), 1, Index * 300.f, 0.f));
+	}
+	Test.Run(1.f);
+	TArray<float> Mana;
+	for (const UWarUnit* Each : Wise) { Mana.Add(Test.Combat.Mana(*Each)); }
+	// How many of them a turn of combat has reached since Mana was read, and how often.
+	const auto Reached = [&](int32)
+	{
+		float Gain = 0.f;
+		for (int32 Index = 0; Index < Wise.Num(); ++Index) { Gain = FMath::Max(Gain, Test.Combat.Mana(*Wise[Index]) - Mana[Index]); }
+		int32 Count = 0;
+		for (int32 Index = 0; Index < Wise.Num(); ++Index) { Count += FMath::IsNearlyEqual(Test.Combat.Mana(*Wise[Index]) - Mana[Index], Gain, Gain * 0.01f) && Gain > 0.f; }
+		return Count;
+	};
+	const auto Frame = [&] { ++GFrameCounter; Test.World->Tick(LEVELTICK_All, 1.f / 60.f); };
+	const double Clock = Test.Match->Seconds();
+	Frame();
+	Frame();
+	TestEqual(TEXT("no step yet"), Test.Match->Seconds(), Clock);
+	Frame();
+	TestEqual(TEXT("the step begins"), Test.Match->Seconds(), Clock + War::StepSeconds, 0.0001);
+	TestEqual(TEXT("in its first frame a third of the units have their turn"), Reached(1), 3);
+	Frame();
+	TestEqual(TEXT("in the next another third"), Reached(1), 6);
+	Frame();
+	TestEqual(TEXT("then the last: each once"), Reached(1), 9);
+	TestEqual(TEXT("still one step"), Test.Match->Seconds(), Clock + War::StepSeconds, 0.0001);
+	Frame();
+	TestEqual(TEXT("the next step begins with the first third again"), Reached(2), 3);
+	Frame();
+	Frame();
+	TestEqual(TEXT("and all have had two turns"), Reached(2), 9);
+
+	// A frame as long as a step has nothing to spread over: it plays all of it.
+	for (int32 Index = 0; Index < Wise.Num(); ++Index) { Mana[Index] = Test.Combat.Mana(*Wise[Index]); }
+	Test.Run(War::StepSeconds);
+	TestEqual(TEXT("a long frame plays the whole step"), Reached(1), 9);
+
+	IConsoleVariable* Switch = IConsoleManager::Get().FindConsoleVariable(TEXT("warlords.SpreadRules"));
+	if (TestNotNull(TEXT("the switch"), Switch))
+	{
+		Switch->Set(0);
+		for (int32 Index = 0; Index < Wise.Num(); ++Index) { Mana[Index] = Test.Combat.Mana(*Wise[Index]); }
+		Frame();
+		Frame();
+		Frame();
+		TestEqual(TEXT("off: the whole step in one frame, as before"), Reached(1), 9);
+		Switch->Set(1);
+	}
+	return true;
+}
+
 WAR_TEST(FWarCombatCrowdTest, "Combat.Crowd")
 bool FWarCombatCrowdTest::RunTest(const FString&)
 {
@@ -624,7 +684,10 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 		{
 			const int32 Row = Index / 10;
 			const FName Type = Index == 0 ? TEXT("dwarf-hero") : Index == 1 ? TEXT("runelord") : Index == 2 ? TEXT("catapult") : Row % 2 ? TEXT("dwarf-crossbow") : TEXT("dwarf-infantry");
-			FVector At = Middle + FVector((Side == 1 ? -1.f : 1.f) * (700.f + Row * 160.f), (Index % 10 - 4.5f) * 160.f, 0.f);
+			// Sixty rows deep, then a second block beside the first: deeper, the last rows of a large
+			// army stood past the edge of the ground of L_TerrainLook and fell for ever (T368).
+			constexpr int32 Deep = 60;
+			FVector At = Middle + FVector((Side == 1 ? -1.f : 1.f) * (700.f + Row % Deep * 160.f), (Index % 10 - 4.5f + Row / Deep * 11) * 160.f, 0.f);
 			FHitResult Ground;
 			At.Z = World->LineTraceSingleByChannel(Ground, At + FVector(0.f, 0.f, 5000.f), At - FVector(0.f, 0.f, 5000.f), ECC_WorldStatic) ? Ground.Location.Z : 0.f;
 			Match->SpawnUnit(Type, Side, At, Side == 1 ? 0.f : 180.f);

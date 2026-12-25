@@ -241,8 +241,8 @@ and the `still` floor are measured; the others are estimates from them.
 | 2. Standing units sleep | done | 14, measured | 25 | done in T271 |
 | 3a. Our own walking, the actor moved every frame | done | 13 to 15 | about 35, from a busy run | done in T276 |
 | 3b. The actor follows a few times a second | done | not measured on a quiet machine | a march costs what standing costs | done in T333 |
-| 4. Draw, push and screen only for what changed | 2 days | 8 to 9 | 10 to 11 | after 3 |
-| 5. Rules spread over the frames | 2 days | same mean, no spikes | | after 3 |
+| 4. Draw and screen only for what changed | done | 8.8, measured | 15.8, measured | done in T368; the push is not done |
+| 5. Rules spread over the frames | done | 8.0, worst frames 12.6 to 10.8 | 16.2, worst frames 25.4 to 21.3 | done in T368, for combat |
 | 6. Units as plain data, no actor | weeks | 4 to 6 | 5 to 7 | only for 3,000 or more |
 
 **Step 2, standing units sleep (done in T271).** A unit that has stood for
@@ -304,14 +304,32 @@ has range and combat. Front: fighters by hand, strongest first. Behind:
 archers and missile units. Last: spellcasters and siege. Cavalry on the
 flanks. Fliers above, in a block of their own.
 
-**Step 4.** The drawing compares the transform of every unit every frame and
-marks all of them as seen; the pushing sorts all of them; health bars project
-all of them. Do each only for units that moved or are on screen.
+**Step 4, done in T368 for the drawing and the screen.** The drawing skips a
+unit whose place did not change and marks units as seen ten times a second;
+the map on the screen lists its dots ten times a second and draws them as one
+piece (it made 3,200 boxes a frame). Measured on a quiet machine with 1,600
+units: a fight went from 10.0 to 9.2 ms a frame, a march from 17.1 to 16.1.
+The estimate above this table (8 to 9 and 10 to 11 ms) held for the fight and
+not for the march: there the time is in many middle-sized parts, listed in
+`unreal/NOTES.md`. Not done: the pushing still sorts all units (0.4 to 0.6
+ms), health bars still project all bodies (under 0.1 ms).
 
-**Step 5.** At 60 frames a second a rules step lands on one frame in three.
-With 1,600 units it is 2 to 3 ms now, so the spikes are small; spread the
-looking and the conditions over the three frames, or run the step on another
-thread once places live in our arrays (step 3 makes that possible).
+**Step 5, done in T368 for combat.** A step of the rules is three frames long
+at 60 a second. Combat, which is four fifths of a step, now gives a third of
+the units their turn in each of those frames; every unit still has one turn a
+step. The mean is the same; the worst 5% of frames of the game thread fell
+from 12.6 to 10.8 ms in a fight and from 25.4 to 21.3 in a march.
+`warlords.SpreadRules 0` switches it off. Orders, missiles, buildings and
+sight still run whole in the first frame of a step: together about 0.5 ms a
+frame on average.
+
+**Where 1,600 units stand after T368** (quiet machine): a fight runs at about
+100 frames a second; a march of all 1,600 at once at 60 on average, with its
+worst frames at 46. The measurements before T368 also carried 110 units of the
+test battle that fell for ever beside the ground; that is fixed in the test.
+Next for the march, by size: standing units that are pushed still move their
+actor in every frame; looking for walkers to make way for; the conditions of
+units, 1.1 ms while nobody fights.
 
 **Step 6** is the engine's Mass framework or our own arrays without any actor.
 Not needed for 1,600. It is the way to 3,000 and more, and step 3 is half of

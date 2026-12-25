@@ -143,6 +143,11 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Mine.bRound = Mine.bRound && Unit.Doing(EWarOrder::Patrol);
 	});
 	Match->On(EWarPhase::Combat).AddUObject(this, &UWarCombat::Step);
+	Match->OnPart().AddWeakLambda(this, [this](int32 Part, float Seconds)
+	{
+		WAR_TIME(Combat);
+		Turn(Part, Seconds);
+	});
 }
 
 bool UWarCombat::DoesSupportWorldType(const EWorldType::Type Type) const
@@ -1224,9 +1229,15 @@ void UWarCombat::Step(float Seconds)
 		SecondAt = Now() + 1.0 - 0.002;
 		EverySecond();
 	}
-	const TArray<TObjectPtr<UWarBody>> Bodies = Match->Bodies(); // a death or a spell may change it
-	for (UWarBody* Body : Bodies)
+	InStep = Match->Bodies();
+	Turn(0, Seconds);
+}
+
+void UWarCombat::Turn(int32 Part, float Seconds)
+{
+	for (int32 Index = Part; Index < InStep.Num(); Index += UWarMatch::Parts)
 	{
+		UWarBody* Body = InStep[Index];
 		if (!IsValid(Body) || !Body->IsAlive())
 		{
 			continue;
