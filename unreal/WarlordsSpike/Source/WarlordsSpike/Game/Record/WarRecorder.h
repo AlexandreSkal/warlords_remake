@@ -53,6 +53,9 @@ private:
 		TMap<FName, FTally> Units, Buildings;
 		TMap<FName, int32> Commands;
 		int32 Orders = 0, Known = 0;
+		/** Trades: how many, and all that was given and got for it. */
+		int32 Trades = 0;
+		FWarCost Gave, Got;
 	};
 	/** The same trouble again and again is one, with a count. */
 	struct FProblem

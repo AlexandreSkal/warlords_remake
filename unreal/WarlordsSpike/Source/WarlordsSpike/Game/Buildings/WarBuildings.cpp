@@ -8,6 +8,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -699,6 +700,10 @@ FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) 
 	if (Side && Side->Known.Contains(What))
 	{
 		return TEXT("Known already");
+	}
+	if (GetWorld()->GetSubsystem<UWarTrade>()->IsNeedless(Building, What))
+	{
+		return TEXT("Your people trade here without it");
 	}
 	for (const UWarBody* Body : Match->Bodies())
 	{

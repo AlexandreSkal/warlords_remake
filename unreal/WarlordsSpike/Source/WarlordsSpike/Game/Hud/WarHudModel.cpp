@@ -9,6 +9,7 @@
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -27,6 +28,7 @@ namespace
 
 	const UWarBuildings& Works(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarBuildings>(); }
 	const UWarCombat& Combat(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarCombat>(); }
+	const UWarTrade& Trade(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarTrade>(); }
 	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
 
 	FString RequiresText(int32 Base, const TArray<FName>& Needs)
@@ -504,7 +506,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 	{
 		// A step of a row of researches shows when the one before it is known.
 		const bool bLater = Offer.Requires.ContainsByPredicate([&](FName Need) { return !FWarCatalog::Get().Building(Need) && (!Owner || !Owner->Known.Contains(Need)); });
-		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)))
+		if (bLater || (Owner && Owner->Known.Contains(Offer.Id)) || Trade(Match).IsNeedless(Building, Offer.Id))
 		{
 			continue;
 		}

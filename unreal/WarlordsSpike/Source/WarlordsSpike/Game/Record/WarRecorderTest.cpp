@@ -131,6 +131,38 @@ bool FWarRecorderMatchTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarRecorderTradeTest, "Record.Trade")
+bool FWarRecorderTradeTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarRecorder* Recorder = Test.World->GetSubsystem<UWarRecorder>();
+	UWarBuilding* Post = Test.World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("trading-post"), 1, FVector::ZeroVector, 0, true);
+	Test.Match->Side(1)->Stock = {0, 0, 300, 90};
+	Recorder->Open(FString());
+	for (const TCHAR* From : {TEXT("crystal"), TEXT("crystal"), TEXT("stone")})
+	{
+		FWarCommand Trade;
+		Trade.Verb = TEXT("trade");
+		Trade.Subject = Post;
+		Trade.What = From;
+		Trade.For = TEXT("gold");
+		Trade.Number = 100;
+		Test.Match->Command(1, Trade);
+	}
+	const TSharedRef<FJsonObject> Now = Recorder->Record();
+	TestTrue(TEXT("a trade is an event"), Find(*Now, TEXT("events"), TEXT("traded"), TEXT("100 crystal for 50 gold")).IsValid());
+	TestTrue(TEXT("with what was really given"), Find(*Now, TEXT("events"), TEXT("traded"), TEXT("90 stone for 45 gold")).IsValid());
+	const FRow* Sum = nullptr;
+	if (TestTrue(TEXT("and its side has the sum"), Rows(*Now, TEXT("sides"))[0]->TryGetObjectField(TEXT("traded"), Sum)))
+	{
+		TestEqual(TEXT("three times"), (*Sum)->GetIntegerField(TEXT("times")), 3);
+		TestEqual(TEXT("200 crystal given"), int32((*Sum)->GetArrayField(TEXT("gave"))[2]->AsNumber()), 200);
+		TestEqual(TEXT("145 gold got"), int32((*Sum)->GetArrayField(TEXT("got"))[0]->AsNumber()), 145);
+	}
+	TestTrue(TEXT("which nobody earned"), Test.Match->Side(1)->Earned == FWarCost());
+	return true;
+}
+
 WAR_TEST(FWarRecorderStuckTest, "Record.Stuck")
 bool FWarRecorderStuckTest::RunTest(const FString&)
 {
