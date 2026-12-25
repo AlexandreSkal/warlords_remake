@@ -494,7 +494,7 @@ if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a build
     WIDE = os.environ.get("BUILD_WIDE", "38")  # metres across the view
     SPOT = os.environ.get("BUILD_SPOT", "1160 600")  # where on the screen: open ground of the first base
     NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
-        ("dwarf-infantry", -9, -4), ("dwarf-crossbow", -10.5, -5.5), ("dwarf-lord", 3.5, -7.5), ("runelord", 5.5, -9), ("dwarf-runner", -1.5, -10.5)))
+        ("dwarf-infantry", -9, -4), ("dwarf-crossbow", -10.5, -5.5), ("dwarf-lord", 3.5, -5.5), ("runelord", 5.5, -7.5), ("dwarf-runner", 1.8, -8.5)))
     STEPS = f"""
 move 960 500
 60
