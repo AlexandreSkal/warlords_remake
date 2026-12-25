@@ -1,7 +1,7 @@
 """Light Quarry and its two stages, baked from the solid of its approved views (T363).
 
     blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
-    blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep] [pixels]
+    blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep|pieces] [pixels]
 
 <work> holds quarry.blend, stage-1.blend and stage-2.blend of art/concepts/common/quarry (render_stages.sh).
 Every piece gets a light twin once and the stages take the same twins to where stages.py put the pieces.
@@ -27,14 +27,14 @@ from mathutils.geometry import tessellate_polygon
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json").exists())
-sys.path.insert(0, str(HERE.parent))
+sys.path[:0] = [str(HERE.parent), str(HERE)]
 import light_set as ls
 from light_solid import ball, outward
+from quarry_level import level_source
 
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
 SHAPE, KEEP, BIG = "shape" in args, "keep" in args, "level-3" in args
-assert not (BIG and "pieces" in args), "the return of level 3 is not made yet"
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
@@ -333,6 +333,8 @@ def write_pieces(path):
     each stage as heights on a grid, and the spot of that ground each corner of the hill sits on."""
     places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, False)
     text = (ROOT / "art/concepts/common/quarry/character.py").read_text()
+    if BIG:
+        text = level_source(ROOT / "art/concepts/common/quarry")
     need = {"hashed", "TILT", "noise", "fbm", "smooth", "FOOT", "BITE", "hill_height"}
     names = {"np": np, "math": math, "Matrix": Matrix}
     for n in ast.parse(text).body:
@@ -359,7 +361,12 @@ def write_pieces(path):
         if name in ("hill", "patch"):
             return name + "".join(map(str, p.key[1:]))
         o = D[name]
-        return ("load" if o in load else "wheel" if name.startswith("wheel") else "cart") if o.parent == D["cart"] else name.split(".")[0]
+        return ("load" if o in load else "wheel" if name.startswith("wheel") else "cart") if o.parent in CARTS else name.split(".")[0]
+
+    def cart_of(p):
+        """1, 2 or 3: the cart it belongs to in the finished quarry; 0: none."""
+        o = D.get(str(p.key[0] if isinstance(p.key, tuple) else p.key))
+        return CARTS.index(o.parent) + 1 if o and o.parent in CARTS else 0
     kinds = {p.key: kind(p) for p in pieces}
     rows = {k: [] for k in ("kind", "key", "team", "soft", "verts", "faces", "co", "base", "sizes", "corner", "uv", "at_piece", "at_stage", "at")}
     borrowed = 0
@@ -392,7 +399,9 @@ def write_pieces(path):
                     rows["at_piece"].append(n)
                     rows["at_stage"].append(s)
                     rows["at"].append(np.array(m))
-    np.savez_compressed(path, ground=ground, gx=gx, gy=gy, cart=np.stack([np.array(stand[s]["cart"]) for s in (1, 2, 3)]), **{k: np.array(v) for k, v in rows.items()})
+    carts = np.array([[np.array(stand[s][c.name]) for c in CARTS] for s in (1, 2, 3)])  # stage, cart
+    more = {"cart_of": np.array([cart_of(p) for p in pieces])} if BIG else {}
+    np.savez_compressed(path, ground=ground, gx=gx, gy=gy, cart=carts if BIG else carts[:, 0], **more, **{k: np.array(v) for k, v in rows.items()})
     print("PIECES", len(pieces), "faces", len(rows["sizes"]), "borrowed", borrowed, path, flush=True)
 
 
