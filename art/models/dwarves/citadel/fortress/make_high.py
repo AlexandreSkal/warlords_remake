@@ -1,6 +1,6 @@
 """The high detail Citadel as one GLB (T300).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <pictures of high_paint.py> <dir with the scans> <out.glb>
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <pictures of high_paint.py> <out.glb>
 
 One mesh object per material, so the light model can bake from it. The gate is at -Y in Blender (+Z in the
 file): look.py needs turn 0.
@@ -10,14 +10,12 @@ import sys
 
 import bpy
 import numpy as np
-from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import high_shape
 
-PICS, SCANS, OUT = sys.argv[sys.argv.index("--") + 1:][:3]
+PICS, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
 BRIGHT = 1.3  # Tones go up to this; the pictures are that much brighter, since a stored tone ends at 1.
-relief = np.asarray(Image.open(f"{SCANS}/white_sandstone_bricks_disp.jpg").convert("L").resize((2048, 2048), Image.BOX), np.float32) / 255
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
@@ -38,7 +36,7 @@ def material(name):
         if kind != "color":
             n.image.colorspace_settings.name = "Non-Color"
         return n
-    if name == "ember":
+    if name in ("ember", "fire"):
         bsdf.inputs["Base Color"].default_value = (.02, .015, .012, 1)
         t.links.new(tex("color").outputs["Color"], bsdf.inputs["Emission Color"])
         bsdf.inputs["Emission Strength"].default_value = 1.0
@@ -63,7 +61,7 @@ def material(name):
     return m
 
 
-for name, d in high_shape.build(relief).items():
+for name, d in high_shape.build().items():
     co, no, uv, tone = (np.concatenate(d[k]).astype(np.float32) for k in ("co", "no", "uv", "tone"))
     quads = np.concatenate(d["quad"]).astype(np.int32)
     me = bpy.data.meshes.new(name)

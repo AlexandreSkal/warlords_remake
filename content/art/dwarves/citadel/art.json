@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1428,7 +1428,7 @@
           "created": "2026-12-25T02:29:23.349Z",
           "note": "Consegue melhorar mais os tijolos baseado no concept queria eles mais no estilo do concept. E veja as cores tbm dos detalhes tentar ser mais fiel as cores do concept",
           "from": "v004",
-          "closedBy": null
+          "closedBy": "v005"
         }
       ],
       "versions": [
@@ -1625,6 +1625,68 @@
             "reason": "1.4 million triangles; joint to face on the keep is 4 cm; outline fits the four views by 96 to 98 %. Differences: feet of the towers still wider than in the picture, roof sides a little more angular than in the four sides (as in the in-game concept), stones somewhat more regular, iron darker."
           },
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-25T02:37:27.852Z",
+          "author": "claude",
+          "note": "Stones and colours after the concept (T315). Low uneven courses, worn corners, thin joints and big round stones at the foot, without the scanned brick. Iron grey instead of brown, straps grey-brown, faded blue banners, darker chimney and gate bars, warmer earth, fire in the forge. Source of the detail, not the game model",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "stones-concept-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2481205,
+              "sha256": "eb7ef6b9f319890089ad4be9632b7781520eed42f5d6b713841cd84b83141995"
+            },
+            {
+              "name": "concept-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2556262,
+              "sha256": "aa228538f25d7e5c0a2590a05162a5457249cb199edc3c8ebc4e457b3d95a60d"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10053627,
+              "sha256": "59404f6ef22e910d54690ef5b963e4fb8be20230242e9defd484e704620a0e5a"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6397820,
+              "sha256": "580d3cee527f3e3f6cd146052efd847aa779ea850e4bdcd953635017b8a82f7e"
+            },
+            {
+              "name": "citadel-fortress-l1-hewn.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 99510448,
+              "sha256": "37f09261f760b5fed69de67335c37783f17c24b326aab30a2beed872df0e4653"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "high_shape.py",
+            "settings": "art/models/dwarves/citadel/fortress/run_high.sh; stone and iron made in high_paint.py, slate, wood and earth from Poly Haven scans (CC0)",
+            "references": [
+              "views/body v005",
+              "concept/character v005"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "1.7 million triangles; colours measured material by material against the four sides; joint to face on the keep is 4 cm; outline fits by 96 to 98 %. Differences: iron a little darker and less shiny, feet of the towers still wider, no crane, cart or smoke."
+          },
+          "sources": [
+            "views/body@v005",
+            "concept/character@v005"
+          ],
+          "code": "VA05"
         }
       ]
     },
