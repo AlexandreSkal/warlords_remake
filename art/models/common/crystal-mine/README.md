@@ -89,5 +89,17 @@ draw_level.sh <work of the pictures> <out> <checkout with unreal SourceArt> <war
 - To stay in the limit the rocks have 12 % fewer triangles than at level 1, a wheel 12 sides, a barrel 10.
 - The orange and the red cart borrow the pictures of the boards and wheels of the violet one (`alike`).
 - The break of the tip crosses the new signs: its ring takes the crossing points, or the stone would show a gap.
-- The return of level 3 needs its own hours in `coming_back.py`; `pieces` with `level-3` is not tried yet.
 - Blender writes its tiles to `TMPDIR`. When `/tmp` is full the bake comes out empty: set `TMPDIR` to a folder on the disk.
+
+### The mine of level 3 coming back (T408)
+
+The same scripts with `level-3` at the end (`make_mine.py -- <work> <out> level-3 pieces`, `run_coming_back.sh`, `verify_coming_back.py`).
+`coming_back_level.py` has what level 3 has more, and its own hours; stone, heap, violet crystals and their cart use the code of level 1.
+
+- The orange cart lies on its side at the ruin and stands up in one piece (`TIP_OVER`).
+- The red wreck sinks first (`WRECK`), because the tip of the stone waits on its place in the half restored mine. Its
+  boards come out of the ground again and join when the tip has gone up (`BUILD`).
+- The three carts fill one after the other (`FULL`), and the violet, orange and red crystals grow last (`GROW`).
+- The dark board under a load waits inside the floor of the cart: it must stay under the pieces that lie there already.
+- Each Blender of a film takes 1.5 to 3 GB of memory and about as much of the graphics card. With other sessions
+  rendering, use `JOBS=2` and look at `free -m` first: on 2026-12-25 the PC ran out of memory and every session died.

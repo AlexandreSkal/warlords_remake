@@ -1378,6 +1378,66 @@
         }
       ],
       "title": "Nível 3: meio restaurada"
+    },
+    "animation/level-3-construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:32:45.287Z",
+          "author": "claude",
+          "note": "The mine of level 3 comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T408). One number drives it all. The stone closes, the orange cart stands up, the red one sinks and is made again, the carts fill, the crystals of three colours grow last. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 5691495,
+              "sha256": "f52aacae80c79faffef4d59eb286bb666f4e3b1ba80f88891bec2e822170617c"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4079473,
+              "sha256": "e2a99448a8fb9b9a31a78c7502058505a84a3072d03ada904d562dde3a82efb6"
+            },
+            {
+              "name": "level-3-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1210701,
+              "sha256": "8077501e1c8247754866950b8586bdce5a585601561b4e24ac74fb6a370a8816"
+            },
+            {
+              "name": "crystal-mine-level-3-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 23894680,
+              "sha256": "2873037ff3c78073b90e0d784808274e58b77a18480041b00309b27fe02c8596"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level.py",
+            "settings": "art/models/common/crystal-mine/run_coming_back.sh level-3, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-3 passes: every corner of the approved ruin, half restored mine and light model is in its place. Some pieces pass through each other for a moment on their way. Up to 23,117 triangles, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "model/level-3-stage-1@v001",
+            "model/level-3-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: volta da mina"
     }
   },
   "steps": {

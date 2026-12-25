@@ -8,6 +8,8 @@
                                                                     its clip lasts 1 s, so time = progress
     $B touch <work dir>                                             which big pieces pass through each other, and when
 
+level-3 at the end: the mine of level 3 (T408), from coming_back_level.py.
+
 <pictures>: mine_color, mine_orm, mine_normal .png of make_mine.py. Field, light and camera are those of the
 approved picture in the game (character.py). The mine comes back grey, without owner; the last second of the film shows
 it converted, with the colour of a side.
@@ -30,13 +32,17 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 CONCEPT = ROOT / "art/concepts/common/crystal-mine"
 sys.path.insert(0, str(HERE))
 import coming_back
+import coming_back_level
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
+LEVEL = "level-3" in rest
+rest = [r for r in rest if r != "level-3"]
+NAME = "crystal-mine-level-3" if LEVEL else "crystal-mine"
 FPS, SECONDS, HOLD = 24, 24, 4
 PAINT, GREY, BLUE = .62, (.150, .146, .138), (.021, .083, .30)  # as in light_set.py and make_mine.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = coming_back.Return(f"{WORK}/pieces.npz")
+mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
@@ -192,12 +198,17 @@ def film(shots):
     # The field, light and camera of the approved picture: the concept script, with an empty in place of the mine.
     root = bpy.data.objects.new("mine", None)
     bpy.context.scene.collection.objects.link(root)
-    sys.argv = ["character.py", "--", "game", "none.png", checkout, media]
+    sys.argv = ["character.py", "--", *(["3"] if LEVEL else []), "game", "none.png", checkout, media]
     text = (CONCEPT / "character.py").read_text()
     for a, b in (("bpy.ops.render.render(write_still=True)", "pass"), ("    dwarves()\n", "")):
         assert a in text, a
         text = text.replace(a, b)
-    names = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
+    if LEVEL:  # the field of build_level.py, which reads character.py itself
+        whole, text = text, (CONCEPT / "build_level.py").read_text()
+        read = 'SOURCE = (Path(__file__).resolve().parent / "character.py").read_text()'
+        assert read in text
+        text = text.replace(read, "SOURCE = WHOLE")
+    names = {"__name__": "mine", "__file__": str(CONCEPT / "character.py"), **({"WHOLE": whole} if LEVEL else {})}
     exec(compile(text, "character.py", "exec"), names)
     man = f"{media}/art/dwarves/dwarf-infantry/animation/idle-shield/v002/IdleShield.glb"
     for n, ((x, y), face) in enumerate(zip(names["SPOTS"], (2.0, .9, .3, -.8, -1.3, -2.3, 1.2, 1.5))):
@@ -335,7 +346,7 @@ def glb(tex):
     doc["buffers"] = [{"byteLength": len(blob)}]
     text = json.dumps(doc, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
-    path = f"{WORK}/crystal-mine-coming-back.glb"
+    path = f"{WORK}/{NAME}-coming-back.glb"
     with open(path, "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     print("STATS glb", n, "bones", len(tri), "triangles", len(channels), "channels", os.path.getsize(path) >> 20, "MB")
