@@ -1,0 +1,20 @@
+Use the built-in image generation tool with the attached images as references. Make ONE landscape picture (16:9) at the highest quality the tool gives, save it here as in-game.png, and stop. Do not draw it with code. If the tool refuses, say so with its exact reason (and the reset time of a limit) and stop.
+
+A quiet moment in a realistic fantasy strategy game, seen by its high camera, pitched 38 degrees down: a dwarven ballista parked in a field with six dwarves on watch round it. Nobody fights, there is no enemy and nobody is hurt.
+
+IMAGES
+Image 1 (option-in-game.png): a part of the approved scene: same camera, ground, light, machine and dwarves.
+Image 2 (guide-game.png): plain blocks from the exact game camera: the place, turn, proportions and SIZE of the machine and the size of the dwarves. Its flat surfaces and the arms of the dwarves mean nothing.
+Image 3 (option-sheet.png): the approved machine in detail: its design, parts and materials.
+Image 4 (guide-sheet.png): the same machine as plain blocks: the exact places of its parts.
+
+THE MACHINE, a four-wheeled wooden ballista without crew, exactly that of image 3, with these parts:
+- bolt lying on the stock, long dark iron harpoon head with two barbs, well past the front; wide red-brown bow with two BLUE cord bindings; thin dark cord from its tips to the black iron lock at the rear of the stock;
+- long wedge-shaped stock rising to the front between two upright wooden cheeks, each with a broad pale steel strap on its sloping front edge and over its top, and a round dark hole;
+- low front wall of planks with EXACTLY FOUR upright iron straps; two long side beams with iron bands: one at the front corner, one WIDE band behind the round pale wooden peg, two narrow ones before the rear wheel, one at the rear end;
+- the round pale peg sits on the outside of the side beam just ABOVE THE FRONT WHEEL, IN FRONT of the wide band, as in images 2 and 4 (image 1 has it too far back);
+- open floor of cross planks in the rear half; one thick BLUE cord roller across the rear end with a small iron crank at EACH end;
+- four very wide drum wheels of one size with smooth grey steel treads with soft rust, solid red-brown wooden faces with a ring of small studs and one plank across, short iron hub. No spokes.
+Wood warm red-brown, a little muddy near the ground. Only the bindings and the roller are blue #2F5FA8.
+
+SCENE: open muddy grass with wheel tracks, overcast daylight, a little brighter than image 1 so that the machine reads well. Six Dwarf Infantry as in image 1, brown hair and beard, leather coat, blue shoulder cloth, tall blue shield, axe held low at rest, as SMALL as in image 2, stand calmly round it, looking in different directions, with free grass between them and the machine; none covers it. No building, no interface, no text, no health bars.

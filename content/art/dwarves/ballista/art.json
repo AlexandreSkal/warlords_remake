@@ -142,6 +142,129 @@
         }
       ],
       "title": "Moderna: Aço de Mola"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:06:10.825Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189266,
+              "sha256": "1be6a8f8ec6ff9d4358d3c0838d2385d5104f39ba5543aef8a3af78b1458174f"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "bead09a242d00fe5741c6490b9162f9d1409c22e7639fbc7e2768e8488a0c896"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "b879ff6069f78a195be51d0a2f6b5b4398f85f1cb46143d6efd49e5066a98e29"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "ed6cb1bb7f17ad20f641cab63b35e3cec4d32f83bb0da099651138ff48676bd8"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 246158,
+              "sha256": "7208e7bdca410ffd0a91ada3cf9888b9d040d12ce8ce317f6bc44c7b3108ac50"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 124716,
+              "sha256": "5f370b46d93bf7229dace86401f96c258125f869f7333ade10d78b2309338c9d"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:17:35.330Z",
+          "author": "claude",
+          "note": "Option A in full detail: strict front, plus the same machine from both corners. Peg back over the front wheel, rivets, twisted string, rust in broad stains",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519451,
+              "sha256": "a9b12c11a9df481d5dd7c92a99f5ad795015812115e2465ef450d75cfa7e8558"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3143370,
+              "sha256": "1f6328d22c73d699eca2db4c3da7e8853a9363a69974ef089bc81f46da520ffd"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1832529,
+              "sha256": "0ac0e8e4ae4268212d47fd5f23e5fc87b2a261a95ccc2436a6ef6c3d8d2911b6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles (front, sheet); OpenAI ImageGen via Codex (in-game)",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py; character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001",
+              "wbc2-details.md",
+              "scale guide, art/concepts/dwarves/ballista/scale",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 19 parts are in the front and the sheet. In the in-game picture only: no skeletons (the image tool refused the fight), the near crank is a straight rod, the front of the shaft is greyer. The front rules."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Fiel: Madeira Vermelha e Aço"
     }
   },
   "steps": {

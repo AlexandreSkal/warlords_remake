@@ -343,8 +343,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -383,8 +383,8 @@
       ]
     },
     "concept/flail": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -423,8 +423,8 @@
       "title": "Flail"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -485,8 +485,8 @@
       ]
     },
     "views/flail": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -543,6 +543,192 @@
         }
       ],
       "title": "Flail"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:15:58.405Z",
+          "author": "claude",
+          "note": "Minotaur in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4223220,
+              "sha256": "ff5db07f419b53a7e69529dbebe6161779aec16de843eddae523ed4c6bd6377a"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11612141,
+              "sha256": "a5083d28b1376e95792594bc9a80cd5c63d3a1e9e211db4fcbe60d8b69155566"
+            },
+            {
+              "name": "body-multiview-hd35.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32798440,
+              "sha256": "e5d819b574f9b59c4cfb89c011059b02568245bad24c1229c04c1535362bd414"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2aabd-c89c-70ab-87b3-ec37244f975f",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "998k triangles; matches the four views: horns, mane, scars, coat with wool trim, belt, wrist rope, torn breeches, hooves. Eyes narrower than in the views; breeches more orange, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/flail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:15:59.870Z",
+          "author": "claude",
+          "note": "Flail in high detail: the exact Blender solid that views/flail was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "flail-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2003469,
+              "sha256": "5669cf78e434c662f2e1cf33b8d7e6b5441a5469f42fc8dafb82c46b27ab4c8b"
+            },
+            {
+              "name": "flail-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2823132,
+              "sha256": "3acdc81c4435eb9e8a397c1f5a92c4e62c0fccc053abb9ba78dff391984584dd"
+            },
+            {
+              "name": "flail-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8405668,
+              "sha256": "4517860d2151c95e16c43e3a86534c4773f71742abb890dd5d5b461e92798dc0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/light/make_flail.py on ../flail_views.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "60k triangles; identical to the four views because they are renders of it. No Tripo credits used"
+          },
+          "sources": [
+            "views/flail@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Flail"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T01:16:00.587Z",
+          "author": "claude",
+          "note": "Light Minotaur with flail, 5,994 triangles (T304); pieces still apart, the flail only hangs beside him",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9129636,
+              "sha256": "da2afdf0d30852e37f9c8629e56d4909d8c1453c92aff142d3a213cb222f9fee"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9804222,
+              "sha256": "0114dc77637f2304f3cbbfa8516738aca7f1c50b798712ae773f9ad9f62a88cc"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 176855,
+              "sha256": "a1ef6c9c744f1158291758bf1a258d903f14466987b03ed537e6488149b20a3d"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19266212,
+              "sha256": "437fbe23f1b32eb7598429b90fcb43464a0d8b44371212b9a032880856228ad5"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16526408,
+              "sha256": "98adb1d32068edc5af7057c8c735e38d5fc5b1383a20307071200bc4f364504f"
+            },
+            {
+              "name": "flail-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2739956,
+              "sha256": "2258d1b6f49c2ca8a1990dff7f525efe1568cf3cb02ada2908f12cf58513cc76"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 15915058,
+              "sha256": "f9d7567513f1b88e0085b4f5965ca9e1220b6e013582d59f7079295b6642dab2"
+            },
+            {
+              "name": "flail-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2683451,
+              "sha256": "b839422d7fad8014803d002842d5f98978dad4640057e685e3ed0e6a3a1f5e6c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/minotaurs/minotaur/light: make_light_body.py, make_flail.py, make_set.py; body 2048 px, flail 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "body 5,110 and flail 884 triangles, limit 6,000; verify.py passes; same as the high model at game size. Up close horn tips, fingertips and chain are angular and the studs are pointed"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/flail@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -553,6 +739,16 @@
     },
     "concept": {
       "done": "2026-12-24T22:55:58.632Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-25T01:07:37.498Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T01:07:37.636Z",
       "by": "owner",
       "concept": "v001"
     }

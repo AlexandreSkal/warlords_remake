@@ -5,7 +5,7 @@
 Front -Y, ground at 0. All numbers are in wheel diameters, measured on the WBC2
 sprite Adnx.rle; one wheel is 0.75 m (WHEEL). Dwarves are 1.40 m. Game camera:
 pitch 38, horizontal FOV 54 (T143), 16 m of ground across the middle.
-Writes guide-game.png, check-side.png (the angle of the sprite, to compare) and,
+Writes guide-game.png, guide-front.png (the final front, alone and square), check-side.png (the angle of the sprite, to compare) and,
 on white, view-front.png, view-high-front.png, view-high-back.png, joined with:
     magick view-front.png view-high-front.png view-high-back.png -background white -alpha remove +append guide-sheet.png
 """
@@ -34,7 +34,7 @@ def material(name, color):
 
 M = {k: material(k, c) for k, c in {
     "wood": (.36, .15, .07), "dark": (.17, .07, .035), "iron": (.13, .13, .145), "steel": (.24, .235, .23),
-    "blue": (.03, .11, .4), "hole": (.01, .008, .006), "ground": (.13, .15, .07)}.items()}
+    "blue": (.03, .11, .4), "peg": (.62, .42, .22), "hole": (.01, .008, .006), "ground": (.13, .15, .07)}.items()}
 parts = []
 
 
@@ -90,7 +90,7 @@ for side in (-1, 1):
     box("wood", beam, (-1.62, 1.70), (.60, 1.10))
     for y, w in ((-1.55, .14), (-.62, .28), (.18, .16), (.55, .16), (1.62, .14)):
         box("iron", (beam[0] - .02, beam[1] + .02), (y - w / 2, y + w / 2), (.57, 1.13))
-    rod("steel", (side * .78, -.98, .90), (side * .85, -.98, .90), .06)
+    rod("peg", (side * .78, -.94, 1.02), (side * .88, -.94, 1.02), .065)
     # Cheeks that carry the stock: iron strap on the sloping front edge, round hole.
     cheek = sorted((side * .34, side * .50))
     plate("wood", cheek, [(-1.25, .9), (-.80, 1.62), (-.45, 1.62), (.12, 1.2), (.12, .9)])
@@ -206,6 +206,11 @@ for o in dwarves + [ground]:
     o.hide_render = True
 s.render.film_transparent = True
 cam.type, cam.ortho_scale = "ORTHO", 4.0
+sun.energy = 2
+so.rotation_euler = (math.radians(60), 0, math.radians(-12))
+cam.ortho_scale = 2.35
+shot("guide-front", 0, 0, (0, -.25, 1.05), 30, (1536, 1536))
+cam.ortho_scale, sun.energy = 4.0, 4
 for name, pitch, turn in (("view-front", 0, 0), ("view-high-front", 38, 35), ("view-high-back", 38, 215), ("check-side", 30, 90)):
     so.rotation_euler = (math.radians(40), 0, math.radians(turn - 20))
     shot(name, pitch, turn, (0, -.25, .95), 30, (768, 768))
