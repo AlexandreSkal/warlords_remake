@@ -40,7 +40,7 @@ def travel(clip):
     top = clip.get_editor_property("force_root_lock") or clip.get_editor_property("enable_root_motion")
     end = clips_api.get_sequence_length(clip) * 0.99
     far = 0.0
-    for bone in ("root", "pelvis"):
+    for bone in ("root", state["hips"]):
         if bone == "root" and top and state["top"] == "root":
             continue
         a, b = (clips_api.get_bone_pose_for_time(clip, bone, t, False).translation for t in (0, end))
@@ -106,7 +106,7 @@ def texture_sizes(parts):
     return sizes
 
 
-state = {"top": None}
+state = {"top": None, "hips": None}
 units = []
 for data in registry.get_assets_by_path(ROOT, recursive=True):
     if str(data.asset_class_path.asset_name) != "Blueprint" or not str(data.asset_name).endswith("Unit"):
@@ -123,6 +123,7 @@ for data in registry.get_assets_by_path(ROOT, recursive=True):
             parts.append((c, mesh))
     body = actor.get_editor_property("mesh")
     state["top"] = str(body.get_bone_name(0))
+    state["hips"] = "pelvis" if body.get_bone_index("pelvis") >= 0 else "body"  # a machine (T377)
     lods = [meshes_api.get_lod_count(mesh) for _, mesh in parts]
     clips = clips_of(actor, body.get_editor_property("anim_class"))
     units.append({

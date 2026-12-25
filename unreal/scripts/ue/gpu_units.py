@@ -3,11 +3,13 @@ unit whose Blueprint carries an RTSUnitClips component.
 
 For each unit below: builds its meshes for instancing, lets their materials be
 used that way, and adds RTSUnitClips with its clips. The speed
-of the clips that move it is measured from its feet, so they do not slide. Run
+of the clips that move it is measured from its feet, so they do not slide, or from
+the turn of the wheel named by `wheel` in the unit's file (bone, radius in cm). Run
 through headless.sh; safe to run again, also after a model was replaced.
 The units are those of unreal/units/*.json, made by import_light_unit.py."""
 import glob
 import json
+import math
 import os
 import sys
 
@@ -23,6 +25,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
+            "wheel": u.get("wheel"),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
@@ -70,6 +73,20 @@ def ground_speed(clip, mesh):
     return speeds[len(speeds) // 2]
 
 
+def roll_speed(clip, mesh, wheel):
+    """How fast the ground passes under a wheel that rolls without sliding, in cm/s."""
+    options = unreal.AnimPoseEvaluationOptions()
+    options.set_editor_property("optional_skeletal_mesh", mesh)
+    length, steps = clip.get_play_length(), 60
+    turns = [unreal.AnimPoseExtensions.get_bone_pose(unreal.AnimPoseExtensions.get_anim_pose_at_time(clip, length * i / steps, options),
+                                                     wheel["bone"], unreal.AnimPoseSpaces.WORLD).rotation for i in range(steps + 1)]
+    turned = 0.0
+    for a, b in zip(turns, turns[1:]):
+        same = abs(a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w)
+        turned += 2 * math.acos(min(same, 1.0))
+    return turned * wheel["radius"] / length
+
+
 def add_clips(path, spec):
     bp = eal.load_asset(path)
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
@@ -85,7 +102,7 @@ def add_clips(path, spec):
     mesh, speeds = eal.load_asset(spec["meshes"][0]), {}
     for slot in ("move", "fast"):
         clip = eal.load_asset(spec[slot]) if spec[slot] else None
-        speeds[slot] = ground_speed(clip, mesh) if clip else 0
+        speeds[slot] = 0 if not clip else roll_speed(clip, mesh, spec["wheel"]) if spec["wheel"] else ground_speed(clip, mesh)
         if clip and not 50 < speeds[slot] < 800:
             raise RuntimeError(f"{clip.get_name()}: ground speed {speeds[slot]:.0f} cm/s makes no sense")
         if clip:

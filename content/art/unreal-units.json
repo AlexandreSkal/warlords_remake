@@ -1,8 +1,35 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-25T05:59:43Z",
+  "audited": "2026-12-25T15:22:21Z",
   "units": [
+    {
+      "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
+      "name": "BP_BallistaUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 16,
+      "topBone": "root",
+      "triangles": 5903,
+      "vertices": 8568,
+      "farVertices": 546,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 286,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 149
+        },
+        {
+          "clip": "Run",
+          "speed": 298
+        }
+      ],
+      "movingClips": []
+    },
     {
       "blueprint": "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit",
       "name": "BP_DwarfCrossbowUnit",

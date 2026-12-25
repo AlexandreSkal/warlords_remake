@@ -34,6 +34,5 @@ root
   parts can come apart; the owner chooses in step 8.
 - The string stretches: from tip to lock it is 1.34 m loaded, 1.13 m drawn and 1.10 m after the
   shot. It is thin and moves fast; loaded could be given the bend of `drawn` in the clips.
-- For step 9: `gpu_units.py` measures the ground speed at `ball_l` and `ball_r`, and
-  `ue_unit_audit.py` and `check_smooth.py` read `pelvis`. A machine has none of these bones, so
-  the scripts need its wheels and `body`. Not in Unreal yet; check that bone size 0 works on the GPU.
+- In Unreal since T377 (`unreal/units/ballista.json`): `gpu_units.py` measures the speed at `wheel_fl`,
+  `ue_unit_audit.py` reads `body` where a man has `pelvis`. `check_smooth.py` still needs `pelvis`.

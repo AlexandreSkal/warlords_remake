@@ -54,6 +54,7 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	Archer.Combat = 10;
 	Still.Speed = 0.f;
 	Fast.Speed = 6.f;
+	TestTrue(TEXT("the bolt of a Ballista leaves on frame 32 of 51, as its clip shows it"), FMath::IsNearlyEqual(Unit(TEXT("ballista")).Arms->Contact, 31.f / 50.f, 0.001f));
 	TestEqual(TEXT("Combat 10 hits 60%"), WarRules::ShotChance(Archer, Still, false), 60);
 	TestEqual(TEXT("a sixth of the target's Speed off"), WarRules::ShotChance(Archer, Fast, false), 55);
 	TestEqual(TEXT("half the Combat next to it"), WarRules::ShotChance(Archer, Still, true), 35);

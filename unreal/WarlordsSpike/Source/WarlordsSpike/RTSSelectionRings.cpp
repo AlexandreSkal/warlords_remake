@@ -6,6 +6,11 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "RTSUnitMovement.h"
 
+float RTSSelection::RingOf(float Radius, float HalfHeight)
+{
+	return FMath::Max(HalfHeight * 0.75f, Radius * 1.15f);
+}
+
 void RTSSelection::Stamp(TArrayView<uint8> Field, TArrayView<uint16> Heights, const FVector& Centre, float Width,
 	TConstArrayView<FRing> Rings)
 {
@@ -83,7 +88,7 @@ void URTSSelectionRings::Show(TConstArrayView<AActor*> Units, const FVector& Cen
 		{
 			float Radius, HalfHeight;
 			Unit->GetSimpleCollisionCylinder(Radius, HalfHeight);
-			Rings.Add({URTSUnitMovement::Where(*Unit) - FVector(0, 0, HalfHeight), HalfHeight * 0.75f});
+			Rings.Add({URTSUnitMovement::Where(*Unit) - FVector(0, 0, HalfHeight), RingOf(Radius, HalfHeight)});
 		}
 	}
 	View->PostProcessSettings.AddBlendable(Look, Rings.IsEmpty() ? 0.f : 1.f);

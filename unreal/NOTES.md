@@ -467,6 +467,12 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   at twice its speed. The Walk is imported too, but not played.
 - All of a race again: make the clips of each unit, then `export_light_unit.py`, then one
   `headless.sh` with one import per unit and `gpu_units.py` at the end.
+- A machine (T377, the Ballista): `wheel` (bone, radius in cm) in the unit's file gives the
+  speed of its clips, because it has no feet; `capsule` (radius, half_height) is its body for
+  clicks, room, blows and the selection ring. A group gives wide bodies more room. The nav mesh
+  does not know them: a machine still takes every lane a man fits through.
+- `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
+  films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
