@@ -849,6 +849,73 @@
         }
       ],
       "title": "Meia construção"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:42:45.733Z",
+          "author": "claude",
+          "note": "The tower going up, 33 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T364). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 5285434,
+              "sha256": "a4bcaab8a19238e949d0e21633ed30e688d94c1177096b0b101a63d633339303"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2649091,
+              "sha256": "4997782b17cb4c053648a72089e7f36ff4812e070fcfa4af956655dea2bb1cdb"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11969381,
+              "sha256": "462e387c1fa7b1646787eaa64ca59c754212246bc79772d079f5b1432e483074"
+            },
+            {
+              "name": "tower-dwarf-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 22669888,
+              "sha256": "793becde69231a0ff9aacee849eb16aea0528994983cca8318ef16bffb547867"
+            },
+            {
+              "name": "tower-dwarf-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 84350,
+              "sha256": "5ee23fd0390887a8138574fadd8d57d6e27d29a75f4104e878ac85fca5cc6689"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/tower-dwarf/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. After stage 2 two platforms and a taller crane mast were added. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
