@@ -54,3 +54,7 @@ brown walls); 13 may be the lowest layer of the wall.
 The prompts (`option-prompt.txt` + `option-<a|b|c>.txt`) say for every part keep, adapt or replace.
 Codex and Antigravity had no image quota, so `solid/armory.py` builds the same three lists as
 Blender solids, on the measures of `scale/blockout.py`; `solid/render_all.sh` renders every picture.
+
+## Final concept (T366)
+
+`character/character.py` refines option A on the same solid. The 19 parts were checked again: all there.
