@@ -18,9 +18,11 @@ namespace
 {
 	const FName File = TEXT("computer-player");
 	constexpr float Room = 3.f * War::Cell;     // left free between two buildings
+	constexpr float Lane = 2.f * War::Cell;     // at least, or nobody gets through
 	constexpr float Near = 8.f * War::Cell;     // two places this close are the same errand
 	constexpr int32 TriesInOne = 6;             // places looked at in one thought
-	constexpr int32 PlacesInAll = 120;
+	constexpr int32 PlaceCells = 24;            // how far from its start it builds
+	constexpr double LookAgain = 60.0;          // seconds before it looks for room once more
 	constexpr double MarchEvery = 3.0;          // seconds between two orders to a wave
 	constexpr int32 MostTries = 5;              // orders to one place that did not get there
 
@@ -141,9 +143,14 @@ void UWarComputer::Step()
 		{
 			Mind.TellAt += 60.0;
 			const FWarCost& Stock = Side->Stock;
-			UE_LOG(LogWar, Display, TEXT("Computer %d at %.0f s: gold %d, metal %d, crystal %d, stone %d; army %d of %d, %d soldiers, %d builders, %d buildings, %d mines"),
+			int32 Workers = 0;
+			for (const UWarMine* Mine : Now.Mines)
+			{
+				Workers += Mine->GetSide() == Side->Number ? Mine->Workers : 0;
+			}
+			UE_LOG(LogWar, Display, TEXT("Computer %d at %.0f s: gold %d, metal %d, crystal %d, stone %d; army %d of %d, %d soldiers, %d builders, %d buildings, %d mines with %d places worked"),
 				Side->Number, Match->Seconds(), Stock.Gold, Stock.Metal, Stock.Crystal, Stock.Stone, Side->ArmyUsed, Side->ArmyLimit, Now.Soldiers.Num(), Now.Builders.Num(), Now.Buildings.Num(),
-				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num());
+				Now.Mines.FilterByPredicate([&](const UWarMine* Mine) { return Mine->GetSide() == Side->Number; }).Num(), Workers);
 		}
 		const FVector Rally = RallyFor(Mind, Now);
 		if (Rally != Mind.Rally)
@@ -181,6 +188,27 @@ void UWarComputer::Wake(FMind& Mind, const AWarSide& Side) const
 	}
 	const FVector Way = (Enemy - Mind.Home).GetSafeNormal2D();
 	Mind.Ahead = Way.IsNearlyZero() ? FVector::ForwardVector : Way;
+	// Every second cell, the nearest first; toward the enemy counts as nearer, for soldiers then come out ahead of the base.
+	for (int32 X = -PlaceCells; X <= PlaceCells; X += 2)
+	{
+		for (int32 Y = -PlaceCells; Y <= PlaceCells; Y += 2)
+		{
+			if (X * X + Y * Y <= PlaceCells * PlaceCells)
+			{
+				for (const float Clear : {Room, Lane})
+				{
+					Mind.Places.Emplace(Mind.Home + FVector(X, Y, 0.f) * War::Cell, Clear);
+				}
+			}
+		}
+	}
+	// Towers and mines crowd a start: a narrow place there is as good as a wide one 8 m farther out.
+	using FSpot = TPair<FVector, float>;
+	const auto Cost = [&](const FSpot& Spot)
+	{
+		return FVector::Dist2D(Spot.Key, Mind.Home) - 0.25 * FVector::DotProduct(Spot.Key - Mind.Home, Mind.Ahead) + (Spot.Value < Room ? 0.5 * Near : 0.0);
+	};
+	Mind.Places.StableSort([&](const FSpot& A, const FSpot& B) { return Cost(A) < Cost(B); });
 }
 
 UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
@@ -213,7 +241,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 			// A building is paid when its builder arrives.
 			if (Unit->Doing(EWarOrder::Build) && !Unit->Now()->Target)
 			{
-				Take(Now.Free, FWarBuildingPlan::Of(Unit->Now()->What).At(1).Cost);
+				Take(Now.Free, WarLinks::Price(*GetWorld(), Side, FWarBuildingPlan::Of(Unit->Now()->What).At(1).Cost));
 			}
 			(WarLinks::Converts(*Unit) ? Now.Converters : Unit->Has(TEXT("builder")) ? Now.Builders : Now.Soldiers).Add(Unit);
 		}
@@ -235,7 +263,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 
 bool UWarComputer::Think(FMind& Mind, FScene& Now)
 {
-	return Defend(Mind, Now) || Convert(Mind, Now) || Build(Mind, Now) || Work(Mind, Now) || Train(Mind, Now) || Attack(Mind, Now) || Repair(Mind, Now);
+	return Defend(Mind, Now) || Convert(Mind, Now) || Build(Mind, Now) || Research(Now) || Work(Mind, Now) || Train(Mind, Now) || Attack(Mind, Now) || Repair(Mind, Now);
 }
 
 bool UWarComputer::Send(const FScene& Now, const TArray<UWarUnit*>& Units, EWarOrder Kind, const FVector& At, UWarBody* Target) const
@@ -341,14 +369,20 @@ bool UWarComputer::Defend(FMind& Mind, const FScene& Now)
 {
 	const float Guard = Value(TEXT("guard-cells")) * War::Cell;
 	const UWarBody* Threat = nullptr;
+	bool bBase = false; // the base itself, not a mine far out
 	for (const UWarBody* Enemy : Now.Enemies)
 	{
 		const FVector At = Enemy->Place();
-		if (Enemy->IsA<UWarUnit>() && (!Threat || Threat->DistanceTo(Mind.Home) > Enemy->DistanceTo(Mind.Home))
-			&& (FVector::Dist2D(At, Mind.Home) < Guard || Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Each) { return Each->DistanceTo(At) < Guard; })
-				|| Now.Mines.ContainsByPredicate([&](const UWarMine* Each) { return Each->GetSide() == Now.Side->Number && Each->DistanceTo(At) < Guard; })))
+		if (!Enemy->IsA<UWarUnit>())
+		{
+			continue;
+		}
+		const bool bNear = FVector::Dist2D(At, Mind.Home) < Guard || Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Each) { return Each->DistanceTo(At) < Guard; });
+		if ((!Threat || (bNear && !bBase) || (bNear == bBase && Threat->DistanceTo(Mind.Home) > Enemy->DistanceTo(Mind.Home)))
+			&& (bNear || Now.Mines.ContainsByPredicate([&](const UWarMine* Each) { return Each->GetSide() == Now.Side->Number && Each->DistanceTo(At) < Guard; })))
 		{
 			Threat = Enemy;
+			bBase = bNear;
 		}
 	}
 	if (!Threat)
@@ -362,11 +396,28 @@ bool UWarComputer::Defend(FMind& Mind, const FScene& Now)
 	{
 		Own += Each->DistanceTo(At) < WarLinks::Shoots(*Each) ? WarLinks::Strength(Each->Type) * Each->Hits / Each->MaxHits : 0.f;
 	}
-	if (!Mind.Wave.IsEmpty() && Own < Danger(Now, At, Guard))
+	const bool bWeak = Own < Danger(Now, At, Guard);
+	if (bWeak && !bBase)
+	{
+		return false; // a mine is not worth the few who are at home
+	}
+	TArray<UWarUnit*> Wave = Now.Soldiers.FilterByPredicate([&](const UWarUnit* Unit) { return InWave(Mind, *Unit); });
+	const FVector Middle = MiddleOf(Wave);
+	// Nearer to the enemy's than to its own it does more good there.
+	if (bWeak && !Wave.IsEmpty() && FVector::Dist2D(Middle, Mind.Home) < FVector::Dist2D(Middle, Mind.Goal))
 	{
 		UE_LOG(LogWar, Display, TEXT("Computer %d calls its attack back"), Now.Side->Number);
 		Mind.Wave.Reset();
 		Home = Now.Soldiers;
+	}
+	else if (bWeak)
+	{
+		// One after the other they would only fall: they gather until it comes to the walls.
+		const float Hold = Value(TEXT("hold-cells")) * War::Cell;
+		if (FVector::Dist2D(At, Mind.Home) > Hold && !Now.Buildings.ContainsByPredicate([&](const UWarBuilding* Each) { return Each->DistanceTo(At) < Hold; }))
+		{
+			return false;
+		}
 	}
 	for (UWarUnit* Hero : Now.Converters)
 	{
@@ -418,7 +469,8 @@ bool UWarComputer::Convert(FMind& Mind, const FScene& Now)
 		{
 			return Errand(Mind, Now, *Hero, EWarOrder::Convert, Best->Place(), Best);
 		}
-		if (FVector::Dist2D(Hero->Place(), Mind.Home) > 2.f * Near && Errand(Mind, Now, *Hero, EWarOrder::Move, Mind.Home, nullptr))
+		// Beside a wall or a mine he would close the way to the builders.
+		if (FVector::Dist2D(Hero->Place(), Mind.Rally) > Near && Errand(Mind, Now, *Hero, EWarOrder::Move, Mind.Rally, nullptr))
 		{
 			return true;
 		}
@@ -459,7 +511,7 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 			{
 				Have += Group->FilterByPredicate([&](const UWarUnit* Each) { return Each->Doing(EWarOrder::Build) && !Each->Now()->Target && Each->Now()->What == Type; }).Num();
 			}
-			if (Have > Wanted.FindOrAdd(Type)++)
+			if (Have > Wanted.FindOrAdd(Type)++ || Match->Seconds() < Mind.NoRoom.FindRef(Type))
 			{
 				continue;
 			}
@@ -470,13 +522,8 @@ bool UWarComputer::Build(FMind& Mind, FScene& Now)
 			continue;
 		}
 
-		const FWarCost Price = FWarBuildingPlan::Of(Type).At(Level).Cost;
-		FWarCost Plenty = Price;
-		for (int32 Index = 0; Index < War::Resources; ++Index)
-		{
-			Plenty[EWarResource(Index)] *= Value(TEXT("plenty"));
-		}
-		const bool bRich = Covers(Now.Free, Plenty);
+		const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, FWarBuildingPlan::Of(Type).At(Level).Cost);
+		const bool bRich = IsRich(Now, Price);
 		if (Now.Soldiers.Num() < FCString::Atoi(*Row[2]) && !bRich)
 		{
 			return false; // the army comes first
@@ -525,23 +572,27 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 	{
 		return false;
 	}
-	if (Mind.Placing != Type)
-	{
-		Mind.Placing = Type;
-		Mind.PlaceTry = 0;
-	}
-	// In rings around the start, first toward the enemy: soldiers then come out ahead of the base.
+	int32& Tried = Mind.Tried.FindOrAdd(Type);
 	const float Half = Sheet->Footprint.GetMax() * War::Cell * 0.5f;
-	for (int32 Try = 0; Try < TriesInOne; ++Try, ++Mind.PlaceTry)
+	int32 Left = TriesInOne;
+	for (int32 Seen = 0; Seen < Mind.Places.Num() && Left > 0; ++Seen, ++Tried)
 	{
-		const int32 Index = Mind.PlaceTry % PlacesInAll;
-		const int32 Ring = (Index + 11) / 12;
-		const int32 InRing = (Index + 11) % 12;
-		const float Turn = (InRing % 2 ? 1 : -1) * ((InRing + 1) / 2) * 30.f + Ring * 15.f;
-		const float Out = Ring ? (5 + 3 * Ring) * War::Cell : 0.f;
-		const FVector At = WarLinks::Snap(*GetWorld(), Type, Mind.Home + Mind.Ahead.RotateAngleAxis(Turn, FVector::UpVector) * Out);
-		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Half + Room; };
-		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight) || !WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty()
+		if (Tried >= Mind.Places.Num())
+		{
+			Tried = 0;
+			Mind.NoRoom.Add(Type, Match->Seconds() + LookAgain); // the rest of the order does not wait for it
+			return false;
+		}
+		const TPair<FVector, float>& Spot = Mind.Places[Tried];
+		const FVector At = WarLinks::Snap(*GetWorld(), Type, Spot.Key);
+		const float Clear = Half + Spot.Value;
+		const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Clear; };
+		if (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight))
+		{
+			continue;
+		}
+		--Left;
+		if (!WarLinks::WhyNotPlace(*GetWorld(), *Now.Side, Type, At).IsEmpty()
 			|| !WarLinks::Reaches(*Builder, At))
 		{
 			continue;
@@ -551,7 +602,7 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		Command.What = Type;
 		Command.Place = At;
 		Command.Units.Add(Builder);
-		++Mind.PlaceTry; // not here again when it fails
+		++Tried; // not here again when it fails
 		if (Match->Command(Now.Side->Number, Command).IsEmpty())
 		{
 			Mind.Sent.Add({Builder, nullptr}, Match->Seconds());
@@ -574,6 +625,58 @@ int32 UWarComputer::OpenPlaces(const FScene& Now, const UWarMine& Mine) const
 		Open -= Unit->Doing(EWarOrder::Work) && Unit->Now()->Target == &Mine ? WarLinks::PlacesFor(*Unit, Mine) : 0;
 	}
 	return Open;
+}
+
+bool UWarComputer::IsRich(const FScene& Now, const FWarCost& Price) const
+{
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		// Many times a high price does not fit in the stock: nearly full is plenty too.
+		const EWarResource Kind = EWarResource(Index);
+		const float Plenty = FMath::Min(Price[Kind] * Value(TEXT("plenty")), Now.Side->StockLimit * Value(TEXT("full-share")));
+		if (Price[Kind] > 0 && Now.Free[Kind] < FMath::Max(Plenty, float(Price[Kind])))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool UWarComputer::Research(FScene& Now)
+{
+	for (const TArray<FString>& Row : Rows(TEXT("research")))
+	{
+		const FName What(*Row[0]);
+		const auto Works = [&](const UWarBuilding* Each) { return Each->Queue.ContainsByPredicate([&](const FWarWork& Work) { return Work.What == What; }); };
+		if (Now.Side->Known.Contains(What) || Now.Buildings.ContainsByPredicate(Works))
+		{
+			continue;
+		}
+		for (UWarBuilding* Building : Now.Buildings)
+		{
+			const FWarOffer* Offer = Building->Plan().Research(What);
+			if (!Offers(Now, *Building, Offer) || !Building->IsFinished() || Building->Queue.Num() > FMath::RoundToInt32(Value(TEXT("queue-most"))))
+			{
+				continue; // it takes one more than units do, or they would keep it out
+			}
+			const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, Offer->Cost);
+			if (Now.Soldiers.Num() < FCString::Atoi(*Row[1]) && !IsRich(Now, Price))
+			{
+				break; // the army comes first
+			}
+			if (!Covers(Now.Free, Price))
+			{
+				Take(Now.Free, Price); // saves for it
+				return false;
+			}
+			if (WarLinks::WhyNotResearch(*Building, What).IsEmpty() && Ask(Now, TEXT("research"), Building, What))
+			{
+				UE_LOG(LogWar, Display, TEXT("Computer %d researches: %s at %.0f s"), Now.Side->Number, *What.ToString(), Match->Seconds());
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 bool UWarComputer::Work(FMind& Mind, const FScene& Now)
@@ -607,9 +710,8 @@ bool UWarComputer::Work(FMind& Mind, const FScene& Now)
 	return false;
 }
 
-bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName Unit) const
+bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, const FWarOffer* Offer) const
 {
-	const FWarOffer* Offer = Building.Plan().Training(Unit);
 	return Offer && Building.Level >= Offer->Level && WarLinks::BaseLevel(*GetWorld(), Now.Side->Number) >= Offer->BaseLevel
 		&& !Offer->Requires.ContainsByPredicate([&](FName Id)
 		{
@@ -619,13 +721,20 @@ bool UWarComputer::Offers(const FScene& Now, const UWarBuilding& Building, FName
 
 FVector UWarComputer::RallyFor(const FMind& Mind, const FScene& Now) const
 {
-	FVector At = Mind.Home + Mind.Ahead * 1.5f * Near;
-	const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Room; };
-	for (int32 Try = 0; Try < 4 && (Now.Buildings.ContainsByPredicate(Tight) || Now.Mines.ContainsByPredicate(Tight)); ++Try)
+	// Ahead of the base when it is free there, else to one side: beyond the buildings they stand alone.
+	for (const float Out : {1.5f * Near, 1.5f * Near + Room, 1.5f * Near + 2.f * Room})
 	{
-		At += Mind.Ahead * Room;
+		for (const float Turn : {0.f, 30.f, -30.f, 60.f, -60.f, 90.f, -90.f})
+		{
+			const FVector At = Mind.Home + Mind.Ahead.RotateAngleAxis(Turn, FVector::UpVector) * Out;
+			const auto Tight = [&](const UWarBody* Each) { return Each->DistanceTo(At) < Room; };
+			if (!Now.Buildings.ContainsByPredicate(Tight) && !Now.Mines.ContainsByPredicate(Tight))
+			{
+				return At;
+			}
+		}
 	}
-	return At;
+	return Mind.Home + Mind.Ahead * 1.5f * Near;
 }
 
 bool UWarComputer::Train(FMind& Mind, const FScene& Now)
@@ -668,7 +777,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		for (const TArray<FString>& Row : Rows(TEXT("army")))
 		{
 			const FName Unit(*Row[0]);
-			if (Offers(Now, *Building, Unit))
+			if (Offers(Now, *Building, Building->Plan().Training(Unit)))
 			{
 				Choices.Emplace((Have.FindRef(Unit) + 1) / FMath::Max(FCString::Atof(*Row[1]), 0.01f), Unit);
 			}
@@ -678,7 +787,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		Choices.RemoveAll([&](const TPair<float, FName>& Each) { return Each.Key > Most; });
 		for (const TPair<FName, FWarUnitType>& Each : Catalog.Units)
 		{
-			if (bBuilder && Each.Value.Tags.Contains(TEXT("builder")) && Offers(Now, *Building, Each.Key))
+			if (bBuilder && Each.Value.Tags.Contains(TEXT("builder")) && Offers(Now, *Building, Building->Plan().Training(Each.Key)))
 			{
 				Choices.Insert({0.f, Each.Key}, 0);
 			}
@@ -694,7 +803,7 @@ bool UWarComputer::Train(FMind& Mind, const FScene& Now)
 		}
 		for (const TPair<float, FName>& Each : Choices)
 		{
-			if (Covers(Now.Free, Catalog.Unit(Each.Value)->Cost) && Ask(Now, TEXT("train"), Building, Each.Value))
+			if (Covers(Now.Free, WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Each.Value)->Cost)) && Ask(Now, TEXT("train"), Building, Each.Value))
 			{
 				return true;
 			}
@@ -774,9 +883,11 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 		// Those of an attack that still goes on are not counted: enough new ones follow them.
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));
 		const int32 Home = Now.Soldiers.Num() - Wave.Num();
+		// It gathers more after each attack, and gives up one of them for each minute that takes.
 		const float Share = FWarComputerLevel::Of(Now.Side).Attack;
 		const float First = Value(TEXT("wave-first")) * Share;
-		const float Enough = FMath::Min(First + Mind.Waves * Value(TEXT("wave-more")) * Share, Value(TEXT("wave-most")) * Share);
+		const float More = FMath::Min(First + Mind.Waves * Value(TEXT("wave-more")) * Share, Value(TEXT("wave-most")) * Share);
+		const float Enough = FMath::Max(First, More - (Time - Mind.WaveAt) / 60.0);
 		const bool bFull = Now.Side->ArmyLimit > 0 && Now.Side->ArmyUsed >= Now.Side->ArmyLimit - 1 && Home >= First;
 		if ((Home >= Enough || bFull) && March(Mind, Now, Mind.Home) && (bFull || StrengthOf(Now.Soldiers) >= Towers(Mind, Mind.Goal, Room) * Value(TEXT("tower-share"))))
 		{
@@ -787,6 +898,7 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 			}
 			Mind.WaveSize = Now.Soldiers.Num();
 			++Mind.Waves;
+			Mind.WaveAt = Time;
 			Mind.MarchAt = Time + MarchEvery;
 			UE_LOG(LogWar, Display, TEXT("Computer %d attacks with %d soldiers at %.0f s"), Now.Side->Number, Mind.WaveSize, Time);
 			return Send(Now, Now.Soldiers, EWarOrder::AttackMove, Mind.Goal);

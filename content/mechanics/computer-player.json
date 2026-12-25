@@ -11,7 +11,8 @@
     {"id": "plan-seconds", "type": "number", "default": 15, "description": "Seconds between two looks at whether to attack."},
     {"id": "repair-seconds", "type": "number", "default": 20, "description": "Seconds between two looks at damaged buildings."},
     {"id": "repair-share", "type": "number", "default": 0.66, "description": "A building below this share of its hits is repaired."},
-    {"id": "guard-cells", "type": "number", "default": 18, "description": "Enemies this near to its start, a building or a mine of its own call the army home, in cells."},
+    {"id": "guard-cells", "type": "number", "default": 18, "description": "Enemies this near to its start, a building or a mine of its own are met by the soldiers at home, in cells; at a mine far out only when they are strong enough."},
+    {"id": "hold-cells", "type": "number", "default": 6, "description": "Against enemies too strong for them the soldiers at home wait until these come this near to its start or a building, in cells."},
     {"id": "danger-cells", "type": "number", "default": 12, "description": "The hero leaves a mine alone with enemy soldiers this near to it, in cells."},
     {"id": "start-cells", "type": "number", "default": 27, "description": "The hero leaves the mines this near to the start of an enemy alone, in cells: a side begins with towers up to 14 cells out, and they shoot 12."},
     {"id": "tower-share", "type": "number", "default": 1.5, "description": "It attacks a place whose towers it has seen with this many times their strength."},
@@ -20,8 +21,9 @@
     {"id": "queue-most", "type": "integer", "default": 2, "description": "Units in the queue of one building."},
     {"id": "second-choice", "type": "number", "default": 4, "description": "While it cannot pay for the unit it lacks most, it trains another whose part of the army is filled at most this many times as much."},
     {"id": "plenty", "type": "number", "default": 3, "description": "With this many times the price in stock it builds without waiting for its soldiers."},
+    {"id": "full-share", "type": "number", "default": 0.6, "description": "So is a stock filled to this share of its limit: three times a high price would not fit in it."},
     {"id": "wave-first", "type": "integer", "default": 10, "description": "Soldiers of its first attack."},
-    {"id": "wave-more", "type": "integer", "default": 3, "description": "More soldiers for each attack after it."},
+    {"id": "wave-more", "type": "integer", "default": 3, "description": "More soldiers for each attack after it; one fewer for each minute since the last attack, down to those of the first."},
     {"id": "wave-most", "type": "integer", "default": 18, "description": "It never waits for more soldiers than this."},
     {"id": "retreat-share", "type": "number", "default": 0.4, "description": "An attack with fewer than this share of its soldiers left goes home when the enemies it sees are stronger."}
   ],
@@ -36,13 +38,43 @@
         ["foundry", 1, 0],
         ["citadel", 2, 5],
         ["workshop", 1, 5],
+        ["armory", 1, 5],
         ["citadel", 3, 10],
-        ["brewery", 1, 12],
-        ["armory", 1, 12],
-        ["citadel", 4, 18],
-        ["college", 1, 18],
-        ["armory", 1, 18],
-        ["citadel", 5, 24]
+        ["brewery", 1, 8],
+        ["armory", 1, 8],
+        ["armory", 1, 8],
+        ["trading-post", 1, 14],
+        ["citadel", 4, 16],
+        ["college", 1, 12],
+        ["foundry", 1, 16],
+        ["citadel", 5, 20],
+        ["armory", 1, 24],
+        ["armory", 1, 30],
+        ["eyrie", 1, 30],
+        ["eyrie", 2, 30],
+        ["armory", 1, 36]
+      ]
+    },
+    {
+      "id": "research",
+      "name": "What it researches, the first it can",
+      "columns": ["Research", "Soldiers it wants first"],
+      "rows": [
+        ["income-1", 14],
+        ["weaponsmith-1", 8],
+        ["armorer-1", 8],
+        ["income-2", 18],
+        ["fletcher", 14],
+        ["weaponsmith-2", 16],
+        ["armorer-2", 16],
+        ["bowyer", 18],
+        ["mithril", 24],
+        ["siegecraft", 24],
+        ["engineering", 24],
+        ["morale-1", 24],
+        ["morale-2", 30],
+        ["morale-3", 30],
+        ["income-3", 24]
       ]
     },
     {
@@ -54,11 +86,15 @@
         ["dwarf-infantry", 4],
         ["dwarf-crossbow", 3],
         ["dwarf-berserker", 1],
-        ["runelord", 1],
+        ["runelord", 3],
         ["ballista", 0.5],
-        ["battering-ram", 0.5]
+        ["battering-ram", 0.5],
+        ["catapult", 0.5],
+        ["dwarf-lord", 2],
+        ["griffon", 1],
+        ["titan-dwarf", 1]
       ]
     }
   ],
-  "notes": "T257, after mechanics-map match/ai-behaviour: 15 s between plans, repairs under two thirds every 20 s. The build order, the army and the size of the attacks are our first guesses. The levels and personalities of WBC2 come later (T248, 15)."
+  "notes": "T257, after mechanics-map match/ai-behaviour: 15 s between plans, repairs under two thirds every 20 s. The build order, the army and the size of the attacks are our first guesses; T274 set them by matches of two computers with the same -WarSeed. The levels and personalities of WBC2 come later (T248, 15)."
 }
