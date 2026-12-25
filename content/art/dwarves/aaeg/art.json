@@ -144,8 +144,8 @@
       "title": "Moderna: Faixas nas Asas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -195,6 +195,87 @@
           "code": "VA02"
         }
       ]
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:27:38.187Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 50028,
+              "sha256": "58ef7b140e540ec5fd8e8d1009c61f72b07eed3d9ae5bfbf38d636b5dba38f47"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 25114,
+              "sha256": "f0a60d959ab397632d5e72b93412daa8502a0c29a317c1f9c491e973dc58fa2b"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 41452,
+              "sha256": "5358501dac0c57acd989f518ef1997f6aed5a02fb5f12461db61df5514920245"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 20826,
+              "sha256": "46be070a3437f224d71f165dc3a71ef648d6314282c7190f561a3fd3e81317b5"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 176492,
+              "sha256": "f0ac6eafc2b9c1e0e1f8dcf9d76dae9653818946f334db31c990b0033405b7f6"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 88346,
+              "sha256": "b994e42360c9eac6e726e94e3202784df6b1551e0e8a803092ef3cf413d8e3a9"
+            },
+            {
+              "name": "build.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 174040,
+              "sha256": "c908af075c51029d1228e5e725c245840511cd5b5494e1b1042000ab45163595"
+            },
+            {
+              "name": "build-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 88370,
+              "sha256": "64d44344c084e213cb6dc9fe313ad89342f69b9f310bac76b3273ecd9afd2d1b"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
@@ -202,6 +283,11 @@
       "done": "2026-12-25T03:27:07.017Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T04:28:02.614Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

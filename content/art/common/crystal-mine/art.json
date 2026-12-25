@@ -1,0 +1,10 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "crystal-mine",
+  "name": "Crystal Mine",
+  "kind": "building",
+  "unitId": "brc0",
+  "slots": {}
+}

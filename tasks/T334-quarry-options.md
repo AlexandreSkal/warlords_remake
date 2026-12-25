@@ -41,7 +41,7 @@ mines, same family as the Gold Mine (owner's choice there: VC01, Moderna).
 | `option-c` | VC01 | Moderna: Degraus e Cunhas | pass; boulder on a narrow foot, lower one split in four, gap in the skirt |
 
 - **Corrections not run.** After the first round Codex reached its daily image limit (back on
-  2026-12-25, about 19:15) and `agy` answered 429 until 2026-12-31. `option-a-fix.txt`,
+  2026-12-25, about 19:05) and `agy` answered 429 until 2026-12-31. `option-a-fix.txt`,
   `option-b-fix.txt` and `option-c-fix.txt` are ready:
   `fix_option.sh <a|b|c> <empty folder> <folder with sheet.png, in-game.png and the two originals>`;
   the pictures to correct are v001 of each slot. Add the result as v002.
