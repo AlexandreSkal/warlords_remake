@@ -7,11 +7,13 @@ import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { acceptedBy, buildPrompt, flowOf, isOption, stages, usable } from './art-flow.js';
+import { conceptOf, levelOf, levelsOf, levelText } from '../public/building-levels.js';
+import { acceptedBy, buildPrompt, isOption, levelFlows, stages, usable } from './art-flow.js';
 import { approveVersion, listArt, mediaUrl, readArt, requestVersion } from './art.js';
-import { artSteps } from './art-steps.js';
+import { standardFor } from './art-steps.js';
 import { deviceStore } from './devices.js';
 import { writeJson } from './files.js';
+import { loadStandards } from './unit-standard.js';
 
 const execute = promisify(execFile);
 const fileName = 'runs.json';
@@ -81,12 +83,15 @@ export function createRuns({ content, directory, project, voices, limit = Number
     return run;
   }
 
-  const flow = async art => {
-    const progress = await artSteps(content, art);
-    return progress && flowOf(progress, art);
+  // A building with levels also has the flow of each in `levels` (T372).
+  const flow = async (art, standards) => {
+    const standard = standardFor(standards ?? await loadStandards(content), art);
+    return standard && levelFlows(standard, art);
   };
 
-  // input: { race, unit, stage, version?, option?, redo?, note? } or { race, unit, slot, version?, note }.
+  // input: { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
+  // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
+  // up to `to`; `versions` has the concept on the screen for each level after the first.
   const start = input => serialized(async () => {
     const { race, unit, slot, version } = input;
     const note = typeof input.note === 'string' ? input.note.trim() : '';
@@ -98,9 +103,13 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const same = runs.find(run => active(run) && run.race === race && run.unit === unit);
     if (same) throw fail(409, 'Claude is already working on ' + art.name + '.');
     if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
-    const now = await flow(art);
-    if (!now) throw fail(409, 'No art steps for this unit.');
+    const flows = await flow(art);
+    if (!flows) throw fail(409, 'No art steps for this unit.');
+    const level = slot ? levelOf(String(slot)) : input.level ?? 1;
+    const now = flows.levels?.find(entry => entry.level === level) ?? (slot || level === 1 ? flows : null);
+    if (!now) throw fail(404, 'This building has no level ' + level + '.');
     const { action } = now;
+    let along = [];
     let order;
     if (slot) {
       if (!note) throw fail(400, 'Say what should change.');
@@ -113,10 +122,18 @@ export function createRuns({ content, directory, project, voices, limit = Number
     } else if (input.redo) {
       if (input.stage !== action.redo?.stage) throw fail(409, 'The unit moved on. Reload the page.');
       if (!note) throw fail(400, 'Say what should change.');
-      if (input.stage === 'concept') art = await requestVersion(content, { race, unit, ...slotParts('concept/character'), note });
+      if (input.stage === 'concept') art = await requestVersion(content, { race, unit, ...slotParts(conceptOf(level)), note });
       order = { stage: input.stage, redo: true, note };
     } else {
       if (!stages.some(entry => entry.id === input.stage) || input.stage !== action.stage) throw fail(409, 'The unit moved on. Reload the page.');
+      if (action.wait) throw fail(409, action.wait);
+      const to = input.to ?? level;
+      along = (action.along ?? []).filter(entry => entry.level <= to);
+      if (to !== (along.at(-1)?.level ?? level)) throw fail(409, 'The levels moved on. Reload the page.');
+      // Checked before anything is approved.
+      if (along.some(entry => entry.type === 'approve' && input.versions?.[entry.level] !== entry.version)) {
+        throw fail(409, 'There is a newer concept. Reload the page.');
+      }
       if (action.type === 'pick') {
         const option = action.options.find(entry => entry.key === input.option);
         if (!option || !isOption(option.key)) throw fail(400, 'Pick one of the options.');
@@ -128,19 +145,28 @@ export function createRuns({ content, directory, project, voices, limit = Number
           if (input.version !== action.version) throw fail(409, 'There is a newer concept. Reload the page.');
           art = await approveVersion(content, { race, unit, ...slotParts(action.key), version: action.version });
         }
-        const before = now.stages[now.stages.findIndex(entry => entry.id === input.stage) - 1]?.id;
-        for (const { key, version: accepted } of acceptedBy(before, art)) {
-          art = await approveVersion(content, { race, unit, ...slotParts(key), version: accepted });
-        }
         order = { stage: input.stage, note };
       }
+      for (const { key, version: shown } of along.filter(entry => entry.type === 'approve')) {
+        art = await approveVersion(content, { race, unit, ...slotParts(key), version: shown });
+      }
+      for (const number of action.type === 'pick' ? [] : [level, ...along.map(entry => entry.level)]) {
+        const own = flows.levels?.[number - 1].stages ?? now.stages;
+        const before = own[own.findIndex(entry => entry.id === input.stage) - 1]?.id;
+        for (const { key, version: accepted } of acceptedBy(before, art, number)) {
+          art = await approveVersion(content, { race, unit, ...slotParts(key), version: accepted });
+        }
+      }
     }
+    const levels = levelsOf(standardFor(await loadStandards(content), art), art);
+    const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat',
-      '--prompt', buildPrompt(art, order));
+      '--prompt', buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels }));
     known.at = 0;
     const session = result.outcome?.sessionId;
     if (!session) throw fail(503, 'Orca did not open a chat.');
-    const run = { id: randomUUID(), session, race, unit, name: art.name, stage: order.stage ?? null, slot: order.slot ?? null,
+    const run = { id: randomUUID(), session, race, unit, name: art.name + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
+      ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
       redo: Boolean(order.redo), note, started: new Date().toISOString() };
     await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
     return { ...run, state: 'starting', message: '' };
@@ -160,10 +186,10 @@ export function createRuns({ content, directory, project, voices, limit = Number
 
   async function units() {
     const found = [];
-    const loaded = await voices?.load();
+    const [loaded, standards] = await Promise.all([voices?.load(), loadStandards(content)]);
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
-      const now = art && await flow(art);
+      const now = art && await flow(art, standards);
       if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded) });
     }
     return found;

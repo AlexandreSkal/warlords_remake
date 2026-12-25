@@ -79,12 +79,12 @@ function pressOnce(label, task, done, attrs = {}) {
 }
 
 // "Not good": a note, then a new round of the same stage.
-export function redoForm(art, redo, done) {
+export function redoForm(art, redo, done, level = 1) {
   const id = 'redo-' + art.race + '-' + art.unit;
   const note = el('textarea', { id, rows: '3', maxlength: '4000', placeholder: 'What was wrong, what you want instead' });
   return el('details', { class: 'run-redo' }, el('summary', {}, 'Not good? ' + redo.label),
     el('label', { for: id }, 'What should change?'), note,
-    runButton(redo.label, () => ({ race: art.race, unit: art.unit, stage: redo.stage, redo: true, note: note.value }), done, { class: 'quiet' }));
+    runButton(redo.label, () => ({ race: art.race, unit: art.unit, stage: redo.stage, ...(level > 1 ? { level } : {}), redo: true, note: note.value }), done, { class: 'quiet' }));
 }
 
 // The last thing Claude said, and a place to answer.

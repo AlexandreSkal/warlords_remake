@@ -1,7 +1,9 @@
 // Where a unit is in its art flow and what the owner can press next (T176).
 // The steps come from the standards; a stage here is what one Claude run does
 // before the owner looks again.
-const conceptKey = 'concept/character';
+import { conceptOf, levelOf, levelsOf, levelSteps, levelText } from '../public/building-levels.js';
+import { approvedConcept, isFresh, levelProgress, stepProgress } from './art-steps.js';
+
 export const stages = [
   { id: 'options', name: 'Options', steps: ['options'], launch: 'Create three concepts', redo: 'Three other concepts' },
   { id: 'concept', name: 'Concept', steps: ['concept'], launch: 'Refine this one', redo: 'Change the concept' },
@@ -17,20 +19,29 @@ const buildingLabels = {
   animation: { launch: 'Make the construction animation', redo: 'Redo the construction animation' },
 };
 const isBuilding = art => art.kind === 'building';
+// And for a level above the first (T372).
+const levelLabels = {
+  concept: { launch: 'Make the concept', redo: 'Change the concept' },
+  upgrade: { views: { launch: 'Make the four sides', redo: 'Redo the four sides' }, animation: { launch: 'Make the upgrade animation', redo: 'Redo the upgrade animation' } },
+  size: { views: buildingLabels.views, animation: { launch: 'Make the return animation', redo: 'Redo the return animation' } },
+};
+const levelStages = levels => stages.map(stage => ({ ...stage, ...(levelLabels[levels.kind][stage.id] ?? levelLabels[stage.id]) }));
 const stagesOf = art => (isBuilding(art) ? stages.map(stage => ({ ...stage, ...buildingLabels[stage.id] })) : stages);
 
 const joined = text => 'Approve and ' + text[0].toLowerCase() + text.slice(1);
 export const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
 export const isOption = key => /^concept\/option-[a-z0-9]+$/.test(key);
 
+const wholeConcept = key => key === conceptOf(levelOf(key));
+
 // What the owner accepts by going on from a stage. model/assembled waits for the check in the game.
 const accepts = {
-  views: key => (key.startsWith('concept/') && key !== conceptKey && !isOption(key)) || key.startsWith('views/'),
-  model: key => key.startsWith('model/') && !key.startsWith('model/assembled'),
+  views: key => (key.startsWith('concept/') && !wholeConcept(key) && !isOption(key)) || key.startsWith('views/'),
+  model: key => key.startsWith('model/') && !/^model\/(level-\d+-)?assembled/.test(key),
   rig: key => key.startsWith('rig/'),
 };
-export function acceptedBy(stage, art) {
-  return Object.entries(art.slots).filter(([key]) => accepts[stage]?.(key)).flatMap(([key, slot]) => {
+export function acceptedBy(stage, art, level = 1) {
+  return Object.entries(art.slots).filter(([key]) => levelOf(key) === level && accepts[stage]?.(key)).flatMap(([key, slot]) => {
     const latest = slot.versions.at(-1);
     return slot.status === 'review' && latest && latest.verdict?.result !== 'hard_fail' && latest.id !== slot.approved
       ? [{ key, version: latest.id }] : [];
@@ -39,8 +50,10 @@ export function acceptedBy(stage, art) {
 
 // { stages: [{ id, name, state }], action }. Actions: launch { stage }, pick
 // { options }, approve { version, stage }, or end.
-export function flowOf(progress, art) {
-  const own = stagesOf(art).map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
+// `levelled` is { level, levels, base } for a level above the first.
+export function flowOf(progress, art, levelled = null) {
+  const conceptKey = conceptOf(levelled?.level ?? 1);
+  const own = (levelled ? levelStages(levelled.levels) : stagesOf(art)).map(stage => ({ ...stage, steps: progress.steps.filter(step => stage.steps.includes(step.id)) }))
     .filter(stage => stage.steps.length);
   const made = stage => stage.steps.every(step => step.state === 'done' || !step.missing.length);
   const found = own.findIndex(stage => !made(stage));
@@ -50,8 +63,10 @@ export function flowOf(progress, art) {
   let action = { type: 'end' };
   if (next?.id === 'concept') {
     const latest = usable(art.slots[conceptKey]).at(-1);
-    const chosen = latest && latest.id !== art.slots[conceptKey].approved && art.slots[conceptKey].status !== 'retake';
+    const chosen = latest && latest.id !== art.slots[conceptKey].approved && art.slots[conceptKey].status !== 'retake'
+      && isFresh(latest, levelled?.base);
     action = chosen ? { type: 'approve', stage: own[now + 1].id, key: conceptKey, version: latest.id, label: joined(own[now + 1].launch) }
+      : levelled ? { type: 'launch', stage: 'concept', label: next.launch }
       : { type: 'pick', stage: 'concept', label: next.launch, options: Object.entries(art.slots).filter(([key]) => isOption(key)).flatMap(([key, slot]) => {
         const version = usable(slot).at(-1);
         return version ? [{ key, version: version.id, title: slot.title ?? 'Option ' + key.slice('concept/option-'.length).toUpperCase() }] : [];
@@ -66,6 +81,44 @@ export function flowOf(progress, art) {
     stages: own.map(({ id, name }, index) => ({ id, name, state: index < now ? 'done' : index === now ? 'now' : 'todo' })),
     action: { ...action, ...(table ? { redo: { stage: table.id, label: table.redo } } : {}) },
   };
+}
+
+// What the level below must have before an upgraded level takes a stage: it is made from it.
+const below = { concept: 'concept', views: 'views', model: 'model', animation: 'model' };
+const belowNames = { concept: 'approved concept', views: 'four sides', model: '3D model' };
+
+// The flow of the building and, when it has levels, one for each: { level, stages,
+// action }. `action.along` are the levels above that can go in the same run, in
+// order, and `action.wait` says what must be made first when it goes alone.
+export function levelFlows(standard, art) {
+  const first = flowOf(stepProgress(standard, art), art);
+  const levels = levelsOf(standard, art);
+  if (!levels) return first;
+  // The concept of level 1 the owner is about to approve counts already.
+  const base = first.action.type === 'approve' ? usable(art.slots[first.action.key]).at(-1) : approvedConcept(art);
+  const flows = [{ level: 1, ...first }];
+  for (let level = 2; level <= levels.count; level += 1) {
+    flows.push({ level, ...flowOf(levelProgress(levels, art, level, base), art, { level, levels, base }) });
+  }
+  const isMade = (level, id) => flows[level - 1].stages.find(stage => stage.id === id).state === 'done';
+  const wait = (level, id, together = []) => {
+    // A mine is not made from the one below: only the look of level 1 counts.
+    const [source, needed] = levels.kind === 'size' ? [1, 'concept'] : [level - 1, below[id]];
+    return isMade(source, needed) || together.includes(source) ? null : 'Level ' + source + ' needs its ' + belowNames[needed] + ' first.';
+  };
+  for (const flow of flows) {
+    const { action, level } = flow;
+    action.along = [];
+    if (action.type === 'end') continue;
+    const blocked = level > 1 && wait(level, action.stage);
+    if (blocked) action.wait = blocked;
+    for (const { level: number, action: other } of flows.slice(level)) {
+      if (!['launch', 'approve'].includes(other.type) || other.stage !== action.stage
+        || wait(number, other.stage, [level, ...action.along.map(entry => entry.level)])) break;
+      action.along.push({ level: number, type: other.type, ...(other.key ? { key: other.key, version: other.version } : {}) });
+    }
+  }
+  return { ...first, levels: flows };
 }
 
 // The three concepts have fixed roles, always in the same slots (owner, T233).
@@ -103,6 +156,38 @@ const buildingGoals = {
   model: 'From the sides, make the high detail model of the finished building in Tripo (`model/body`), then the light one within the limits of the standard (`model/light`). Cut `model/stage-1` and `model/stage-2` from the light one, so the walls line up, with the scaffolding and the crane. Start from the scripts in `art/models/dwarves/citadel/`.',
   animation: 'Make `animation/construction`: from empty ground to the finished building through the stages, in the game camera, driven by one progress number, so it can stop at any moment and run backwards. Start from the scripts in `art/models/dwarves/citadel/`.',
 };
+
+// The orders for levels above the first (T372). `n` stands for the number of each.
+const levelGoals = {
+  concept: { all: '`concept/level-n`, with `sheet.png` (front, front and back from the game camera) and `in-game.png`, as the concept of level 1 has. Draw it from the approved `concept/character` (attach it, and link it with `--from`), with the same materials, camera, light and size of the units. The WBC2 picture of that level gives the design: add its visible parts to `wbc2-details.md` first, and say what is new against the level below. Put all the levels side by side before you finish: each must be told apart from above at once.' },
+  views: { all: 'from the approved `concept/level-n`, the four sides of the finished level in `views/level-n`, at the scale of `views/body`. If the concept shows only the game camera, take the sides that are not seen from the sides of the level below and from the WBC2 picture, and say what is a guess.',
+    size: 'Then its ruin and its half restored stage, `concept/level-n-stage-1` and `concept/level-n-stage-2`, each with `sheet.png` and `in-game.png`, and their four sides, `views/level-n-stage-1` and `views/level-n-stage-2`, as level 1 has them.' },
+  model: { all: 'from the sides, the high detail model in Tripo (`model/level-n`) and the light one within the limits of the standard (`model/level-n-light`). Start from the scripts of level 1 in `art/models/`.',
+    upgrade: 'Build it on the light model of the level below: the walls that stay are the same walls at the same place, so nothing jumps when the level changes.',
+    size: 'Cut `model/level-n-stage-1` and `model/level-n-stage-2` from the light one, as in level 1.' },
+  animation: { upgrade: '`animation/level-n-upgrade`: from the finished level below to the finished level n, in the game camera, with scaffolding and the crane only where it changes. The rest stands and stays in use. One progress number drives it, so it can stop at any moment and run backwards when the upgrade is cancelled.',
+    size: '`animation/level-n-construction`: the return of the mine from its ruin to the finished level n, as in level 1, driven by one progress number.' },
+};
+
+function levelOrders(art, { stage, slot, level, along, levels }) {
+  if (!levels) return '';
+  const numbers = [level, ...along];
+  const above = numbers.filter(number => number > 1);
+  const code = number => (art.unitId ?? art.unit).slice(0, -1).toUpperCase() + (number - 1);
+  if (stage === 'options') return 'This building grows to ' + levels.count + ' levels, and WBC2 has a picture of each (' + code(1) + ' to ' + code(levels.count) + '). Draw only level 1, but look at all of them, so that the others can follow from it on the same plot.';
+  const rule = levels.kind === 'size' ? 'This mine has ' + levels.count + ' levels: fixed sizes on the map. It never changes level, so there is nothing to upgrade.'
+    : 'This building has ' + levels.count + ' levels. Only level 1 is built; the others are never built from nothing: each is the level below, raised on the same plot.';
+  if (slot) return level > 1 ? rule + ' This is level ' + level + ' of ' + levels.count + ' (`' + code(level) + '` in WBC2).' : '';
+  if (!above.length) return rule + ' Do only level 1 in this run.';
+  const goal = levelGoals[stage];
+  return [
+    (level === 1 ? 'In the same run, after level 1, also make ' : 'Goal: make ') + levelText(above) + '. ' + rule,
+    'For each of them, where n is its number: ' + [goal.all, goal[levels.kind]].filter(Boolean).join(' '),
+    'WBC2 pictures: ' + above.map(number => 'level ' + number + ' `' + code(number) + '`').join(', ') + '. Slots to fill: ' + above.flatMap(number =>
+      levelSteps(levels, number).filter(step => stages.find(entry => entry.id === stage).steps.includes(step.id)).flatMap(step => step.needs.map(need => '`' + need.slot + '`'))).join(', ') + '.',
+    'Work from the lowest level up, and add and commit each level as soon as it is ready, so that a run that stops half way loses nothing. If a change here touches a level above that exists already, say in the summary which one should be redone.',
+  ].join('\n');
+}
 
 // What spells summon (T238, T240): what it is, and what its stages and animation are.
 const summoned = {
@@ -149,17 +234,19 @@ function specialNotes(art) {
 }
 
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
-  const name = stagesOf(art).find(entry => entry.id === stage)?.launch ?? slot;
+export function buildPrompt(art, { stage, option, slot, version, note, redo, level = 1, along = [], levels = null }) {
+  const name = (level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
+  const named = level > 1 || along.length ? ', ' + levelText([level, ...along]) : '';
   const extra = slot ? '' : stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '';
   const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
   return [
-    art.name + ' (' + art.race + '): ' + what,
+    art.name + ' (' + art.race + ')' + named + ': ' + what,
     '',
     'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
     '',
-    'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
+    level > 1 && !slot ? '' : 'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
+    levelOrders(art, { stage, slot, level, along, levels }),
     specialNotes(art),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
@@ -167,8 +254,8 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo }) {
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
     '',
     'How to work:',
-    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + '`.',
-    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one: mark their steps with `--author owner`.',
+    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
+    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one: mark their steps with `--author owner`.' + (named ? ' Only level 1 has steps to mark; the levels above follow their files and approvals.' : ''),
     '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
     '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
     '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',

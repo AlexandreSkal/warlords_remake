@@ -139,8 +139,8 @@ export async function loadUnitStandard(content) {
 export async function loadBuildingStandard(content) {
   const standard = await readJson(join(content, 'art/building-standard.json'));
   if (!standard) return null;
-  const { summary, steps, limits, limitsNote } = standard;
-  return { summary, steps, limits, limitsNote };
+  const { summary, steps, levels, limits, limitsNote } = standard;
+  return { summary, steps, levels, limits, limitsNote };
 }
 
 export async function loadStandards(content) {

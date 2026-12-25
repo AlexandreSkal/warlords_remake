@@ -313,3 +313,60 @@ test('home network addresses', () => {
   for (const address of ['127.0.0.1', '::1', '192.168.68.76', '::ffff:192.168.68.76', '10.0.0.4', '172.16.3.1', 'fe80::1']) assert.equal(isHome(address), true, address);
   for (const address of ['8.8.8.8', '::ffff:8.8.8.8', '172.32.0.1', '2001:db8::1', undefined]) assert.equal(isHome(address), false, String(address));
 });
+
+test('one press takes the levels of a building along, and a level can go alone (T372)', async t => {
+  const { call, pair, content, root, calls, finish } = await setup(t);
+  await pair();
+  const keep = { race: 'dwarves', unit: 'eyrie' };
+  await createArt(content, { ...keep, name: 'Eyrie', kind: 'building', unitId: 'bae0' });
+  const add = async (...keys) => {
+    for (const key of keys) {
+      await new Promise(resolve => setTimeout(resolve, 3));
+      await addFile({ content, media: join(root, 'media') }, { ...keep, stage: key.split('/')[0], slot: key.split('/')[1],
+        name: /^(model|animation)/.test(key) ? 'a.glb' : 'sheet.png', data: Buffer.from(key) });
+    }
+  };
+  const flow = async () => (await call('/api/flow/dwarves/eyrie')).data;
+  const approved = async key => (await readArt(content, keep)).slots[key].approved;
+  const press = async input => {
+    const answer = await call('/api/runs', { ...keep, ...input });
+    assert.equal(answer.status, 201, answer.data.error);
+    await finish();
+    return { run: answer.data, prompt: promptOf((await calls('launch')).at(-1)) };
+  };
+  await add('concept/option-a', 'concept/option-b', 'concept/option-c');
+  assert.deepEqual((await flow()).action.along.map(entry => entry.level), [2, 3]);
+  assert.equal((await call('/api/runs', { ...keep, level: 2, stage: 'concept' })).status, 409, 'level 1 comes first');
+  const first = await press({ stage: 'concept', option: 'concept/option-a', to: 3 });
+  assert.match(first.prompt, /`concept\/level-3`/);
+  assert.deepEqual(first.run.levels, [1, 2, 3]);
+  assert.equal(first.run.name, 'Eyrie · levels 1, 2 and 3');
+
+  await add('concept/character', 'concept/level-2', 'concept/level-3');
+  const approve = { stage: 'views', version: 'v001', to: 3 };
+  assert.equal((await call('/api/runs', { ...keep, ...approve, versions: { 2: 'v001', 3: 'v009' } })).status, 409, 'only what is on the screen');
+  assert.equal(await approved('concept/character'), null, 'nothing is approved by a refused press');
+  assert.equal((await call('/api/runs', { ...keep, ...approve, to: 4, versions: {} })).status, 409);
+  await press({ ...approve, to: 2, versions: { 2: 'v001' } });
+  assert.deepEqual([await approved('concept/character'), await approved('concept/level-2'), await approved('concept/level-3')], ['v001', 'v001', null]);
+
+  await add('views/body', 'concept/stage-1', 'concept/stage-2', 'views/stage-1', 'views/stage-2', 'views/level-2');
+  await press({ stage: 'model' });
+  assert.deepEqual([await approved('views/body'), await approved('views/level-2')], ['v001', null], 'level 1 alone accepts only its own');
+  await add('model/body', 'model/light', 'model/stage-1', 'model/stage-2');
+  const second = await press({ level: 2, stage: 'model' });
+  assert.equal(await approved('views/level-2'), 'v001');
+  assert.equal(second.run.name, 'Eyrie · level 2');
+  assert.match(second.prompt, /^Eyrie \(dwarves\), level 2: make the 3D model/);
+
+  const redo = await press({ level: 3, stage: 'views', version: 'v001' });
+  assert.match(redo.prompt, /`views\/level-3`/);
+  const again = await press({ level: 2, stage: 'views', redo: true, note: 'Taller tower' });
+  assert.match(again.prompt, /level 2: redo[\s\S]*Taller tower/);
+  const slot = await press({ slot: 'concept/level-3', version: 'v001', note: 'More nests' });
+  assert.match(slot.prompt, /level 3 of 3/);
+  assert.equal((await call('/api/runs', { ...keep, level: 9, stage: 'concept' })).status, 404);
+  assert.equal((await call('/api/runs', { ...archer, level: 2, stage: 'concept' })).status, 404);
+  const listed = (await call('/api/flow')).data.find(entry => entry.unit === 'eyrie');
+  assert.equal(listed.levels.length, 3);
+});
