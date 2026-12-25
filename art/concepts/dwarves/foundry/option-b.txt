@@ -1,0 +1,27 @@
+PARTS:
+1. Saw blade - ADAPT: same big round blade, thicker, of hammered dark iron, 16 larger teeth all slanted the same way, bright worn edges, rust on one half, so that it reads from high above.
+2. Saw frame, top - ADAPT: same two parallel beams with the blade in the slot and the short cross beam; heavier hand-hewn aged oak, brown, sooty, with dark iron straps at the ends.
+3. Saw frame, legs - ADAPT: same leaning pairs, thicker, of the same oak, iron shoes at the foot.
+4. Bolts - ADAPT: larger square forged heads of dark iron.
+5. Saw shaft - KEEP: short thick rusty iron stub from the rock to the middle of the blade.
+6. Rock - ADAPT: same crag, same outline and hump; real grey-brown mountain rock with a few big clear faces and deep cracks, a little moss at the foot.
+7. Dome - ADAPT: same huge smooth bare dome of dark iron, dull as on the approved Armory, soot and rust streaks running down from the ring. No ribs, no plates.
+8. Cap of the dome - KEEP: inside the ring, rust in rays from the middle.
+9. Ring of the dome - ADAPT: same place, a little broader and standing out as a thick iron hoop painted worn team BLUE, bare metal at the scuffed edges.
+10. Rivets - ADAPT: same two rows, fewer and much larger dark iron heads with worn tops.
+11. Upper rim - ADAPT: same thick roll, of the pale clay of the approved Armory, chipped, rain streaks below it.
+12. Furnace wall - ADAPT: same round drum, a little wider at the foot, of the layered ochre-brown clay of the approved Armory; a row of four small almond windows with raised copper frames and black slots, as on the Armory, on the side that looks to the lower left.
+13. Foot rim - ADAPT: same thick pale roll on the ground, dirty and worn.
+14. Axle drum - KEEP: thick bare iron pipe from the side of the dome to the wheel.
+15. Wheel paddles - ADAPT: same 12 flat separate boards without outer rim, thicker, of the same aged oak, a dark iron band across the outer end of each.
+16. Wheel hub - ADAPT: same heavy collar with an open round hole, large rivets, rust.
+17. Wheel hoop - ADAPT: same ring before the paddles, twice as thick.
+18. Table - ADAPT: same long narrow platform with the slot, thick oak planks, worn and stained with oil.
+19. Back beam - KEEP, in the same oak.
+20. Front beam - ADAPT: same beam, three large forged bolts.
+21. Table legs - ADAPT: same two very thick leaning legs and the post between them, iron shoes.
+22. Foot of the rock - ADAPT: as 6.
+23. Barred arch - ADAPT: same round arch of about seven thick rough blocks, painted worn team BLUE like the door frame of the Armory, bare pale stone at the chipped edges.
+24. Bars - ADAPT: same lattice, fewer and thicker bars of black iron.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, built by the dwarves of our game beside the approved Armory. Blue only on the ring of the dome and on the blocks of the arch. Add nothing that is not in the list: NO banner, NO emblem, NO chimney, NO smoke, NO fire, NO door.

@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy the full size originals from where the tool stores them, never shrink them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list, counting wheel paddles, rims, rivet rows, legs; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the FOUNDRY OF THE DWARVES, the building where dwarf smiths and siege engines are made, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged. Below it, its details: wheel and table, barred arch, saw, ring of the dome, and the ring again in neutral grey. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green ring is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same building as plain blocks: at eye level from the front, from the game camera, and from behind. Exact proportions, number and position of every part, and layout of sheet.png. Its flat surfaces and faceted rocks mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the building on the screen and against the dwarves.
+Image 4 (approved.png): the approved Armory of the same base. The two must look built by the same hands: same ochre-brown clay in worn, uneven, wavy layers with rain streaks, same smooth bare iron with a little rust, same pale clay rims, same blue paint. Take only materials and light; do not copy its shape, turrets, door or skulls.
+Image 5 (smith.png): approved Dwarven Smiths in the game: the people to show in in-game.png and their clothes. Ignore its brick building, its skeletons and its dark evening light.
+
+SCALE: a dwarf is 1.40 m. The building is 14 m wide and the dome 8.2 m high, almost six dwarves; the saw blade is 4.9 m across, the wheel 6.2 m. It looks huge and heavy.
+
+PLAN: left, a round clay furnace with an iron dome. Leaning on it from behind and from the right, a crag of rock. Before both, a paddle wheel on a timber table, its axle coming out of the dome. In the right end of the rock, on the ground, a barred arch. Apart, behind to the right, a big round saw on its own trestle. Wheel, arch and saw frame all point to the lower right. This turned view is the FRONT.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+
+THE BACK: the drum goes on closed all around with its two rims, the crag is bare rock down to the ground, the saw frame stands nearest to the viewer at the left with its two pairs of legs; of the wheel only the upper paddles show over the dome and the rock. No door.
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real old building, used for years: stains, soot, rain streaks, chips, rust. The wear follows use and weather, no crackle pattern over everything. Walls of layered clay only: no bricks, no cut blocks in the walls. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else of the building is blue. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no letters, no runes, no text, no glowing magic, no water.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing, 16:9: the building stands at the same place and has the same size on the screen as there, whole, and does not fill the screen. Open grass with trodden mud around it, overcast daylight. Eight Dwarven Smiths as in image 5, as SMALL as the dwarves of image 3 and at about the same places, walk, carry timber and hammer. No other building, no interface, no text, no health bars.

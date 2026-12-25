@@ -480,8 +480,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
   is how high its clips reach, when its wings beat higher than the capsule.
-- No building trains the Daemon yet. To see it in a match: `War.Hud bring daemon 1 X Y` in the console (metres
+- No building trains the Daemon or the Minotaur (T414) yet. To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
+  Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
+- Several Unreals and Blenders at once fill the 32 GB: Linux then kills some of them (T414). One at a time, with 6 GB free.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
@@ -654,6 +656,14 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `dull` in `unreal.json` is shader code that tells the crystals by their colour: they turn grey when the mine is dry.
   A return that keeps the normals of the light model (`normal`) hands them on. `warlords.MineSet <x> <y> dry` empties a mine,
   and `warlords.PlainMines 1` makes new mines show the plain shapes.
+
+- A mine of a higher level (T410): `export_mine.py -- OreMine3 ore-mine <work> <light.glb> <pictures> .../SourceArt/OreMine3
+  level-3`, `import_mine.py OreMine3`, `MINE_LEVEL=3` for the pictures. With `level-3` it reads `coming_back_level.py` and
+  `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
+- The Gold Mine of level 3 (T417) is 13 m tall and 0.9 m wider than its round plot at the heap and the carts: units walk
+  round its simple shapes there. 2,483 columns, 10 MB. `L_Match` and `L_Westeros` have gold mines of this level.
+- `fires` in that file are flames: cards that turn to the camera, `M_<Name>Fire`, on the mesh of the smoke. They grow
+  between 0.945 and 0.985 of the return, like the approved film, and go out when the mine is dry.
 
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 

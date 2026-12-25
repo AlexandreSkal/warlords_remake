@@ -51,10 +51,11 @@ def similar(a, b):
 
 
 def main(path, models):
+    """models: the approved model of each stage in the pickle (T413: other buildings use this too)."""
     data = pickle.loads(path.read_bytes())
     seen, drawn = {}, {}  # places by chart: of each corner of each face; pairs old and new of the surfaces drawn in metres
-    for stage, name in ((3, "light"), (1, "stage-1"), (2, "stage-2")):
-        co, uv = triangles(models / f"armory-{name}.glb")
+    for stage, model in models.items():
+        co, uv = triangles(model)
         low, high = co.min(1), co.max(1)
         for p in data["stages"][stage]:
             q = p["co"]
@@ -82,6 +83,11 @@ def main(path, models):
         assert share > .6 and far < 6e-4, (chart, share, far)
     put = lambda q, m: np.c_[q, np.ones(len(q))] @ m  # noqa: E731
     hidden = total = 0
+    lost = sorted({p["chart"] for pieces in data["stages"].values() for p in pieces if p["spot"] is not None and p["chart"] not in fits}, key=str)
+    for chart in lost:  # hidden in every approved model: one point of the most alike surface
+        near = max(drawn, key=lambda c: sum(a == b for a, b in zip(str(c), str(chart))))
+        fits[chart] = np.array(((0, 0), (0, 0), np.mean(drawn[near][1], 0)))
+        print("borrows", chart, "from", near)
     for pieces in data["stages"].values():
         for p in pieces:
             if p["spot"] is not None:
@@ -101,4 +107,5 @@ def main(path, models):
     print(f"{len(fits)} drawn surfaces and {total} faces placed; {hidden} faces that nobody sees borrow a spot")
 
 
-main(Path(sys.argv[1]), Path(sys.argv[2]))
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), {stage: Path(sys.argv[2]) / f"armory-{name}.glb" for stage, name in ((3, "light"), (1, "stage-1"), (2, "stage-2"))})

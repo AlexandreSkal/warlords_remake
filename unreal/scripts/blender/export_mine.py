@@ -1,7 +1,9 @@
 """Write a mine for Unreal (T381): the finished one and its return by itself, piece by piece.
 
-    blender -b --factory-startup --python-exit-code 1 -P export_mine.py -- <OreMine> <ore-mine> <work> <light.glb> <pictures> <WarlordsSpike/SourceArt/OreMine>
+    blender -b --factory-startup --python-exit-code 1 -P export_mine.py -- <OreMine> <ore-mine> <work> <light.glb> <pictures> <WarlordsSpike/SourceArt/OreMine> [level-3]
 
+With a level at the end (T410) the return is that of coming_back_level.py and the numbers those of unreal-<level>.json;
+<OreMine> is then OreMine3, the name the match looks for.
 <ore-mine> is the folder in art/models/common with coming_back.py; <work> holds pieces.npz and the tones
 (tones-N.npy or tones.npz) of its run_coming_back.sh; <light.glb> is the approved light model; <pictures> has
 mine_{color,normal,orm}.png, and mine_glow.png when something in it glows.
@@ -27,16 +29,17 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAME, MODEL, WORK, LIGHT, PICTURES, OUT = sys.argv[sys.argv.index("--") + 1:][:6]
+NAME, MODEL, WORK, LIGHT, PICTURES, OUT, *LEVEL = sys.argv[sys.argv.index("--") + 1:]
 ART = os.path.join(HERE, "..", "..", "..", "art", "models", "common", MODEL)
-SPEC = json.load(open(os.path.join(ART, "unreal.json")))
+SPEC = json.load(open(os.path.join(ART, f"unreal-{LEVEL[0]}.json" if LEVEL else "unreal.json")))
 STEPS = 256
 os.makedirs(OUT, exist_ok=True)
-spec = importlib.util.spec_from_file_location("coming_back", os.path.join(ART, "coming_back.py"))
+spec = importlib.util.spec_from_file_location("mine_return", os.path.join(ART, "coming_back_level.py" if LEVEL else "coming_back.py"))
 back = importlib.util.module_from_spec(spec)
 sys.path.insert(0, ART)
 spec.loader.exec_module(back)
 mine = back.Return(os.path.join(WORK, "pieces.npz"))
+rules = getattr(back, "one", back)  # a level of its own builds on the return of level 1
 
 MIDDLE = np.array([*SPEC.get("middle", (0, 0)), 0.0])  # the spot of the art on the middle of the plot
 faced = lambda p: np.stack([-p[..., 1], p[..., 0], p[..., 2]], -1)  # for the FBX; Unreal turns its y round
@@ -69,7 +72,7 @@ def tables():
         c, q, size = mine.pose(w)
         size = np.where(alone, 1, np.maximum(size[:, 0], .001))
         co = mine.at(w)[free]
-        co[~mine.there(w)[belongs], 2] += back.DEEP
+        co[~mine.there(w)[belongs], 2] += rules.DEEP
         return c, q, size, co
 
     def held(whens):
@@ -213,6 +216,28 @@ def hulls(name):
     return out
 
 
+def flames(name):
+    """Three upright cards for each fire; the shader turns them to the camera. Texture coordinates: the corner; the hour
+    of the card, 0 to 1, and its height; its width (both m). The foot is told from the three."""
+    co, uv, hour, wide = [], [], [], []
+    for i, one in enumerate(SPEC["fires"]):
+        foot = np.array(one["at"], float) - MIDDLE
+        for k, (dx, dy, size) in enumerate(((0, 0, 1), (-.45, .25, .68), (.42, -.3, .75))):
+            w, h = one["wide"] * size, one["high"] * size
+            at = foot + (dx * one["wide"] / 2, dy * one["wide"] / 2, 0)
+            for u, v in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                co.append(at + ((u - .5) * w, 0, v * h))
+                uv.append((u, v))
+                hour.append(((i * .37 + k * .29) % 1, 1 - h))  # the import turns the second number round
+                wide.append((w, 0))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata((faced(np.array(co)) * 100).tolist(), [], np.arange(len(co)).reshape(-1, 4).tolist())
+    for layer, values in (("UVMap", uv), ("Hour", hour), ("Wide", wide)):
+        me.uv_layers.new(name=layer).uv.foreach_set("vector", np.array(values, np.float32).ravel())
+    me.materials.append(bpy.data.materials.new("fire"))
+    return link(me)
+
+
 def write(name, objects):
     for o, n in zip(objects, [name] + [f"UCX_{name}_{i:02d}" for i in range(len(objects) - 1)]):
         o.name = n
@@ -228,6 +253,7 @@ def write(name, objects):
 
 table, column = tables()
 rows, width = table.shape[:2]
+assert width <= 16384, f"a texture is at most 16384 wide, not {width}"
 image = bpy.data.images.new("Move", width, rows, alpha=True, float_buffer=True, is_data=True)
 image.pixels.foreach_set(table[::-1].astype(np.float32).ravel())  # Blender keeps the lowest row first
 s = bpy.context.scene.render.image_settings
@@ -240,11 +266,13 @@ np.save(os.path.join(WORK, "unreal-column.npy"), column)
 
 write(f"SM_{NAME}", [light(), *hulls(f"SM_{NAME}")])
 write(f"SM_{NAME}Site", [site(column, width), *hulls(f"SM_{NAME}Site")])
+if SPEC.get("fires"):
+    write(f"SM_{NAME}Fire", [flames(f"SM_{NAME}Fire")])
 for kind in ("color", "normal", "orm", "glow"):
     if kind == "glow" and not os.path.exists(os.path.join(PICTURES, "mine_glow.png")):
         continue
     shutil.copy(os.path.join(PICTURES, f"mine_{kind}.png"), os.path.join(OUT, f"T_{NAME}_{kind}.png"))
 lights = [{**one, "position": unreal(np.array(one["at"], float) - MIDDLE).tolist()} for one in SPEC["lights"]]
-json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": back.STAGES[1], "lights": lights, "dull": SPEC.get("dull"), "returnSeconds": SPEC["returnSeconds"],
+json.dump({"steps": STEPS, "columns": width, "rows": rows, "pieces": len(mine.parts), "ruin": rules.STAGES[1], "lights": lights, "dull": SPEC.get("dull"), "fires": bool(SPEC.get("fires")), "returnSeconds": SPEC["returnSeconds"],
            "siteTriangles": int((mine.sizes - 2).sum())}, open(os.path.join(OUT, "building.json"), "w"), indent=1)
 print("EXPORT", width, "columns", rows, "rows, largest", float(abs(table).max()), "finite", bool(np.isfinite(table).all()))

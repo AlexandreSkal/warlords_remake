@@ -23,7 +23,7 @@ _spec.loader.exec_module(ore)
 gold, up = ore.gold, ore.up
 smooth, q_mul, q_axis, q_of, q_turn, UNIT, STAGES, DEEP = (getattr(gold, n) for n in "smooth q_mul q_axis q_of q_turn UNIT STAGES DEEP".split())
 
-RISE, SUNK = .150, 2.9                    # each spot of the hill needs so long to come up from so deep
+RISE = .150                               # each spot of the hill needs so long to come up
 FAN = (.15, 1.85)                         # top of the fallen rock, as in character.py
 FOOT = (1.89, -2.57, 0)                   # of the sign
 FALL, GROW = {1: .060, 2: .070}, {1: .070, 2: .085}  # how long fallen rock needs to drain and the brow to grow
@@ -68,6 +68,8 @@ class Skin:
 class Return(ore.Return):
     spin = staticmethod(lambda p: 0.0)
     pose = gold.Return.pose
+    HIGH, SUNK = 3.2, 2.9                 # top of the finished hill; how deep the hill of the ruin waits under the ground
+    TUCK = False                          # rock of another stage also keeps clear of steep sides
 
     def __init__(self, path):
         d = self.d = np.load(path)
@@ -120,17 +122,28 @@ class Return(ore.Return):
         far = np.hypot(np.asarray(x) - FAN[0], np.asarray(y) - FAN[1])
         lo = SPAN[s][0]
         t = np.where(down, lo + .012 + (.095 if s == 1 else .110) * np.minimum(far / 3, 1),
-                     (.385 if s == 1 else .665) + (.075 if s == 1 else .150) * np.clip(b / 3.2, 0, 1)) + wild
+                     (.385 if s == 1 else .665) + (.075 if s == 1 else .150) * np.clip(b / self.HIGH, 0, 1)) + wild
         return t, np.where(down, FALL[s], GROW[s])
 
     def phase(self, s, x, y, p):
         t, long = self.hour(s, x, y)
         return np.clip((p - t) / long, 0, 1)
 
+    def under(self, x, y, p, near=.10):
+        """A height that is inside the rock at x, y: under the lowest of the ground round it."""
+        out = np.full(len(x), 9.)
+        for a in np.r_[0, np.arange(8) * math.pi / 4]:
+            i, j = x + near * math.cos(a), y + near * math.sin(a)
+            h = self.height(1, i, j)
+            for s in (1, 2):
+                h = h + (self.height(s + 1, i, j) - self.height(s, i, j)) * smooth(self.phase(s, i, j, p))
+            out = np.minimum(out, h)
+        return out - .06
+
     def sunk(self, x, y, p):
         """How deep the hill still is on its way out of the empty ground: the middle comes first."""
         t = .012 + .055 * np.clip(np.hypot(np.asarray(x) - 1.0, np.asarray(y) - 1.6) / 3.6, 0, 1)
-        return SUNK * (1 - smooth((p - t) / RISE))
+        return self.SUNK * (1 - smooth((p - t) / RISE))
 
     def into(self, s, x, y):
         """Direction into the rock of stage s."""
@@ -152,7 +165,7 @@ class Return(ore.Return):
             def shape(p):
                 if kind == "hill12":  # the rock that is the same in all stages
                     return co - up(1) * self.sunk(x, y, p)[:, None]
-                h, dig = high[1], np.zeros((len(co), 3)) if 1 in on else self.into(1, x, y) * .12 + down(1) * .6
+                h, deep, dig = high[1], 0, np.zeros((len(co), 3)) if 1 in on else self.into(1, x, y) * .12 + down(1) * .6
                 for s in (1, 2):
                     if p < SPAN[s][0]:
                         break
@@ -167,7 +180,10 @@ class Return(ore.Return):
                     else:
                         near = deep = np.full(len(co), 0. if here else 1.)
                     dig = side * .12 * near[:, None] + down(s) * .6 * deep[:, None]
-                return co + up(1) * (h - high[own] - self.sunk(x, y, p))[:, None] + dig
+                out = co + up(1) * (h - high[own] - self.sunk(x, y, p))[:, None] + dig
+                if self.TUCK and p >= SPAN[1][0]:
+                    out[:, 2] -= deep * np.maximum(0, out[:, 2] - self.under(out[:, 0], out[:, 1], p))
+                return out
             first = 0 if 1 in on else SPAN[1][0] if 2 in on else SPAN[2][0]
             last = 2.0 if 3 in on else SPAN[on[0]][1]
             keys = [k for k in KEYS if first - 1e-9 <= k <= last + 1e-9 and (kind != "hill12" or k < .23)]
@@ -449,6 +465,14 @@ class Return(ore.Return):
                 t0 = max(self.leaves(1, a), .306)
                 part.go(t0, max(t1, t0 + .05), a, b, up(1.6), up(1.1))
             stay.append((part, b, i))
+        self.reload(stay)
+        going = sorted((q for q in stay if q), key=lambda q: self.leaves(2, q[1]))
+        for (part, b, _), x, y, t1 in zip(going, *self.spots(2, len(going))):
+            self.fly(part, b, max(min(self.leaves(2, b), t1 - .05), .566), 2, x, y, t1)
+            part.end = t1
+
+    def reload(self, stay):
+        """What the cart still lacks. A fallen stone that goes there leaves the list `stay` (part, place, piece)."""
         # Eight slabs of the cart: a fallen stone of the same shape if there is one, else a stone out of the last rubble.
         for n, (part, b, i) in enumerate(self.slabs):
             t1 = .872 + .0135 * n
@@ -471,10 +495,6 @@ class Return(ore.Return):
                 a = np.array([x, y, -.45]), q_mul(q_axis(self.rnd.normal(size=3), 1.5), b[3][1]), b[3][2]
                 part.gap = part.gap[0], t1 - .048
                 part.go(t1 - .048, t1, a, b[3], up(3.0), up(1.5))
-        going = sorted((q for q in stay if q), key=lambda q: self.leaves(2, q[1]))
-        for (part, b, _), x, y, t1 in zip(going, *self.spots(2, len(going))):
-            self.fly(part, b, max(min(self.leaves(2, b), t1 - .05), .566), 2, x, y, t1)
-            part.end = t1
 
     def stone(self, i):
         return self.new("stone", [i], None, 1, self.co_[i])

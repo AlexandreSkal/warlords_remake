@@ -1,11 +1,13 @@
 """The Gold Mine coming back: shade, film and model for the game (T359). Places and hours come from coming_back.py.
 
     B="blender -b --factory-startup --python-exit-code 1 -P make_coming_back.py --"
-    $B shade <work dir>                                             tones.npz, from pieces.npz of make_mine.py
+    $B shade <work dir> [1|2|3]                                     tones-N.npy of each stage, from pieces.npz of make_mine.py
     AT=.30,.56 $B still <work dir> <pictures> <textures> <idle.glb>    single moments
     PART=1/4 $B film ...                                            frames of the film; `back` stops, runs backwards, goes on
     $B glb <work dir> <pictures>                                    gold-mine-coming-back.glb: one bone for each part, the
                                                                     heap changes shape; its clip lasts 1 s, so time = progress
+
+level-3 at the end: the mine of level 3 (T407), from coming_back_level.py.
 
 <pictures>: mine_color, mine_orm, mine_normal .png of make_mine.py. <textures>: Poly Haven, as for ground.py. The mine
 comes back grey, without owner; the last second of the film shows it converted, with the colour of a side.
@@ -27,26 +29,31 @@ HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json").exists())
 sys.path[:0] = [str(HERE), str(ROOT / "art/concepts/common"), str(ROOT / "art/concepts/common/gold-mine")]
 import coming_back
+import coming_back_level
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
-FPS, SECONDS, HOLD = 24, 24, 4
+LEVEL = "level-3" in rest
+rest = [r for r in rest if r != "level-3"]
+NAME = "gold-mine-level-3" if LEVEL else "gold-mine"
+FPS, HOLD = 24, 4
 PAINT, GREY, BLUE = .62, (.125, .122, .116), (.026, .098, .33)  # as in make_mine.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = coming_back.Return(f"{WORK}/pieces.npz")
+mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
+SECONDS = mine.SECONDS
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
 
 
 # ---------------------------------------------------------------- shade
-def shade():
-    """The shade of the pieces on each other in the three stages, as make_mine.py bakes it; NaN where a piece is away."""
+def shade(only=(1, 2, 3)):
+    """The shade of the pieces on each other in a stage, as make_mine.py bakes it; NaN where a piece is away."""
     k = np.arange(40) + .5
     z, turn = np.sqrt(1 - k / 40), k * math.pi * (1 + 5 ** .5)
     rays_up = np.stack([np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z], 1)
-    out = np.full((len(mine.corner), 3), np.nan)
-    for s, p in enumerate((.30, .56, 1.0)):
+    for s in only:
+        p, out = (.30, .56, 1.0)[s - 1], np.full(len(mine.corner), np.nan)
         co, there = mine.at(p), mine.there(p)[mine.owner]
         use = [n for n, f in enumerate(FACES) if there[f[0]]]
         ground = [(-30, -30, -.03), (30, -30, -.03), (30, 30, -.03), (-30, 30, -.03)]
@@ -56,7 +63,7 @@ def shade():
             c = pts.mean(0)
             d = np.cross(pts - c, np.roll(pts, -1, 0) - c).sum(0)
             if np.linalg.norm(d) < 1e-9:
-                out[FIRST[n]:FIRST[n] + len(pts), s] = 1
+                out[FIRST[n]:FIRST[n] + len(pts)] = 1
                 continue
             d /= np.linalg.norm(d)
             x = np.cross(d, (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0))
@@ -67,13 +74,13 @@ def shade():
                 for r in rays:
                     hit = tree.ray_cast(start, r, 1.6)[3]
                     near += 0 if hit is None else (1 - hit / 1.6) ** .8
-                out[FIRST[n] + i, s] = 1 - .62 * min(1, max(0, near / len(rays) - .06))
-        print("STATS shade of stage", s + 1, len(use), "faces", flush=True)
-    np.savez_compressed(f"{WORK}/tones.npz", tone=out)
+                out[FIRST[n] + i] = 1 - .62 * min(1, max(0, near / len(rays) - .06))
+        np.save(f"{WORK}/tones-{s}.npy", out)
+        print("STATS shade of stage", s, len(use), "faces", flush=True)
 
 
 def tones():
-    t = np.load(f"{WORK}/tones.npz")["tone"]
+    t = np.stack([np.load(f"{WORK}/tones-{s}.npy") for s in (1, 2, 3)], 1)
     known = np.isfinite(t)
     return np.where(known, t, 0), known
 
@@ -167,6 +174,10 @@ def film(shots):
     tex, photos, man = rest[:3]
     solid.materials(photos, (.1, .1, .1, 1))
     ground.SPOTS = [(-7.6, -2.0, 60), (7.0, 1.4, 250), (6.6, -3.4, 200)]  # they only give the size, and do nothing
+    if LEVEL:  # the larger meadow of game.py
+        ground.TRODDEN, ground.ROAD, ground.FAR, ground.SIDE = 6.2, 7.5, 80, 260
+        ground.SEEN = lambda right, up: up > -14 and abs(right) < 17 + .62 * max(0, up)
+        ground.SPOTS = [(-9.6, -2.8, 60), (9.6, 1.2, 250), (8.2, -4.6, 200)]
     ground.make(photos, [man], 3)
     loops = []
     for o in bpy.data.objects:
@@ -189,13 +200,16 @@ def film(shots):
     sun.data.energy, sun.data.angle, sun.data.color = 3.9, .06, (1, .93, .83)
     sun.rotation_euler = spot(48, -17).to_track_quat("Z", "Y").to_euler()
     cam.data.angle = math.radians(54)  # the camera of concept/*/in-game.png
-    a = math.radians(45)
-    cam.location = Vector((-.4 * math.sin(a), .4 * math.cos(a), 1.2)) + spot(38, 45) * 14 / math.tan(math.radians(27))
+    a, up = math.radians(45), 2.3 if LEVEL else .4
+    cam.location = Vector((-up * math.sin(a), up * math.cos(a), 1.2)) + spot(38, 45) * 14 / math.tan(math.radians(27))
     cam.rotation_euler = spot(38, 45).to_track_quat("Z", "Y").to_euler()
     s.render.engine = "BLENDER_EEVEE"
     s.eevee.taa_render_samples = 24
     s.view_settings.view_transform = "Standard"
     s.render.resolution_x, s.render.resolution_y = WIDE, WIDE * 9 // 16
+    if LEVEL:  # the camera of its approved picture, cut to its middle
+        cam.data.shift_y = .095
+        s.render.resolution_y = WIDE * 5 // 6
     s.render.image_settings.file_format = "PNG"
     house = to_object(mine.at(1), tex)
     me = house.data
@@ -282,7 +296,8 @@ def glb(tex):
     q_up = lambda q: np.stack([q[..., 1], q[..., 3], -q[..., 2], q[..., 0]], -1)
     n = len(mine.parts)
     turns = np.r_[mine.start, mine.end[mine.end < 1], mine.gap[mine.gap < 1]]  # what comes or goes does so within 0.00002
-    grid = np.unique(np.r_[np.linspace(0, 1, 481), .30, .56, turns, turns - 2e-5].round(6))
+    turns = np.ceil(turns * 1e6) / 1e6  # never a hair before the hour, when the part is still away
+    grid = np.unique(np.r_[np.linspace(0, 1, 20 * SECONDS + 1), .30, .56, turns, turns - 2e-5].round(6))
     poses = [mine.pose(p) for p in grid]
     C, Q, S = (np.stack([q[k] for q in poses]) for k in range(3))
     on = np.stack([mine.there(p) for p in grid])
@@ -343,14 +358,14 @@ def glb(tex):
     doc["buffers"] = [{"byteLength": len(blob)}]
     text = json.dumps(doc, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
-    path = f"{WORK}/gold-mine-coming-back.glb"
+    path = f"{WORK}/{NAME}-coming-back.glb"
     with open(path, "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     print("STATS glb", n, "bones", len(tri), "triangles", len(channels), "channels", os.path.getsize(path) >> 20, "MB")
 
 
 if MODE == "shade":
-    shade()
+    shade([int(r) for r in rest] or (1, 2, 3))
 elif MODE == "glb":
     glb(rest[0])
 elif MODE == "still":
