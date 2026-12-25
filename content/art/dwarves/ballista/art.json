@@ -1309,6 +1309,125 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:26:28.400Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,903 triangles, every part where the light model has it (T314)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2909735,
+              "sha256": "117ee2470ec5ef52cb5199a8bca30660c26e709a137873c09d9ec64ed68f084f"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2988482,
+              "sha256": "db78795b4be19c363736658c46485361bcb260fa1ba35084382cc9a967b65357"
+            },
+            {
+              "name": "ballista-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10606320,
+              "sha256": "e6847ff80a565164ba5e7f189a1460d7a94211e85ba1060ce3e2dbd5887a6b0f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The four wheels share one texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:26:28.577Z",
+          "author": "claude",
+          "note": "Own skeleton of 16 bones, not the humanoid one: carriage, four wheels, winch, stock, bow, string and bolt. Rows: loaded, rolling, drawn, shot, empty, wreck (T314)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5551902,
+              "sha256": "e6dc04b8331afc2adfe30c20f51e36e0036e34d562ed589f4f0adae2869121ea"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1064448,
+              "sha256": "fd1753fd96baaf9addc92642b414ee628bcc797a45309bf32fb920ea8474d533"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173014,
+              "sha256": "dd45005f2d6788a25cae059dc00aa7f7ae13781ab30510c3cc589850e455b2b1"
+            },
+            {
+              "name": "ballista.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10640836,
+              "sha256": "578ad907867d708aa93b3782ed794cf9e62c8e70c281070df75bb6eec97dff34"
+            },
+            {
+              "name": "SK_Ballista.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9179532,
+              "sha256": "086bad622a581fd799d3032a81ea07ddf7516b9d77b0a4674bd6ea0e2a418a00"
+            },
+            {
+              "name": "ballista.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10005569,
+              "sha256": "7595f97b4a810582142dbaa5d75e62590f408e5f9c45df78d3bb3a6d76ceafdd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/rig: machine.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the bones, they are not the final animation; the string stretches a little between loaded and shot"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
