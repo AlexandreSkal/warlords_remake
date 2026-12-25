@@ -1,0 +1,24 @@
+PARTS:
+1. Hoist roller - KEEP the place and the two toothed collars; ADAPT: a wide cast iron winch drum with pale worn edges and a few turns of chain.
+2. Hoist frame - KEEP four legs, two and two meeting at the axle, standing over the vat; ADAPT: heavy squared black iron legs that go straight down to four low fieldstone feet outside the vat, plates with bolts at the top.
+3. Cross bars - KEEP two in front and two behind; ADAPT: flat iron bars.
+4. Hanging rod - REPLACE by a chain that carries one round iron ladle, hanging just above the mouth of the vat.
+5. Vat - KEEP: big round drum behind the pyramid, thick wall, open, black inside; ADAPT: dark riveted iron plates on a low fieldstone ring, wide rounded lip.
+6. Stone cap - KEEP: flat closed grey cap with a thick border, no hole; ADAPT: it sticks out a little over the clay, a thick clean slab held by four iron clamps, soot under it.
+7. Pyramid - KEEP the outline, the steep sides and the eleven high courses of clay blocks; ADAPT: on a base course of rough grey fieldstone, big dressed corner blocks, colour a darker burnt clay.
+8. Tunnel - KEEP: tall black opening, narrower above; ADAPT: deep, set in a stone porch that stands out half a metre.
+9. Tunnel jambs - KEEP: two thick leaning grey pillars; ADAPT: few large dressed blocks, an iron band low on each.
+10. Three stones over the tunnel - KEEP three, blue, pointed, the middle one higher; ADAPT: large clean cut key stones that crown the porch, clearly seen from above.
+11. Barrels - KEEP: two small kegs with iron hoops, one outside of each jamb.
+12. Track - KEEP: two straight rails on sleepers whose ends stick out; ADAPT: iron rails, heavy dark sleepers, a low timber stop at the end.
+13. Cart - KEEP: open deep box on the track, narrower below; ADAPT: dark oak planks in an iron frame, as the cart of image 6. No tongue.
+14. Rim of the cart - KEEP, in blue, all four edges: broad painted iron band, as in image 6.
+15. Ore - KEEP: heaped high over the rim; ADAPT: large angular lumps of dark ore with rust red faces and metal glints.
+16. Wheels of the cart - KEEP: four dark iron spoked wheels; ADAPT: with a flange, on the rails.
+17. Buttresses - KEEP: two with a slanted outer face on the right side, the same on the left; ADAPT: dressed fieldstone, flat top.
+18. Stack of tubes - KEEP the dark stack in rows between the buttresses, the same on the left; ADAPT: finished cast iron bars, round, clean ends outwards, one iron strap over the stack.
+19. Crucible - KEEP: low round clay tub, wider at the foot, at the back right beside the vat; ADAPT: two iron bands and a short pouring lip on the outer side.
+20. Molten metal - KEEP: glowing orange-yellow near the rim; ADAPT: dark crust plates at the edge.
+21. Loose rocks - KEEP the row round the crucible, the pile and the three at the right side: broken ore stones with rust stains.
+OPTION:
+THIS OPTION is "Modern": what this very mine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, a construction in which one sees how the metal is made: tunnel, cart, furnace, vat with ladle, crucible, bars. It is the sister of image 6, made by the same builders: dark weathered wood #4F4338, black iron #33343A with rubbed edges #8C8F94, grey fieldstone #77736B, burnt clay #7E4A36, molten metal #FF9A2E. Still medieval: hand built, no engine, no pipes, no gauges, no electric light.

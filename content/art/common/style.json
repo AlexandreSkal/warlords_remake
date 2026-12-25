@@ -1,0 +1,29 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "common",
+  "name": "Common",
+  "summary": "Neutral places that any race can take: mines, temples and old sites. Real, heavy and worn by years of use, and of no people in particular.",
+  "basis": "Taken from the approved Gold Mine (concept/character v001, VC02). WBC2 gives the design of each place; the materials and palette come from here.",
+  "body": [
+    { "name": "Scale", "value": "Beside an approved unit of any race: a dwarf is 1.40 m, a human 1.70 m" },
+    { "name": "Mine, level 1", "value": "Inside 5 cells, 10 m; the Gold Mine is 7.2 m high" },
+    { "name": "Parts", "value": "Thick timber and stone; no board or rope thinner than 6 cm" }
+  ],
+  "palette": [
+    { "name": "Team colour", "hex": "#2F5FA8", "use": "One clear painted spot seen from above; grey while nobody owns the place" },
+    { "name": "Weathered oak", "hex": "#7A6048", "use": "Posts, floors, railings" },
+    { "name": "Tarred wood", "hex": "#3A322C", "use": "Frames that carry the machine" },
+    { "name": "Cast iron", "hex": "#46423E", "use": "Drums, wheels, plates; soft rust in the corners" },
+    { "name": "Hemp", "hex": "#B8925E", "use": "Ropes" },
+    { "name": "Fieldstone", "hex": "#9A9484", "use": "Feet and footings" },
+    { "name": "Spoil", "hex": "#5E4130", "use": "Heaps of earth and broken rock" },
+    { "name": "Gold", "hex": "#E0A02C", "use": "Only what the Gold Mine gives; every mine has its own bright spot" }
+  ],
+  "rules": [
+    { "name": "Neutral", "text": "No emblem, no runes, no people and no building style of a race." },
+    { "name": "Mines", "text": "Each keeps the WBC2 cart with the coloured rim, full of what it gives, beside its own big shape: a tower, a cut rock, a furnace, a standing stone." },
+    { "name": "Stages", "text": "Never built: ruin, half restored, finished. The same pieces on the same footprint, without builders, scaffolding or crane." },
+    { "name": "Avoid", "text": "Cartoon looks, shiny metal, clean new wood, small loose detail that does not read from the game camera (38 degrees)." }
+  ]
+}

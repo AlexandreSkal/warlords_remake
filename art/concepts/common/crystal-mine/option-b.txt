@@ -1,0 +1,21 @@
+PARTS:
+1. Standing stone - KEEP the drop shape, the lean, the size and that it stands on its narrow end; ADAPT: weathered grey-brown granite made of a few big clear planes, chipped edges, a little grey lichen near the top.
+2. Upper half - KEEP smoother than the lower half, with lengthwise grooves; ADAPT: rain streaks, grooves fewer and deeper.
+3. Lower half - KEEP rough and pecked; ADAPT: larger chisel marks that read from above.
+4. Lower end - KEEP: flat facets that meet in a point; ADAPT: broad fresh broken planes, darker.
+5. Rune - KEEP the exact sign, place and blue; ADAPT: carved two fingers deep into the rock and filled with worn blue paint, a quarter larger so that it reads from high above.
+6. Two dots - KEEP over the rune, the lower one larger; ADAPT: round carved hollows with the same blue paint.
+7. Faceted foot - KEEP: spreads downwards from a narrow neck, with one much lighter kite-shaped front facet; ADAPT: split living rock, brown, the light facet a fresh tan break.
+8. Rubble heap - KEEP the low ring, higher at the right rear; ADAPT: angular broken blocks of different sizes with earth and gravel between them instead of round lumps.
+9. Loose rocks at the left - KEEP: a darker pair at the rear, a group before it, one single small rock; ADAPT: angular.
+10. Loose rocks at the right - KEEP: a group of three and one single small rock; ADAPT: angular.
+11. Loose rocks at the front right - KEEP: a group of two or three and one small rock; ADAPT: angular.
+12. Crystal group - KEEP: three long pointed crystals spread like a hand, the middle one tallest, and short buds, at the front of the heap right behind the cart; ADAPT: thick six-sided natural crystals, milky at the root and clear at the tip, one fifth thicker, breaking out of split ground.
+13. Cart - KEEP place and direction; ADAPT: thick weathered brown oak planks, forged iron corners, sides that lean outwards a little, like the cart of image 6.
+14. Rim of the cart - KEEP, in blue, all four edges; ADAPT: broad painted iron band.
+15. Load - KEEP: heaped over the rim; ADAPT: fewer and larger broken crystal points.
+16. Wheels - KEEP: four small solid discs, NO spokes, no rails; ADAPT: plank discs with an iron tyre and iron bands.
+17. Tongue - KEEP: short wooden bar with an iron cross grip at the front end.
+18. Barrels - KEEP two small kegs, a smaller one at the left and a larger one at the right; ADAPT: iron hoops, as in image 6.
+OPTION:
+THIS OPTION is "Our style": the same mine, part by part, in the neutral look of our game, shaped by nature and by nobody in particular: weathered granite #6E655B, brown rock #5B4A3C, weathered oak #6B5A48, worn forged iron #55565A. Few big clear shapes that read from high above. Add nothing that is not in the list: no ladder, no tools, no iron bands or ropes on the stone, no style of dwarves, elves or orcs.

@@ -1,0 +1,38 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them), at the highest size the tool gives. Make sheet.png first, then in-game.png with the new sheet.png as a further reference, so that both show the same quarry. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. If the image tool refuses because of a usage limit, write its exact message and stop: do not draw the image in any other way. Do nothing else.
+
+SUBJECT: the final concept of the QUARRY, LEVEL 1, a small stone quarry cut into a low rock hill, master picture for the 3D modeller of a dark, realistic, grown-up fantasy real-time strategy game. Neutral place: it belongs to no people.
+
+REFERENCES
+Image 1 (option-sheet.png): the DESIGN THE OWNER CHOSE. Redraw exactly this quarry: same outline of the hill, proportions, parts, places, colours, the same three views in the same layout. Only the surfaces and the shape of the loose rocks are wrong there; see parts 1, 8, 9, 11, 12 and 16.
+Image 2 (guide-game.png): plain blocks seen by the real game camera: exact framing, place, turn and SIZE of the quarry and of the dwarves in in-game.png. Its shapes and surfaces mean nothing.
+Image 3 (original.png) and image 4 (original-game.png): the original quarry of the old game: how the rock, the boulders, the blocks and the slabs look. Orange wood and bright green on the sign and the rim of the cart are blue here.
+Image 5 (infantry.png): approved dwarf soldiers: the units of in-game.png and the realism to reach.
+
+PARTS, all of them, the same in every view ("left" and "right" as seen from the front, the side with the cart):
+1. ONE rock hill: broad rounded mound, one mass, top left of the middle, long even slope down to the right. Hard natural rock in the brown-grey of image 1, a little violet in the shade: broken ledges, cracks, small chisel marks, grit in the hollows. NEVER thatch, scales, shingles or a heap of earth. Its foot, also at the back, ends in broken rock and small stones, not in a clean edge.
+2. ONE cut: round bite out of the front left, steep hollow wall nearly as high as the hill, darker and rougher, deep vertical grooves of the picks. The hill is a horseshoe open to the front left and to the sky, no cave.
+3. Fresh scar: band of freshly broken pale pinkish brown rock down the right side of the cut, from near the top to the floor.
+4. Right arm: the slope runs forwards and ends in a blunt low nose.
+5. Floor of the cut: flat, bare, trodden stone dust.
+6. ONE ladder: two poles, FIVE rungs, leans on the back wall of the cut, bright orange-brown wood.
+7. TWO barrels: plain bulging yellow-brown kegs WITHOUT hoops, a larger and a smaller one, left of the ladder at the foot of the cut.
+8. Large boulder at the back left, apart from the hill: broad natural weathered rock that sits heavily on the ground, rounded with a blunt off-centre peak. A short flat angular slab of rock lies against its left side, no longer than a quarter of the boulder. NOT a turnip, no horn, no face.
+9. Lower boulder in front of it: a lumpy rock split by one crooked natural cleft in two lobes, with a short flat slab at its left too.
+10. Rubble of the left arm: four or five rough blocks in a row between the boulders and the cut.
+11. Rubble skirt along the whole foot of the right arm, from the mouth of the cut round to the far right: a close row of angular broken blocks of DIFFERENT sizes and shapes, 0.4 to 0.7 m, some touching, some half buried, some leaning on the hill, small pieces between them. NOT a necklace of equal round stones.
+12. Rubble at the mouth: a loose handful of six or seven angular blocks and two upright slabs, right of the ladder and behind the cart.
+13. TWO stray blocks: one in front of the skirt at the left of the sign, one at the far right end.
+14. ONE cart before the cut, turned as in image 1: open box of red-brown planks, dark metal strip under the rim, light wooden ledge along the bottom.
+15. Rim of the cart: flat worn BLUE band round all four upper edges.
+16. Stone in the cart: large flat angular brown-grey slabs lying across each other, heaped over the rim. NOT round lumps.
+17. FOUR small wooden wheels closed with boards, thin iron tyre.
+18. Tongue: short orange-brown bar with a dark iron cross grip, at the front left end of the cart.
+19. ONE sign: one post and a framed board of orange-brown wood, the post shows above the frame; on the ground at the front right, faces the viewer.
+20. Panel of the sign: one flat worn BLUE filling the frame, its left and right edges notched inwards like a stretched hide. No letters, no picture.
+
+REALISM, better than in image 1: like a photograph of a real old quarry that has worked for years. Broken faces, grooves of picks and wedges, stone dust on cart and barrels, small chips at the foot; hand-hewn wood with grain and splits, keeping its warm colour; worn iron with soft rust; paint scraped off at the edges. The wear follows use: no crackle pattern, no speckles, no thick outlines, no toy look, no cartoon, no plastic shine. Clean solid shapes a modeller can follow; no board thinner than 6 cm. The only blue is a worn medium blue #2F5FA8 on the panel of the sign and the rim of the cart. Add nothing: no people in the quarry, no tools, no second ladder, no squared blocks, no plants on the rock, no crane, no scaffolding, no building, no roof, no flag, no emblem, no letters, no runes, no text, no lantern, no gold, no crystals, no glow.
+
+SCALE: a dwarf is 1.40 m. The whole quarry is 9.6 m wide, the hill 3.2 m high, the ladder 2.3 m, the cart box 2.2 m long and 1.1 m high, the sign 1.6 m high.
+
+sheet.png: three views, same scale, laid out as in image 1, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, soft flat light: (1) above in the middle, strict front at eye level; (2) below at the left, front from the game camera, pitched 38 degrees down; (3) below at the right, straight back from the same camera: the closed back slope is near the viewer, the boulders are at the right, the cart and the back of the sign stand behind the hill.
+in-game.png: the game seen by the camera of image 2, same framing: the quarry at the same place, turned the same way and exactly as large on the screen as the blocks there (a third of the picture wide, not more). Grass with stone dust, trodden mud and cart tracks, overcast daylight. Eight Dwarf Infantry as in image 5, exactly as SMALL as in image 2 and about at the same places, in different natural poses, turned different ways, shield on the left arm, axe in the right hand. No other building, no interface, no text.

@@ -1,0 +1,17 @@
+CITADEL: Take its materials and its way of building: pale grey-green-brown granite in rough courses with moss, domes of dark burnished iron plates with raised riveted ribs and a round plate on top, slate skirts with iron ribs, dark timber under the eaves, the small round stair turret with its own dome and door in front of the keep, faded blue cloth, the daylight. Do not copy its ring wall, its forge or its yard.
+PARTS:
+1. Dome - ADAPT: same bare ball shape and size as in image 1, made like the great dome of image 4: curved plates of dark burnished iron between raised riveted ribs, a flat round plate on top. No spike.
+2. Dark joint under the dome - REPLACE: by a ring of small square shooting holes in the stone right under the iron rim, as under the great dome of image 4.
+3. Upper drum - ADAPT: same shape, granite of image 4.
+4. Upper windows - ADAPT: same ring of 8 and same slim almond pointed at both ends; thick frame of aged copper, dull orange-brown, round a deep black slot.
+5. Upper bracket ring - ADAPT: same crown of about 24 broad posts leaning a little outwards; dark timber struts that now carry a narrow skirt of grey slate, which slopes from the wall, under the windows, down to the caps, as in image 2. The skirt is narrow and flat and hides neither windows nor posts.
+6. Caps - ADAPT: one small pale stone block on each post, along the lower edge of the slate, clearly paler than wood and slate.
+7. Upper team band - ADAPT: same place, all around; heavy worn blue cloth, faded, stretched flat and clamped by a riveted iron strap above and below.
+8. Middle drum - ADAPT: as 3, with bare wall between the band and the windows.
+9. Lower windows - ADAPT: as 4, a little larger, straight under the upper ones.
+10. Lower bracket ring - ADAPT: as 5, with its slate skirt; the widest part of the tower.
+11. Caps of the lower brackets - ADAPT: as 6.
+12. Lower team band - ADAPT: as 7; it stops at the stair turret.
+13. Foot - REPLACE: by a foot of the same height of huge rough mossy boulders, and in the middle of the front the small round stair turret of image 2: granite, 1.9 m wide, its own ribbed iron dome that ends just under the lower windows, a low arched oak door 1.6 m high in a ring of pale stones, and a small flat black iron anvil above the door.
+OPTION:
+THIS OPTION is "Modern": what this tower would be if the old game were designed today, as an outpost of the Citadel of image 4. Same role, same outline of two equal storeys under a ball dome, same two crowns of posts with pale caps, two rings of almond windows and two blue bands: these must be seen first. NO hanging banner, NO ladder, NO props, NO battlement. The back has no turret and no door.
