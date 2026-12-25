@@ -478,8 +478,8 @@
       "title": "Half restored"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -528,8 +528,8 @@
       "title": "Finished quarry, high detail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -578,8 +578,8 @@
       "title": "Finished quarry for the game"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -629,8 +629,8 @@
       "title": "Ruin"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -678,6 +678,66 @@
         }
       ],
       "title": "Half restored"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T15:59:13.009Z",
+          "author": "claude",
+          "note": "The quarry comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T379). The fallen stones fly back into the brow. One number drives it all. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4943599,
+              "sha256": "add6cb1fa87907132c72b5b0bbddde75cd6420ea38b32edbd68e7d234495f4a0"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3465854,
+              "sha256": "366a0019f06e1bf8eb65975b34a0c5520083e2e6551d6842d392418eb4e500c5"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8766639,
+              "sha256": "9a94be965b084f72969161a33940cfbe15a5605da5e1c6091a38546e4950dad3"
+            },
+            {
+              "name": "quarry-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30148048,
+              "sha256": "0c7de6e902536835845d3157b67bda3533b9c7c629d0d15e1c05dceb288b56cc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back.py",
+            "settings": "art/models/common/quarry/run_coming_back.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py passes: every corner of the approved ruin, half restored quarry and light model is in its place. Some pieces may pass through each other on their way. Up to 24,876 triangles while it changes. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Return of the quarry"
     }
   },
   "steps": {
@@ -698,6 +758,16 @@
     },
     "construction": {
       "done": "2026-12-25T14:08:04.626Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T15:16:12.708Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T15:16:12.708Z",
       "by": "owner",
       "concept": "v001"
     }

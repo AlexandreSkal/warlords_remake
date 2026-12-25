@@ -620,7 +620,7 @@ if __name__ == "__main__":
     for view in VIEWS.split(","):  # light of armory.py
         if view == "game":
             import field
-            field.battlefield((0.0, -7.6), 11.5, 8.2)
+            field.battlefield((8.2, 11.5), (0.0, -7.6))
             field.dwarves(MEDIA, SPOTS)
             s.render.film_transparent = False
             bg.inputs["Strength"].default_value, sun.energy, sun.angle = 0.80, 2.6, math.radians(9)

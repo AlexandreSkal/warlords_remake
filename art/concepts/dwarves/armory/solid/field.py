@@ -171,8 +171,8 @@ def dwarves(media, spots=SPOTS):
         root.rotation_euler.z = [2.9, 3.3, .4, -.9, -1.3, 2.2, 1.2, -2.0][i]
 
 
-def battlefield(door=(0.0, -6.2), mud_from=9.0, mud_to=6.2):
-    """Grass, trodden mud, and a path to the door. The mud ends between the two distances from the middle."""
+def battlefield(yard=(6.2, 9.0), door=(0.0, -6.2)):
+    """Grass, trodden mud up to the two distances of `yard`, and a path to the door."""
     n = 800
     gx, gy = np.linspace(-32, 32, n), np.linspace(-16, 48, n)
     x, y = np.meshgrid(gx, gy)
@@ -185,7 +185,7 @@ def battlefield(door=(0.0, -6.2), mud_from=9.0, mud_to=6.2):
     on = smooth(-.8, .4, along)
     ruts = np.maximum(np.exp(-((across - .6) / .16) ** 2), np.exp(-((across + .6) / .16) ** 2)) * on
     path = np.exp(-(across / 1.25) ** 2) * on
-    near = smooth(mud_from, mud_to, np.hypot(x, y + .6))
+    near = smooth(yard[1], yard[0], np.hypot(x, y + .6))
     mud = np.clip(np.maximum(near * .95, path) + (fbm(p * .55, 5, 501) - .56) * 1.7, 0, 1)
     z = (fbm(p * .5, 4, 502) - .5) * .10 * (1 - near) - ruts * .11 + (fbm(p * 3, 3, 503) - .5) * .05 * mud - .035
     i = np.arange(n * n).reshape(n, n)

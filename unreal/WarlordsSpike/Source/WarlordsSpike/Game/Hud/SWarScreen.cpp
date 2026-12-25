@@ -29,6 +29,7 @@ namespace
 	constexpr int32 QueueShown = 6;
 	constexpr int32 TilesShown = 12;
 	constexpr int32 LinesShown = 8;
+	constexpr double DotsEvery = 0.1; // seconds between two looks at where the bodies are on the map
 
 	using FArt = FWarScreenArt;
 
@@ -120,32 +121,57 @@ namespace
 				Fog.SetResourceObject(Sight.Picture());
 				FSlateDrawElement::MakeBox(Out, ++Layer, Room.ToPaintGeometry(), &Fog, ESlateDrawEffect::None, FLinearColor::Black); // dark where its opacity is high
 			}
-			const auto Dot = [&](const FVector2D& At, double Wide, const FLinearColor& Colour, int32 Above)
+			// A dot is two boxes, and an army is thousands of them in every frame: the dots are
+			// looked up a few times a second and drawn as one piece.
+			const double Now = FSlateApplication::Get().GetCurrentTime();
+			const FSlateRenderTransform& ToWindow = Room.GetAccumulatedRenderTransform();
+			const bool bLook = Now >= DotsAt || Now < DotsAt - DotsEvery;
+			if (bLook)
 			{
-				FSlateDrawElement::MakeBox(Out, Layer + Above, Room.ToPaintGeometry(FVector2D(Wide, Wide), FSlateLayoutTransform(At * Size - FVector2D(Wide, Wide) * 0.5)), White(), ESlateDrawEffect::None, Colour);
-			};
-			const auto Mark = [&](const FVector& Place, int32 Side, double Wide, bool bUnit)
-			{
-				const AWarSide* Owner = Match->Side(Side);
-				const FVector2D At = Screen->MapView().ToMap(Place);
-				Dot(At, Wide + 2.0, FLinearColor(0.f, 0.f, 0.f), bUnit ? 3 : 1);
-				Dot(At, Wide, Owner ? Owner->Colour * 1.6f : FLinearColor(0.9f, 0.75f, 0.35f), bUnit ? 4 : 2);
-			};
-			for (const UWarBody* Body : Match->Bodies())
-			{
-				if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap() || !Sight.Sees(Screen->Side(), *Body))
-				{
-					continue;
-				}
-				const bool bUnit = Body->IsA<UWarUnit>();
-				const double Wide = bUnit ? (WarHud::IsHero(*Body) ? 6.0 : 4.0) : Body->IsA<UWarMine>() ? 7.0 : 9.0;
-				Mark(Body->Place(), Body->GetSide(), Wide, bUnit);
+				DotsAt = Now + DotsEvery;
+				Dots = WarHud::MapDots(*Match, Sight, Screen->Side(), Screen->MapView());
 			}
-			for (const FWarMemory* Each : Sight.Memories(Screen->Side()))
+			if (!Paint.IsValid())
 			{
-				if (!Each->bNow && Each->Hits > 0.f)
+				Paint = FSlateApplication::Get().GetRenderer()->GetResourceHandle(*White());
+			}
+			if (bLook || !(ToWindow == DrawnBy) || Size != DrawnSize)
+			{
+				DrawnBy = ToWindow;
+				DrawnSize = Size;
+				Quads.Reset();
+				Order.Reset();
+				// Under each other as before: buildings, black behind and colour over it, then units.
+				for (int32 Pass = 0; Pass < 4; ++Pass)
 				{
-					Mark(Each->Place, Each->Side, Each->bMine ? 7.0 : 9.0, false); // as he last saw it
+					const bool bUnits = Pass >= 2, bColour = Pass % 2 == 1;
+					for (const FWarMapDot& Dot : Dots)
+					{
+						if (Dot.bUnit != bUnits)
+						{
+							continue;
+						}
+						const double Wide = Dot.Wide + (bColour ? 0.0 : 2.0);
+						const FVector2f From(Dot.At * Size - FVector2D(Wide, Wide) * 0.5);
+						const FColor Colour = (bColour ? Dot.Colour : FLinearColor::Black).ToFColor(true);
+						const int32 First = Quads.Num();
+						for (const FVector2f Corner : {FVector2f(0, 0), FVector2f(1, 0), FVector2f(1, 1), FVector2f(0, 1)})
+						{
+							Quads.Add(FSlateVertex::Make<ESlateVertexRounding::Enabled>(ToWindow, From + Corner * float(Wide), Corner, Colour));
+						}
+						Order.Append({SlateIndex(First), SlateIndex(First + 1), SlateIndex(First + 2), SlateIndex(First), SlateIndex(First + 2), SlateIndex(First + 3)});
+					}
+				}
+			}
+			if (Paint.IsValid() && !Quads.IsEmpty())
+			{
+				FSlateDrawElement::MakeCustomVerts(Out, Layer + 1, Paint, Quads, Order, nullptr, 0, 0);
+			}
+			else
+			{
+				for (const FWarMapDot& Dot : Dots) // no renderer to draw them as one
+				{
+					FSlateDrawElement::MakeBox(Out, Layer + (Dot.bUnit ? 4 : 2), Room.ToPaintGeometry(FVector2D(Dot.Wide, Dot.Wide), FSlateLayoutTransform(Dot.At * Size - FVector2D(Dot.Wide, Dot.Wide) * 0.5)), White(), ESlateDrawEffect::None, Dot.Colour);
 				}
 			}
 			TArray<FVector2f> Corners;
@@ -200,6 +226,14 @@ namespace
 		AWarScreen* Screen = nullptr;
 		bool bLooking = false;
 		mutable FSlateBrush Ground, Fog;
+		// The dots, as last looked up, and as drawn in the room the map had then.
+		mutable TArray<FWarMapDot> Dots;
+		mutable double DotsAt = 0.0;
+		mutable FSlateResourceHandle Paint;
+		mutable FSlateRenderTransform DrawnBy;
+		mutable FVector2D DrawnSize = FVector2D::ZeroVector;
+		mutable TArray<FSlateVertex> Quads;
+		mutable TArray<SlateIndex> Order;
 	};
 }
 
