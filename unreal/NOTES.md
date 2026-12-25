@@ -476,7 +476,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
-  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`).
+  named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
+  is how high its clips reach, when its wings beat higher than the capsule.
+- No building trains the Daemon yet. To see it in a match: `War.Hud bring daemon 1 X Y` in the console (metres
+  from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
 - `headless.sh` steps may wait for the editor: leave a generator `later`.
 - The Blueprint text tools work without MCP through
   `unreal.ToolsetRegistry.execute_tool`.
@@ -612,7 +615,6 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
-<<<<<<< HEAD
 ## Mines: the Ore Mine (T381)
 
 A mine is found on the map, so it is drawn by `AWarMineSite` (`Game/Economy/WarMine.h`), which wears `BP_<Name>`:
@@ -636,7 +638,7 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   (`returnSeconds`). `SetFire(false)` puts out glow and lamp: a dry mine is cold.
 - `L_Match` and `L_Westeros` have no metal mine of level 1. `warlords.Mine metal 1 0 <x> <y>` puts one there, and
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
-=======
+
 ### Another building: the Dwarven Tower (T380, 2026-12-25)
 
 `import_building.py <Name>` makes any building from `SourceArt/<Name>/`; without a name it makes the Citadel. The
@@ -655,7 +657,6 @@ name is that of `content/balance/` without spaces, because the match looks for `
 - Coordinates of the site: UV1 start and end, UV2 and UV3 the path and how long it takes (negative: it does not leave the
   way it came), UV4 kind and shade. Kind 7 is still and takes the colour of the side.
 - `flags: false` in `building.json` leaves out the two stand-in flags of the match: the bands of the tower show its side.
->>>>>>> main
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 

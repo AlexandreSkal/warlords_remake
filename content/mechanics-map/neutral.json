@@ -43,8 +43,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Daemon has its model and fights as any unit (T389). Nothing trains or summons it yet: no temples."
       }
     },
     {

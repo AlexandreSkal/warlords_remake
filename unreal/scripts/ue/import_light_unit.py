@@ -193,9 +193,10 @@ def build():
     mesh.set_editor_property("materials", slots)
     if "capsule" in SPEC:
         # The engine draws it, and its shadow, only where its bounds are: those of the
-        # still model, while the clips of a flier lift it up to the top of its capsule.
+        # still model, while the clips of a flier lift it up to the top of its capsule,
+        # or higher when it beats its wings over its head: `top`, cm over the ground.
         bounds = mesh.get_imported_bounds()
-        up = 2 * SPEC["capsule"]["half_height"] + 40 - (bounds.origin.z + bounds.box_extent.z)
+        up = SPEC.get("top", 2 * SPEC["capsule"]["half_height"] + 40) - (bounds.origin.z + bounds.box_extent.z)
         mesh.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, max(up, 0)))
     lods = SPEC["lods"]
     for _ in range(2):  # the second time with our own settings
