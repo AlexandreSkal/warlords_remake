@@ -1,15 +1,17 @@
 """Light Dwarf Tower and its two building stages, with the detail baked (T361).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <out dir> [shape|keep] [pixels]
+    blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <out dir> [shape|keep|places] [pixels]
 
 Writes tower-dwarf-{light,stage-1,stage-2}.glb and one picture set (4096 px) for the three: metres,
 front -Y, ground 0. Two materials with the same pictures: `tower`, and `team` for the two bands (blue
 as approved; the game changes it). The vertex colour (Tone) is the shade of the pieces on each other.
 The objects of a stage: wall (the tower itself), works (scaffolding, shutters), crane, stock.
-`shape` stops before the bake and prints the triangles; `keep` uses the pictures of the last run.
+`shape` stops before the bake and prints the triangles; `keep` uses the pictures of the last run;
+`places` only writes places.pickle, every piece with its place on the picture, for going_up.py.
 """
 import json
 import math
+import pickle
 import sys
 import time
 from pathlib import Path
@@ -180,6 +182,22 @@ def where(p):
 smooth(me)
 if SHAPE:
     print("DONE shape")
+    raise SystemExit
+if "places" in args:
+    def flat_pack(rows):
+        return np.concatenate([np.asarray(r, float) for r in rows])
+
+    out = {}
+    for stage, (placed, *_) in final.items():
+        out[stage] = []
+        for p, co in placed:
+            o = mesh_of("piece", co, p.faces)
+            smooth(o.data)
+            out[stage].append({"chart": p.chart, "mat": p.mat, "group": p.group, "part": p.part, "co": np.array([tuple(v) for v in co]), "faces": p.faces, "uv": flat_pack(where(p)),
+                               "no": np.array([n.vector[:] for n in o.data.corner_normals]), "spot": None if p.flat is None else np.c_[np.array(p.flat), np.ones(len(p.flat))] @ sheets[p.chart]})
+            bpy.data.meshes.remove(o.data)
+    (OUT / "places.pickle").write_bytes(pickle.dumps({"stages": out, "sheets": sheets}))
+    print("DONE places", {k: len(v) for k, v in out.items()})
     raise SystemExit
 if not KEEP:
     b = baking.ready()
