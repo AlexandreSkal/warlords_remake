@@ -1,0 +1,23 @@
+CITADEL: Image 6 (citadel.png): approved dwarf Citadel: the riveted dark iron, the weathered oak and the dirt of this race. Take the materials and palette from images 5 and 6, never shapes.
+PARTS:
+1. Ridge pole - ADAPT the material only: same place and length; thick round pole of dark weathered oak, hand-hewn.
+2. Claws of the pole - ADAPT: same place at BOTH ends; fewer and thicker: a riveted dark iron cap with three stout curved prongs.
+3. Three frames - ADAPT: same three A shapes at the same places; posts of thick square-cut dark oak, their tops held by one broad riveted iron plate.
+4. Bolts - ADAPT: same places; large hammered square-headed iron bolts.
+5. Six round discs - ADAPT: same places, a quarter larger so that they read from the game camera; real small dwarf shields of wood with a heavy dark iron rim and a small iron boss; REAR half worn bone-white paint, FRONT half worn blue paint, a wavy edge between them.
+6. Two slings - ADAPT: same places and turns; very thick dirty hemp rope, greased dark where it rubs, frayed loose ends below.
+7. Log - ADAPT: same hanging trunk with deep rough bark, longer than the chassis; dark grey-brown oak bark, worn smooth under the ropes, one plain dark iron hoop behind the head.
+8. Rear band of the log - ADAPT, blue: same place between two iron rings; a worn blue cloth wound tightly round the log and nailed down, twice as wide as in the original: the largest spot of blue.
+9. Rear end of the log - KEEP: bare cut wood with growth rings, a little thinner, just past the rear beam.
+10. Beast head - ADAPT: the same horned goat-like beast with thick brow, long heavy snout pointing down and forward and jagged lower jaw, of the same width and place; cast in dark reddish iron-bronze in few big chamfered planes, as masons cut stone, dented and rubbed bright on brow and snout from hitting walls. No glow.
+11. Two great horns - ADAPT: same outward, forward and inward-hooked curve; a third thicker, with a few broad ridges, dark reddish metal with rubbed tips.
+12. Two thin horns - ADAPT: same place, curved up and BACKWARDS; twice as thick so that they do not vanish.
+13. Side beams - ADAPT: same; thick square dark oak beams on top of the wheels, open frame between them.
+14. Iron blocks - ADAPT: same six places; heavy chamfered dark iron sleeves, large rivets.
+15. Cross beams - KEEP: five broad oak beams with large gaps, the ground seen through them.
+16. Six spikes - ADAPT: same row on the front beam, pointing straight forward, three on each side of the log; a third thicker, hammered dark iron with rubbed points, a worn BLUE band round each root.
+17. Six wheels - ADAPT: same solid discs, places and size: one pair at the rear, a wide gap, two pairs close together at the front; rim of thick dark iron plates with flat rivets, rubbed pale where it rolls, mud.
+18. Wheel faces - ADAPT: three thick dark oak planks with two joints and a circle of eight large iron studs. No spokes.
+19. Hubs - ADAPT: thick iron-ringed oak hub with a stout peg.
+OPTION:
+THIS OPTION is "Our style": the same machine, part by part, built by the smiths and masons of our game. Dark brown weathered oak (between #5A3A26 and black-brown), dark iron #4A4C50, rubbed edges #8C8F94; the beast head is the only reddish metal. Few big clear shapes. Add nothing that is not in the list: no crew, no roof, no flag, no emblem.
