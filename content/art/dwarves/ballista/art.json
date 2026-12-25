@@ -1428,6 +1428,306 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:40:23.890Z",
+          "author": "claude",
+          "note": "Stands still as in WBC2; only creaks a little under the pull of the bow (T316)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 762518,
+              "sha256": "932654f1eb1e61741a4262a2f8cfb9c43b997bf3ebc0eb3c447c63435d568dd5"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 159098,
+              "sha256": "ae6364f9a92cbdc298d581628e86de8458ea7ee9b58c26ca0b9d4510f6deeb9a"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 190863,
+              "sha256": "322214239dd7b820248f7e66abeeb5b542b52ab466a94976445037cd8912cc9e"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1166964,
+              "sha256": "274a26e129d2950de82efb3e4b6806f9d2793bc4e993160e1e5a5bf7cb86634c"
+            },
+            {
+              "name": "A_Ballista_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 202092,
+              "sha256": "7855210957a3bf97912410374ae601cf8b23c7ab8cf1c7df4ba252d5277e8cff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:40:23.976Z",
+          "author": "claude",
+          "note": "Wheels turn at 149 cm/s, its balance speed; the carriage hardly moves, as in WBC2 (T316)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1065574,
+              "sha256": "aa84bc71b9487aef51b536a6fb053b595b0b7ae4fb465740a3974a2c188fc970"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 497485,
+              "sha256": "5185b06873ff8fbd445743cc9f9154e67302b2af00a1d42072aa528d16fadcf5"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 675120,
+              "sha256": "a85da53561d4b595545450b04d8b8dac444f746b378c3c287637faac33fa274e"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1163372,
+              "sha256": "63a2b6a6e2bf6b2292639e1985f2c2e893f02ed63fa1443152bfa9b865f7a828"
+            },
+            {
+              "name": "A_Ballista_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 160076,
+              "sha256": "bfc1a741d10c681fbc07062d53de201a0d6be8e8e74fb7b5be7831f32455067d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:40:24.062Z",
+          "author": "claude",
+          "note": "Twice as fast, 298 cm/s, for bonuses and slopes; the carriage rattles more (T316)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1082040,
+              "sha256": "a3e331e1539c31f23a0af59cebb94b7b25968264d2a19fecbee46d5e3cc786d6"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 623752,
+              "sha256": "655685e7306570ecad28563b5cfd684c01a6c488ed181ecf60ef236b19ddd09c"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 848078,
+              "sha256": "b82010285efa37d6cead3a7c0d591c546d8e6d1bbadd55dd4b1926c7df5173bc"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1160052,
+              "sha256": "b42637784a1c180fc59a73ed1af1c0a7fab4f4138874acc4dfef0b0759115f03"
+            },
+            {
+              "name": "A_Ballista_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 140156,
+              "sha256": "89963cf997efaaa87879cd8afcaf2a14ef89ebb9819bd5c13e76f6171f12ae8c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:40:24.146Z",
+          "author": "claude",
+          "note": "Winch turns, bow closes, bolt leaves on frame 32, bow springs open; then a visible reload, which WBC2 does not show (T316)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 892815,
+              "sha256": "c1c9c317453f469f2c9546933a4a82d174b4853ad37f4d9fd21114dadfe42866"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 487549,
+              "sha256": "5c47ffec99715ea739ee962353d4b0c2fcdaa19b87a2b9c5952abbf6277a12c1"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 733434,
+              "sha256": "607a6e4b3790bfa04d8d1e8d27ffbe751b1c1ba1935fa8eadf60a49fb7fed414"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1168768,
+              "sha256": "8a1e83daa735bc1391a7c4ccae57dc42ad2031e241058041928cdfe9f9fc8520"
+            },
+            {
+              "name": "A_Ballista_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 172300,
+              "sha256": "df43e4a554eae4d35e075b0e2398d056385e74ba8ca5b7446ac3bd85541e44ce"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:40:24.230Z",
+          "author": "claude",
+          "note": "Axles break, wheels come off, it lies as a wreck; WBC2 shows only dust and splinters, which come as an effect in Unreal (T316)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 644488,
+              "sha256": "214a9e1707664a12bbd8837e4fb71c166284d280032093eb86b07e63468bb85b"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 677358,
+              "sha256": "130b0d4127c8e02b1b2d6d77ddf15b57170a851f5da142419f36092a9235c13c"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2231531,
+              "sha256": "28cb1cc78148bf8af4c44e3ba6b854d1c4d0d32f4c65428cb44bbd1297acf1b0"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1176136,
+              "sha256": "8abf7753a8bd3f1b9e7f24c0dd718deb21afbabe8adf624ac802632c5aa30ac3"
+            },
+            {
+              "name": "A_Ballista_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187052,
+              "sha256": "f11cf302afb5b868e100443e22221a909ba4cd823ba5c2b1407266e83b4777a8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
