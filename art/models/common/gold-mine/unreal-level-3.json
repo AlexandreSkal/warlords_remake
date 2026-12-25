@@ -1,0 +1,15 @@
+{
+  "note": "Level 3, read by unreal/scripts/blender/export_mine.py; unreal.json is level 1. Metres of the art, front -Y. middle: the spot of the art on the middle of the plot: the art is 0.9 m wider than its 12 m there, on the side of the heap and at the shafts of the carts. shapes: what units walk round and the mouse finds (tower, winding gear, heap, three carts, kegs). returnSeconds: from the ruin to the finished mine.",
+  "returnSeconds": 60,
+  "middle": [-1.4, -1.6],
+  "shapes": [
+    {"at": [0, 0], "half": [3.0, 3.0], "top": [2.1, 2.1], "height": 10.1},
+    {"at": [-0.12, 0], "half": [1.75, 1.65], "top": [1.0, 1.0], "height": 13.2},
+    {"at": [-5.2, 0], "radius": 2.75, "top": 0.6, "height": 5.0},
+    {"at": [-2.45, -5.19], "half": [0.6, 1.45], "turn": -18, "height": 1.1},
+    {"at": [-0.1, -5.47], "half": [0.6, 1.45], "turn": -2, "height": 1.1},
+    {"at": [2.2, -5.54], "half": [0.6, 1.45], "turn": 18, "height": 1.1},
+    {"at": [3.8, -0.45], "half": [0.5, 3.35], "height": 0.9}
+  ],
+  "lights": []
+}
