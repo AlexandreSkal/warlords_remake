@@ -1,0 +1,23 @@
+APPROVED: The dwarf Citadel in the game. This armory was built by the same masons: take its grey-brown coursed granite, its domes of riveted iron plates, its dirt and its light. Do not copy its ring wall, its slate roof or its layout.
+PARTS:
+1. Main dome - ADAPT: same huge plain half ball over the whole top, dark; made of large hammered dark iron plates with flat riveted seams as in image 4, dull, rust streaks from the seams. No spike.
+2. Dark joint under the dome - KEEP.
+3. Rim - ADAPT: same ring at the top edge of the wall, broader: a hoop of riveted iron painted worn team BLUE all around, so that the owner is seen from every side.
+4. Four balls of the upper turrets - ADAPT: same half balls and places, plated like 1, a thin pale stone ring under each.
+5. Four upper turrets - ADAPT: same shafts half sunk in wall and dome over the middle of each side, same pointed lower end; warm brown rough clay render, chipped.
+6. Turret windows - ADAPT: same two almonds on each turret; frame of aged copper, dull orange-brown, still the warmest spots of the wall; deep black slot.
+7. Main wall - ADAPT: same round shape, much wider at the bottom, warm ochre-brown rammed clay in irregular wavy layers, rain streaks, a few patches where the granite behind shows.
+8. Rows of windows - ADAPT: same four almonds on each side of the building, right above the door on the front; frames as 6.
+9. Four balls of the corner pillars - ADAPT: as 4 but larger, at half the height of the building.
+10. Four corner pillars - ADAPT: same thick round pillars, wider at the foot, leaning in against the wall; the upper third in brown clay as 7.
+11. Pillar window - ADAPT: one almond near the top of each pillar, facing outwards, frame as 6.
+12. Pillar seam - ADAPT: at the same height the clay ends on a course of pale stone; below it the pillar is a little thicker and built of rough coursed grey-brown granite.
+13. Skirt - ADAPT: same sloping foot, 2.2 m high, of large blocks of the same granite, damp and mossy near the ground.
+14. Half buttresses - ADAPT: same rounded half cones in the middle of the two sides and of the back, of the same granite.
+15. Door frame - ADAPT: same outline and about 14 thick blocks, larger and with chamfered edges, painted worn team BLUE, bare stone at the chipped edges.
+16. Door - ADAPT: same tall closed double door of very dark upright planks, with two dark iron straps.
+17. Two skulls - REPLACE: by two heavy forged iron knockers side by side at the same place, each a plain ring hanging from a small worn iron anvil. No skulls.
+18. Ramp - ADAPT: same broad pale ramp, as four low wide pale stone steps with hollowed, worn middles.
+19. Two weapon racks - ADAPT: same places and direction; thicker dark oak rails with iron corners, a row of upright spears and bearded axes with big heads that read from high above.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, built by the dwarves of our game. Its two materials follow the two tones of the original: grey-brown granite below, warm brown clay above. Add nothing that is not in the list: NO banner, NO chimney, NO battlement, NO slate.

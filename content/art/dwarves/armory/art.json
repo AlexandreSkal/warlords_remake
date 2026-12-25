@@ -6,5 +6,144 @@
   "name": "Armory",
   "kind": "building",
   "unitId": "baar",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:01:12.235Z",
+          "author": "claude",
+          "note": "The WBC2 armory itself in real materials: layered ochre clay, bare iron dome, eight iron balls, copper almond windows, blue door blocks, two skulls, pale ramp, two spear racks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2904448,
+              "sha256": "52d6e67a7d42c81a338b08a534b86975c3401307700ac0ca909c37f618a7b8bb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3750888,
+              "sha256": "3c28e9bb340077cefbafc6a0b41e868627bb850b5e678fa46a055cb72505cb30"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/solid/armory.py)",
+            "references": [
+              "WBC2 Dwarf Armory sprite (BAAR), enlarged",
+              "scale guide, art/concepts/dwarves/armory/scale",
+              "tower-dwarf character v001 (materials)",
+              "citadel character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/armory/option-prompt.txt + option-a.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 19 parts are there, nothing added. Faults: the corner pillars spread outwards less than in WBC2, to stay inside the 6 x 6 cells; the worn steps of the ramp and the panel joints of the skirt are faint; the clay is a little darker than the original. The back is a guess. Rendered from a Blender solid, not drawn: the image tools had no quota."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Barro e Caveiras"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:01:12.480Z",
+          "author": "claude",
+          "note": "Same building by the masons of the Citadel and the Tower: grey-brown granite below, layered clay above, riveted iron plates, blue iron hoop under the dome, anvil knockers instead of skulls, spears and axes in the racks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2967162,
+              "sha256": "22fb1a867657e8bcf7aa06c21fa81331823f6b5ed646d1ef04732891275ff8d8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3792198,
+              "sha256": "77ac5f27cff049b64de5f3e740f7ad4c48b1c5b007baf7cd888f0f1a4d627b5f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/solid/armory.py)",
+            "references": [
+              "WBC2 Dwarf Armory sprite (BAAR), enlarged",
+              "scale guide, art/concepts/dwarves/armory/scale",
+              "tower-dwarf character v001 (materials)",
+              "citadel character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/armory/option-prompt.txt + option-b.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. Changed on purpose: two materials, plated domes, blue hoop in place of the pale rim, anvil knockers, axes. Differences from the prompt: the worn steps read as a slab from above, and no granite shows through the clay. Rendered from a Blender solid, not drawn."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Granito e Barro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T14:01:12.684Z",
+          "author": "claude",
+          "note": "The same outline designed today: ribbed war helmet dome over an open smoke slit, long courses of split brown stone, eight-sided turrets and pillars, riveted blue portal, barred door with two helmets, racks with axes, spears and shields, four blue banners",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2878567,
+              "sha256": "215b2b824b04c9b1ce776ee108c958425e9eeea5f2c60d91b4fd62671ae0dc58"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3827067,
+              "sha256": "efdc3583753640ddfb8ce2a5ea21c92c2bc57ca3a6eb9d7f3408ab6a4528468a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/armory/solid/armory.py)",
+            "references": [
+              "WBC2 Dwarf Armory sprite (BAAR), enlarged",
+              "scale guide, art/concepts/dwarves/armory/scale",
+              "tower-dwarf character v001 (materials)",
+              "citadel character v005 in-game"
+            ],
+            "prompt": "art/concepts/dwarves/armory/option-prompt.txt + option-c.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. New: ribs and smoke slit, stone courses, corbels, iron straps, stepped buttresses, portal of plates, shields, four banners with the black anvil. Rendered from a Blender solid, not drawn."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Elmo de Guerra"
+    }
+  }
 }
