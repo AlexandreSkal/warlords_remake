@@ -1280,6 +1280,166 @@
         }
       ],
       "title": "Nível 3: modelo detalhado"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:15:36.323Z",
+          "author": "claude",
+          "note": "14,980 triangles, two materials, one 4096 px picture set. The colour of the owner (shoes of the frames, rims of the three carts) is a material of its own. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6233224,
+              "sha256": "f5397e569730bcba0260614b1dc4e1e681b69f901bb08003b326c2bcf11fb47c"
+            },
+            {
+              "name": "level-3-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2093241,
+              "sha256": "4b3ae4519394ea18510f9a6e6790c4958297b72ccfa54cb18e49d3c1af2061e5"
+            },
+            {
+              "name": "level-3-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1479022,
+              "sha256": "6e8f068889db303dcbf30b8f29d97b72f1cc11f2a2ace5c657550dc0d0cb4138"
+            },
+            {
+              "name": "level-3-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3855110,
+              "sha256": "ce8941d381301b9cd6ba2a73fea0dea8adec92eb800c54c5d0984dc5a8f51fc2"
+            },
+            {
+              "name": "gold-mine-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11323460,
+              "sha256": "6cd65513a762497a093369f3ce9233dc77c5a820c3f8936b54d88377ed766298"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-3@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: modelo leve"
+    },
+    "model/level-3-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:15:36.820Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 13,283 triangles, same picture set, stone feet in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6406665,
+              "sha256": "440958626b56e102dfee1b85780d955786005278844a48ed19ec5b9a110c2227"
+            },
+            {
+              "name": "level-3-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1081366,
+              "sha256": "c1eced9659d2a9a0cd8ad8675910a3ee1a7cd0f3d54a43be5c1d29cb46db9916"
+            },
+            {
+              "name": "level-3-stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3070349,
+              "sha256": "2dbda2e31051f0f6ad76b01d2bfafb66e4700063d3dd503525806d37a829be27"
+            },
+            {
+              "name": "gold-mine-level-3-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11170024,
+              "sha256": "5b34e1c15e1ae1bf2e702a2a6d6dbcb8e788b195704eec9b93398486da347fef"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-3-stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: ruína"
+    },
+    "model/level-3-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T20:15:37.225Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 12,114 triangles, same picture set, standing pieces exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6320774,
+              "sha256": "7d8d5105f12149c83efea1c05033bc3856ee9aba325ca561a65815daa2364f1c"
+            },
+            {
+              "name": "level-3-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268529,
+              "sha256": "3a980759867cd9c9fe86ec5fcaf6495475982f2956aa926a967d693fa609ad34"
+            },
+            {
+              "name": "level-3-stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3423545,
+              "sha256": "5469bf08c25b5099303f36f264a2d7470a8eb3f6bc4252de0ecf595dfde3a33e"
+            },
+            {
+              "name": "gold-mine-level-3-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11027260,
+              "sha256": "a8710c14b25bb38083c7c081dede2e4d4eafca41273945439570483b712b0d34"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-3-stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 3: meio restaurada"
     }
   },
   "steps": {

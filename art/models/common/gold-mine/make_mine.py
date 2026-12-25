@@ -220,6 +220,13 @@ for key, (a, b) in span.items():
         row = [tuple(uv[i]) for i in p.loop_indices]
         rows.append(list(reversed(row)) if u.flip[n - a] else row)
     places[key] = rows
+if LEVEL == 3:  # the ring between rope and bucket is left out: the rope itself reaches the bail
+    for u, co in placed[3]:
+        if u.key[0] == "line":
+            end = min(v.z for v in co)
+            for points in (u.verts, co):
+                for v in points:
+                    v.z -= .09 * (v.z < end + .02)
 
 
 
