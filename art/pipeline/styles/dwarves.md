@@ -40,7 +40,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Titan (Dwarf) | winged helm, warhammer emblem, giant king | living stone king, molten seams, anvil-headed hammer |
 | Griffon | pale plumage, eagle head, lion body | heavier mountain griffon, thick neck ruff, brass leg rings |
 | Ballista | four-wheeled wooden bolt thrower | iron-bound low carriage, stepped side plates |
-| Battering Ram | roofless log ram on wheels, beast head | ram with an anvil-shaped iron head under a plank roof |
+| Battering Ram | horned beast head, bark log in two rope slings, ridge pole on three A frames, round half-and-half shields, row of spikes, six solid wheels; no roof, no crew | same machine in dark oak and riveted iron, head of reddish metal, blue on the log band, shields and spikes (T320, waits for the owner's choice) |
 
 ## Prompt skeleton
 

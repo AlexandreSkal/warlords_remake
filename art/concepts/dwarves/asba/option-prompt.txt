@@ -1,0 +1,22 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy them from where the tool stores them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same machine. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the BATTERING RAM OF THE DWARVES, a six-wheeled wooden siege machine with a log that hangs and swings against walls and gates, of a dark, realistic, grown-up fantasy real-time strategy game. It has no crew.
+
+REFERENCES
+Image 1 (original.png): the original machine of the old game, enlarged, seen from its front right corner. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. The tan halves of its round discs, the tan bands of its spikes and the tan band at the rear of the log are the team colour: BLUE here. The straw-coloured ropes are plain rope, NOT team colour.
+Image 2 (original-game.png): the same original seen in the game from six sides. Also the design to follow. Bright green is the team colour: BLUE here. Ignore the grey shadows.
+Image 3 (guide-sheet.png): the same machine as plain blocks: front at eye level, front corner from the game camera, rear corner from the game camera. Exact proportions, position of every part, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 4 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism and light.
+@CITADEL@
+
+SCALE: a dwarf is 1.40 m. The machine is 4.4 m long with its head and horns (the chassis is 3.0 m), 1.95 m wide and 1.8 m high at the ridge pole; a wheel is 0.68 m high. It points to the end with the beast head.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+@OPTION@
+
+FOR ALL: count the parts: SIX wheels (one pair behind, a wide gap, two pairs close together in front), THREE A frames, SIX discs, TWO slings, SIX spikes. The log hangs free: it touches neither the frames nor the beams. No roof over the machine. realistic materials like a photograph of a real old siege engine, used for years: mud on the wheels, scuffs, dents, rust, dark grease at the axles, rope fibres, bark worn where the ropes hold it. The wear follows use, no crackle pattern over everything. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. The wheels are never spoked wagon wheels. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no skulls, no letters, no runes, no text, no glowing magic.
+
+sheet.png: three views of the same machine side by side, same scale, laid out as in image 3, not touching, everything in frame with margin including horns and claws, plain pure white background, no ground, no shadow on the ground, no people, no loose props, flat even light, no text: (1) strict front at eye level, (2) front corner from the game camera, pitched 38 degrees down, (3) rear corner from the same game camera.
+in-game.png: a battle of the game seen by the camera of image 4, same framing: the battering ram stands at the same place, turned the same way, with the same size on the screen as there, whole, and does not fill the screen. Open grass with trodden mud and wheel tracks, overcast daylight. Six Dwarf Infantry as in image 5, exactly as SMALL as the dwarves of image 4 and at about the same places, escort it with free grass between them and the machine; at the lower left edge a few skeleton warriors approach. No building, no interface, no text, no health bars.

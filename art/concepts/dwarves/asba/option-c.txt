@@ -1,0 +1,23 @@
+CITADEL: Image 6 (citadel.png): approved dwarf Citadel: the riveted dark iron, the weathered oak and the dirt of this race. Take the materials and palette from images 5 and 6, never shapes.
+PARTS:
+1. Ridge pole - KEEP the place, length and height; ADAPT: a squared dark oak beam with chamfered edges and an iron strap along its top.
+2. Claws of the pole - KEEP one at BOTH ends; ADAPT: one forged iron cap with three prongs that work as hooks for tow ropes.
+3. Three frames - KEEP three A frames at the same places; ADAPT: each post in a riveted iron shoe on the side beam, the two posts joined by one forged iron yoke that carries the ridge beam.
+4. Bolts - ADAPT: one massive round pin through each yoke and each shoe.
+5. Six round discs - KEEP number, places, iron rim, REAR half bone-white and FRONT half blue; ADAPT: domed round dwarf shields a third larger, a clean zigzag edge between the halves, iron boss.
+6. Two slings - KEEP two at the same places and the rope round the log; ADAPT: the short rope between pole and log becomes a pair of flat forged iron links that swing on a pin under the ridge beam, holding an iron saddle; thick hemp rope is wound three times round log and saddle.
+7. Log - KEEP one thick hanging trunk with rough bark, longer than the chassis; ADAPT: the front third is stripped of bark and bound with three broad iron hoops, each one riveted.
+8. Rear band of the log - KEEP, blue, between two iron rings; ADAPT: worn blue cloth wound round the log, twice as wide.
+9. Rear end of the log - ADAPT: bare cut wood in an iron ring with one large iron eye for the pull rope.
+10. Beast head - KEEP a horned beast with thick brow and long heavy snout pointing down and forward, red-brown metal, same place and width; ADAPT: a grim ram-goat of thick forged bronze plates over an iron core, clear planes, visible joints and rivets, a blunt solid brow and snout that really could break a wall. No glow.
+11. Two great horns - KEEP the outward, forward and inward-hooked sweep; ADAPT: heavier, square in section at the root with broad steps, iron-tipped.
+12. Two thin horns - KEEP two, curved up and BACKWARDS; ADAPT: flat forged blades.
+13. Side beams - KEEP: two long square oak beams on top of the wheels, open frame between them; ADAPT: a long iron plate along the outer side of each.
+14. Iron blocks - KEEP the six places; ADAPT: chamfered dark iron castings that also carry the axles.
+15. Cross beams - KEEP: broad oak beams with large gaps.
+16. Six spikes - KEEP six on the front beam pointing straight forward, three on each side, BLUE band at each root; ADAPT: long square forged points, the outer ones a little longer, so that the row forms a shallow V.
+17. Six wheels - KEEP six solid discs: one pair at the rear, a wide gap, two pairs close together at the front; ADAPT: the iron rims have shallow broad cross ribs that grip the mud.
+18. Wheel faces - KEEP: thick oak planks with two joints and a circle of studs, no spokes; ADAPT: two flat iron bars across the planks.
+19. Hubs - ADAPT: domed iron hub cap with a cross pin.
+OPTION:
+THIS OPTION is "Modern": what this very machine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, cleaner construction in which one sees how the ram swings. Dark brown weathered oak, dark iron #4A4C50, rubbed edges #8C8F94, one red-brown bronze head. No crew, no roof, no flag, no emblem, no gunpowder, no engine, no pipes.
