@@ -25,7 +25,7 @@ OUT, LEVEL, PART, SIZE = Path(args[0]), int(args[1]), args[2], int(args[3]) if l
 NAME = "citadel-high" if LEVEL == 1 else f"citadel-level-{LEVEL}-high"
 OUT.mkdir(parents=True, exist_ok=True)
 PARTS = ("walls", "domes", "small")
-WALLS = {"body": (4, 4), "wing": (4, 3), "tower": (5, 4), "wall": None, "inside": None}  # one row and one column of so many
+WALLS = {"body": (6, 8), "wing": (8, 6), "tower": (8, 8), "wall": None, "inside": None}  # one row and one column of so many, but all of them at windows
 if PART == "join":
     for part in PARTS:
         with bpy.data.libraries.load(str(OUT / f"{LEVEL}-{part}.blend")) as (_, to):
@@ -50,9 +50,19 @@ def thin(o, dj, di):
     """The same grid with fewer rows and columns; every value of a point goes along."""
     me, n = o.data, o["seg"] + 1
     rows = len(me.vertices) // n
-    js = sorted({*range(0, rows, dj), rows - 1})
-    pick = (np.array(js)[:, None] * n + np.arange(0, n, di)[None]).ravel()
-    w = len(range(0, n, di))
+    hole = np.zeros(len(me.vertices), np.float32)
+    if "crease" in me.attributes:
+        me.attributes["crease"].data.foreach_get("value", hole)
+    hole = hole.reshape(rows, n) > .5
+
+    def some(count, step, at):
+        at = np.flatnonzero(at)
+        return sorted({*range(0, count, step), count - 1, *at, *(at - 1).clip(0), *(at + 1).clip(0, count - 1)})
+    cols = some(n, di, hole.sum(0) > rows * .04)
+    js = some(rows, dj, hole.sum(1) > n * .012)
+    pick = (np.array(js)[:, None] * n + np.array(cols)[None]).ravel()
+    w = len(cols)
+    print("thin", o.name, rows, "x", n, "->", len(js), "x", w, flush=True)
     new = bpy.data.meshes.new(o.name)
     co = np.empty(len(me.vertices) * 3, np.float32)
     me.vertices.foreach_get("co", co)

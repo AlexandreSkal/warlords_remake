@@ -21,3 +21,23 @@ python3 verify.py <light> <level>
 ```
 
 - The solid and its pieces are kept in `~/.cache/warlords-citadel-solid/`, by the content of the scripts; it can be deleted.
+- One light model per level, each with its own picture set (4096 px) and two materials: `citadel`, and `team` for the
+  blue roof ring and the banners, which the game dyes. Objects: `wall`, `props` (iron rings, banners, path posts); the
+  stages also `works`, `crane`, `stock`. The vertex colour `Tone` is the shade of corners.
+
+| Light model | Triangles (limit 15,000) |
+|---|---|
+| Level 1 | 7,781 |
+| Foundation | 6,841 |
+| Half built | 12,835 |
+| Level 2 | 10,721 |
+| Level 3 | 12,186 |
+| Level 4 | 12,302 |
+| Level 5 | 12,450 |
+
+- What a level keeps from the one below lies within 12 mm of where it was; most of it within 1 mm. New by the approved
+  concepts: at level 3 the wings, the gate tower and the doorways, whose bridges start higher; at level 4 the wings.
+- The high detail model is the solid of the approved sides with its materials baked, not a Tripo model: Tripo's file
+  server refuses the download on this PC (403). Its walls leave out rows and columns except at windows, and are baked
+  from all their points: thinned before the bake they lose the layers of the clay.
+- A bake of one level needs about 3 GB and 4 to 8 minutes. Temporary files go to the cache folder: `/tmp` is memory here.

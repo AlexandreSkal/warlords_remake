@@ -1007,38 +1007,38 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T20:57:00.070Z",
+          "created": "2026-12-25T21:32:09.656Z",
           "author": "claude",
-          "note": "The solid that the approved sides were rendered from, with its materials baked: 336.796 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 510.686 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Its narrow slits are a little ragged up close; the light model draws them clean",
           "basedOn": null,
           "files": [
             {
               "name": "high-1-beside-approved.png",
               "kind": "image",
               "store": "content",
-              "size": 1954045,
-              "sha256": "7967df142d16a9f08010feda45feb4566c3a35cd7fb3d1401ab6f65a6487efe8"
+              "size": 1956678,
+              "sha256": "a3929a6bd557a74bdc3f6011b9ad713485d2395feb00e6b08d2b49160ffbbea3"
             },
             {
               "name": "high-1-game-angle.png",
               "kind": "image",
               "store": "content",
-              "size": 1474764,
-              "sha256": "d1871cb05ded0b232a69dac761e7593c83a308bfc73117f6c249faa606188018"
+              "size": 1476088,
+              "sha256": "2b0cdbef9f6aa32911a48acb6b9ccb0104d8818ab0ecfde8b37d5951a00a0fb8"
             },
             {
               "name": "high-1-close-ups.png",
               "kind": "image",
               "store": "content",
-              "size": 5486587,
-              "sha256": "8b11fa2304a8547c3e9bdb876c39071f93e7a9f0dbd002fc8fccdac27ba7f687"
+              "size": 5540890,
+              "sha256": "3f17bb4505582d6035c86e35d072df9e4bfcd22e994f0c59d7e4cc4f3485a427"
             },
             {
               "name": "citadel-high.glb",
               "kind": "model",
               "store": "media",
-              "size": 33374220,
-              "sha256": "d79bdd22da614bdadb187369309aeb7e8fbf3bf35def5d4286a62846828feffd"
+              "size": 39245056,
+              "sha256": "51ef7d04299634885f64b1320b751365f67150e6674ab6b7b6a53e43dbf9b43c"
             }
           ],
           "tool": {
@@ -1065,7 +1065,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T20:57:00.448Z",
+          "created": "2026-12-25T21:32:13.201Z",
           "author": "claude",
           "note": "7,781 triangles, two materials (citadel, and team for the roof ring and the banners), one picture set of 4096 px shared with the stages; iron rings, banners and path posts are an object of their own",
           "basedOn": null,
@@ -1131,7 +1131,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T20:57:00.812Z",
+          "created": "2026-12-25T21:32:14.179Z",
           "author": "claude",
           "note": "6,841 triangles with crane and stock: walls of the light model cut at about 1.1 to 1.7 m, same surface and same picture; objects wall, props, works, crane, stock",
           "basedOn": null,
@@ -1190,7 +1190,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-25T20:57:01.129Z",
+          "created": "2026-12-25T21:32:15.068Z",
           "author": "claude",
           "note": "12,835 triangles with scaffolding, crane and stock: walls of the light model cut at about 3.7 to 5.6 m, same surface and same picture; objects wall, props, works, crane, stock",
           "basedOn": null,
