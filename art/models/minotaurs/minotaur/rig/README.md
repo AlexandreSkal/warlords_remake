@@ -31,5 +31,4 @@ blender -b --python-exit-code 1 -P verify.py -- <out dir>
 - Below the belt the coat follows the thighs, each front half its own leg.
 - `poses.py`: start the clips of step 8 from `make()`. `chain` gives the direction
   of the first link and of the ball. `grip.json` has the line of the grip.
-- Not in Unreal yet (step 9). Check there that the extra bones import and that the
-  far versions keep the chain.
+- In Unreal since T414 (`unreal/units/minotaur.json`): the chain and the ball move there with their clips.

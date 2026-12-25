@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-25T20:10:55Z",
+  "audited": "2026-12-25T22:52:58Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -242,6 +242,33 @@
         {
           "clip": "Run",
           "speed": 520
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Minotaur/BP_MinotaurUnit",
+      "name": "BP_MinotaurUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 30,
+      "topBone": "root",
+      "triangles": 5996,
+      "vertices": 5302,
+      "farVertices": 464,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 444,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 121
+        },
+        {
+          "clip": "Run",
+          "speed": 428
         }
       ],
       "movingClips": []
