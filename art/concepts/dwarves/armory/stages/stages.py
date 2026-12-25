@@ -458,4 +458,5 @@ def main():
             shot(view, 0 if flat else 30, turn, (0, 0, 5.95 if flat else {1: 0.75, 2: 3.0}[STAGE]), 60, (2048, 2048))
 
 
-main()
+if __name__ == "__main__":  # the clay Citadel borrows its carpentry (T392)
+    main()
