@@ -476,8 +476,8 @@
       "title": "Half restored"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -523,8 +523,8 @@
       "title": "Finished mine, high detail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -581,8 +581,8 @@
       "title": "Finished mine for the game"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -633,8 +633,8 @@
       "title": "Ruin"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -703,6 +703,16 @@
     },
     "construction": {
       "done": "2026-12-25T13:19:14.668Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T15:14:49.261Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T15:14:49.261Z",
       "by": "owner",
       "concept": "v001"
     }
