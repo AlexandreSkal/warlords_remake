@@ -141,6 +141,55 @@
         }
       ],
       "title": "Fiel: Torre do Guincho"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T04:27:15.289Z",
+          "author": "claude",
+          "note": "Final concept from VC01: the hole of the platform is open, drums with eight holes, taller blue shoes with a V, wood and iron more worn",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2640025,
+              "sha256": "6eb2be6f75114bcf027ab22dfb828198faf4871ddf42c4a52e250b64979d195e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612071,
+              "sha256": "000c10c22d4d2461697938bbb1703a68ee1572b3b1c933cc62d1e1b32a3aea1e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/gold-mine/character-prompt.txt + character-fix.txt",
+            "references": [
+              "concept/option-c v001",
+              "scale guide, art/concepts/common/gold-mine/scale",
+              "WBC2 Gold Mine level 1 (BRG0), enlarged",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All parts of VC01 and of the WBC2 list are there. Mine and dwarves are both about 8% larger on the screen than in the guide, so their proportion is right; in the battle the front post hides most of the shaft."
+          },
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VC02"
+        }
+      ],
+      "title": "Balde e Calha"
     }
   },
   "steps": {

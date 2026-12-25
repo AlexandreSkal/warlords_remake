@@ -211,8 +211,8 @@
       "title": "Moderna: Bronze Forjado"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -271,6 +271,11 @@
       "done": "2026-12-25T03:46:41.351Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-25T04:27:44.966Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
