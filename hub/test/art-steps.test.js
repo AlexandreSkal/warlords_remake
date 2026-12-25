@@ -175,3 +175,31 @@ test('a building follows its own steps, without a body pose or a rig (T173)', as
     'views/stage-1: not made yet', 'views/stage-2: not made yet']);
   assert.deepEqual((await listArt(content)).map(entry => [entry.kind, entry.steps.total]), [['building', 8]]);
 });
+
+test('approving on a card marks the steps that approval completes (T371)', async t => {
+  const { content, add } = await setup(t);
+  await writeFile(join(content, 'art/building-standard.json'),
+    await readFile(new URL('../../content/art/building-standard.json', import.meta.url), 'utf8'));
+  await updateArt(content, { ...unit, kind: 'building' });
+  const approve = async (key, version = 'v001') => {
+    const answer = {};
+    await artRoute({ method: 'POST' }, {}, '/api/art/dwarves/dwarf-infantry/' + key + '/approve', new URLSearchParams(), {
+      content, media: content, body: async () => ({ version }), json: (_, status, data) => Object.assign(answer, { status, data }) });
+    assert.equal(answer.status, 200, answer.data.error);
+    return Object.keys(answer.data.steps ?? {});
+  };
+  await add('concept/option-a');
+  assert.deepEqual(await approve('concept/option-a'), ['options']);
+  await add('concept/character');
+  assert.deepEqual(await approve('concept/character'), ['options', 'concept']);
+  await new Promise(done => setTimeout(done, 5));
+  for (const key of ['views/body', 'concept/stage-1', 'concept/stage-2', 'views/stage-1', 'views/stage-2', 'model/body', 'model/light', 'model/stage-1',
+    'model/stage-2', 'animation/construction', 'model/assembled']) await add(key);
+  assert.equal((await approve('concept/stage-1')).length, 2, 'the sides were not approved');
+  assert.equal((await approve('views/body')).length, 3, 'the other stages were not approved');
+  for (const key of ['concept/stage-2', 'views/stage-1', 'views/stage-2', 'model/body', 'model/stage-1', 'model/stage-2', 'animation/construction', 'model/assembled']) await approve(key);
+  await add('animation/construction');
+  assert.equal((await approve('model/light')).length, 6, 'a newer animation still waits for the owner');
+  const steps = await approve('animation/construction', 'v002');
+  assert.deepEqual(steps.slice(-2), ['animation', 'game']);
+});

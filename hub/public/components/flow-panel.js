@@ -2,7 +2,7 @@
 // the pictures, one button to go on and one to ask for something else (T176).
 import { button, el, empty } from '../dom.js';
 import { idName, versionMedia } from '../art-data.js';
-import { isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { finishButton, isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 
 // The voice stands apart at the end: it can be made at any time (T267).
 export function stageTrack(stages, voice) {
@@ -11,7 +11,7 @@ export function stageTrack(stages, voice) {
   ...(voice ? [el('li', { class: 'flow-side flow-' + ({ review: 'now', retake: 'now' }[voice.state] ?? voice.state) }, 'Voice')] : [])]);
 }
 
-function decision(art, { action, stages }, done) {
+function decision(art, { action, stages }, done, reload) {
   const base = { race: art.race, unit: art.unit, stage: action.stage };
   const versionOf = (key, id) => art.slots[key].versions.find(version => version.id === id);
   const parts = [];
@@ -29,7 +29,11 @@ function decision(art, { action, stages }, done) {
     const last = stages.findLast(stage => stage.state === 'done');
     if (last && action.label.startsWith('Approve')) parts.push(el('p', {}, 'Look at the result (' + last.name + ') below before you go on.'));
     parts.push(runButton(action.label, base, done));
-  } else parts.push(el('p', {}, 'Everything up to the animation is here. The Unreal steps come next, in a chat.'));
+  } else if (action.type === 'finish') {
+    parts.push(el('p', {}, 'It is in Unreal. Approve it to finish the art steps; that also approves the animation still in review.'),
+      versionMedia(art, action.key, versionOf(action.key, action.version), 'In the game ' + idName(art, action.key, action.version)),
+      finishButton(art, action, reload));
+  } else parts.push(el('p', {}, 'Finished: it is in the Unreal game and approved.'));
   if (action.redo) parts.push(redoForm(art, action.redo, done));
   return parts;
 }
@@ -45,7 +49,7 @@ const voicePart = (art, voice, done, listen) => el('div', { class: 'flow-voice',
   voice.state === 'todo' ? voiceButton(art, done) : button('Listen to the voice', listen, { class: 'quiet' }));
 
 // The versions a decision shows. This page may have been opened before they came.
-const shownIn = ({ action }) => (action.type === 'pick' ? action.options : action.type === 'approve' ? [action] : []);
+const shownIn = ({ action }) => (action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []);
 const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));
 
 // `reload` brings the page up to date when a run ends or a new version came.
@@ -75,7 +79,7 @@ export function flowPanel(art, reload, listen) {
     body.replaceChildren(stageTrack(flow.stages, flow.voice), ...[
       run ? el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)) : null,
       run ? runDetails(run, runs.paired) : null,
-      ...(open ? [] : decision(art, flow, draw)),
+      ...(open ? [] : decision(art, flow, draw, reload)),
       flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
     ].filter(Boolean));
   }
