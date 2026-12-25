@@ -558,8 +558,8 @@
       "title": "Pick hammer"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -609,8 +609,8 @@
       ]
     },
     "model/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -661,8 +661,8 @@
       "title": "Pick hammer"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -757,6 +757,16 @@
     },
     "views": {
       "done": "2026-12-24T22:56:25.309Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T01:07:19.930Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T01:07:19.989Z",
       "by": "owner",
       "concept": "v001"
     }

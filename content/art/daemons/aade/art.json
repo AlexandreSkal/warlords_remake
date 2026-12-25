@@ -412,8 +412,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -459,8 +459,8 @@
       "title": "Body"
     },
     "concept/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -498,8 +498,8 @@
       "title": "Wing"
     },
     "concept/whip": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -537,8 +537,8 @@
       "title": "Whip"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -598,8 +598,8 @@
       "title": "Body, four sides"
     },
     "views/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -658,8 +658,8 @@
       "title": "Wing, four sides"
     },
     "views/whip": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -726,6 +726,16 @@
     },
     "concept": {
       "done": "2026-12-24T22:56:55.356Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-25T01:07:00.006Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T01:07:00.087Z",
       "by": "owner",
       "concept": "v001"
     }
