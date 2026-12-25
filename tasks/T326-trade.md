@@ -1,7 +1,7 @@
 ---
 id: T326
 title: Trade one resource for another
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T326-trade

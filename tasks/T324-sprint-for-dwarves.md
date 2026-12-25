@@ -12,9 +12,9 @@ validation: [unit, manual]
 critics: [critic-ui]
 max_attempts: 2
 attempts: 1
-needs_owner_approval: false
+needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the five new Sprint clips (`animation/sprint` v001) in the Hub
+owner_action: look at the five animation/sprint clips in the Hub and at the units running in a match
 ---
 
 ## Goal
