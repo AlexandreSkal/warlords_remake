@@ -1,0 +1,23 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (square) and in-game.png (landscape 16:9); copy them from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same bird. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the EAGLE, a giant bird of prey that scouts and fights for the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game. It has no rider and is always in the air.
+
+REFERENCES
+Image 1 (original.png): the original eagle of the old game, enlarged. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its reddish brown tail is the team colour: BLUE here.
+Image 2 (original-game.png): the same original seen in the game, enlarged: six pictures gliding, and in the last row its attack. Also the design to follow. Bright green is the team colour: BLUE here.
+Image 3 (guide-sheet.png): the same bird as plain shapes: front at eye level, front from the game camera, back from the game camera, one below the other. Exact proportions, place of every colour, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 4 (guide-game.png): plain shapes seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism and light.
+@STYLE@
+
+SCALE: span 2.6 m, a dwarf is 1.40 m. From beak to tail the bird is only a third of its span: long wings, slim body, small head.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: a real animal, photographed: true feather structure, overlapping rows, real anatomy, a few worn and broken feathers. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. Exactly two wings, one head, one tail, two feet. No rider, no saddle, no helmet, no cartoon, no glow, no magic, no runes, no letters, no text.
+
+sheet.png: three views of the same bird, wings spread in a glide, one below the other as in image 3, same scale, not touching, whole wings in frame with margin, plain pure white background, no shadow, no ground, no other things, flat even light, no text: (1) top: strict front at eye level, feet visible, (2) middle: from the front, game camera pitched 38 degrees down, its upper side seen, beak towards the viewer, (3) bottom: from behind, the same game camera, tail towards the viewer.
+in-game.png: a battle of the game seen by the camera of image 4, same framing: the eagle glides at the same place, turned the same way, as SMALL on the screen as there, with its shadow on the ground at the lower right as there. Open grass with trodden mud, overcast daylight. Six Dwarf Infantry as in image 5, as small as the dwarves of image 4 and at about the same places. At the lower left edge three skeleton warriors attack, and a second eagle of the same kind and size strikes at one of them as in the last row of image 2: body upright, wings high, tail down, feet stretched forward. No other birds, no building, no interface, no text, no health bars.

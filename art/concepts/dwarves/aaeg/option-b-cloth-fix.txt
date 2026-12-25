@@ -1,0 +1,5 @@
+Use your image generation tool to EDIT image 1 (crop.png), a part of a battle picture, and save the result in the current folder as new.png. Same size, same framing, same light: change ONLY the back of the gliding eagle and keep everything else exactly where it is.
+
+CHANGE: a short worn blue wool cloth (#2F5FA8, faded, frayed) lies flat on the eagle's back, no wider than the body. It is tied to the dark iron ring, which lies on the shoulders just behind the white head, and runs BACKWARDS from the ring, away from the head, between the wings to the root of the blue tail, at the upper right. Nothing blue lies on the neck, the head or the chest. Image 2 (sheet.png) shows the same bird: its bottom view shows the cloth, the ring and the thin brown leather strap from behind.
+
+Look at the result; if the cloth covers the neck or is missing, regenerate once. Do nothing else.
