@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "review",
+      "status": "retake",
       "requests": [
         {
           "id": "r001",
@@ -1429,6 +1429,13 @@
           "note": "Consegue melhorar mais os tijolos baseado no concept queria eles mais no estilo do concept. E veja as cores tbm dos detalhes tentar ser mais fiel as cores do concept",
           "from": "v004",
           "closedBy": "v005"
+        },
+        {
+          "id": "r004",
+          "created": "2026-12-25T02:40:11.264Z",
+          "note": "Acho que o rejunte e os tijolos esta em cores muito distoantes. Quero eles com cores mais proximas  e os tijolos um pouco mais cinzas.",
+          "from": "v005",
+          "closedBy": null
         }
       ],
       "versions": [
