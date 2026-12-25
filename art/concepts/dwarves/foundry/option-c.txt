@@ -1,0 +1,27 @@
+PARTS:
+1. Saw blade - ADAPT: same big round toothed blade at the same place, with four round holes near the middle and a bright ground edge.
+2. Saw frame, top - ADAPT: same two parallel beams with the blade in the slot; between them, before the blade, lies one thick log half sawn through: the saw makes the timber of the siege engines.
+3. Saw frame, legs - ADAPT: two strong A frames of dark oak with one iron-bound cross tie each.
+4. Bolts - ADAPT: large forged iron plates with bolts at every joint.
+5. Saw shaft - REPLACE: by a heavy iron shaft in a riveted bearing on the rock, turning the blade.
+6. Rock - ADAPT: same crag with the same high hump behind, split into a few tall leaning slabs of grey-brown mountain rock; clearly natural.
+7. Dome - ADAPT: same huge smooth dark iron dome and outline, cut into eight broad hammered shells with narrow overlapping seams, soot and rust.
+8. Cap of the dome - REPLACE: by a low round iron lid of the same size and outline, lifted a hand above the ring on short feet, so that a thin wisp of grey smoke and a faint dull orange light of the furnace come out all around under it.
+9. Ring of the dome - KEEP: broad flat hoop at the same place, painted worn team BLUE.
+10. Rivets - ADAPT: two rows of large dark rivets.
+11. Upper rim - ADAPT: same thick pale clay roll, held by eight short iron clamps.
+12. Furnace wall - ADAPT: same round drum of ochre-brown clay in wavy layers with rain streaks, leaning in a little to the top, with four low rounded clay ribs like buttresses.
+13. Foot rim - KEEP: thick pale clay roll on the ground.
+14. Axle drum - ADAPT: same thick iron pipe from the side of the dome to the wheel, with three raised collars.
+15. Wheel paddles - ADAPT: same wheel of 12 flat separate oak paddles without outer rim, each held in a forged iron fork.
+16. Wheel hub - ADAPT: same heavy rusty collar with an open round hole.
+17. Wheel hoop - ADAPT: same ring standing before the paddles, thicker, tied to the hub by four spokes: the hand wheel of the machine.
+18. Table - ADAPT: same long narrow platform with the slot, thick dark oak planks.
+19. Back beam - KEEP, in the same oak.
+20. Front beam - ADAPT: same beam, faced with one long iron strap and three large bolts.
+21. Table legs - ADAPT: same two very thick leaning legs and the post between them, with iron shoes.
+22. Foot of the rock - ADAPT: as 6.
+23. Barred arch - ADAPT: same place and size; the round arch is one heavy ring of seven rough pale stone blocks with an inner frame of iron painted worn team BLUE.
+24. Bars - ADAPT: same thick black iron lattice, as a gate that can be raised; deep behind it the faint dull orange light of the furnace.
+OPTION:
+THIS OPTION is "Modern": the same original as it would be designed today, a machine that could really work: the furnace turns the axle, the axle drives wheel and saw. The outline, the places and the sizes of all large parts stay as in images 1 and 2. Blue only on the ring of the dome and the inner frame of the arch. The orange light is weak, real fire deep inside, seen only under the lid and behind the bars. NO banner, NO emblem, NO tall chimney, NO door.
