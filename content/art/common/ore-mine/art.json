@@ -8,8 +8,8 @@
   "unitId": "brm0",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -143,6 +143,13 @@
         }
       ],
       "title": "Moderna: Caldeira e Lingotes"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T04:39:36.758Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
