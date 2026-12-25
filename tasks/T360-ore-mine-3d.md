@@ -1,7 +1,7 @@
 ---
 id: T360
 title: Ore Mine in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T360-ore-mine-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body, model/light, model/stage-1 and model/stage-2 (all VA01) of the Ore Mine in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ spot for the colour of the owner.
 - [x] `art/models/common/ore-mine/verify.py` passes: limits, one picture set, walls line up.
 - [x] Stages look like the approved concepts of the stages.
 - [x] Everything in the Hub as review.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them (2026-12-25, button of the next stage); then mark `tripo` and `light`.
 
 ## Implementer report
 

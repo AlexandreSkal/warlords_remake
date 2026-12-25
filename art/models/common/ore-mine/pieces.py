@@ -142,8 +142,9 @@ def outward(verts, faces):
 STONES = {}  # (material, number) -> (verts of radius 1, faces); made once
 
 
-def run(stage, neutral=True):
-    """Build one stage; returns its names (as character.py knows them) and its pieces, in metres."""
+def run(stage, neutral=True, same=False):
+    """Build one stage; returns its names (as character.py knows them) and its pieces, in metres. `same`: the loose
+    stones of the mine are those of the finished one in every stage, so that they can move from one to the next."""
     sys.argv = ["character.py", "--", "none", "/tmp", "1", "-", str(stage)]
     sys.modules.pop("stages", None)
     names = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
@@ -151,7 +152,7 @@ def run(stage, neutral=True):
     exec(compile(head, "character.py", "exec"), names)
     made, state = [], {"apart": False, "spec": None}
     real = {k: names[k] for k in ("link", "block", "lathe", "lump")}
-    pick = random.Random(stage)
+    pick, first = random.Random(stage), random.Random(3)
 
     def link(name, verts, faces, mat, *rest, **more):
         o = real["link"](name, verts, faces, mat, *rest, **more)
@@ -192,9 +193,11 @@ def run(stage, neutral=True):
         return verts, faces, {"closed": flat}
 
     def spec_lump(mat, at, r, flat=.8, points=16):
-        n = pick.randrange(SAMPLES[mat][0])
+        (n, a), (n3, a3) = [(d.randrange(SAMPLES[mat][0]), d.uniform(0, math.tau)) for d in (pick, first)]
+        if same and not state["apart"]:
+            n, a = n3, a3
         verts, faces = STONES[mat, n]
-        m = Matrix.Rotation(pick.uniform(0, math.tau), 3, "Z")
+        m = Matrix.Rotation(a, 3, "Z")
         return [Vector(at) + m @ (v * r) for v in verts], faces, {"sample": (mat, n)}
 
     if not STONES:
