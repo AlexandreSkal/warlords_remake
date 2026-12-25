@@ -1,7 +1,7 @@
 ---
 id: T343
 title: Final concept of the Ore Mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T343-ore-mine-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve or comment the final concept of the Ore Mine (VA02) in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ The owner picked option A, Fiel (VA01), in the Hub (2026-12-25): refine it into
       `--from concept/option-a@v001`.
 - [x] Every part of VA01 and of `wbc2-details.md` is there; size of the scale guide.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`; then mark step `concept`.
+- [x] Owner approves `concept/character`; then mark step `concept`.
 
 ## Implementer report
 

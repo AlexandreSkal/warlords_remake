@@ -6,6 +6,7 @@ Codex and Antigravity had no image quota, so the pictures are rendered, not draw
 numbers in brackets are the parts of wbc2-details.md. Metres, front -Y, ground at 0,
 sizes and cameras of scale/blockout.py. `game` has a transparent ground that only keeps
 the shadow; compose.py puts it on the drawn battlefield and joins the three views.
+../stages/site.py imports this file: the sides and the stages are made of the same pieces.
 """
 import math
 import random
@@ -15,11 +16,10 @@ from pathlib import Path
 import bpy
 from mathutils import Vector, noise
 
-VIEWS, OUT, *rest = sys.argv[sys.argv.index("--") + 1:]
-K = float(rest[0]) if rest else 1.0
 PRIMARY = Path.home() / "Projects/warlords"  # SourceArt is not in git
 TEX = PRIMARY / "unreal/WarlordsSpike/SourceArt/TestBuildings/ue/textures"
 POSTS, WINDOWS, SEG = 24, 8, 384
+PART = ""  # every object keeps the name of its part, for the stages
 random.seed(340)
 
 bpy.ops.object.select_all(action="SELECT")
@@ -230,6 +230,7 @@ def mesh(name, verts, faces, mat, smooth=True, **attributes):
         a = m.attributes.new(key, "FLOAT_VECTOR" if vector else "FLOAT", "POINT")
         a.data.foreach_set("vector" if vector else "value", [x for v in values for x in v] if vector else values)
     o = bpy.data.objects.new(name, m)
+    o["part"] = PART
     bpy.context.collection.objects.link(o)
     return o
 
@@ -381,16 +382,6 @@ def windows(z0, z1, radius, w):
         mesh("slot", hole, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], "black", False)
 
 
-wall("foot", -0.15, 2.2, 2.10, 2.08, 1.50)                                   # [13]
-band(1.50, 2.05, 2.17)                                                      # [12]
-crown(2.06, 3.25, 2.15, 2.42)                                               # [10, 11]
-wall("middle", 2.0, 6.4, 2.055, 1.91, 5.80)                                 # [8]
-windows(3.62, 4.82, lambda z: 2.055 - (z - 2.0) * 0.145 / 4.4, 0.48)        # [9]
-band(5.80, 6.30, 1.99)                                                      # [7]
-crown(6.31, 7.35, 1.95, 2.20)                                               # [5, 6]
-wall("upper", 6.2, 9.64, 1.878, 1.68, 9.60)                                 # [3]
-windows(7.70, 8.70, lambda z: 1.878 - (z - 6.2) * 0.198 / 3.44, 0.43)       # [4]
-revolve("joint", [(1.60, 9.58), (1.64, 9.58), (1.64, 9.70), (1.5, 9.70)], "black")  # [2]
 R, C = 1.71, 9.80                                                           # [1]
 LEFT = Vector((-0.50, -0.62, 0.60)).normalized()
 
@@ -400,61 +391,93 @@ def rust(v):
     return max(0.0, 1 - (d - LEFT).length / 0.62) + 0.28 * max(0.0, 1 - (v.z - 9.66) / 0.35)
 
 
-line = [(R - 0.10, 9.66), (R - 0.012, 9.66)] + [(R * math.cos(t), C + R * math.sin(t)) for t in
-        [math.asin(-0.13 / R) + (math.pi / 2 - math.asin(-0.13 / R)) * i / 90 for i in range(91)]]
-revolve("dome", line, "iron", 0.006, rust=rust)
-
-# light: overcast sky, a large soft sun from the upper left of the camera
-s = bpy.context.scene
-s.render.engine = "CYCLES"
-s.cycles.device = "CPU"
-s.cycles.samples, s.cycles.adaptive_threshold = max(24, int(56 * K)), 0.03
-s.cycles.use_denoising = True
-s.cycles.max_bounces = 5
-s.view_settings.view_transform = "Standard"
-s.render.film_transparent = True
-s.render.image_settings.file_format = "PNG"
-s.render.image_settings.color_mode = "RGBA"
-world = bpy.data.worlds.new("sky")
-s.world = world
-world.use_nodes = True
-wn, wl = world.node_tree.nodes, world.node_tree.links
-bg = next(n for n in wn if n.type == "BACKGROUND")
-coord, split, ramp = wn.new("ShaderNodeTexCoord"), wn.new("ShaderNodeSeparateXYZ"), wn.new("ShaderNodeValToRGB")
-wl.new(coord.outputs["Generated"], split.inputs[0])
-wl.new(split.outputs["Z"], ramp.inputs[0])
-wl.new(ramp.outputs[0], bg.inputs["Color"])
-ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (.30, .28, .25, 1), (.95, .98, 1.05, 1)
-sun = bpy.data.lights.new("sun", "SUN")
-sun.angle = math.radians(35)
-so = bpy.data.objects.new("sun", sun)
-bpy.context.collection.objects.link(so)
-cam = bpy.data.cameras.new("cam")
-co = bpy.data.objects.new("cam", cam)
-bpy.context.collection.objects.link(co)
-s.camera = co
+def finished():
+    """All 13 parts, always in this order: the pieces stay the same in every stage."""
+    global PART
+    PART = "foot"
+    wall("foot", -0.15, 2.2, 2.10, 2.08, 1.50)                                   # [13]
+    PART = "lower-band"
+    band(1.50, 2.05, 2.17)                                                      # [12]
+    PART = "lower-crown"
+    crown(2.06, 3.25, 2.15, 2.42)                                               # [10, 11]
+    PART = "middle"
+    wall("middle", 2.0, 6.4, 2.055, 1.91, 5.80)                                 # [8]
+    PART = "lower-windows"
+    windows(3.62, 4.82, lambda z: 2.055 - (z - 2.0) * 0.145 / 4.4, 0.48)        # [9]
+    PART = "upper-band"
+    band(5.80, 6.30, 1.99)                                                      # [7]
+    PART = "upper-crown"
+    crown(6.31, 7.35, 1.95, 2.20)                                               # [5, 6]
+    PART = "upper"
+    wall("upper", 6.2, 9.64, 1.878, 1.68, 9.60)                                 # [3]
+    PART = "upper-windows"
+    windows(7.70, 8.70, lambda z: 1.878 - (z - 6.2) * 0.198 / 3.44, 0.43)       # [4]
+    PART = "joint"
+    revolve("joint", [(1.60, 9.58), (1.64, 9.58), (1.64, 9.70), (1.5, 9.70)], "black")  # [2]
+    PART = "dome"
+    line = [(R - 0.10, 9.66), (R - 0.012, 9.66)] + [(R * math.cos(t), C + R * math.sin(t)) for t in
+            [math.asin(-0.13 / R) + (math.pi / 2 - math.asin(-0.13 / R)) * i / 90 for i in range(91)]]
+    revolve("dome", line, "iron", 0.006, rust=rust)
 
 
-def shot(name, pitch, back, target, dist, size):
-    p, side = math.radians(pitch), 1 if back else -1
-    co.location = Vector(target) + Vector((0, side * dist * math.cos(p), dist * math.sin(p)))
-    co.rotation_euler = (Vector(target) - co.location).to_track_quat("-Z", "Y").to_euler()
-    so.rotation_euler = (math.radians(48), 0, math.radians(28) + (math.pi if back else 0))
-    s.render.resolution_x, s.render.resolution_y = (int(x * K) for x in size)
-    s.render.filepath = f"{OUT}/{name}.png"
-    bpy.ops.render.render(write_still=True)
+def studio(samples):
+    """Overcast sky and a large soft sun from the upper left of the camera."""
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"
+    s.cycles.device = "CPU"
+    s.cycles.samples, s.cycles.adaptive_threshold = samples, 0.03
+    s.cycles.use_denoising = True
+    s.cycles.max_bounces = 5
+    s.view_settings.view_transform = "Standard"
+    s.render.film_transparent = True
+    s.render.image_settings.file_format = "PNG"
+    s.render.image_settings.color_mode = "RGBA"
+    world = bpy.data.worlds.new("sky")
+    s.world = world
+    world.use_nodes = True
+    wn, wl = world.node_tree.nodes, world.node_tree.links
+    bg = next(n for n in wn if n.type == "BACKGROUND")
+    coord, split, ramp = wn.new("ShaderNodeTexCoord"), wn.new("ShaderNodeSeparateXYZ"), wn.new("ShaderNodeValToRGB")
+    wl.new(coord.outputs["Generated"], split.inputs[0])
+    wl.new(split.outputs["Z"], ramp.inputs[0])
+    wl.new(ramp.outputs[0], bg.inputs["Color"])
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (.30, .28, .25, 1), (.95, .98, 1.05, 1)
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.angle = math.radians(35)
+    so = bpy.data.objects.new("sun", sun)
+    bpy.context.collection.objects.link(so)
+    cam = bpy.data.cameras.new("cam")
+    co = bpy.data.objects.new("cam", cam)
+    bpy.context.collection.objects.link(co)
+    s.camera = co
+    return s, bg, sun, so, cam, co
 
 
-for view in VIEWS.split(","):
-    if view == "game":
-        bpy.ops.mesh.primitive_plane_add(size=60)
-        ground = bpy.context.object
-        ground.is_shadow_catcher = True
-        bg.inputs["Strength"].default_value, sun.energy = 0.46, 1.35
-        cam.type, cam.angle = "PERSP", math.radians(54)
-        shot("game", 38, False, (0, 4.5, 0), 20.0 / math.tan(math.radians(27)), (1672, 941))
-        bpy.data.objects.remove(ground)
-    else:
-        bg.inputs["Strength"].default_value, sun.energy = 0.95, 2.3
-        cam.type, cam.ortho_scale = "ORTHO", 13.0
-        shot(view, 0 if view == "front" else 38, view == "back", (0, 0, 5.75), 60, (1024, 2048))
+if __name__ == "__main__":
+    VIEWS, OUT, *rest = sys.argv[sys.argv.index("--") + 1:]
+    K = float(rest[0]) if rest else 1.0
+    finished()
+    s, bg, sun, so, cam, co = studio(max(24, int(56 * K)))
+
+    def shot(name, pitch, back, target, dist, size):
+        p, side = math.radians(pitch), 1 if back else -1
+        co.location = Vector(target) + Vector((0, side * dist * math.cos(p), dist * math.sin(p)))
+        co.rotation_euler = (Vector(target) - co.location).to_track_quat("-Z", "Y").to_euler()
+        so.rotation_euler = (math.radians(48), 0, math.radians(28) + (math.pi if back else 0))
+        s.render.resolution_x, s.render.resolution_y = (int(x * K) for x in size)
+        s.render.filepath = f"{OUT}/{name}.png"
+        bpy.ops.render.render(write_still=True)
+
+    for view in VIEWS.split(","):
+        if view == "game":
+            bpy.ops.mesh.primitive_plane_add(size=60)
+            ground = bpy.context.object
+            ground.is_shadow_catcher = True
+            bg.inputs["Strength"].default_value, sun.energy = 0.46, 1.35
+            cam.type, cam.angle = "PERSP", math.radians(54)
+            shot("game", 38, False, (0, 4.5, 0), 20.0 / math.tan(math.radians(27)), (1672, 941))
+            bpy.data.objects.remove(ground)
+        else:
+            bg.inputs["Strength"].default_value, sun.energy = 0.95, 2.3
+            cam.type, cam.ortho_scale = "ORTHO", 13.0
+            shot(view, 0 if view == "front" else 38, view == "back", (0, 0, 5.75), 60, (1024, 2048))
