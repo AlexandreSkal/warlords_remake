@@ -37,6 +37,32 @@ python3 verify.py <out>
 - For the animation: `Piece.key` is the same piece in all stages; its points in two stages give the movement between them.
 - Faces that lie below the ground in the ruin are left out; seen without a ground, a few fallen tubes look cut.
 
+## Level 3 (T395)
+
+The same scripts with `level-3` at the end; they run `build_level.py` and `stages_level.py` in place of `character.py` alone.
+
+```
+blender -b --factory-startup -P make_mine.py -- <out> level-3          (also with shape, keep or pieces)
+for p in pyramid works front; do blender -b --factory-startup -P make_high.py -- <high> $p level-3; done     (one at a time: up to 4 GB each)
+blender -b --factory-startup -P make_high.py -- <high> join level-3
+python3 verify.py <out> level-3
+draw_level.sh <out> <high> <pictures> <dwarf Idle.glb>
+```
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 14,194 |
+| Stage 1, ruin | 14,907 |
+| Stage 2, half restored | 11,119 |
+| High detail, source only | 436,502 |
+
+- Three carts, two hoods and a second crucible: round things have fewer sides than at level 1 (`around`), a stone of ore
+  10 points in place of 12, and the ruin leaves out its smallest crumbs. The rivets of the hoods have no light piece.
+- The hoods keep rows of points between foot and mouth, so that the ruin can beat them in.
+- The flames are not in any model: they are an effect of the game, over the chimney, in both hoods and on both tubs (places
+  and sizes in `look.py`, `fire`). The embers in the chimney and the metal in the tubs glow in the model.
+- The core of rubble is baked from its light twin, cut fine (`draped`): the steps of level 3 fold the detailed one.
+
 ## The mine coming back (T365)
 
 One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty

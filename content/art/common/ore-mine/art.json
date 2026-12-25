@@ -1237,6 +1237,70 @@
         }
       ],
       "title": "Nível 3: modelo detalhado"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T18:37:09.117Z",
+          "author": "claude",
+          "note": "14,194 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rims of the three carts) is a material of its own; the embers in the chimney and the metal in both tubs glow. The flames in the battle picture are those of the concept, an effect of the game and no part of the model. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2834060,
+              "sha256": "e4e1af84e51767e65ebcebaf8f27e7273e08c15fcf329bf803f09d087b85910f"
+            },
+            {
+              "name": "level-3-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7398067,
+              "sha256": "c356888e8de759b7d87621859673498ae13d7fa8dbde2cf3f609302ffab83bbc"
+            },
+            {
+              "name": "level-3-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702432,
+              "sha256": "ed5b52203711d3969344cb3ab1555785195c1f83f0556bd0042a82df126e2a9d"
+            },
+            {
+              "name": "level-3-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4420047,
+              "sha256": "18f400f8f77abde3e88659c17bb8afd43bb6bafd63013d94b012640d2daabd6d"
+            },
+            {
+              "name": "ore-mine-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13573984,
+              "sha256": "85d1fa8f2dce343cbe1d1da220d2fbefb9684f8f4f715d914800afd144457ea2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: modelo leve"
     }
   },
   "steps": {
