@@ -11,6 +11,7 @@ namespace
 {
 	constexpr int32 ProgressSlot = 0;      // custom primitive data read by M_BuildingSite
 	constexpr int32 BannerSlot = 1;        // and the two after it: the colour of the banners
+	constexpr int32 FireSlot = 4;          // 1: what glows in it burns
 	constexpr float SmokeFrom = 0.93f;     // the forge is lit near the end of the work
 	constexpr float LampReach = 550.f;     // cm
 }
@@ -30,6 +31,12 @@ ARTSBuilding::ARTSBuilding()
 void ARTSBuilding::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
+	HangLamps();
+	Show();
+}
+
+void ARTSBuilding::HangLamps()
+{
 	Smoke->SetStaticMesh(SmokePuffs);
 	for (UPointLightComponent* Lamp : Lamps)
 	{
@@ -53,6 +60,23 @@ void ARTSBuilding::OnConstruction(const FTransform& Transform)
 		Lamp->RegisterComponent();
 		Lamps.Add(Lamp);
 	}
+}
+
+void ARTSBuilding::Wear(const ARTSBuilding& Other)
+{
+	Finished = Other.Finished;
+	Site = Other.Site;
+	SmokePuffs = Other.SmokePuffs;
+	Lights = Other.Lights;
+	BuildSeconds = Other.BuildSeconds;
+	Ruin = Other.Ruin;
+	HangLamps();
+	Show();
+}
+
+void ARTSBuilding::SetFire(bool bBurns)
+{
+	bFire = bBurns;
 	Show();
 }
 
@@ -99,6 +123,7 @@ void ARTSBuilding::Show()
 	}
 	Body->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
 	Body->SetCustomPrimitiveDataVector3(BannerSlot, FVector(Banners.R, Banners.G, Banners.B));
+	Body->SetCustomPrimitiveDataFloat(FireSlot, bFire ? 1.f : 0.f);
 	Smoke->SetVisibility(Progress >= SmokeFrom);
 	const float Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.f;
 	for (int32 Index = 0; Index < Lamps.Num() && Index < Lights.Num(); ++Index)
@@ -108,7 +133,7 @@ void ARTSBuilding::Show()
 			// Fire is never still: two uneven waves, each lamp on its own beat.
 			const float Beat = Time * 7.f + Index * 2.4f;
 			const float Flicker = 1.f + 0.10f * FMath::Sin(Beat) + 0.07f * FMath::Sin(Beat * 2.3f + 1.f);
-			Lamps[Index]->SetVisibility(Progress >= Lights[Index].LitFrom);
+			Lamps[Index]->SetVisibility(bFire && Progress >= Lights[Index].LitFrom);
 			Lamps[Index]->SetIntensity(Lights[Index].Candelas * Flicker);
 		}
 	}

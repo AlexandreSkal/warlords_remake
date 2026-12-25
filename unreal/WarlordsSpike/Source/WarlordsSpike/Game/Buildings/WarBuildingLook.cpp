@@ -98,17 +98,28 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 	}
 }
 
-UClass* WarBuildingLook::ClassOf(FName Type)
+UClass* WarBuildingLook::ModelOf(const FString& Name)
 {
-	static TMap<FName, TWeakObjectPtr<UClass>> Known; // looking for one that is not there is slow
-	if (const TWeakObjectPtr<UClass>* Found = Known.Find(Type); Found && Found->IsValid())
+	static TMap<FString, TWeakObjectPtr<UClass>> Known; // looking for one that is not there is slow
+	static TSet<FString> Missing;
+	if (const TWeakObjectPtr<UClass>* Found = Known.Find(Name); Found && Found->IsValid())
 	{
 		return Found->Get();
 	}
-	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
-	const FString Name = Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString();
+	if (Name.IsEmpty() || Missing.Contains(Name))
+	{
+		return nullptr;
+	}
 	UClass* Class = LoadClass<AActor>(nullptr, *FString::Printf(TEXT("/Game/Warlords/%s/BP_%s.BP_%s_C"), *Name, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
-	return Known.Add(Type, Class ? Class : AWarPlainBuilding::StaticClass()).Get();
+	Class ? (void)Known.Add(Name, Class) : (void)Missing.Add(Name);
+	return Class;
+}
+
+UClass* WarBuildingLook::ClassOf(FName Type)
+{
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	UClass* Class = ModelOf(Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString());
+	return Class ? Class : AWarPlainBuilding::StaticClass();
 }
 
 UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour)

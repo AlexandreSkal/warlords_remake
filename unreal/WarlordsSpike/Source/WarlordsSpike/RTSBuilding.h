@@ -56,6 +56,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building", meta = (ClampMin = "1"))
 	float BuildSeconds = 30.f;
 
+	/** The progress at which it lies in ruins, for what comes back by itself (T381); 0 for what is built. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
+	float Ruin = 0.f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
 	float Progress = 1.f;
 
@@ -70,6 +74,12 @@ public:
 	void SetBanners(const FLinearColor& Colour);
 	const FLinearColor& GetBanners() const { return Banners; }
 
+	/** Its lamps and what glows in it. */
+	void SetFire(bool bBurns);
+
+	/** Looks like another building from now on: its meshes, lights and times. */
+	void Wear(const ARTSBuilding& Other);
+
 	/** Finished: starts again from empty ground. Unfinished: stops the work, or goes on. */
 	UFUNCTION(BlueprintCallable, Category = "Building")
 	void ToggleBuilding();
@@ -82,6 +92,9 @@ public:
 
 private:
 	void Show();
+	void HangLamps();
+
+	bool bFire = true;
 
 	FLinearColor Banners = FLinearColor(0.05f, 0.15f, 0.8f);
 
