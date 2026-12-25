@@ -11,6 +11,7 @@ import os
 import unreal
 
 OUT, PART = os.environ["LOOK_OUT"], os.environ.get("LOOK_PART", "looks").split()
+PART.sort(key=lambda part: part == "looks")  # last: it leaves the mine dry, and a dry one that is razed is gone for good
 KIND = os.environ.get("MINE_KIND", "metal")
 LEVEL = int(os.environ.get("MINE_LEVEL", "1"))
 MODEL = dict(gold="GoldMine", metal="OreMine", crystal="CrystalMine", stone="Quarry")[KIND] + (str(LEVEL) if LEVEL > 1 else "")

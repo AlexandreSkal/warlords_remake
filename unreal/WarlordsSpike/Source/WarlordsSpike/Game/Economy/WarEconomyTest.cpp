@@ -445,8 +445,10 @@ bool FWarMineModelTest::RunTest(const FString&)
 	bAll &= TestModel(*this, EWarResource::Metal, 3);
 	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 12000.f)->GetOwner());
 	TestTrue(TEXT("level 3 of the Ore Mine has its own"), Large->Finished && Large->Finished != Metal && Large->GetActorScale3D().X == 1.0);
-	const USceneComponent* Flames = FindObjectFast<USceneComponent>(const_cast<AWarMineSite*>(Large), TEXT("Smoke"));
+	const UPrimitiveComponent* Flames = FindObjectFast<UPrimitiveComponent>(const_cast<AWarMineSite*>(Large), TEXT("Smoke"));
 	TestTrue(TEXT("with fire in it"), Large->SmokePuffs && Flames && Flames->IsVisible());
+	const TArray<float> Told = Flames ? Flames->GetCustomPrimitiveData().Data : TArray<float>();
+	TestTrue(TEXT("full grown, because the flames know the progress"), Told.Num() > 0 && Told[0] == 1.f);
 	UWarMine* Mine = Large->FindComponentByClass<UWarMine>();
 	Mine->Stock = 0;
 	Mine->Show();
