@@ -1968,6 +1968,72 @@
         }
       ],
       "title": "Melhoria para o nível 3"
+    },
+    "animation/level-4-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T23:33:15.972Z",
+          "author": "claude",
+          "note": "From level 3 to level 4, 28 s, in the game camera (T413): the crown goes, the wings get their new shape and half open domes, a drum with a low dome on the roof, clay walls under the bridges. Second film: the upgrade is cancelled and runs all the way back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 8755274,
+              "sha256": "a6cf08ae6f8f518de9bc68d1cba0f419a2addb248e17c9d1b6d182e3e699f9b8"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4495230,
+              "sha256": "1fc12a02dace8d2b92f178126e89f1259c778746bc53584d7f0a39e206e78f6d"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 30997458,
+              "sha256": "f45db1fbd9696cfdf541b321d4f9050882aaf56f1712787590535fa60cf9e380"
+            },
+            {
+              "name": "citadel-level-4-upgrade.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19155796,
+              "sha256": "320d586f2a5ac16ff37194c94b7492bfb61526f327a14444dc1499c68ef564ae"
+            },
+            {
+              "name": "citadel-level-4-upgrade.json",
+              "kind": "file",
+              "store": "media",
+              "size": 42012,
+              "sha256": "bc35ffcb0db37e016d0a189a0a6ddc2877468ed7d1549b7de17203153aad936f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "upgrades.py",
+            "settings": "art/models/dwarves/citadel-wbc2/run_going_up.sh, level 4, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved level 3 at the start and level 4 at the end, no jumps. The jib of the crane is longer to reach the roof. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "model/level-4-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Melhoria para o nível 4"
     }
   },
   "steps": {
