@@ -124,6 +124,8 @@ def fan(count, sizes, reach, big):
     while count:
         a, d = math.radians(rnd.gauss(-105, 32)), reach * rnd.random() ** .75
         x, y = .15 + d * math.cos(a), 1.75 + d * math.sin(a)
+        if STAGE == 2 and abs(x + .32) < .75 and y > .3:  # the ladder stands there
+            continue
         if -2.1 < x < 1.25 and y > -1.0:
             stone(x, y, rnd.choice(sizes) * rnd.uniform(.85, 1.2), rnd.uniform(.15, .4), big)
             count -= 1

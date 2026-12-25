@@ -380,6 +380,8 @@ def hill(stage=3):
     groove = fbm(np.stack([t * 9, np.hypot(x, y) * .8, z * .55], -1) + wob[:, None] * .5, 3, 71)
     fine = fbm(np.stack([t * 26, np.hypot(x, y), z * 1.1], -1), 2, 72)
     inside = (groove - .5) * .46 + (fine - .5) * .12 + h2 * .07 + h3 * .03 - k2 * .015
+    if stage < 3:  # no knob on the lower brow
+        out = out - h1 * .155 * smooth(1.6, 2.0, v[:, 2])
     out = out + fallen * (h2 * .16 + h3 * .07 - k2 * .05 - h1 * .10)  # heaped pieces, no bedding
     push = eased(out + (inside - out) * cut, f, 1)
     v = v + nor * push[:, None]

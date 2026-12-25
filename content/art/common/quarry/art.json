@@ -194,6 +194,47 @@
         }
       ],
       "title": "Colina Cortada"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T13:47:39.701Z",
+          "author": "claude",
+          "note": "Four sides without perspective of the solid of VA02, one scale for all stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 939072,
+              "sha256": "7fe2f7aba986af8ab0398531968de5430098e8851908cbb609e7a2489ed66b37"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/quarry/stages.py, render_stages.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "wbc2-details.md",
+              "WBC2 BRS0d (damaged quarry)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line in all stages"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Finished quarry"
     }
   },
   "steps": {
