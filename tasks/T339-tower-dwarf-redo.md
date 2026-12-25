@@ -1,7 +1,7 @@
 ---
 id: T339
 title: Dwarf Tower, second round of the three options
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T339-tower-dwarf-redo
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the new options of the Dwarf Tower in the Hub (VA02, VB02 or VC02)
 ---
 
 ## Goal

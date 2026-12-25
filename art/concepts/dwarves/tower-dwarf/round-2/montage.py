@@ -45,15 +45,16 @@ def cut(sheet):
     return clean.crop(box), mask.crop(box)
 
 
-field = erase(Image.open(FIELD).convert("RGB"))
-tower, mask = cut(Image.open(sys.argv[1]))
-k = CROWN / tower.width
-size = (CROWN, round(tower.height * k))
-tower = ImageEnhance.Brightness(ImageEnhance.Color(tower.resize(size, Image.LANCZOS)).enhance(0.88)).enhance(0.84)
-mask = mask.resize(size, Image.LANCZOS)
-x, y = MIDDLE - CROWN // 2, GROUND - size[1]
-shade = Image.new("L", field.size)
-ImageDraw.Draw(shade).ellipse((MIDDLE - 128, GROUND - 135, MIDDLE + 136, GROUND + 12), fill=170)
-field = Image.composite(Image.new("RGB", field.size, (18, 16, 12)), field, shade.filter(ImageFilter.GaussianBlur(9)))
-field.paste(tower, (x, y), mask)
-field.save(sys.argv[2])
+if __name__ == "__main__":
+    field = erase(Image.open(FIELD).convert("RGB"))
+    tower, mask = cut(Image.open(sys.argv[1]))
+    k = CROWN / tower.width
+    size = (CROWN, round(tower.height * k))
+    tower = ImageEnhance.Brightness(ImageEnhance.Color(tower.resize(size, Image.LANCZOS)).enhance(0.88)).enhance(0.84)
+    mask = mask.resize(size, Image.LANCZOS)
+    x, y = MIDDLE - CROWN // 2, GROUND - size[1]
+    shade = Image.new("L", field.size)
+    ImageDraw.Draw(shade).ellipse((MIDDLE - 128, GROUND - 135, MIDDLE + 136, GROUND + 12), fill=170)
+    field = Image.composite(Image.new("RGB", field.size, (18, 16, 12)), field, shade.filter(ImageFilter.GaussianBlur(9)))
+    field.paste(tower, (x, y), mask)
+    field.save(sys.argv[2])
