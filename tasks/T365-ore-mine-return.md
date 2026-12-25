@@ -1,7 +1,7 @@
 ---
 id: T365
 title: Return animation of the Ore Mine, from empty ground through the ruin to the finished mine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T365-ore-mine-return
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch animation/construction (VA01) of the Ore Mine in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ run backwards. A mine comes back by itself: no builders, scaffolding or crane.
   light model; nothing pops up in sight; no jumps; the GLB moves as the film does.
 - [x] The film ends on the approved light model, grey (neutral), then shows it converted.
 - [x] A second film stops the work and runs it backwards.
-- [ ] The owner approves; then mark `animation`.
+- [x] The owner approved VA01 (2026-12-25); `animation` marked.
 
 ## Implementer report
 
