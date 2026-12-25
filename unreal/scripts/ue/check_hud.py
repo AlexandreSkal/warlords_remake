@@ -708,6 +708,9 @@ def tick(_):
         runner = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarfRunner" in c.get_class().get_name() and not c.get_name().startswith("Default__"))
         s["smith"] = runner.get_actor_location() - unreal.Vector(400, 0, 0)
         return
+    if step.startswith("around "):  # "around DwarfRunner": "beside" counts from the first of these units and not from a building (T388)
+        s["house"] = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and step[7:] in c.get_class().get_name() and not c.get_name().startswith("Default__"))
+        return
     if step.startswith("beside "):  # "beside Type Side Right Up": one of a type, so many metres from the building as seen on the screen
         kind, side, right, up = step[7:].split()
         a, right, up = math.radians(135), float(right), float(up)
