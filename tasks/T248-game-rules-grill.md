@@ -118,7 +118,7 @@ its proportion for every other value.
 - 29: Dwarves lose 10% of speed uphill, others 20%.
 - 30: WBC2 sight distances (4, 7, 10, 13, 16 and 19 cells).
 - 31: sight by building, growing with the Citadel.
-- 32: (open) no limit to how many units are selected at once.
+- 32: (answered in round 4) no limit to how many units are selected at once.
 - 33: attack-move, which WBC2 lacks.
 - 34: the WBC2 table of Speed with 2 m a cell: 3.3, 4.7 and 6.9 m/s at Speed 4,
   10 and 20.
@@ -131,6 +131,24 @@ its proportion for every other value.
 - 40: the RuneLord uses Doomstones by himself.
 - 41: keys Z hold, X stop, J attitudes, Delete drops the last of the queue.
 - 42: five game speeds from 0.5 to 2.
+
+## Round 4 (owner, 2026-12-25)
+
+"Yes to all", to these as they were put to the owner:
+
+- 32: no limit to how many units are selected at once.
+- 43: the same metres a second in every direction (WBC2 is 41% faster on
+  diagonals).
+- 44: an unfinished building without a builder inside does not keep a side
+  alive.
+- 45: resources can be traded as in WBC2, by the player and the computer: 100 of
+  one resource become 50 of another. The owner was told this needs the Trade
+  research; in WBC2 Dwarves trade at the Trading Post without it (program
+  0x4c98f0). Built like WBC2 (T326), and the owner is told.
+- Animation: the Runner's sprint clip may serve the other Dwarves, because the
+  jog plays too fast at WBC2's speeds (T324).
+- 46: next are idle units that step aside in narrow lanes (T325) and the fog of
+  war (T327).
 
 ## Scope change
 
