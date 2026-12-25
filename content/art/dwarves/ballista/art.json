@@ -265,6 +265,645 @@
         }
       ],
       "title": "Fiel: Madeira Vermelha e Aço"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:06.194Z",
+          "author": "claude",
+          "note": "The carriage without its moving parts: front wall, side beams, cheeks, floor, bearings. Under it, axle beams and the beams that carry the cheeks: ours, WBC2 does not show them",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 522706,
+              "sha256": "998ae2d235736b011f10cd195594521a7ae69fce2deb16501ed34ebee84a4ffb"
+            },
+            {
+              "name": "body-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1424271,
+              "sha256": "4651e61223095ddd88068aaa42f29462877b6dcf56f4a468d10ea83529dce42f"
+            },
+            {
+              "name": "body-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367635,
+              "sha256": "bacbb8ee9aac9567958acfed43970c726b98c3a8af446cae252ae25eb877605e"
+            },
+            {
+              "name": "machine-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6999093,
+              "sha256": "2e7678e031930fce346c9339b343a56a8d0e5dbf20a6f07eee80f1bc0104d0ac"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A machine has no T-pose; same parts and places as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Carriage"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:06.291Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 522706,
+              "sha256": "998ae2d235736b011f10cd195594521a7ae69fce2deb16501ed34ebee84a4ffb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 837846,
+              "sha256": "f61d7c0ca68041ca69b96dc396150b124650e21c8165ae9b8f814553e370b988"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521273,
+              "sha256": "6b3b41cc45d97866f900f19b8e37c6335271854563bc599a58a3f143979e561b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 843352,
+              "sha256": "9b25c3cafb80815c492d64c1faa330a08de4d139abdd669e4704f2aaf466affb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Carriage"
+    },
+    "concept/stock": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:06.888Z",
+          "author": "claude",
+          "note": "The wedge with its groove and the iron lock. New: the axle and its iron shoe, which hold it between the cheeks, and the staple of the ring",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-stock.png",
+              "kind": "image",
+              "store": "content",
+              "size": 308505,
+              "sha256": "f0b96e456b340f9c455ca3403d0daff9d3d9b8cae6fb2a6ed4d0b4370453ebcc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as VA02; the axle shows between the cheeks from the front"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Stock"
+    },
+    "views/stock": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:07.008Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 308505,
+              "sha256": "f0b96e456b340f9c455ca3403d0daff9d3d9b8cae6fb2a6ed4d0b4370453ebcc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 742866,
+              "sha256": "58f59287c0596a4a02d9d936fc2b759dcaf01560037f8af31d6f7ef37646cbf0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 324731,
+              "sha256": "23daaf9e5af754286738eaffdf2a9bee8d74da1c898a24836314ef22d3e8e732"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 787636,
+              "sha256": "164e41f09a5e75d571bd33d06f0f79cdf375f7db5a3e5f23e96b8f51f922fc7f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/stock@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Stock"
+    },
+    "concept/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:08.182Z",
+          "author": "claude",
+          "note": "Bow, blue bindings and string in one piece, drawn back to the lock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 513728,
+              "sha256": "84fc3d491d02306aba4f8129d0787e0491788ea4eb39e20c0cfca8fd8b9278c6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same as VA02; the string is thin for Tripo, use the solid"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bow"
+    },
+    "views/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:08.249Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 513728,
+              "sha256": "84fc3d491d02306aba4f8129d0787e0491788ea4eb39e20c0cfca8fd8b9278c6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 219932,
+              "sha256": "d12fd6839fb92920017a846775e08bb6df92b63fc8d218587f48eed7b5ceb465"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 520428,
+              "sha256": "31f102b1309d11859a591f8cd8fd13372a619d4a3fd083c52cb0f9f2c5a8cd6b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 219194,
+              "sha256": "d74311d38a727d09b1730a0af1f49eab0709be5efba78aa43969fb3557dbc710"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/bow@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bow"
+    },
+    "concept/winch": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:08.468Z",
+          "author": "claude",
+          "note": "Roller with blue cord, iron ends and both cranks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-winch.png",
+              "kind": "image",
+              "store": "content",
+              "size": 353697,
+              "sha256": "e515db50ea3660f4c118274517907f6fdbe3f68d6c4aeaab21e762eebdaae40a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Winch"
+    },
+    "views/winch": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:08.540Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 353697,
+              "sha256": "e515db50ea3660f4c118274517907f6fdbe3f68d6c4aeaab21e762eebdaae40a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 73523,
+              "sha256": "1416fb54beefd30f697384a065a630d140e984654a93522b482a3b61868b514b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 353222,
+              "sha256": "c51576b4ae1566e49bec474d5619d263d21ab96165f5b956dabba8ff00d24a1e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 73220,
+              "sha256": "da647c119f866af2d26a3145c851b097e99b380bc027ba4cb44c46df9e98b223"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/winch@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Winch"
+    },
+    "concept/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:09.026Z",
+          "author": "claude",
+          "note": "The front left wheel; the other three are copies. Straight grain on the face, seam of the tread under its rivets. Inner face ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1405626,
+              "sha256": "56504d7ad72b6e7cc4cb5b2d8dc36004daca2cca7070fcf161ebc767a6ce4c54"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wheel"
+    },
+    "views/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:09.096Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1405626,
+              "sha256": "56504d7ad72b6e7cc4cb5b2d8dc36004daca2cca7070fcf161ebc767a6ce4c54"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373915,
+              "sha256": "77f7fac19da5d40f0748e1f7ce05bba0d7dc1ee0aad1bfa9c9743132310f73e4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1454686,
+              "sha256": "585b7bd2ee420da3eb781d65edacca4f35586413bab6f936cc69fa2ec8ccd41e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2071160,
+              "sha256": "358b73d86eaced0a33451393761ef690a3c180d2ff1844b1b6e21db3e848a3f7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wheel"
+    },
+    "concept/bolt": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:09.347Z",
+          "author": "claude",
+          "note": "Seen upright, flat blade to the front; the front of VA02 shows it shortened",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bolt.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164251,
+              "sha256": "8d6f88f7b3e75d3710cda979be963f085ef9a906f25928c981894fa34e8982d4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bolt"
+    },
+    "views/bolt": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:07:09.408Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164251,
+              "sha256": "8d6f88f7b3e75d3710cda979be963f085ef9a906f25928c981894fa34e8982d4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 142775,
+              "sha256": "93e048ad6b4346ad565367dd36b6cec07d525c6f6bcc06617fad22d0fb0112a5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165324,
+              "sha256": "be44a5ce81feb706d5fdf3445d481e7bf58f35bed1329c9e937b7b9f0df39cf5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 140388,
+              "sha256": "b38d0595cfab37f4bbe2bdc44ffc40d43f153a2fee2d79975139b3c63c7d3efa"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/ballista/build_front.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/bolt@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bolt"
     }
   },
   "steps": {
@@ -275,6 +914,16 @@
     },
     "concept": {
       "done": "2026-12-25T01:50:35.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-25T02:10:06.441Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-25T02:10:06.616Z",
       "by": "owner",
       "concept": "v001"
     }
