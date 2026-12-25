@@ -1,0 +1,5 @@
+Use your image generation tool to edit image 1 (in-game.png). Make one landscape 16:9 image and save the full size original in the current folder as fixed.png. Look at the result; if a smith is still too tall or their number is wrong, regenerate once. Do nothing else.
+
+Image 1 is right except for the people. Keep the building exactly as it is: every part, colour, place and size on the screen, and the same camera, grass, mud and light.
+Remove all the dwarves of image 1 and draw eight new Dwarven Smiths with the same clothes (iron cap with goggles, blue shirt, leather apron, red beard), at the places and at the SIZE of the dwarves of image 2 (guide-game.png): each one, from boots to cap, is only 6.5 % of the height of the picture, and all eight have the same size. A smith standing beside the leg of the wheel table reaches a little above half of that leg. Two carry a timber on the shoulder, two work with a hammer, the others walk. None touches or hides the building.
+No other change, no interface, no text.

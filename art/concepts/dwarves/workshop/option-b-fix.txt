@@ -1,0 +1,2 @@
+Wall [10], rims [9, 18] and lower step [19]: now they look like carved wood. Make them old CLAY, matt and dusty: the wall ochre-brown, laid by hand in deep, wavy, broken, nearly level layers with dark rain streaks running down from the rim, small chips and lost patches, exactly the wall of the Armory in family.png; the rims and the lower step pale tan clay, smooth and rounded, damp and muddy at the ground. No wood grain, no cut lines across the rims.
+Ramp [17]: exactly five steps in every view, with hollowed, worn middles and rounded edges.
