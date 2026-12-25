@@ -1407,7 +1407,7 @@
     },
     "model/body": {
       "approved": null,
-      "status": "review",
+      "status": "retake",
       "requests": [
         {
           "id": "r001",
@@ -1422,6 +1422,13 @@
           "note": "As texturas ficaram ruins e a torre central ficou com o telhado com Algo faltando. Veja no concept como os tijolos sao e no seu como eles ficaram ressaltados e marcados isso deixou a base mais pobre",
           "from": "v003",
           "closedBy": "v004"
+        },
+        {
+          "id": "r003",
+          "created": "2026-12-25T02:29:23.349Z",
+          "note": "Consegue melhorar mais os tijolos baseado no concept queria eles mais no estilo do concept. E veja as cores tbm dos detalhes tentar ser mais fiel as cores do concept",
+          "from": "v004",
+          "closedBy": null
         }
       ],
       "versions": [
