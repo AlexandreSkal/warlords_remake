@@ -32,7 +32,7 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 - [x] In the match by `unreal/units/runelord.json`, with far versions and all clips, inside the standard
 - [x] Audit without a warning
 - [x] Recruited by button and by key
-- [ ] Tested in the primary checkout
+- [x] Tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
 
@@ -53,6 +53,12 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 In the worktree: 153 of 153 of `Warlords.Game`, in three parts (Hud 21, Computer 34, the rest 98), and 68 of 68 of the
 Hub (art and unit standard). Audit without a warning: only its date changed. In a match: three recruited, two by R and
 one by a click; run in a group, fire, Doomstones by its key, the death of a red one. Not looked at in a match: IdleRune.
+
+In the primary checkout, with T410 and T414 merged too: built; every one of the 153 tests of `Warlords.Game` passed, but
+not all in one run. `Computer.Match` passed in one full run, failed in the next and then passed 2 of 2 alone, on the same
+build (it varies: `unreal/NOTES.md`, T325). Failures on the way, none of this task: a build crashed (bus error) while
+`/tmp` was full; `Economy.Model` failed because T410 was merged in the middle of the run; `Level.Repair` failed because
+two editors of one project fought over a cache file, and passed alone. Run the parts of one checkout one after another.
 
 ## Review
 
