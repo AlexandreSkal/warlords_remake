@@ -59,7 +59,6 @@ LEVEL=level-3 draw.sh <pictures> <out> <checkout with unreal SourceArt> <warlord
 - Three carts, three ladders, three signs and six kegs: hill, boulders, slabs, wheels and kegs have fewer triangles than
   at level 1 (`ROCKS, SLAB, ROUND, STAVES, ROWS`). All three signs and carts show the colour of the owner.
 - Known up close, in the stages: thin dark cracks where the patch of the brow meets the unchanged rock. Not seen from the game camera.
-- `pieces` is refused for level 3: `coming_back.py` knows one cart only. That is the work of the return animation.
 - Set `TMPDIR` to a folder on disk: Cycles writes there, and a full `/tmp` gives empty pictures ("reached 0.00") without an error.
 
 ## The quarry coming back (T379)
@@ -86,6 +85,16 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 - The quarry returns grey, without owner; the last second of the film shows it converted to blue.
 - `quarry-coming-back.glb`: one bone for each part, the skins as shape keys, one clip of 1 s: time is progress.
 - Films: about 2 GB of memory for each Blender. `JOBS=1` when others work on this PC.
+
+### Level 3 (T409)
+
+`make_mine.py -- <work> <out> level-3 pieces`, then the same commands with `level-3` at the end. `coming_back_level.py` has
+what level 3 has more: three carts, ladders and signs, six kegs. Hours of its own are at the top of the file.
+
+- `quarry_level.py` gives the code of `character.py` as `build_level.py` changes it: hill, meadow and camera of level 3.
+- The carts that stand empty half restored are filled out of the last rubble while it drains (`reload`).
+- The hill is 5 m high and steep, so rock of another stage must also keep clear of its sides (`TUCK`, `under`).
+- 26,441 triangles at most at once. Swap to the light model when it is finished.
 
 ## In Unreal (T386)
 
