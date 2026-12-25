@@ -74,8 +74,8 @@
       "title": "Voice"
     },
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -209,6 +209,13 @@
         }
       ],
       "title": "Moderna: Bronze Forjado"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T03:46:41.351Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
