@@ -1459,7 +1459,7 @@
     },
     "model/body": {
       "approved": "v007",
-      "status": "approved",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1860,12 +1860,55 @@
             "views/body@v003"
           ],
           "code": "VA07"
+        },
+        {
+          "id": "v008",
+          "created": "2026-12-25T13:05:54.436Z",
+          "author": "claude",
+          "note": "VA07 with fire in the forge, three banners and the window over the door open.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "citadel-fortress-l1-dressed.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 56832040,
+              "sha256": "c1053442f93a75ce18af2a5ad1d6c09422d22c2cef91598727f3f39969f76a55"
+            },
+            {
+              "name": "va07-va08.png",
+              "kind": "image",
+              "store": "content",
+              "size": 13158140,
+              "sha256": "cc5cf2dd27f3e7ded435815fc5675a6be7b696bbfeebb9d8a7bbef40f8176405"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 15785491,
+              "sha256": "c2e2ad25066b00ca526619745e178b6c4a9478fbaaf7a086eae4d5c9e934b326"
+            },
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6504585,
+              "sha256": "f75d89b07247d600df9aaaa147284548babf7bf3e4fadf3fed36b32a7bfdbf87"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v007"
+          ],
+          "code": "VA08"
         }
       ]
     },
     "model/light": {
       "approved": "v004",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2022,6 +2065,42 @@
             "model/body@v006"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-25T13:05:54.739Z",
+          "author": "claude",
+          "note": "Made from VA08: 13,600 triangles, one picture set. This one is in the game.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "citadel-fortress-l1-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6457644,
+              "sha256": "5fde50d8822887c162c841b77828f2a1fc19f16fc908169ee872e65c27e15d9e"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8960732,
+              "sha256": "08307860e5c9e5a878b2ac6f25c63d06494e66d8e2e59caa1b497ab6f9d1bd54"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11397888,
+              "sha256": "55d0320f87ba664e631411a42f3b33185e7139f92074495c094f2d60121a2720"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v008"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Pronta"
@@ -2399,6 +2478,49 @@
             "model/light@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-25T13:05:54.904Z",
+          "author": "claude",
+          "note": "In the Unreal game: finished, in a match, and its construction.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3096093,
+              "sha256": "ca8e599080e95c5953d304770ed809d551f01d3be45122e4c5aedc90c544d636"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3740980,
+              "sha256": "454483058b7062fbfb254a7eb61c5035cfda5bda05a30bd72747c72abaa935da"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11176883,
+              "sha256": "08fb0c1eb5329ced1e41f580d27ef1846be3c8f2af4d94fba2a236a29731b441"
+            },
+            {
+              "name": "citadel-in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3401019,
+              "sha256": "88b6c699d1a0429d99d29f0291c64ac46fb5b164da7a3aa515cfd2f29d6b1bc8"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/light@v005"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "No jogo"
