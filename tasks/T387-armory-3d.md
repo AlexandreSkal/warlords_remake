@@ -1,7 +1,7 @@
 ---
 id: T387
 title: Dwarf Armory in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T387-armory-3d
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the four models of the Armory in the Hub; accept them or comment.
+waiting_on: none
 ---
 
 ## Goal
@@ -30,7 +29,7 @@ walls line up, with the scaffolding and the crane. Style Original (WBC2).
 - [x] `art/models/dwarves/armory/verify.py` passes: limits, one picture set, walls of the stages line up.
 - [x] Stages look like the approved concepts.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them; then mark `tripo` and `light`.
 
 ## Implementer report
 
