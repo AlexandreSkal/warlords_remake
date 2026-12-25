@@ -279,9 +279,14 @@
           "dwarf-berserker",
           22,
           44
+        ],
+        [
+          "eagle",
+          14,
+          34
         ]
       ]
     }
   ],
-  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json; the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); simulation/ has its own rate."
+  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); simulation/ has its own rate."
 }

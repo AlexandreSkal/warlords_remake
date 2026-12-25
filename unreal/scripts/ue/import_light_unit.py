@@ -148,7 +148,15 @@ def blueprint(mesh):
     body = cdo.get_editor_property("mesh")
     body.set_skeletal_mesh_asset(mesh)
     body.set_editor_property("anim_class", None)
-    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", pace.of_unit(SPEC["blend"].split("/")[-1]))
+    if "capsule" in SPEC:  # of a unit that is not as tall as a man, or flies: from the ground to over its back
+        room, half = cdo.get_editor_property("capsule_component"), SPEC["capsule"]["half_height"]
+        room.set_editor_property("capsule_radius", SPEC["capsule"]["radius"])
+        room.set_editor_property("capsule_half_height", half)
+        at = body.get_editor_property("relative_location")
+        body.set_editor_property("relative_location", unreal.Vector(at.x, at.y, -half))
+    # A unit's file has its name in the balance; its art may have another.
+    speed = pace.of_unit(os.path.splitext(os.path.basename(path))[0])
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", speed)
     cdo.set_editor_property("Response Animation", clip(SPEC["attack"]))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
@@ -180,6 +188,12 @@ def build():
     only.set_editor_property("material_interface", mi)
     slots[0] = only
     mesh.set_editor_property("materials", slots)
+    if "capsule" in SPEC:
+        # The engine draws it, and its shadow, only where its bounds are: those of the
+        # still model, while the clips of a flier lift it up to the top of its capsule.
+        bounds = mesh.get_imported_bounds()
+        up = 2 * SPEC["capsule"]["half_height"] + 40 - (bounds.origin.z + bounds.box_extent.z)
+        mesh.set_editor_property("positive_bounds_extension", unreal.Vector(0, 0, max(up, 0)))
     lods = SPEC["lods"]
     for _ in range(2):  # the second time with our own settings
         job = editor.generate_lo_ds(mesh, len(lods))

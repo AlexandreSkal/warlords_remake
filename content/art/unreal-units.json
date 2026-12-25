@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-25T05:59:43Z",
+  "audited": "2026-12-25T15:41:01Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/DwarfCrossbow/BP_DwarfCrossbowUnit",
@@ -134,6 +134,33 @@
         {
           "clip": "Sprint",
           "speed": 359
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Eagle/BP_EagleUnit",
+      "name": "BP_EagleUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5976,
+      "vertices": 4376,
+      "farVertices": 341,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 340
+        },
+        {
+          "clip": "Run",
+          "speed": 520
         }
       ],
       "movingClips": []
