@@ -284,8 +284,8 @@
       "title": "Nosso estilo: Granito da Citadel"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
