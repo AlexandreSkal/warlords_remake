@@ -90,6 +90,18 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 - `gold-mine-coming-back.glb`: one bone for each part, the heap as shape keys, one clip of 1 s: time is progress.
 - For the other mines: `coming_back.py` works on any `pieces.npz`; hours and names of the pieces are those of this mine.
 
+### Level 3 (T407)
+
+The same scripts with `level-3` at the end (`make_mine.py -- <textures> <work> level-3 pieces`, `run_coming_back.sh`, `verify_coming_back.py`).
+`coming_back_level.py` has its sizes, hours and ways; the class `Return` of level 1 names them, and moves as before.
+
+- Storey by storey: posts, the lowest deck, the middle one, the platform. Drums, coil and axle wait beside the tower as
+  one spool until the platform stands.
+- What leans together in the ruin comes up as one piece (`TOGETHER`). What would go through the tower sinks and comes up
+  at its new place (`DIVE`); `ROUND` sends the others round it.
+- The film is 30 s and 4 s more, 6:5, because the mine is tall. On a full `/tmp` set `TMPDIR` to a folder on the disk.
+- 1,956 parts, 18,448 triangles at most at once, only while it comes back: moving pieces keep their hidden sides.
+
 ## In Unreal (T384)
 
 `unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return. How to import it
