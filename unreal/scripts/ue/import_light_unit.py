@@ -10,7 +10,10 @@ what orders and selection find. Safe to run again, also with a new model.
 A unit over the limits of content/art/unit-standard.json gets no Blueprint, so
 it cannot be placed in the game (owner, 2026-12-23). It walks at its balance
 speed, as the match does (art/pipeline/tools/pace.py). `--look` after the file
-only remakes the material all units share."""
+only remakes the material all units share.
+
+`capsule` in the unit's file (radius, half_height, cm) is for bodies that a man's
+capsule does not cover, such as machines; without it the unit keeps the sample's."""
 import json
 import os
 import sys
@@ -148,7 +151,15 @@ def blueprint(mesh):
     body = cdo.get_editor_property("mesh")
     body.set_skeletal_mesh_asset(mesh)
     body.set_editor_property("anim_class", None)
-    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", pace.of_unit(SPEC["blend"].split("/")[-1]))
+    if "capsule" in SPEC:  # of a unit that is not as tall as a man, or flies: from the ground to over its back
+        room, half = cdo.get_editor_property("capsule_component"), SPEC["capsule"]["half_height"]
+        room.set_editor_property("capsule_radius", SPEC["capsule"]["radius"])
+        room.set_editor_property("capsule_half_height", half)
+        at = body.get_editor_property("relative_location")
+        body.set_editor_property("relative_location", unreal.Vector(at.x, at.y, -half))
+    # A unit's file has its name in the balance; its art may have another.
+    speed = pace.of_unit(os.path.splitext(os.path.basename(path))[0])
+    cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", speed)
     cdo.set_editor_property("Response Animation", clip(SPEC["attack"]))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
