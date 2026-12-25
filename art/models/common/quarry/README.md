@@ -38,6 +38,30 @@ counts; `keep` exports again with the pictures of the last run.
 - Two materials, one picture set of 4096 px. Shade of the pieces on each other is the vertex colour `Tone`.
 - For the animation: the pieces and their places are `where` in `make_mine.py`, by the names of `stages.py`.
 
+## Level 3 (T405)
+
+The same scripts on the solid of `render_level_sides.sh` (`<work>` holds `level-3.blend`, `stage-1.blend`, `stage-2.blend`).
+
+```
+blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_mine.py -- <work> <out> level-3 [shape|keep] [pixels]
+blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_high.py -- <out>/quarry-level-3-high.glb
+python3 verify.py <out> level-3
+LEVEL=level-3 draw.sh <pictures> <out> <checkout with unreal SourceArt> <warlords-media>
+```
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 13,691 |
+| Stage 1, ruin | 14,763 |
+| Stage 2, half restored | 13,519 |
+| High detail, source only | 1,700,515 |
+
+- Three carts, three ladders, three signs and six kegs: hill, boulders, slabs, wheels and kegs have fewer triangles than
+  at level 1 (`ROCKS, SLAB, ROUND, STAVES, ROWS`). All three signs and carts show the colour of the owner.
+- Known up close, in the stages: thin dark cracks where the patch of the brow meets the unchanged rock. Not seen from the game camera.
+- `pieces` is refused for level 3: `coming_back.py` knows one cart only. That is the work of the return animation.
+- Set `TMPDIR` to a folder on disk: Cycles writes there, and a full `/tmp` gives empty pictures ("reached 0.00") without an error.
+
 ## The quarry coming back (T379)
 
 One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty

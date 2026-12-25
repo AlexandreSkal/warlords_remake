@@ -1,7 +1,7 @@
 ---
 id: T399
 title: Sides and stages of the Quarry, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T399-quarry-level-3-sides
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the ruin and the half restored stage of level 3 in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ each with `sheet.png`, `in-game.png` and four sides.
 - [x] `check_views.py <work> 12`: opposite sides mirror each other, one ground line, foot and rubble never move.
 - [x] No builders, scaffolding, crane, emblem or people of the quarry; the owner's colour is grey in the stages.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approves them (2026-12-25, button of the next stage).
 
 ## Implementer report
 

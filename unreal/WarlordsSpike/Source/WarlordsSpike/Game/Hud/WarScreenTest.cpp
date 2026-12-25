@@ -72,6 +72,14 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? 0.f : 1000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for"), Test.Last(TEXT("place"), TEXT("tower")));
 	}
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::A) : Screen.Pick(TEXT("armory"));
+		TestTrue(TEXT("an Armory is in hand"), Screen.Placing().Type == TEXT("armory"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -2000.f : -4000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for too"), Test.Last(TEXT("place"), TEXT("armory")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));
@@ -132,12 +140,15 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	}
 	UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, 12000.f, 0.f);
 	Test.Building(TEXT("brewery"), 1, 15000.f, 0.f);
+	Test.Building(TEXT("workshop"), 1, 18000.f, 0.f);
 	Test.Player->Select({Armory});
 	for (const bool bKeys : {true, false})
 	{
 		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
 		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Pick(TEXT("dwarf-berserker"));
 		TestTrue(TEXT("a Berserker"), Test.Last(TEXT("train"), TEXT("dwarf-berserker")) && Test.Asked.Last().Subject == Armory);
+		bKeys ? (void)Screen.PressKey(EKeys::C) : Screen.Pick(TEXT("dwarf-crossbow"));
+		TestTrue(TEXT("a Crossbow"), Test.Last(TEXT("train"), TEXT("dwarf-crossbow")) && Test.Asked.Last().Subject == Armory);
 		Test.Asked.Reset();
 		Screen.PressKey(EKeys::Escape);
 	}

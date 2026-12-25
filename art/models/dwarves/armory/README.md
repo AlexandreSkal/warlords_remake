@@ -71,3 +71,8 @@ One number, progress 0 to 1, gives the place of every piece, so the work stops a
   Tower's (UV2 to UV5); kinds: 1 wheel, 2 jib, 3 load. The `.json` has their movement for 961 steps.
 - The Smiths use their approved clips and are only in the film: in the game the builder disappears (T217). The change of
   the meadow (trodden, then green again) is only in the film too.
+
+## In Unreal (T402)
+
+`site_move.py` is the movement of `going_up.py` as shader code; `python3 verify_site_move.py <armory-going-up.npz>` compiles
+it and compares every corner over 300 moments (0.41 mm at worst). The rest is in `unreal/NOTES.md`, "Another building".
