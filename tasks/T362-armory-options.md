@@ -1,7 +1,7 @@
 ---
 id: T362
 title: Three options of the Dwarf Armory
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T362-armory-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick or comment one of the three options of the Armory (VA01, VB01, VC01) in the Hub.
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -51,6 +51,8 @@ with the fixed roles of T233: Fiel, Nosso estilo and Moderna. Level 1, with room
 - Size: 12 m high, 11.6 m across, in its 6 x 6 cells (12 m). The cells leave the corners free,
   and the racks and steps reach into them or to the edge: units may walk through the racks.
 - WBC2 gives the Armory no levels.
+
+The owner picked A, Fiel (VA01), on 2026-12-25; T366 refines it.
 
 ## Review
 
