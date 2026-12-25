@@ -477,8 +477,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -535,8 +535,8 @@
       "title": "Armory pronto, alto detalhe"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -601,8 +601,8 @@
       "title": "Armory pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -660,8 +660,8 @@
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -737,6 +737,16 @@
     },
     "construction": {
       "done": "2026-12-25T16:28:51.525Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-25T17:58:29.322Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-25T17:58:29.322Z",
       "by": "owner",
       "concept": "v001"
     }
