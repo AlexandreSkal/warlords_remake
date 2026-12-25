@@ -222,6 +222,8 @@ another port (the firewall only opens 5173). Never approve for the owner.
 Riders and mounts, machines, ships and creatures do not use the T-pose
 body: riders and mounts are separate concepts, machines are split in
 moving parts, creatures use a neutral standing pose with limbs apart.
+Tripo closes the open inside of a machine, which four sides cannot show: when the views
+come from a Blender solid, that solid is the high detail model (T311, `art/models/dwarves/ballista/light/`).
 
 ### Image rules (all inputs)
 

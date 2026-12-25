@@ -904,6 +904,411 @@
         }
       ],
       "title": "Bolt"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:26.712Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/body was rendered from, not a Tripo model. Tripo was tried on this part and closed the open floor",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 960068,
+              "sha256": "d79693986c5a809814e4ffd75e0bf9fc71d92470c13d6cac68b6b169d80927b5"
+            },
+            {
+              "name": "body-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 47010760,
+              "sha256": "99e55b2a3aeb5d43d602f795ad4edfa6ed4bf29ee14f29f09b43a25e2dc72547"
+            },
+            {
+              "name": "tripo-above-solid-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9286429,
+              "sha256": "d3f462cfb8be63e49e9c07e758d012eac56aeefb19ef5d67597647461690207f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px. Compared with Tripo v3.5-20261108 multiview, not used",
+            "task": "01a2aaf7-4e1f-7827-89ef-bbf12a4f4432"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it. 921k triangles. The Tripo take has a closed floor and two posts that the concept does not have"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/stock": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:26.871Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/stock was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stock-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 583855,
+              "sha256": "7ae19a0201865e275bcc7aff1f410fd797b758c44842eb8f03f6d3a0dd3beb52"
+            },
+            {
+              "name": "stock-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15994744,
+              "sha256": "be3967ffb9bc1a86802710907c12c0a7b73baf657f3361ecae56122c8c306806"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/stock@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/bow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:26.986Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/bow was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bow-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 460153,
+              "sha256": "963d2761125ccd46823f056366da6fd2d9ae2d788e99fbae6795c1294cc9a990"
+            },
+            {
+              "name": "bow-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12933112,
+              "sha256": "1382cc5544fa21c8fd985339ee169a3fc53b820639e9f5c4797cb4ae9d58e38b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/bow@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/winch": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:27.097Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/winch was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "winch-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 494264,
+              "sha256": "d2a107b7574ba0538785ec21a6cbc3e7d3eaaae077479911b31c56236ef94f77"
+            },
+            {
+              "name": "winch-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15101392,
+              "sha256": "973f8fd75f586220246a63a15f5dc8886f909e2ae078d981aefaa10c3506eae8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/winch@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:27.211Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/wheel was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wheel-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 801144,
+              "sha256": "f1ca756806a823bfa54fe4a53e87daeecf94703899c0c13df5b0c53f22e2e32b"
+            },
+            {
+              "name": "wheel-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15492764,
+              "sha256": "80cdf55217b534f27438a3e6fbd9f1e47a150853af6a8515bcd450c58e0af516"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/bolt": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:27.322Z",
+          "author": "claude",
+          "note": "High detail: the exact Blender solid that views/bolt was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bolt-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 357985,
+              "sha256": "be4a07ef117dc5a3409d3af0cafdd03016c89b577b0f748f31e7c59a7ec0bcab"
+            },
+            {
+              "name": "bolt-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3873984,
+              "sha256": "10c0735877d540465938dbc597ea9c2e8124c83e1c5828c48524fdfcd0f599c7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/ballista/build_front.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Identical to the four views because they are renders of it"
+          },
+          "sources": [
+            "views/bolt@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T02:18:27.475Z",
+          "author": "claude",
+          "note": "Light Ballista, 5,903 triangles (T311); parts still apart, each in its place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9683350,
+              "sha256": "54d779d43c745d4b97be4178b07ee1cab52ee7623ce3413e69d96a5625839058"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5068309,
+              "sha256": "cfdf2f720cd9439acee67e49b9a078e93aedc7bdb3c0f45ebc46283bba0400b2"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 90583,
+              "sha256": "c5c547bd2e27b3d5ac237a5045d41330375645ffd2bb61da74aadf77f6d9e731"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33386616,
+              "sha256": "3f08d17c304f15f14339459bfbb82cb1cb7792ceb89bdf40649a4fcfa9e16165"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10435192,
+              "sha256": "7f0a05da5e34aff0ff3b09693fef7089d6d662785437c979eef75822bf99fcda"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10103171,
+              "sha256": "300f8687a7fb154375eb808c516ee178012b38e0fb534a1da67693b605638add"
+            },
+            {
+              "name": "stock-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4593976,
+              "sha256": "198322867f76042f1ec8cfe41854576ebec70e5e587816639730a154a0e5a47c"
+            },
+            {
+              "name": "stock-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4480682,
+              "sha256": "00cf27e76fa78e3517836911bf7fe02064991123311a17c716b38b7182071bc9"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2445960,
+              "sha256": "91a5790ccac106f8e2c90d726f80cf3fc3e7c9ed88f73a1627191c0e9014ce51"
+            },
+            {
+              "name": "bow-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2410307,
+              "sha256": "95fdb39528830271c38bb1fa5f0410afd5c04bbd71c28bd60813396a0ef4455d"
+            },
+            {
+              "name": "winch-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4549088,
+              "sha256": "4c4579f497fbddfe04044db3acb6a6ddd261791aacea7d955bc5ee2d73d8cf0d"
+            },
+            {
+              "name": "winch-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4463065,
+              "sha256": "d9f050aced55c913f5ee75bda1d58910b10ef12b0374e1c09c815180af53dff9"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9816796,
+              "sha256": "e12a52e06f72399818e2ee33c482fb84f596ca8cc2d08bdf9f504818ba61edfd"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9472690,
+              "sha256": "9157369cb13afbc28f481c03dd826508134608673173319dfe7dc746d205dff9"
+            },
+            {
+              "name": "bolt-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1543544,
+              "sha256": "b3b2178ec038f8716d52bcfcc55386f742afddf2ba10d96a982aa5d23889c9cd"
+            },
+            {
+              "name": "bolt-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 1508955,
+              "sha256": "1fc68e5e5ced8c03c2c4c6f0a092b958b21ac992c44e6e542b7b4436c7f66508"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light: make_light.py, make_set.py; body and wheel 2048 px, other parts 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,903 triangles with four wheels, limit 6,000; verify.py passes; same look as the high detail at game size. Up close the string is a plain bar with painted twist and round parts are slightly angular"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/stock@v001",
+            "model/bow@v001",
+            "model/winch@v001",
+            "model/wheel@v001",
+            "model/bolt@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
