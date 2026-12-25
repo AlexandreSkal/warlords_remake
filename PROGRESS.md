@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T389 in review (2026-12-25), waits for the owner: the Daemon is in the Unreal game, `model/assembled` v002 (VA02): the first unit that is no Dwarf's, flying like the Eagle, wings in the colour of the side. Nothing trains it yet (no temples, no summons): `War.Hud bring daemon 1 X Y` puts it in a match. `top` in a unit's file says how high its clips reach. Open: its whip plays 2.4 times as fast as its clip (Speed 12); its death was not watched in a match. Not reviewed by an independent critic.
 - T388 in review (2026-12-25), waits for the owner: the Dwarf Berserker is in the Unreal game, `model/assembled` v002 (VA02) shows him in a match. Speed 2 plays his Jog at 1.2; he has no Sprint, so with a large speed bonus his feet would be too fast. Not reviewed by an independent critic.
 - T390 in review (2026-12-25), waits for the owner: Ore Mine level 3, four sides (`views/level-3`), ruin and half restored with their sides (`level-3-stage-1`, `level-3-stage-2`), all from the solid of the approved concept (`build_level.py`, `stages_level.py`). Level 2 has no concept yet. Next, when the owner approves: models of level 3. Not reviewed by an independent critic.
 - T385 complete (2026-12-25): the owner approved the concept of the Ore Mine, level 3 (VA01).
