@@ -33,9 +33,10 @@ for o in [o for o in bpy.data.objects if o.parent is None and o is not root]:
 root.rotation_euler.z = math.radians(float(TURN))
 bpy.context.view_layer.update()
 lo, hi = bounds()
-k = 25.0 / (hi.x - lo.x)
-mid = (lo + hi) / 2
-root.matrix_world = Matrix.Scale(k, 4) @ Matrix.Translation((-mid.x, -mid.y, -lo.z)) @ root.matrix_world
+AS_IS = os.environ.get("LOOK_AS_IS")  # Metres already, with the building in the middle: the stages have stock round it.
+k = 1.0 if AS_IS else 25.0 / (hi.x - lo.x)
+mid = Vector((0, 0, 0)) if AS_IS else (lo + hi) / 2
+root.matrix_world = Matrix.Scale(k, 4) @ Matrix.Translation((-mid.x, -mid.y, 0 if AS_IS else -lo.z)) @ root.matrix_world
 bpy.context.view_layer.update()
 lo, hi = bounds()
 tris = sum(len(p.vertices) - 2 for o in meshes for p in o.data.polygons)

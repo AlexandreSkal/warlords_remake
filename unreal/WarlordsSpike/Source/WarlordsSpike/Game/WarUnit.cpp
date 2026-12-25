@@ -201,7 +201,7 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 		FNavLocation Near;
 		const bool bPaths = Nav && Nav->ProjectPointToNavigation(Place(), Near, FVector(200.f, 200.f, 1000.f));
-		const FVector Out = Near.Location + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()) - GetOwner()->GetActorLocation();
+		const FVector Out = Near.Location + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()) - Place();
 		if (bPaths && Out.Size2D() > OffMesh)
 		{
 			// A crowd pushed it into the wall of a building, where no path begins and nothing moves: straight out first.
@@ -214,6 +214,10 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 		AskedAt = Time;
 		const float Accepted = FMath::Max(Within * 0.5f, 5.f);
 		const ERTSWalk Own = Army && bPaths ? Army->Walk(*Body, To, Accepted, true) : ERTSWalk::NotOurs;
+		if (Own == ERTSWalk::Walking && !Walked)
+		{
+			Walked = Army->PlaceOf(*Body); // from now on its place is read there
+		}
 		bWalking = Own == ERTSWalk::Walking
 			|| (Own == ERTSWalk::NotOurs && Controller->MoveToLocation(To, Accepted, false, bPaths, bPaths, true, nullptr, true) != EPathFollowingRequestResult::Failed);
 		if (!bWalking)

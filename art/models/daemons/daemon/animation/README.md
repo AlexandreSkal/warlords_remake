@@ -1,37 +1,48 @@
-# Daemon, clips (T313)
+# Daemon, clips (T332)
 
-Art step 8, after the WBC2 unit AADE, on the skeleton of `rig/body` (23 shared bones, six
-for the wings, six for the lash). The files are in the Hub under `animation/*`. All clips
-are in place, 24 fps. He always flies: **the height is in the clips** (pelvis about 2.7 m).
+Art step 8. The clips of T313 followed the WBC2 sheets and looked stiff; the owner (2026-12-25)
+let go of that model. These follow how a heavy bat-winged body flies and how a whip is thrown.
+Files are in the Hub under `animation/*`. In place, 24 fps. He always flies: **the height is in
+the clips** (pelvis about 2.9 m).
 
 ```
-blender -b --python-exit-code 1 -P make_clips.py -- <dir of rig/body: daemon.blend, grip.json> <out dir>
-blender -b --python-exit-code 1 -P export.py     -- <out dir>
-blender -b --python-exit-code 1 -P verify.py     -- <out dir> <out dir>/A_Daemon_*.fbx [only=Walk]
-blender -b <out dir>/daemon-clips.blend -P render.py -- <renders> <clip> -90,30 -45,30
-python3 film.py <out dir> <renders> [<clip> ...]
+../rig/longer_lash.py                       # once: rig/body v001 -> v002, see ../rig/README.md
+./build.sh <dir of rig/body v002> <out dir> # clips, export, checks; one Blender per clip
+blender -b <out dir>/clip-Attack.blend -P render.py -- <renders> Attack -90,30 -45,30 size=480
+python3 film.py <out dir> <renders> <dir with the older films, or -> Attack
 ```
 
-Run verify, render and film with one process per clip, at the same time: seconds, not minutes.
+| Clip | Frames | What it does |
+| --- | --- | --- |
+| Idle | 64, loop | Hangs under his wings: chest up, one knee drawn up, feet limp. Two beats, 1.3 s each, the second softer. |
+| Walk | 52, loop | Leans 35 degrees, legs begin to trail. For 300 cm/s (`flySpeed`). |
+| Run | 40, loop | Hips 62 and chest 52 degrees, one knee bent, whip trailing. For 600 cm/s, his balance speed. |
+| Attack | 56 | Overhead throw of the whip. `hit`: frame 28, the tip is 3.4 m ahead and 1.4 m up, then falls to 0.8 m. |
+| Death | 64 | Struck, thrown back, falls on his chest, the wings come down last. Still from frame 56. |
 
-| Clip | WBC2 sheet | Hub slot | What it does |
-| --- | --- | --- | --- |
-| Idle | stand | idle | Loop of 40 frames. Body level, whip coiled, one soft wing beat (WBC2 only glides). |
-| Walk | `w` | walk | Loop of 28 frames, more upright; for 300 cm/s, when he is slowed. |
-| Run | `w` | run | Loop of 20 frames, body level, full beat with the wing tips far below him; for 600 cm/s, his balance speed. |
-| Attack | `f` | attack | The coil falls open, arm back and up while the wings beat down, then arm and lash come over and down in front as he dives. 41 frames, `hit`: frame 25. |
-| Death | none | death | Struck, wings fly up, he drops on his chest and lies with open wings. 64 frames, on the ground from frame 30. Hold the last frame. |
+## Why it moves like this
 
-- WBC2 shows no fall: he bursts into fire (sheet `d`, a cloud without a body). A burst
-  belongs to the effects in Unreal; the fall is ours.
-- No clip of another unit fits: they all walk on the ground, he has no step. Reused are the
-  arm IK of `../rig/poses.py` and the chain of the Minotaur (`chain.py`, new argument
-  `still`), which moves the lash in Attack and Death.
-- A flier has no feet on the ground to measure, so 300 and 600 cm/s are chosen, in
-  `flySpeed` of `clips.json`. **Step 9**: the import measures the speed of a clip from the
-  feet; give it `flySpeed` instead. Play at `speed / flySpeed`.
-- Step 9, too: life bar and click area must go up to him; a shadow on the ground shows where he is.
-- At the hit the tip of the lash is 3.2 m ahead and 1.3 m up, then it sweeps down to 0.7 m
-  and back to 2 m ahead. Check the distance at which he stops in front of an enemy (step 10).
-- The gold mask of the belt sinks up to 11 cm into the ground when he lies on it.
-- WBC2 gives no duration of a frame, so the timing is ours. No GetUp.
+- **Wing**: down open and faster, up folded and slower. The wrist follows the shoulder and the tip
+  follows the wrist, so the air bends the wing up on the way down. Bats fold mostly on the upstroke,
+  and most in slow flight. Stroke tilted: down and forward.
+- **Body**: each beat throws him up (12 to 13 cm); chest, hips, thighs, shins and feet follow one after
+  another. Upright when slow, long when fast, chest always higher than the hips.
+- **Whip**: he sinks and turns away, then hips, chest, elbow and hand come one after another; the lash
+  lies behind him, the hand stops at frame 26 and the wave runs to the tip. The lash has no keys:
+  `lash.py` simulates it as a rope of 24 pieces, in every clip.
+- **Keys** (Attack, Death) are smooth through a key and each part has its own frames. In T313 every
+  part stopped at the same key: that was the stiffness.
+
+Sources (read as search summaries, the full papers were not open to us): wing folding of bats
+<https://pmc.ncbi.nlm.nih.gov/articles/PMC3385481>, <https://cob.silverchair.com/jeb/article-pdf/214/9/1546/1279044/1546.pdf>;
+wing cycles of film dragons <https://research.dreamworks.com/wp-content/uploads/2019/10/talk_multiplexing_stage2.pdf>;
+birds <https://www.animationmentor.com/blog/tutorial-how-to-animate-birds-in-flight/>;
+people throwing a bullwhip <https://pmc.ncbi.nlm.nih.gov/articles/PMC9533004>, <https://www.sciencenews.org/article/whips-and-dinosaur-tails>.
+The angles, times and amplitudes are ours, set by eye.
+
+## For step 9 and 10
+
+- No feet on the ground to measure: the import must take his speeds from `flySpeed` in `clips.json`.
+- Life bar and click area must go up to him; a shadow on the ground shows where he is.
+- At the hit the lash is 3.4 m ahead. Check the distance at which he stops in front of an enemy.
+- In Attack and Death up to 3 % of a wing may brush an arm for a frame; in the loops at most 1 %.
