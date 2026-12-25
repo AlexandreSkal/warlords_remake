@@ -7,8 +7,8 @@
   "unitId": "adnx",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -142,6 +142,13 @@
         }
       ],
       "title": "Moderna: Aço de Mola"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-25T01:06:04.794Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
