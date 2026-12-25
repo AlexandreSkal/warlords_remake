@@ -685,8 +685,8 @@
       "title": "Half restored"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -773,6 +773,11 @@
     },
     "light": {
       "done": "2026-12-25T15:14:49.261Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-25T16:28:06.046Z",
       "by": "owner",
       "concept": "v001"
     }
