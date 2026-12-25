@@ -7,5 +7,144 @@
   "kind": "building",
   "unitId": "bkd0",
   "style": "wbc2",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:02:59.134Z",
+          "author": "claude",
+          "note": "The WBC2 Citadel itself in real materials: cut cone of ochre clay, blue roof ring, round roof disc, two domed wings, gate tower with pale pointed door, two iron rings with hammer banners",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3090797,
+              "sha256": "64071f4c6abd217dd4d9a8815da03ab445f2cdbfb999929b7e6f58f22b952a28"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3792010,
+              "sha256": "70927bc3706e2beb3040a68e6cd20fe4d10e24ef20035c59ff035f03d64dee7c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/solid/citadel.py)",
+            "references": [
+              "WBC2 Dwarf Citadel sprite (BKD0), enlarged",
+              "scale guide, art/concepts/dwarves/citadel-wbc2/scale",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel-wbc2/option-prompt.txt + option-a.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 26 parts are there. The stains on the pale door frame are fainter than in WBC2. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Barro e Anel Azul"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:02:59.322Z",
+          "author": "claude",
+          "note": "Same building as one family with the clay Armory and Tower: deep clay layers, copper window frames, blue blocks round the door, riveted blue roof ring with iron clamps, thicker iron rings, larger banners with the anvil",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3220225,
+              "sha256": "659fd46e1b5e5b980da2a16710253447fe8de0f2250b253e625b5c74610cdb8b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3820792,
+              "sha256": "a15b6600bb69d844e97bca8b6ac4026c9a2c8c77edd78c07a0786381219415cf"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/solid/citadel.py)",
+            "references": [
+              "WBC2 Dwarf Citadel sprite (BKD0), enlarged",
+              "scale guide, art/concepts/dwarves/citadel-wbc2/scale",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel-wbc2/option-prompt.txt + option-b.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. Changed on purpose: layers, copper frames, blue door frame, clamps and rivets on the ring, sills, anvil in place of the hammer. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Família do Arsenal"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-25T16:02:59.491Z",
+          "author": "claude",
+          "note": "The same outline designed today: sides that sweep outwards, lifts of clay with oak beam ends, blue ring with iron ball posts, dome over a vent, double portal, copper hood over the slits, higher banners, paved path",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3273415,
+              "sha256": "a318571cb8d09d32dad7dc511a25395706c982ad4da7f1e952a607627736110e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3801414,
+              "sha256": "eb9237096619b2c9f0c4774b480392ba6d5e83dde0a8f4cbb57b8594f6ca7bf5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/citadel-wbc2/solid/citadel.py)",
+            "references": [
+              "WBC2 Dwarf Citadel sprite (BKD0), enlarged",
+              "scale guide, art/concepts/dwarves/citadel-wbc2/scale",
+              "armory character v001 (materials)",
+              "tower-dwarf character v001 (materials)"
+            ],
+            "prompt": "art/concepts/dwarves/citadel-wbc2/option-prompt.txt + option-c.txt, built by hand as a solid"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details are there. Changed on purpose: construction in lifts with beams, ball posts, vent, portal, sills, path; the dots of the emblem are gone. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Taipa e Vigas"
+    }
+  }
 }
