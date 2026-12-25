@@ -224,6 +224,8 @@ body: riders and mounts are separate concepts, machines are split in
 moving parts, creatures use a neutral standing pose with limbs apart.
 Tripo closes the open inside of a machine, which four sides cannot show: when the views
 come from a Blender solid, that solid is the high detail model (T311, `art/models/dwarves/ballista/light/`).
+A living shape on a machine, like the beast head of the Battering Ram, is drawn from its sides
+and put on the rendered machine to see that it fits (T337, `art/concepts/dwarves/asba/`).
 
 ### Image rules (all inputs)
 
