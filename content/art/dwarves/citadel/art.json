@@ -1406,8 +1406,8 @@
       "title": "Construção"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
