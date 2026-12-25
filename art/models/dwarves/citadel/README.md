@@ -121,6 +121,20 @@ soft colours. `fortress/stone_transfer.py <v002.glb> <out.glb> [<dir for check s
 - The points of the mesh move with the relief and the normal picture gives the rest. Same mesh, same places on the picture.
 - Pictures: `look.py <out.glb> <dir> -90` (the gate of a Tripo model is at +X).
 
+## Fire, banners, and the model of the game (T356)
+
+`model/body` v008 is v007 with fire in the forge, three banners and the window over the door open. In `fortress/`:
+
+| File | What it does |
+|---|---|
+| `dress.py -- <v007.glb> <pictures of high_paint.py> <out.glb>` | `BANNERS`, `TONGUES` (flames), coals, soot, the window |
+| `light_body.py` | That model -> 13,600 triangles and one picture set: `mesh`, then `color`, `surface`, `NORMAL`, `AO` (may run together), then `join` |
+
+- The light model is the high one with fewer points, not the one of T318. The points round the window over the door are
+  kept (group `free`), or its frame breaks. A column at the right of the picture (`AREA`) is for cloth, fire and bands.
+- Into the game: `unreal/scripts/blender/export_fortress.py`, "Buildings: the Dwarf Citadel" in `unreal/NOTES.md`.
+- Stages v004 and `animation/construction` v007 in the Hub still show the look of v006; the work in the game does not.
+
 ## The fortress going up (T350)
 
 In `fortress/`. One number, progress 0 to 1, gives the place of every piece, so the work stops anywhere and runs

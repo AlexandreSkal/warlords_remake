@@ -210,7 +210,7 @@ def citadel():
     x, y = on_screen(*spot)
     low = min(ground(x + 600 * i, y + 600 * j) for i in (-1, 0, 1) for j in (-1, 0, 1))
     print(f"citadel on ground {ground(x, y):.0f}, lowest near it {low:.0f}")
-    spawn(unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path)), (x, y, low), 0, HOME + 90, "Citadel")
+    spawn(unreal.BlueprintEditorLibrary.generated_class(eal.load_asset(path)), (x, y, low), 0, HOME + 180, "Citadel")
 
 
 def citadel_again():
