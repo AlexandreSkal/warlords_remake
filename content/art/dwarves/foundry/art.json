@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "foundry",
+  "name": "Foundry",
+  "kind": "building",
+  "unitId": "bpfo",
+  "style": "wbc2",
+  "slots": {}
+}
