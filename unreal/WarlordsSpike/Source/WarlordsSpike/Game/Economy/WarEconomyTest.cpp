@@ -448,7 +448,7 @@ bool FWarMineModelTest::RunTest(const FString&)
 
 	bAll &= TestModel(*this, EWarResource::Stone, 3);
 	const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, 3, War::Neutral, 16000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && Hill->GetActorScale3D().X == 1.0);
+	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && FMath::IsNearlyEqual(Hill->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
 	bAll &= TestModel(*this, EWarResource::Metal, 3);
 	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 12000.f)->GetOwner());
