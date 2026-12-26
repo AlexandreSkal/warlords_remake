@@ -69,3 +69,18 @@ door and no window; the knockers 11; the knob of 19.
 | 22 | keep | adapt: thicker forged posts | adapt: the pairs carry barrel hoops |
 
 The final concept (T468) is the solid `character/character.py`, rendered by `character/render_character.sh`.
+
+## Sides and stages (T472)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. What is under work is the finished surface cut at a height, so nothing moves.
+
+| Stage | There | WBC2 (`BPBRz.RLE`) |
+|---|---|---|
+| 1, foundation | Hollow hall wall, 1.1 m at the front and 1.5 m at the back, with the doorway and the notches of the six windows; hollow foot of the tower, stump of the turret, sill, rail; two shutters with the next layer of clay, gangways, planks through the door, rim stones on the floor | First picture; there no windows yet |
+| 2, half built | Whole hall wall with its stone rim, six windows in their copper frames, doorway open on its centring; tower 3.4 m and turret 2.1 m, open planks across the tower; two trestles with a gangway, one ladder outside and one inside | Second picture |
+
+In stage 2 the door arch, the door with its knockers, the timber ring with its spokes, the iron ball, the barrels
+and two window frames wait on the ground; belt and roofs are still shingles in a pile. In stage 1 the rim stones and the frames wait.
+Barrels and rail are loose props: not in the sides, alone in `props.png` of `views/body`.
+Crane, stock and Smiths are only in the concepts, outside the cells; the Smiths are 2.24 m tall (T420).

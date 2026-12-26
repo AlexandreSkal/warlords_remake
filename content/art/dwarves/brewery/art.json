@@ -192,6 +192,290 @@
           "code": "VA02"
         }
       ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:31:42.081Z",
+          "author": "claude",
+          "note": "Four sides of the finished building, straight on, from the solid of VA02; left is the building's own left. Barrels and rail are loose props: alone in props.png",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1865360,
+              "sha256": "ba564fc33abebd3f95e21553e25ea89ddc49d1853bb5a31f9adb890750860069"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1704500,
+              "sha256": "4fd018beac9d43ba780e0cab0e6050ca57c208371436dbee970d961f75c784f5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1890675,
+              "sha256": "c2b031d04eb3a7e1af7bcd9a553205ca5d6e49141d1c60ac5c3dec592d3c3cfc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702181,
+              "sha256": "dd3d6bd6ff6dc6046292744905ac6114b7882106636f1ec5d6d36b3f9d2b32a4"
+            },
+            {
+              "name": "props.png",
+              "kind": "image",
+              "store": "content",
+              "size": 229940,
+              "sha256": "59ca095d8a57b798305cfb4b99b254c58e87cbda47e7983f3d145d31490f7c2c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/brewery/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPBRz)",
+              "workshop stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages on the footprint and inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:31:42.302Z",
+          "author": "claude",
+          "note": "Foundation: hollow hall wall of 1.1 to 1.5 m with doorway and window notches, foot of the tower, stump of the turret, sill, rail, two shutters, gangways. One crane, stock in rows, nine Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2041376,
+              "sha256": "20d8d3305bc043b9c32b2f161c5959a7bcb37d997de9f747479d9978066fcac4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3765324,
+              "sha256": "69e58e86fa81bac605b801858faf0ffcbad685a90a63b3a49d76b7657b3414ca"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/brewery/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPBRz)",
+              "workshop stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; first picture of WBC2, with the notches of the windows already begun"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:31:42.398Z",
+          "author": "claude",
+          "note": "Half built: whole hall wall with stone rim and six windows, doorway on its centring, tower 3.4 m high, two trestles, gangway, two ladders. Blue arch, door, timber ring, iron ball, barrels and shingles wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2384629,
+              "sha256": "a89ad011c4fd3b64e92a95f47457930f31d048ec24d9cc7ca8a5b4fac27d18b0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3785787,
+              "sha256": "d67f23b929e6f97de8cda4cc3c37b7c4e9f58c6cc6532a03b6b080f995c52858"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/brewery/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPBRz)",
+              "workshop stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; second picture of WBC2. Left trestle passes the cells by 0.3 m, the front ladder by 1.5 m, only while it is built"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:31:42.501Z",
+          "author": "claude",
+          "note": "Four sides of the foundation from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1901961,
+              "sha256": "b1d49c52398bcda9bca9d5529c95d0107109de6605cb03649c2933c21f635db6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1745590,
+              "sha256": "1844d449a196e33a9f46e12431c1f7d6b1581d53de1bbd66bfddbd70d90ff0fc"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1701873,
+              "sha256": "3b49f10728ee1622a3187e4b9f5abd151fd1caa0af67eee566efc178852382d0"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1742446,
+              "sha256": "207002a070be2bcb9fed22718fbab05e61b17daeb9da062b63e1423bc98fd643"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/brewery/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPBRz)",
+              "workshop stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages on the footprint and inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:31:42.675Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2393266,
+              "sha256": "9e556e3fb13e1bfd52fcf0ea4ade624bb6e04e52807e9644805b2c64366752cb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2152375,
+              "sha256": "ec19903e8f6628bed260e7cf7c0cd0a26eda14148558d2ec09cc32a14b2f8f70"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2384080,
+              "sha256": "3a56355ef5d069ce6d829120c3b5d0cd2e917eee97b0525e650919fbf468766c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2222085,
+              "sha256": "4deadaad32784e16ea749b5ccc2f0c5ae9a0c9e8bc854ea66e8426e30fc2821f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/brewery/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPBRz)",
+              "workshop stages v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages on the footprint and inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

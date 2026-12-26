@@ -1,7 +1,7 @@
 ---
 id: T468
 title: Final concept of the Dwarf Brewery
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T468-brewery-concept
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
+waiting_on: none
 ---
 
 ## Goal
@@ -28,7 +27,7 @@ The owner picked option A, "Fiel: Colmeia de Barro e Telha Dourada" (VA01), on 2
 - [x] All 22 parts of `wbc2-details.md` and every detail of VA01 are there.
 - [x] Places, size and cameras of `scale/blockout.py`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`.
+- [x] Owner approved `concept/character` (VA02, 2026-12-26).
 
 ## Implementer report
 
