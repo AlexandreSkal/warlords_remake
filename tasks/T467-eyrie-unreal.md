@@ -33,7 +33,7 @@ Owner (2026-12-26, button in the Hub): put the approved Eyrie in the Unreal game
 - [x] Limits of `content/art/building-standard.json`
 - [x] Built and raised in a match by keys and true clicks
 - [x] Tests in the worktree
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 - [x] The three slots in the Hub for review
 
 ## Implementer report
@@ -62,6 +62,9 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 
 In the worktree 158 of the 159 `Warlords.Game` tests pass. `Hud.Screen.Upgrade` (the Citadel) was only run up to level 2, for it takes
 over 20 GB of memory (T444): all its checks up to there pass.
+Primary checkout, after the merge: assets copied from the worktree, built; 157 of the 158 tests (without that one) passed in one run.
+`Computer.Match` was marked failed for an error of the editor's MCP socket (port 8000); run alone it passes. In a match there two
+units sent through the Eyrie of level 3 went round behind it and arrived, and it was razed. All 322 Hub tests pass.
 
 ## Review
 
