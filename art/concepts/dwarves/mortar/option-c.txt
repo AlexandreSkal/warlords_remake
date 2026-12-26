@@ -1,0 +1,23 @@
+PARTS:
+1. Mouth - ADAPT: same thick dark iron lip and wide black hole; the whole barrel now leans 14 degrees towards the front ends of the beams (to the lower left), as if aiming.
+2. Spikes - ADAPT: the same twelve around the lip, as broad flat forged blades with pale edges, standing straight outwards like a crown.
+3. Brass mantle - ADAPT: same place and same zigzag edge; made of separate overlapping aged brass plates, one for each point.
+4. Team band - ADAPT: same broad zigzag band under the mantle; BLUE painted iron plates, one for each point, overlapping like scale armour, chipped.
+5. Barrel - ADAPT: same fat egg, widest below the middle; cast dark iron with two broad low rings that make it thicker, a few rust stains.
+6. Hoop - ADAPT: a strong flat brass ring in the same place.
+7. Rivets - ADAPT: large bolts along that ring, above and below.
+8. Bowl - ADAPT: round thick iron bottom, black with soot, hanging free between the beams.
+9. Two trunnions - ADAPT: same big round drums with a stepped cap, the inner disc with six bolts; around the near one a toothed iron arc that sets the angle of the barrel.
+10. Two brackets - ADAPT: same place; massive forged iron cheeks with a triangular outline.
+11. Two beams - ADAPT: same two long parallel timbers; each of two dark oak beams laid on each other and bound with iron straps, chamfered ends.
+12. Front ends - ADAPT: same block and notch; a low oak sleeper joins both beams between the blocks.
+13. Axle ends - KEEP: a short thick round dark iron disc on the outer face of each beam, below the bracket.
+14. Knob - ADAPT: a copper oil cup in the same place.
+15. Furnace - ADAPT: same place, size and sloping shoulder; riveted dark iron case on a foot of ochre layered clay as in image 4, red-brown rusted plates on its long sides.
+16. Grate - KEEP: flat iron plate on top with rows of small round holes that glow orange like embers.
+17. Large knobs - ADAPT: two round copper pressure valves.
+18. Three hoses - ADAPT: three thick black ribbed pipes in the same place on the side of the furnace, bent at the top.
+19. Collars - ADAPT: bolted copper flanges.
+20. NEW: three round black iron bombs side by side on the sleeper, under the bowl, as in image 2.
+OPTION:
+THIS OPTION is "Modern": what this machine would be if the old game were designed today. Same role, same outline: the fat egg barrel with a mouth full of spikes, the brass zigzag over the blue zigzag, the round trunnions, two long beams and the furnace with three black hoses: these must be seen first. Construction and secondary parts are new as described. NO other props, NO wheels, NO chains.
