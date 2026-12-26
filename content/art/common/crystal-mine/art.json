@@ -1863,6 +1863,53 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:53:54.926Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, colours baked on its points: 1225725 triangles, source of the detail, not the game model. Not from Tripo, as accepted for levels 1 and 3; no credits were spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552089,
+              "sha256": "0c6949331ed8d64cbac1e62c8dda879c32b5c6e44891ea82a4471a59a43da5ba"
+            },
+            {
+              "name": "crystal-mine-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 55090872,
+              "sha256": "938c87b09f00013bcf16276734a7d3ddcf65206dcf437be7303df4004b20baa9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "model": "make_high.py",
+            "settings": "art/models/common/crystal-mine/make_high.py",
+            "references": [
+              "views/level-2 v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta, alto detalhe"
     }
   },
   "steps": {
