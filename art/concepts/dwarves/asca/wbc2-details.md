@@ -56,4 +56,4 @@ Guesses: the material of the sling and of the roller; the relief on the half-moo
 tower (three to five in the pictures); the ring missing at the right front corner; the underside.
 
 The prompts of the options are `option-prompt.txt` with `option-<a|b|c>.txt`: they say `KEEP`, `ADAPT` or
-`REPLACE` for each number of this list. `make_option.sh` sends them.
+`REPLACE` for each number of this list. `make_option.sh` sends them; `fix_option.sh` corrects a picture and keeps its scale.
