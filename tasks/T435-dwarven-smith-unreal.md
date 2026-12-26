@@ -33,7 +33,7 @@ changes. Missing were the pictures of a match.
 - [x] In the match by `unreal/units/dwarven-smith.json`, with far versions and all clips, inside the standard
 - [x] Audit without a warning: only its date changed
 - [x] Recruited by button and by key
-- [ ] Tested in the primary checkout
+- [x] Tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
 
@@ -52,6 +52,9 @@ changes. Missing were the pictures of a match.
 
 In a match in the worktree: three Smiths trained, two by S and one by a click on the card; they ran in a group and killed
 a red Infantry (a Crossbow and a Lord stood by them). Not looked at in a match: IdleInspect, his death, building.
+
+In the primary checkout after the merge: built, 156 of 156 of `Warlords.Game`, in three engines side by side. 68 of 68 of the Hub
+(art and unit standard).
 
 ## Review
 
