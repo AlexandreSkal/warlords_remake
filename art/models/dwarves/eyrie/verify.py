@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from holes import holes
+
 OUT, LEVEL = Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 1
 FILE = lambda n: OUT / ("eyrie-light.glb" if n == 1 else f"eyrie-level-{n}-light.glb")  # noqa: E731
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
@@ -37,35 +39,6 @@ def load(path):
     up = lambda q: np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1)
     return doc, {node["name"]: [(up(get(p["attributes"]["POSITION"])), get(p["attributes"]["TEXCOORD_0"]), up(get(p["attributes"]["NORMAL"])), get(p["indices"]).reshape(-1, 3).astype(int),
                                  doc["materials"][p["material"]]["name"], "COLOR_0" in p["attributes"], "TANGENT" in p["attributes"]) for p in doc["meshes"][node["mesh"]]["primitives"]] for node in doc["nodes"]}
-
-
-def holes(tri, step=.06):
-    """Looks from above and from the game camera, four sides: (how many hit the building, points where the first face hit is a back)."""
-    seen, out = 0, []
-    for tilt, turn in [(90, 0)] + [(55, 45 + 90 * i) for i in range(4)]:
-        e, a = np.radians(tilt), np.radians(turn)
-        to = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])  # to the camera
-        x = np.array([-np.sin(a), np.cos(a), 0])
-        q = tri @ np.stack([x, np.cross(to, x), to], 1)
-        lo, size = q[..., :2].min((0, 1)), np.ceil(np.ptp(q[..., :2].reshape(-1, 2), 0) / step).astype(int) + 1
-        depth, front = np.full(size, -np.inf), np.ones(size, bool)
-        for t in q:
-            i0, i1 = np.ceil((t[:, :2].min(0) - lo) / step).astype(int), np.floor((t[:, :2].max(0) - lo) / step).astype(int) + 1
-            (ax, ay), (bx, by) = t[1, :2] - t[0, :2], t[2, :2] - t[0, :2]
-            d = ax * by - ay * bx
-            if (i1 <= i0).any() or abs(d) < 1e-9:
-                continue
-            X, Y = np.meshgrid(*(lo[k] + step * np.arange(i0[k], i1[k]) - t[0, k] for k in (0, 1)), indexing="ij")
-            u, v = (X * by - Y * bx) / d, (ax * Y - ay * X) / d
-            z = np.where((u >= 0) & (v >= 0) & (u + v <= 1), t[0, 2] + u * (t[1, 2] - t[0, 2]) + v * (t[2, 2] - t[0, 2]), -np.inf)
-            part = np.s_[i0[0]:i1[0], i0[1]:i1[1]]
-            near = z > depth[part]
-            depth[part] = np.where(near, z, depth[part])
-            front[part] = np.where(near, d > 0, front[part])
-        seen += np.isfinite(depth).sum()
-        i, j = np.nonzero(~front)
-        out.append(np.stack([lo[0] + step * i, lo[1] + step * j, depth[i, j]], 1) @ np.stack([x, np.cross(to, x), to]))
-    return seen, np.concatenate(out)
 
 
 SITE = ["crane", "stock", "wall", "works"]
