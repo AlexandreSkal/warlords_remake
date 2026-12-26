@@ -1,0 +1,22 @@
+PARTS:
+1. Great dome - ADAPT: same smooth dome as wide as the shaft; bare dark iron with a little brown rust, exactly the domes of image 3.
+2. Lip under the dome - ADAPT: same place; a thick uneven rounded rim of pale clay, like the rims of the domed Armory in image 3.
+3. Shaft - ADAPT: same straight round tube; ochre-brown clay in deep, wavy, broken, nearly level layers with dark rain streaks, as on the Armory.
+4. Turrets - ADAPT: same thin free tubes with slanting lower ends, equally high; a fifth thicker, in darker red-brown clay with the same layers.
+5. Turret domes - ADAPT: same small iron domes, the iron of part 1.
+6. Turret lips - ADAPT: same place; thick pale clay rims like part 2.
+7. Turret windows - ADAPT: same one on the outer face of each turret; a broader frame of thick hammered copper with some tarnish.
+8. Struts - ADAPT: same place; one thick square oak beam from each turret into the shaft.
+9. Shaft windows - ADAPT: same places, two at the right, one at the left; frames of part 7.
+10. Collar of ribs - ADAPT: same collar at the waist, fewer and thicker ribs, square old dark oak posts with worn ends; under each turret a fan of five heavy oak brackets carries it, daylight between them.
+11. Lower tower - ADAPT: same narrow waist and flaring foot in the clay of part 3; right under the collar one narrow worn BLUE iron band all around the clay, like the bands of the Tower in image 3.
+12. Large windows - ADAPT: same places; frames of part 7, the thickest.
+13. Stars - ADAPT: same arc of six stars over the door; each larger, with eight thick short points, cut from hammered aged brass, dull in the hollows, held by one nail.
+14. Door frame - ADAPT: same tall, almost pointed arch leaning back with the wall; larger rough stone blocks in worn, chipped BLUE paint, like the door frame of the Armory.
+15. Door - ADAPT: same single leaf of dark planks, with two iron straps.
+16. Knob - REPLACE: by one heavy round iron ring at the same place.
+17. Door sill - ADAPT: same low pale tan step, thicker, hollowed by use.
+18. Slabs at the foot - ADAPT: same slabs leaning around the foot, not at the door; thicker, uneven, pale clay with chipped corners and mud.
+19. Rails - ADAPT: same two pairs of low posts with knobs along the way to the door; thicker, of pale clay, a dark iron bar in each pair.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, as one of the family of the approved clay Armory, Citadel and Tower. Add nothing that is not in the list: NO further blue, NO further windows, NO lamps, NO banner.
