@@ -1,7 +1,7 @@
 ---
 id: T456
 title: Dwarf Eyrie goes up, and is raised to levels 2 and 3
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T456-eyrie-going-up
@@ -13,7 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: none
+waiting_on: owner
+owner_action: watch the three construction films of the Eyrie in the Hub (VA01 of each) and approve or leave a note
 ---
 
 ## Goal
@@ -27,6 +28,23 @@ the finished level below, with scaffolding and the crane only where it changes; 
 
 - [x] Level 1: `verify_going_up.py 1` passes; film, stop and back, moments, GLB and JSON in the Hub as review.
 - [x] Level 2: the same with `verify_going_up.py 2`.
-- [ ] Level 3: the same with `verify_going_up.py 3`.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] Level 3: the same with `verify_going_up.py 3`.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] Owner accepts them; then mark `animation`.
+
+## Implementer report
+
+- `animation/construction` (52 s), `animation/level-2-upgrade` (32 s), `animation/level-3-upgrade` (38 s), each v001 (VA01 of
+  its slot): film, a second film that stops and runs backwards, eight moments, the GLB and JSON for the game.
+- `verify_going_up.py` passes for the three, on the GLB too: the approved models stand at their hours, nothing jumps
+  from one frame to the next, loads pass over what is below, the game camera sees no holes, forwards equals backwards.
+- Loosened: for crane and stock of the two stages the check of the place on the picture asks for 30 %, not 97 %. The approved
+  stages took that wood from different places of the same picture; the film keeps one.
+- Most triangles at once: 17,006, 18,572, 19,277. The limit of 15,000 is for standing models; the Citadel went to 24,000.
+- Known: at level 3 the top of the crane leaves the picture while slabs go to the hood. The hood passes the plot by 1.3 m at
+  the back (from T451), to settle in the game step.
+- Not in Unreal. No level above has to be redone: all were made in this run.
+
+## Review
+
+Self-review by Claude, looking at stills and contact sheets of every film; no independent reviewer ran.

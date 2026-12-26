@@ -61,7 +61,7 @@ One number, progress 0 to 1, gives the place of every piece, so the work stops a
 
 ```sh
 # <work> with room for 3 GB; <light>: models and pictures of run_light.sh; <clips>: animation folder of the Dwarven Smith
-blender -b --factory-startup -P make_light.py -- ... places        # places-N.pickle, then align_places.py once on each
+blender -b --factory-startup -P make_light.py -- <work> <level> places   # then align_places.py <work>/places-N.pickle <light> <level>, once
 blender -b --factory-startup -P empty_ground.py -- <work>/ground before|site|after
 python3 verify_going_up.py <level> <work> <light> [<glb>]
 ./run_going_up.sh mesh <level> <work>

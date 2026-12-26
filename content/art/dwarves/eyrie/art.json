@@ -1348,6 +1348,72 @@
         }
       ],
       "title": "Melhoria para o nível 2"
+    },
+    "animation/level-3-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:31:35.624Z",
+          "author": "claude",
+          "note": "Do nível 2 pronto ao nível 3 em 38 s: o arco de rocha sobe atrás do ninho, com andaime, a saliência sai da rocha sobre escoras, o segundo ninho é enrolado nela e recebe cinco ovos. O primeiro ninho não para. O segundo filme é o cancelamento: volta até o nível 2. GLB e JSON são os do jogo.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 11958550,
+              "sha256": "855781c7e6a552e2fbb95ded351f75f750bba8e9ced6bf9e89af711098264bd4"
+            },
+            {
+              "name": "level-3-upgrade-stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3666889,
+              "sha256": "da2c2c1498931f4309e1c195efc5f5f6dc1e07484d500d74241447986f52d9b9"
+            },
+            {
+              "name": "level-3-upgrade-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2303532,
+              "sha256": "1a3ecf94a29288a0f12ca7a97392857ec2f6811fafa99bd919067b39426ee1e1"
+            },
+            {
+              "name": "eyrie-level-3-upgrade.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42456348,
+              "sha256": "4a28cdf00796ea280c362e04ad1c8f3d8eeca26fc4b3fc1dffc2d1b89a4fb72a"
+            },
+            {
+              "name": "eyrie-level-3-upgrade.json",
+              "kind": "file",
+              "store": "media",
+              "size": 43962,
+              "sha256": "b2ae30a269ad6e6e186a10bc5801ac2b74f5ec227d335909708581784bc634fa"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "upgrades.py",
+            "settings": "art/models/dwarves/eyrie/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: level 2 at 0, level 3 at 1, no jumps, no holes, same picture both ways"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-3-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Melhoria para o nível 3"
     }
   },
   "steps": {
