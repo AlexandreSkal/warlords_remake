@@ -75,7 +75,6 @@ The commands of level 3 with `level-2` at the end; `draw_level.sh 2 ...`.
 | High detail, source only | 381,054 |
 
 - Low, wide hoods, two carts, no bench and an empty track; everything else follows level 3. The flames are left out here too.
-- `coming_back.py` and its scripts know levels 1 and 3 only: the return of level 2 needs hours of its own.
 
 ## The mine coming back (T365)
 
@@ -118,6 +117,13 @@ The same scripts with `level-3` at the end (`make_mine.py -- <work> level-3 piec
   differ one day, take the places from the models as `art/models/dwarves/armory/align_places.py` does.
 - The tufts of the field are joined for the film (`gather`): a frame took over a minute on the busy machine, now under a second.
   On a busy machine give `OMP_NUM_THREADS=1` and `JOBS=2`.
+
+### Level 2 (T454)
+
+The same scripts with `level-2` at the end. `coming_back_level_2.py` stands on the class of level 3 and changes only what differs:
+free ground, places of the flames, and the carts. The left cart keeps a layer of its own heap; the right one sinks, and
+comes back when the blocks on its place are gone. Fallen pieces of the ruin may differ between two runs of `pieces`: if
+`verify_coming_back.py` finds a brick just over 12 mm off, run `pieces` again.
 
 ## In Unreal (T381)
 
