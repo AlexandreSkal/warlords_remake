@@ -33,7 +33,7 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 
 - [x] `Economy.Model` failed for level 2 before the import and passes after it.
 - [x] Units walk round it; converted, razed and back in a match.
-- [ ] Imported and tested in the primary checkout.
+- [x] Imported and tested in the primary checkout.
 - [x] In the Hub as review.
 
 ## Implementer report
@@ -48,6 +48,13 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 - In a match three Dwarves sent through it arrive, 4.2 m from its middle at the nearest (its plot reaches 3.75 m).
 - `L_Match` has gold mines of level 2: they wear it. The pictures show one put there with `warlords.Mine`.
 - A dry one looks like a full one, as at levels 1 and 3. No dust when it falls.
+
+## Validation results
+
+`Economy.Model` failed first ("level 2 of the Gold Mine has its own") and passes with the model. In the worktree 156 of 157
+`Warlords.Game` tests ran and pass; `Hud.Screen.Upgrade` was not run (over 20 GB of memory, T444). In the primary checkout, after
+the merge, 155 of the same 156; `Computer.Match` failed once, with two engines open on the checkout, and passed twice when
+repeated. It is known to differ from run to run (T424); the cause of this failure was not looked for further.
 
 ## Review
 
