@@ -1,7 +1,7 @@
 ---
 id: T418
 title: Final concept of the Dwarf Foundry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T418-foundry-concept
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve or comment on concept/character of the Foundry in the Hub
+waiting_on: none
 ---
 
 ## Goal
@@ -29,7 +28,7 @@ The owner picked option A, "Fiel: Forno, Roda e Serra" (VA01), on 2026-12-25: re
 - [x] All 24 parts of `wbc2-details.md` and every detail of VA01 are there.
 - [x] Places, size and cameras of `scale/blockout.py`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`.
+- [x] Owner approved `concept/character`. (2026-12-25)
 
 ## Implementer report
 
