@@ -712,6 +712,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:18:17.611Z",
+          "author": "claude",
+          "note": "The Foundry going up, 51 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T442). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 14964630,
+              "sha256": "59cce502649ef275204683162d16c4962d064f415716e954c6ea04501e3bc87f"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4635507,
+              "sha256": "ed223fe112d320a84ba00a69e18a24585fc7076485160c5c666fe8403bccfa99"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5251486,
+              "sha256": "f9d33d4cb6737329764727ae88505c431246c0365f5de02c0977fb5a6be33560"
+            },
+            {
+              "name": "foundry-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 35944408,
+              "sha256": "d727a4eee9329a25aa16ad494264b96d6b522fa63739ed6a02fa8ef773eb66e0"
+            },
+            {
+              "name": "foundry-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 45070,
+              "sha256": "33f0eda77c107d4d763c921ac8e54d44b9a34f36be9eda07a4e679ebdf90a181"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/foundry/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The slipway for the axle and the order after stage 2 are in no approved picture. Smiths may pass through things for a moment; when the work is taken down two of them cross the lying saw. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

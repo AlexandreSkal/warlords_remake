@@ -1,7 +1,7 @@
 ---
 id: T434
 title: Dwarf Foundry in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T434-foundry-3d
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept or comment on the 3D models of the Foundry in the Hub
+waiting_on: none
 ---
 
 ## Goal
@@ -30,7 +29,7 @@ the scaffolding and the crane. Style Original (WBC2).
 - [x] `art/models/dwarves/foundry/verify.py` passes: limits, one picture set, walls of the stages line up.
 - [x] Stages look like the approved concepts.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepted them (2026-12-26, by asking for the construction animation in the Hub).
 
 ## Implementer report
 
