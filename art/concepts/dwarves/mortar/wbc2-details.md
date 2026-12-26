@@ -57,3 +57,20 @@ front, three bombs on a sleeper).
 `fix_option.sh` corrects a drawn option (`fix-prompt.txt` + `option-*-fix.txt`). The image tool did not keep the size of
 the dwarves against the machine from words, so `layout_option.sh` lays the machine of the sheet over the guide and
 has that collage painted (`layout-prompt.txt`): this gave the right size at the first try.
+
+## Sides and stages (T471)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. A part is there or not, so nothing moves from one stage to the next.
+
+| Stage | There | WBC2 (`BWMOz.RLE`) |
+|---|---|---|
+| 1, foundation | Both beams with axle ends and knobs, both brackets with an open seat, the bowl with its hoop, a bed of rammed clay inside it, the case of the furnace up to 0.55 m | First stage; there the brackets are square blocks with bolts on top and the furnace has not begun |
+| 2, half built | The bare barrel with its trunnions, neck open; the case of the furnace up to 2.24 m, open | Second stage; the furnace of the third stage has begun, without lid, grate and hoses |
+
+New are only the insides that the finished machine hides. The brackets are cut out for the drum and for the barrel,
+which runs through them in VA02: the same pieces can serve a barrel that moves.
+In stage 1 the barrel waits beside the machine; in stage 2 the crane holds the mouth with its spikes, and band, mantle, lid
+with grate and knobs, and the six hoses wait on the ground. Timber: a crib under the bowl, two spreaders between the beams, stakes
+(stage 1), a trestle at the far beam that grows, a low one at the furnace and two ladders (stage 2).
+Crane, stock and Smiths are only in the concepts. The Smiths have the size of the match (T420): 2.24 m.

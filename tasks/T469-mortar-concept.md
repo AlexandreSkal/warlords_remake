@@ -1,7 +1,7 @@
 ---
 id: T469
 title: Final concept of the Dwarf Mortar
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T469-mortar-concept
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character (VA02) in the Hub, or ask for changes
+waiting_on: none
 ---
 
 ## Goal
@@ -28,7 +27,7 @@ The owner picked option A, "Fiel: Ferro Liso e Madeira Clara" (VA01), on 2026-12
 - [x] All 19 parts of `wbc2-details.md` and every detail of VA01 are there.
 - [x] Places, size and cameras of `scale/blockout.py`: the game picture laid over `guide-game.png` has the same outline.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`.
+- [x] Owner approved `concept/character` (2026-12-26, in the Hub).
 
 ## Implementer report
 
