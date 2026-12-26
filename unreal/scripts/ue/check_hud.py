@@ -561,13 +561,18 @@ wide {os.environ.get('BUILD_WIDE_BOTH', WIDE)}
 photo {OUT}/sides.png
 10
 """
-if os.environ.get("HUD_RAISE"):  # by play_match.sh --raise: the Citadel of a player from level to level, by its key and by its button, one of them cancelled each time (T436)
+if os.environ.get("HUD_RAISE"):  # by play_match.sh --raise: the Citadel of a player from level to level, by its key and by its button, one of them cancelled each time (T436); RAISE_TYPE=eyrie RAISE_NAME=Eyrie for another building (T467)
     WIDE = os.environ.get("BUILD_WIDE", "46")
     QUICK = os.environ.get("RAISE_QUICK")  # only the pictures: the work is moved on in the match
     BUTTON, SLOT = os.environ.get("RAISE_BUTTON", "862 855"), os.environ.get("RAISE_SLOT", "380 970")  # where the button and the first place of the queue are
-    MESH = lambda n: f"SM_Citadel{n if n > 1 else ''}Wbc2"  # noqa: E731
+    TYPE, NAME = os.environ.get("RAISE_TYPE", "citadel"), os.environ.get("RAISE_NAME", "Citadel")
+    OTHER = TYPE != "citadel"
+    MESH = lambda n: f"SM_{NAME}{n if n > 1 else ''}{'' if OTHER else 'Wbc2'}"  # noqa: E731
+    BASE = "bring citadel 1 21 -21\n10\n" + "work 1 1 upgrade\n20\n" * 4 if OTHER else ""  # what its levels need, below the view
     NEAR = [("dwarf-infantry", -10, -7), ("dwarf-crossbow", -12, -5.5), ("dwarf-lord", 4.5, -9.5), ("runelord", 7, -10.5), ("dwarf-runner", 1.8, -11.5)]
-    TOP = int(os.environ.get("RAISE_TO", 5))
+    if OTHER:  # it is smaller, so they stand closer
+        NEAR = [("dwarf-infantry", -8.5, -3.5), ("dwarf-crossbow", -9.5, -1), ("dwarf-lord", 7.5, -4.5), ("runelord", 9, -2.5), ("eagle", 7, 4)]
+    TOP = int(os.environ.get("RAISE_TO", 3 if OTHER else 5))
     STEPS = f"""
 move 960 500
 60
@@ -579,9 +584,9 @@ key H
 5
 click {os.environ.get("BUILD_HERO", "560 620")} right
 60
-bring citadel 1 {os.environ.get("RAISE_AT", "-7 2")}
+{BASE}bring {TYPE} 1 {os.environ.get("RAISE_AT", "-7 2")}
 5
-house Citadel
+house {NAME}
 look house
 wide {WIDE}
 """ + "\n".join(f"beside {k} 1 {x} {y}" for k, x, y in NEAR)
@@ -595,7 +600,7 @@ stock 9000 9000 9000 9000
 wide {WIDE}
 on house
 15
-expect Citadel
+expect {NAME}
 {ask}
 5
 expect queue 1
@@ -630,13 +635,13 @@ reel 0
 name back-{n + 1}
 on house
 15
-expect Citadel
+expect {NAME}
 shot {OUT}/level-{n}-in-match.png
 10
 photo {OUT}/level-{n}-in-game.png
 10
 """
-    STEPS += f"bring citadel 2 {os.environ.get('RAISE_OTHER', '-6 -14')}\n10\n" + "work 2 1 upgrade\n20\n" * (TOP - 1) + f"wide {float(WIDE) * 1.5}\n20\nphoto {OUT}/sides.png\n10\n"  # both sides at that level
+    STEPS += f"bring {TYPE} 2 {os.environ.get('RAISE_OTHER', '-6 -14')}\n10\n" + ("bring citadel 2 40 -40\n10\n" if OTHER else "") + "work 2 1 upgrade\n20\n" * (TOP - 1 + 4 * OTHER) + f"wide {float(WIDE) * 1.5}\n20\nphoto {OUT}/sides.png\n10\n"  # both sides at that level
 if os.environ.get("HUD_TRAIL"):  # the mark of an order and the way of a chain of them, instead (T265)
     STEPS = f"""
 move 960 500

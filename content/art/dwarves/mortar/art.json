@@ -192,6 +192,288 @@
           "code": "VA02"
         }
       ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:29:37.077Z",
+          "author": "claude",
+          "note": "Four sides of the finished machine, straight on, from the solid of VA02; left is the building's own left. No loose props",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1456877,
+              "sha256": "2e4ca6b454e1afee3a623a0a79b3614313a6ae8c05ffd3410a00f0b988e2066a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1435026,
+              "sha256": "1bc40b24777159aaee78f098a35e208f23e98120b06c85158233e6e7ff1010de"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1443231,
+              "sha256": "d5859a7fe7ea9eea2306a546147e484a8cb4692027fe66324b5dca1116f1e4bb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1447116,
+              "sha256": "66de2499c51d5695bb0010ef1d1b270c94dd1a4834544909eda2cd735a6ef57f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BWMOz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/mortar/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; same footprint, stages inside the outline of the finished machine, wood and iron of the same colour"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:29:37.300Z",
+          "author": "claude",
+          "note": "Foundation: both beams, brackets with an open seat, open bowl with hoop and clay bed, foot of the furnace. The barrel waits beside it. One crane, stock in rows, eight Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2052152,
+              "sha256": "3aec77882a56f2da60e2efb555a3f9596f8b2d243d53c40082a3a1df5725a9ce"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3867710,
+              "sha256": "ba75873126c267f76e27397035a3cce0055dc9c60b0a7a47098d8084764ad932"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BWMOz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/mortar/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and materials as VA02, taken from its solid; first stage of WBC2, plus the foot of the furnace"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Etapa 1: fundação"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:29:37.419Z",
+          "author": "claude",
+          "note": "Half built: bare barrel with trunnions, open furnace case, trestle, low bench, two ladders. The crane holds the mouth with its spikes; blue band, brass mantle, furnace lid and hoses wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2385504,
+              "sha256": "8c233f42984af89dee8d1643128ec83aad73fd6ceee9654cbbe8a0c39b63bfb4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3884238,
+              "sha256": "6b6c880ffc8cdc10b224651fe53d9e0ff3ecbd2125169b08f7f8648f851c7eea"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BWMOz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/mortar/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and materials as VA02, taken from its solid; second stage of WBC2, plus the case of the furnace"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Etapa 2: metade pronta"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:29:37.538Z",
+          "author": "claude",
+          "note": "Four sides of the foundation from 30 degrees above, at the scale of the finished machine; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1469466,
+              "sha256": "982983fa0404d465831a8f4efd6e214940114529d324983606c3fac0a03bf0b6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1626212,
+              "sha256": "a622d016031714f17647899bcf583f199c3cd527951012f60957bd9621fdb17b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1574588,
+              "sha256": "f6420e2dff2f48538ac244e526f5680238c06d8d826ac546c7b420997992705c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1360370,
+              "sha256": "4922995f890ce84f141274fb081cd4f83ca3c42e94b84d978203874573e57e53"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BWMOz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/mortar/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; same footprint, stages inside the outline of the finished machine, wood and iron of the same colour"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Etapa 1: quatro lados"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:29:37.764Z",
+          "author": "claude",
+          "note": "Four sides of the half-built machine from 30 degrees above, at the scale of the finished one; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2031575,
+              "sha256": "bfa1733d20e17d47c6827d6482fca58b25ae6b2dae501b68d1adb61d9e0b0ce2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2144819,
+              "sha256": "8b7ee56cf075249737e0464132ac95bc408ec4961b5715f794d135d3c7c58962"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2105565,
+              "sha256": "bdb74222ce4b19ef64cd90926d1d3a9bbd69ca4295ee99f98c505298134aa84b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1824214,
+              "sha256": "8e4b5a0a44f9d82eb48102bb32eca4de6eb11b183cd986203f4ee02830e77616"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BWMOz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/mortar/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; same footprint, stages inside the outline of the finished machine, wood and iron of the same colour"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Etapa 2: quatro lados"
     }
   },
   "steps": {

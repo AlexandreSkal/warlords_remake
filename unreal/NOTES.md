@@ -733,6 +733,14 @@ name is that of `content/balance/` without spaces, because the match looks for `
   `BUILD="workshop B W" BUILD_NAME=Workshop BUILD_WIDE=32 BUILD_NEEDS="citadel 2" BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
   BUILD_SPOT="1080 480" BUILD_OTHER="11 -7" BUILD_WIDE_BOTH=46 scripts/play_match.sh --build <out-dir>`.
 
+- The Dwarf Eyrie (T467), three levels: `export_eyrie.py -- <light> <work> .../SourceArt` (folders of `make_light.py` and
+  `make_going_up.py` of `art/models/dwarves/eyrie/`), `make_rubble.py` for `Eyrie`, `Eyrie2` and `Eyrie3`, then `import_building.py`
+  for the three in this order: an upgrade shows the pictures of the levels below. Its crane follows a list of places (`site_move.py`).
+  `BUILD="eyrie B E" BUILD_NAME=Eyrie BUILD_WIDE=32 BUILD_NEEDS="citadel 3" BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
+  BUILD_SPOT="1080 480" BUILD_OTHER="11 -7" BUILD_WIDE_BOTH=46 scripts/play_match.sh --build <out-dir>`, and
+  `RAISE_TYPE=eyrie RAISE_NAME=Eyrie BUILD_WIDE=28 scripts/play_match.sh --raise <out-dir>`.
+  `Hud.Screen.EyrieUpgrade` tests the upgrade of a building with little memory; that of the Citadel takes over 20 GB.
+
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
 `gameStyle` in `content/art/<race>/style.json` says which of the `buildingStyles` the match shows: `wbc2` (the original, the

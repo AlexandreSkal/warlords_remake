@@ -1,10 +1,11 @@
 """What every building needs on its way to Unreal: meshes with the hours of the work, simple shapes, FBX files.
-Used by export_fortress.py (the Citadel), export_tower.py, export_armory.py and export_foundry.py. Runs in Blender.
+Used by the export_*.py of the buildings. Runs in Blender.
 
 Triangles are arrays [n][3][8]: place in metres of the art, normal, place on the picture."""
 import math
 import os
 
+import bmesh
 import bpy
 import numpy as np
 
@@ -65,6 +66,29 @@ def hulls(name, rings, scale):
         me = bpy.data.meshes.new("hull")
         me.from_pydata((faced(co) * 100 * scale).tolist(), [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)])
         out.append(bpy.data.objects.new(f"UCX_{name}_{i:02d}", me))
+        bpy.context.scene.collection.objects.link(out[-1])
+    return out
+
+
+LOOKS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
+
+
+def wrapped(name, groups, scale=1):
+    """Simple shapes, each the hull of the outermost corners of one group of points; a group too flat for one is left out."""
+    out = []
+    for q in groups:
+        if len(q) < 4 or np.ptp(q[:, 2]) < .4:
+            continue
+        far = q[np.unique((q @ LOOKS.T).argmax(0))]
+        bm = bmesh.new()
+        for v in faced(far) * 100 * scale:
+            bm.verts.new(v)
+        made = bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.delete(bm, geom=list({v for v in (*made["geom_interior"], *made["geom_unused"]) if isinstance(v, bmesh.types.BMVert)}), context="VERTS")
+        me = bpy.data.meshes.new("hull")
+        bm.to_mesh(me)
+        bm.free()
+        out.append(bpy.data.objects.new(f"UCX_{name}_{len(out):02d}", me))
         bpy.context.scene.collection.objects.link(out[-1])
     return out
 
