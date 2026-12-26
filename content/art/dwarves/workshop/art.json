@@ -9,8 +9,8 @@
   "style": "wbc2",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -145,6 +145,61 @@
         }
       ],
       "title": "Moderna: Cúpula que Abre e Balcão"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:43:49.283Z",
+          "author": "claude",
+          "note": "Option A refined as a solid: fine broken layers in the clay with rain streaks, two iron shells with a black smoke hole, pale clay foot with a chipped edge, barbed heads in the racks, curls of wood behind the window",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2861384,
+              "sha256": "51577f3e94544033cc1a72e7fccd8083a2843b0c354924d9673ef9f9a78f4aa2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3823094,
+              "sha256": "3ebdc4f2dcba216f30b58098c0af8de9d6d4ceec9d04fa4cf0599b38c1ebd849"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/workshop/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Dwarf Workshop sprite (BPWS), enlarged",
+              "scale guide, art/concepts/dwarves/workshop/scale",
+              "clay, iron and light of the Foundry and the Armory, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 20 parts of wbc2-details.md and every detail of VA01 are there, at the size of the scale guide. The dome is smooth, without the hammered dents of VA01. A rack and the tip of the ramp pass the cells by 0.5 m in front. A thin lit edge of clay shows where the slit meets the smoke hole. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Duas Chaminés e Caveiras"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-26T02:28:34.874Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }

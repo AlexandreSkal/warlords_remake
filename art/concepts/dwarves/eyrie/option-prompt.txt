@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy the full size originals from where the tool stores them, never shrink them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list, counting eggs (6), standing stones (4) and blue bands (4); if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the EYRIE OF THE DWARVES, level 1: a giant nest on a crag of rock, where the war eagles hatch, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged; below it its details: nest and eggs, crag with hanging roots, foot, the four stones. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same building as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, number and position of every part, and layout of sheet.png. Its flat facets and stiff fans mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the building on the screen and against the dwarves and the eagle.
+Image 4 (family.png): four approved buildings of the same base. Use them for realism, light, blue paint and wear, and for materials where the PARTS say so; do not copy their shapes, domes, doors or windows.
+Image 5 (units.png): approved Dwarf Infantry and the approved Eagle in the game: the units to show in in-game.png. Ignore the skeletons, the dark light and their large size.
+
+SCALE: a dwarf is 1.40 m. The crag is 5.4 m wide, the nest 5.2 m across with a ring 1.6 m thick, the tips of the eggs are 7.3 m high, the stones 1.35 to 1.75 m. An egg is almost as high as a dwarf. The eagle is 2.6 m from wing tip to wing tip.
+
+POSE: as in image 1 in every front view. The nest sits off the middle: it hangs free over the crag at the LEFT and is nearly flush with it at the RIGHT.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK (the original does not show it): the same crag in bare tilted slabs down to the ground, the same nest and eggs; no standing stone directly behind, only the far left and far right stones are seen, on swapped sides.
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real place, old and weathered: rain streaks, dust, bird droppings, chips, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Rock is natural rock, never bricks or cut blocks. Straw is thousands of real dry stalks, never plastic, rope tyre or bread. Team colour one worn medium blue #2F5FA8, only on the parts named above; the small spots of the eggs are a paler slate blue; nothing else is blue. No door, no window, no banner, no cartoon, no toy look, no gold, no letters, no runes, no text, no glowing magic, no fire, no smoke.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no birds, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing, 16:9: the building stands at the same place and has the same size on the screen as there, whole, about 45 % of the height of the picture, wide grass all around it. Open grass with trodden mud around the stones, overcast daylight. Seven Dwarf Infantry as in image 5, as SMALL as the dwarves of image 3 and at about the same places, walk past and stand guard; one Eagle as in image 5 glides at the left of the nest, at the size and place of the one in image 3. No other building, no interface, no text, no health bars.
