@@ -241,6 +241,24 @@ namespace WarHudDemo
 			if (Now->Player()->Under(FVector2D(Number(2), Number(3)) * Wide.Y / 1080.0, Body, Ground)) { World->GetSubsystem<UWarBuildings>()->SpawnBuilding(*Args[1], 1, Ground, 0, true); }
 		}
 		else if (Word == TEXT("stock")) { World->GetSubsystem<UWarMatch>()->Side(1)->Stock = {int32(Number(1)), int32(Number(2)), int32(Number(3)), int32(Number(4))}; }
+		else if (Word == TEXT("work")) // "work Side Share": what the buildings of a side make is at least so far; "work 2 1 upgrade" first asks for their next level
+		{
+			UWarMatch& Match = *World->GetSubsystem<UWarMatch>();
+			for (UWarBody* Body : TArray<TObjectPtr<UWarBody>>(Match.Bodies()))
+			{
+				UWarBuilding* Building = Cast<UWarBuilding>(Body);
+				if (!Building || Building->GetSide() != int32(Number(1))) { continue; }
+				if (Args.Last() == TEXT("upgrade"))
+				{
+					FWarCommand Command;
+					Command.Verb = TEXT("upgrade");
+					Command.Subject = Building;
+					Match.Side(Building->GetSide())->Stock = {9000, 9000, 9000, 9000};
+					Match.Command(Building->GetSide(), Command);
+				}
+				if (!Building->Queue.IsEmpty()) { Building->Queue[0].Done = FMath::Max(Building->Queue[0].Done, Building->Queue[0].Seconds * float(Number(2))); }
+			}
+		}
 		else if (Word == TEXT("army"))
 		{
 			for (int32 Index = 0; Index < int32(Number(1)); ++Index)
@@ -261,7 +279,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, work Side Share [upgrade], expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 

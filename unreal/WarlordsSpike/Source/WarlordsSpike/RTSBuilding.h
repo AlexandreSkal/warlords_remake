@@ -46,6 +46,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
 	TObjectPtr<UStaticMesh> Site;
 
+	/** For a higher level: the work that turns the finished level below into this one (T436). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TObjectPtr<UStaticMesh> FromBelow;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
 	TObjectPtr<UStaticMesh> SmokePuffs;
 
@@ -67,6 +71,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Building", meta = (ClampMin = "0", ClampMax = "1"))
 	float Progress = 1.f;
 
+	/** How far the work for its next level is seen: 0 is the finished building it still is. */
+	UPROPERTY(BlueprintReadOnly, Category = "Building")
+	float Raised = 0.f;
+
 	/** Somebody is working on it. */
 	UPROPERTY(BlueprintReadWrite, Category = "Building")
 	bool bBuilding = false;
@@ -80,6 +88,12 @@ public:
 
 	/** Its lamps and what glows in it. */
 	void SetFire(bool bBurns);
+
+	/**
+	 * It is on its way to the look Next, Done of 1, in Seconds. Without Next, or with less done than is seen, what was
+	 * raised is taken down again, twice as fast as it went up.
+	 */
+	void SetRaising(const ARTSBuilding* Next, float Done = 0.f, float Seconds = 1.f);
 
 	/** Looks like another building from now on: its meshes, lights and times. */
 	void Wear(const ARTSBuilding& Other);
@@ -99,6 +113,12 @@ private:
 	void HangLamps();
 
 	bool bFire = true;
+	float RaisedTo = 0.f; // where the work stands by the rules
+	float RaiseSeconds = 1.f;
+
+	/** The work for the next level that is seen while Raised is over 0. */
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMesh> Raising;
 
 	FLinearColor Banners = FLinearColor(0.05f, 0.15f, 0.8f);
 
