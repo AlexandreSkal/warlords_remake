@@ -1,7 +1,7 @@
 ---
 id: T409
 title: Return animation of the Quarry, level 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T409-quarry-level-3-return
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at animation/level-3-construction (VA01) in the Hub; accept it or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ quarry of level 3 from its ruin to the finished one, as at level 1, driven by on
 - [x] Level 1 moves exactly as before.
 - [x] The film shows the approved ruin, half restored and finished quarry; a second one stops and runs backwards.
 - [x] In the Hub as review.
-- [ ] The owner accepts it.
+- [x] The owner accepted it (2026-12-25, by starting the next stage in the Hub).
 
 ## Implementer report
 
