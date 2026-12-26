@@ -95,6 +95,10 @@ Size and camera come from plain blocks before any picture is generated
 `construction.py` for the four sides, the stages and a draft film.
 Every option gets a name, given with `--title`.
 
+The art stays in metres of 2 m a cell, but the match draws buildings and mines 0.625 times as large
+(`cell-cm` in `content/mechanics/building-scale.json`, T420). So a dwarf of 1.40 m stands beside them as
+if he were 2.24 m in the art: make doors, steps and the dwarves of a new scale guide for that size.
+
 The Hub starts and follows them like a unit (T229): the page of a building, or
 Flow, has the button for the three concepts. Each stage of the Flow follows the
 Dwarf Citadel, the first building that went through all of them:

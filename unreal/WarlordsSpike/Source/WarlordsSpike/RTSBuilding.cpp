@@ -126,6 +126,7 @@ void ARTSBuilding::Show()
 	Body->SetCustomPrimitiveDataFloat(FireSlot, bFire ? 1.f : 0.f);
 	Smoke->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
 	Smoke->SetVisibility(bFire && Progress >= SmokeFrom);
+	const float Worn = GetActorScale3D().X; // a smaller house has smaller fires, or its walls would glare
 	const float Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.f;
 	for (int32 Index = 0; Index < Lamps.Num() && Index < Lights.Num(); ++Index)
 	{
@@ -135,7 +136,11 @@ void ARTSBuilding::Show()
 			const float Beat = Time * 7.f + Index * 2.4f;
 			const float Flicker = 1.f + 0.10f * FMath::Sin(Beat) + 0.07f * FMath::Sin(Beat * 2.3f + 1.f);
 			Lamps[Index]->SetVisibility(bFire && Progress >= Lights[Index].LitFrom);
-			Lamps[Index]->SetIntensity(Lights[Index].Candelas * Flicker);
+			Lamps[Index]->SetIntensity(Lights[Index].Candelas * Flicker * Worn * Worn);
+			if (!FMath::IsNearlyEqual(Lamps[Index]->AttenuationRadius, LampReach * Worn))
+			{
+				Lamps[Index]->SetAttenuationRadius(LampReach * Worn);
+			}
 		}
 	}
 }

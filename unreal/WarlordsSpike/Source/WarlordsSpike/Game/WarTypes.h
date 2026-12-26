@@ -28,9 +28,14 @@ namespace War
 	constexpr int32 DamageTypes = 5;
 	constexpr int32 Attributes = 4;
 	constexpr int32 Skills = 10;
-	constexpr float Cell = 200.f;          // cm a side of a cell of the building grid
+	constexpr float Cell = 200.f;          // cm a side of a cell: the measure of range, sight and speed
 	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
 	constexpr int32 Neutral = 0;           // the side of nobody
+
+	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420). */
+	WARLORDSSPIKE_API float BuildCell();
+	/** Their models are made for cells of War::Cell; in the match they are this many times as large. */
+	WARLORDSSPIKE_API float ModelScale();
 
 	WARLORDSSPIKE_API const TCHAR* Name(EWarResource Kind);
 	WARLORDSSPIKE_API const TCHAR* Name(EWarDamage Kind);

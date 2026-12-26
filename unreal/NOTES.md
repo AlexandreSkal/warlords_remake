@@ -606,8 +606,10 @@ with its three versions by distance. Rebuild:
   The rules are those of `art/models/dwarves/citadel/fortress/going_up.py` (`SITE` in `import_building.py`).
 - The front of a building is +X in the rules; the art looks to -Y. `faced()` in the export turns it. The
   first clay Citadel did not, so its gate stood on a side of its footprint (T356).
-- 16 m wide, the 8 x 8 cells of the balance; the art is 25 m. `CITADEL_WIDE` changes the export, but the
-  footprint in `content/balance/` must change with it.
+- Exports are made for cells of 2 m (`War::Cell`): 16 m wide, the 8 x 8 cells of the balance; the art is 25 m.
+  In a match buildings and mines are smaller (T420): `cell-cm` in `content/mechanics/building-scale.json`, 125, is the
+  side of a cell of a footprint (`War::BuildCell`), and `War::ModelScale` (0.625) scales the actors at run time, with
+  what blocks, flags and lamps. So change that one number, not the exports. Range, sight and speed keep the 2 m.
 - The first clay Citadel (not that of T419) is kept in `~/Projects/warlords-media/unreal-retired/*/Citadel-clay`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
 - The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,

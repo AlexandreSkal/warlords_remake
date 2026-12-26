@@ -69,7 +69,7 @@ namespace
 		const int32 Deep = Type.Footprint.Y;
 		const int32 Wide = Type.Footprint.X;
 		Plan.Size = FIntPoint(Deep, Wide);
-		const auto Corner = [&](int32 Row, int32 Column) { return FVector2D(Row - Deep * 0.5, Column - Wide * 0.5) * War::Cell; };
+		const auto Corner = [&](int32 Row, int32 Column) { return FVector2D(Row - Deep * 0.5, Column - Wide * 0.5) * War::BuildCell(); };
 		for (int32 Row = 0; Row < Deep; ++Row)
 		{
 			for (int32 Column = 0; Column < Wide; ++Column)
@@ -82,7 +82,7 @@ namespace
 				const int32 First = Column;
 				for (; Column < Wide && Solid(Column); ++Column)
 				{
-					Plan.Cells.Add(Corner(Row, Column) + FVector2D(War::Cell * 0.5));
+					Plan.Cells.Add(Corner(Row, Column) + FVector2D(War::BuildCell() * 0.5));
 				}
 				const FBox2D Run(Corner(Row, First), Corner(Row + 1, Column));
 				// A run as wide as one that ends at this row makes that one deeper.

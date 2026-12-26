@@ -1,6 +1,19 @@
 #include "Game/WarTypes.h"
 
+#include "Game/WarCatalog.h"
+
 DEFINE_LOG_CATEGORY(LogWar);
+
+float War::BuildCell()
+{
+	static const float Side = FMath::Max(float(FWarCatalog::Get().Number(TEXT("building-scale"), TEXT("cell-cm"))), 10.f);
+	return Side;
+}
+
+float War::ModelScale()
+{
+	return BuildCell() / Cell;
+}
 
 const TCHAR* War::Name(EWarResource Kind)
 {

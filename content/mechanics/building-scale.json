@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "building-scale",
+  "name": "Size of buildings and mines",
+  "status": "proposed",
+  "category": "buildings",
+  "summary": "How large buildings and mines stand beside the units. Their footprints are counted in cells of their own size; range, sight and speed keep the cell of 2 m.",
+  "parameters": [
+    {
+      "id": "cell-cm",
+      "type": "number",
+      "default": 125,
+      "description": "Side of a cell of the footprint of buildings and mines, in cm. The models are made for 200 and are drawn larger or smaller by it."
+    }
+  ],
+  "notes": "Owner, 2026-12-25 (T420): bases were too large beside the units. Measured on the WBC2 sprites, a Dwarf Infantry (44 px) stands beside a Citadel 219 px wide; ours, 1.40 m beside 16 m, was as if he were 18 px, so our buildings were about 2.4 times too large. 125 makes them 0.62 times as large (a Citadel of 10 m on 39% of the ground), and the door of the Armory about a dwarf and a third high; the full 2.4 (83) would leave doors nobody fits through. At 125 a base of ten buildings and a full army of about 110 points fit in one view 60 m wide. Read by Unreal (War::BuildCell); a gap of one cell must still let a unit through, which a test checks."
+}

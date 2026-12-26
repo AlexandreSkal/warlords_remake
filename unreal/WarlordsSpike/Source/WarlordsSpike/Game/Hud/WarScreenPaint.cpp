@@ -142,7 +142,7 @@ void AWarScreen::PaintPlacing(float Scale)
 	}
 	const FIntPoint Size = FWarBuildingPlan::Of(InHand.Type).Size;
 	const FIntPoint Cells = (InHand.Turns % 2 ? FIntPoint(Size.Y, Size.X) : Size) + FIntPoint(Margin * 2, Margin * 2);
-	const FVector2D From = FVector2D(InHand.At) - FVector2D(Cells) * War::Cell * 0.5;
+	const FVector2D From = FVector2D(InHand.At) - FVector2D(Cells) * War::BuildCell() * 0.5;
 	const int32 Wide = Cells.X + 1;
 	if (Measured.Type != InHand.Type || Measured.Turns != InHand.Turns || !Measured.At.Equals(InHand.At))
 	{
@@ -150,12 +150,12 @@ void AWarScreen::PaintPlacing(float Scale)
 		Heights.Reset();
 		for (int32 Index = 0; Index < Wide * (Cells.Y + 1); ++Index)
 		{
-			Heights.Add(Ground(FVector(From.X + Index % Wide * War::Cell, From.Y + Index / Wide * War::Cell, InHand.At.Z)).Z + Lift);
+			Heights.Add(Ground(FVector(From.X + Index % Wide * War::BuildCell(), From.Y + Index / Wide * War::BuildCell(), InHand.At.Z)).Z + Lift);
 		}
 	}
 	const auto Corner = [&](int32 X, int32 Y, FVector2D& Out)
 	{
-		return OnCanvas(FVector(From.X + X * War::Cell, From.Y + Y * War::Cell, Heights[Y * Wide + X]), Out);
+		return OnCanvas(FVector(From.X + X * War::BuildCell(), From.Y + Y * War::BuildCell(), Heights[Y * Wide + X]), Out);
 	};
 
 	FShapes Shapes;
@@ -172,7 +172,7 @@ void AWarScreen::PaintPlacing(float Scale)
 	const FLinearColor Fill = InHand.Why.IsEmpty() ? FLinearColor(0.1f, 0.9f, 0.2f, 0.36f) : FLinearColor(1.f, 0.08f, 0.04f, 0.36f);
 	for (const FVector2D& Cell : WarHud::Cells(InHand.Type, InHand.Turns))
 	{
-		const FVector2D At = (Cell + FVector2D(InHand.At) - From) / War::Cell;
+		const FVector2D At = (Cell + FVector2D(InHand.At) - From) / War::BuildCell();
 		const int32 X = FMath::FloorToInt32(At.X), Y = FMath::FloorToInt32(At.Y);
 		if (X >= 0 && Y >= 0 && X < Cells.X && Y < Cells.Y && Corner(X, Y, A) && Corner(X + 1, Y, B) && Corner(X + 1, Y + 1, C) && Corner(X, Y + 1, D))
 		{
