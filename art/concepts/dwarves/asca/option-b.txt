@@ -1,0 +1,31 @@
+FAMILY: Approved machines of the same army: same smiths, same iron, same mud. Take the workmanship and the wear, never their shapes.
+PARTS:
+1. Two tower caps - ADAPT, blue: same block on each tower, a fifth larger so that it reads from the game camera; hammered iron in few chamfered planes, painted worn BLUE all over, the edges rubbed to bare iron, four large square-headed bolts on the outer side.
+2. Throwing arm - ADAPT: same place and length; dark weathered oak, a third thicker, edges chamfered.
+3. Iron of the arm - ADAPT: same length; heavy dark iron plates with few large rivets, and right behind them one winding of worn BLUE cloth around the arm, as long as the arm is wide three times: the only new spot of colour, to be seen from above.
+4. Tip of the arm - ADAPT: same shoe, hook and ring, thicker.
+5. Cord - ADAPT: same place; thick greased rope, so that it does not vanish.
+6. Sling - ADAPT: same teardrop pouch, open on its rear side; thick cracked pale tan leather with coarse seams and an iron-ringed neck, scorched and dirty below.
+7. Ball - KEEP: one dark iron ball in the lower half of the pouch, clearly seen in its opening; cast, pitted.
+8. Main axle - ADAPT: same; thick dark oak with two riveted iron collars beside the arm.
+9. Axle ends - ADAPT: same discs with a wooden end, heavier, dark with grease.
+10. Hinge of the counterweight - ADAPT: same pin and two hangers, twice as thick.
+11. Counterweight - ADAPT: same box, a triangle on top and a half round belly below, same size and place; thick dark oak planks.
+12. Iron of the counterweight - ADAPT: same bands along every edge and across each side, a third broader, large rivets; same peg in an iron ring at the top.
+13. Stones - ADAPT: same place in the iron frame of the sloping front face; large broken blocks of grey-brown granite, as our masons quarry them.
+14. Two towers - ADAPT: same narrow post opening into four raking planks like a fan; thick square-cut dark oak, wide gaps between the four.
+15. Bands of the towers - ADAPT: same two places, twice as broad, riveted.
+16. Half-moon plates - ADAPT: same shape and place between the wheels; thick hammered dark iron, raised edge with large rivets; the relief of one boss and four arcs in bold simple shapes, rubbed bright.
+17. Winch roller - ADAPT: same place, two halves with a gap; closely wound with dirty hemp rope.
+18. Ends of the winch - ADAPT: same iron disc with a wooden end and one upright lever pin at each side, thicker.
+19. Side beams - ADAPT: same; thick square dark oak.
+20. Cross beams - KEEP: three oak beams with large gaps.
+21. End beams - ADAPT: same, dark oak, bare on top.
+22. Armoured ends - ADAPT: same plates, front and rear, lower edge bent outwards like a plough; thick dark iron, two rows of LARGE rivets instead of many small ones, dented and muddy below.
+23. Corner plates - KEEP: taller, thicker riveted plate over each of the four corners, folded over the beam; dark iron.
+24. Rings - ADAPT: the same thick iron ring, now on all FOUR corner plates.
+25. Four wheels - ADAPT: same very wide drums of one size; tread of thick dark iron plates with flat rivets, rubbed pale where it rolls, mud.
+26. Wheel faces - ADAPT: three thick dark oak planks with two joints in an iron rim with eight large studs.
+27. Hubs - ADAPT: same hub with a stout pin across it.
+OPTION:
+THIS OPTION is "Our style": the same machine, part by part, built by the smiths and masons of our game. Dark brown weathered oak (between #5A3A26 and black-brown), dark iron #4A4C50, rubbed edges #8C8F94, pale tan sling as the one light spot. Few big clear shapes. Add nothing that is not in the list: no crew, no flag, no emblem, no shield.

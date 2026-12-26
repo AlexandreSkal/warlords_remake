@@ -1,0 +1,31 @@
+FAMILY: Approved machines of the same army: same smiths, same iron, same mud. Take the workmanship and the wear, never their shapes.
+PARTS:
+1. Two tower caps - KEEP one BLUE block with four large bolts on top of each tower, wider in the middle; ADAPT: a forged iron cap in clean broad facets, like the crown of a dwarf helmet, with a short iron ridge on top; worn blue paint.
+2. Throwing arm - KEEP place and length, almost level, lower behind; ADAPT: two dark oak beams side by side with a narrow gap, held together by iron clamps, tapering to the tip.
+3. Iron of the arm - KEEP the riveted iron over the axle and the front end; ADAPT: one forged saddle that wraps the arm at the axle, and a forked iron end that holds the counterweight.
+4. Tip of the arm - KEEP an iron shoe with a hook; ADAPT: a clear forged release hook that points up and backwards.
+5. Cord - ADAPT: two thick ropes, from the tip to the two edges of the pouch.
+6. Sling - KEEP a pale straw-coloured teardrop pouch that hangs freely, open on its rear side; ADAPT: panels of thick leather in an iron-ringed neck, held by two leather straps around it.
+7. Ball - KEEP: one dark iron ball in the lower half, clearly seen in the opening; ADAPT: cast with four blunt studs.
+8. Main axle - KEEP; ADAPT: forged iron, square in the middle, round at the towers.
+9. Axle ends - KEEP a thick iron disc under each cap; ADAPT: a round bearing housing bolted to the tower with six bolts, wooden plug in the middle.
+10. Hinge of the counterweight - KEEP: thick pin; ADAPT: held in the forked end of the arm, one sees how the box swings.
+11. Counterweight - KEEP a wooden box between the towers, a triangle on top and a half round belly below; ADAPT: the belly of curved oak staves like a barrel.
+12. Iron of the counterweight - KEEP bands along the edges and one across each side; ADAPT: broad forged straps that run on under the belly and hold the staves.
+13. Stones - KEEP grey stones seen in an iron frame in the sloping front face; ADAPT: behind two strong upright iron bars that keep them in.
+14. Two towers - KEEP a narrow post on top that opens downwards into raking legs like a fan, dark wood; ADAPT: four legs of squared oak, each one in a riveted iron shoe on the side beam.
+15. Bands of the towers - KEEP two places; ADAPT: the lower one is a broad forged collar from which the four legs spread.
+16. Half-moon plates - KEEP the half round iron plate between the wheels on each side; ADAPT: a thick armour plate in three broad steps like a half shield, one boss in the middle and four arc-shaped openings around it.
+17. Winch roller - KEEP a pale roller in two halves behind the towers; ADAPT: wound with hemp rope, one rope runs from its middle up to the arm.
+18. Ends of the winch - KEEP a thick iron disc at both sides; ADAPT: a toothed ratchet wheel with a pawl, and the upright pin becomes a wheel of four short spokes to turn by hand, one at each side.
+19. Side beams - KEEP two square oak beams; ADAPT: a long iron plate along the outer side.
+20. Cross beams - KEEP three with large gaps.
+21. End beams - KEEP: thick oak, bare on top.
+22. Armoured ends - KEEP riveted iron at front and rear, lower edge bent outwards like a plough; ADAPT: the front one is made of three broad overlapping plates with a shallow point in the middle, like the bow of a ship.
+23. Corner plates - KEEP four taller, thicker ones; ADAPT: forged corner shoes that also carry the axles.
+24. Rings - KEEP; ADAPT: one strong towing ring on each of the four corners.
+25. Four wheels - KEEP very wide drums of one size with a steel tread; ADAPT: the tread has shallow broad cross ribs that grip the mud.
+26. Wheel faces - KEEP solid oak planks in a studded iron rim, no spokes; ADAPT: two flat iron bars across the planks.
+27. Hubs - KEEP a pin across the hub; ADAPT: domed iron hub cap.
+OPTION:
+THIS OPTION is "Modern": what this very machine would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts, cleaner construction in which one sees how the counterweight, the arm and the winch work. Dark brown weathered oak, dark iron #4A4C50, rubbed edges #8C8F94, pale sling. No crew, no flag, no emblem, no gunpowder, no engine, no pipes, no springs.
