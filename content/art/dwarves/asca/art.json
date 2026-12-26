@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "asca",
+  "name": "Catapult",
+  "unitId": "asca",
+  "slots": {}
+}
