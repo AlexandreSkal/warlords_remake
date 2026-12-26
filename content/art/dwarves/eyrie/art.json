@@ -240,6 +240,53 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:06.033Z",
+          "author": "claude",
+          "note": "Level 2 with a hood of rock behind the nest and a second, smaller nest with five eggs, lower at the front right on a ledge",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3069662,
+              "sha256": "b46253c92613715aa9ca98a54790ef5e7080b1d6eef2fa1f83f8e70fc8d9260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3858255,
+              "sha256": "71dfeac05489f9059be8baa0457ef2571a92ec59d372d3391980683560cde9d4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 3",
+            "references": [
+              "concept/character@v001 and its solid",
+              "WBC2 Eyrie level 3 (BAE2), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Parts 27 to 31 of wbc2-details.md are there; crag, stones and first nest are those of level 2. The hood stands more upright than in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
