@@ -145,6 +145,53 @@
         }
       ],
       "title": "Moderna: Casa de Câmbio"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:32:46.988Z",
+          "author": "claude",
+          "note": "VA01 as a solid in real materials: shingled L roof, turret, tusk door, eight pillars, hammer banner and all the wares, at the size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3494604,
+              "sha256": "3741186aa136028e1cd5734e17eb4edda249fce84024af5a8292d879295c0297"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4039569,
+              "sha256": "4ac985dcf22a38819908b87ee3e99e4343fb14b4fd98742de526d920297999f6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Trading Post sprite (BPTP), enlarged",
+              "scale guide, art/concepts/dwarves/trading-post/scale",
+              "clay, iron, paint and light of the Workshop, the Foundry and the Armory, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 24 parts of wbc2-details.md and every detail of VA01 are there: 8 pillars, 7 beam ends, 8 slabs, 3 casks, 4 jars. Changed: blue band 0.29 m wide instead of 0.23, soft layers in the clay as in the rest of the base, larger skull. The yard passes the cells by 0.35 m in front. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {

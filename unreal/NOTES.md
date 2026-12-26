@@ -688,8 +688,13 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   MINE_LEVEL=2`. With `level-2` the export takes `coming_back_level_2.py` when the mine has one, else `coming_back_level.py`.
 - The Crystal Mine of level 3 (T424): `CrystalMine3 crystal-mine`. Its `dull` also finds the orange and red crystals: they
   are purer in colour than wood. The stone stands 1.8 m of the art behind the middle, for the carts to fit. 2,857 columns, 12 MB.
+- The Crystal Mine of level 2 (T463): `CrystalMine2 crystal-mine ... level-2`, `MINE_KIND=crystal MINE_LEVEL=2`. The shapes and
+  middle of level 3 without the red cart and crystals. 2,278 columns, 9 MB. No map has one yet: `warlords.Mine crystal 2 0 <x> <y>`.
 - The Quarry of level 3 (T425): `export_mine.py -- Quarry3 quarry ... level-3`, `import_mine.py Quarry3`, `MINE_KIND=stone
   MINE_LEVEL=3`. It stays inside its plot. 8,330 columns, 34 MB.
+- The Quarry of level 2 (T466): `Quarry2 quarry ... level-2`, `import_mine.py Quarry2`, `MINE_KIND=stone MINE_LEVEL=2`. 8,713
+  columns, 36 MB; at most 14 cm off the approved way in flight. A piece that went away used to slide up to 1.9 m in the last step
+  before it: `export_mine.py` now keeps it where it left. The mines made before have the old table until they are exported again.
 - `fires` in that file are flames: cards that turn to the camera, `M_<Name>Fire`, on the mesh of the smoke. They grow
   between 0.945 and 0.985 of the return, like the approved film, and go out when the mine is dry.
 

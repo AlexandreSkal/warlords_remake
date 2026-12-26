@@ -1,0 +1,150 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "mortar",
+  "name": "Mortar",
+  "kind": "building",
+  "unitId": "bwmo",
+  "style": "wbc2",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:40:47.431Z",
+          "author": "claude",
+          "note": "The original with real materials: smooth dark iron barrel, brass and blue zigzags, orange-brown beams, red-brown furnace",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1719745,
+              "sha256": "cd93223e0bc44e66919f42a3b50bdc531fe24e21e496d7f92b5b5f6bdb2a9dc5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2770722,
+              "sha256": "a6d22cd742c6ee8b7a8cb82063c6ef5c8d0ac813fc8ddb007fb0e4ff44e0f37b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/mortar/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt; in-game.png: layout-prompt.txt",
+            "references": [
+              "WBC2 Mortar (BWMO), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/mortar/scale",
+              "workshop, armory, foundry, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of the list are there, in place. The wood is a little more yellow than in the original. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Ferro Liso e Madeira Clara"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:40:47.566Z",
+          "author": "claude",
+          "note": "Furnace of layered ochre clay with a pale rim in iron bars, old dark oak shod with iron, riveted blue band, hammered brass, shorter and thicker spikes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2162607,
+              "sha256": "0d94dc5cf09a1b76fbc1572b66a498b5259f66b984fe2d698f9b891c0cd6cbcd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2925330,
+              "sha256": "03c68cf5ee041b5a1ce4b1a7a1c328d5eef87680a14af55be6c9d1fbb3438838"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/mortar/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt; in-game.png: layout-prompt.txt",
+            "references": [
+              "WBC2 Mortar (BWMO), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/mortar/scale",
+              "workshop, armory, foundry, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts are there; 15 is replaced by clay as planned. The clay breaks into scales at the back, coarser than on the Armory. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Fornalha de Barro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:40:47.678Z",
+          "author": "claude",
+          "note": "Barrel leans 14 degrees to the front on a toothed arc, plates for each point of the zigzags, two low rings, triangular brackets, double beams, three bombs on a sleeper",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2023838,
+              "sha256": "f9c42bf37b13e24edfe5dcb5adcb101aa3b8ba0ecdb920880fdf15a363ad8a41"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3004330,
+              "sha256": "fc1a0cb3ef9367a29abc7039c8eb92cb12cdd906f2d4b4f6f8aa6b34ceedc4de"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/mortar/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt; in-game.png: layout-prompt.txt",
+            "references": [
+              "WBC2 Mortar (BWMO), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/mortar/scale",
+              "workshop, armory, foundry, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying detail is there; bombs, toothed arc and sleeper are new. The blue plates look like one band. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Cano Inclinado e Bombas"
+    }
+  }
+}

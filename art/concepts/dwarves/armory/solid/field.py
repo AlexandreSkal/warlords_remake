@@ -172,8 +172,9 @@ def dwarves(media, spots=SPOTS, clips=None, turns=(2.9, 3.3, .4, -.9, -1.3, 2.2,
         root.rotation_euler.z = turns[i]
 
 
-def battlefield(yard=(6.2, 9.0), door=(0.0, -6.2), to=(-15.0, -13.5)):
-    """Grass, trodden mud up to the two distances of `yard`, and a path from the door to `to`."""
+def battlefield(yard=(6.2, 9.0), door=(0.0, -6.2), to=(-15.0, -13.5), reach=17, tufts_of_grass=30000):
+    """Grass, trodden mud up to the two distances of `yard`, and a path from the door to `to`.
+    `reach`: half the width that has blades of grass, at y 0."""
     n = 800
     gx, gy = np.linspace(-32, 32, n), np.linspace(-16, 48, n)
     x, y = np.meshgrid(gx, gy)
@@ -227,9 +228,9 @@ def battlefield(yard=(6.2, 9.0), door=(0.0, -6.2), to=(-15.0, -13.5)):
             f += [(s, s + 1, s + 2, s + 3), (s + 3, s + 2, s + 4)]
         tufts.append(add("tuft", v, f, blades, None, None))
     spots = [[] for _ in tufts]
-    while sum(map(len, spots)) < 30000:
+    while sum(map(len, spots)) < tufts_of_grass:
         ix, iy = rnd.randrange(n), rnd.randrange(n)
-        if mud[iy, ix] < rnd.uniform(.02, .45) and abs(x[iy, ix]) < 17 + .6 * max(0, y[iy, ix]) and y[iy, ix] < 40:
+        if mud[iy, ix] < rnd.uniform(.02, .45) and abs(x[iy, ix]) < reach + .6 * max(0, y[iy, ix]) and y[iy, ix] < 40:
             rnd.choice(spots).append((x[iy, ix] + rnd.uniform(-.05, .05), y[iy, ix] + rnd.uniform(-.05, .05), z[iy, ix], rnd.uniform(0, 6.28), rnd.uniform(.8, 1.5)))
     for tuft, at in zip(tufts, spots):  # one small face for each tuft gives its place, turn and size
         v = [(px + k * .5 * math.cos(t + q), py + k * .5 * math.sin(t + q), pz) for px, py, pz, t, k in at for q in (.785, 2.356, 3.927, 5.498)]
