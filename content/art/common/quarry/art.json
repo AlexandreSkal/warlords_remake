@@ -1890,6 +1890,165 @@
         }
       ],
       "title": "Nível 2: modelo detalhado"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:37:27.326Z",
+          "author": "claude",
+          "note": "13,195 triangles, two materials, one 4096 px picture set. The colour of the owner (panels of the two signs, rims of the two carts) is a material of its own. In the comparison: approved concept, high detail, this model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3439269,
+              "sha256": "1c66a2848094fb6ca100174e8e001d53c448dec01e5e0f4fa6ee94727c477161"
+            },
+            {
+              "name": "level-2-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3125204,
+              "sha256": "ff7317e774e4e9df214bb1559abd882bd177b293142f0bdf038ad935b210ac03"
+            },
+            {
+              "name": "level-2-approved-high-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2549192,
+              "sha256": "0636a7ff1cf1a351595d98d241d8f68d27ef7dd5967730bc92295d342733f53c"
+            },
+            {
+              "name": "quarry-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14626000,
+              "sha256": "54c251e21100ed9206b53f84fa2c558bb8ac01d154dbc41e1a6d7ff43e16bf60"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo leve"
+    },
+    "model/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:37:28.096Z",
+          "author": "claude",
+          "note": "14,918 triangles, same picture set. The rock that did not fall is that of the finished quarry, point by point; the fallen brow is a patch of its own, with thin dark slivers at its edge when seen up close. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446440,
+              "sha256": "4ab42fb746131b8ea4df4fa72ce87fe385e81168fc7a916aeb855bc158b38ae2"
+            },
+            {
+              "name": "level-2-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3321764,
+              "sha256": "efd35da237267673878ba949176c819647f083bc106a7b49066062ffc67fe841"
+            },
+            {
+              "name": "quarry-level-2-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14921040,
+              "sha256": "16cb63318b249f4f13e0b3c6b6c8d1fb73382d79522b65352e24f0b8761a4c75"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "views/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "model/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:37:28.540Z",
+          "author": "claude",
+          "note": "13,646 triangles, same picture set. Unchanged rock, boulders and stones stand where the finished quarry has them; thin dark slivers at the edge of the new rock when seen up close. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3444914,
+              "sha256": "957d69d7b93c00d79ef57d4d624d9604c95492501c9d10227d05a0e0f8097d76"
+            },
+            {
+              "name": "level-2-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3117876,
+              "sha256": "83faf90fe2edecbab1323d79024dee8f3ccf199b07cce223fadf74431a43e191"
+            },
+            {
+              "name": "quarry-level-2-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14697888,
+              "sha256": "ceff73506ae18c526efd31e47674024369252bcb6d6b9b9d0b5cf187496718d8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "views/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
