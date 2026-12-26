@@ -1865,8 +1865,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "model/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1912,8 +1912,8 @@
       "title": "Nível 2: mina pronta, alto detalhe"
     },
     "model/level-2-light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1970,8 +1970,8 @@
       "title": "Nível 2: mina pronta, para o jogo"
     },
     "model/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2022,8 +2022,8 @@
       "title": "Nível 2: ruína"
     },
     "model/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2072,6 +2072,66 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "animation/level-2-construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:20:52.865Z",
+          "author": "claude",
+          "note": "The mine of level 2 comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T458). One number drives it all. The stone closes, the orange cart stands up, the violet one joins its boards, the carts fill, the crystals of two colours grow last. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 5351507,
+              "sha256": "fe5ee8809ed0276e9c37aa55361928a2c56b9d5685194dbebbfc46a626bdc33f"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3879170,
+              "sha256": "80da872641fef7d538e0a66f31f4dc1b32e6c3813dcd62b6e2a4b9a30b9afb72"
+            },
+            {
+              "name": "level-2-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1356238,
+              "sha256": "b0e4cf683f52465f39461b47fa0d96f876b569985d281d1cd3e8cf922876be7a"
+            },
+            {
+              "name": "crystal-mine-level-2-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20837632,
+              "sha256": "79fc1f3cf6266a3ac7e02b8ea22bb0849949c3ade96da5d24211545a79292653"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level_2.py",
+            "settings": "art/models/common/crystal-mine/run_coming_back.sh level-2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-2 passes: every corner of the approved ruin, half restored mine and light model is in its place. Some pieces pass through each other for a moment on their way. Up to 22,635 triangles, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-2-stage-1@v001",
+            "model/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: volta da mina"
     }
   },
   "steps": {

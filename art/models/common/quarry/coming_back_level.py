@@ -9,16 +9,17 @@ import numpy as np
 import coming_back as one
 from coming_back import FOOT, q_axis, q_mul, q_turn, smooth, up
 
-STAND = {1: (.335, .400), 2: (.362, .425), 3: (.400, .450)}  # a cart gets on its wheels: 1 lay upside down, 2 on its side; 3 only settles
-LEVEL = {2: (.600, .636), 3: (.622, .660)}  # it stands level, and its last wheels go on
-FILL = {2: (.690, .800), 3: (.705, .865), 1: (.872, .905)}  # stones out of the rubble: the first and the last one lands
-LADDER = {1: (.478, .528), 2: (.466, .520), 3: (.448, .500)}
-SIGN = {1: ((.418, .468), (.580, .610)), 2: ((.436, .492), (.590, .620)), 3: (None, (.915, .972))}
-SIGNS = {1: FOOT, 2: (3.72, -2.12, 0), 3: (-3.02, 2.95, 1.95)}  # the foot it turns round
-
 
 class Return(one.Return):
     HIGH, SUNK, TUCK = 5.0, 3.9, True
+    CARTS = 1, 2, 3
+    STAND = {1: (.335, .400), 2: (.362, .425), 3: (.400, .450)}  # a cart gets on its wheels: 1 lay upside down, 2 on its side; 3 only settles
+    LEVEL = {2: (.600, .636), 3: (.622, .660)}  # it stands level, and its last wheels go on
+    FILL = {2: (.690, .800), 3: (.705, .865), 1: (.872, .905)}  # stones out of the rubble: the first and the last one lands
+    LADDER = {1: (.478, .528), 2: (.466, .520), 3: (.448, .500)}
+    SIGN = {1: ((.418, .468), (.580, .610)), 2: ((.436, .492), (.590, .620)), 3: (None, (.915, .972))}
+    SIGNS = {1: FOOT, 2: (3.72, -2.12, 0), 3: (-3.02, 2.95, 1.95)}  # the foot it turns round
+    FULL = 2, 3, 1  # the empty carts, in the order in which they take their stones
 
     def still(self):
         super().still()
@@ -36,8 +37,8 @@ class Return(one.Return):
 
     # -------------------------------------------------------- carts
     def wood(self):
-        self.carts = {c: self.cart(c) for c in (1, 2, 3)}
-        for c in (1, 2, 3):
+        self.carts = {c: self.cart(c) for c in self.CARTS}
+        for c in self.CARTS:
             self.ladder(c)
             self.sign(c)
         for n, i in enumerate(self.rows("barrel")):
@@ -55,10 +56,10 @@ class Return(one.Return):
         part, at = self.rigid("cart", fast, frame)
         self.emerge(part, at[1], .135, .120, 5, .45)
         way = {1: part.segs[0]}
-        part.go(*STAND[c], at[1], at[2], up(3.0 if c < 3 else 0), up(2.4 if c < 3 else 0))
+        part.go(*self.STAND[c], at[1], at[2], up(3.0 if c < 3 else 0), up(2.4 if c < 3 else 0))
         way[2] = part.segs[-1]
-        if c in LEVEL:
-            part.go(*LEVEL[c], at[2], at[3], up(.35), up(.25))
+        if c in self.LEVEL:
+            part.go(*self.LEVEL[c], at[2], at[3], up(.35), up(.25))
             way[3] = part.segs[-1]
         back = {s: at[s][1] * (1, -1, -1, -1) for s in at}
         seen = lambda b, s: (q_turn(back[s], b[0] - at[s][0]), q_mul(back[s], b[1]), b[2])
@@ -81,7 +82,7 @@ class Return(one.Return):
             self.carried(part, rel[3], .135, .255, way[1], 6)
         else:
             self.emerge(part, b[1], .175, .070, 9)
-        t0, t1 = STAND[c]
+        t0, t1 = self.STAND[c]
         if on[1] and on[2]:
             self.carried(part, rel[3], t0, t1, way[2])
         elif on[2]:
@@ -91,16 +92,16 @@ class Return(one.Return):
         if 3 not in way:
             assert on[2]
         elif on[2]:
-            self.carried(part, rel[3], *LEVEL[c], way[3])
+            self.carried(part, rel[3], *self.LEVEL[c], way[3])
         else:
-            part.go(LEVEL[c][0] + .014, LEVEL[c][1] + .022, b[2], b[3], up(.9), side(3) + up(.3))
+            part.go(self.LEVEL[c][0] + .014, self.LEVEL[c][1] + .022, b[2], b[3], up(.9), side(3) + up(.3))
 
     # -------------------------------------------------------- ladders and signs
     def ladder(self, c):
         fast, loose, frame = self.family(f"ladder-{c}")
         part, b = self.rigid("ladder", fast, frame)
         x, y = b[1][0][:2]
-        t0, t1 = LADDER[c]
+        t0, t1 = self.LADDER[c]
         a = b[1]
         if self.height(1, x, y) > .3:  # it lies on the fallen rock, comes with it and goes down with it
             self.ride(part, a, x, y)
@@ -122,8 +123,8 @@ class Return(one.Return):
     def sign(self, c):
         fast, loose, frame = self.family(f"sign-{c}")
         assert not loose
-        part, b = self.rigid("sign", fast, frame, pivot=SIGNS[c])
-        first, last = SIGN[c]
+        part, b = self.rigid("sign", fast, frame, pivot=self.SIGNS[c])
+        first, last = self.SIGN[c]
         if first is None:
             self.on_boulder(part, b[1])
             part.go(*last, b[2], b[3], up(1.6), up(1.3))
@@ -153,7 +154,7 @@ class Return(one.Return):
                 n += 1
                 part.go(t, t + .036, b[1], b[2], up(1.8), up(1.5), True)
                 if 3 in way:
-                    self.carried(part, rel, *LEVEL[c], way[3], 6)
+                    self.carried(part, rel, *self.LEVEL[c], way[3], 6)
             else:
                 self.slabs.append((part, b, i))
 
@@ -167,10 +168,10 @@ class Return(one.Return):
         x, y = x.ravel(), y.ravel()
         gone = self.height(2, x, y) - self.height(3, x, y)
         spots = np.where((gone > .25) & (y < 1.2))[0]
-        for c in (2, 3, 1):
+        for c in self.FULL:
             seen = self.carts[c][0]
             some = sorted((q for q in self.slabs if self.d["cart_of"][q[2]] == c), key=lambda q: seen(q[1][3], 3)[0][2])
-            for (part, b, i), t1 in zip(some, np.linspace(*FILL[c], len(some))):
+            for (part, b, i), t1 in zip(some, np.linspace(*self.FILL[c], len(some))):
                 t0 = t1 - .050
                 like = [k for k, q in enumerate(stay) if q and q[2] == i and self.settled(q[1]) < t0]
                 if like:  # a fallen stone of the same shape is the slab

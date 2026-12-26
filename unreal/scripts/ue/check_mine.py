@@ -102,9 +102,11 @@ def start():
 
 
 def company():
+    old = set(in_play(unreal.Character))
     for kind, right, up in (("dwarf-infantry", -6.5, -4), ("dwarf-infantry", -5, -5.2), ("dwarf-crossbow", 5.5, -5), ("dwarven-smith", 7.2, -2.5),
                             ("runelord", 0, -8), ("dwarf-lord", -8, 0.5), ("dwarf-runner", 3, -7.6)):
         bring(kind, right * (.1 + SCALE), up * (.1 + SCALE))
+    s["company"] = set(in_play(unreal.Character)) - old
 
 
 def looks(n):
@@ -114,6 +116,9 @@ def looks(n):
         return True
     name, side, right, up, width = steps[i]
     if k == 0:
+        if name == "red":  # the company is blue: it razes an enemy mine before the picture
+            for unit in s.pop("company"):
+                unit.destroy_actor()
         here(side)
         look(RIGHT + right, UP + up, width)
     elif k == 50:

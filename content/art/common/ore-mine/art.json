@@ -2125,6 +2125,124 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "animation/level-2-construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:05:37.832Z",
+          "author": "claude",
+          "note": "The mine of level 2 comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T454). One number drives it all. The dents of the low iron hoods spring out as they fly; the left cart keeps its own ore, the right one comes back out of the ground and is filled last. It ends grey, neutral; the last second shows it converted to blue. The flames are only in the film: in the game they are an effect. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4771364,
+              "sha256": "031439f3872c30a29964b0ab8e2fa0910dd578b62bacbb7186c533f67411c71a"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3413456,
+              "sha256": "39cf15fc75f773eb87fe80da2a7f8014ecd02cc1afb99767e225b16e6949a997"
+            },
+            {
+              "name": "level-2-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1356468,
+              "sha256": "a2072484346af9d6064d1f5e2c21b86b967c1c125159906f6f3cc92393326236"
+            },
+            {
+              "name": "ore-mine-level-2-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20235040,
+              "sha256": "74c30615353757b8caecbcbaa4c9c12277f97e85cb34e4a7c8b18a9de2d35d9d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level_2.py",
+            "settings": "art/models/common/ore-mine/run_coming_back.sh level-2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-2 passes: the approved ruin, half restored mine and light model, but loose stones lie turned another way. Some pieces may pass through each other on their way. 17,530 triangles at most at once, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-2-stage-1@v001",
+            "model/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: volta da mina"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:21:52.017Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 2: held by blue in a match, and razed, coming back by itself (0.30 to 1), with flames in the chimney and both low hoods. In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4307599,
+              "sha256": "615e421b7f9d96f6c4a33ca45108ca431102b32c03a898c1cf083ffcdd72a622"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4041334,
+              "sha256": "e1ce8bdea2cb3119408e3425258048dd552d7d02f94fd04963c0945b3e1663d5"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9845249,
+              "sha256": "aee5d3f51a818dadc64600acc57cd452a74dc09bc0980757a471014ec7046aa5"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3519125,
+              "sha256": "54996ef077cdc45538489b9e0a1ccbb390165db85f17af60ca4ead5bdccfe8a6"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on gate and carts, ruin and return, flames that go out when it is dry"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: no jogo"
     }
   },
   "steps": {

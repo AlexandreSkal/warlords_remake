@@ -1,0 +1,5 @@
+Walls [14] and turret foot [8], in all views: now they look like cut blocks and planks. Make them rammed ochre CLAY, matt and dusty, in thick, soft, nearly level layers of slightly different browns with dark rain streaks, small chips and lost patches, like the wall of the Armory in family.png. No joints, no blocks, no straight lines.
+Back view (third view of first.png): remove the two hoist beams with hooks that stand above the roof: they are at the gables, under the roof, and cannot be seen from behind. Remove the pillar at the outer corner: that corner is plain clay.
+Fence [24]: four posts, the rail TURNS once by about 90 degrees at the third post, so that it closes the front of the casks and jars, as in guide-game.png.
+Slabs [19]: exactly EIGHT in the row, in both pictures.
+SIZE of second.png: the building is too large on the screen. Show the same scene from farther away, as in guide-game.png: the building from the tip of one roof to the tip of the other takes 46 % of the width of the picture, a dwarf 11 % of the height, each dwarf at the place he has in guide-game.png, much more grass around them.

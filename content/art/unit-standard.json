@@ -45,6 +45,7 @@
     "/Game/Warlords/BatteringRam/BP_BatteringRamUnit": "dwarves/asba",
     "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
     "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit": "dwarves/dwarf-berserker",
-    "/Game/Warlords/Minotaur/BP_MinotaurUnit": "minotaurs/minotaur"
+    "/Game/Warlords/Minotaur/BP_MinotaurUnit": "minotaurs/minotaur",
+    "/Game/Warlords/Peasant/BP_PeasantUnit": "humans/peasant"
   }
 }

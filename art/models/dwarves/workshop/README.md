@@ -76,3 +76,6 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
 - `without_hidden` leaves out faces nobody sees. Without it stage 2 has 16,094 triangles.
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load) as in the Foundry, with the turns of the
   crane in the `.json`.
+
+In Unreal (T457): `site_move.py` is this movement as shader code, `verify_site_move.py <work>/workshop-going-up.npz` compiles
+it and compares every corner (within 0.19 mm). `unreal/scripts/blender/export_workshop.py` writes the files.

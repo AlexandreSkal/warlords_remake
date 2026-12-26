@@ -1,7 +1,7 @@
 ---
 id: T446
 title: Ore Mine, level 2, in 3D: high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T446-ore-mine-level-2-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the detailed and light models, the ruin and the half restored stage of the Ore Mine, level 2, in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ half restored mine cut from the light one (`model/level-2-stage-1`, `model/level
 - [x] Stages look like the approved concepts of the stages.
 - [x] The scripts still make levels 1 and 3 as before.
 - [x] Everything in the Hub as review.
-- [ ] The owner accepted them.
+- [x] The owner accepted them (2026-12-26, by starting the next stage in the Hub).
 
 ## Implementer report
 

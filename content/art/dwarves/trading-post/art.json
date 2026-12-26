@@ -1,0 +1,150 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "trading-post",
+  "name": "Trading Post",
+  "kind": "building",
+  "unitId": "bptp",
+  "style": "wbc2",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:19:00.910Z",
+          "author": "claude",
+          "note": "The original with real materials: L of shingled barrel roofs, round turret, tusk door, eight pillars, hammer banner and the wares",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2196563,
+              "sha256": "faa033e05c7eb0e3ed8f88a4875575eb9ec1b04fba33a735865187f95705db1c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2843373,
+              "sha256": "e0cba4a405170fceefb5cb798369869747b680eae3fb35d6f40d68f3ac3c46e1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/trading-post/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt",
+            "references": [
+              "WBC2 Trading Post (BPTP), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/trading-post/scale",
+              "armory, citadel-wbc2, workshop, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 24 parts are there, counted: 8 pillars, 7 beam ends, 8 slabs, 4 jars. The awning stands lower, closer to the ground than in WBC2. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Casa em L e Porta de Presas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:19:01.077Z",
+          "author": "claude",
+          "note": "Ochre clay in broken layers, wide riveted blue iron ridges, pale clay rim under the turret, darker red pillars with deep grooves, hooped casks, ore in the cart, ring knocker for the skull",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1969185,
+              "sha256": "9487d9ed04abc55cf8a57e2f2ee9c33f3c60caebefead1f796adf644c7109ec4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2680719,
+              "sha256": "920c2af4b180e6d6df22b968bfcc93369013c30814d42abde3f060e0ce66207c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/trading-post/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt and option-b-fix2.txt",
+            "references": [
+              "WBC2 Trading Post (BPTP), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/trading-post/scale",
+              "armory, citadel-wbc2, workshop, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: seven jars instead of four in the game picture; the pillar on each yard wall and the beam ends of the gables are missing; the clay came out yellower than in the Armory. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Cumeeira de Ferro Azul"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:19:01.208Z",
+          "author": "claude",
+          "note": "Turret as a barred counting house with a counter and an iron cap, larger free tusks in iron shoes, scale plate for the skull, shop window with shutter, hoists at the gables, market table under the awning, rounded blue ridge",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2077323,
+              "sha256": "71d60e305ae7bd246a689c83eb305960fb4a7678807d4fa432c6a0cbbeac0ed2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2421333,
+              "sha256": "c29f0a109b767fe1c29bea2eb2cf313702c18bdb426720ab43eb969f7ac4226b"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/trading-post/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt and option-c-fix2.txt",
+            "references": [
+              "WBC2 Trading Post (BPTP), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/trading-post/scale",
+              "armory, citadel-wbc2, workshop, tower-dwarf: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: the building is about 8 % too small in the game picture; slabs thin and one too many on the sheet, where the front view hides the pillars of the yard; the three lifts of the roof are hardly seen. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Casa de Câmbio"
+    }
+  }
+}

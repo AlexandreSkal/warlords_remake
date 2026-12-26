@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-26T15:17:40Z",
+  "audited": "2026-12-26T20:23:03Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -296,6 +296,33 @@
         {
           "clip": "Run",
           "speed": 428
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Peasant/BP_PeasantUnit",
+      "name": "BP_PeasantUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5992,
+      "vertices": 4482,
+      "farVertices": 398,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 127
+        },
+        {
+          "clip": "Run",
+          "speed": 421
         }
       ],
       "movingClips": []
