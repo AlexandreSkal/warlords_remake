@@ -38,7 +38,7 @@ the upgrades of T413 piece by piece, and pictures of a real match in the Hub.
 - [x] `Hud.Screen.Upgrade` failed before the import and passes after it, with all other `Warlords` tests.
 - [x] The shader is the approved movement (`verify_site_move.py`), levels 1 to 5.
 - [x] Pictures and films of a real match.
-- [ ] Built, imported and tested in the primary checkout.
+- [x] Built, imported and tested in the primary checkout.
 
 ## Implementer report
 
@@ -51,6 +51,9 @@ the upgrades of T413 piece by piece, and pictures of a real match in the Hub.
   It also found that a finished level looked for a moment like the one after it; mended (`UWarBuildings::Work`).
 - In a match (L_Match, no computer playing): level 1 by keys and a true click; levels 2 to 5 by U and by true clicks.
 - All 169 `Warlords` tests pass in the worktree.
+- Primary checkout: assets copied from the worktree, built; 156 of 157 `Warlords.Game` tests passed in one run. `Computer.Match`
+  was marked as failed for an error of the editor's MCP socket (port 8000) logged during it; run alone it passes. A match
+  there raised levels 4 and 5 too. All 322 Hub tests pass.
 - Open: during the work the crane, the clay and the stock stand outside the cells of the Citadel, as at level 1; units walk
   through them, and they may overlap a building close by. No Smiths work on it. No level needs to be made again.
 
