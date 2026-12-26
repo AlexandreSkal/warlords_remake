@@ -1,0 +1,5 @@
+Walls [14], in all views: now they look like wooden planks. Make them old ochre-brown CLAY, matt and dusty, laid by hand in deep, wavy, broken, nearly level layers with dark rain streaks running down from the eaves, small chips and lost patches: exactly the wall of the Armory in family.png. No wood grain, no straight lines.
+Pillars [13]: the yard wall of the RIGHT wing needs its own pillar between the window and the front corner, beside the three of the gable, in both pictures.
+Jars [23]: FOUR, two by two. Slabs [19]: exactly EIGHT in the row.
+Turret [6]: the rim under the dome is smooth pale clay, not stone blocks.
+SIZE of second.png: the building is too large on the screen. Show the same scene from farther away, as in guide-game.png: the building from the tip of one roof to the tip of the other takes 46 % of the width of the picture, a dwarf 11 % of the height, each dwarf at the place he has in guide-game.png, much more grass around them.
