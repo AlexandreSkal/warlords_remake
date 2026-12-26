@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The four sides of the Ore Mine and its two stages (T353): render_all.sh <out_dir> <dwarf.glb> [scale 0..1] [threads] [at a time] [level]
-# Level 3 (T390): build_level.py makes them; check with limit 12.2.
+# Levels 3 (T390) and 2 (T437): build_level.py makes them; check with limit 12.2.
 # The pictures that are there already are not made again. Then: ../gold-mine/check_views.py <out_dir> 11.2 foot vat
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); out=$1 dwarf=$2 q=${3:-1} threads=${4:-10} many=${5:-2} level=${6:-1}
