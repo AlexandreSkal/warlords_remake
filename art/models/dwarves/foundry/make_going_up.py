@@ -180,6 +180,13 @@ def slipway(q):
     return up.slope(s) if 1.3 < s < 7 and v < .9 else 4.39 if -.5 < s <= 1.3 and v < .9 else 0.0
 
 
+def saw(side):
+    """Beside the blade while it lies, then behind it."""
+    way, up_at = up.BLADE, up.BLADE.t[0] + .4 * (up.BLADE.t[1] - up.BLADE.t[0])
+    push = follow(way, side, .3)
+    return lambda p: push(p) if p > up_at else (way.c[0] * (1, 1, 0) + (-2.9, side, 0), 90)
+
+
 def rolls(which):
     """The jobs of a man who rolls every second boulder: at the pile, then behind it, then back."""
     out = []
@@ -212,12 +219,12 @@ def men():
         ((-1.6, -7.8, 5), [(.050, [], pol(20, 4.3), 200, "Attack"), (.426, TABLE, (-1.55, -5.0, 2.57), 60, "Attack"), (.572, TABLE[::-1], follow(up.AXLE, .75, -.3, slipway), None, "Walk"),
                            (.681, [(9.2, -8.2)], follow(up.HOOP, .75, .9, slipway), None, "Walk"), (.756, [(3.5, -7.2), *TABLE], (-1.95, -5.1, 2.57), 60, "Attack"), (.846, TABLE[::-1], (-1.6, -7.8), 5, "Idle")]),
         ((0, -7.9, 0), [*[j for j in boulder(1) if j[0] < .29], (.284, [(6, -.6)], (4.75, .15), 233, "Attack"), *[j for j in boulder(1) if j[0] > .30],
-                        (.506, [(6.5, -.6)], (4.95, .05), 233, "Attack"), (.584, [(8.0, -.8)], follow(up.BLADE, .55, .3), None, "Walk"), (.776, [(8.4, 7.4), (7.4, 2.0)], (0, -7.9), 0, "Idle")]),
-        ((1.6, -7.8, -5), [(.018, [], (3.4, -6.95), 0, "Attack"), (.470, [(6.0, -5.6), (8.8, -6.0)], (8.85, -7.15), 270, "Attack"), (.574, [], follow(up.AXLE, -.75, -.3, slipway), None, "Walk"),
+                        (.506, [(6.5, -.6)], (4.95, .05), 233, "Attack"), (.584, [(8.0, -.8)], saw(.55), None, "Walk"), (.776, [(8.4, 7.4), (7.4, 2.0)], (0, -7.9), 0, "Idle")]),
+        ((1.6, -7.8, -5), [(.018, [], (3.4, -6.95), 0, "Attack"), (.402, [], (.1, -6.15), 270, "Attack"), (.470, [(6.0, -5.6), (8.8, -6.0)], (8.85, -7.15), 270, "Attack"), (.574, [], follow(up.AXLE, -.75, -.3, slipway), None, "Walk"),
                            (.681, [(9.2, -8.2)], follow(up.HOOP, -.75, .9, slipway), None, "Walk"), (.756, [(6.5, -6.0)], (9.9, -4.2), 90, "Attack"), (.840, [], (1.6, -7.8), -5, "Idle")]),
         ((3.2, -7.8, -10), [(.022, [], (-3.35, -7.15), 0, "Attack"), (.442, [pol(300, 5.2), pol(262, 5.0), *LADDERS[210]], pol(210, 4.4, DECK), 30, "Attack"),
                             (.846, [*LADDERS[210][::-1], (4.6, 7.6), (7.4, 2.0)], (3.2, -7.8), -10, "Idle")]),
-        ((4.8, -7.6, -15), [(.018, [], (8.3, -.6), 100, "Attack"), *boulder(0), (.500, [], (9.9, -4.2), 90, "Attack"), (.584, [], follow(up.BLADE, -.55, .3), None, "Walk"),
+        ((4.8, -7.6, -15), [(.018, [], (8.3, -.6), 100, "Attack"), *boulder(0), (.500, [], (9.9, -4.2), 90, "Attack"), (.584, [], saw(-.55), None, "Walk"),
                             (.776, [(8.4, 7.4), (7.4, 2.0)], (4.8, -7.6), -15, "Idle")]),
     ]
 

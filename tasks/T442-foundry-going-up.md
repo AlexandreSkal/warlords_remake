@@ -41,7 +41,8 @@ run backwards. Style Original (WBC2). Method of the clay Citadel, the Tower (T36
   throughout (up to 12 cm).
 - The slipway and the order of the last third are in no approved picture.
 - 14,817 triangles at most at once (limit 15,000), 88,888 in the whole GLB.
-- Checked by eye, not measured: Smiths may pass through each other, poles or ladders for a moment.
+- Checked by eye, not measured: Smiths may pass through each other, poles or ladders for a moment;
+  when the work is taken down, two cross the saw that lies on the ground.
 - Rendered in Blender (Eevee) on the meadow of the approved pictures. Not in Unreal.
 
 ## Review
