@@ -35,7 +35,9 @@ if LEVEL == 2:  # the first cart, the ladder in the cut and the first sign stand
     CARTS = [(-1.20, -1.62, -120), (-3.12, -.42, -147)]
     LADDERS = [((-.34, .60), (0, 1), 2.55, 6), ((4.10, -1.45), (-.50, .866), 2.35, 9)]
     SIGNS = SIGNS[:2]
+    KEGS = [(-1.20, .86, .30, .82, .4), (-.78, .50, .21, .57, 1.9), (2.72, -2.18, .21, .57, .9), (3.16, -1.94, .26, .72, 2.2)] + KEGS[4:]
 KEEP_OUT = []  # x, y, radius: no larger loose stone here
+CLEAR = 1.25 if LEVEL == 2 else .8  # how much of a stone's radius stays off them
 
 
 def free(x, y, r):
@@ -47,7 +49,7 @@ def free(x, y, r):
         v = -(x - cx) * math.sin(a) + (y - cy) * math.cos(a)
         if abs(u) < 1.25 + r * .7 and abs(v) < .80 + r * .7:
             return False
-    return all(math.hypot(x - a, y - b) > c + r * .8 for a, b, c in KEEP_OUT + [k[:3] for k in KEGS])
+    return all(math.hypot(x - a, y - b) > c + r * CLEAR for a, b, c in KEEP_OUT + [k[:3] for k in KEGS])
 
 
 def surface(*names):
