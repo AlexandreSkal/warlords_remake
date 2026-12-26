@@ -1,4 +1,4 @@
-"""Checks of the Ore Mine coming back (T365): python3 verify_coming_back.py <work dir> <dir with ore-mine-{light,stage-1,stage-2}.glb> [level-3]"""
+"""Checks of the Ore Mine coming back (T365): python3 verify_coming_back.py <work dir> <dir with ore-mine-{light,stage-1,stage-2}.glb> [level-2|level-3]"""
 import json
 import struct
 import sys
@@ -8,9 +8,10 @@ import numpy as np
 
 import coming_back as cb
 import coming_back_level
+import coming_back_level_2
 
-WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
-NAME = "ore-mine-level-3" if LEVEL else "ore-mine"
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), next((n for n in (2, 3) if f"level-{n}" in sys.argv), 0)  # 0: level 1
+NAME = f"ore-mine-level-{LEVEL}" if LEVEL else "ore-mine"
 KIND = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}
 bad = []
 
@@ -34,7 +35,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
+mine = {0: cb, 2: coming_back_level_2, 3: coming_back_level}[LEVEL].Return(WORK / "pieces.npz")
 d = np.load(WORK / "pieces.npz")
 o = mine.owner
 face_part = o[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
