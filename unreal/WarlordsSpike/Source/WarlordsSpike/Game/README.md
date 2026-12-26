@@ -24,6 +24,8 @@ The rules of a match. The server decides; clients see what is replicated.
   dies or a shot lands. Only for show. `warlords.Blood 0|1|2`; `warlords.Effect blood` (or
   `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`) stages one. The
   figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
+- A destroyed building leaves an `AWarRuins` (`Buildings/WarRuins.h`): it falls in and its own broken walls stay for a
+  while. Only for show; the building itself is dead for the rules at once.
 - `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,
   attributes bought) and makes his sheet from it; `UWarHeroes` keeps the one of
   the player, rewards him when `UWarVictory` ends the match, and saves him in

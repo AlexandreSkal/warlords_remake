@@ -4,11 +4,13 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarRuins.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "GameFramework/Character.h"
 #include "RTSUnitMovement.h"
 #include "Engine/StaticMesh.h"
+#include "EngineUtils.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "RTSBuilding.h"
@@ -575,6 +577,51 @@ bool FWarFallTest::RunTest(const FString&)
 	TestEqual(TEXT("the rubble is in nobody's way"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(3000.f, 0.f, 0.f), 0), FString());
 	Town.Run(21.f);
 	TestEqual(TEXT("then it is gone"), Town.Match->Bodies().Num(), 1);
+	return true;
+}
+
+WAR_TEST(FWarRuinsTest, "Buildings.Ruins")
+bool FWarRuinsTest::RunTest(const FString&)
+{
+	FTown Town;
+	const auto Newest = [&]
+	{
+		AWarRuins* Last = nullptr;
+		for (TActorIterator<AWarRuins> It(Town.World); It; ++It) { Last = *It; }
+		return Last;
+	};
+	// One with a model, one that may be a stand-in still (T452).
+	for (const TCHAR* Type : {TEXT("armory"), TEXT("brewery")})
+	{
+		UWarBuilding* Building = Town.Building(Type, 3000.f, 0.f);
+		Town.Run(0.1f);
+		const ARTSBuilding* Model = Cast<ARTSBuilding>(Building->GetOwner());
+		const UStaticMesh* Whole = Model ? Model->Finished.Get() : nullptr;
+		Building->Hurt(100000.f, nullptr);
+		AWarRuins* Ruins = Newest();
+		if (!TestNotNull(TEXT("a destroyed building leaves its ruins"), Ruins))
+		{
+			return false;
+		}
+		int32 Seen = 0, Same = 0;
+		Building->GetOwner()->ForEachComponent<UPrimitiveComponent>(false, [&](UPrimitiveComponent* Each) { Seen += Each->IsVisible(); });
+		TestEqual(TEXT("itself it is not seen any more"), Seen, 0);
+		TArray<UStaticMeshComponent*> Parts;
+		Ruins->GetComponents(Parts);
+		for (const UStaticMeshComponent* Each : Parts) { Same += Whole && Each->GetStaticMesh() == Whole; }
+		TestTrue(TEXT("it comes down as it stood"), Ruins->IsFalling() && Parts.Num() > 1 && (!Whole || Same == 1));
+		const UStaticMesh* Broken = Ruins->Walls()->GetStaticMesh();
+		TestTrue(TEXT("onto its own broken walls"), Broken && (!Model || Broken == Model->Rubble));
+		const FVector Wide = Ruins->Walls()->Bounds.BoxExtent * 2.0;
+		const FIntPoint Cells = Building->Plan().Size;
+		TestTrue(FString::Printf(TEXT("which lie on its footprint: %s"), *Wide.ToString()), Wide.X < (Cells.X + 1.5) * War::BuildCell() && Wide.Y < (Cells.Y + 1.5) * War::BuildCell());
+		Town.Run(2.f);
+		Seen = 0;
+		for (const UStaticMeshComponent* Each : Parts) { Seen += Each->IsVisible(); }
+		TestTrue(TEXT("after two seconds only they are left"), !Ruins->IsFalling() && Seen == 1 && Ruins->Walls()->IsVisible());
+		Town.Run(20.f);
+		TestNull(TEXT("and in the end nothing"), Newest());
+	}
 	return true;
 }
 

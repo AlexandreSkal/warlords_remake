@@ -472,8 +472,13 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   clicks, room, blows and the selection ring. A group gives wide bodies more room. The nav mesh
   does not know them: a machine still takes every lane a man fits through.
   `forward` in `capsule` (cm) moves the model to the middle of its circle when it is longer in front (the Battering Ram, T444).
+  `at` in `wheel` says where its wheels stand (cm to the front and to the side of the model, one of each pair): the renderer
+  looks for the ground under each and draws the machine leaning with it, also its wreck (`URTSUnitRenderer::Lean`, T452). It
+  is stiff, so over a hump the middle wheels may be some centimetres in the ground. Only the look leans: capsule, ring and
+  rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
-  films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
+  films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
+  the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
@@ -621,6 +626,17 @@ with its three versions by distance. Rebuild:
 - Never copy `Intermediate/Build` from another checkout: its paths point there,
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
+
+### What is left of a destroyed building (T452)
+
+`AWarRuins` (`Game/Buildings/WarRuins.h`) takes the look of the building as it stood, breaks it down into the ground behind
+dust (`UWarEffects::Crumble`) and leaves `SM_<Name>Rubble`, its own broken walls in its own material, for `rubble-seconds`.
+
+    blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_rubble.py -- WarlordsSpike/SourceArt/<Name> [look.png]
+    scripts/headless.sh "scripts/ue/import_building.py <Name> --rubble"
+
+Do both for every new building or level, after its import; without its own it leaves that of the Armory, as stand-ins do.
+Under a minute each; the same name gives the same ruin.
 
 ## Mines: the Ore Mine (T381)
 

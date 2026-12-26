@@ -17,7 +17,8 @@ that turns the level below into this one (T436): SM_<Name>Raise, whose materials
 named after the buildings whose pictures they show; import those buildings first. Pictures `glow` and those
 of the works (`T_<Name>Works_*`) are only for a building that has them.
 `--look` only remakes the materials, `--meshes` leaves the pictures as they are,
-`--raise` only brings in that work for a building that is here already.
+`--raise` only brings in that work for a building that is here already, `--rubble` only SM_<Name>Rubble, what is left of
+it when it is destroyed (blender/make_rubble.py, T452).
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -257,9 +258,25 @@ def raising():
     return mesh
 
 
-def set_raising(mesh):
+def rubble():
+    """Its broken walls, in the look of the finished house; None when blender/make_rubble.py has not made them."""
+    if not os.path.exists(os.path.join(SRC, f"SM_{NAME}Rubble.fbx")):
+        return None
+    mesh = read_mesh(f"SM_{NAME}Rubble")
+    for slot in range(len(mesh.get_editor_property("static_materials"))):
+        mesh.set_material(slot, eal.load_asset(f"{ROOT}/M_{NAME}"))
+    eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    whole = eal.load_asset(f"{ROOT}/SM_{NAME}").get_bounding_box()
+    box = mesh.get_bounding_box()
+    print(f"rubble {mesh.get_num_triangles(0)} triangles, {box.min} to {box.max}; whole {whole.min} to {whole.max}")
+    if mesh.get_num_triangles(0) > LIMITS["triangles"]:
+        raise RuntimeError(f"too heavy: limits {LIMITS}")
+    return mesh
+
+
+def set_mesh(field, mesh):
     bp = eal.load_asset(f"{ROOT}/BP_{NAME}")
-    unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp)).set_editor_property("from_below", mesh)
+    unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp)).set_editor_property(field, mesh)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
 
@@ -339,7 +356,8 @@ def build():
     if min(shapes) < 4:
         raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
     blueprint(finished, site, puffs)
-    set_raising(raising())
+    set_mesh("from_below", raising())
+    set_mesh("rubble", rubble())
     for old in (f"{ROOT}/SM_{NAME}_1", f"{ROOT}/SM_{NAME}_2"):  # the far versions are made here since T356
         if eal.does_asset_exist(old):
             eal.delete_asset(old)
@@ -350,7 +368,10 @@ if "--look" in sys.argv:
     materials({k: eal.load_asset(f"{ROOT}/{k}") for k in FILES})
     raising()
 elif "--raise" in sys.argv:
-    set_raising(raising())
+    set_mesh("from_below", raising())
+    print(f"{NAME} ready")
+elif "--rubble" in sys.argv:
+    set_mesh("rubble", rubble())
     print(f"{NAME} ready")
 else:
     build()

@@ -114,10 +114,6 @@ void UWarBuilding::Show()
 	if (!IsAlive())
 	{
 		bFell = true;
-		if (Model)
-		{
-			Model->SetProgress(0.f); // its fires and smoke go out
-		}
 		WarBuildingLook::Fall(*Actor, Plan());
 		return;
 	}

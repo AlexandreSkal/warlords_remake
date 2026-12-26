@@ -4,7 +4,8 @@ unit whose Blueprint carries an RTSUnitClips component.
 For each unit below: builds its meshes for instancing, lets their materials be
 used that way, and adds RTSUnitClips with its clips. The speed
 of the clips that move it is measured from its feet, so they do not slide, or from
-the turn of the wheel named by `wheel` in the unit's file (bone, radius in cm). Run
+the turn of the wheel named by `wheel` in the unit's file (bone, radius in cm). Its `at` says where
+the wheels stand (cm to the front and to the side of the model, one of each pair): the machine leans with the ground there (T452). Run
 through headless.sh; safe to run again, also after a model was replaced.
 A flier has no foot on the ground: `fly_speeds` in its file names the clips.json
 of its clips, which says the `flySpeed` of each.
@@ -39,6 +40,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
             "speeds": fly_speeds(u),
             "wheel": u.get("wheel"),
+            "forward": u.get("capsule", {}).get("forward", 0),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
@@ -133,6 +135,8 @@ def add_clips(path, spec):
     clips.set_editor_property("move_fast", eal.load_asset(spec["fast"]) if spec["fast"] else None)
     if spec["fast"]:
         clips.set_editor_property("move_fast_speed", speeds["fast"])
+    clips.set_editor_property("wheels", [unreal.Vector2D(front + spec["forward"], side * way)
+                                         for front, side in (spec["wheel"] or {}).get("at", ()) for way in (1, -1)])
     for name, clip in spec["others"].items():
         clips.set_editor_property(name, eal.load_asset(clip))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
