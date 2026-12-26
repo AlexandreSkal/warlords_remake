@@ -128,7 +128,7 @@ if LEVEL == 2 and STAGE == 1:
     spill(second[:11], ((-2.05, -1.75), (-2.45, -2.20), (-1.75, -2.30), (-2.95, -2.60), (-1.60, -1.35), (-2.25, -2.85), (-1.35, -.85),
                         (-3.30, -3.05), (-1.60, -2.85), (-1.00, -1.20), (-1.80, -.75)))
     for o in first[11:] + second[11:]:
-        lay([o], turned(z=rnd.uniform(0, 360)), (rnd.gauss(-1.3, 1.2), rnd.gauss(-2.4, .7)), -.02)
+        lay([o], turned(z=rnd.uniform(0, 360)), (rnd.gauss(-1.3, 1.2), max(-3.8, rnd.gauss(-2.4, .7))), -.02)
     # ladders: the one of the cut on the ground before the sign, a rung out of it; the other down the right slope
     r = rungs(ladders[0])
     ladder_at(ladders[0], 12, (2.70, -3.50), without=(r[3],))
