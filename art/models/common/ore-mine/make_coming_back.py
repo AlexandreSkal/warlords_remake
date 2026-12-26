@@ -7,7 +7,7 @@
     $B glb <work dir> <pictures>                                    ore-mine-coming-back.glb: one bone for each part, what
                                                                     changes shape as shape keys; its clip lasts 1 s, so time = progress
 
-level-3 at the end: the mine of level 3 (T398), from coming_back_level.py; the film then shows the flames, an effect of the game.
+level-3 or level-2 at the end: the mine of that level (T398, T454), from coming_back_level.py or coming_back_level_2.py; the film then shows the flames, an effect of the game.
 
 <pictures>: mine_color, mine_orm, mine_normal, mine_glow .png of make_mine.py. Field, light and camera are those of the
 approved picture in the game (character.py). The mine comes back grey, without owner; the last second of the film shows
@@ -32,16 +32,17 @@ CONCEPT = ROOT / "art/concepts/common/ore-mine"
 sys.path.insert(0, str(HERE))
 import coming_back
 import coming_back_level
+import coming_back_level_2
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
-LEVEL = "level-3" in rest
-rest = [r for r in rest if r != "level-3"]
-NAME = "ore-mine-level-3" if LEVEL else "ore-mine"
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in rest), 0)  # 0: level 1
+rest = [r for r in rest if not r.startswith("level-")]
+NAME = f"ore-mine-level-{LEVEL}" if LEVEL else "ore-mine"
 FPS, SECONDS, HOLD = 24, 24, 4
 PAINT, GREY, BLUE, SHOWN = .62, (.125, .122, .116), (.026, .098, .33), 1.7  # as in make_mine.py and pieces.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
+mine = {0: coming_back, 2: coming_back_level_2, 3: coming_back_level}[LEVEL].Return(f"{WORK}/pieces.npz")
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
@@ -201,7 +202,7 @@ def dwarf(path, x, y, face, n):
 def fire(names):
     """The flames of the concept, with sizes and places of look.py: (object, its foot, its own place)."""
     out = []
-    for x, y, z, wide, high, count in [(0, 0, names["CAP"] + .08, .46, 1.35, 6)] + [q for x in (2.55, -2.55) for q in ((x, 5.55, 4.35 - .85, .64 * .72, 1.45, 5), (x, 5.55, 1.06, .55, .75, 5))]:
+    for x, y, z, wide, high, count in [(0, 0, names["CAP"] + .08, .46, 1.35, 6)] + mine.FIRES:
         old = set(bpy.data.objects)
         names["flames"]("fire", x, y, z, wide, high, count)
         out += [(o, Vector((x, y, z)), o.matrix_basis.copy()) for o in bpy.data.objects if o not in old]
@@ -230,7 +231,7 @@ def film(shots):
     """shots: (progress, how much of the owner's colour, number of the frame, file)."""
     tex, man = rest[:2]
     # The field and the camera of the approved picture: the concept script without its mine.
-    sys.argv = ["character.py", "--", *(["3"] if LEVEL else []), "none", "/tmp", "1", "-", "3"]
+    sys.argv = ["character.py", "--", *([str(LEVEL)] if LEVEL else []), "none", "/tmp", "1", "-", "3"]
     text = (CONCEPT / "character.py").read_text()
     head, tail = text.split("pyramid(), cap(), gate()")
     mark = "# ---------------------------------------------------------------- the field"

@@ -15,6 +15,7 @@
 #   play_match.sh --build <out-dir>  without one: keys and a true click build
 #     BUILD="tower W T" (its id and keys) in a match, with pictures and a film;
 #     BUILD_NEEDS=citadel puts one there first, for what cannot be built without it
+#     ("citadel 2": one of level 2)
 #   play_match.sh --raise <out-dir>  without one: a Citadel from level 1 to 5 by its key and
 #     its button, each level cancelled once; pictures and films (RAISE_QUICK=1: only pictures;
 #     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side)

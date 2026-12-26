@@ -2,7 +2,7 @@
 
 Walls, core, vat, hoist and gate come back with the code of coming_back.py. Here: the chimney with its embers, two tubs
 with an iron hood each, the bench, and three carts that fill one after the other. A hood lies beaten in at the ruin:
-it is a rigid part and a skin at once, and its dents spring out while it flies.
+it is a rigid part and a skin at once, and its dents spring out while it flies. coming_back_level_2.py builds on this.
 """
 import numpy as np
 
@@ -15,6 +15,10 @@ FLAMES = (.945, .985)  # only in the film: the fire is an effect of the game
 
 
 class Return(one.Return):
+    HOOD, CARTS = HOOD, 3
+    KEEPS = 2  # the cart that has a layer of ore in stage 2
+    FILLED = {1: (.578, .672, .715), 2: (None, .790, .826), 3: (.778, .868, .900)}  # cart: first layer, it rises, the top
+    FIRES = [(x, 5.55, z, wide, high, 5) for x in (2.55, -2.55) for z, wide, high in ((4.35 - .85, .64 * .72, 1.45), (1.06, .55, .75))]  # as in look.py
     LOOSE = one.Return.LOOSE + ("ore-1", "ore-2", "ore-3", "ore-fill-1", "ore-fill-2", "ore-fill-3", "chimney-embers")
     # Free ground: clear of the bench, both tubs, the carts, and the slabs, frame, hood and roller that lie ready in stage 2.
     GROUND = np.array([(4.7, -2.4), (5.4, -1.8), (5.3, -.2), (4.0, -5.4), (4.9, -4.0), (-1.8, -5.8), (-4.7, -2.9), (-5.3, -3.5), (-4.2, 5.0), (0, 5.9), (1.2, 6.1), (-1.2, 6.1)])
@@ -48,7 +52,7 @@ class Return(one.Return):
                 wagons[g].append(key)
         for keys in wagons.values():  # built one cart after the other
             keys.sort(key=lambda k: int(k.split(".")[1]))
-            self.cart.update({k: n * 3 // len(keys) + 1 for n, k in enumerate(keys)})
+            self.cart.update({k: n * self.CARTS // len(keys) + 1 for n, k in enumerate(keys)})
         super().__init__(path)
 
     def name(self, g, key):
@@ -60,7 +64,7 @@ class Return(one.Return):
 
     def lies(self, part, s, co):
         c, q = super().lies(part, s, co)
-        if s > 1 or part.name not in HOOD:
+        if s > 1 or part.name not in self.HOOD:
             return c, q
         # Beaten in: its place is that of the points that kept their shape.
         use = np.ones(len(co), bool)
@@ -70,7 +74,7 @@ class Return(one.Return):
             use = off <= max(np.quantile(off, .45), 1e-4)
         assert np.quantile(off, .3) < .004, (part.name, np.quantile(off, .3))
         beaten = part.pivot + q_turn((q * (1, -1, -1, -1))[None], co - c)
-        t0, long = HOOD[part.name]
+        t0, long = self.HOOD[part.name]
         self.skins.append(Skin(part, [beaten, part.co], [(t0 + .25 * long, t0 + .75 * long)]))
         return c, q
 
@@ -109,32 +113,32 @@ class Return(one.Return):
         part.go(*EMBERS, (part.pivot, UNIT, (.01, .01, 1)), (part.pivot, UNIT, 1))
 
     def ore(self):
-        """The heap of the left cart jumps into the middle one; the rest goes into the earth. Then the left cart, the
-        middle and the right one are filled out of the ground: one layer on the floor, which rises, and the top."""
-        heaps = {n: sorted(self.loose[f"ore-{n}"], key=lambda w: w[3][0]) for n in (1, 2, 3)}
-        carts = {n: self.points(self.whole[n]) for n in (1, 2, 3)}
-        base = carts[2].mean(0)
-        # The middle cart in stage 2 tells how the heap lies when there is one layer.
-        kept = [w for w in heaps[2] if 2 in w]
+        """The heap of the left cart jumps into the one that has a layer in stage 2 (at level 3 the middle one); the rest
+        goes into the earth. Then the carts are filled out of the ground: one layer on the floor, which rises, and the top."""
+        keeps = self.KEEPS
+        heaps = {n: sorted(self.loose[f"ore-{n}"], key=lambda w: w[3][0]) for n in self.FILLED}
+        carts = {n: self.points(self.whole[n]) for n in self.FILLED}
+        base = carts[keeps].mean(0)
+        # That cart in stage 2 tells how the heap lies when there is one layer.
+        kept = [w for w in heaps[keeps] if 2 in w]
         full, flat = (np.concatenate([self.co_[w[s][0]] for w in kept]) for s in (3, 2))
         down = np.linalg.lstsq(np.c_[full, np.ones(len(full))], flat, rcond=None)[0]
         assert abs(np.c_[full, np.ones(len(full))] @ down - flat).max() < 2e-3
         lying = [w[1][0] for w in heaps[1] if 1 in w]
         ready = lying[:len(kept)]
-        back = {1: lying[len(kept):], 2: [], 3: [w[1][0] for w in heaps[3] if 1 in w]}
-        HOURS = {1: (.578, .672, .715), 2: (None, .790, .826), 3: (.778, .868, .900)}  # first layer, it rises, the top
+        back = {n: lying[len(kept):] if n == 1 else [w[1][0] for w in heaps[n] if 1 in w and n != keeps] for n in heaps}
         for n, heap in heaps.items():
-            c2, turn = fit(carts[2], base, carts[n])
+            c2, turn = fit(carts[keeps], base, carts[n])
             to = lambda v: c2 + q_turn(turn[None], np.atleast_2d(v) - base)[0]
             undo = lambda v: base + q_turn((turn * (1, -1, -1, -1))[None], np.atleast_2d(v) - c2)[0]
-            assert np.linalg.norm(c2 + q_turn(turn[None], carts[2] - base) - carts[n], axis=1).max() < .01, n
-            layer, rise, top = HOURS[n]
+            assert np.linalg.norm(c2 + q_turn(turn[None], carts[keeps] - base) - carts[n], axis=1).max() < .01, n
+            layer, rise, top = self.FILLED[n]
             for k, where in enumerate(heap):
                 part = self.new("ore", where[3])
                 done = part.pivot, UNIT, 1.0
                 under = k < len(kept)  # it belongs to the first layer
                 was = None
-                if n == 2 and under:
+                if n == keeps and under:
                     b = self.co_[where[2][0]]
                     size = np.ptp(b, axis=0) / np.ptp(part.co, axis=0)
                     floor = b.mean(0) + (part.pivot - part.co.mean(0)) * size, UNIT, size
@@ -152,7 +156,7 @@ class Return(one.Return):
                     goal = to(np.r_[v, 1] @ down), UNIT, .95
                 else:
                     goal = done
-                hole = to(np.array([(1 if k % 2 else -1) * self.rnd.uniform(1.15, 1.5), -4.35 * K + self.rnd.uniform(-.8, .6), 0])) * (1, 1, 0) - up(.27)
+                hole = to(self.beside((1 if k % 2 else -1) * self.rnd.uniform(1.15, 1.5), self.rnd.uniform(-.8, .6))) * (1, 1, 0) - up(.27)
                 q = q_axis(self.rnd.normal(size=3), self.rnd.uniform(1, 3))
                 if part.segs:
                     part.gap = part.segs[-1][1], t
@@ -165,6 +169,10 @@ class Return(one.Return):
             part = self.new("ore-fill", self.loose[f"ore-fill-{n}"][0][3])
             part.start = rise
             part.go(rise, rise + .036, (part.pivot * (1, 1, 0) + up(.72 * K + (c2 - base)[2]), UNIT, (.93, .93, .25)), (part.pivot, UNIT, 1))
+
+    def beside(self, x, y):
+        """A place on the ground, seen from the cart that has a layer in stage 2: to its side, and along it."""
+        return np.array([x, -4.35 * K + y, 0])
 
     def stone(self, part, i):
         """Lying where piece i lies in the ruin, and thrown there out of the ground."""

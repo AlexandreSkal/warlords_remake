@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "trading-post",
+  "name": "Trading Post",
+  "kind": "building",
+  "unitId": "bptp",
+  "style": "wbc2",
+  "slots": {}
+}

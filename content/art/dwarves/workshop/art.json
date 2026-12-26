@@ -721,8 +721,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -786,6 +786,64 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:08:02.537Z",
+          "author": "claude",
+          "note": "In the Unreal game (T457): the Workshop in a real match, in the game camera, beside Dwarf units and the Towers. Three versions by distance (8,345 / 4,173 / 1,503 triangles, one material); the bands of the chimneys take the colour of the side, the red ones are in the last picture of the stages; built by the keys B and W and a true click, the construction follows the progress of the building. It needs a Citadel of level 2.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3832335,
+              "sha256": "5850e3da17643dc96bcff3973312ded1cb9166c84909c3db339e26b914efe7b9"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3148347,
+              "sha256": "17f4f9cb35760dc7f478523ca0ad37aa919c6ecb775f41a148bbff7901cbe5b9"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5112300,
+              "sha256": "939ec95acd10f53fd0722a283eccd747d495e63b252e1fc914e65d444894d567"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1285545,
+              "sha256": "18f47351284561195bc94f5594021ff0c9ea09d5da09f82ccab6c69ad6700856"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.19 mm). The inside behind the slit of the dome is darker than in the concept: the game has no lamp there. One weapon rack passes the plot a little."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
@@ -816,6 +874,11 @@
     },
     "light": {
       "done": "2026-12-26T14:14:25.682Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T19:55:59.588Z",
       "by": "owner",
       "concept": "v001"
     }
