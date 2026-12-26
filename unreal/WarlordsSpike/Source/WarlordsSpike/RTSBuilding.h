@@ -50,6 +50,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
 	TObjectPtr<UStaticMesh> FromBelow;
 
+	/** What is left of it when it is destroyed (T452): its own broken walls. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
+	TObjectPtr<UStaticMesh> Rubble;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Building")
 	TObjectPtr<UStaticMesh> SmokePuffs;
 

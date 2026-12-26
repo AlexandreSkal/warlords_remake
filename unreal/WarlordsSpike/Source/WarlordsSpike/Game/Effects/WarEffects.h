@@ -66,6 +66,8 @@ public:
 	void Blaze(const FVector& At, float Size = 1.f);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
+	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
+	void Crumble(const FVector& At, float Radius, float Seconds);
 	/** Fire poured from a mouth onto the ground, which goes from To to End. Only to be seen. */
 	void Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds);
 	/** Sets a body alight for so long. Only to be seen. */
@@ -80,6 +82,7 @@ private:
 	struct FLine { FVector From, To; double Born = 0.0, Ends = 0.0; float Seconds = 0.f, Top = 0.f, Width = 0.f, Tail = 0.f; };
 	struct FLying { EWarStain Kind; double Ends = 0.0; };
 	struct FBreath { FVector From, To, End; double Began = 0.0; float Seconds = 0.f; float Owed = 0.f; float Marked = 0.f; };
+	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; };
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
@@ -107,6 +110,7 @@ private:
 	TMap<FName, EWarBlood> BloodOfRace, BloodOfUnit;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
+	TArray<FCrumbling> Crumbles;
 	TSet<FName> DryTags, DryRaces, DryUnits;
 	int32 NextPuff = 0, NextStain = 0, NextLine = 0, MostStains = 0, MostFallen = 0;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;

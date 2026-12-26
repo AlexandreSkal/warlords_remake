@@ -8,7 +8,7 @@
   "move_fast": "Run",
   "attack": "Attack",
   "death": "Death",
-  "wheel": {"bone": "wheel_fl", "radius": 34},
+  "wheel": {"bone": "wheel_fl", "radius": 34, "at": [[122, 71], [46, 71], [-103, 71]]},
   "capsule": {"radius": 130, "half_height": 130, "forward": -50},
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.04]]

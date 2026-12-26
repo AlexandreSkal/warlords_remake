@@ -5,6 +5,8 @@
 #include "Dom/JsonObject.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarRuins.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
@@ -256,6 +258,10 @@ void UWarEffects::Hurt(UWarBody& Body, float Amount, UWarBody* By)
 void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 {
 	UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	if (const UWarBuilding* Building = Cast<UWarBuilding>(&Body))
+	{
+		Crumble(Body.Place(), Building->Radius(), AWarRuins::FallSeconds);
+	}
 	if (!Unit)
 	{
 		return;
@@ -348,6 +354,12 @@ void UWarEffects::Thud(const FVector& At, float Size)
 		Puff(New);
 	}
 	Stain(EWarStain::Dent, At, 95.f * Size, 0.85f);
+}
+
+void UWarEffects::Crumble(const FVector& At, float Radius, float Seconds)
+{
+	Crumbles.Add({At, FMath::Max(Radius, 100.f), Now() + Seconds});
+	Stain(EWarStain::Dent, At, Radius * 1.5f, 0.7f, Seconds);
 }
 
 void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
@@ -504,6 +516,38 @@ void UWarEffects::Tick(float DeltaTime)
 			Each.Marked = Gone + 100.f;
 			Stain(EWarStain::Scorch, Aim, FMath::FRandRange(150.f, 200.f), 0.9f, 0.6f);
 			Stain(EWarStain::Light, Aim, 480.f, 0.8f, 0.f, 0.9f);
+		}
+	}
+	for (int32 Index = Crumbles.Num() - 1; Index >= 0; --Index)
+	{
+		FCrumbling& Each = Crumbles[Index];
+		if (Each.Ends <= Now())
+		{
+			Crumbles.RemoveAtSwap(Index);
+			continue;
+		}
+		const float Size = FMath::Clamp(Each.Radius / 300.f, 0.6f, 2.f);
+		for (int32 Count = Due(Each.Owed, 90.f); Count > 0; --Count)
+		{
+			const float Turn = FMath::FRand() * UE_TWO_PI;
+			const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+			FWarPuff New;
+			New.Kind = EWarPuff::Dust;
+			New.At = Each.At + Out * Each.Radius * FMath::FRandRange(0.5f, 1.1f) + FVector(0.f, 0.f, FMath::FRandRange(20.f, 160.f) * Size);
+			New.Speed = Out * FMath::FRandRange(60.f, 260.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(30.f, 150.f));
+			New.Seconds = FMath::FRandRange(1.4f, 2.8f);
+			New.Size = 110.f * Size;
+			New.Grown = FMath::FRandRange(260.f, 420.f) * Size;
+			New.Strength = 0.8f;
+			if (Count % 5 == 0)
+			{
+				New.Speed = Out * FMath::FRandRange(120.f, 420.f) + FVector(0.f, 0.f, FMath::FRandRange(200.f, 520.f)); // pieces that fly off
+				New.Falls = 980.f;
+				New.Seconds = FMath::FRandRange(0.7f, 1.2f);
+				New.Size = New.Grown = FMath::FRandRange(12.f, 32.f) * Size;
+				New.Strength = 2.f;
+			}
+			Puff(New);
 		}
 	}
 	for (int32 Index = Fires.Num() - 1; Index >= 0; --Index)

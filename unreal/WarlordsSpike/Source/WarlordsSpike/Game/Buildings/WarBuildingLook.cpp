@@ -5,6 +5,7 @@
 #include "Engine/CollisionProfile.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarRuins.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
 #include "Misc/FileHelper.h"
@@ -264,15 +265,16 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 
 void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)
 {
+	FActorSpawnParameters Always;
+	Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	if (AWarRuins* Ruins = Actor.GetWorld()->SpawnActor<AWarRuins>(AWarRuins::StaticClass(), Actor.GetActorTransform(), Always))
+	{
+		Ruins->Begin(Actor, Plan);
+	}
 	Actor.ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
 	{
 		Each->SetCanEverAffectNavigation(false);
 		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Each->SetVisibility(false);
 	});
-	const double Worn = Actor.GetActorScale3D().X;
-	for (const FBox2D& Each : Plan.Blocks)
-	{
-		Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), FVector(Each.GetCenter(), 0.f) / Worn, FVector(Each.GetSize() * 0.85f, 35.f) / Worn, Dark)->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	}
 }
