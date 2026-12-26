@@ -1,4 +1,4 @@
-"""Checks of the Quarry coming back (T379): python3 verify_coming_back.py <work dir> <dir with quarry-{light,stage-1,stage-2}.glb> [level-3]"""
+"""Checks of the Quarry coming back (T379): python3 verify_coming_back.py <work dir> <dir with quarry-{light,stage-1,stage-2}.glb> [level-2|level-3]"""
 import json
 import struct
 import sys
@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 
 import coming_back as cb
-import coming_back_level
+from quarry_level import return_of
 
-WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
-NAME = "quarry-level-3" if LEVEL else "quarry"
+WORK, APPROVED = Path(sys.argv[1]), Path(sys.argv[2])
+_, NAME, Return = return_of(sys.argv)
 KIND, WIDE = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}, {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 bad = []
 
@@ -33,7 +33,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
+mine = Return(WORK / "pieces.npz")
 o = mine.owner
 face_part = o[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
 tris = mine.sizes - 2
