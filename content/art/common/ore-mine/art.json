@@ -1613,6 +1613,288 @@
         }
       ],
       "title": "Nível 2: Fornos Baixos"
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:08:44.266Z",
+          "author": "claude",
+          "note": "Four sides of the solid of VA01, pixels per metre and ground line of views/body, on a larger picture (2418 px). Guesses: all of the back and the left side, which WBC2 never shows",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 884462,
+              "sha256": "36137edbf7ec38db3fe62c743d558085155cee2560230f7d10930c653e6be323"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1174264,
+              "sha256": "5be88d0b30143a5d0bac17c2088979e47d6cb6c5e2106e133ca9f3fdb3f3f4e6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 934223,
+              "sha256": "b1a3dd33ccb5a41a25b223eb3120d2288b1f3be50ca797e216bab3355c4b7479"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1161375,
+              "sha256": "be6f67d51cd3aec7b8ba06b6fc0e23c9f61a43f1c21bb60d357b130e6c41efb9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/build_level.py and stages_level.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01)",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99 % or more), one ground line"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta"
+    },
+    "concept/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:08:45.344Z",
+          "author": "claude",
+          "note": "The razed mine: broken walls of level 1, both low hoods thrown down and beaten in, both tubs broken, two carts tipped over beside the empty track; no fire, the owner's colour is grey. All a guess",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3073804,
+              "sha256": "86d5129308ff3b460e6626f8ffdd9d63703f0556a2c924f3ba9ae991c5adefed"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2877854,
+              "sha256": "848c4ea20f85c944b582cf1f2bdc5ff279dbd7029f574c9e54b98bb0b196a104"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/build_level.py and stages_level.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01)",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, vat and wall material as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "concept/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:08:45.962Z",
+          "author": "claude",
+          "note": "Six to eight of eleven courses, half the hoist; the left hood stands, cold, the right one waits beside its tub, which heats again; one cart, empty track; the owner's colour is grey. All a guess",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2817338,
+              "sha256": "30f378b97349cdfed74d4cee2d864d0817c05d9f8a6e341792af157e4dccb294"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2829910,
+              "sha256": "913c6fd3e90b6b2e10cc2aef5624f98040ba1b02b3d14ebb2569f9fe7d2fa73d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/build_level.py and stages_level.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01)",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, vat and wall material as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "views/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:08:46.666Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, scale and ground line of views/level-2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 760631,
+              "sha256": "62a0b249e2c0bf4bd7197b370e837effdd29bac50f517cdadbeba0de519c0952"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 867396,
+              "sha256": "b90d204c3d38f5ee34fc5144b8836719d728c7c42239a9e5d0eca09635e12e93"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 774120,
+              "sha256": "ecff74e7a071c01e2eda3e9994fd06840713694a151d9658c60840f612a7854d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 868836,
+              "sha256": "eb8e412e69bc195fcd6e116535cf946b0d2d8d8064ee23fd781a13e15c2aaad4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/build_level.py and stages_level.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01)",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99 % or more), one ground line"
+          },
+          "sources": [
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "views/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:08:47.599Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, scale and ground line of views/level-2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 794821,
+              "sha256": "824bf9d93570d18af4af50a1a8ec95bb6bf7f27fa5512a72d0463dd0d201884c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 941987,
+              "sha256": "884682c4842483c841d39abc4e8ba4592ccf846d7bd77faf603ebd19813ef74e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 852477,
+              "sha256": "9f5c82c3d28a500b158b604ce45e42bed4f2a5cca959f4e086ec871e4accc779"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929439,
+              "sha256": "692ac8cf75ebcea4d3b0867875945a4392a68b87d68f0adccd5b093da39fc76b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/ore-mine/build_level.py and stages_level.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01)",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (99 % or more), one ground line"
+          },
+          "sources": [
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {

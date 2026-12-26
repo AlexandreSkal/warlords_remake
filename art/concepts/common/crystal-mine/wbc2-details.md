@@ -50,6 +50,25 @@ violet, clear and shiny, the paint is a dull medium blue; other sides have no su
 Guesses: all of the back (plain stone, no rune); the exact outline of the rune; whether the
 stone and the foot are one rock or two; the third bud; the wheels of the far side.
 
+## Level 2 (BRC1)
+
+Sources: the game picture `BRC1.RLE` (125 x 172 pixels without its shadow; level 1 has 124 x 158, the extra height is
+the second cart) and the portrait `BRC1i.RLE`. Stone, foot, rubble, violet crystals, first cart, loose rocks at the
+left and barrels are those of level 1 (parts 1 to 5, 7 to 10, 12 to 18), at the same size.
+
+| # | Part | Shape | Colour and material | Place and size | Against level 1 |
+|---|---|---|---|---|---|
+| 1 | **ID** Second sign | Two pointed leaves that open to the upper right, an upright bow right below them (1a of level 3) | TEAM COLOUR, flat | On the stone, close over the fish | New, in place of the two dots (6) |
+| 2 | **ID** Orange crystals | One tall slender, one thick and short to the left, a bundle of three to the right, three buds | Copper-orange, polished, light yellow glints | On the ground at the right side of the heap; 2.3 m high | New |
+| 3 | **ID** Cart of orange crystals | As parts 13 to 17; broken pieces | Load copper-orange, rim TEAM COLOUR | Before the front, right of the first; tongue 30 degrees to the right | New |
+| 4 | Rocks at the front right (11) | One group and one small rock | Same rock | Right of the new cart | Moved to make room |
+
+Level 3 has all of this and adds the third sign, the red crystals and the red cart; it loses the loose rocks at the left.
+At a glance: two colours of crystal, two carts, and the upper third of the stone still plain.
+
+Guesses: the outline of the second sign; the back. Different from the picture: rocks and barrels at the front right
+stand 0.6 to 0.9 m farther out, as at level 3, for the wheels of the orange cart.
+
 ## Level 3 (BRC2)
 
 Sources: the game picture `BRC2.RLE` (142 x 172 pixels without its shadow; level 1 has 124 x 158) and the
