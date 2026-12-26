@@ -145,6 +145,54 @@
         }
       ],
       "title": "Moderna: Berço de Carvalho e Menires"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:43:53.204Z",
+          "author": "claude",
+          "note": "Final concept from VA01, same parts and places: straw laid strand by strand, six white eggs with blue spots, crag in tilted beds with nine tufts of dry roots, four stones with a worn blue stripe; size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2363551,
+              "sha256": "460e63c52409f60a1defc11b1a470e681061e3cfdbbe3b530ea6a12ab5a012f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3866418,
+              "sha256": "0f346e8191779a635a7a2891f67fd2243d1ad7ba8764de31f39be1098c4c55a4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 1",
+            "references": [
+              "concept/option-a@v001",
+              "WBC2 Eyrie level 1 (BAE0), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale",
+              "armory, workshop, foundry character v001 (light, meadow, camera)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 15 parts of wbc2-details.md and of VA01 are there. VA01 stood about 15 % too large in the game picture; this one has the size of the guide. The small boulder is half hidden by the square stone; the rock has finer beds than VA01. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
