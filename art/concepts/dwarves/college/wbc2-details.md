@@ -55,3 +55,18 @@ material of 8, 10 and 19; the number of stars at the right edge.
 the sheet over the empty guide, as large as its blocks, and has that collage painted (`layout-prompt.txt`):
 from words alone the tool draws buildings too large beside the dwarves (T464, T465).
 `fix_option.sh` corrects a drawn sheet (`fix-prompt.txt` + `option-*-fix*.txt`).
+
+## Sides and stages (T485)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. The wall under work is the finished surface cut at a height, so nothing moves.
+
+| Stage | There | WBC2 (`BPCLz.RLE`) |
+|---|---|---|
+| 1, foundation | Hollow wall of 2.2 m at the door to 2.5 m at the back, way in open, seven slabs, sill; four posts with bars, two planks across the wall, two decks, two shutters with the next layer of clay | First picture; there the wall has no way in yet |
+| 2, half built | Wall up to 7.7 m, into the shaft; five large windows in their copper frames, doorway open on its centring; the scaffold as high as the wall with a deck on three sides, one ladder | Second picture; there the tower is slimmer above, ours keeps the finished line |
+
+In stage 2 the blue door frame, the door, the stars, the small windows, the ribs and all five domes wait on the ground.
+The third picture of WBC2 (whole shaft, ribs, fans, door, no domes) comes between stage 2 and the finished building.
+Rails are loose props: not in the sides, alone in `props.png` of `views/body`.
+Crane, stock and Smiths are only in the concepts, outside the scaffold; the Smiths are 2.24 m tall (T420).

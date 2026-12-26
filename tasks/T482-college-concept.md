@@ -1,7 +1,7 @@
 ---
 id: T482
 title: Final concept of the Dwarf College
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T482-college-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve concept/character (VA02) in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ The owner picked option A, "Fiel: Torre de Barro e Estrelas" (VA01), on 2026-12-
 - [x] All 19 parts of `wbc2-details.md` and every detail of VA01 are there.
 - [x] Places, size and cameras of `scale/blockout.py`: domes, turrets and door of the game picture lie where the guide has them.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approves `concept/character`.
+- [x] Owner approves `concept/character` (2026-12-26, Hub).
 
 ## Implementer report
 
