@@ -34,7 +34,7 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 
 - [x] `Economy.Model` failed for level 2 before the import and passes after it.
 - [x] Units walk round it; converted, razed and back in a match.
-- [ ] In the primary checkout too, built and tested there.
+- [x] In the primary checkout too, built and tested there.
 - [x] In the Hub as review.
 
 ## Implementer report
@@ -55,6 +55,8 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 
 `Economy.Model` failed first ("level 2 of the Crystal Mine has its own") and passes with the model. In the worktree all 157
 `Warlords.Game` tests that ran pass; `Hud.Screen.Upgrade` was not run (over 20 GB of memory, T444).
+In the primary checkout, after the merge and with the imported assets copied from this worktree, the same 157 pass. The mine
+was also seen there in a match: units walk round it, blue, red, dry.
 
 ## Review
 
