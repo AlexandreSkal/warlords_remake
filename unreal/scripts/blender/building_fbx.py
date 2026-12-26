@@ -1,7 +1,8 @@
 """What every building needs on its way to Unreal: meshes with the hours of the work, simple shapes, FBX files.
-Used by export_fortress.py (the Citadel), export_tower.py and export_armory.py. Runs in Blender.
+Used by export_fortress.py (the Citadel), export_tower.py, export_armory.py and export_foundry.py. Runs in Blender.
 
 Triangles are arrays [n][3][8]: place in metres of the art, normal, place on the picture."""
+import math
 import os
 
 import bpy
@@ -42,6 +43,18 @@ def to_object(name, t, scale, materials, slot=0, alpha=None, extra=()):
     o = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(o)
     return o
+
+
+def round_shape(x, y, low, high, n=12):
+    """low, high: height and radius."""
+    return [(x + r * math.sin(a), y - r * math.cos(a), z) for z, r in (low, high) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
+
+
+def box(low, high, top=None):
+    """top: x and y of the upper face, when it is smaller."""
+    (x0, y0, z0), (x1, y1, z1) = low, high
+    u0, v0, u1, v1 = top or (x0, y0, x1, y1)
+    return [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (u0, v0, z1), (u1, v0, z1), (u1, v1, z1), (u0, v1, z1)]
 
 
 def hulls(name, rings, scale):
