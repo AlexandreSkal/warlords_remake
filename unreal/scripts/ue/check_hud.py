@@ -817,6 +817,16 @@ def tick(_):
         runner = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarfRunner" in c.get_class().get_name() and not c.get_name().startswith("Default__"))
         s["smith"] = runner.get_actor_location() - unreal.Vector(*(float(v) * 100 for v in os.environ.get("BUILD_RUNNER", "4 0").split()), 0)
         return
+    if step.startswith("at "):  # "at Type Side X Y": one of a type at a place of the map, in metres (T452)
+        kind, side, x, y = step[3:].split()
+        first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarvenSmith" in c.get_class().get_name() and not c.get_name().startswith("Default__")), None))
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {float(x) - first.x / 100:.2f} {float(y) - first.y / 100:.2f}")
+        return
+    if step.startswith("over "):  # "over X Y": the view goes to that place of the map
+        x, y = (float(v) * 100 for v in step[5:].split())
+        pawn = player().get_controlled_pawn()
+        pawn.set_actor_location(unreal.Vector(x, y, pawn.get_actor_location().z), False, False)
+        return
     if step.startswith("around "):  # "around DwarfRunner": "beside" counts from the first of these units and not from a building (T388)
         s["house"] = next(c for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and step[7:] in c.get_class().get_name() and not c.get_name().startswith("Default__"))
         return
