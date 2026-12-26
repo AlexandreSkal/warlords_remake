@@ -1,7 +1,7 @@
 ---
 id: T457
 title: The Dwarf Workshop (Original, WBC2) into the Unreal game
-status: in_progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T457-workshop-unreal
@@ -30,8 +30,37 @@ Owner (2026-12-26, button in the Hub): put the approved Workshop in the Unreal g
 
 ## Acceptance checks
 
-- [ ] The shader moves every piece as `going_up.py` does
-- [ ] Limits of `content/art/building-standard.json`
-- [ ] Built in a match by keys and a true click
-- [ ] Tests, also in the primary checkout
-- [ ] `model/assembled` in the Hub for review
+- [x] The shader moves every piece as `going_up.py` does
+- [x] Limits of `content/art/building-standard.json`
+- [x] Built in a match by keys and a true click
+- [x] Tests, also in the primary checkout
+- [x] `model/assembled` in the Hub for review
+
+## Implementer report
+
+- `verify_site_move.py`: the shader is within 0.19 mm of `going_up.py` over 300 moments. Its code is that of the Foundry with
+  the numbers of this crane; the hoist and the chimneys go in hops of copies.
+- 8,345 / 4,173 / 1,503 triangles, one material; the building site has 82,589 and shows only while it is built.
+- `import_building.py` did not change, and no other building was exported or imported again.
+- `Buildings.Banners` failed without `BP_Workshop` and passes with it: the match finds it by its name, the bands of the chimneys
+  have the colour of the side, no stand-in flags. `Hud.Screen.Build` takes the Workshop in hand by B, W and by the buttons.
+- `play_match.sh --build` in the worktree: built by keys and a true click. `BUILD_NEEDS="citadel 2"` is new: a Workshop needs a
+  Citadel of level 2. A second match built it turned once and razed it by the button of the panel: dust, then its own rubble.
+- `make_rubble.py --no-rods` is new: made as thick as a wall, the weapon racks were lumps. Without it nothing changes.
+- Tests: 157 of the 158 of `Warlords.Game` pass in the worktree, and the 322 of the Hub. Not run: `Hud.Screen.Upgrade`, which
+  takes more than 20 GB of memory (see T444).
+- Primary checkout, after the merge: built, imported, and built in a match too; 156 of the same 157 passed in one go.
+  `Battle.Big` failed there because two editors ran side by side and fought for a cache file (as in T450); alone it passes.
+
+Seen, not changed:
+
+- The concept has a lamp inside that lights the clay behind the slit of the dome. The game has none, so it is darker there, most
+  of all when the building is turned. A lamp of the game casts no shadow and would shine through the walls.
+- One weapon rack passes the plot by 0.5 m of the art (0.3 m in the match), as approved: units can walk through its end.
+- During the work the stock, the crane and the hoist stand beside the plot, over what is there; they stop nobody.
+
+Not measured: frame time with many of them. Not tried on `L_Westeros`.
+
+## Review
+
+No independent reviewer ran.
