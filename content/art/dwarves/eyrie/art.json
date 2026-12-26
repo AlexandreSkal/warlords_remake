@@ -1414,6 +1414,194 @@
         }
       ],
       "title": "Melhoria para o nível 3"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:58:00.558Z",
+          "author": "claude",
+          "note": "In the Unreal game (T467): the Eyrie in a real match, in the game camera, beside Dwarf units and Towers. Three versions by distance (11,317 / 5,659 / 2,038 triangles, one material); the stripes of the four stones take the colour of the side, the red ones are in the last picture of the stages. Built by the keys B and E and a true click; the construction follows the progress of the building. It needs a Citadel of level 3.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3844376,
+              "sha256": "c93015b1bc678465889b3c5c9e57e025903a5b9eaef4e1922d88faf01e2ea7e1"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3177189,
+              "sha256": "b23e72fcea2617e3894c63fd6b155eee6a5cbf2561c4612ddc24619bc1eaef63"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5051543,
+              "sha256": "ba7fcaca18e0f526235dc3f541f1d20d954953f6406c7e4d3e14fce571a94dca"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1631507,
+              "sha256": "377910e24bfc99861326da040c8b001f03ce2b115f473c15e202d5a74693ca0c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.02 mm). Crane and stock stand beside the plot during the work and stop nobody."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:58:01.227Z",
+          "author": "claude",
+          "note": "In the Unreal game (T467): level 2 in a real match. 9,980 / 4,989 / 1,797 triangles, one material. Raised from level 1 piece by piece as far as the work is, asked for by the key U; in-game-cancelled.mp4 shows it cancelled, going back. It needs a Citadel of level 4.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3893275,
+              "sha256": "957b2c0f0b0c1bfd88b7d75fb8cb2c7dcbc638313df2e74850853b29146d09ad"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3249664,
+              "sha256": "903ffc5f2307acfbe179e9de0472afde5eb816901024903baf2eec1ad9d932ce"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5129164,
+              "sha256": "5841f9d12130d7cc46ff4e72a85176056d915378dc4939361c7669d8ca6dec37"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1914561,
+              "sha256": "47e7bfe18342b89faa697cdee49f6cf4f387006d53afd202858b28ea82eb4980"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1127788,
+              "sha256": "90029d9c4de32909ec38d140a0c039299d9c02a4bcbcd1c036574bf94860462b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.02 mm). Upgrade by key and by button tested."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2 no jogo"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:58:02.062Z",
+          "author": "claude",
+          "note": "In the Unreal game (T467): level 3 in a real match. 13,215 / 6,608 / 2,378 triangles, one material. Raised from level 2 piece by piece, asked for by a click on the button; in-game-cancelled.mp4 shows it cancelled, going back. It needs a Citadel of level 5.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3901494,
+              "sha256": "e2a7230b784f2480d154147b2eef6b489fc1ea7a205fbb4df2c2e33bc7bc524b"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3253970,
+              "sha256": "e85c8d559a5790e910227c92e5b5737653620fa2a4df9bec91a7305c197201c5"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5147382,
+              "sha256": "396d87f5fa650670fb758ace5f50ca5907456be0cb613e3fe5d50ace7310fca2"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2681577,
+              "sha256": "b8137837e4e4965b7c307803cc98d7ed45f403bfdbadaa7ccd3cb04d8def335f"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1328095,
+              "sha256": "645d411fc5effa27fd96241c6119ac0285593839972babb386086d51dbf533f2"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.02 mm). Upgrade by key and by button tested. The hood passes the plot at the back by 0.8 m in the match, from about 2 m up: units pass under it."
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "animation/level-3-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3 no jogo"
     }
   },
   "steps": {
