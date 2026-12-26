@@ -32,7 +32,7 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 - [x] In the match by `unreal/units/dwarf-lord.json`, with far versions and all clips, inside the standard
 - [x] Audit without a warning
 - [x] Recruited by button and by key
-- [ ] Tested in the primary checkout
+- [x] Tested in the primary checkout
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002
 
@@ -54,6 +54,9 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 In the worktree, before main was merged again: 153 of 153 of `Warlords.Game`, in three parts (Hud 21, Computer 34, the
 rest 98). 68 of 68 of the Hub (art and unit standard). Audit of 11 units: only its date changed. In a match: three
 recruited, two by L and one by a click; run in a group, blows. Not looked at in a match: IdleLean, Death.
+
+In the primary checkout, merged with T419 to T425: built, 156 of 156 of `Warlords.Game` (Hud 21, Computer 34, the rest
+101). The pictures were taken before T420 made the buildings 0.62 times as large: towers look larger than in the game now.
 
 ## Review
 
