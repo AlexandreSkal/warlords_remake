@@ -1563,6 +1563,290 @@
         }
       ],
       "title": "Nível 2: Duas Carroças"
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:16.003Z",
+          "author": "claude",
+          "note": "Four sides of the solid of the approved concept, pixels per metre and ground line of views/body, on a larger picture (2309 px). Guesses: the back and the left side, which WBC2 never shows",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1131769,
+              "sha256": "27a13746a25b51be7330d47f90a875e1eda0fcc2f107c2cb67e2117d05dda534"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 876901,
+              "sha256": "106641f52f8e66683352caba41d47330fdfb9cdbb1026719becb48a91e46fb47"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1118455,
+              "sha256": "028c64041a635a0cbc57aae22b07eb9515382ee3ce01c65261916f18cc748836"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 885766,
+              "sha256": "7b6435f1966da098136fe5635ef6a1a2ebc33c546560942689d999dab72d21f9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py and stages_level.py, LEVEL=2 render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/level-3-stage-1, level-3-stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: pedreira pronta"
+    },
+    "concept/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:16.785Z",
+          "author": "claude",
+          "note": "The razed quarry: the brow fell into the cut, one cart upside down, one on its side with its stone poured out; ladders, kegs and signs on the ground; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3275351,
+              "sha256": "c866085ad965272756fca9379aa171496b44654c02499bdede9423116a423842"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3918741,
+              "sha256": "edfd5e3767b5811321a2b1d8c3e277eb0a12f76d512aed5a68e14491b99c33ef"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py and stages_level.py, LEVEL=2 render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/level-3-stage-1, level-3-stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "concept/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:17.079Z",
+          "author": "claude",
+          "note": "The hill higher and the cut half cleared; ladders up, one without two rungs; one cart whole, one on three wheels; signs up, a little crooked; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3027906,
+              "sha256": "4bc41fa2a40b33a5c4c02743eefd8ebe65cfed7cd987fe2e3c5e2fe8d622b024"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3910742,
+              "sha256": "924d3fad25436422585da55187a4422dd030a53463531ab28822b5efc0bd9f83"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py and stages_level.py, LEVEL=2 render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/level-3-stage-1, level-3-stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, footprint and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "views/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:17.719Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 921570,
+              "sha256": "03f1bf938c9e3f0885656e6298540215f8a15a9a33f320d507423654083d0850"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 766655,
+              "sha256": "5b68b0dc11283596f314d1321f29d7251943ed089d4b18f935072537a602a524"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 904557,
+              "sha256": "8764f08908321c2601cc7529b88eaeb8950f70fe4a7f94c5a8d147531da4cac6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 772321,
+              "sha256": "e6b77a318008c30c11cc9c2defadce5a246174815090217e34527c9eb9fd056a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py and stages_level.py, LEVEL=2 render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/level-3-stage-1, level-3-stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "views/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:18.558Z",
+          "author": "claude",
+          "note": "Four sides of the half restored quarry, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1082903,
+              "sha256": "cd784648c7d3bea52a08775ef9fbcad287e76ea66002df65aff6a0bd5f0df5e0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 821032,
+              "sha256": "cbb06b67e178206fabc8c4032fee4af40a6a1f45436e967760c4a49ef50ce312"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1040899,
+              "sha256": "cfe4736c5d2b89c853a773f5984cf7c872294e2d601d55439ee7b67201df4eff"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 837688,
+              "sha256": "f47f5ea98bba1f6aeea5e11393f71d3f7f7684822455ffa2620a80f5dde146a9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py and stages_level.py, LEVEL=2 render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/level-3-stage-1, level-3-stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
