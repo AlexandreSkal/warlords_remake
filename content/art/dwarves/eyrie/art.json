@@ -965,6 +965,131 @@
         }
       ],
       "title": "Meio construído"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:34:58.632Z",
+          "author": "claude",
+          "note": "The solid that the approved sides of level 2 were rendered from, materials baked: 953,749 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4053796,
+              "sha256": "e2ba8acdb2a57c8af1ea71c254f2d62ed813c23f2382a274d74ea1b40db080f1"
+            },
+            {
+              "name": "level-2-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1011634,
+              "sha256": "873bbad9c4af9ed2edd4b9ce69afa49c21e8610c62fb945528b7a54389d5f8c8"
+            },
+            {
+              "name": "level-2-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4083149,
+              "sha256": "6c1539c63b060848239bcf78f26c4bfa7116e0ed4a68d6b193ac01a4e8c3ab75"
+            },
+            {
+              "name": "eyrie-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 51926440,
+              "sha256": "0f10e52bb7a933cc68f56d1e9629694d204bae5e9e61fa014e508360b3b62078"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/eyrie/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.8 % the same in all four, rock 4 to 5 % lighter, straw 10 % darker. Source of the detail only; far over the limit on purpose"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2, alto detalhe"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:34:58.866Z",
+          "author": "claude",
+          "note": "9,980 triangles, two materials (eyrie, and team for the blue stripe of the four stones), one picture set of 4096 px. The four stones, the nest and the eggs are those of level 1, the nest 1.6 m higher; the crag is a new one, as approved",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3924450,
+              "sha256": "0298a4505fe52d9c2fefea7473000b7e07bebb79d569e67edbb869d2e6d57bb0"
+            },
+            {
+              "name": "level-2-light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4019056,
+              "sha256": "d96ae2fd4caa94d3113f175e183652b816cd4563e5b74cb7575c6da8ad424f2d"
+            },
+            {
+              "name": "level-2-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 980054,
+              "sha256": "e310c6eb3127615bfbd2b10e7dbcb2707ef12a7bf43538e2cf50b5507449de2c"
+            },
+            {
+              "name": "level-2-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4138566,
+              "sha256": "599e37d0ce1d94357b32536c5989f14331a1f35384adb56f1754a11cabc53d9f"
+            },
+            {
+              "name": "eyrie-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10721456,
+              "sha256": "1acb0c008b0a397ec03792ae074cc298d8f7123ec15803e9ff59cf6384d4b4c8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/eyrie/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: 9,980 of 15,000 triangles, no hole from the game camera; 1 of 334 corners of the stones and none of 1,028 of nest and eggs differ from level 1. Against the approved sides: outline 98.6 % the same, rock 2 to 4 % and straw up to 13 % lighter. Up close the nest has a smooth outline and shows its flat faces"
+          },
+          "sources": [
+            "model/level-2@v001",
+            "model/light@v001",
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2 para o jogo"
     }
   },
   "steps": {
