@@ -55,3 +55,19 @@ by water or by the furnace, WBC2 shows no water. The table hides how the hub is 
 
 Codex drew them: `make_option.sh`, with `option-prompt.txt` + `option-<a|b|c>.txt`; `smiths-prompt.txt` then
 corrected the size of the smiths in A and B. The check of each picture is in the task and in the Hub.
+
+## Sides and stages (T421)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. What is under work is the finished surface cut at a height, so nothing moves.
+
+| Stage | There | WBC2 (`BPFOz.RLE`) |
+|---|---|---|
+| 1, foundation | Foot rim, hollow drum 1.5 m high with two shutters, crag still low, the three bare table legs, saw frame without its blade, planks over the drum, blocks of the arch on its floor | First stage |
+| 2, half built | Whole drum with its upper rim, whole crag, table, arch on its centring, saw shaft; two trestles, two gangways across the drum, two ladders | Second stage, with the arch of the third |
+
+Dome, wheel, saw blade and grate wait on the ground in stage 2. The low crag of stage 1 is the finished one
+pressed down above 1.9 m, with freshly broken faces; below that it is the same. In both stages the rock
+keeps clear of the inside of the drum, which the finished building hides.
+The crane stands at the left, because the crag and the saw take the right side. Crane, stock and
+Smiths are only in the concepts, outside the cells. The Foundry has no loose props.

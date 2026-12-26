@@ -31,6 +31,7 @@ C = F - 0.75 * U + 5.2 * UP    # middle of the wheel
 G = Vector((3.75, 0.95, 0))    # middle of the barred arch
 E = Vector((5.95, 3.75, 0))    # between the two front legs of the saw
 B = E - 2.75 * U + 4.35 * UP   # middle of the blade
+ROLL = 45                      # steps round a roll; 71 closes it on the inside, for a drum without its dome (T421)
 SPOTS = [(-4.6, -6.6), (-1.6, -7.8), (3.0, -6.0), (5.4, -3.2), (7.6, 0.2), (-7.4, -4.6), (-9.0, -0.6), (9.8, 3.2)]
 
 
@@ -171,7 +172,7 @@ def roll(z, r, thick, mat="roll"):
         d, _ = noise.voronoi(q)
         deep = max(0.0, 1 - d[0] / 0.24) ** 0.7 if noise.noise(q * 0.7 + Vector((5, 5, 5))) > -0.05 else 0.0
         return 0.030 * noise.noise(v * 2.1) - 0.045 * deep, 0.85 * deep
-    prof = [(r + thick * math.cos(t), z + thick * math.sin(t)) for t in (-1.9 + 3.95 * i / 44 for i in range(45))]
+    prof = [(r + thick * math.cos(t), z + thick * math.sin(t)) for t in (-1.9 + 3.95 * i / 44 for i in range(ROLL))]
     Y.turned("roll", prof, mat, Matrix.Translation(D), 0.05, 900, None, pits)
 
 

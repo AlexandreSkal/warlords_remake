@@ -341,7 +341,7 @@ void UWarSight::Remember(FEyes& Eyes, const UWarBody& Body)
 	else
 	{
 		const FVector At = Body.Place();
-		const float Reach = Building ? Building->Plan().Size.GetMax() * War::Cell * 0.5f : Body.Radius();
+		const float Reach = Building ? Building->Plan().Size.GetMax() * War::BuildCell() * 0.5f : Body.Radius();
 		for (float X = At.X - Reach + War::Cell * 0.5f; X < At.X + Reach; X += War::Cell)
 		{
 			for (float Y = At.Y - Reach + War::Cell * 0.5f; Y < At.Y + Reach; Y += War::Cell)

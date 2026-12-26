@@ -193,6 +193,283 @@
         }
       ],
       "title": "Forno, Roda e Serra"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:00:01.438Z",
+          "author": "claude",
+          "note": "Four sides of the finished building, straight on, from the solid of VA02; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2251120,
+              "sha256": "e0baecd031eca7fe5718673d9425d2c8f1131acd7ede20f3d56404b416802f88"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1983771,
+              "sha256": "c37295f1deb0e1e2329c593cf815f25ee00bfa5c5651414674695e2337f16720"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2286057,
+              "sha256": "7c5035a975a476126140029472011a2519fed61970d90a87facd8c8eb0d76e82"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2138878,
+              "sha256": "5fecc804c4cecb3a8cbd9448c69576af3fb7b6138d746d18647916db05cdc4f2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPFOz)",
+              "armory stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:00:01.745Z",
+          "author": "claude",
+          "note": "Foundation: foot rim, hollow drum 1.5 m high with two shutters, low crag, bare table legs, saw frame without its blade. One crane, stock in rows, eight Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2182981,
+              "sha256": "fbf5972c17528c9bd2733204a7225b719dab43cfa6092020f61516dacb3f3b4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3794971,
+              "sha256": "303d44ed8807d2578574637c48f4875f04d298e09373312a42e2fc1e6b55517c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPFOz)",
+              "armory stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; first stage of WBC2. A rough splinter of rock stands beside the place of the arch"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:00:01.884Z",
+          "author": "claude",
+          "note": "Half built: whole drum with its upper rim, whole crag, table, arch on its centring, two trestles, gangways. Dome, wheel, saw blade and grate wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2768058,
+              "sha256": "e38e169d63d537cfc7cc314d9142672674744c065e9c148885ca1befb8017f19"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3799224,
+              "sha256": "8efba9f3cb3fb7206e321f22db878f33d091396ec77be559dbfc19378c05900d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPFOz)",
+              "armory stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; second stage of WBC2 with the arch of the third"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:00:02.026Z",
+          "author": "claude",
+          "note": "Four sides of the foundation from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1870277,
+              "sha256": "ae06f782310b3e59b5bcf826fdc4f62a7925247aba991142b4ebfbbf9d44bd5d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1620423,
+              "sha256": "9466bdce61267d125d1e66a988d47d6803741c1bef62767191a6f2af639e6761"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1616140,
+              "sha256": "79988967dc2a78bd39651414d05f1db8ee479647e5cfcffd7b06abf77f135e5c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1811356,
+              "sha256": "203164f6994efe0ea84de4b329bc7b867b5abc16470301cb8235a7cf43ff3d43"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPFOz)",
+              "armory stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:00:02.354Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2614000,
+              "sha256": "3a2d4d76f3305787de5e969674a528b11394ab3e374f5cf43add83f3edea9312"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2385119,
+              "sha256": "cfe5407036e36d487aff4a9c6c645221a560e4c64711e977e619ee31cc2c9bec"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2310100,
+              "sha256": "5b4be1679207632d774fc24fef9ef2032a902b7bc32dbb0bab308bf1aa49e954"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2253350,
+              "sha256": "3ce890d7232bd766261540809c8b05c71de621205a607f7277cf5b454867dd4a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/foundry/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPFOz)",
+              "armory stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/foundry/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stages inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

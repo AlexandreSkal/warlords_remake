@@ -1,5 +1,6 @@
 #include "Game/Buildings/WarBuildingsTest.h"
 
+#include "Components/BoxComponent.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
@@ -106,7 +107,7 @@ bool FWarPlanTest::RunTest(const FString&)
 	{
 		Area += Each.GetArea();
 	}
-	TestEqual(TEXT("its blocks cover the solid cells"), Area, 60 * 200.0 * 200.0);
+	TestEqual(TEXT("its blocks cover the solid cells"), Area, 60.0 * War::BuildCell() * War::BuildCell());
 	const FWarBuildingPlan& Armory = FWarBuildingPlan::Of(TEXT("armory"));
 	TestTrue(TEXT("one level, 600 hits"), Armory.Levels.Num() == 1 && Armory.At(1).Hits == 600 && Armory.At(1).BaseLevel == 1 && !Armory.bBase);
 	const FWarOffer* Infantry = Armory.Training(TEXT("dwarf-infantry"));
@@ -121,9 +122,10 @@ bool FWarPlaceTest::RunTest(const FString&)
 {
 	FTown Town;
 	const UWarBuildings& Rules = *Town.Buildings;
-	TestTrue(TEXT("an even side snaps to a corner of the cells"), Rules.Snap(TEXT("citadel"), FVector(90.f, 1130.f, 0.f), 0).Equals(FVector(0.f, 1200.f, 0.f), 1.f));
-	TestTrue(TEXT("an odd one to the middle of a cell; turning swaps them"), Rules.Snap(TEXT("foundry"), FVector(90.f, 90.f, 0.f), 0).Equals(FVector(0.f, 100.f, 0.f), 1.f)
-		&& Rules.Snap(TEXT("foundry"), FVector(90.f, 90.f, 0.f), 1).Equals(FVector(100.f, 0.f, 0.f), 1.f));
+	const float Cell = War::BuildCell();
+	TestTrue(TEXT("an even side snaps to a corner of the cells"), Rules.Snap(TEXT("citadel"), FVector(0.45f, 5.65f, 0.f) * Cell, 0).Equals(FVector(0.f, 6.f, 0.f) * Cell, 1.f));
+	TestTrue(TEXT("an odd one to the middle of a cell; turning swaps them"), Rules.Snap(TEXT("foundry"), FVector(0.45f, 0.45f, 0.f) * Cell, 0).Equals(FVector(0.f, 0.5f, 0.f) * Cell, 1.f)
+		&& Rules.Snap(TEXT("foundry"), FVector(0.45f, 0.45f, 0.f) * Cell, 1).Equals(FVector(0.5f, 0.f, 0.f) * Cell, 1.f));
 
 	const auto Why = [&](FName Type, float X, float Y) { return Rules.WhyNotPlace(1, Type, FVector(X, Y, 0.f), 0); };
 	TestEqual(TEXT("a Citadel on open ground"), Why(TEXT("citadel"), 0.f, 0.f), FString());
@@ -134,8 +136,8 @@ bool FWarPlaceTest::RunTest(const FString&)
 	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
 	TestEqual(TEXT("with one it may"), Why(TEXT("armory"), 2000.f, 0.f), FString());
 	TestTrue(TEXT("the Workshop needs level 2"), Why(TEXT("workshop"), 2000.f, 0.f).Contains(TEXT("level 2 Citadel")));
-	TestTrue(TEXT("not on another building"), Why(TEXT("armory"), 1200.f, 0.f).Contains(TEXT("way")));
-	TestEqual(TEXT("wall to wall, no margin"), Why(TEXT("armory"), 1400.f, 0.f), FString());
+	TestTrue(TEXT("not on another building"), Why(TEXT("armory"), 6.f * Cell, 0.f).Contains(TEXT("way")));
+	TestEqual(TEXT("wall to wall, no margin"), Why(TEXT("armory"), 7.f * Cell, 0.f), FString());
 	Citadel->Built = 0.5f;
 	TestFalse(TEXT("an unfinished Citadel opens nothing"), Rules.WhyNotBuild(1, TEXT("armory")).IsEmpty());
 	Citadel->Built = 1.f;
@@ -146,7 +148,7 @@ bool FWarPlaceTest::RunTest(const FString&)
 	TestEqual(TEXT("its own builder steps aside"), Why(TEXT("armory"), 0.f, 3000.f), FString());
 	Block(*Town.World, FVector(-3000.f, 300.f, 0.f), FVector(400.f, 400.f, 400.f));
 	TestTrue(TEXT("not on a step in the ground"), Why(TEXT("armory"), -3000.f, 0.f).Contains(TEXT("level")));
-	TestTrue(TEXT("one cell from the edge of the map"), Why(TEXT("armory"), 19400.f, 5000.f).Contains(TEXT("map")) && Why(TEXT("armory"), 19200.f, 5000.f).IsEmpty());
+	TestTrue(TEXT("one cell from the edge of the map"), Why(TEXT("armory"), 20000.f - 3.f * Cell, 5000.f).Contains(TEXT("map")) && Why(TEXT("armory"), 20000.f - 4.f * Cell, 5000.f).IsEmpty());
 	TestFalse(TEXT("nobody knows it"), Why(TEXT("pyramid"), 5000.f, 5000.f).IsEmpty());
 	return true;
 }
@@ -241,10 +243,10 @@ bool FWarSiteTest::RunTest(const FString&)
 	Town.Match->Click(1, {Smith}, Next, Next->Place(), false);
 	Town.Until([&] { return Next->Built > 0.1f; }, 60.f);
 	FWarOrder Move;
-	Move.Place = FVector(0.f, 3000.f, 0.f);
+	Move.Place = FVector(4000.f, 3000.f, 0.f); // ahead of its gate: this world has no nav mesh to lead him round
 	Town.Match->Order(1, {Smith}, Move, false);
-	Town.Run(2.f);
-	TestTrue(TEXT("he walks away"), Smith->IsOnMap() && !Next->Builder && Next->DistanceTo(Smith->Place()) > 100.f);
+	const float Off = Town.Until([&] { return Next->DistanceTo(Smith->Place()) > 100.f; }, 6.f);
+	TestTrue(FString::Printf(TEXT("he walks away: %.1f s"), Off), Off >= 0.f && Smith->IsOnMap() && !Next->Builder);
 
 	// The site falls: he comes out alive.
 	Town.Match->Click(1, {Smith}, Next, Next->Place(), false);
@@ -615,7 +617,7 @@ bool FWarLookTest::RunTest(const FString&)
 		}
 		++Plains;
 		const FBox Box = Plain->GetComponentsBoundingBox(true);
-		TestTrue(Each.Key.ToString() + TEXT(" fills its footprint and no more"), Box.GetSize().X <= Plan.Size.X * 200.f + 10.f && Box.GetSize().Y <= Plan.Size.Y * 200.f + 10.f && Box.GetSize().Y >= Plan.Size.Y * 100.f);
+		TestTrue(Each.Key.ToString() + TEXT(" fills its footprint and no more"), Box.GetSize().X <= Plan.Size.X * War::BuildCell() + 10.f && Box.GetSize().Y <= Plan.Size.Y * War::BuildCell() + 10.f && Box.GetSize().Y >= Plan.Size.Y * War::BuildCell() * 0.5f);
 		FBox Shown(ForceInit);
 		FString Outline;
 		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part)
@@ -674,7 +676,7 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
 	Settle();
 	TestFalse(TEXT("a building takes its ground out of the mesh"), OnMesh(0.f, 0.f));
-	TestEqual(TEXT("wall to wall it may be built, mesh or not"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(1400.f, 0.f, 0.f), 0), FString());
+	TestEqual(TEXT("wall to wall it may be built, mesh or not"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(7.f * War::BuildCell(), 0.f, 0.f), 0), FString());
 
 	UWarUnit* Runner = Town.Unit(TEXT("dwarf-runner"), 1, -2000.f, 0.f);
 	FWarOrder Move;
@@ -704,6 +706,66 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	Citadel->Hurt(10000.f, nullptr);
 	Settle();
 	TestTrue(TEXT("fallen, its ground is free again"), OnMesh(0.f, 0.f));
+
+	for (const float Side : {-1.5f, 1.5f})
+	{
+		Town.Building(TEXT("wall"), 0.f, Side * War::BuildCell());
+	}
+	Settle();
+	TestTrue(TEXT("a gap of one cell between two walls lets a unit through"), OnMesh(0.f, 0.f) && !OnMesh(0.f, 1.5f * War::BuildCell()));
+	return true;
+}
+
+WAR_TEST(FWarBuildingSizeTest, "Buildings.Size")
+bool FWarBuildingSizeTest::RunTest(const FString&)
+{
+	// T420: a cell of what is built is smaller than one of range and sight, so a base is not too large beside its units.
+	FTown Town;
+	const float Cell = War::BuildCell();
+	TestTrue(FString::Printf(TEXT("a building cell of %.0f cm is under 2 m"), Cell), Cell < War::Cell);
+	int32 Index = 0;
+	for (const FName Type : {FName(TEXT("citadel")), FName(TEXT("armory")), FName(TEXT("tower"))})
+	{
+		const FVector2D Plot = FVector2D(FWarBuildingPlan::Of(Type).Size) * Cell;
+		UWarBuilding* Building = Town.Building(Type, 4000.f * Index++, 0.f);
+		FBox Walls(ForceInit);
+		Building->GetOwner()->ForEachComponent<UBoxComponent>(false, [&](UBoxComponent* Each) { Walls += Each->Bounds.GetBox(); });
+		TestTrue(FString::Printf(TEXT("%s blocks %.0f x %.0f cm, its plot"), *Type.ToString(), Walls.GetSize().X, Walls.GetSize().Y), FVector2D(Walls.GetSize()).Equals(Plot, 1.0));
+		TestTrue(TEXT("in the middle of its place, and as high as ever"), FVector2D(Walls.GetCenter() - Building->Place()).IsNearlyZero(1.0) && FMath::IsNearlyEqual(Walls.GetSize().Z, 400.0, 1.0));
+		const UStaticMeshComponent* Model = Cast<UStaticMeshComponent>(Building->GetOwner()->GetRootComponent());
+		if (!TestTrue(TEXT("it has its model"), Model && Model->GetStaticMesh()))
+		{
+			continue;
+		}
+		const FVector Seen = Model->Bounds.GetBox().GetSize();
+		TestTrue(FString::Printf(TEXT("which is seen as large as that: %.0f x %.0f"), Seen.X, Seen.Y), Seen.X > Plot.X * 0.7 && Seen.X < Plot.X * 1.25 && Seen.Y > Plot.Y * 0.7 && Seen.Y < Plot.Y * 1.25);
+	}
+	Town.Building(TEXT("citadel"), 0.f, 6000.f);
+	TestEqual(TEXT("wall to wall in the new cells"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(7.f * Cell, 6000.f, 0.f), 0), FString());
+	TestFalse(TEXT("one cell nearer is too near"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(6.f * Cell, 6000.f, 0.f), 0).IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarArmyPointsTest, "Buildings.ArmyPoints")
+bool FWarArmyPointsTest::RunTest(const FString&)
+{
+	FTown Town;
+	AWarSide& Side = *Town.Match->Side(1);
+	const auto With = [&](FName Type, int32 Many)
+	{
+		for (int32 Index = 0; Index < Many; ++Index)
+		{
+			Town.Unit(Type, 1, -3000.f - Index * 300.f, Side.ArmyUsed * 400.f);
+		}
+		Town.Run(0.1f);
+		return Side.ArmyUsed;
+	};
+	TestEqual(TEXT("a Daemon takes 4 of the army limit"), With(TEXT("daemon"), 1), 4);
+	TestEqual(TEXT("a Ballista 4 more"), With(TEXT("ballista"), 1), 8);
+	TestEqual(TEXT("a Knight 2"), With(TEXT("knight"), 1), 10);
+	TestEqual(TEXT("three Infantry 3"), With(TEXT("dwarf-infantry"), 3), 13);
+	TestEqual(TEXT("five Peasants 2: a quarter each, rounded up"), With(TEXT("peasant"), 5), 15);
+	TestEqual(TEXT("the hero none"), With(TEXT("dwarf-hero"), 1), 15);
 	return true;
 }
 

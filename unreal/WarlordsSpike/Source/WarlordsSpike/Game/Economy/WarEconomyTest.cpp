@@ -209,8 +209,8 @@ bool FWarConvertTest::RunTest(const FString&)
 	TestTrue(TEXT("nothing here to convert: nothing starts"), !Hero->Now() && !Hero->IsConverting());
 
 	UWarMine* Near = Test.Mine(EWarResource::Gold, 1, War::Neutral, 1200.f, 0.f);
-	UWarMine* Edge = Test.Mine(EWarResource::Metal, 1, 2, 0.f, 2450.f);    // its edge is 1950 away
-	UWarMine* Far = Test.Mine(EWarResource::Stone, 1, War::Neutral, 0.f, -2550.f); // and 2050
+	UWarMine* Edge = Test.Mine(EWarResource::Metal, 1, 2, 0.f, 1950.f + 2.5f * War::BuildCell()); // its edge is 1950 away
+	UWarMine* Far = Test.Mine(EWarResource::Stone, 1, War::Neutral, 0.f, -2050.f - 2.5f * War::BuildCell()); // and 2050
 	Near->Hits = 100.f;
 	Edge->Workers = 6;
 	Test.Tell(EWarOrder::Convert, Hero);
@@ -440,19 +440,19 @@ bool FWarMineModelTest::RunTest(const FString&)
 	TestEqual(TEXT("each kind has a model of its own"), TSet<const UStaticMesh*>({Metal, Stone, Gold, Crystal}).Num(), 4);
 
 	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
-	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2, 0.001);
+	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2 * War::ModelScale(), 0.001);
 
 	bAll &= TestModel(*this, EWarResource::Gold, 3);
 	const AWarMineSite* Tall = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 3, War::Neutral, -12000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && Tall->GetActorScale3D().X == 1.0);
+	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && FMath::IsNearlyEqual(Tall->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
 	bAll &= TestModel(*this, EWarResource::Stone, 3);
 	const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, 3, War::Neutral, 16000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && Hill->GetActorScale3D().X == 1.0);
+	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && FMath::IsNearlyEqual(Hill->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
 	bAll &= TestModel(*this, EWarResource::Metal, 3);
 	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 12000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Ore Mine has its own"), Large->Finished && Large->Finished != Metal && Large->GetActorScale3D().X == 1.0);
+	TestTrue(TEXT("level 3 of the Ore Mine has its own"), Large->Finished && Large->Finished != Metal && FMath::IsNearlyEqual(Large->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 	const UPrimitiveComponent* Flames = FindObjectFast<UPrimitiveComponent>(const_cast<AWarMineSite*>(Large), TEXT("Smoke"));
 	TestTrue(TEXT("with fire in it"), Large->SmokePuffs && Flames && Flames->IsVisible());
 	const TArray<float> Told = Flames ? Flames->GetCustomPrimitiveData().Data : TArray<float>();

@@ -81,7 +81,7 @@ void UWarMine::SetupMine(EWarResource InKind, int32 InLevel, int32 InSide)
 
 float UWarMine::Radius() const
 {
-	return ByLevel(Level, 5) * War::Cell * 0.5f;
+	return ByLevel(Level, 5) * War::BuildCell() * 0.5f;
 }
 
 void UWarMine::Show()
@@ -148,7 +148,7 @@ bool AWarMineSite::Model(const UWarMine& From)
 	if (Finished != Look->Finished)
 	{
 		Wear(*Look);
-		SetActorScale3D(FVector(Own ? 1.f : From.Radius() / (ByLevel(1, 5) * War::Cell * 0.5f)));
+		SetActorScale3D(FVector(Own ? War::ModelScale() : From.Radius() / (ByLevel(1, 5) * War::Cell * 0.5f)));
 		UStaticMeshComponent* Body = CastChecked<UStaticMeshComponent>(GetRootComponent());
 		Body->SetCollisionProfileName(UCollisionProfile::BlockAllDynamic_ProfileName); // not WorldStatic: that is the ground
 	}
@@ -229,7 +229,7 @@ void AWarMineSite::Dress(const UWarMine& From)
 		Each.SetVisibility(bStands && Index < From.Level);
 		Each.SetStaticMesh(WarStandIn::Shape(Lump.Shape));
 		const FVector Around = FRotator(0.f, 120.f * Index + 30.f, 0.f).RotateVector(FVector(From.Radius() * (From.Level > 1 ? 0.5f : 0.35f), 0.f, 0.f));
-		const FVector Size = Lump.Size * (From.IsDry() ? 0.5f : 1.f);
+		const FVector Size = Lump.Size * War::ModelScale() * (From.IsDry() ? 0.5f : 1.f);
 		Place(Each, Around + FVector(0.f, 0.f, MoundHeight + Size.Z * 35.f), Size);
 		WarStandIn::Paint(Each, From.IsDry() ? Lump.Colour * 0.25f : Lump.Colour);
 	}

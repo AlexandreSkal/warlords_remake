@@ -83,10 +83,10 @@
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "The WBC2 shapes, 2 m a cell for now.",
-        "decided": "owner, 2026-12-24 (T248, 36)"
+        "rule": "The WBC2 shapes, 1.25 m a cell, so that a base is in proportion to its units: the Citadel is 10 m wide, a dwarf 1.40 m tall. Mines use the same cell.",
+        "decided": "owner, 2026-12-25 (T420); 2 m before (T248, 36)"
       },
-      "values": "balance/buildings/dwarves",
+      "values": "mechanics/building-scale",
       "links": [
         "terrain/map-grid",
         "construction/placement"
@@ -94,7 +94,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "WBC2 shapes, 2 m a cell: the Citadel is 16 m wide. Only the solid cells block."
+        "note": "WBC2 shapes (balance/buildings), 1.25 m a cell (War::BuildCell): the Citadel is 10 m wide. Models made for 2 m a cell are drawn smaller at run time. Only the solid cells block."
       }
     },
     {

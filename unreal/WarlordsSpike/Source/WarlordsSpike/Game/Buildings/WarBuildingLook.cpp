@@ -84,7 +84,7 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 	if (!bMade)
 	{
 		bMade = true;
-		const FVector Room(Plan.Size.X * War::Cell, Plan.Size.Y * War::Cell, 1.f);
+		const FVector Room(Plan.Size.X * War::BuildCell(), Plan.Size.Y * War::BuildCell(), War::ModelScale());
 		for (const FShape& Each : Shapes(Type))
 		{
 			UStaticMeshComponent* Made = WarBuildingLook::Part(*this, *Rising, Each.Mesh, Each.Foot * Room, Each.Size * Room, Each.bSide ? Colour : Each.Colour);
@@ -194,16 +194,17 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 		Model->SetCollisionResponseToAllChannels(ECR_Ignore);
 		Model->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 	}
+	const double Worn = Actor.GetActorScale3D().X; // a model is not as large as it was made
 	for (const FBox2D& Each : Plan.Blocks)
 	{
 		UBoxComponent* Wall = NewObject<UBoxComponent>(&Actor);
-		Wall->SetBoxExtent(FVector(Each.GetExtent(), BlockHeight * 0.5f));
+		Wall->SetBoxExtent(FVector(Each.GetExtent(), BlockHeight * 0.5f) / Worn);
 		Wall->SetCollisionProfileName(UCollisionProfile::BlockAllDynamic_ProfileName); // not WorldStatic: that is the ground
 		Wall->bDynamicObstacle = true;
 		Wall->SetAreaClassOverride(UNavArea_Null::StaticClass());
 		Wall->SetCanEverAffectNavigation(true);
 		Wall->SetupAttachment(Actor.GetRootComponent());
-		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f)); // from below the ground, which may slope
+		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f) / Worn); // from below the ground, which may slope
 		Wall->RegisterComponent();
 	}
 }
@@ -217,7 +218,7 @@ TArray<UStaticMeshComponent*> WarBuildingLook::Flags(AActor& Actor, const FWarBu
 	}
 	for (const float Right : {-1.f, 1.f})
 	{
-		const FVector Foot(Plan.Size.X * 100.f - 100.f, Right * (Plan.Size.Y * 100.f - 100.f), 0.f);
+		const FVector Foot = FVector(Plan.Size.X - 1, Right * (Plan.Size.Y - 1), 0.f) * (War::BuildCell() * 0.5f / Actor.GetActorScale3D().X);
 		Part(Actor, *Actor.GetRootComponent(), TEXT("Cylinder"), Foot, FVector(12.f, 12.f, 520.f), FLinearColor(0.1f, 0.06f, 0.03f));
 		Made.Add(Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), Foot + FVector(0.f, 70.f, 360.f), FVector(6.f, 130.f, 150.f), Colour));
 	}
@@ -234,6 +235,10 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 		return nullptr;
 	}
 	Made->SetReplicates(false);
+	if (Made->IsA<ARTSBuilding>())
+	{
+		Made->SetActorScale3D(FVector(War::ModelScale()));
+	}
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
 	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Made))
 	{
@@ -265,8 +270,9 @@ void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)
 		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Each->SetVisibility(false);
 	});
+	const double Worn = Actor.GetActorScale3D().X;
 	for (const FBox2D& Each : Plan.Blocks)
 	{
-		Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), FVector(Each.GetCenter(), 0.f), FVector(Each.GetSize() * 0.85f, 35.f), Dark)->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Part(Actor, *Actor.GetRootComponent(), TEXT("Cube"), FVector(Each.GetCenter(), 0.f) / Worn, FVector(Each.GetSize() * 0.85f, 35.f) / Worn, Dark)->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	}
 }
