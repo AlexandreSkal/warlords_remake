@@ -7,5 +7,144 @@
   "kind": "building",
   "unitId": "bpcl",
   "style": "wbc2",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:00:13.305Z",
+          "author": "claude",
+          "note": "The original with real materials: slim clay tower, great iron dome, small domes on turrets held by a collar of dark ribs, six gold stars over the blue arch, clay slabs and rails",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1951426,
+              "sha256": "6b3e5369ebaf7e8b9c2fe38c6d6cfa54da327fd9201945efed65ffc8cb35b37c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2903278,
+              "sha256": "3961ee6a39869d57aaffe0d3a18162fd347764c1d6ce69c00c959b1eb7eb444f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/college/option-prompt.txt + option-a.txt; game picture: layout-prompt.txt",
+            "references": [
+              "WBC2 College (BPCL), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/college/scale",
+              "armory, tower-dwarf, foundry, citadel-wbc2: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts are there, counted: 4 domes in front, 6 stars, 3 shaft windows, 1 on each turret, 4 posts in 2 pairs. Notes: the long scratches and the level crack of the wall are missing; the tower is 6 % small in the game picture. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Torre de Barro e Estrelas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:00:14.079Z",
+          "author": "claude",
+          "note": "Broken ochre clay layers, thick pale rims, heavy oak brackets, blue iron band at the waist, riveted copper frames, larger brass stars, iron ring and straps on the door, thicker slabs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1969852,
+              "sha256": "b17af94aafbf6e6f37474d1911a59fc130d2f7a6959839e4b1d259c0ff882b47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3148047,
+              "sha256": "afeba130e7e279369c521ae539a274810b1405071581f91951e5810704d90172"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/college/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt and option-b-fix2.txt, patch_option_b.py; game picture: layout-prompt.txt",
+            "references": [
+              "WBC2 College (BPCL), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/college/scale",
+              "armory, tower-dwarf, foundry, citadel-wbc2: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying detail and all 19 parts are there. Notes: the side turrets are less red than the front one in two views; the tower is 6 % small in the game picture. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Suportes de Carvalho e Faixa Azul"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:00:14.843Z",
+          "author": "claude",
+          "note": "Star dome of riveted plates with a brass shutter, cornice, turrets on curved oak ribs like open hands, iron and blue bands at the waist, stars on an iron arch, steps, stone posts, tall buttresses",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2155349,
+              "sha256": "a03e949df872d068b555cc739ff3fa92fdd44872c7cb082dbe890628bf8340d2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2959683,
+              "sha256": "0be105c1064f9d05d13c13c10e24a340c689f37a23fa8567c15277a834cec370"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/college/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt; game picture: layout-prompt.txt",
+            "references": [
+              "WBC2 College (BPCL), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/college/scale",
+              "armory, tower-dwarf, foundry, citadel-wbc2: concept/character v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: in the game picture the clay layers look a little like flat stones, and the door has three steps, two on the sheet. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Cúpula das Estrelas"
+    }
+  }
 }

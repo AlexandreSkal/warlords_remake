@@ -54,3 +54,4 @@ material of 8, 10 and 19; the number of stars at the right edge.
 `KEEP`, `ADAPT` or `REPLACE` for each number of this list. `layout_option.sh` then lays the middle view of
 the sheet over the empty guide, as large as its blocks, and has that collage painted (`layout-prompt.txt`):
 from words alone the tool draws buildings too large beside the dwarves (T464, T465).
+`fix_option.sh` corrects a drawn sheet (`fix-prompt.txt` + `option-*-fix*.txt`).
