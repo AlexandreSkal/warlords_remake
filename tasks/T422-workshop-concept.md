@@ -1,7 +1,7 @@
 ---
 id: T422
 title: Final concept of the Dwarf Workshop
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T422-workshop-concept
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve or comment on concept/character of the Workshop in the Hub
+waiting_on: none
 ---
 
 ## Goal
@@ -29,7 +28,7 @@ The owner picked option A, "Fiel: Duas Chaminés e Caveiras" (VA01), on 2026-12-
 - [x] All 20 parts of `wbc2-details.md` and every detail of VA01 are there.
 - [x] Places, size and cameras of `scale/blockout.py`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`.
+- [x] Owner approved `concept/character`. (2026-12-26)
 
 ## Implementer report
 

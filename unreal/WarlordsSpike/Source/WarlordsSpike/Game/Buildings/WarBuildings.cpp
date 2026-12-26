@@ -840,6 +840,7 @@ FString UWarBuildings::Cancel(AWarSide& Side, UWarBuilding& Building, int32 Inde
 	{
 		Building.Repeats.Reset();
 	}
+	Building.Show(); // a level in work goes back
 	return FString();
 }
 
@@ -911,7 +912,15 @@ void UWarBuildings::Work(AWarSide& Side, UWarBuilding& Building, float Seconds)
 		{
 			Building.Queue.RemoveAt(0);
 			CountArmy(Side);
+			if (Done.What == Building.Type)
+			{
+				Building.Show();
+			}
 		}
+	}
+	else if (First.What == Building.Type)
+	{
+		Building.Show(); // its next level goes up
 	}
 }
 
@@ -945,8 +954,7 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 	{
 		++Building.Level;
 		Refit(Building);
-		Building.Show();
-		return true;
+		return true; // shown when its work is out of the queue, or it would be the work for the level after it
 	}
 	if (Building.Plan().Training(Done.What))
 	{

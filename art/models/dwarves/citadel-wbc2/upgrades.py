@@ -509,10 +509,14 @@ CRANES = {2: dict(put=(1.1, 2.9, 4.4, 5.0), over=(6.2, 6.2, 6.2, 6.3), aim=BACK_
           5: dict(put=(7.4, 8.6, 10.0, 10.9), over=(9.9, 9.9, 10.6, 11.4), grow=(.24, .05, .745, .05), raised=.8, **FAR)}
 
 
+def crane(level):
+    c = dict(CRANES[level])
+    return r.Crane(FIRST, CYCLE, 4, c.pop("put"), c.pop("over"), slow=True, **c)
+
+
 def everything(folder, level):
     u = Upgrade(folder, level)
-    c = dict(CRANES[level])
-    u.w = r.Works(r.Crane(FIRST, CYCLE, 4, c.pop("put"), c.pop("over"), slow=True, **c))
+    u.w = r.Works(crane(level))
     {2: level_2, 3: level_3, 4: level_4, 5: level_5}[level](u)
     u.keep()
     u.w.pic_now = NEW

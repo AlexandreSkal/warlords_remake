@@ -15,6 +15,9 @@
 #   play_match.sh --build <out-dir>  without one: keys and a true click build
 #     BUILD="tower W T" (its id and keys) in a match, with pictures and a film;
 #     BUILD_NEEDS=citadel puts one there first, for what cannot be built without it
+#   play_match.sh --raise <out-dir>  without one: a Citadel from level 1 to 5 by its key and
+#     its button, each level cancelled once; pictures and films (RAISE_QUICK=1: only pictures;
+#     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side)
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
 #     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
@@ -31,7 +34,7 @@ map=/Game/Warlords/Maps/$name
 case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
 export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
-if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|steps|watch)$ ]]; then
+if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|raise|steps|watch)$ ]]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
@@ -43,13 +46,14 @@ check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
 computers='?Computers=3?Hero=none' # nor is the player's own hero touched
 [ "$1" = "--check" ] && computers+='?Fog=none' # its pictures are of the map
-[ "$1" = "--check" ] || [ "$1" = "--fog" ] || [ "$1" = "--build" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
+[ "$1" = "--check" ] || [ "$1" = "--fog" ] || [ "$1" = "--build" ] || [ "$1" = "--raise" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py
   read -r one two <<< "${MATCH_LEVELS:-}" || true
   computers+="${one:+?Level1=$one}${two:+?Level2=$two}"; fi
 if [ "$1" = "--level" ]; then computers='?Hero=none'; check=check_hud.py; export HUD_LEVEL=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--fog" ]; then check=check_hud.py; export HUD_FOG="${FOG_WAY:--62 23}" HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--build" ]; then check=check_hud.py; export HUD_BUILD="${BUILD:-tower W T}" HUD_OUT="$MATCH_OUT"; fi
+if [ "$1" = "--raise" ]; then check=check_hud.py; export HUD_RAISE=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--menu" ]; then computers='?Menu=1'; check=check_hud.py; export HUD_MENU=1 HUD_OUT="$MATCH_OUT"; fi
 if [ "$1" = "--steps" ]; then
   : "${HUD_STEPS:?the file with the steps}"; HUD_STEPS="$(realpath "$HUD_STEPS")"; check=check_hud.py

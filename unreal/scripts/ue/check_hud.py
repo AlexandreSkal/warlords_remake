@@ -561,6 +561,82 @@ wide {os.environ.get('BUILD_WIDE_BOTH', WIDE)}
 photo {OUT}/sides.png
 10
 """
+if os.environ.get("HUD_RAISE"):  # by play_match.sh --raise: the Citadel of a player from level to level, by its key and by its button, one of them cancelled each time (T436)
+    WIDE = os.environ.get("BUILD_WIDE", "46")
+    QUICK = os.environ.get("RAISE_QUICK")  # only the pictures: the work is moved on in the match
+    BUTTON, SLOT = os.environ.get("RAISE_BUTTON", "862 855"), os.environ.get("RAISE_SLOT", "380 970")  # where the button and the first place of the queue are
+    MESH = lambda n: f"SM_Citadel{n if n > 1 else ''}Wbc2"  # noqa: E731
+    NEAR = [("dwarf-infantry", -10, -7), ("dwarf-crossbow", -12, -5.5), ("dwarf-lord", 4.5, -9.5), ("runelord", 7, -10.5), ("dwarf-runner", 1.8, -11.5)]
+    TOP = int(os.environ.get("RAISE_TO", 5))
+    STEPS = f"""
+move 960 500
+60
+stock 9000 9000 9000 9000
+bring dwarf-runner 1 {os.environ.get("BUILD_RUNNER", "4 0")}
+5
+anchor
+key H
+5
+click {os.environ.get("BUILD_HERO", "560 620")} right
+60
+bring citadel 1 {os.environ.get("RAISE_AT", "-7 2")}
+5
+house Citadel
+look house
+wide {WIDE}
+""" + "\n".join(f"beside {k} 1 {x} {y}" for k, x, y in NEAR)
+    FROM = int(os.environ.get("RAISE_FROM", 2))  # the levels below it are there at once
+    STEPS += "\n" + "work 1 1 upgrade\n20\n" * (FROM - 2)
+    for n in range(FROM, TOP + 1):
+        ask, off = ("key U", "key Delete") if n % 2 == 0 else (f"click {BUTTON}", f"click {SLOT}")
+        on = lambda p: f"work 1 {p}\n" if QUICK else ""  # noqa: E731
+        STEPS += f"""
+stock 9000 9000 9000 9000
+wide {WIDE}
+on house
+15
+expect Citadel
+{ask}
+5
+expect queue 1
+work 1 .28
+raised .30
+look house
+stands {MESH(n)}Raise
+{'shot ' + OUT + f'/level-{n}-work.png'}
+10
+{off}
+5
+expect queue 0
+{'reel 4' if not QUICK else '1'}
+lowered .15
+photo {OUT}/level-{n}-back.png
+lowered 0
+10
+reel 0
+stands {MESH(n - 1)}
+name level-{n}
+on house
+15
+{ask}
+5
+expect queue 1
+{'reel 5' if not QUICK else '1'}
+""" + "".join(f"{on(p - .01)}raised {p}\nphoto {OUT}/level-{n}-stage-{round(p * 100):03d}.png\n" for p in (.12, .30, .50, .72, .90)) + f"""{on(.995)}finished
+stands {MESH(n)}
+30
+reel 0
+10
+name back-{n + 1}
+on house
+15
+expect Citadel
+shot {OUT}/level-{n}-in-match.png
+10
+photo {OUT}/level-{n}-in-game.png
+10
+"""
+    STEPS += f"bring citadel 2 {os.environ.get('RAISE_OTHER', '-6 -14')}\n10\n" + "work 2 1 upgrade\n20\n" * (TOP - 1) + f"wide {float(WIDE) * 1.5}\n20\nphoto {OUT}/sides.png\n10\n"  # both sides at that level
 if os.environ.get("HUD_TRAIL"):  # the mark of an order and the way of a chain of them, instead (T265)
     STEPS = f"""
 move 960 500
@@ -633,7 +709,7 @@ click 640 420 right
 """
 if os.environ.get("HUD_STEPS"):  # a file of steps of one's own, by play_match.sh --steps (T377)
     STEPS = open(os.environ["HUD_STEPS"]).read().replace("{OUT}", OUT)
-s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "name": "back-" + os.environ.get("RAISE_FROM", "2") if os.environ.get("HUD_RAISE") else "film", "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
 def player():
@@ -657,7 +733,7 @@ def photo(path, size="1920x1080"):
 def tick(_):
     s["n"] += 1
     if s["reel"] and s["n"] % s["reel"] == 0:
-        photo(f"{OUT}/film_{s['frame']:04d}.png", "1280x720")
+        photo(f"{OUT}/{s['name']}_{s['frame']:04d}.png", "1280x720")
         s["frame"] += 1
     if s["film"] and world():
         s["film"][1] += 1
@@ -709,6 +785,26 @@ def tick(_):
             s["house"] = found
         if s["house"].get_editor_property("progress") < float(step[6:]):
             s["steps"].insert(0, step)
+        return
+    if step.startswith("house "):  # a finished building of the player, told by the name of its class
+        s["house"] = next(b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__") and step[6:] in b.get_class().get_name())
+        return
+    if step.startswith(("raised ", "lowered ")) or step == "finished":  # as far as the work for the next level is seen
+        far, want = s["house"].get_editor_property("raised"), float(step.split()[1]) if " " in step else 0
+        if far <= want if step.startswith("raised") else far > want:
+            s["wait"] = s.get("wait", 0) + 1
+            if s["wait"] > 3600:
+                raise RuntimeError(f"waited in vain for '{step}': {far}")
+            s["steps"].insert(0, step)
+        else:
+            s["wait"] = 0
+        return
+    if step.startswith("stands "):  # the mesh that is shown
+        got = s["house"].get_component_by_class(unreal.StaticMeshComponent).get_editor_property("static_mesh").get_name()
+        print("HUD ok   stands" if got == step[7:] else "HUD FAIL stands", got, "" if got == step[7:] else f"and not {step[7:]}")
+        return
+    if step.startswith("name "):  # of the pictures of the next film
+        s["name"], s["frame"] = step[5:], 0
         return
     if step.startswith("reel "):  # a picture without the screen every so many frames; 0 ends it
         s["reel"] = int(step[5:])
