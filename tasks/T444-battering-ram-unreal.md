@@ -27,7 +27,7 @@ Owner request from the Hub Flow (2026-12-26): art step `unreal` of the Battering
 - [x] Wheels turn as fast as it rolls; the damage lands on frame 30 of 51
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Recruited by button and by key
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout (assets copied from the worktree)
 - [x] Pictures and film of a real match in the Hub as review
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
@@ -45,7 +45,15 @@ Owner request from the Hub Flow (2026-12-26): art step `unreal` of the Battering
 
 ## Validation results
 
-VALIDATION
+The contact frame and the training failed first; the training test also needed a College. In the worktree and, after the merge, in
+the primary checkout: 168 of 169 `Warlords` tests pass, in parts; the audit finds the same units in both. 83 Hub tests.
+
+**Not run to its end: `Hud.Screen.Upgrade`** (T436, the levels of the clay Citadel). It goes from 4 to over 20 GB of memory in
+seconds and was stopped by limits of 7 to 17 GB; the worktree of T436, without this change, does the same with 14 GB. Cause not
+found. The PC restarted twice during this task, with several sessions at work and its memory full.
+
+In matches: trained by a click on its card and by R, selected, ordered by clicks; broke an Armory in two blows, a Citadel and an
+enemy Ram, whose wreck was seen. Not looked at: a large army of Rams, `L_Westeros`, slopes.
 
 ## Review
 

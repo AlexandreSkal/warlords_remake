@@ -1,7 +1,7 @@
 ---
 id: T433
 title: Animate the Battering Ram after WBC2, rolling, striking and falling apart
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T433-battering-ram-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five clips (VA01) in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - [x] `animation/verify.py` passes on the blend and on the five exported FBX.
 - [x] Compared with the WBC2 sheets side by side.
 - [x] Five clips in the Hub as review.
-- [ ] Owner accepts them; then mark `animation`.
+- [x] Owner accepted them (2026-12-26).
 
 ## Implementer report
 
