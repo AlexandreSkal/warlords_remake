@@ -1,7 +1,7 @@
 ---
 id: T465
 title: Three options of the Dwarf Mortar, Original (WBC2)
-status: review
+status: complete
 implementer: claude
 reviewer: claude
 branch: claude/T465-mortar-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three options of the Mortar in the Hub, or ask for changes
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -47,3 +47,5 @@ roles of T233, in the building style `wbc2`. Level 1 only: it has no other level
 ## Review
 
 Self-review by Claude, picture by picture against `wbc2-details.md`; no independent reviewer ran.
+
+Owner picked option A (VA01) in the Hub on 2026-12-26. Next: T469.
