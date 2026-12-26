@@ -29,12 +29,8 @@ def cart_of(g):
     return n // 4 if g.startswith("wheel") else n // 36
 
 
-def group_of(place):
-    """The colour of a crystal in the ground, by the nearest foot."""
-    return min(FOOT, key=lambda k: np.linalg.norm((place - FOOT[k])[:2]))
-
-
 class Return(one.Return):
+    COLOURS = VIOLET, ORANGE, RED  # coming_back_level_2.py has two (T458)
     STONE = {**{k: v for k, v in one.STONE.items() if k[1] == 2},  # the barrels stay where stage 2 put them
              ("stone tip", 2): (.318, .392, (-.8, -.4, 2.4), (-.3, -.7, 2.4)), ("stone middle", 2): (.342, .432, (-.6, -.4, 4.2), (-.5, .4, 3.0)),
              ("stone low", 2): (.404, .474, (0, -.5, 2.0), (0, -.4, 1.7)),
@@ -46,6 +42,10 @@ class Return(one.Return):
         super().__init__(path)
 
     # -------------------------------------------------------- which colour
+    def group_of(self, place):
+        """The colour of a crystal in the ground, by the nearest foot."""
+        return min(self.COLOURS, key=lambda k: np.linalg.norm((place - FOOT[k])[:2]))
+
     def centre(self, g):
         """Where the crystal or stump of this name has its middle."""
         i = next(k for k, name in enumerate(self.names_) if name == g)
@@ -54,7 +54,7 @@ class Return(one.Return):
 
     def middle(self, g, kind):
         if kind.startswith("crystal") or kind == "stump":
-            return FOOT[group_of(self.centre(g))]
+            return FOOT[self.group_of(self.centre(g))]
         if kind.startswith(("Cube", "wheel")) and cart_of(g) == ORANGE and 1 in self.matrix[g]:
             return MIDDLE[ORANGE]  # one point for all, so that it turns as one piece
         return None
@@ -74,7 +74,7 @@ class Return(one.Return):
         if kind.startswith("load"):
             self.load(part, {"load": VIOLET, "load-orange": ORANGE, "load-red": RED}[kind], place)
         elif kind == "stump" or kind.startswith("crystal"):
-            colour = group_of(part.pivot)
+            colour = self.group_of(part.pivot)
             if colour == VIOLET:
                 return False
             foot, (first, last) = part.pivot, GROW[colour]
