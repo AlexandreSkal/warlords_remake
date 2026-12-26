@@ -1771,8 +1771,8 @@
       "title": "Nível 5 para o jogo"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1838,8 +1838,8 @@
       "title": "Construção"
     },
     "animation/level-2-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1904,8 +1904,8 @@
       "title": "Melhoria para o nível 2"
     },
     "animation/level-3-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1970,8 +1970,8 @@
       "title": "Melhoria para o nível 3"
     },
     "animation/level-4-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2036,8 +2036,8 @@
       "title": "Melhoria para o nível 4"
     },
     "animation/level-5-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2130,6 +2130,11 @@
     },
     "light": {
       "done": "2026-12-25T22:29:01.117Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T03:15:58.603Z",
       "by": "owner",
       "concept": "v001"
     }

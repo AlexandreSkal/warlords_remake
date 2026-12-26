@@ -55,6 +55,30 @@ the cart.
 Guesses: all of the back; the left side; material of the vat and of the stack; rod, rope or
 chain; the exact form of the three pointed stones.
 
+## Level 2 (BRM1)
+
+Sources: the game picture `Brm1.rle` (215 x 187 pixels without its shadow; level 1 has 191 x 171) and the
+portrait `BRM1i.RLE`. Pyramid, hoist, vat, tunnel, three stones, track, buttresses, tubes and rocks keep the
+size of level 1 (parts 1-5, 7-10, 12, 17-21 above).
+
+| # | Part | Shape | Colour and material | Place and size | Against level 1 |
+|---|---|---|---|---|---|
+| 1 | **ID** Chimney | A thick stone frame round a square hole, one tongue of fire | Grey stone, orange fire | Tip of the pyramid | New: the cap was closed |
+| 2 | **ID** Low hood | Short wide cone, open above, only a little narrower there; fire in the wide mouth | Light grey metal, rust in streaks | Over the right crucible; 0.16 P high, 0.27 P across at the foot; far below the top of the pyramid | New: the crucible was open |
+| 3 | Short props and ring of fire | Thin upright bars all round, the glow between them | Brown iron, orange-red | Between the crucible and its hood | New |
+| 4 | Second crucible with its hood | The same as the first | As the first | Behind at the left; only the mouth and its fire show, through the legs of the hoist | New |
+| 5 | **ID** Two carts at the sides | The cart of level 1 with a short tongue and a cross grip | Wood, dark ore, rim in the TEAM COLOUR | On the ground, one at each side of the track, tongues outwards | One more, and off the rails |
+| 6 | **ID** Empty track | As part 12 above | As there | Free from the tunnel to its end | Its cart is gone |
+| 7 | Kegs | As part 11 above | Orange-brown wood | Both on the right of the tunnel | One was on the left |
+
+Not there yet, level 3 brings it: hoods more than twice as tall, the cart on the track, the bench.
+
+At a glance: **three fires over low wide hoods** and **two carts beside an empty track**. Level 1 has one low
+glowing tub and one cart on the track; level 3 has tall chimneys and three carts.
+
+Guesses: the crucible under the left hood, and the back. Different from the picture: the ore is that of level 1
+in both carts (WBC2 has upright splinters in the left one).
+
 ## Level 3 (BRM2)
 
 Sources: the game picture `Brm2.rle` (213 x 191 pixels without its shadow; level 1 has 191 x 171) and the
