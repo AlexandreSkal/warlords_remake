@@ -58,6 +58,7 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	TestTrue(TEXT("the log of a Battering Ram lands on frame 30 of 51"), FMath::IsNearlyEqual(Unit(TEXT("battering-ram")).Arms->Contact, 29.f / 50.f, 0.001f));
 	TestTrue(TEXT("the whip of a Daemon lands on frame 28 of 56"), FMath::IsNearlyEqual(Unit(TEXT("daemon")).Arms->Contact, 27.f / 55.f, 0.001f));
 	TestTrue(TEXT("the ball of a Minotaur lands on frame 20 of 44"), FMath::IsNearlyEqual(Unit(TEXT("minotaur")).Arms->Contact, 19.f / 43.f, 0.001f));
+	TestTrue(TEXT("the hammer of a Peasant lands on frame 16 of 35"), FMath::IsNearlyEqual(Unit(TEXT("peasant")).Arms->Contact, 15.f / 34.f, 0.001f));
 	TestTrue(TEXT("the blade of a Berserker hits on frame 22 of 44"), FMath::IsNearlyEqual(Unit(TEXT("dwarf-berserker")).Arms->Contact, 21.f / 43.f, 0.001f));
 	TestEqual(TEXT("Combat 10 hits 60%"), WarRules::ShotChance(Archer, Still, false), 60);
 	TestEqual(TEXT("a sixth of the target's Speed off"), WarRules::ShotChance(Archer, Fast, false), 55);
