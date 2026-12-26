@@ -6,8 +6,7 @@ views as in character.py: front, high, back, game, and side-front, side-left, si
 WBC2 draws pyramid, hoist, vat, tunnel, track and tubes the same at every level, so they run from
 character.py itself; only what a larger level adds is written here. Numbers in brackets are the
 parts of "Level 3" in wbc2-details.md; "Level 2" there says which of them it has. Coordinates as in character.py: front -Y, before K.
-stage, as in character.py: 1 the ruin, 2 half restored, 3 finished; stages_level.py takes the mine apart (T390).
-Level 2 has no stages yet.
+stage, as in character.py: 1 the ruin, 2 half restored, 3 finished; stages_level.py takes the mine apart (T390, T437).
 """
 import sys
 from pathlib import Path
@@ -176,7 +175,6 @@ if S["bench"]:
     bench()
 group("all")
 if STAGE < 3:
-    assert LEVEL == 3, "level 2 has no stages yet"
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stages_level
     stages_level.take_apart(STAGE, SimpleNamespace(**globals()))
