@@ -1,7 +1,7 @@
 ---
 id: T455
 title: Return animation of the Quarry, level 2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T455-quarry-level-2-return
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the return of the Quarry, level 2, in the Hub and approve it or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ quarry of level 2 (`BRS1`) from its ruin to the finished one, as at level 1, dri
 - [x] Levels 1 and 3 move exactly as before.
 - [x] The film shows the approved ruin, half restored and finished quarry; a second one stops and runs backwards.
 - [x] In the Hub as review.
-- [ ] The owner accepts it.
+- [x] The owner accepted it (2026-12-26, by starting the next stage in the Hub).
 
 ## Implementer report
 
