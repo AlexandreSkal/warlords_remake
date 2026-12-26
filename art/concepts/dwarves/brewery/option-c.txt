@@ -1,0 +1,25 @@
+PARTS:
+1. Hall pole - ADAPT: same place; an iron spike that carries one small horizontal barrel hoop.
+2. Pointed cap - ADAPT: same wide pointed hat over the hall, a little steeper; long round-ended golden tan shingles in two broad overlapping lifts.
+3. Timber ring - ADAPT: same wide ring around the cap; today it is the steam vent of the brew house: heavy oak ring, with slanted oak louvres standing in the dark gap under the cap. No steam.
+4. Six spokes - ADAPT: same six places; long oak brackets that carry the cap, their ends standing out over the ring.
+5. Shingle belt - ADAPT: same wide sloping belt, in three broad overlapping lifts of the shingles of part 2.
+6. Stone rim - ADAPT: same single course all around, higher and thicker, pale tan dressed stones like a cornice.
+7. Domed wall - ADAPT: same bulging beehive, much wider at the foot; thick level lifts of rammed ochre clay of slightly different browns, rain streaks.
+8. Six windows - ADAPT: same six upright pointed almonds in one row on the front and right, a little larger; broad copper frames, one upright copper bar in each.
+9. Door frame - ADAPT: same low round arch, wider; broad dressed blocks painted worn BLUE, with a dark iron edge inside.
+10. Door - ADAPT: two wide closed leaves of dark planks with heavy iron straps, made to roll barrels through.
+11. Two knockers - REPLACE: by one round iron plate over the middle of the door with the shape of a beer mug cut out of it. No heads.
+12. Door sill - ADAPT: a short pale tan ramp with two low oak rails for rolling barrels.
+13. Round tower - ADAPT: same place at the back right; the grain tower, in the clay of part 7, a little wider at the foot.
+14. Tower roof - ADAPT: same pointed onion in the shingles of part 2; just under its eaves one narrow worn BLUE iron band around the clay.
+15. Tower pole - ADAPT: same place, iron spike with a small ball.
+16. Two tower windows - ADAPT: same places, the frames of part 8, half as large.
+17. Blind window - REPLACE: by a small closed copper hatch of the same almond shape, for the grain.
+18. Turret - ADAPT: same thin clay cylinder touching the right side of the tower; it carries the kettle.
+19. Iron ball - ADAPT: same dark iron ball on the turret, larger: a riveted round kettle with one short thick iron pipe that bends into the tower.
+20. Turret window - ADAPT: same place, the frame of part 8.
+21. Two barrels - ADAPT: same two barrels right of the door, larger; dark oak in iron hoops, upright side by side on one low oak rack, each with an iron tap.
+22. Rail - ADAPT: same six iron posts in three pairs; the rod of each pair carries two spare barrel hoops.
+OPTION:
+THIS OPTION is "Modern": what this building would be if the old game were designed today. Same role, same outline: the wide clay beehive, the golden roof in two steps with the timber ring between them, the tower with the golden onion roof, the iron ball on its thin turret, the blue arch, the two barrels: these must be seen first. Cut, construction and secondary parts are new as described. NO other props, NO iron dome on the hall, NO banner.
