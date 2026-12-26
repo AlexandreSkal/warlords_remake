@@ -324,6 +324,175 @@
           "code": "VA01"
         }
       ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:02:24.161Z",
+          "author": "claude",
+          "note": "Four sides of the finished building, straight on, from the solid of VA02; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1682857,
+              "sha256": "80a3a07f7c3b8d9c5736377cdecc1b0ffc5ddd015253f5501d1ab5d8d0f4fa51"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1309046,
+              "sha256": "726775aa78fbca26c4f14bfec7587c40b259c612a0ac8eedc199c9cabbf5a9c3"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1550654,
+              "sha256": "da2e9c0c891c98f2210025e5d10ff9149f12a913f0c095cc6358296017f0e7bc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1302187,
+              "sha256": "30259139f7382a7a01fba56f3eea6dd3ddd243ecdd7e3b85917ed85e4ac2fa51"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02) and its solid",
+              "WBC2 construction stages (BAE0z)",
+              "workshop stages v001 (crane, timber, Smiths)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored. The back and the far half of both sides are guesses: WBC2 shows one side only"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:02:24.862Z",
+          "author": "claude",
+          "note": "Foundation: the whole crag with roots, boulders and the four painted stones, bare top; raking props, one bay of scaffold, ladder. One crane, stock in rows, eight Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2450012,
+              "sha256": "2242be8e61ccc852c967f13632b1b9b635439834c7b8237bdfc9df4bb1e52df8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3817407,
+              "sha256": "49e46c3d5394c18409195d59b1ab1cd01d0bf10bf5bbfc351eb92c4418d37575"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02) and its solid",
+              "WBC2 construction stages (BAE0z)",
+              "workshop stages v001 (crane, timber, Smiths)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "First WBC2 stage: there too the crag stands whole from the start. The timber is ours. Same rock and footprint as VA02, from its solid"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:02:25.193Z",
+          "author": "claude",
+          "note": "Four sides from 30 degrees above, at the scale of the finished building, with the scaffold; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1823044,
+              "sha256": "dbf541377c1446e508c3b45df6236642d5d937d71966efc5d10b5ec276ef95d2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1465939,
+              "sha256": "60943fbcf69c19d5381b1b257539dc2e21e7b936eac747b4b86f49dbc26d362b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1581056,
+              "sha256": "e8d369f2b9e3a40529f3ac6e247da36d2da4a7ea5f2feba23991c01e90e06c0a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1351276,
+              "sha256": "d9e76aa3fe3c0459474c291cab31590e12bfd773d3bb3b74584ef9c2bbd65791"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02) and its solid",
+              "WBC2 construction stages (BAE0z)",
+              "workshop stages v001 (crane, timber, Smiths)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; inside the outline of the finished building, rock of the same colour"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
