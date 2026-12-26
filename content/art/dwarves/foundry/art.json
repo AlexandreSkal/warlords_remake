@@ -147,8 +147,8 @@
       "title": "Moderna: Forja Viva"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -200,6 +200,11 @@
       "done": "2026-12-25T23:15:52.229Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T02:28:10.425Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
