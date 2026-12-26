@@ -33,7 +33,7 @@ wears its own model, takes the colour of its owner, and when razed lies in ruins
 
 - [x] `Economy.Model` failed for level 3 before the import; it and all `Warlords` tests pass after it.
 - [x] A unit walks round it; converted, razed and back in a match.
-- [ ] Imported and tested in the primary checkout.
+- [x] Imported and tested in the primary checkout.
 - [x] In the Hub as review.
 
 ## Implementer report
@@ -49,7 +49,9 @@ wears its own model, takes the colour of its owner, and when razed lies in ruins
 - In a match the sign on the boulder stands edge on to the camera; its colour is not seen from there. The rims of the
   carts and the two front signs show the owner.
 - A dry one looks like a full one, as at level 1. No dust when it falls.
-- All 165 `Warlords` tests pass in the worktree.
+- All 165 `Warlords` tests pass in the worktree. In the primary checkout, with the assets copied from it, all 154
+  `Warlords.Game` tests pass. `Buildings.Opening` failed once there: another run was testing the same checkout and both
+  wrote the asset cache of the editor (`CachedAssetRegistry`); it passes when it runs alone.
 
 Not done: the way of the pieces in Unreal was compared with the approved return by eye at six moments, not corner by corner.
 
