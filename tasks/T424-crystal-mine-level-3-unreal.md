@@ -55,7 +55,8 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 - The colours of the crystals are near those of some sides: the red cart of a red owner stands out less.
 - `Computer.Match` (two computers play to the end within 5,400 s) ran over its limit in 2 of 4 runs in the primary checkout.
   It is known to differ from run to run (T325 in `unreal/NOTES.md`). In the worktree, on a machine loaded by other
-  sessions, all four matches with this model ended (1,970 to 3,721 s); of four without it only one got to its end before the
+  sessions, all four matches with this model ended (1,970 to 3,721 s; one test
+  still failed, only by a socket error of the editor's MCP port); of four without it only one got to its end before the
   time given to the engine, and it ran over the limit too. So this model is not needed for it; the cause was not looked for.
 
 Not done: no dust when it falls.
