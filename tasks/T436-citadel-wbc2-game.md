@@ -1,7 +1,7 @@
 ---
 id: T436
 title: The clay Citadel (Original, WBC2) in the match - upgrades piece by piece, pictures for the owner
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T436-citadel-wbc2-game
@@ -35,7 +35,25 @@ the upgrades of T413 piece by piece, and pictures of a real match in the Hub.
 
 ## Acceptance checks
 
-- [ ] `Hud.Screen.Upgrade` failed before the import and passes after it, with all other `Warlords` tests.
-- [ ] The shader is the approved movement (`verify_site_move.py`), levels 1 to 5.
-- [ ] Pictures and films of a real match.
+- [x] `Hud.Screen.Upgrade` failed before the import and passes after it, with all other `Warlords` tests.
+- [x] The shader is the approved movement (`verify_site_move.py`), levels 1 to 5.
+- [x] Pictures and films of a real match.
 - [ ] Built, imported and tested in the primary checkout.
+
+## Implementer report
+
+- In the game already and not imported again: the five looks, the work of level 1, the choice by level and style (T419).
+- New: `SM_Citadel2Wbc2Raise` to `SM_Citadel5Wbc2Raise`, 36,925 to 55,967 triangles in all, at most 24,251 at once, only while
+  a level is raised. They use the pictures that are there: two or three materials, no new texture.
+- The shader is within 0.42 mm of `going_up.py` and `upgrades.py` at 300 moments for each level, every piece at its hour.
+- `Hud.Screen.Upgrade` asks by key and by button for levels 2 to 5: progress seen, cancelled by Delete and by a click on the
+  queue, paid back, back piece by piece, asked for again meanwhile, the new level at the end. It failed before the import.
+  It also found that a finished level looked for a moment like the one after it; mended (`UWarBuildings::Work`).
+- In a match (L_Match, no computer playing): level 1 by keys and a true click; levels 2 to 5 by U and by true clicks.
+- All 169 `Warlords` tests pass in the worktree.
+- Open: during the work the crane, the clay and the stock stand outside the cells of the Citadel, as at level 1; units walk
+  through them, and they may overlap a building close by. No Smiths work on it. No level needs to be made again.
+
+## Review
+
+Self-review by Claude; no independent reviewer ran.
