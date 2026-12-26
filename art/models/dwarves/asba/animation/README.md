@@ -25,7 +25,7 @@ One render process per clip and view, side by side: about a minute for everythin
 
 - In WBC2 only the wheels move when it rolls and only the log when it strikes. Ours: the small rattle, the
   rebound, and the push of 6 cm that the blow gives the machine.
-- The blow lasts 2.08 s, the game's 2.1 s for Speed 3. For Unreal: frame 30 of 51 goes to the `contact`
+- The blow lasts 2.08 s, the game's 2.1 s for Speed 3. In Unreal (T444) frame 30 of 51 is in the `contact`
   table of `content/mechanics/attack-rate.json`. The head lands 40 cm in front of where it hangs.
 - WBC2 has no wreck, only dust and splinters: that cloud belongs to the effects in Unreal.
 - The wreck is 3.9 cm off the ground at the rear, on the stub of an axle. The log lies partly inside beams and posts there;
