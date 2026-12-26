@@ -147,8 +147,8 @@
       "title": "Moderna: Cúpula das Estrelas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -199,6 +199,11 @@
       "done": "2026-12-26T23:11:25.918Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T23:23:32.783Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
