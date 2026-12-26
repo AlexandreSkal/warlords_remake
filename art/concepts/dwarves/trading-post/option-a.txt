@@ -1,0 +1,27 @@
+PARTS:
+1. L roof - KEEP: two long roofs meeting at the back corner, slopes bulging like a barrel; neat rows of small golden tan wooden shingles with round lower ends, dark lines between.
+2. Outer slope - KEEP: the same shingles, much darker brown; one dark log along the outer eaves, its end sticking out at each gable.
+3. Team stripes - KEEP: one narrow straight band along each ridge on the yard side, cut by the chimney, painted BLUE instead of green.
+4. Two chimneys - KEEP: short square stubs, narrower above, of black-grey iron plates with a few pale rivets, one astride each ridge, two thirds of the way to the gable.
+5. Valley pole - KEEP: one thin crooked light reddish wooden pole in the fold between the two roofs, from ridge to eaves.
+6. Round turret - KEEP: dome like a ball, covered with the same golden shingles in rings, small on top and larger below; at the yard side of the LEFT wing near the corner.
+7. Turret bars - KEEP: five upright flat dark blue-grey iron bars under the dome.
+8. Turret foot - KEEP: short round drum of rough red-brown clay.
+9. Tusk door - KEEP: two giant curved cream ivory tusks, thick at the ground, meeting in a point above the door; at the yard side of the RIGHT wing near the corner.
+10. Knot - KEEP: small red-brown lashing with short pale ends where the points meet.
+11. Door - KEEP: closed, very dark upright planks with black gaps.
+12. Skull - KEEP: one small pale skull in the upper middle of the door.
+13. Eight pillars - KEEP: thick, round, clearly thicker at the foot, flat top, dark red-brown clay with a rough pressed fish bone pattern; three at each gable, one on the yard wall of each wing.
+14. Wall - KEEP: plain warm brown clay, even.
+15. Seven beam ends - KEEP: short square light reddish wooden blocks just under the eaves: two at each gable, one above the left window, two on the yard wall of the right wing.
+16. Gables - KEEP: low dark brown arch under the roof edge, no window.
+17. Two windows - KEEP: low half circles with a flat sill, open and black, rim of small uneven cream stones; one in the yard wall of each wing.
+18. Banner - KEEP: brown post with an arm to the right, two rings, square BLUE cloth with a ragged lower edge, a pale hammer with its head up and four pale dots above it; in the middle of the yard.
+19. Eight slabs - KEEP: square, cushion-like pale pinkish tan stones in one straight row with small gaps, from the pillar of the right wing to the front left.
+20. Handcart - KEEP: open empty tray, two solid plank wheels, two shafts resting on the ground towards the lower left, old greenish brown wood.
+21. Awning - KEEP: square cream cloth pulled down at four corners, sharp peak on a thin dark pole.
+22. Three large casks - KEEP: egg shaped, upright, shiny red-brown wood with upright stripes, under the left window.
+23. Four small jars - KEEP: short rounded pale tan clay cylinders, two by two.
+24. Fence - KEEP: four short pale tan posts, thicker below, and one round reddish rail that turns once, around casks and jars.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO iron dome, NO pale clay rim, NO further blue, NO further windows, NO lamps, NO moss. Image 4 gives only realism and light.

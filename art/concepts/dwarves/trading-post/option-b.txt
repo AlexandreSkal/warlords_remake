@@ -1,0 +1,27 @@
+PARTS:
+1. L roof - ADAPT: same two bulging barrel roofs meeting at the back corner; thick hand-split wooden shingles with round lower ends, a third fewer and larger, weathered golden tan with some grey and a few replaced ones.
+2. Outer slope - ADAPT: the same shingles darker, damp and brown; a heavy dark log along the outer eaves, its end sticking out at each gable.
+3. Team stripes - ADAPT: same place along each ridge, cut by the chimney; a ridge cap of worn BLUE painted iron, twice as wide, chipped, with a few large rivets, like the bands of the Tower.
+4. Two chimneys - ADAPT: same places and short square tapering form, a little larger, of riveted dark iron plates, sooty mouth, rust streaks.
+5. Valley pole - ADAPT: a thicker split oak beam in the fold between the roofs, from ridge to eaves.
+6. Round turret - ADAPT: same ball-like dome at the yard side of the LEFT wing near the corner, in the same large golden shingles in rings, with one thick smooth pale clay rim under it, like the rims of the Armory.
+7. Turret bars - ADAPT: same place; five heavy forged upright iron bars before a dark opening: the strongroom of the trader.
+8. Turret foot - ADAPT: same round drum, of rough dark clay.
+9. Tusk door - KEEP: two giant curved ivory tusks, thick at the ground, meeting in a point; old, yellowed, cracked along the grain, at the yard side of the RIGHT wing near the corner.
+10. Knot - ADAPT: a forged dark iron ring that holds both points, with leather lashing.
+11. Door - ADAPT: same closed dark upright planks, with two iron straps.
+12. Skull - REPLACE: by one heavy round iron ring knocker at the same place. No skull.
+13. Eight pillars - ADAPT: same places and form, thicker at the foot; dark red-brown clay with rough finger-pressed fish bone grooves, larger and clearer.
+14. Wall - ADAPT: ochre-brown clay in deep, wavy, broken, nearly level layers with dark rain streaks, exactly as on the Armory.
+15. Seven beam ends - ADAPT: same places; thicker square oak beam ends with worn edges.
+16. Gables - ADAPT: same low dark arch, closed with upright dark planks.
+17. Two windows - ADAPT: same low half circles with flat sill, open and dark, a little larger; rim of thick pale clay stones.
+18. Banner - ADAPT: same post, arm and place; larger heavy worn BLUE cloth with ragged lower edge, a flat pale hammer with four pale dots above it, exactly the hammer of the Citadel banners, large enough to read from high above.
+19. Eight slabs - ADAPT: same straight row; rough quarried pale stone blocks ready to be sold.
+20. Handcart - ADAPT: same cart and place, dark oak with iron tyres and corners; a little ore in the tray.
+21. Awning - ADAPT: same peak and four corners; heavy undyed wool cloth, patched, on an oak pole, tied to four pegs.
+22. Three large casks - ADAPT: same places and swelling upright form; real oak casks with iron hoops.
+23. Four small jars - ADAPT: same two by two; pale clay jars with cloth lids.
+24. Fence - ADAPT: same four short posts and one rail that turns once; pale clay posts, thick oak rail.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, as one of the family of the approved clay Armory, Citadel, Tower and Workshop. Add nothing that is not in the list: NO iron dome, NO blue door frame, NO further windows, NO lamps.
