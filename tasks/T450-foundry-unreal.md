@@ -33,7 +33,7 @@ Owner (2026-12-26, button in the Hub): put the approved Foundry in the Unreal ga
 - [x] The shader moves every piece as `going_up.py` does
 - [x] Limits of `content/art/building-standard.json`
 - [x] Built in a match by keys and a true click
-- [ ] Tests, also in the primary checkout
+- [x] Tests, also in the primary checkout
 - [x] `model/assembled` in the Hub for review
 
 ## Implementer report
@@ -45,6 +45,9 @@ Owner (2026-12-26, button in the Hub): put the approved Foundry in the Unreal ga
 - `Buildings.Banners` failed without `BP_Foundry` and passes with it: the match finds it by its name, the ring of the dome has
   the colour of the side, no stand-in flags. `Hud.Screen.Build` takes the Foundry in hand by B, F and by the buttons.
 - `play_match.sh --build` in the worktree: exit 0. A Foundry needs a Citadel first (`BUILD_NEEDS=citadel`).
+- Tests: 156 of the 157 of `Warlords.Game` pass in the worktree and, after the merge, in the primary checkout, where the Foundry was
+  imported and built in a match too. There `Battle.Big` failed once, because two editors ran side by side and fought for a cache
+  file; alone it passes. Not run: `Hud.Screen.Upgrade`, which takes more than 20 GB of memory (see T444).
 - The importer saved everything and then crashed while closing (signal 11); that editor was ended by hand.
 
 Seen, not changed:

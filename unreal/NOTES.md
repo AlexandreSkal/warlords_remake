@@ -698,6 +698,8 @@ name is that of `content/balance/` without spaces, because the match looks for `
 - The Dwarf Foundry (T450): `export_foundry.py -- <foundry-light.glb> <foundry-going-up.npz> <folder of foundry_*.png>
   .../SourceArt/Foundry`, `import_building.py Foundry`. Only its crane has a movement of its own, that of the clay Citadel with
   other numbers (`citadel.code(C=...)` in its `site_move.py`); boulders, axle, hoop and saw go in hops of copies with straight paths.
+  Seen with `BUILD="foundry B F" BUILD_NAME=Foundry BUILD_WIDE=36 BUILD_NEEDS=citadel BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
+  BUILD_SPOT="1080 480" BUILD_OTHER="13 -8" BUILD_WIDE_BOTH=50 scripts/play_match.sh --build <out-dir>`.
 
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
