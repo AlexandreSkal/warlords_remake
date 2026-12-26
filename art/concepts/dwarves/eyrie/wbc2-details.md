@@ -59,4 +59,4 @@ by the blue painted iron of the bands.
 ## How the options were made (T427)
 
 `make_option.sh` draws an option with Codex from `option-prompt.txt` + `option-<a|b|c>.txt`. Use a work folder on the
-disk, not `/tmp`.
+disk, not `/tmp`. `fix_option.sh` corrected single parts of A and B (`fix-prompt.txt` + `option-<a|b>-fix.txt`).
