@@ -1472,6 +1472,71 @@
         }
       ],
       "title": "No jogo"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:58:01.227Z",
+          "author": "claude",
+          "note": "In the Unreal game (T467): level 2 in a real match. 9,980 / 4,989 / 1,797 triangles, one material. Raised from level 1 piece by piece as far as the work is, asked for by the key U; in-game-cancelled.mp4 shows it cancelled, going back. It needs a Citadel of level 4.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3893275,
+              "sha256": "957b2c0f0b0c1bfd88b7d75fb8cb2c7dcbc638313df2e74850853b29146d09ad"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3249664,
+              "sha256": "903ffc5f2307acfbe179e9de0472afde5eb816901024903baf2eec1ad9d932ce"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5129164,
+              "sha256": "5841f9d12130d7cc46ff4e72a85176056d915378dc4939361c7669d8ca6dec37"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1914561,
+              "sha256": "47e7bfe18342b89faa697cdee49f6cf4f387006d53afd202858b28ea82eb4980"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1127788,
+              "sha256": "90029d9c4de32909ec38d140a0c039299d9c02a4bcbcd1c036574bf94860462b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.02 mm). Upgrade by key and by button tested."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2 no jogo"
     }
   },
   "steps": {
