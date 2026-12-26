@@ -1,7 +1,7 @@
 """Every piece of the approved solid of the Ore Mine, detailed and light, in each stage (T360).
 
-run(stage) executes the modelling half of art/concepts/common/ore-mine/character.py, or of build_level.py for level 3
-(T395), unchanged and keeps, for each
+run(stage) executes the modelling half of art/concepts/common/ore-mine/character.py, or of build_level.py for levels 2
+and 3 (T395, T446), unchanged and keeps, for each
 shape it makes, a light twin with few faces. The stages move, turn and squash the detailed pieces; the twin takes the
 same movement (`follow`), so every stage lines up with the finished mine. Metres, front -Y, ground 0.
 """
@@ -69,7 +69,7 @@ def low_block(size, where):
     return verts, faces
 
 
-LEVEL = 1  # set by run; the larger mine has three carts and two hoods, so its round things get fewer sides
+LEVEL = 1  # set by run; the larger mines have two hoods and more carts, so their round things get fewer sides
 
 
 def around(r):

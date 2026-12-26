@@ -695,6 +695,9 @@ name is that of `content/balance/` without spaces, because the match looks for `
   BUILD_NEEDS=citadel
   BUILD_RUNNER="-12 12" BUILD_HERO="560 620" BUILD_SPOT="1080 480" BUILD_OTHER="15 -13" BUILD_WIDE_BOTH=62 scripts/play_match.sh --build <out-dir>`. `fbx.finished` and `fbx.site` read what `make_light.py` and `make_going_up.py`
   leave, for the next clay building too. Its two weapon racks stand on cells that the footprint leaves free.
+- The Dwarf Foundry (T450): `export_foundry.py -- <foundry-light.glb> <foundry-going-up.npz> <folder of foundry_*.png>
+  .../SourceArt/Foundry`, `import_building.py Foundry`. Only its crane has a movement of its own, that of the clay Citadel with
+  other numbers (`citadel.code(C=...)` in its `site_move.py`); boulders, axle, hoop and saw go in hops of copies with straight paths.
 
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 

@@ -46,7 +46,7 @@ blender -b --factory-startup -P make_mine.py -- <out> level-3          (also wit
 for p in pyramid works front; do blender -b --factory-startup -P make_high.py -- <high> $p level-3; done     (one at a time: up to 4 GB each)
 blender -b --factory-startup -P make_high.py -- <high> join level-3
 python3 verify.py <out> level-3
-draw_level.sh <out> <high> <pictures> <dwarf Idle.glb>
+draw_level.sh 3 <out> <high> <pictures> <dwarf Idle.glb>
 ```
 
 | Model | Triangles (limit 15,000) |
@@ -62,6 +62,20 @@ draw_level.sh <out> <high> <pictures> <dwarf Idle.glb>
 - The flames are not in any model: they are an effect of the game, over the chimney, in both hoods and on both tubs (places
   and sizes in `look.py`, `fire`). The embers in the chimney and the metal in the tubs glow in the model.
 - The core of rubble is baked from its light twin, cut fine (`draped`): the steps of level 3 fold the detailed one.
+
+## Level 2 (T446)
+
+The commands of level 3 with `level-2` at the end; `draw_level.sh 2 ...`.
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 12,217 |
+| Stage 1, ruin | 14,884 |
+| Stage 2, half restored | 9,999 |
+| High detail, source only | 381,054 |
+
+- Low, wide hoods, two carts, no bench and an empty track; everything else follows level 3. The flames are left out here too.
+- `coming_back.py` and its scripts know levels 1 and 3 only: the return of level 2 needs hours of its own.
 
 ## The mine coming back (T365)
 
