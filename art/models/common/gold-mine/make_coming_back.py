@@ -7,7 +7,7 @@
     $B glb <work dir> <pictures>                                    gold-mine-coming-back.glb: one bone for each part, the
                                                                     heap changes shape; its clip lasts 1 s, so time = progress
 
-level-3 at the end: the mine of level 3 (T407), from coming_back_level.py.
+level-2 or level-3 at the end: the larger mines (T441, T407), from coming_back_level_2.py and coming_back_level.py.
 
 <pictures>: mine_color, mine_orm, mine_normal .png of make_mine.py. <textures>: Poly Haven, as for ground.py. The mine
 comes back grey, without owner; the last second of the film shows it converted, with the colour of a side.
@@ -30,16 +30,17 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 sys.path[:0] = [str(HERE), str(ROOT / "art/concepts/common"), str(ROOT / "art/concepts/common/gold-mine")]
 import coming_back
 import coming_back_level
+import coming_back_level_2
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
-LEVEL = "level-3" in rest
-rest = [r for r in rest if r != "level-3"]
-NAME = "gold-mine-level-3" if LEVEL else "gold-mine"
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in rest), 1)
+rest = [r for r in rest if r != f"level-{LEVEL}"]
+NAME = f"gold-mine-level-{LEVEL}" if LEVEL > 1 else "gold-mine"
 FPS, HOLD = 24, 4
 PAINT, GREY, BLUE = .62, (.125, .122, .116), (.026, .098, .33)  # as in make_mine.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
+mine = {1: coming_back, 2: coming_back_level_2, 3: coming_back_level}[LEVEL].Return(f"{WORK}/pieces.npz")
 SECONDS = mine.SECONDS
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
@@ -174,7 +175,11 @@ def film(shots):
     tex, photos, man = rest[:3]
     solid.materials(photos, (.1, .1, .1, 1))
     ground.SPOTS = [(-7.6, -2.0, 60), (7.0, 1.4, 250), (6.6, -3.4, 200)]  # they only give the size, and do nothing
-    if LEVEL:  # the larger meadow of game.py
+    if LEVEL == 2:  # the meadow of its approved picture
+        ground.TRODDEN, ground.ROAD, ground.FAR, ground.SIDE = 5.6, 6.9, 46, 220
+        ground.SEEN = lambda right, up: up > -16 and abs(right) < 17 + .62 * max(0, up)
+        ground.SPOTS = [(-8.6, -2.2, 60), (8.4, 1.2, 250), (7.4, -4.2, 200)]
+    if LEVEL == 3:  # the larger meadow of game.py
         ground.TRODDEN, ground.ROAD, ground.FAR, ground.SIDE = 6.2, 7.5, 80, 260
         ground.SEEN = lambda right, up: up > -14 and abs(right) < 17 + .62 * max(0, up)
         ground.SPOTS = [(-9.6, -2.8, 60), (9.6, 1.2, 250), (8.2, -4.6, 200)]
@@ -200,14 +205,17 @@ def film(shots):
     sun.data.energy, sun.data.angle, sun.data.color = 3.9, .06, (1, .93, .83)
     sun.rotation_euler = spot(48, -17).to_track_quat("Z", "Y").to_euler()
     cam.data.angle = math.radians(54)  # the camera of concept/*/in-game.png
-    a, up = math.radians(45), 2.3 if LEVEL else .4
+    a, up = math.radians(45), {1: .4, 2: 1.8, 3: 2.3}[LEVEL]
     cam.location = Vector((-up * math.sin(a), up * math.cos(a), 1.2)) + spot(38, 45) * 14 / math.tan(math.radians(27))
     cam.rotation_euler = spot(38, 45).to_track_quat("Z", "Y").to_euler()
     s.render.engine = "BLENDER_EEVEE"
     s.eevee.taa_render_samples = 24
     s.view_settings.view_transform = "Standard"
     s.render.resolution_x, s.render.resolution_y = WIDE, WIDE * 9 // 16
-    if LEVEL:  # the camera of its approved picture, cut to its middle
+    if LEVEL == 2:  # that of its approved picture, a little higher: the wheels fly over the frames
+        cam.data.shift_y = .05
+        s.render.resolution_y = WIDE * 2 // 3
+    if LEVEL == 3:  # the camera of its approved picture, cut to its middle
         cam.data.shift_y = .095
         s.render.resolution_y = WIDE * 5 // 6
     s.render.image_settings.file_format = "PNG"

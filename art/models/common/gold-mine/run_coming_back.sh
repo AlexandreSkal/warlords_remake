@@ -1,5 +1,5 @@
 #!/bin/sh
-# run_coming_back.sh <shade|glb|still|film|back> <work dir with pieces.npz> [<pictures of make_mine.py> <Poly Haven textures> <idle.glb>] [level-3]
+# run_coming_back.sh <shade|glb|still|film|back> <work dir with pieces.npz> [<pictures of make_mine.py> <Poly Haven textures> <idle.glb>] [level-2|level-3]
 # shade first, then the others in any order. still: AT=".30,.56 .78,1" is one Blender for each group. Films use four (JOBS=2 for fewer) and keep frames already made.
 cd "$(dirname "$0")" || exit 1
 mode=$1; shift

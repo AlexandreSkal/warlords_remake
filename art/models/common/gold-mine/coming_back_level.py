@@ -57,6 +57,8 @@ class Return(one.Return):
     # It would go through the tower: it sinks where it lies and comes up at its new place. Group and hour it leaves.
     DIVE = [("gate-f", .306), ("keg[156]", .308)]
     GONE = [("cart3", .303), ("spare2|x2f2", .304), ("top-l|joist-l", .312)]  # not in stage 2: when it sinks
+    LATE = "cart3"  # comes up where it stands
+    STACK = "deck-|rim-", (9.0, 0, 2.0), (4.0, 0, 2.5)  # boards that wait on a deck: arrows of leaving it and of arrival
     # Stage, group: arrow of leaving and of arrival in place of those of the table; None keeps that one.
     ROUND = [
         (2, "drum-f|coil|axle", (0, 0, 3.0), (3.9, -1.55, .3)), (2, "drum-b", (.5, -1.0, 3.6), (0, 0, 1.6)),
@@ -72,8 +74,8 @@ class Return(one.Return):
         for s, names, go, come in self.ROUND:
             if s == stage and re.match(names, part.name):
                 leave, arrive = leave if go is None else go, arrive if come is None else come
-        if stage == 3 and re.match("deck-|rim-", part.name) and a[0][2] > 2:  # from the stack on the lowest deck
-            leave, arrive = (9.0, 0, 2.0), (4.0, 0, 2.5)
+        if stage == 3 and re.match(self.STACK[0], part.name) and a[0][2] > 2:
+            leave, arrive = self.STACK[1:]
         part.go(t0, t0 + row[2], a, b, leave, arrive)
 
     def sink(self, part, a, t0=None):
@@ -88,7 +90,7 @@ class Return(one.Return):
         return one.q_turn(np.asarray(q)[None], part.co - part.pivot)[:, 2].max()
 
     def buried(self, part, b):
-        if part.name != "cart3":
+        if part.name != self.LATE:
             return super().buried(part, b)
         self.holes.append((b[0][0], b[0][1], part))
         q = q_mul(q_axis((1, .4, 0), .30), b[1])
