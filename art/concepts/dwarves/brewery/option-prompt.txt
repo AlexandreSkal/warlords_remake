@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy the full size originals from where the tool stores them, never shrink them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list, counting windows, spokes, knockers, barrels and rail posts; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the BREWERY OF THE DWARVES, a wide round clay hall where the beer is brewed that gives their warriors courage, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged; below it its details: the door, the tower with its turret and iron ball, the roof in two steps, the windows with barrels and rail. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same building as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, pose, number and position of every part, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the building on the screen and against the dwarves.
+Image 4 (family.png): four approved buildings of the same base. Same hands, same ochre clay, bare iron, blue paint and wear. Use them for realism, light and materials where the PARTS say so; the house with the golden shingles shows how our shingles look. Do not copy their shapes, iron domes, banners or fences.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism.
+
+SCALE: the hall is 10.9 m across at the foot, its stone rim 2.9 m high, the tip of the pointed cap 6.1 m, the tip of the tower roof 6.7 m, both poles 7.3 m. A dwarf stands 2.2 m high here: he just fits through the door and reaches almost to the stone rim.
+
+POSE: seen from the front, the door is at the LEFT (it looks to the lower left), the row of windows runs from the middle to the right, the tower stands at the BACK RIGHT, half hidden by the hall, and the thin turret touches the right side of the tower. Keep it so in every front view.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK (the original does not show it): the same plain clay wall, stone rim and roof go all around; the tower and the thin turret stand in front of the hall at the LEFT, both down to the ground, turret at the far left. No door, no window; of the door only the top of the blue arch may be seen at the far right edge.
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real old building, used for years: rain streaks, dust, soot, chips, rust, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Walls are clay laid by hand, never bricks or cut blocks; the only cut stones are the rim and the door frame. The timber ring lies OPEN: between it and the pointed cap one looks down into a dark hollow. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no letters, no runes, no text, no glowing magic, no fire, no smoke.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props but the barrels and rail of the list, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing, 16:9: the building stands at the same place and has the same size on the screen as there, whole, with wide grass all around it. Open grass with trodden mud around the foot and a muddy path leading from the door to the lower left, overcast daylight. Eight Dwarf Infantry as in image 5, of the SIZE of the dwarves of image 3 and at about the same places, walk past and stand guard. No other building, no interface, no text, no health bars.

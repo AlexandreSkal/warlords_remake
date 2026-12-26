@@ -7,5 +7,151 @@
   "kind": "building",
   "unitId": "bpbr",
   "style": "wbc2",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:42:22.409Z",
+          "author": "claude",
+          "note": "The original with real materials: clay beehive, golden shingles in two steps with the open timber ring, tower with turret and iron ball, blue stone arch, two iron barrels, rail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2011463,
+              "sha256": "99179dfd3722a12291101d143aa10eccfc773137924f4bdd52c45292eb73b15b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2650078,
+              "sha256": "d832463e03c542b81752f6be410bcc11e1928709d337dccf2794b4c521029eb2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/brewery/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt and option-a-fix2.txt",
+            "references": [
+              "WBC2 Brewery (BPBR), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/brewery/scale",
+              "armory, citadel-wbc2, tower-dwarf: concept/character v001 in-game; trading-post concept/option-a v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 22 parts are there, counted: 6 spokes, 6 hall windows, 2 barrels, 6 posts in 3 pairs with one rod. The tower roof bulges a little less than in WBC2 and the shingle ends of the belt are a little square. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Colmeia de Barro e Telha Dourada"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:42:22.514Z",
+          "author": "claude",
+          "note": "Broken ochre clay layers, larger round shingles, heavy oak ring with iron plates, blue iron band under the tower roof, iron rings for the knockers, iron straps, oak barrels in iron hoops",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2522734,
+              "sha256": "da7d498600d3c84582494b00fb33a44ce9e49ea969d7811c5b80067f50da7569"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2672197,
+              "sha256": "607446de054828e9af6aa38abda4de0aeab8a47268e6e0b3e7ca239e0518efb9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/brewery/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt and option-b-fix2.txt",
+            "references": [
+              "WBC2 Brewery (BPBR), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/brewery/scale",
+              "armory, citadel-wbc2, tower-dwarf: concept/character v001 in-game; trading-post concept/option-a v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying detail is there and every part of the list. Notes: the tower roof bulges more than in WBC2, with a narrow neck; the band covers part of the upper tower window on the sheet; in the game picture the iron ball looks more like a dome. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho e Faixa Azul"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:42:22.634Z",
+          "author": "claude",
+          "note": "The iron ball is a riveted steam kettle with a pipe into the tower, the timber ring a louvred steam vent, mug plate on a wide door, barrel ramp, casks with taps on a rack, barrel hoops on the rail, blue band under the tower roof",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2067292,
+              "sha256": "081feeba48969494330a33534ac6cf0c9b4bd66e28087aa30c2f381bcb6b4f30"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2625086,
+              "sha256": "a387d1c054892b193c715de8e25a228fd660d070ddc147934530d1a7507f46ea"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/brewery/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt and option-c-fix2.txt",
+            "references": [
+              "WBC2 Brewery (BPBR), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/brewery/scale",
+              "armory, citadel-wbc2, tower-dwarf: concept/character v001 in-game; trading-post concept/option-a v001 in-game",
+              "dwarf-infantry concept/character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Fault: the hall is about 14 % too large in the game picture against the scale guide. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Casa da Caldeira"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-26T21:45:46.969Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
 }

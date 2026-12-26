@@ -1,0 +1,5 @@
+second.png must show the building of first.png:
+Tower roof [14] of second.png: the pointed onion of first.png, with its bulging belly that curves in under the eaves and its round scales; now it is a cone.
+Iron ball [19] of second.png: the full round ball of first.png resting on the thin lip, with its small bolt; now it is a half dome.
+Dwarves of second.png: all eight a QUARTER LARGER, feet at the same places: 93 pixels tall in a picture 941 pixels high, as tall as the opening of the door. The building keeps its size and place.
+Pointed cap [2] and shingle belt [5], both pictures and all views: the same thick shingles with clearly ROUND lower ends as on the tower roof of first.png, in even rows of the same golden tan; now they are straight boards. Tower roof of first.png a little duller, dry weathered wood, not shiny like metal.

@@ -1,7 +1,7 @@
 ---
 id: T424
 title: Crystal Mine, level 3, in the Unreal game with its return
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T424-crystal-mine-level-3-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve model/level-3-assembled (VA01) of the Crystal Mine in the Hub, or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

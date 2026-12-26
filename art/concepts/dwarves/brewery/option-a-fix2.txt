@@ -1,0 +1,2 @@
+first.png: keep it as it is; copy it unchanged as sheet.png.
+Only the rail [22] of second.png changes, exactly as in first.png: remove the LOWER rod everywhere, so that each pair of posts has one single thin rod near the top and one sees the clay wall under it; and leave an open gap without any rod between the second and the third post, and between the fourth and the fifth post: three separate pairs.

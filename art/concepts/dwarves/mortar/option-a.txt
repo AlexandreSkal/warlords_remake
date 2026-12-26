@@ -1,0 +1,22 @@
+PARTS:
+1. Mouth - KEEP: thick round lip of dark, almost black iron around a wide black hole that looks straight up.
+2. Spikes - KEEP: twelve straight thin cones of pale worn steel, pointing outwards all around the lip at even distances.
+3. Brass mantle - KEEP: smooth yellow brass sheet around the neck, with spots of tarnish; its lower edge is a zigzag of large points, about ten around the barrel.
+4. Team band - KEEP: broad zigzag band right under the mantle and touching it, both edges parallel zigzags, painted BLUE instead of green, all around.
+5. Barrel - KEEP: one smooth fat iron egg, widest below the middle, narrower to the mouth, bare dark grey iron with a soft shine; no ribs, no seams.
+6. Hoop - KEEP: one thin yellow brass line around the barrel, below the axle.
+7. Rivets - KEEP: small round pale steel heads, one row above and one row below the hoop.
+8. Bowl - KEEP: round, very dark bottom below the hoop, hanging free between the beams.
+9. Two trunnions - KEEP: short thick horizontal iron drums at the sides of the barrel, each with a stepped round cap: a large disc and a smaller one on it.
+10. Two brackets - KEEP: upright dark iron blocks, a little wider at the foot, that carry the trunnions, standing on the beams near their front ends.
+11. Two beams - KEEP: long heavy square timbers, parallel, orange-brown wood with clear grain, thickest at the bracket, then a slight bend and straight to the back.
+12. Front ends - KEEP: a square block, then a notch with a lower piece of wood, then the full beam.
+13. Axle ends - KEEP: a short thick round dark iron disc on the outer face of each beam, below the bracket.
+14. Knob - KEEP: one small round copper head on top of the beam right behind the bracket.
+15. Furnace - KEEP: upright dark red-brown box between the beams, close behind the barrel, with a lower sloping shoulder at its back end.
+16. Grate - KEEP: flat grey iron plate on top of the furnace with rows of small round holes that glow orange like embers.
+17. Large knobs - KEEP: two shiny round copper heads on the top, at the back end beside the grate.
+18. Three hoses - KEEP: three thick black ribbed pipes, bent at the top, hanging down side by side on the side of the furnace over the near beam.
+19. Collars - KEEP: short brass and copper collars where the hoses leave the upper edge of the furnace.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO clay, NO base plate, NO bombs, NO tools, NO ropes, NO chains, NO ribs on the barrel, NO further blue. Image 4 gives only realism and light.

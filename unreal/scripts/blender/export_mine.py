@@ -86,9 +86,13 @@ def tables():
         return out
     # Before a piece comes, while it is away and after it went it waits where it comes out or went in.
     before, after, away = held(mine.start), held(np.maximum(mine.end - 1e-6, mine.start)), held(mine.gap[:, 1] + 1e-6)
+    # The first row of its absence still has it where it left, or it would slide off in the step before (T466).
+    left = held(mine.gap[:, 0] - 1e-6)
     for i, p in enumerate(hours):
         now = pose(p)
-        for use, other in ((p < mine.start, before), (p >= mine.end, after), ((mine.gap[:, 0] <= p) & (p < mine.gap[:, 1]), away)):
+        gone = (mine.gap[:, 0] <= p) & (p < mine.gap[:, 1])
+        fresh = gone & (p - 1 / STEPS < mine.gap[:, 0]) & (p + 1 / STEPS <= mine.gap[:, 1])
+        for use, other in ((p < mine.start, before), (p >= mine.end, after), (gone, away), (fresh, left)):
             for a, b, mask in zip(now, other, (use, use, use, use[belongs])):
                 a[mask] = b[mask]
         c, q, size, co = now

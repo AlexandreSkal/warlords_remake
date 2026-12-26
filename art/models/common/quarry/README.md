@@ -121,5 +121,5 @@ ladders and signs. 25,309 triangles at most at once.
 ## In Unreal (T386)
 
 `unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return;
-`unreal-level-3.json` those of level 3 (T425). How to import it
+`unreal-level-2.json` those of level 2 (T466), `unreal-level-3.json` those of level 3 (T425). How to import it
 again: "Mines" in `unreal/NOTES.md`.

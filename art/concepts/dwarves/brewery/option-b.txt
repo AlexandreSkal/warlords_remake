@@ -1,0 +1,25 @@
+PARTS:
+1. Hall pole - ADAPT: same place and ball, forged iron, twice as thick.
+2. Pointed cap - ADAPT: same wide pointed hat; thick hand-split wooden shingles with round lower ends, a third fewer and larger, weathered golden tan with some grey and a few replaced ones.
+3. Timber ring - ADAPT: same ring around the cap, open to the dark hollow; heavy square oak beams with iron plates at the joints, the gap a little deeper.
+4. Six spokes - ADAPT: same six places; thick oak beams with worn ends, pegged to the ring.
+5. Shingle belt - ADAPT: same wide sloping belt in the shingles of part 2.
+6. Stone rim - ADAPT: same single course all around; thicker, uneven pale clay-coloured stones, like the pale rims of the Armory.
+7. Domed wall - ADAPT: same bulging beehive, much wider at the foot; ochre-brown clay in deep, wavy, broken, nearly level layers with dark rain streaks, exactly as on the Armory.
+8. Six windows - ADAPT: same six upright pointed almonds in one row on the front and right, open and black; frames of thick hammered copper with some dark tarnish.
+9. Door frame - ADAPT: same low round arch leaning back with the wall; larger rough stone blocks in worn, chipped BLUE paint, exactly like the door frame of the Armory.
+10. Door - ADAPT: same two closed leaves of dark planks, with two iron straps on each.
+11. Two knockers - REPLACE: by two heavy round iron rings at the same places. No heads, no faces, no skulls.
+12. Door sill - ADAPT: same low pale tan step, thicker, hollowed by use.
+13. Round tower - ADAPT: same place and form at the back right, in the clay of part 7.
+14. Tower roof - ADAPT: same pointed onion in the shingles of part 2; and just under its eaves, around the clay, one narrow worn BLUE iron band, like the bands of the Tower.
+15. Tower pole - ADAPT: same place and ball, twice as thick.
+16. Two tower windows - ADAPT: same places, the frames of part 8.
+17. Blind window - ADAPT: same place and frame, walled up with pale clay.
+18. Turret - ADAPT: same thin cylinder touching the right side of the tower, in the clay of part 7, thin pale clay lip.
+19. Iron ball - ADAPT: same dark iron ball on the turret, with one riveted seam and rust streaks.
+20. Turret window - ADAPT: same place, the frame of part 8.
+21. Two barrels - ADAPT: same two upright swelling barrels right of the door, a fifth larger; dark oak staves in heavy black iron hoops, iron lid.
+22. Rail - ADAPT: same six posts in three pairs with one rod each; thicker forged iron.
+OPTION:
+THIS OPTION is "Our style": the same building, part by part, as one of the family of the approved clay Armory, Citadel, Tower and shingled Trading Post. Add nothing that is not in the list: NO iron dome, NO further blue, NO further windows, NO lamps, NO banner.
