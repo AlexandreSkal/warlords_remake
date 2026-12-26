@@ -89,9 +89,9 @@ def off(q, uv):
 
 
 def cut_open(a):
-    """Corners that only the work shows: inside and top of the drum, the edges of doorway and window, and the inside of the chimneys."""
+    """Corners that only the work shows: inside and top of the drum, the window edge, what the porch and door frame cover, and the inside of the chimneys."""
     r, turn = np.hypot(*(a[:2] - D)), np.degrees(np.arctan2(a[0] - D[0], D[1] - a[1]))
-    return r < 2.8 or abs(turn + 45) < 28 and r < 3.12 and 1.5 < a[2] < 3.2 or abs(turn - 45) < 27 and r < 3.12 and a[2] > 1 or any(np.hypot(*(a[:2] - D - 3.5 * np.array((np.sin(t), -np.cos(t))))) < .77 for t in np.radians((225, 118)))
+    return r < 2.8 or abs(turn + 45) < 28 and r < 3.12 and 1.5 < a[2] < 3.2 or abs(turn - 45) < 29 and r < 3.42 or any(np.hypot(*(a[:2] - D - 3.5 * np.array((np.sin(t), -np.cos(t))))) < .77 for t in np.radians((225, 118)))
 
 
 for k, height in (("stage-1", 1.45), ("stage-2", 4.10)):
