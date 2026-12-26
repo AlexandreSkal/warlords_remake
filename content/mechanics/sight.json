@@ -110,5 +110,5 @@
       ]
     }
   ],
-  "notes": "Prototype distances (simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31)."
+  "notes": "Prototype distances (godot-final:simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31)."
 }

@@ -409,7 +409,7 @@ What this tells us:
   rules that give exactly the same result on every machine.
 - **Those who use Unreal for an RTS at scale use it to draw**, and run the
   match in their own code beside it (Stormgate, Bannermen). Bannermen's team
-  called it "a lot of work". Our `simulation/` was built for exactly that.
+  called it "a lot of work". Our first core, `simulation/`, was built for exactly that (tag `godot-final`).
 - **For crowds, animation runs on the graphics card.** PlaySide bakes it into
   textures. We use the engine's newer way to the same end, which Epic's staff
   recommended in June 2026 for crowds, together with its Mass framework.
@@ -644,9 +644,9 @@ What to add:
 5. **A backup of what is outside git**: `Content/` can be rebuilt, but the
    owner's downloads (Megaplants) and the heavy art in `~/Projects/
    warlords-media/` exist only on this PC.
-6. **One home for the rules.** `simulation/` (exact, portable, built for
-   the Godot prototype, removed in T144) and `Game/` in Unreal now both hold rules. Decide with F2 which one
-   lives; do not grow both.
+6. **One home for the rules.** It is `Game/` in Unreal since T473. The exact,
+   portable core of the Godot prototype is only in the tag `godot-final`
+   (`simulation/`); F2 may want it as a reference.
 7. **Learn the profiler.** Unreal Insights shows where each millisecond goes;
    `scripts/trace_timers.sh` already reads its files. `stat unit` in the
    console shows game thread, render thread and GPU live.

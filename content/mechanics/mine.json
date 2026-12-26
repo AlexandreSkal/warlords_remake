@@ -118,5 +118,5 @@
       ]
     }
   ],
-  "notes": "WBC2 values (T250, content/mechanics-map/economy.json); the owner's own are dry-share (T248, 7) and the same eight places (T248, 5). Cells across is ours: WBC2 mines take 5x4 to 7x6 tiles. Read by Unreal (T258); the Godot prototype has its values in simulation/."
+  "notes": "WBC2 values (T250, content/mechanics-map/economy.json); the owner's own are dry-share (T248, 7) and the same eight places (T248, 5). Cells across is ours: WBC2 mines take 5x4 to 7x6 tiles. Read by Unreal (T258); the Godot prototype has its values in godot-final:simulation/."
 }
