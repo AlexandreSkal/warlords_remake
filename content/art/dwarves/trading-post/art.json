@@ -192,6 +192,297 @@
           "code": "VA02"
         }
       ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:13:50.897Z",
+          "author": "claude",
+          "note": "Four sides of the finished building, straight on, from the solid of VA02; left is the building's own left. front-clear.png is the front without the wares of the yard, yard.png the wares alone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1596123,
+              "sha256": "3c29f63a84a5187ee004902fbed6056df3543af1ce43e50d4814e1380ab84871"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1099138,
+              "sha256": "241ecd9ddd22ef29acb55ae7e02aad3156c4f35f43d653f46116d9d64aeb43b2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1483940,
+              "sha256": "f4c42be7ae34b1b2cb2407f580ee3a6e6baeb98748823901ff929ed4de97a385"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1160812,
+              "sha256": "96b4a301a367dcd153fe43042af499dea1da693703951bd832b1395836e16892"
+            },
+            {
+              "name": "front-clear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1604459,
+              "sha256": "be04626b4f04f51d7da10f8d9f1f8b096cd7f5190987ff27a878e28b87c51d71"
+            },
+            {
+              "name": "yard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 899971,
+              "sha256": "9ea6b288a4b2564fea46161fb5cd262a3e26765daf037dcab72780eb4e06df44"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPTPz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/trading-post/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:13:52.246Z",
+          "author": "claude",
+          "note": "Foundation: hollow L of clay walls about 1 m high with the gap of the door, six pillars, foot of the turret, gangways, ramp, three shutters. One crane, stock in rows, Smiths at work",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773299,
+              "sha256": "f61b4075a0cd8c53a6280718d084826f8f784b2beec36b7bfb5a5bf17e450f59"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3774775,
+              "sha256": "56f1b4ad7180aea5c2f7a443f4c4d6d57bff26eb030bd465197d27c97cdb0e3c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPTPz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/trading-post/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; first stage of WBC2, with the foot of the turret already there"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:13:52.703Z",
+          "author": "claude",
+          "note": "Half built: walls up to the eaves, all pillars, windows, door hole on its centring, turret without dome, tie beams, two trestles with gangways, ladders. Tusks, door, dome, chimneys, rafters and shingles wait on the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2295333,
+              "sha256": "f27d22e456303288fa1d3002e40d89907f73b0959581f5afad36bd116da3ae9a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3786295,
+              "sha256": "2e5120b3e58f52ea8f104878ca0f1fd9a67a55ff4f13caa8f8e79a5f5363b270"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPTPz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/trading-post/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same footprint and clay as VA02, cut from its solid; second stage of WBC2, with an open door instead of a bricked one"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:13:53.177Z",
+          "author": "claude",
+          "note": "Four sides of the foundation from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1192045,
+              "sha256": "cde99ff1e34845ecd4ea6564c597ce5f9894bcdde3e77150051875c0dfbf585e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1184364,
+              "sha256": "847756265077627336d3c92107395eb2f9d597d7e79c54fe38a726476d51bae0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1219725,
+              "sha256": "ae9ec19d57b2435b14c9512cbd7551af709d7844bdbbdcf537aea303bf71071f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1204889,
+              "sha256": "a95dfefd6e81e6a741817cf57546d97d8ddffc47ce25492dd416f31d56f8ccd0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPTPz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/trading-post/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T22:13:54.175Z",
+          "author": "claude",
+          "note": "Four sides of the half-built stage from 30 degrees above, at the scale of the finished building; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1854262,
+              "sha256": "77e69a37a1095aae1e75cdee5b163e804090048df862d7f119430e14effa78f0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1754111,
+              "sha256": "26cef0351ec2766e01be40ef29a91eae70d2350eab7bc8600d38c96f0a6cdc01"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1663460,
+              "sha256": "8b85465d6afefdccb2fe9b454cf7ae0c8555702d4ac04e48d30a030934d84fab"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1764531,
+              "sha256": "7bb44acfb5a529ec7d0468913f458cf60186b42c62a2eec3e4d76e139ef8300b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/trading-post/stages/stages.py)",
+            "references": [
+              "concept/character v001 (VA02)",
+              "WBC2 construction stages (BPTPz)",
+              "workshop stages v001"
+            ],
+            "prompt": "art/concepts/dwarves/trading-post/stages/stages.py, render_all.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; inside the outline of the finished building, clay of the same colour"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

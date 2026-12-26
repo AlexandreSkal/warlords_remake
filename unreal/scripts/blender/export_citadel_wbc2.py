@@ -16,7 +16,6 @@ import os
 import shutil
 import sys
 
-import bmesh
 import bpy
 import numpy as np
 
@@ -38,24 +37,7 @@ def hulls(name, t):
     p = t[..., :3].reshape(-1, 3)
     round_ = np.hypot(p[:, 0], p[:, 1])
     where = np.where(round_ < MAIN, 8, (np.arctan2(p[:, 1], p[:, 0]) / math.tau * 8 + .5).astype(int) % 8)
-    looks = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
-    out = []
-    for i in range(9):
-        q = p[where == i]
-        if len(q) < 4 or np.ptp(q[:, 2]) < .4:
-            continue
-        far = q[np.unique((q @ looks.T).argmax(0))]
-        bm = bmesh.new()
-        for v in fbx.faced(far) * 100:
-            bm.verts.new(v)
-        made = bmesh.ops.convex_hull(bm, input=bm.verts)
-        bmesh.ops.delete(bm, geom=list({v for v in (*made["geom_interior"], *made["geom_unused"]) if isinstance(v, bmesh.types.BMVert)}), context="VERTS")
-        me = bpy.data.meshes.new("hull")
-        bm.to_mesh(me)
-        bm.free()
-        out.append(bpy.data.objects.new(f"UCX_{name}_{len(out):02d}", me))
-        bpy.context.scene.collection.objects.link(out[-1])
-    return out
+    return fbx.wrapped(name, [p[where == i] for i in range(9)])
 
 
 def called(level):

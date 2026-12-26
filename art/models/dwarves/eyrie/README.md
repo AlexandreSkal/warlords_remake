@@ -81,3 +81,5 @@ python3 verify_going_up.py <level> <work> <light> [<glb>]
 - Pressed rock folds over under an overhang. Where the game camera would then see the back of a face it gets a second side
   for that time (`Rock.backs`); `verify_going_up.py` looks for holes at 48 moments.
 - The limit of 15,000 triangles is for the standing models. During the work more are there, as for the Citadel (up to 24,000).
+- In Unreal (T467): `site_move.py` is this movement as shader code, `verify_site_move.py <npz>` compares the two; the export is
+  `unreal/scripts/blender/export_eyrie.py`.
