@@ -1,7 +1,7 @@
 ---
 id: T427
 title: Three options of the Dwarf Eyrie, Original (WBC2)
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T427-eyrie-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three Eyrie options in the Hub
+waiting_on: none
+owner_action: none (option A picked on 2026-12-26, T428)
 ---
 
 ## Goal
