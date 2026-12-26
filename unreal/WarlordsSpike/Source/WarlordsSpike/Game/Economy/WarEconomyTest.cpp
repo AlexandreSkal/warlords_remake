@@ -450,9 +450,15 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const AWarMineSite* Tall = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 3, War::Neutral, -12000.f)->GetOwner());
 	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && Tall->Finished != Middle->Finished && FMath::IsNearlyEqual(Tall->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
-	bAll &= TestModel(*this, EWarResource::Crystal, 3);
-	const AWarMineSite* Rich = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Crystal, 3, War::Neutral, -16000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Crystal Mine has its own"), Rich->Finished && Rich->Finished != Crystal && FMath::IsNearlyEqual(Rich->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+	const UStaticMesh* Poorer = nullptr;
+	for (const int32 Level : {2, 3})
+	{
+		bAll &= TestModel(*this, EWarResource::Crystal, Level);
+		const AWarMineSite* Rich = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Crystal, Level, War::Neutral, -16000.f - 8000.f * (3 - Level))->GetOwner());
+		TestTrue(FString::Printf(TEXT("level %d of the Crystal Mine has its own"), Level),
+			Rich->Finished && Rich->Finished != Crystal && Rich->Finished != Poorer && FMath::IsNearlyEqual(Rich->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+		Poorer = Rich->Finished;
+	}
 
 	bAll &= TestModel(*this, EWarResource::Stone, 3);
 	const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, 3, War::Neutral, 16000.f)->GetOwner());

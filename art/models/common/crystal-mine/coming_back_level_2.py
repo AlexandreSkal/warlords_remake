@@ -3,7 +3,7 @@
 Hours and ways are those of coming_back_level.py, so what the levels share moves alike.
 """
 import coming_back_level as three
-from coming_back_level import ORANGE, VIOLET
+from coming_back_level import ORANGE, VIOLET, one  # noqa: F401 (the export for Unreal asks for `one`)
 
 
 class Return(three.Return):

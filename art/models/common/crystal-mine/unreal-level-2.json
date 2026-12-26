@@ -1,0 +1,17 @@
+{
+  "note": "Level 2, read by unreal/scripts/blender/export_mine.py; unreal.json is level 1. Metres of the art, front -Y. middle: the spot of the art on the middle of the plot, so that carts and barrels, and the ruin too, stay inside its 12 m. shapes: what units walk round and the mouse finds (heap, stone, violet and orange crystals, their carts, barrels). returnSeconds: from the ruin to the finished mine. dull: shader code, 0 to 1: how much a colour C is crystal, which turns grey in a dry mine: violet by its blue, orange because it is purer than the wood (least by most 0.04, wood 0.13).",
+  "returnSeconds": 60,
+  "middle": [0.4, -1.8],
+  "dull": "max(smoothstep(1.25, 1.7, C.b / max(max(C.r, C.g), .001)), 1 - smoothstep(.05, .1, min(C.r, min(C.g, C.b)) / max(max(C.r, max(C.g, C.b)), .001)))",
+  "shapes": [
+    {"at": [0.5, -0.05], "radius": 3.0, "top": 1.9, "height": 1.3},
+    {"at": [0.05, 0.05], "radius": 1.45, "top": 1.2, "height": 5.0},
+    {"at": [0.15, 0.15], "radius": 1.2, "top": 0.5, "height": 9.3},
+    {"at": [0.0, -2.4], "half": [0.95, 0.5], "top": [0.4, 0.3], "height": 2.4},
+    {"at": [2.6, -0.85], "half": [0.85, 0.7], "top": [0.4, 0.3], "height": 2.3},
+    {"at": [0.22, -4.9], "half": [0.85, 1.6], "turn": -2, "height": 1.1},
+    {"at": [3.07, -4.15], "half": [0.85, 1.6], "turn": 30, "height": 1.1},
+    {"at": [4.8, -1.45], "half": [0.5, 0.5], "height": 0.85}
+  ],
+  "lights": []
+}

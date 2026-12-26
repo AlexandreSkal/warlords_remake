@@ -88,7 +88,8 @@ def start():
         if flat(one.get_owner().get_actor_location(), at) < 13:
             one.get_owner().destroy_actor()
     like = lambda m: (m.get_editor_property("finished") or m).get_name() == f"SM_{MODEL}"
-    big = max(filter(like, in_play(unreal.WarMineSite)), key=lambda m: m.get_actor_scale3d().x).get_actor_location()
+    of_kind = in_play(unreal.WarMineSite)
+    big = max([m for m in of_kind if like(m)] or of_kind, key=lambda m: m.get_actor_scale3d().x).get_actor_location()
     a = math.radians(135)
     x, y = big.x / 100, big.y / 100
     s["largest"] = -x * math.sin(a) + y * math.cos(a) - RIGHT, x * math.cos(a) + y * math.sin(a) - UP
