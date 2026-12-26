@@ -1,7 +1,7 @@
 ---
 id: T439
 title: Sides and stages of the Dwarf Eyrie, sides of levels 2 and 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T439-eyrie-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept or comment on the sides and stages of the Eyrie, and the sides of levels 2 and 3, in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ Same footprint and rock in all; the sides match. Style Original (WBC2).
 - [x] `stages/check_sides.py`: sides match; stages inside the outline of the finished building; stones at the same place at all levels.
 - [x] One crane, stock in rows, every worker busy.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `views` and `construction`.
+- [x] Owner accepted them; then mark `views` and `construction`.
 
 ## Implementer report
 
