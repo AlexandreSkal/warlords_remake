@@ -585,7 +585,9 @@ house Citadel
 look house
 wide {WIDE}
 """ + "\n".join(f"beside {k} 1 {x} {y}" for k, x, y in NEAR)
-    for n in range(2, TOP + 1):
+    FROM = int(os.environ.get("RAISE_FROM", 2))  # the levels below it are there at once
+    STEPS += "\n" + "work 1 1 upgrade\n20\n" * (FROM - 2)
+    for n in range(FROM, TOP + 1):
         ask, off = ("key U", "key Delete") if n % 2 == 0 else (f"click {BUTTON}", f"click {SLOT}")
         on = lambda p: f"work 1 {p}\n" if QUICK else ""  # noqa: E731
         STEPS += f"""
@@ -707,7 +709,7 @@ click 640 420 right
 """
 if os.environ.get("HUD_STEPS"):  # a file of steps of one's own, by play_match.sh --steps (T377)
     STEPS = open(os.environ["HUD_STEPS"]).read().replace("{OUT}", OUT)
-s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "name": "back-2" if os.environ.get("HUD_RAISE") else "film", "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
+s = {"n": 0, "next": 60, "film": None, "reel": 0, "frame": 0, "name": "back-" + os.environ.get("RAISE_FROM", "2") if os.environ.get("HUD_RAISE") else "film", "steps": [x.strip() for x in STEPS.split("\n") if x.strip()]}
 
 
 def player():
