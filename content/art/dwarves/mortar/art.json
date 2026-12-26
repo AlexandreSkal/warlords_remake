@@ -147,8 +147,8 @@
       "title": "Moderna: Cano Inclinado e Bombas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -199,6 +199,11 @@
       "done": "2026-12-26T21:46:08.872Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T21:59:39.490Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
