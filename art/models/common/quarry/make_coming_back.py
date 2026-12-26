@@ -323,7 +323,7 @@ def glb(tex):
     q_up = lambda q: np.stack([q[..., 1], q[..., 3], -q[..., 2], q[..., 0]], -1)
     n = len(mine.parts)
     turns = np.ceil(np.r_[mine.start, mine.end[mine.end < 1], mine.gap[mine.gap < 1]] * 1e6 + .01) / 1e6  # what comes or goes does so within 0.00002
-    grid = np.unique(np.r_[np.linspace(0, 1, 481), .30, .56, coming_back.KEYS, turns, turns - 2e-5].round(6))
+    grid = np.unique(np.r_[np.linspace(0, 1, 481), .30, .56, coming_back.KEYS, mine.t0, mine.t1[mine.t1 < 1], turns, turns - 2e-5].round(6))
     poses = [mine.pose(p) for p in grid]
     C, Q, S = (np.stack([q[k] for q in poses]) for k in range(3))
     on = np.stack([mine.there(p) for p in grid])
