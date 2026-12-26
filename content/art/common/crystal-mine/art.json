@@ -1910,6 +1910,64 @@
         }
       ],
       "title": "Nível 2: mina pronta, alto detalhe"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:42.209Z",
+          "author": "claude",
+          "note": "13,530 triangles, two materials, one 4096 px picture set. The colour of the owner (signs on the stone, rims of the two carts) is a material of its own. In the comparison: high detail at the left, this one at the right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3257791,
+              "sha256": "b745373d4149752ef181af47b78a05b3aa383fbe6a311a533c514796b847d580"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231558,
+              "sha256": "7499779d79ff1a53b8251452fe41f93beb7e180c0e66074ccf789f5632c5511d"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1669519,
+              "sha256": "e8301c0c02edaeb1e358152255a4f7b18321155c0dce54592e6b4af8961baed6"
+            },
+            {
+              "name": "crystal-mine-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11090816,
+              "sha256": "bb70d3c8ef1f1f01e5f93b97e959803c7c52bf0ea21e642f3beb7a9bf450eaa8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta, para o jogo"
     }
   },
   "steps": {
