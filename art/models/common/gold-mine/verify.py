@@ -1,4 +1,4 @@
-"""Checks of the light Gold Mine and its stages (T347): python3 verify.py <out dir of make_mine.py> [level-3]"""
+"""Checks of the light Gold Mine and its stages (T347): python3 verify.py <out dir of make_mine.py> [level-2|level-3]"""
 import json
 import struct
 import sys
@@ -7,9 +7,10 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(sys.argv[1])
-BIG = "level-3" in sys.argv
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in sys.argv), 1)
 # name, metres of ground, half width at the feet, half width and height of what counts as the tower
-NAME, CELLS, FOOT, HALF, TOP = ("gold-mine-level-3-", 12.7, 2.60, 3.1, 6.0) if BIG else ("gold-mine-", 10.6, 2.02, 2.3, 4.1)
+NAME, CELLS, FOOT, HALF, TOP = {
+    1: ("gold-mine-", 10.6, 2.02, 2.3, 4.1), 2: ("gold-mine-level-2-", 12.3, 2.30, 2.75, 4.6), 3: ("gold-mine-level-3-", 12.7, 2.60, 3.1, 6.0)}[LEVEL]
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
 LIMITS = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]
 KIND = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}

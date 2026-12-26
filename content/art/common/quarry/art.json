@@ -878,6 +878,36 @@
             "concept/level-3@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T03:38:25.605Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6183605,
+              "sha256": "d70b21aae50a3b267270da52a098ddb37bf2f07e9ef2d705e622b9093b20c468"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/quarry/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One, two and three carts with blue rims, and a hill of 3.2, 3.9 and 5.0 m: told apart at once, small too"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Níveis lado a lado"
@@ -1485,6 +1515,54 @@
         }
       ],
       "title": "Nível 3: no jogo"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:38:24.793Z",
+          "author": "claude",
+          "note": "Hill of 3.9 m, two ladders, two carts, two signs, six kegs; rock, wood, cart, sign and boulders are those of VA02",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3037359,
+              "sha256": "c1657695cfd406bd1b7423c8e2f2620e60c86595905407c115b633274506650b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3906850,
+              "sha256": "f4851f93fb62b361136c1211ae237de5f208fbd087e9e28c8c8951a18dbe4781"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/quarry/build_level.py",
+            "references": [
+              "concept/character v001 and its solid, character.py",
+              "WBC2 Quarry level 2, portrait and game picture, enlarged",
+              "Dwarf Infantry clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. The skirt of rubble shows less than at level 1, thinned round kegs, signs and ladder."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: Duas Carroças"
     }
   },
   "steps": {
