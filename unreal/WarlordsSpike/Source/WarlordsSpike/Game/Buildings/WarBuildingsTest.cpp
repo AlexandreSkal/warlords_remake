@@ -869,6 +869,23 @@ bool FWarBannersTest::RunTest(const FString&)
 	TestTrue(TEXT("the bands of its chimneys show its side"), Chimneys->GetBanners().Equals(Test.Match->Side(2)->Colour));
 	TestTrue(TEXT("so no flags beside it"), Parts(*Workshop) == 1);
 	TestEqual(TEXT("and the work moves it"), Chimneys->Progress, Workshop->Built);
+	UWarBuilding* Eyrie = Test.Building(TEXT("eyrie"), 15000.f, 0.f, 2, false);
+	const ARTSBuilding* Nest = Eyrie ? Cast<ARTSBuilding>(Eyrie->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Eyrie has its model"), Nest))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the stripes of its stones show its side"), Nest->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("no flags beside them"), Parts(*Eyrie) == 1);
+	TestEqual(TEXT("and it grows with the work"), Nest->Progress, Eyrie->Built);
+	Eyrie->Built = 1.f;
+	for (int32 Level = 1; Level <= 3; ++Level)
+	{
+		Eyrie->Level = Level;
+		Eyrie->Show();
+		TestEqual(FString::Printf(TEXT("the Eyrie of level %d has its own look"), Level), GetNameSafe(Nest->Finished), Level == 1 ? FString(TEXT("SM_Eyrie")) : FString::Printf(TEXT("SM_Eyrie%d"), Level));
+		TestEqual(FString::Printf(TEXT("and its own rubble, level %d"), Level), GetNameSafe(Nest->Rubble), Level == 1 ? FString(TEXT("SM_EyrieRubble")) : FString::Printf(TEXT("SM_Eyrie%dRubble"), Level));
+	}
 	return true;
 }
 

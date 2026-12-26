@@ -1,7 +1,7 @@
 ---
 id: T456
 title: Dwarf Eyrie goes up, and is raised to levels 2 and 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T456-eyrie-going-up
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: watch the three construction films of the Eyrie in the Hub (VA01 of each) and approve or leave a note
+waiting_on: none
 ---
 
 ## Goal
@@ -30,7 +29,7 @@ the finished level below, with scaffolding and the crane only where it changes; 
 - [x] Level 2: the same with `verify_going_up.py 2`.
 - [x] Level 3: the same with `verify_going_up.py 3`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `animation`.
+- [x] Owner accepts them (2026-12-26, in the Hub).
 
 ## Implementer report
 

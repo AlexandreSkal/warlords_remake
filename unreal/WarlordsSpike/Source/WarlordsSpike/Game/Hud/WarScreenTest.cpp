@@ -101,6 +101,18 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -10000.f : -12000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for like the others"), Test.Last(TEXT("place"), TEXT("workshop")));
 	}
+	for (UWarBody* Body : Test.Match->Bodies())
+	{
+		if (UWarBuilding* Base = Cast<UWarBuilding>(Body)) { Base->Level = 3; } // the Eyrie needs it
+	}
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::E) : Screen.Pick(TEXT("eyrie"));
+		TestTrue(TEXT("an Eyrie is in hand"), Screen.Placing().Type == TEXT("eyrie"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -14000.f : -16000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for at its price"), Test.Last(TEXT("place"), TEXT("eyrie")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));
@@ -248,9 +260,13 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	return true;
 }
 
-WAR_TEST(FWarScreenUpgradeTest, "Hud.Screen.Upgrade")
-bool FWarScreenUpgradeTest::RunTest(const FString&)
+namespace
 {
+/** From level to level by the key and by the button. Mesh: the name of the look of a level. */
+bool RaiseThrough(FAutomationTestBase& Of, FName Type, int32 Top, TFunctionRef<FString(int32)> Mesh)
+{
+	const auto TestTrue = [&Of](const FString& What, bool bIs) { return Of.TestTrue(What, bIs); };
+	const auto TestEqual = [&Of](const FString& What, const auto& Is, const auto& Want, auto... Near) { return Of.TestEqual(What, Is, Want, Near...); };
 	for (const bool bKeys : {true, false})
 	{
 		FWarHudWorld Test; // here the orders are carried out
@@ -259,9 +275,16 @@ bool FWarScreenUpgradeTest::RunTest(const FString&)
 		FActorSpawnParameters How;
 		How.Owner = Player;
 		AWarScreen& Screen = *Test.World->SpawnActor<AWarScreen>(How);
-		UWarBuilding* Citadel = Test.World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("citadel"), 1, FVector::ZeroVector, 0, true);
-		const ARTSBuilding* Model = Citadel ? Cast<ARTSBuilding>(Citadel->GetOwner()) : nullptr;
-		if (!TestNotNull(TEXT("the Citadel has its model"), Model))
+		UWarBuildings* Town = Test.World->GetSubsystem<UWarBuildings>();
+		if (Type != TEXT("citadel"))
+		{
+			UWarBuilding* Base = Town->SpawnBuilding(TEXT("citadel"), 1, FVector(9000.f, 0.f, 0.f), 0, true);
+			if (!TestTrue(TEXT("a Citadel to raise it from"), Base != nullptr)) { return false; }
+			Base->Level = 5; // its higher levels need it
+		}
+		UWarBuilding* House = Town->SpawnBuilding(Type, 1, FVector::ZeroVector, 0, true);
+		const ARTSBuilding* Model = House ? Cast<ARTSBuilding>(House->GetOwner()) : nullptr;
+		if (!TestTrue(TEXT("it has its model"), Model != nullptr))
 		{
 			return false;
 		}
@@ -269,49 +292,62 @@ bool FWarScreenUpgradeTest::RunTest(const FString&)
 		const auto Seen = [&] { return GetNameSafe(Body->GetStaticMesh()); };
 		const auto Share = [&] { return Body->GetCustomPrimitiveData().Data[0]; };
 		const auto Ask = [&] { Screen.Refresh(); bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Press(TEXT("upgrade")); };
-		Player->Select({Citadel});
-		for (int32 Level = 2; Level <= 5; ++Level)
+		Player->Select({House});
+		for (int32 Level = 2; Level <= Top; ++Level)
 		{
-			const FString Below = Level == 2 ? FString(TEXT("SM_CitadelWbc2")) : FString::Printf(TEXT("SM_Citadel%dWbc2"), Level - 1);
-			const FString Own = FString::Printf(TEXT("SM_Citadel%dWbc2"), Level);
+			const FString Below = Mesh(Level - 1);
+			const FString Own = Mesh(Level);
 			const FString Says = FString::Printf(TEXT(" (%s to level %d)"), bKeys ? TEXT("key") : TEXT("button"), Level);
 			const FWarCost Full{5000, 5000, 5000, 5000};
 			Test.Match->Side(1)->Stock = Full;
 			Ask();
-			if (!TestTrue(TEXT("it is in work") + Says, Citadel->Queue.Num() == 1 && Citadel->Queue[0].What == TEXT("citadel")))
+			if (!TestTrue(TEXT("it is in work") + Says, House->Queue.Num() == 1 && House->Queue[0].What == Type))
 			{
 				return false;
 			}
 			for (const float Part : {0.1f, 0.4f, 0.7f})
 			{
-				Citadel->Queue[0].Done = Citadel->Queue[0].Seconds * Part;
+				House->Queue[0].Done = House->Queue[0].Seconds * Part;
 				Test.Run(0.2f);
-				const FWarWork& Now = Citadel->Queue[0];
+				const FWarWork& Now = House->Queue[0];
 				TestEqual(TEXT("the work is seen") + Says, Seen(), Own + TEXT("Raise"));
 				TestEqual(TEXT("as far as it is") + Says, Share(), Now.Done / Now.Seconds, 0.002f);
 			}
 			const float High = Share();
 			bKeys ? (void)Screen.PressKey(EKeys::Delete) : Screen.CancelQueued(0);
-			TestTrue(TEXT("cancelled and paid back") + Says, Citadel->Queue.IsEmpty() && Test.Match->Side(1)->Stock == Full);
+			TestTrue(TEXT("cancelled and paid back") + Says, House->Queue.IsEmpty() && Test.Match->Side(1)->Stock == Full);
 			Test.Run(3.f);
 			TestTrue(TEXT("it goes back piece by piece") + Says, Seen() == Own + TEXT("Raise") && Share() < High - 0.04f && Share() > 0.f);
 			Ask();
 			const float Back = Share();
 			Test.Run(1.f);
-			TestTrue(TEXT("asked for again it still goes down to meet the new work") + Says, Citadel->Queue.Num() == 1 && Share() < Back && Share() > 0.f);
+			TestTrue(TEXT("asked for again it still goes down to meet the new work") + Says, House->Queue.Num() == 1 && Share() < Back && Share() > 0.f);
 			bKeys ? (void)Screen.PressKey(EKeys::Delete) : Screen.CancelQueued(0);
-			TestTrue(TEXT("until the level below stands there") + Says, Test.Until([&] { return Model->Raised <= 0.f; }, 60.f) > 0.f && Seen() == Below && Citadel->Level == Level - 1);
+			TestTrue(TEXT("until the level below stands there") + Says, Test.Until([&] { return Model->Raised <= 0.f; }, 60.f) > 0.f && Seen() == Below && House->Level == Level - 1);
 
 			Ask();
 			Test.Run(1.f);
-			Citadel->Queue[0].Done = Citadel->Queue[0].Seconds - 0.5f;
+			House->Queue[0].Done = House->Queue[0].Seconds - 0.5f;
 			Test.Run(1.f);
-			TestTrue(TEXT("the new level stands at the end") + Says, Citadel->Level == Level && Seen() == Own && Model->Raised == 0.f && Share() == 1.f);
+			TestTrue(TEXT("the new level stands at the end") + Says, House->Level == Level && Seen() == Own && Model->Raised == 0.f && Share() == 1.f);
 		}
 		Ask();
-		TestTrue(TEXT("nothing above level 5"), Citadel->Queue.IsEmpty());
+		TestTrue(TEXT("nothing above the last level"), House->Queue.IsEmpty());
 	}
 	return true;
+}
+}
+
+WAR_TEST(FWarScreenUpgradeTest, "Hud.Screen.Upgrade")
+bool FWarScreenUpgradeTest::RunTest(const FString&)
+{
+	return RaiseThrough(*this, TEXT("citadel"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_CitadelWbc2")) : FString::Printf(TEXT("SM_Citadel%dWbc2"), Level); });
+}
+
+WAR_TEST(FWarScreenEyrieTest, "Hud.Screen.EyrieUpgrade")
+bool FWarScreenEyrieTest::RunTest(const FString&)
+{
+	return RaiseThrough(*this, TEXT("eyrie"), 3, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_Eyrie")) : FString::Printf(TEXT("SM_Eyrie%d"), Level); });
 }
 
 WAR_TEST(FWarScreenTradeTest, "Hud.Screen.Trade")

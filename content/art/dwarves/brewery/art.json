@@ -145,6 +145,53 @@
         }
       ],
       "title": "Moderna: Casa da Caldeira"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:59:45.856Z",
+          "author": "claude",
+          "note": "VA01 as a solid in real materials: clay beehive, golden shingles in two steps, twelve-beam timber ring, tower with turret and iron ball, blue stone arch, two iron barrels, rail, at the size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4375511,
+              "sha256": "98dd5ec1d86e29cad2998f043b8d51b2455290a043513b059509b6995abfeb92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4024442,
+              "sha256": "6909531288f48a6753c4bc3a537c85d5af19282ff0c5a20c908b77ba602597f2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/brewery/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Brewery sprite (BPBR), enlarged",
+              "scale guide, art/concepts/dwarves/brewery/scale",
+              "clay, shingles, iron, paint and light of the Trading Post and the Workshop, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 22 parts of wbc2-details.md and every detail of VA01 are there: 6 spokes, 6 hall windows, 2 barrels, 6 posts in 3 pairs. Changed: the ring is twelve straight beams as in WBC2, the tower roof bulges a little more, soft layers in the clay as in the rest of the base. From behind only the edge of the blue arch shows the team. Barrels and rail pass the cells in front by up to 1.4 m, as in the options. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
@@ -152,6 +199,11 @@
       "done": "2026-12-26T21:45:46.969Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T22:00:59.158Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

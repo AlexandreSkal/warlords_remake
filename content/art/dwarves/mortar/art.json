@@ -145,6 +145,53 @@
         }
       ],
       "title": "Moderna: Cano Inclinado e Bombas"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:56:41.955Z",
+          "author": "claude",
+          "note": "VA01 as a solid in real materials: smooth iron egg, brass over blue zigzags, twelve spikes, light timber beams, glowing grate and ribbed hoses, at the size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2007910,
+              "sha256": "701d8fc23a86f77d19e44e4b3b797556b4a7cb3e86c30e6f19b37264cdbc2a2a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3952242,
+              "sha256": "d831b4ba8610dc28e2c11cc440b5ae3b16cda25e090fb2b85362d7a0e534881a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/mortar/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 Mortar sprite (BWMO), enlarged",
+              "scale guide, art/concepts/dwarves/mortar/scale",
+              "iron, wood, paint and light of the Workshop and the Foundry, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md and every detail of VA01 are there, on the outline of the scale guide. Changed: wood less yellow, finer ribs on the hoses, copper ring on each collar, deeper notch in the beams as in WBC2. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
@@ -152,6 +199,11 @@
       "done": "2026-12-26T21:46:08.872Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T21:59:39.490Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
