@@ -67,3 +67,5 @@ door and no window; the knockers 11; the knob of 19.
 | 19 | keep | adapt: riveted seam, more rust | adapt: riveted steam kettle with a short pipe into the tower |
 | 21 | keep | adapt: dark oak in heavy iron hoops, a little larger | adapt: large hooped oak casks with taps, on a low rack |
 | 22 | keep | adapt: thicker forged posts | adapt: the pairs carry barrel hoops |
+
+The final concept (T468) is the solid `character/character.py`, rendered by `character/render_character.sh`.
