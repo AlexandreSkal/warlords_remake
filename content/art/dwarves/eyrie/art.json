@@ -1215,6 +1215,73 @@
         }
       ],
       "title": "Nível 3 para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:27:51.948Z",
+          "author": "claude",
+          "note": "Do chão vazio ao ninho pronto em 52 s, pela câmera do jogo: a rocha sobe camada por camada com as lajes do guindaste, os andaimes, o ninho enrolado em volta da palha e os ovos em duas bandejas. As etapas aprovadas estão em 30% e 56%. O segundo filme para, volta e continua. GLB e JSON são os do jogo.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 15938202,
+              "sha256": "b70a9a5d769c222e0ce4a1dcf1a7b5dcfa45bec310bd3c8e60be82b15711ac23"
+            },
+            {
+              "name": "construction-stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3789038,
+              "sha256": "5db3063e7cca2a118270c7d391fe7b1cd263970ad3eea8f49fa1f0d316eb950f"
+            },
+            {
+              "name": "construction-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2130560,
+              "sha256": "5ae74ab7eb4cf908468ba947c781f51d3828a42b74e06a741b4a2e2e2d73918c"
+            },
+            {
+              "name": "eyrie-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30076244,
+              "sha256": "fd16344c88322c7ea06d859fb4463d3223441af51573c8b220910305067667d8"
+            },
+            {
+              "name": "eyrie-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 43561,
+              "sha256": "2908312618d88d58e8c2f3737257067aad58d32961b3746b6b1d5f8d14c8f8e8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/eyrie/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages and the finished building stand in their places, no jumps, no holes, same picture both ways"
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

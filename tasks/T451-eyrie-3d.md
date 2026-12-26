@@ -1,7 +1,7 @@
 ---
 id: T451
 title: Dwarf Eyrie in 3D, levels 1 to 3, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T451-eyrie-3d
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept or comment on the 3D models of the Eyrie (levels 1 to 3) in the Hub
+waiting_on: none
 ---
 
 ## Goal
@@ -31,7 +30,7 @@ Style Original (WBC2).
 - [x] `art/models/dwarves/eyrie/verify.py` passes for the three levels: limits, one picture set a level, shared rock, stones and nest line up.
 - [x] Stages look like the approved concepts.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepted them in the Hub (2026-12-26) and started the next step, T456.
 
 ## Implementer report
 

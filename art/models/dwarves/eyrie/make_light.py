@@ -230,10 +230,12 @@ if "places" in args:
     out = {}
     for stage, (placed, *_) in final.items():
         out[stage] = []
-        for p, co in placed:
+        for n, (p, co) in enumerate(placed):
+            if not p.faces:
+                continue
             o = mesh_of("piece", co, pieces.corners(p))
             smooth(o.data)
-            out[stage].append({"chart": p.chart, "mat": p.mat, "group": p.group, "part": p.part, "co": np.array([tuple(v) for v in co]), "faces": pieces.corners(p), "uv": flat_pack(where(p)),
+            out[stage].append({"chart": p.chart, "seen": np.array([(n, i) in final[stage][1] for i in range(len(p.faces))]), "mat": p.mat, "group": p.group, "part": p.part, "co": np.array([tuple(v) for v in co]), "faces": pieces.corners(p), "uv": flat_pack(where(p)),
                                "no": np.array([n.vector[:] for n in o.data.corner_normals]), "spot": None if p.chart not in sheets else np.c_[np.array(p.flat), np.ones(len(p.flat))] @ sheets[p.chart]})
             bpy.data.meshes.remove(o.data)
     (OUT / f"places-{LEVEL}.pickle").write_bytes(pickle.dumps({"stages": out, "sheets": sheets}))
