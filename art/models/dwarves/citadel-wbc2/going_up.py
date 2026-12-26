@@ -273,10 +273,13 @@ def stock(w, S):
             w.piece(p, t, e, (0, 0, .3), dur=.008)
 
 
+def crane():
+    return r.Crane(FIRST, CYCLE, 5, (1.2, 3.07, 5.6, 9.52, 6.0), (2.6, 3.7, 6.3, 10.0, 6.8))
+
+
 def everything(folder):
     data = pickle.load(open(Path(folder) / "places-1.pickle", "rb"))
-    crane = r.Crane(FIRST, CYCLE, 5, (1.2, 3.07, 5.6, 9.52, 6.0), (2.6, 3.7, 6.3, 10.0, 6.8))
-    w = r.Works(crane)
+    w = r.Works(crane())
     part = clay(w, data)
     parts(w, data["stages"], part)
     props(w, data["stages"])

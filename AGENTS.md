@@ -77,7 +77,7 @@ what it had and where to read it (`git show godot-final:game/README.md`).
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
-- `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369).
+- `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369). `gameStyle` there is the one the match shows (T419).
 - `content/art/building-standard.json`: the eight art steps of buildings (T173); see "Buildings" in `art/pipeline/README.md`.
 - `reverse-engineering/`: study of the reference game Warlords Battlecry 2
   (WBC2). `README.md` (toolchain, rebuild commands), `notes/` (findings),

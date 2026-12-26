@@ -28,8 +28,15 @@ namespace WarBuildingLook
 {
 	/** /Game/Warlords/<Name>/BP_<Name>, as import_building.py and import_mine.py make it, or null. */
 	WARLORDSSPIKE_API UClass* ModelOf(const FString& Name);
-	/** The model named as the building in content/balance/, without spaces, or AWarPlainBuilding. */
-	WARLORDSSPIKE_API UClass* ClassOf(FName Type);
+	/** The style the bases of a race wear in the game: `gameStyle` in content/art/<race>/style.json (T419), or none. */
+	WARLORDSSPIKE_API FName StyleOf(FName Race);
+	/**
+	 * The model named as the building in content/balance/, without spaces, or AWarPlainBuilding. A level and a style may
+	 * have their own: BP_Citadel3Wbc2, else a lower level of that style, else the same without the style, as BP_Citadel.
+	 */
+	WARLORDSSPIKE_API UClass* ClassOf(FName Type, int32 Level, FName Style);
+	/** In the style of its race. */
+	WARLORDSSPIKE_API UClass* ClassOf(FName Type, int32 Level = 1);
 	/** A plain shape on an actor: only the mouse finds it. Its origin is the middle of its foot. */
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
 	/** Invisible walls over the solid cells; units and their paths go round them. */
