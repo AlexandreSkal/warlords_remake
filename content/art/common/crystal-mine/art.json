@@ -1438,6 +1438,64 @@
         }
       ],
       "title": "Nível 3: volta da mina"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:53:27.321Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 3: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4045220,
+              "sha256": "521c01a7dc29fa752d0d2e24797b4a291b99e4095ec3b81ab87f68734ad1f57b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4327210,
+              "sha256": "f3fb29711e5bc511528fa8a2605c54914e5d4bb9afce1053017905fc83817428"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10921303,
+              "sha256": "dca5e6c4151d9e98497583421a68e888a46990d8ff801a37e99673922e33c5cc"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3175492,
+              "sha256": "7297915baeac6d70469fc9fb02979cca229529565e55b43404906798f43fb19a"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on the three carts and the signs of the stone, ruin and return. The crystals of the three colours turn grey when the mine is dry"
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "animation/level-3-construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3: no jogo"
     }
   },
   "steps": {
