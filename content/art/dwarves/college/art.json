@@ -145,6 +145,53 @@
         }
       ],
       "title": "Moderna: Cúpula das Estrelas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:19:19.350Z",
+          "author": "claude",
+          "note": "Option A as a solid in the materials of the base: fine clay layers with rain streaks, level crack in the shaft and long scratches under the collar, solid slabs at the foot",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2894656,
+              "sha256": "e09d007a0d6b766335083382bb0021847601b11e077477adc76629d968cac989"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3907830,
+              "sha256": "d6c8a7f94d6a3220c3fca5cd62dd043628938f4f7f0cb5b5f9f15ef8634ee54f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/college/character/character.py)",
+            "references": [
+              "concept/option-a v001",
+              "WBC2 College sprite (BPCL), enlarged",
+              "scale guide, art/concepts/dwarves/college/scale",
+              "clay, iron, wood, paint and light of the Brewery and the Trading Post, concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md and every detail of VA01 are there: 5 domes with the guessed one behind, 6 stars, 3 shaft windows in front, 1 window on each turret, 7 slabs, 4 posts in 2 pairs. Back in from WBC2: the level crack and the scratches that VA01 had lost, and broader ribs. The game picture has the outline of the scale guide, 14.2 m high. From behind only the edge of the blue arch shows the team. The back is a guess: WBC2 shows one side only. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
