@@ -1,7 +1,7 @@
 ---
 id: T447
 title: Gold Mine, level 2, in the Unreal game with its return
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T447-gold-mine-level-2-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Approve model/level-2-assembled (VC01) of the Gold Mine in the Hub, or ask for changes.
 ---
 
 ## Goal
@@ -31,12 +31,23 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 
 ## Acceptance checks
 
-- [ ] `Economy.Model` failed for level 2 before the import and passes after it.
-- [ ] Units walk round it; converted, razed and back in a match.
+- [x] `Economy.Model` failed for level 2 before the import and passes after it.
+- [x] Units walk round it; converted, razed and back in a match.
 - [ ] Imported and tested in the primary checkout.
-- [ ] In the Hub as review.
+- [x] In the Hub as review.
 
 ## Implementer report
+
+- `BP_GoldMine2`: 14,172 / 7,085 / 2,551 triangles by distance (limit 15,000), 2 materials, 7 simple shapes; 9.4 x 11.4 x
+  10.6 m on a plot of 12 m in the export, 0.625 of that in a match (T420).
+- The match already chose a look by level through the name (`AWarMineSite::Model`, T381; mines are not drawn by
+  `WarBuildingLook::ClassOf`), so no game code changed. The assets of levels 1 and 3 were not touched.
+- `export_mine.py` took `coming_back_level.py`, the return of level 3, for every level; now a level with a file of its own has that one.
+- Table of places against `coming_back_level_2.py`, 51 moments: nothing shows early or late; over the ground a corner is at
+  most 19 cm off, in flight. Under the ground some drift more, where nobody sees it.
+- In a match three Dwarves sent through it arrive, 4.2 m from its middle at the nearest (its plot reaches 3.75 m).
+- `L_Match` has gold mines of level 2: they wear it. The pictures show one put there with `warlords.Mine`.
+- A dry one looks like a full one, as at levels 1 and 3. No dust when it falls.
 
 ## Review
 
