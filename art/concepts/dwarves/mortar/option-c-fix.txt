@@ -1,0 +1,2 @@
+first.png is right: copy it unchanged as sheet.png. Only the game picture changes.
+Dwarves in in-game.png: they are far too small now; make them larger as said below, dwarf soldiers with axe, rectangular shield and blue shoulder cloth.

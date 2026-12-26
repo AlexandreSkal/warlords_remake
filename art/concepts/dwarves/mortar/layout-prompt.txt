@@ -1,0 +1,8 @@
+Use your image generation tool. Make exactly one landscape image, 16:9, and save it in the current folder as in-game.png (copy the full size original from where the tool stores it). Do nothing else but look at the result and, if a size or a count is wrong, make it once more.
+
+layout.png is a rough collage of the picture I want: a huge siege mortar of the dwarves and eight dwarf soldiers seen by the camera of a strategy game. Its composition is FINAL: camera, framing, place and SIZE of the machine, place and SIZE of each of the eight dwarves. The machine is three times as high on the screen as a dwarf. Do not zoom, do not make the machine smaller or the dwarves larger.
+Paint it as a finished, realistic picture:
+- the machine exactly as in the middle view of sheet.png: every part, colour and wear; it stands on the ground with a soft shadow.
+- each dwarf of the collage (stiff, arms spread, axe on the ground) becomes a living Dwarf Infantry of infantry.png, same place and same height, walking or standing guard: iron cap, long beard, blue shoulder cloth, axe in the hand, rectangular shield. Exactly eight.
+- the ground becomes wide open grass, trodden mud around the machine and a muddy path, overcast daylight, as in infantry.png.
+No other building, no loose props, no smoke, no flames, no interface, no text.
