@@ -1574,6 +1574,295 @@
         }
       ],
       "title": "Nível 2: Dois Cristais"
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:34:09.918Z",
+          "author": "claude",
+          "note": "Four sides of the solid of the approved concept, pixels per metre and ground line of views/body, on a larger picture (2276 px). Guess: the back, which WBC2 never shows",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1117600,
+              "sha256": "80e5d6ec332be99558096b0f80fb3c53db7dac31f898a184c94f5ce8feb3159c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1157084,
+              "sha256": "b6f81f3844a2629ef9ff7dc982e7a3ff3cf94c8a9359a8d4ab427ed8163f9bc6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1108350,
+              "sha256": "f8602a975cb696abc9c612e7e23351ceedbea7f86199eeebb92126224df8d0e1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1160136,
+              "sha256": "ec38e7de3e00da10d226c94cc56adfcb846eb0e207304174a4c904afbf3791d3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh 2",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2, level-3-stage-1, level-3-stage-2 v001",
+              "WBC2 razed level 2 (BRC1d)",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta"
+    },
+    "concept/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:34:26.812Z",
+          "author": "claude",
+          "note": "The razed mine, as in WBC2 (BRC1d): the stone broke at the neck and lies over the violet crystals and their crushed cart; the orange cart lies on its side, its load spilled; all crystals broken; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1780976,
+              "sha256": "dc01a6ada40cae320c2a4af98508bdefbd25e53ed3bd5ce7a83b5ed3214be8f9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3716639,
+              "sha256": "a259a6598c0415facb1f7fc410f792ab53c6ebcba30eb4911937ae0b63e1e36b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh 2",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2, level-3-stage-1, level-3-stage-2 v001",
+              "WBC2 razed level 2 (BRC1d)",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, rubble and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "concept/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:34:27.293Z",
+          "author": "claude",
+          "note": "The lower third of the stone stands again, the piece with the first sign and the tip wait at the left; both groups of crystals half grown, violet cart on three wheels, orange one almost empty; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2030259,
+              "sha256": "baa69cbf167b3b7eb68c77ce6e1a75f0c91bedb6042e2142ab880e60ee07a40d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3695955,
+              "sha256": "146f7227e91477ba7918f474706427014c7562bb1ddfe9878871e056f9957268"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh 2",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2, level-3-stage-1, level-3-stage-2 v001",
+              "WBC2 razed level 2 (BRC1d)",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, foot, rubble and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "views/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:34:27.647Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 617581,
+              "sha256": "908b3438910973862e9eb3537d20fe2b18350268e42b7245298a3b01d5589bfb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 900642,
+              "sha256": "ada098b00e386b87ab4677412999dcd180cf3147ee8ba42619d78740e5295c66"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 618272,
+              "sha256": "8c754f4547c19d85bc04cdd1d7bbf8d7253858a49123d916d0f972c396947647"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 909941,
+              "sha256": "ae6c8d438a3f04d5e00a8c37e772f20f7ee6b5871514cac2a60962d7bcad76b8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh 2",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2, level-3-stage-1, level-3-stage-2 v001",
+              "WBC2 razed level 2 (BRC1d)",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "views/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:34:28.275Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1000143,
+              "sha256": "90d3739178a52ffc1d9b2cd7ba5399c0fccef72061e2849eea81d8409180f293"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 925915,
+              "sha256": "ca77bacd702d4553166eaf4f150773ee5b0fdba283492c368fe481266080e7ff"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1001036,
+              "sha256": "781acbdc9bb9193f247dc9308ce8da50ebeaaf056988d5b84314b776b4f6a35d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 922810,
+              "sha256": "62b2f3b1f3a0d37b0e461e0e9de1cf204de48c1339242888cacbd32dc5269ed0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/crystal-mine/stages_level.py and build_level.py, render_stages_level.sh 2",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2, level-3-stage-1, level-3-stage-2 v001",
+              "WBC2 razed level 2 (BRC1d)",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; foot and rubble on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
