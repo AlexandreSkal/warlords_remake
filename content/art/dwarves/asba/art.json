@@ -1152,6 +1152,125 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:37:25.205Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,983 triangles, every part where the light model has it (T426)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1818008,
+              "sha256": "f3a30cf04e514baf9c973beae1d9dfc2c50d4002271128cee82d16610bf12193"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1959812,
+              "sha256": "75fda67a102d73e36dc6148b743c2ca98f46ba2896683663c0445b71cdf5edcf"
+            },
+            {
+              "name": "asba-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12460460,
+              "sha256": "72608af24b4f1f0866a4647fa34d9bb7d8254d9bea93d7d8a9992ba612c4ca44"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The six wheels share one part of the texture, the two slings another"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:37:26.868Z",
+          "author": "claude",
+          "note": "Own skeleton of 18 bones, not the humanoid one: frame, six wheels, three pairs of posts, pole, two slings, log, head, rope ends. Rows: rest, rolling, drawn back, blow, wreck (T426)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5613236,
+              "sha256": "d42d97d4f66aa5e3f53bdde36ffd392e601f78c1dfb64ca8900dda7e89697748"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646815,
+              "sha256": "c9edae55071c483818bba0d84214cea8f5f63500016b87bcf310893d2d9b3dda"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 792839,
+              "sha256": "962e0c6b92e81c41453294c59531dbdba7e245274c4e7c9bf0e1bb4eda646c61"
+            },
+            {
+              "name": "asba.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12496988,
+              "sha256": "759f2aa99bef31b49e178b8c59a7331d118df1e53d108e09150d7eca6bc1d119"
+            },
+            {
+              "name": "SK_BatteringRam.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11280156,
+              "sha256": "085fbb9ac52a77b8fad4bc8cfc75c03c645c2dbf7346a99a73921a7df6479d4b"
+            },
+            {
+              "name": "asba.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11803229,
+              "sha256": "08687af6efc2e25015d19cfdc67f33435df59be4920a508c081c0f396cf996fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/rig: machine.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; the log swings 63 cm, level, and cuts nothing. The poses only test the bones, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

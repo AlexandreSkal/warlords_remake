@@ -1,0 +1,4 @@
+Edit first.png and save it as sheet.png; then edit second.png, with the new sheet.png as a further reference, and save it as in-game.png. CHANGE ONLY THIS, in every view:
+1. Between nest and rock, a low rough collar of pale cream clay, like the pale rims of the buildings in family.png, beds the nest on the neck of the crag. It shows as an uneven pale band 0.3 m high just under the straw, and at the front right the straw is thin and leaves a ragged patch of the clay bare on the under edge of the ring.
+2. At the foot of the crag, front right, one large round smooth boss of the same brown rock stands out of the lowest slab, 0.9 m across, as in original.png.
+3. Only in in-game.png: the whole building with its stones is 12 % smaller, so that it has exactly the size it has in guide-game.png; the dwarves keep their size.

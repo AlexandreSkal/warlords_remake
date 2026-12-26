@@ -11,7 +11,8 @@ the one in content/balance without spaces. Safe to run again.
 What a building has is in its building.json: `move` is the shader code of its
 work (without it, the rules of the Citadel, `SITE`), `side` how it takes the
 colour of its side (without it, `banner`), `smoke`, `lights`, and `flags`, false
-when it needs no stand-in flags to tell whose it is. Pictures `glow` and those
+when it needs no stand-in flags to tell whose it is. `site` is false for a higher
+level that only has its finished look, as Citadel3Wbc2 (T419). Pictures `glow` and those
 of the works (`T_<Name>Works_*`) are only for a building that has them.
 `--look` only remakes the materials, `--meshes` leaves the pictures as they are.
 A building over the limits of content/art/building-standard.json is refused."""
@@ -99,7 +100,8 @@ float3 O = B - A;
 return Move + float3(-O.y, -O.x, O.z) * {100 * SCALE:.4f};"""
 
 
-SITE = own_site() if "move" in INFO else citadel_site()
+HAS_SITE = INFO.get("site", True)
+SITE = "" if not HAS_SITE else own_site() if "move" in INFO else citadel_site()
 
 
 def dye():
@@ -249,6 +251,8 @@ def blueprint(finished, site, puffs):
 
 def materials(textures):
     house = surface(f"{ROOT}/M_{NAME}", textures, SWAY + "\nreturn Move;", False)
+    if not HAS_SITE:
+        return (house,)
     site = surface(f"{ROOT}/M_{NAME}Site", textures, SITE, True)
     if f"T_{NAME}Works_color" not in FILES:
         return house, site
@@ -273,8 +277,8 @@ def build():
     options.set_editor_property("reduction_settings", [matgraph.struct(unreal.StaticMeshReductionSettings, percent_triangles=p, screen_size=s)
                                                        for p, s in zip((1.0, .5, .18), SCREENS)])
     meshes.set_lods(finished, options)
-    site, puffs = read_mesh(f"SM_{NAME}Site", walls=True), None
-    made = [(finished, (house,)), (site, on_site)]
+    site, puffs = read_mesh(f"SM_{NAME}Site", walls=True) if HAS_SITE else None, None
+    made = [(finished, (house,))] + ([(site, on_site)] if site else [])
     if "smoke" in INFO:
         puffs = read_mesh(f"SM_{NAME}Smoke")
         made.append((puffs, (smoke(f"{SHARED}/M_ChimneySmoke"),)))
@@ -289,15 +293,16 @@ def build():
     if puffs:
         puffs.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 350))
         puffs.set_editor_property("negative_bounds_extension", unreal.Vector(150, 150, 50))
-    site.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 300))
+    if site:
+        site.set_editor_property("positive_bounds_extension", unreal.Vector(150, 150, 300))
     for mesh, _ in made:
         eal.save_loaded_asset(mesh, only_if_is_dirty=False)
     count = [finished.get_num_triangles(i) for i in range(finished.get_num_lods())]
     used = {str(s.get_editor_property("material_interface").get_name()) for s in finished.get_editor_property("static_materials")}
-    print(f"finished {count} triangles, materials {used}, site {site.get_num_triangles(0)}, size {finished.get_bounds().box_extent * 2}")
+    print(f"finished {count} triangles, materials {used}, site {site.get_num_triangles(0) if site else None}, size {finished.get_bounds().box_extent * 2}")
     if count[0] > LIMITS["triangles"] or len(count) < LIMITS["versions"] or len(used) > LIMITS["materials"]:
         raise RuntimeError(f"{NAME} stays out of the game: limits {LIMITS}")
-    shapes = [meshes.get_convex_collision_count(mesh) for mesh in (finished, site)]
+    shapes = [meshes.get_convex_collision_count(mesh) for mesh, _ in made if mesh != puffs]
     if min(shapes) < 4:
         raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
     blueprint(finished, site, puffs)
