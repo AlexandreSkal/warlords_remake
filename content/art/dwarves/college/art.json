@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "college",
+  "name": "College",
+  "kind": "building",
+  "unitId": "bpcl",
+  "style": "wbc2",
+  "slots": {}
+}
