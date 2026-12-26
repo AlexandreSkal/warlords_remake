@@ -1945,6 +1945,70 @@
         }
       ],
       "title": "Nível 2: modelo detalhado"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:10.286Z",
+          "author": "claude",
+          "note": "12,217 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rims of the two carts) is a material of its own; the embers in the chimney and the metal in both tubs glow. The flames in the battle picture are those of the concept, an effect of the game and no part of the model. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2822656,
+              "sha256": "3dad20331813392caa8a7a15e063db9506ed19def20ce8885d924aeba9618948"
+            },
+            {
+              "name": "level-2-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2190182,
+              "sha256": "de106c177ae15eab5f17f27168380a43565a70139fbc8419d1558bf2f36c39a5"
+            },
+            {
+              "name": "level-2-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1669317,
+              "sha256": "8c9495bad5c3d209825df495cae0c6bb15af6490a4b3ddbec4027dbd8f698465"
+            },
+            {
+              "name": "level-2-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2875777,
+              "sha256": "71b84f28d5fdb40b2ce57606285e6193da45f709389fb5c83e3dd9a4b8a007eb"
+            },
+            {
+              "name": "ore-mine-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13302240,
+              "sha256": "71cd1877ff4fcdc96a8f09a99e3bfd7a23297567ce6918a2b31e9b3c4d80b21d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo leve"
     }
   },
   "steps": {
