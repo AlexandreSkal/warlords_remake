@@ -21,8 +21,6 @@ __pycache__/
 /hub/test-results/
 /hub/playwright-report/
 
-/simulation/build/
-
 # Hub preview cache and paired devices (T174, T176)
 /hub/cache/
 /hub/state/

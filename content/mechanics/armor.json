@@ -58,5 +58,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Armor.txt. Simulation: armor_percent and armor_against in simulation/human_combat.hpp."
+  "notes": "Source: WBC2 manual appendix, Armor.txt. Simulation: armor_percent and armor_against in godot-final:simulation/human_combat.hpp."
 }

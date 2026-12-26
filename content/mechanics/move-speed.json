@@ -143,5 +143,5 @@
       ]
     }
   ],
-  "notes": "Owner, 2026-12-24 (T248, 34): walk as in WBC2. Program 0x52c340, table 0x6211b8; measured at Speed 10. With 2 m a cell Speed 3, 4, 8, 10 and 20 give 2.9, 3.3, 4.2, 4.7 and 6.9 m/s. Read by Unreal (WarPace); between two whole values the time is in proportion. simulation/ keeps its own rule."
+  "notes": "Owner, 2026-12-24 (T248, 34): walk as in WBC2. Program 0x52c340, table 0x6211b8; measured at Speed 10. With 2 m a cell Speed 3, 4, 8, 10 and 20 give 2.9, 3.3, 4.2, 4.7 and 6.9 m/s. Read by Unreal (WarPace); between two whole values the time is in proportion. godot-final:simulation/ keeps its own rule."
 }

@@ -118,5 +118,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Missile_Combat.txt (25 means 25 or more). Simulation: missile_odds in simulation/human_combat.hpp."
+  "notes": "Source: WBC2 manual appendix, Missile_Combat.txt (25 means 25 or more). Simulation: missile_odds in godot-final:simulation/human_combat.hpp."
 }

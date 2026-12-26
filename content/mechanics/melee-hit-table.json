@@ -308,5 +308,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Melee_Combat.txt. Simulation: simulation/human_combat.hpp melee_odds (same values)."
+  "notes": "Source: WBC2 manual appendix, Melee_Combat.txt. Simulation: godot-final:simulation/human_combat.hpp melee_odds (same values)."
 }

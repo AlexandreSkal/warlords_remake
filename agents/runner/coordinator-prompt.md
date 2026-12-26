@@ -21,7 +21,7 @@ Portuguese in your final message; files and commits are in English.
 3. Implement with the TDD skill: failing test first, then the code. Stay in
    the task's `scope`. Run `npm test`, `npm run test:e2e` and
    `npm run validate-content` in `hub/` when the task touches the Hub or
-   `content/`, and `make -C simulation test` when it touches `simulation/`
+   `content/`
    (Python tasks: `python -m unittest`
    in `reverse-engineering/scripts`). Append the report to the task file
    (changed files, failing then passing output), status `review`. Commit

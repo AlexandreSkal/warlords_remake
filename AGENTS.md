@@ -53,7 +53,7 @@ Every owner request becomes a task file in `tasks/` before work starts.
 ## Milestones
 The first prototype, in Godot 4 (T049-T122), was removed on 2026-12-25 (T144).
 Its last commit is the tag `godot-final`; `tasks/T144-retire-godot.md` lists
-what it had and where to read it (`git show godot-final:game/README.md`).
+what it had and where to read it (`git show godot-final:game/README.md`). Its C++ rules, `simulation/`, are only there too (T473).
 
 - Reverse-engineering workspace (Ghidra + REA) — done
 - AoE2 DE reference (T116): read-only extraction from the Steam install into
@@ -85,7 +85,6 @@ what it had and where to read it (`git show godot-final:game/README.md`).
   versioned), `extracted/` and `ghidra-projects/` (generated, gitignored).
 - `game-files/wbc2/`: copy of the game (gitignored; never edit the original
   in `~/Games/Heroic/Warlords Battlecry 2`).
-- `simulation/`: portable C++20 core of the first prototype. No game runs it since T144; kept as reference. Run `make -C simulation test`.
 - `content/ui/`: the only HUD, the Classic UI (T120): places and keys in `layout.json`,
   pictures in `art/`, drawn by `make_ui_art.py`. The Unreal game reads them.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
@@ -116,7 +115,7 @@ what it had and where to read it (`git show godot-final:game/README.md`).
   feedback), all files. `content/balance/units/`, `content/mechanics/` and
   `content/attributes/` are the balance source of truth: edited in the Hub
   (T099), validated by `node hub/server/schema/cli.js`, read by the
-  simulation (T101). Agents follow `content/AGENTS.md` when editing them.
+  Unreal game. Agents follow `content/AGENTS.md` when editing them.
 
 ## Tools
 

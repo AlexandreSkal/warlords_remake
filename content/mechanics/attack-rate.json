@@ -313,5 +313,5 @@
       ]
     }
   ],
-  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the minotaur's in art/models/minotaurs/minotaur, the peasant's in art/models/humans/peasant); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); simulation/ has its own rate."
+  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the minotaur's in art/models/minotaurs/minotaur, the peasant's in art/models/humans/peasant); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); godot-final:simulation/ has its own rate."
 }
