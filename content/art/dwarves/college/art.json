@@ -9,8 +9,8 @@
   "style": "wbc2",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -145,6 +145,13 @@
         }
       ],
       "title": "Moderna: Cúpula das Estrelas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-26T23:11:25.918Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
