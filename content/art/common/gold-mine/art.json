@@ -1558,6 +1558,68 @@
         }
       ],
       "title": "Nível 3: no jogo"
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:46:58.694Z",
+          "author": "claude",
+          "note": "Four sides of the finished level 2, 183 px per metre and the ground line of views/body. The back and the left side are never seen in WBC2: a guess",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2154256,
+              "sha256": "05de4c7e418d0595e9675717c40754569eca3dedf22b1d3ab9298ea407839149"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1678446,
+              "sha256": "ad4d8d31388655dcf49e63135004958d46a74d81516048967ffbebb827f02a50"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2161716,
+              "sha256": "88648da72cd848a8d8aa599025486073550225a88b48749707f0d62a01e4cdc5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1793747,
+              "sha256": "69e26059582d43cbee88222eadc0e9f8520e784a85baa962729a8a07cc5b220e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; feet and shaft on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: mina pronta"
     }
   },
   "steps": {

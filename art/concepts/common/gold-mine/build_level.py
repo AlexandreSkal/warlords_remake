@@ -1,10 +1,11 @@
-"""Levels 2 and 3 of the Gold Mine as a Blender solid (T375), level 3 with its two stages (T391).
+"""Levels 2 and 3 of the Gold Mine as a Blender solid (T375), with their two stages (T391, T423).
 
-    blender -b --factory-startup -P build_level.py -- <textures> <out_dir> <2|3|3-1|3-2> <pictures> [pixels] [samples] [dwarf glbs]
+    blender -b --factory-startup -P build_level.py -- <textures> <out_dir> <2|3|2-1|2-2|3-1|3-2> <pictures> [pixels] [samples] [dwarf glbs]
 
-3-1 is the ruin of level 3, 3-2 the half restored one: stages_level.py takes the finished mine apart.
+3-1 is the ruin of level 3, 3-2 the half restored one: stages_level.py takes the finished mine
+apart, that of level 2 with stages_level_2.py.
 pictures: a list of front, corner, rear (all at one scale), side-front, side-left,
-side-back, side-right (level 3: the four sides, one frame for the three stages) and game (the
+side-back, side-right (the four sides, one frame for the three stages of a level) and game (the
 scene, 28 m across as at level 1; 3:2, square at level 3). Sizes from scale/levels.py, parts
 from wbc2-details.md. Feet, winding gear with its platform, trough, heap and carts run the
 very code of build_mine.py with other places, so the levels cannot drift from the approved
@@ -17,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 args = sys.argv[sys.argv.index("--") + 1:]
 LEVEL, STAGE = (int(v) for v in (args[2] + "-3").split("-")[:2])
-assert STAGE == 3 or LEVEL == 3, "only level 3 has its stages"
+assert LEVEL in (2, 3) and STAGE in (1, 2, 3)
 sys.argv = [*sys.argv[:sys.argv.index("--") + 1], *args[:2], str(STAGE), args[3].replace("side-", "side_"), *args[4:]]
 SOURCE = (HERE / "build_mine.py").read_text()
 
@@ -36,12 +37,19 @@ run("import math", "HALF, FLOOR, DECK", [("Path(__file__).resolve().parent", "HE
 from solid import M  # noqa: E402
 HALF, FLOOR, RUIN, AX = 2.2, .50, False, -.12
 # lower decks: (top, half width); foot: middle of a corner post on the ground; chute: from, to.
+# Of the stages: splice, where the two timbers of a post meet, inside a deck; breaks, where the ruin broke
+# the lower one; slump: the heap in stages 1 and 2, its outer rim where it is; near: how far splinters fly;
+# frame: metres of a side view and its middle (183 px a metre and the ground line of views/body); share: metres of a sheet view.
 S = {
     2: dict(top=7.3, decks=[(3.7, 2.65)], foot=2.30, hole=1.25, bucket=4.55, chute=((-1.62, 7.86), (-4.95, 6.65)),
             heap=(-5.22, 4.7, 2.45), carts=[(-1.35, -4.55, -97), (1.05, -4.75, -72)], road=6.9, trodden=5.6,
+            splice=3.5, breaks={"fl": .72, "fr": .40, "br": .82, "bl": .28}, slump={1: (-5.02, 2.9, 2.65), 2: (-5.12, 3.75, 2.55)},
+            near=(-7.5, 3.9, -6.5, 4.4), frame=(13.3, (-1.8, -1.2, 4.8)), share=13.5,
             kegs=[(2.35, -3.35, 0), (2.98, -3.12, 1), (3.12, -1.45, 0), (3.25, -.75, 1), (3.12, 1.35, 1), (3.10, 2.02, 0)]),
     3: dict(top=10.1, decks=[(2.9, 3.0), (6.4, 2.6)], foot=2.60, hole=1.55, bucket=4.25, chute=((-2.05, 6.96), (-4.95, 6.12)),
             heap=(-5.18, 5.1, 2.7), carts=[(-2.45, -4.95, -108), (-.1, -5.15, -92), (2.2, -5.3, -72)], road=7.5, trodden=6.2,
+            splice=6.15, breaks={"fl": .30, "fr": .50, "br": .47, "bl": .80}, slump={1: (-4.97, 3.2, 2.9), 2: (-5.07, 4.1, 2.8)},
+            near=(-7.6, 4.3, -6.7, 5), frame=(15.4, (-1.8, -1.75, 5.85)), share=15,
             kegs=[(3.55, -3.55, 0), (3.9, -2.95, 1), (3.98, -.62, 1), (4.12, .06, 0), (3.6, 2.0, 1), (3.6, 2.68, 0)]),
 }[LEVEL]
 DECK = S["top"]
@@ -54,7 +62,7 @@ def at(x, y, z):
     return Vector((x * k, y * k, z))
 
 
-SPLICE, BREAK = 6.15, {"fl": .30, "fr": .50, "br": .47, "bl": .80}  # each post is two timbers, joined inside the middle deck
+SPLICE, BREAK = S["splice"], S["breaks"]
 
 
 def two_timbers(name, a, b):
@@ -155,7 +163,7 @@ low = S["bucket"]
 run('for name, y, face in (("gate-f"', "# ---------------------------------------------------------------- trough, heap", [("AXLE - 2.62", f"AXLE - {low + 1.34}"), ("RY, 1.28)", f"RY, {low})")])
 (ax, az), (ex, ez) = S["chute"]
 hx, high, wide = S["heap"]
-SLUMP = {1: (-4.97, 3.2, 2.9), 2: (-5.07, 4.1, 2.8), 3: S["heap"]}  # the outer rim stays where it is
+SLUMP = {**S["slump"], 3: S["heap"]}
 run('group("trough")', "# ---------------------------------------------------------------- cart, gold", [
     ("Vector((-1.62, 0, DECK + .56))", f"Vector(({ax}, 0, {az}))"), ("Vector((-3.52, 0, DECK + .02))", f"Vector(({ex}, 0, {ez}))"),
     ("HX, HY = -3.74, 0", f"HX, HY = {SLUMP[STAGE][0]}, 0"), ("1: (2.05, 2.02), 2: (2.62, 1.94)", f"1: {SLUMP[1][1:]}, 2: {SLUMP[2][1:]}"), ("1.05 * k * k", f"{ez - high + .33:.2f} * k * k"), ("range(330)", f"range({round(330 * (ez - high + .33))})"),
@@ -192,7 +200,7 @@ if LEVEL == 3:
     ladder("spare2", (4.02, -1.42, .02), (3.20, -1.72, 2.52), .29, .33, (2,))
 
 if STAGE < 3:
-    run("def scatter(", "if STAGE < 3:", [("-5.5 < x < 4.2 and abs(y) < 4.2", "-7.6 < x < 4.3 and -6.7 < y < 5"), ("its five cells", "its place")])
+    run("def scatter(", "if STAGE < 3:", [("-5.5 < x < 4.2 and abs(y) < 4.2", "{} < x < {} and {} < y < {}".format(*S["near"])), ("its five cells", "its place")])
     import stages_level
     stages_level.take_apart(STAGE, globals())
 
@@ -232,18 +240,17 @@ for view in VIEWS:
         scene.render.resolution_x, scene.render.resolution_y = PIXELS, PIXELS if LEVEL == 3 else round(PIXELS * 2 / 3)
         light(45, True)
     elif view.startswith("side-"):  # the 2048 px for 11.2 m of views/body, its 1.85 m under the ground line
-        assert LEVEL == 3, "frame of level 3"
-        cam.type, cam.ortho_scale = "ORTHO", 15.4
-        look((-1.8, -1.75, 5.85), view, 60)
+        cam.type, cam.ortho_scale = "ORTHO", S["frame"][0]
+        look(S["frame"][1], view, 60)
         scene.render.film_transparent = True
-        scene.render.resolution_x = scene.render.resolution_y = round(PIXELS * 15.4 / 11.2)
+        scene.render.resolution_x = scene.render.resolution_y = round(PIXELS * S["frame"][0] / 11.2)
         light(TURNS[view][1], False)
     else:
         middles, (w, h) = frame(("front", "corner", "rear") if view in ("front", "corner", "rear") else ("front", "left", "back", "right"))
         cam.type, cam.ortho_scale = "ORTHO", max(w, h)
         look(middles[view], view, 60)
         scene.render.film_transparent = True
-        k = PIXELS / (max(w, h) if STAGE == 3 else 15)  # the stages share one scale
+        k = PIXELS / (max(w, h) if STAGE == 3 else S["share"])  # the stages share one scale
         scene.render.resolution_x, scene.render.resolution_y = (round(k * v) for v in (w, h))
         light(TURNS[view][1], False)
     scene.render.filepath = f"{OUT}/{view}.png"
