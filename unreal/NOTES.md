@@ -471,6 +471,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   speed of its clips, because it has no feet; `capsule` (radius, half_height) is its body for
   clicks, room, blows and the selection ring. A group gives wide bodies more room. The nav mesh
   does not know them: a machine still takes every lane a man fits through.
+  `forward` in `capsule` (cm) moves the model to the middle of its circle when it is longer in front (the Battering Ram, T444).
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side

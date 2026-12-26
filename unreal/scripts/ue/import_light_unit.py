@@ -13,7 +13,8 @@ speed, as the match does (art/pipeline/tools/pace.py). `--look` after the file
 only remakes the material all units share.
 
 `capsule` in the unit's file (radius, half_height, cm) is for bodies that a man's
-capsule does not cover, such as machines; without it the unit keeps the sample's."""
+capsule does not cover, such as machines; without it the unit keeps the sample's.
+Its `forward` (cm) moves the model in it, for one that is longer in front than behind."""
 import json
 import os
 import sys
@@ -156,7 +157,7 @@ def blueprint(mesh):
         room.set_editor_property("capsule_radius", SPEC["capsule"]["radius"])
         room.set_editor_property("capsule_half_height", half)
         at = body.get_editor_property("relative_location")
-        body.set_editor_property("relative_location", unreal.Vector(at.x, at.y, -half))
+        body.set_editor_property("relative_location", unreal.Vector(SPEC["capsule"].get("forward", at.x), at.y, -half))
     # A unit's file has its name in the balance; its art may have another.
     speed = pace.of_unit(os.path.splitext(os.path.basename(path))[0])
     cdo.get_editor_property("character_movement").set_editor_property("max_walk_speed", speed)

@@ -1199,6 +1199,50 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T13:26:33.641Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: the Ram rolls to an enemy Armory and breaks it with two blows, beside a Crossbow, an Infantry, a Lord and a Berserker; at the end of the film an enemy Ram falls apart. Same model as v001, 4 versions by distance (T444)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4023743,
+              "sha256": "97d1e41252d7496f6a2eb78dbb1560a3501f505d10c8c30529bb1d36fa3caef3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3396579,
+              "sha256": "ef43d1a2b40058131d650c981c93ee87f845a6f014480a9b48cc9ec21afdeaaf"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2920947,
+              "sha256": "f987e3ecf66efd48a3e8ffe31a6555be38dbfba5c61472fc72b2473b79f224e9"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/battering-ram.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1612,6 +1656,11 @@
     "animation": {
       "done": "2026-12-26T12:05:33.439Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-26T13:26:33.839Z",
+      "by": "agent",
       "concept": "v001"
     }
   }

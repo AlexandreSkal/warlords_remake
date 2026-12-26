@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-26T03:43:44Z",
+  "audited": "2026-12-26T12:47:45Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -26,6 +26,33 @@
         {
           "clip": "Run",
           "speed": 298
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/BatteringRam/BP_BatteringRamUnit",
+      "name": "BP_BatteringRamUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 18,
+      "topBone": "root",
+      "triangles": 5983,
+      "vertices": 8901,
+      "farVertices": 585,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 286,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 142
+        },
+        {
+          "clip": "Run",
+          "speed": 285
         }
       ],
       "movingClips": []
