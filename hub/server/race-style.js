@@ -21,6 +21,7 @@ export function validateRaceStyle(style, race) {
     if (!valid) errors.push(list + ' must be a list of ' + fields.join(', '));
   }
   if (style.buildingStyles !== undefined && !validStyles(style.buildingStyles)) errors.push('buildingStyles must be a list of id, name, summary, each id once');
+  else if (style.buildingStyles && style.gameStyle !== undefined && !style.buildingStyles.some(entry => entry.id === style.gameStyle)) errors.push('gameStyle must be the id of one of the buildingStyles');
   return errors;
 }
 

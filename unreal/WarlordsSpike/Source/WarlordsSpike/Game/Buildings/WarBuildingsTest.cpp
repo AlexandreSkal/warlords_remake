@@ -7,6 +7,7 @@
 #include "Game/Tests/WarTestWorld.h"
 #include "GameFramework/Character.h"
 #include "RTSUnitMovement.h"
+#include "Engine/StaticMesh.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "RTSBuilding.h"
@@ -731,7 +732,7 @@ bool FWarBannersTest::RunTest(const FString&)
 		return false;
 	}
 	TestTrue(TEXT("its bands show its side"), Clay->GetBanners().Equals(Test.Match->Side(2)->Colour));
-	TestTrue(TEXT("so it needs no flags beside it"), Parts(*Tower) == 1 && Parts(*Citadel) > 1);
+	TestTrue(TEXT("so it needs no flags beside it"), Parts(*Tower) == 1);
 	TestEqual(TEXT("it goes up with the work"), Clay->Progress, Tower->Built);
 	UWarBuilding* Armory = Test.Building(TEXT("armory"), 6000.f, 0.f, 2, false);
 	const ARTSBuilding* Domed = Armory ? Cast<ARTSBuilding>(Armory->GetOwner()) : nullptr;
@@ -741,6 +742,41 @@ bool FWarBannersTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("its door frame shows its side"), Domed->GetBanners().Equals(Test.Match->Side(2)->Colour));
 	TestEqual(TEXT("it goes up with the work too"), Domed->Progress, Armory->Built);
+	return true;
+}
+
+WAR_TEST(FWarStyleTest, "Buildings.Style")
+bool FWarStyleTest::RunTest(const FString&)
+{
+	const auto Name = [](FName Type, int32 Level, const TCHAR* Style) { return WarBuildingLook::ClassOf(Type, Level, FName(Style))->GetName(); };
+	TestEqual(TEXT("the owner plays with the original base (2026-12-25)"), WarBuildingLook::StyleOf(TEXT("dwarves")), FName(TEXT("wbc2")));
+	TestTrue(TEXT("a race without styles has none"), WarBuildingLook::StyleOf(TEXT("daemons")).IsNone());
+	TestEqual(TEXT("the original Citadel"), Name(TEXT("citadel"), 1, TEXT("wbc2")), FString(TEXT("BP_CitadelWbc2_C")));
+	TestEqual(TEXT("of the third level"), Name(TEXT("citadel"), 3, TEXT("wbc2")), FString(TEXT("BP_Citadel3Wbc2_C")));
+	TestEqual(TEXT("that of Granite and Iron has no name of its own"), Name(TEXT("citadel"), 1, TEXT("granite-iron")), FString(TEXT("BP_Citadel_C")));
+	TestEqual(TEXT("and one look for all levels"), Name(TEXT("citadel"), 5, TEXT("granite-iron")), FString(TEXT("BP_Citadel_C")));
+	TestEqual(TEXT("a building with one style wears it in every base"), Name(TEXT("armory"), 1, TEXT("granite-iron")), Name(TEXT("armory"), 1, TEXT("wbc2")));
+
+	FTown Test;
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 0.f, 0.f, 1, false);
+	const ARTSBuilding* Model = Citadel ? Cast<ARTSBuilding>(Citadel->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("a match has its model"), Model))
+	{
+		return false;
+	}
+	const auto Mesh = [](const UStaticMesh* Of) { return Of ? Of->GetName() : FString(); };
+	TestTrue(TEXT("it goes up as the original"), Mesh(Model->Site) == TEXT("SM_CitadelWbc2Site") && Mesh(Model->Finished) == TEXT("SM_CitadelWbc2"));
+	Citadel->Built = 1.f;
+	Citadel->Show();
+	for (int32 Level = 2; Level <= 5; ++Level)
+	{
+		Citadel->Level = Level;
+		Citadel->Show();
+		TestEqual(FString::Printf(TEXT("level %d has its own look"), Level), Mesh(Model->Finished), FString::Printf(TEXT("SM_Citadel%dWbc2"), Level));
+	}
+	AActor* Ghost = WarBuildingLook::Ghost(*Citadel->GetOwner(), TEXT("citadel"), FLinearColor::Gray, 1.f);
+	const ARTSBuilding* Picture = Cast<ARTSBuilding>(Ghost);
+	TestTrue(TEXT("what is remembered of it is the look it had"), Picture && Picture->Finished == Model->Finished);
 	return true;
 }
 
