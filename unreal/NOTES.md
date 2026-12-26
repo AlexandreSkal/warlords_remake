@@ -477,7 +477,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   is stiff, so over a hump the middle wheels may be some centimetres in the ground. Only the look leans: capsule, ring and
   rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
-  films it (`film <name>`, `film off`); `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
+  films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).

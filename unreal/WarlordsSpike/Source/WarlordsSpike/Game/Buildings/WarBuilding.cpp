@@ -115,10 +115,6 @@ void UWarBuilding::Show()
 	{
 		bFell = true;
 		WarBuildingLook::Fall(*Actor, Plan());
-		if (Model)
-		{
-			Model->SetProgress(0.f); // its fires and smoke go out
-		}
 		return;
 	}
 	if (UWarSight::Freezes(*this))

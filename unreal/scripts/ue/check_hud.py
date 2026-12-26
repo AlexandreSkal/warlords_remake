@@ -822,6 +822,11 @@ def tick(_):
         first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarvenSmith" in c.get_class().get_name() and not c.get_name().startswith("Default__")), None))
         unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {float(x) - first.x / 100:.2f} {float(y) - first.y / 100:.2f}")
         return
+    if step.startswith("there "):  # "there X Y Z [right]": a click on what is seen at that place of the map, in metres
+        x, y, z, *button = step[6:].split()
+        pixel = player().project_world_location_to_screen(unreal.Vector(float(x) * 100, float(y) * 100, float(z) * 100))
+        unreal.SystemLibrary.execute_console_command(world(), f"War.Hud click {pixel.x:.0f} {pixel.y:.0f} {' '.join(button)}")
+        return
     if step.startswith("over "):  # "over X Y": the view goes to that place of the map
         x, y = (float(v) * 100 for v in step[5:].split())
         pawn = player().get_controlled_pawn()

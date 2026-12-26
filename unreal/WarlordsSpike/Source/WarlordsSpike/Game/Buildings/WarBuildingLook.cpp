@@ -271,6 +271,10 @@ void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)
 	{
 		Ruins->Begin(Actor, Plan);
 	}
+	if (ARTSBuilding* Model = Cast<ARTSBuilding>(&Actor))
+	{
+		Model->SetProgress(0.f); // its fires and smoke go out; before the rest, for another mesh brings its own walls along
+	}
 	Actor.ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
 	{
 		Each->SetCanEverAffectNavigation(false);

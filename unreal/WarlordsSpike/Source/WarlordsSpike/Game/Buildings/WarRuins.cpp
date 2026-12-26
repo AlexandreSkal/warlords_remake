@@ -30,9 +30,9 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 		}
 		UStaticMeshComponent* Copy = NewObject<UStaticMeshComponent>(this);
 		Copy->SetMobility(EComponentMobility::Movable);
-		Copy->SetStaticMesh(Each->GetStaticMesh());
 		Copy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		Copy->SetCanEverAffectNavigation(false);
+		Copy->SetCanEverAffectNavigation(false); // both before the mesh, or that puts the walls in the way of units for good
+		Copy->SetStaticMesh(Each->GetStaticMesh());
 		Copy->SetupAttachment(Standing);
 		Copy->SetRelativeTransform(Each->GetComponentTransform().GetRelativeTransform(Standing->GetComponentTransform()));
 		for (int32 Slot = 0; Slot < Each->GetNumMaterials(); ++Slot)
