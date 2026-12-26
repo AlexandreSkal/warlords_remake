@@ -2,4 +2,4 @@ Use your image generation tool to EDIT existing pictures of one building. first.
 
 @FIX@
 
-KEEP EVERYTHING ELSE exactly as it is: camera, layout of the views, roofs, shingles, timber ring, stone rim, wall, door, windows, tower, turret, iron ball, barrels, rail, dwarves, ground, light. No text, no new parts.
+KEEP EVERYTHING ELSE of the building exactly as it is: camera, layout of the views, roofs, shingles, timber ring, stone rim, wall, door, windows, tower, turret, iron ball, barrels, rail, dwarves, ground, light. No text, no new parts.
