@@ -2109,6 +2109,64 @@
         }
       ],
       "title": "Nível 2: volta da pedreira"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:41:38.678Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 2: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4360139,
+              "sha256": "357c3242933aac5426d8f5b9a09de3e2b3c62723fff1fbc857ccdc20f52fadb4"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4049812,
+              "sha256": "5ef39593cfbda645bccaa18f2cb29b703c6d31c704b898fa3e92332abd5f3132"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10841819,
+              "sha256": "7fbd699b1c390076c528fe06034aec1364baaf43cd9d17d5c7f14f3d3010bd00"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3234605,
+              "sha256": "b074d439bf6afb81bbaf97637e73ff903ee7ad73f70532651eff1dc94d37eaf3"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on both carts and both signs, ruin and return"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: no jogo"
     }
   },
   "steps": {

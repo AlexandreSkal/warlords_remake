@@ -6,6 +6,8 @@ wheels, stands empty half restored, and is filled out of the last rubble while t
 from coming_back import FOOT
 import coming_back_level as three
 
+one = three.one  # the return of level 1, for the export to Unreal
+
 
 class Return(three.Return):
     HIGH, SUNK = 3.9, 3.25
