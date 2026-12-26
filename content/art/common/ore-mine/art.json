@@ -902,6 +902,36 @@
             "concept/level-3@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T03:21:06.734Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5598302,
+              "sha256": "0472e12574d21c9f957b64921a8585b848eed818b323fb615fd688a8dd0aa269"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/ore-mine/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One low glow and one cart on the track; three fires, low hoods, two carts and an empty track; tall chimneys, three carts and a bench"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Níveis lado a lado"
@@ -1479,8 +1509,8 @@
       "title": "Nível 3: volta da mina"
     },
     "model/level-3-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1535,6 +1565,54 @@
         }
       ],
       "title": "Nível 3: no jogo"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:21:05.050Z",
+          "author": "claude",
+          "note": "Open chimney with fire, two low wide iron hoods over two crucibles, two carts beside an empty track; pyramid, hoist, vat and materials are those of VA02",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2837207,
+              "sha256": "32b03b80a7d1df43af51ca6b5746c7923deb2a2b8dab27f05276f0918c6c2b12"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2903947,
+              "sha256": "71198127e51954bb6a542287edd10584a7fdadb98360bf341949e4d3a3c656b7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/ore-mine/build_level.py",
+            "references": [
+              "concept/character v001 and its solid, character.py",
+              "WBC2 Ore Mine level 2, portrait and game picture, enlarged",
+              "Dwarf Infantry idle clip, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of Level 2 in wbc2-details.md is there. In the battle the hoist and the pyramid hide most of the left hood, as in WBC2."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: Fornos Baixos"
     }
   },
   "steps": {

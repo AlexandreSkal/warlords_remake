@@ -145,6 +145,185 @@
         }
       ],
       "title": "Moderna: Berço de Carvalho e Menires"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:43:53.204Z",
+          "author": "claude",
+          "note": "Final concept from VA01, same parts and places: straw laid strand by strand, six white eggs with blue spots, crag in tilted beds with nine tufts of dry roots, four stones with a worn blue stripe; size of the scale guide",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2363551,
+              "sha256": "460e63c52409f60a1defc11b1a470e681061e3cfdbbe3b530ea6a12ab5a012f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3866418,
+              "sha256": "0f346e8191779a635a7a2891f67fd2243d1ad7ba8764de31f39be1098c4c55a4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 1",
+            "references": [
+              "concept/option-a@v001",
+              "WBC2 Eyrie level 1 (BAE0), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale",
+              "armory, workshop, foundry character v001 (light, meadow, camera)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 15 parts of wbc2-details.md and of VA01 are there. VA01 stood about 15 % too large in the game picture; this one has the size of the guide. The small boulder is half hidden by the square stone; the rock has finer beds than VA01. The back is a guess. Rendered from a Blender solid, not drawn."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:05.670Z",
+          "author": "claude",
+          "note": "Raised on VA02: the same nest and four stones, 1.6 m higher; a tall crag of pointed wedges with a narrow neck and three large boulders in place of the folds; fewer roots",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2489668,
+              "sha256": "f1b55062bea7ead01c0787855892bca9546485efc223fac26cc12a8b3a62ea8d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3856072,
+              "sha256": "8b46588472c7c5fd80076614bd3c964764f30ccb249df8e75f4072e16fc382b8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 2",
+            "references": [
+              "concept/character@v001 and its solid",
+              "WBC2 Eyrie level 2 (BAE1), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Parts 21 to 26 of wbc2-details.md are there. The point at the front left is blunter than in WBC2, and the pale boulder has no rusty specks. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:06.033Z",
+          "author": "claude",
+          "note": "Level 2 with a hood of rock behind the nest and a second, smaller nest with five eggs, lower at the front right on a ledge",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3069662,
+              "sha256": "b46253c92613715aa9ca98a54790ef5e7080b1d6eef2fa1f83f8e70fc8d9260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3858255,
+              "sha256": "71dfeac05489f9059be8baa0457ef2571a92ec59d372d3391980683560cde9d4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 3",
+            "references": [
+              "concept/character@v001 and its solid",
+              "WBC2 Eyrie level 3 (BAE2), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Parts 27 to 31 of wbc2-details.md are there; crag, stones and first nest are those of level 2. The hood stands more upright than in WBC2. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:06.344Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera, to compare",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4302508,
+              "sha256": "8e30c16d9cd7466464237e83d26cde6d0b6eacb42349c6aadf688d1bdc1e4e18"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/dwarves/eyrie/character/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Told apart at once: squat folded crag; tall pointed crag; hood and second nest"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

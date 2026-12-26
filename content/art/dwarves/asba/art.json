@@ -1203,8 +1203,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1271,6 +1271,306 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:22:34.603Z",
+          "author": "claude",
+          "note": "Stands still as in WBC2; only the log hardly sways in its slings (T433)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 678903,
+              "sha256": "312f07afb6d5c431e6f42e555747e9c517fefccda600213a00e49150bbedfe2e"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 210113,
+              "sha256": "0dabb16584bb779c7c5b6aa5f66d5093e80d3a03cdb1adccb4f0dcc5a8a9177e"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 253531,
+              "sha256": "416c299d893197c8ddc06f4ae29784a6a4a1e3039c52ff33acace005f98dbf1a"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1326828,
+              "sha256": "d47e0a0bd0c4c19890dd7b81cd8a1ea16e8af739b87ee2da4bba63c7f5eb6a5c"
+            },
+            {
+              "name": "A_BatteringRam_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 211452,
+              "sha256": "83eba716263a6df08ac00aaa2bd4a990a269debfe10374f3c6d2b381ba64bb49"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:22:35.553Z",
+          "author": "claude",
+          "note": "Wheels turn at 142 cm/s, for when it is slowed; the log sways a little, frame nearly still as in WBC2 (T433)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 933727,
+              "sha256": "f0e2573be3283e0e51de211c5407318b2981f9ac1303ca5255f2c8e3a2200b1f"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 413398,
+              "sha256": "69ad21aa7acd3120c2b3f921c44d5319a1a955da84e7f6789c63ecee81b7e8c0"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 615198,
+              "sha256": "956b7ba10373f6dc40d7fc4781c561af710393b75aef341fcfac655c202ecf25"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1324632,
+              "sha256": "09bdb3e2e34cf56a0f24ee1331200dab7dc4067b80f9ded85bbd73ea3ad7567d"
+            },
+            {
+              "name": "A_BatteringRam_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 174220,
+              "sha256": "b423e30a2a5c321571fde2324aa92309cff1846c991127ad7bb88d3c014fbc8a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:22:36.422Z",
+          "author": "claude",
+          "note": "Wheels turn at 285 cm/s, its speed in the match; the log hangs back and the frame rattles (T433)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 954193,
+              "sha256": "d79bae288cf5642edd2619b1aaaf4339345e160a9d85406940e2185a082aae6b"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 599037,
+              "sha256": "17f30e23c41181efe840a80249300f7089485755c403bc9d86ad507941347684"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 899454,
+              "sha256": "16c5aba8c6716198ca176cc81a517570585eb0cf8d6aa386c2cd02d8efbc9830"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1321888,
+              "sha256": "650bdf1144904571a24ed064c62b72409ebf7b1b89e9e60f6e8833caa440ac43"
+            },
+            {
+              "name": "A_BatteringRam_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 153548,
+              "sha256": "315f869913367f029db98e2a0a2b359e960f228eef345c450b5336ff5eb97859"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:22:37.277Z",
+          "author": "claude",
+          "note": "Only the log swings, as in WBC2: 28 cm back, then 40 cm past its rest; lands on frame 30 of 51 and rebounds (T433)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 945464,
+              "sha256": "e7394a301df760504cdbb2f9e832429de869522cdbb990f5e20ed025b7821dfc"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 620877,
+              "sha256": "ce03da0b136f58779de1b915ffd29c3a262730bc1a0a355dd470512323e9f7bb"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 957228,
+              "sha256": "454f3abb501d2d6c2531e94ad8efb2e59a08fb54f229880806d76e48e97b14e0"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1330132,
+              "sha256": "48c46875a6bf80b628391d745d02ebc8cafc092268de871dc61dee3d80c0cddd"
+            },
+            {
+              "name": "A_BatteringRam_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187244,
+              "sha256": "a2b6985a2535b0ed12135c0c9a9838ffddeac5709f7b20902d8197c83d5b704b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:22:38.262Z",
+          "author": "claude",
+          "note": "Wheels come off, the frames fold forward, the beast head falls off the log; WBC2 shows only dust and splinters, an effect for Unreal (T433)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 584766,
+              "sha256": "de5cf8e8abc139357e2c9348de08a6c03d334d45547364f2d244ef417dab3fc4"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 760696,
+              "sha256": "3104198df78375d2ceb227dae0dd82628848d90363348bc74a80c56eca4f1d63"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1738059,
+              "sha256": "161e9ce143954e0a874ce7af0b201be7cae15f2ad83568b113671029d6fcb7dc"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1338860,
+              "sha256": "4a6cdafa44c212e47a3f674badead949409633ea4d45af6c81e51234d484fd11"
+            },
+            {
+              "name": "A_BatteringRam_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 203340,
+              "sha256": "19bface1273d4bbb532b56055d0028676c6f57bcf913907bdb460c373ccd4d19"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asba/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -1301,6 +1601,11 @@
     },
     "light": {
       "done": "2026-12-26T02:29:58.152Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-26T03:15:34.866Z",
       "by": "owner",
       "concept": "v001"
     }

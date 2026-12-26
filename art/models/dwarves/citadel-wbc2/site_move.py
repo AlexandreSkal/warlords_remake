@@ -1,4 +1,4 @@
-"""The movement of going_up.py (level 1) as shader code for Unreal (T419): export_citadel_wbc2.py writes it into
+"""The movement of going_up.py (level 1) and upgrades.py (levels 2 to 5) as shader code for Unreal (T419, T436): export_citadel_wbc2.py writes it into
 building.json and import_building.py puts it into the material of the building site. Checked by verify_site_move.py.
 
 As ../tower-dwarf/site_move.py, whose helpers it uses: given P, A, Hours, Path, More and Kind it leaves the moved corner in B,
@@ -15,14 +15,26 @@ spec.loader.exec_module(tower)
 num, ramps, ease = tower.num, tower.ramps, tower.ease
 
 
-def code():
-    C = up.crane()
-    assert not C.grow and C.long == 1 and C.aim == 0, "level 1 has the plain crane"
+def crane(level):
+    if level == 1:
+        return up.crane()
+    import upgrades
+    return upgrades.crane(level)
+
+
+def code(level=1):
+    C = crane(level)
     vec = lambda v: "float3(" + ", ".join(num(x) for x in v) + ")"  # noqa: E731
     row = lambda v: "{" + ", ".join(num(x) for x in v) + "}"  # noqa: E731
     wheel, jib, load = (raising.KINDS[k] for k in ("wheel", "jib", "load"))
     over = [max(a + .5, b) for a, b in zip(C.put, C.over)]
     t = C.parts
+    there, back = ease('c', t[1], t[2]), ease('c', t[5], t[6])
+    aim = f" + {num(C.aim)} * ({there} - {back})" if C.aim else ""  # where the jib sets down
+    grown = "0.0"  # the mast grows for a while
+    if C.grow:
+        a, da, b, db = C.grow
+        grown = f"{num(C.raised)} * ({ease('P', a, a + da)} - {ease('P', b, b + db)})"
     return f"""
 #define EASE(x) (saturate(x) * saturate(x) * (3.0 - 2.0 * saturate(x)))
 if (P < Hours.x || P >= Hours.y) return GONE;
@@ -41,9 +53,9 @@ if (k >= {wheel} && k <= {load}) {{
     float3 w = {vec(C.WHEEL)}, d = B - w;
     B = w + float3(d.x * cos(a) - d.z * sin(a), d.y, d.x * sin(a) + d.z * cos(a));
   }} else {{
-    float a = {num(C.pick)} * (1.0 - {ease('c', t[1], t[2])} + {ease('c', t[5], t[6])});
+    float a = {num(C.pick)} * (1.0 - {there} + {back}){aim};
     float3 m = {vec(C.BASE)}, d = B - m;
-    B = m + float3(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a), d.z + (k == {load} ? lift - {num(C.LOAD)} : 0.0));
+    B = m + float3(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a), d.z + (k == {load} ? lift - {num(C.LOAD)} : {grown}));
   }}
 }}"""
 

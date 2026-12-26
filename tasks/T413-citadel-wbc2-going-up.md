@@ -1,7 +1,7 @@
 ---
 id: T413
 title: Construction of the clay Citadel (Original, WBC2), and its upgrades to levels 2 to 5
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T413-citadel-wbc2-going-up
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: "Watch the clay Citadel going up in the Hub (Production, Art, dwarves/citadel-wbc2, Animation) and approve or leave a note, from level 1 up."
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ same plot, with scaffolds and the crane only where it changes; what stays stands
   model of the level below at 0 and that of the level at 1 for the others; no jumps; the same picture in both directions.
 - [x] Films in the game camera, with only Dwarven Smiths and one crane; a second film of each stops and runs backwards.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner accepts them; then mark `animation`.
+- [x] The owner accepted them (2026-12-26).
 
 ## Implementer report
 

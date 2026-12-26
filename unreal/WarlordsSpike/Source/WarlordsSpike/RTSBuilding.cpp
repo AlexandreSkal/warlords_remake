@@ -13,6 +13,7 @@ namespace
 	constexpr int32 BannerSlot = 1;        // and the two after it: the colour of the banners
 	constexpr int32 FireSlot = 4;          // 1: what glows in it burns
 	constexpr float SmokeFrom = 0.93f;     // the forge is lit near the end of the work
+	constexpr float BackPace = 2.f;        // a cancelled level is taken down so many times as fast, as in the approved films
 	constexpr float LampReach = 550.f;     // cm
 }
 
@@ -70,7 +71,26 @@ void ARTSBuilding::Wear(const ARTSBuilding& Other)
 	Lights = Other.Lights;
 	BuildSeconds = Other.BuildSeconds;
 	Ruin = Other.Ruin;
+	Raising = Other.Raising;
+	Raised = RaisedTo = Other.Raised;
 	HangLamps();
+	Show();
+}
+
+void ARTSBuilding::SetRaising(const ARTSBuilding* Next, float Done, float Seconds)
+{
+	RaisedTo = 0.f;
+	if (Next && Next->FromBelow)
+	{
+		if (Raising != Next->FromBelow)
+		{
+			Raising = Next->FromBelow;
+			Raised = 0.f;
+		}
+		RaisedTo = FMath::Clamp(Done, 0.f, 1.f);
+		RaiseSeconds = FMath::Max(Seconds, 1.f);
+		Raised = FMath::Max(Raised, RaisedTo);
+	}
 	Show();
 }
 
@@ -116,12 +136,13 @@ void ARTSBuilding::Work(float DeltaTime)
 
 void ARTSBuilding::Show()
 {
-	UStaticMesh* Wanted = Progress < 1.f && Site ? Site : Finished;
+	const bool bRaising = Progress >= 1.f && Raised > 0.f && Raising;
+	UStaticMesh* Wanted = bRaising ? Raising : Progress < 1.f && Site ? Site : Finished;
 	if (Body->GetStaticMesh() != Wanted)
 	{
 		Body->SetStaticMesh(Wanted);
 	}
-	Body->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
+	Body->SetCustomPrimitiveDataFloat(ProgressSlot, bRaising ? Raised : Progress);
 	Body->SetCustomPrimitiveDataVector3(BannerSlot, FVector(Banners.R, Banners.G, Banners.B));
 	Body->SetCustomPrimitiveDataFloat(FireSlot, bFire ? 1.f : 0.f);
 	Smoke->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
@@ -158,5 +179,9 @@ void ARTSBuilding::Tick(float DeltaTime)
 		ToggleBuilding();
 	}
 	Work(DeltaTime);
+	if (Raised > RaisedTo)
+	{
+		Raised = FMath::Max(Raised - DeltaTime * BackPace / RaiseSeconds, RaisedTo);
+	}
 	Show();
 }

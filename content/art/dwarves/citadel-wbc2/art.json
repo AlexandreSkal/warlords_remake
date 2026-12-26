@@ -1771,8 +1771,8 @@
       "title": "Nível 5 para o jogo"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1838,8 +1838,8 @@
       "title": "Construção"
     },
     "animation/level-2-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1904,8 +1904,8 @@
       "title": "Melhoria para o nível 2"
     },
     "animation/level-3-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1970,8 +1970,8 @@
       "title": "Melhoria para o nível 3"
     },
     "animation/level-4-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2036,8 +2036,8 @@
       "title": "Melhoria para o nível 4"
     },
     "animation/level-5-upgrade": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2100,6 +2100,324 @@
         }
       ],
       "title": "Melhoria para o nível 5"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:09.006Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 7,781 triangles up close, two lighter versions further away, one material; built by the keys B and C and a true click; the construction follows the progress. The last picture of the stages has the red one of another side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3836127,
+              "sha256": "7e146c02c3ed60486f393c2583d849b2640b54076245cb4b1a50dce0e2e11a72"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3210177,
+              "sha256": "2b5aa308aa40876ea907c0f1f3ce982ec4d815bdce9d91cc97a54f5936aae6ef"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8626652,
+              "sha256": "7df023842d48286a657db5c5cb9cc4e9295ee5ba7e5b1d6804f7d716a25a39bb"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1393797,
+              "sha256": "8dec3206aaa1a7217450749c68ac360eedac9c2dbc8d3e094d5a539daf410a42"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:09.483Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 10,721 triangles up close, two lighter versions further away, one material; raised from level 1 piece by piece as far as the work is, asked for by the key U; in-game-cancelled.mp4 shows it cancelled at a third, going back. The blue ring takes the colour of the side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3822499,
+              "sha256": "8f2f07298d107186de96386afb2eaa778ec6a9715c664229b6f83be50dd0e50e"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3181351,
+              "sha256": "15b09d21677174557f1dede3f0f658ba8411cd78ee811e1cdfa98ce128f84353"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8417861,
+              "sha256": "d3795e5745eefb51cc4d027a782b0dae3b03208287a370f69e44b15fea7f8b98"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1554888,
+              "sha256": "15ba14c3eab492626c6bbb265b4c2811b73c4649a4bf2bc6de6ec850716bf849"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 942323,
+              "sha256": "1bae569de4d090e23a0976cd0985f16db815a54615cc5ba8d4bda83b8f687840"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2 no jogo"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:10.064Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 12,186 triangles up close, two lighter versions further away, one material; raised from level 2 piece by piece as far as the work is, asked for by a click on its button; in-game-cancelled.mp4 shows it cancelled at a third, going back. The last picture of the stages has the red one of another side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3799905,
+              "sha256": "ac1001ed07b27d1c80475602e8e4cd2eb1cc1d7d8ed0d31c9be473af0b25d44a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3153584,
+              "sha256": "d19fc5c25b707d8fe1040edd59df82bbf3b08d598ef264b28e9abce42beaec02"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8434404,
+              "sha256": "d40ffa8eb9c3bbcaa8e4f5524fc2eedd3a98c533472db3b73416d39a57607022"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1707176,
+              "sha256": "d9a0aeb4d356f215f954de747486f910b56f30036f36effc70939067eb1db3b2"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 976826,
+              "sha256": "1cb34e92e986e08dad1cc24548454b3771b1ef0a5c99dee26414c0aaf160d938"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/level-3-light@v001",
+            "animation/level-3-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 3 no jogo"
+    },
+    "model/level-4-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:10.661Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 12,302 triangles up close, two lighter versions further away, one material; raised from level 3 piece by piece as far as the work is, asked for by the key U; in-game-cancelled.mp4 shows it cancelled at a third, going back. The blue ring takes the colour of the side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3794274,
+              "sha256": "5a0479873c99179302d4845ae79c6a367f000dec175bd0fe11b8375b48fc3ff3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3146999,
+              "sha256": "93f59a3632ab96c3e8642e9e515d21f4380bd62b8a3ebfa3a0a959ffd8b20413"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8343947,
+              "sha256": "a52c0e694ad25b2228a7db1c84b32a382db0209bb9fc1d0ec56f06e82ea6f67e"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1531109,
+              "sha256": "2c799350fa500aea8fa4d66e3de1eaac4e4138af1748925edda185b4cb3ab29e"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 820820,
+              "sha256": "8e66012d76730e23bde6c673b6c16251ec7b7d8a1d3b3a7cd452e72d2df836c7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/level-4-light@v001",
+            "animation/level-4-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 4 no jogo"
+    },
+    "model/level-5-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:11.211Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 12,450 triangles up close, two lighter versions further away, one material; raised from level 4 piece by piece as far as the work is, asked for by a click on its button; in-game-cancelled.mp4 shows it cancelled at a third, going back. The last picture of the stages has the red one of another side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3792292,
+              "sha256": "4f713fd9c6f4dfe8125e8432f58d34cfb7ca1ece7469ab373e86329c133cd8f4"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3141931,
+              "sha256": "e86944fdc674d60bee5ba7fc4cb8851b6e740d7e8a73f62548cc65e2e417c169"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8333774,
+              "sha256": "2700f15e62032bf7ad3510e9901731d980f7618a0e0bbbe4d47ab08afc07c118"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2223478,
+              "sha256": "2b84e56187e4c2d3cf04202116ec7266c228d7ea39e82f835a81643bee27131d"
+            },
+            {
+              "name": "in-game-cancelled.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1429776,
+              "sha256": "75eadf03a63b9855ac234b3dccc1fd8b9d89dee1fb34dd49da93e9ceb4ae2b9f"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/level-5-light@v001",
+            "animation/level-5-upgrade@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 5 no jogo"
     }
   },
   "steps": {
@@ -2130,6 +2448,11 @@
     },
     "light": {
       "done": "2026-12-25T22:29:01.117Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T03:15:58.603Z",
       "by": "owner",
       "concept": "v001"
     }

@@ -134,6 +134,13 @@ void UWarBuilding::Show()
 		}
 		Model->SetBanners(Colour);
 		Model->SetProgress(Built);
+		const FWarWork* Up = !Queue.IsEmpty() && Queue[0].What == Type && Queue[0].Done > 0.f ? &Queue[0] : nullptr;
+		const ARTSBuilding* Next = Up ? Cast<ARTSBuilding>(WarBuildingLook::ClassOf(Type, Level + 1)->GetDefaultObject()) : nullptr;
+		if (Next && Next->Finished == Model->Finished)
+		{
+			Next = nullptr; // the next level has no look of its own
+		}
+		Model->SetRaising(Next, Up ? Up->Done / Up->Seconds : 0.f, Up ? Up->Seconds : 1.f);
 		for (UStaticMeshComponent* Flag : Flags)
 		{
 			WarStandIn::Paint(*Flag, Colour);

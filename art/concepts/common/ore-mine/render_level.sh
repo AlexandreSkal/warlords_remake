@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Concept pictures of level 3: render_level.sh <3|2> <out_dir> <dwarf.glb> [scale 0..1] [threads for each picture]
+# Concept pictures of a level: render_level.sh <3|2> <out_dir> <dwarf.glb> [scale 0..1] [threads for each picture]
 # The four pictures at once; writes sheet.png and in-game.png. The dwarf is animation/idle/v002/Idle.glb of the Infantry.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); out=$2; mkdir -p "$out"

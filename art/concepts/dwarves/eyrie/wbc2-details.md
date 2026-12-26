@@ -42,13 +42,38 @@ read as rock seen through thin straw; 11 may be dry grass or creepers instead of
 
 ## Levels
 
-- Level 2 (`BAE1`): the same nest and stones; the crag is 1.6 m taller and much wider at the foot, with sharp triangular
-  faces, a narrow neck and new boulders. Hardly any roots.
-- Level 3 (`BAE2`): the crag of level 2, a rough round rock hood rising behind the nest at the right, and a
-  **second, smaller nest** with five or six eggs, lower, at the front right, hanging free.
+Level 1 is the table above. Levels 2 and 3 are that Eyrie raised on the same plot. Sizes at the same 14.8 pixels a metre,
+from `Bae1.rle` (143 x 178) and `Bae2.rle` (144 x 193). The four stones with their bands (14, 15) stand at the very
+same pixels at all levels, and the first nest with its six eggs and bald patches (1 to 6) is the same one, only higher.
 
-So the nest and the four stones stay. The crag grows inside the ring of stones, and the right side,
-front and behind, must stay free of anything fixed.
+### Level 2 (`BAE1`)
+
+| # | Part | Shape | Colour and material | Place and size | Against level 1 |
+|---|---|---|---|---|---|
+| 21 | **ID** Higher nest | As 1 to 6 | As 1 to 6 | 1.6 m higher (24 pixels), at the same place across | raised |
+| 22 | **ID** Pointed crag | Tall wedges with flat three-cornered faces side by side; the one at the front left clearest, its point at two thirds of the height; both sides fall in one steep slope from the neck to the ground | Grey-brown rock as 9; the front left face lighter | From the ground to the neck; 6 m wide at the foot | new, in place of the folds of 9, the bulge 10, the foot and boss 12 |
+| 23 | **ID** Narrow neck | Folded slabs as 7, pinched in the middle, wider again right under the nest | As 7 | Between the points of 22 and the nest, 2.7 m wide | what is left to see of the crag of level 1 |
+| 24 | Splinter | As 8 | As 8 | Right of the neck, now at its foot | raised |
+| 25 | **ID** Three large boulders | A flat slab pointing left; a big block with a flat top; a rounded one split by a crack | The right one the palest rock, with rusty specks | Far left; far right, almost at the stone; in front of the middle, between the two front stones | new, in place of the four of 13 |
+| 26 | Roots | As 11, thin and pale | As 11 | Six small tufts: under the nest, on the neck, at the point of 22, two in the middle, one at the right | fewer |
+
+New against level 1 at a glance: **a tall pointed crag with a narrow neck**; level 1 is a squat stack of folds.
+
+### Level 3 (`BAE2`)
+
+| # | Part | Shape | Colour and material | Place and size | Against level 2 |
+|---|---|---|---|---|---|
+| 27 | **ID** Hood | Rough round shell of overlapping plates, open to the front left, like a hand behind the nest | Grey-brown rock as 9, a little lighter | Behind and right of the first nest, coming down between the two nests; 3.9 m wide, about 2.4 m above the ring | new |
+| 28 | **ID** Second nest | As 3 to 5, smaller; four bald patches in a row under its front edge | As 3 | Lower, at the front right, in front of the first; 4.3 m across, hangs free over the foot | new |
+| 29 | **ID** Its eggs | As 1 and 2; **five**: one behind and highest, one in the middle, one left, one right, one in front | As 1, a little greyer | In the hole of 28 | new |
+| 30 | Ledge | A dark lump of rock | As 7 | Under 28, joins it to the neck | new |
+| 31 | Roots | As 26 | As 11 | Only two: on the neck, at the point of 22 | fewer |
+
+Crag, boulders and splinter are those of level 2 (the ledge hides the splinter).
+New against level 2 at a glance: **two nests and a rock hood**.
+
+Guesses: the back of all levels (at level 2 the same wedges all round; at level 3 the hood stands on a pillar of
+rock); the depth of the second nest; five eggs in it, a sixth could hide behind.
 
 ## Style
 
@@ -60,3 +85,9 @@ by the blue painted iron of the bands.
 
 `make_option.sh` draws an option with Codex from `option-prompt.txt` + `option-<a|b|c>.txt`. Use a work folder on the
 disk, not `/tmp`. `fix_option.sh` corrected single parts of A and B (`fix-prompt.txt` + `option-<a|b>-fix.txt`).
+
+## The final concept and its levels (T428)
+
+Not drawn but modelled: `character/eyrie.py` builds the solid of each level from option A (VA01) and renders it,
+`character/render_level.sh` runs it all, `character/compare_levels.sh` puts the levels side by side. What two levels share is
+the same piece with the same seed, so sides, construction stages and the upgrades can come from the same solid.
