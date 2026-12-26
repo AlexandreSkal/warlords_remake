@@ -474,6 +474,248 @@
         }
       ],
       "title": "Etapa 2: quatro lados"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:09:46.912Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 598,125 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1780112,
+              "sha256": "674b8af7407882eaee9aa4cf3ac6574bfb6ad5827130da2ee636ad8b3a6942ea"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1028966,
+              "sha256": "769ee6351eaba1ab30152ad008cb26236453a11a5ae048a4fb210a1e4c1d4510"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3509958,
+              "sha256": "7ddd432a741bf7c613cf945ab9dad87e84cf866985a013fa55a3ef63787cf3ed"
+            },
+            {
+              "name": "mortar-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31664104,
+              "sha256": "61c5321f82efb4d1a213b5720174ab22dccb0c79189e1fb714ba17f0c3d08ebd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/mortar/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.9% the same or more, colour within 1%, iron discs up to 11% lighter"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Mortar pronto, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:09:47.177Z",
+          "author": "claude",
+          "note": "7,369 triangles, two materials (mortar, and team for the blue zigzag band), one picture set of 4096 px shared with the stages, with a small picture for the glow of the grate",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3949321,
+              "sha256": "43b53ecf3feb10a0eb90d7cd40e0a42da6d5bd01ad9703e0406731f7342545d1"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1770795,
+              "sha256": "02fb2a1ad286f08a33b24e0be2b4dba1d209201f5c70fefc6ed55a13aa5c2dd1"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1017071,
+              "sha256": "917ed86a871e2ad1eef52d5f42534b64d7ee9cf625d3e17cb56eaeea439ac8e3"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3412795,
+              "sha256": "b6f761a3cbb4ed18f3421982ec5a93154bf158bc603c38b7723707ad7740da47"
+            },
+            {
+              "name": "mortar-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9250268,
+              "sha256": "7a3acf224e6c04de99b41eb1bd4567a2df6c44fd103d3736f46b64715028f4bd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/mortar/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.5% the same, colour within 3% of the approved sides, the bowl in the shade up to 15% darker. Up close the ribs of the hoses are only on their picture. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Mortar pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:09:47.470Z",
+          "author": "claude",
+          "note": "7,612 triangles with crane and stock: beams, brackets, bowl and foot of the furnace of the light model, same surface and same picture; the barrel waits beside it. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3929560,
+              "sha256": "96706369fd79eacf6d7b9e92893b3ae967974946a875115a3dfd30e1f8ebc841"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1871743,
+              "sha256": "cda963a186ddb78874b4095a48efebeee6cd7003ca4bcf59f5b3c4f8732039fd"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 519966,
+              "sha256": "3e4bd9a1278fd961d76cbea40002548925e00da48141099ade787deeadb64731"
+            },
+            {
+              "name": "mortar-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9339376,
+              "sha256": "146dbd67dd8a3dce1a2460401a39e275b6c8cc3bb3d6f04470a3e5ddac016b43"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/mortar/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98.7% the same or more, colour within 5% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:09:47.702Z",
+          "author": "claude",
+          "note": "12,298 triangles with scaffolding, crane and stock: the bare barrel and the open furnace of the light model, same surface and same picture; the crane holds the mouth with its spikes, band, mantle, lid and hoses wait on the ground. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3942075,
+              "sha256": "49f968bb600ae904bf44fa723674a224a958f08b4e9f7cc297e304787e2cfc15"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2572920,
+              "sha256": "6ed60953461368d95edc24768a3a6a45380d10434f6313b17d8f90945e1f72b1"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 609995,
+              "sha256": "3ef2fc69f3ca1cb6c409903a0c716d0baf93bfe6c6fb0ef644f88f8f41d6dc97"
+            },
+            {
+              "name": "mortar-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9839208,
+              "sha256": "ea1e4356319e56b97eff04ffdc9097e3f9873ea6aba8156ca0ce132cc8df3d82"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/mortar/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98.7% the same or more, colour within 4% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {
