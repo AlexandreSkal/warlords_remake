@@ -2100,6 +2100,64 @@
         }
       ],
       "title": "Melhoria para o nível 5"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:00:09.006Z",
+          "author": "claude",
+          "note": "In the Unreal game (T436): a real match in the game camera, beside Dwarf units and Towers. 7,781 triangles up close, two lighter versions further away, one material; built by the keys B and C and a true click; the construction follows the progress. The last picture of the stages has the red one of another side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3836127,
+              "sha256": "7e146c02c3ed60486f393c2583d849b2640b54076245cb4b1a50dce0e2e11a72"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3210177,
+              "sha256": "2b5aa308aa40876ea907c0f1f3ce982ec4d815bdce9d91cc97a54f5936aae6ef"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8626652,
+              "sha256": "7df023842d48286a657db5c5cb9cc4e9295ee5ba7e5b1d6804f7d716a25a39bb"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1393797,
+              "sha256": "8dec3206aaa1a7217450749c68ac360eedac9c2dbc8d3e094d5a539daf410a42"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard; all 169 Warlords tests pass, the upgrades by key and by button. Units walk round the cells of the rules; crane and stock stand beside them during the work and stop nobody."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
