@@ -114,7 +114,7 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	AWarScreen& Screen = *Test.Screen;
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 6000.f, 0.f);
-	Test.Building(TEXT("college"), 1, 6000.f, 4000.f); // the Battering Ram needs it
+	UWarBuilding* School = Test.Building(TEXT("college"), 1, 6000.f, 4000.f); // the Battering Ram needs it
 	Test.Player->Select({Works});
 	for (const bool bKeys : {true, false})
 	{
@@ -131,6 +131,7 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
 		Screen.PressKey(EKeys::Escape);
 	}
+	School->GetOwner()->Destroy();
 	UWarBuilding* Eyrie = Test.Building(TEXT("eyrie"), 1, 9000.f, 0.f);
 	Citadel->Level = 3;
 	Test.Player->Select({Eyrie});
