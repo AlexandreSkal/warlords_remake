@@ -1,6 +1,6 @@
 """Light Ore Mine and its two stages, baked from the solid of its approved views (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep|pieces] [pixels] [level-3]
+    blender -b --factory-startup --python-exit-code 1 -P make_mine.py -- <out dir> [shape|keep|pieces] [pixels] [level-2|level-3]
 
 pieces.py gives each piece of the finished mine, the ruin and the half restored mine, detailed and light. The pieces
 are baked far apart onto one picture set (4096 px, the glow half that), so faces hidden in the finished mine are clean
@@ -29,8 +29,8 @@ import pieces as P  # noqa: E402
 OUT = Path(ARGS[0])
 OUT.mkdir(parents=True, exist_ok=True)
 SHAPE, KEEP = "shape" in ARGS, "keep" in ARGS
-LEVEL = 3 if "level-3" in ARGS else 1
-FILE = "ore-mine-level-3-" if LEVEL > 1 else "ore-mine-"
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in ARGS), 1)
+FILE = f"ore-mine-level-{LEVEL}-" if LEVEL > 1 else "ore-mine-"
 SIZE = next((int(a) for a in ARGS[1:] if a.isdigit()), 4096)
 LIMIT, AIM = json.load(open(P.ROOT / "content/art/building-standard.json"))["limits"]["triangles"], 14300 if LEVEL == 1 else 14850
 NAMES = {3: "light", 1: "stage-1", 2: "stage-2"}
