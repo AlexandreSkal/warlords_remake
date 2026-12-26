@@ -35,7 +35,7 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 - [x] `Economy.Model` failed for level 3 before the import and passes after it.
 - [x] Units walk round it; converted, razed and back in a match.
 - [x] All 168 `Warlords` tests pass with main merged in.
-- [ ] Imported and tested in the primary checkout.
+- [x] Imported and tested in the primary checkout: 155 of 156 `Warlords.Game` tests; `Computer.Match` see below.
 - [x] In the Hub as review.
 
 ## Implementer report
@@ -53,6 +53,10 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 - `check_mine.py` follows the size of buildings of T420 now; all pictures and the film were made after it.
 - `L_Match` has crystal mines of level 3 near each start: they wear it. The pictures show one put there with `warlords.Mine`.
 - The colours of the crystals are near those of some sides: the red cart of a red owner stands out less.
+- `Computer.Match` (two computers play to the end within 5,400 s) ran over its limit in 2 of 4 runs in the primary checkout.
+  It is known to differ from run to run (T325 in `unreal/NOTES.md`). In the worktree, on a machine loaded by other
+  sessions, all four matches with this model ended (1,970 to 3,721 s); of four without it only one got to its end before the
+  time given to the engine, and it ran over the limit too. So this model is not needed for it; the cause was not looked for.
 
 Not done: no dust when it falls.
 
