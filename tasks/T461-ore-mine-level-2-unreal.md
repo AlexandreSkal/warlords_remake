@@ -1,7 +1,7 @@
 ---
 id: T461
 title: Ore Mine, level 2, in the Unreal game with its return
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T461-ore-mine-level-2-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Approve model/level-2-assembled (VA01) of the Ore Mine in the Hub, or ask for changes.
 ---
 
 ## Goal
@@ -51,6 +51,11 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 - The rule "a level without a model shows the first one" is now tested with the Quarry, whose level 2 has none yet.
 - `L_Match` has ore mines of level 2: they wear it. The pictures show one put there with `warlords.Mine`.
 - No dust when it falls.
+
+## Validation results
+
+`Economy.Model` failed first ("level 2 of the Ore Mine has its own") and passes with the model. In the worktree all 157
+`Warlords.Game` tests that ran pass; `Hud.Screen.Upgrade` was not run (over 20 GB of memory, T444).
 
 ## Review
 
