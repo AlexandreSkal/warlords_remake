@@ -662,6 +662,67 @@
           "code": "VA01"
         }
       ]
+    },
+    "views/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:17:27.982Z",
+          "author": "claude",
+          "note": "Four sides of level 3, straight on, at the scale of views/body, from the solid of the approved concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2257325,
+              "sha256": "ea83c65953ad315caa381b94653e45f450eaf6e737c12dac47bb1a961230c73b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1951642,
+              "sha256": "527244084f9dce9aedf7359414ed72faa4b07a4d6a17f85e2a257c5f5bfb491a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2034692,
+              "sha256": "650f54bf5cbe19de677bd99c746cf4206f5346343fac2af95816c5c3231e39f2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1995075,
+              "sha256": "09ae8dcef15ab4169216585392594fa8237e06bd5009eabdfbd6175ac0dca3ee"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/level-3 v001 (VA01) and its solid",
+              "views/level-2 v001",
+              "WBC2 Eyrie level 3 (BAE2)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stones at the same place as at level 1. Guesses: the back, the pillar under the hood, the depth of the second nest"
+          },
+          "sources": [
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
