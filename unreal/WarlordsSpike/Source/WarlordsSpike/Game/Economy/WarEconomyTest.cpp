@@ -439,8 +439,11 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const UStaticMesh* Crystal = Model(EWarResource::Crystal, 8000.f);
 	TestEqual(TEXT("each kind has a model of its own"), TSet<const UStaticMesh*>({Metal, Stone, Gold, Crystal}).Num(), 4);
 
-	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
-	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2 * War::ModelScale(), 0.001);
+	UWarMine* Fourth = Test.Mine(EWarResource::Stone, 3, War::Neutral, -8000.f); // every level there is has a model by now
+	Fourth->Level = 4;
+	AWarMineSite* Bare = CastChecked<AWarMineSite>(Fourth->GetOwner());
+	Bare->Dress(*Fourth);
+	TestTrue(TEXT("a level without a model of its own shows the first, as wide as its plot"), Bare->Finished == Stone && FMath::IsNearlyEqual(Bare->GetActorScale3D().X, 1.2 * War::ModelScale(), 0.001));
 
 	bAll &= TestModel(*this, EWarResource::Gold, 2);
 	const AWarMineSite* Middle = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 2, War::Neutral, -20000.f)->GetOwner());
@@ -454,9 +457,15 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const AWarMineSite* Rich = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Crystal, 3, War::Neutral, -16000.f)->GetOwner());
 	TestTrue(TEXT("level 3 of the Crystal Mine has its own"), Rich->Finished && Rich->Finished != Crystal && FMath::IsNearlyEqual(Rich->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
-	bAll &= TestModel(*this, EWarResource::Stone, 3);
-	const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, 3, War::Neutral, 16000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && FMath::IsNearlyEqual(Hill->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+	const UStaticMesh* Lower = nullptr;
+	for (const int32 Level : {2, 3})
+	{
+		bAll &= TestModel(*this, EWarResource::Stone, Level);
+		const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, Level, War::Neutral, 28000.f - 4000.f * Level)->GetOwner());
+		TestTrue(FString::Printf(TEXT("level %d of the Quarry has its own"), Level),
+			Hill->Finished && Hill->Finished != Stone && Hill->Finished != Lower && FMath::IsNearlyEqual(Hill->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+		Lower = Hill->Finished;
+	}
 
 	const UStaticMesh* Second = nullptr;
 	for (const int32 Level : {2, 3})
