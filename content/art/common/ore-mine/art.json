@@ -2125,6 +2125,66 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "animation/level-2-construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:05:37.832Z",
+          "author": "claude",
+          "note": "The mine of level 2 comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T454). One number drives it all. The dents of the low iron hoods spring out as they fly; the left cart keeps its own ore, the right one comes back out of the ground and is filled last. It ends grey, neutral; the last second shows it converted to blue. The flames are only in the film: in the game they are an effect. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4771364,
+              "sha256": "031439f3872c30a29964b0ab8e2fa0910dd578b62bacbb7186c533f67411c71a"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3413456,
+              "sha256": "39cf15fc75f773eb87fe80da2a7f8014ecd02cc1afb99767e225b16e6949a997"
+            },
+            {
+              "name": "level-2-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1356468,
+              "sha256": "a2072484346af9d6064d1f5e2c21b86b967c1c125159906f6f3cc92393326236"
+            },
+            {
+              "name": "ore-mine-level-2-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20235040,
+              "sha256": "74c30615353757b8caecbcbaa4c9c12277f97e85cb34e4a7c8b18a9de2d35d9d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level_2.py",
+            "settings": "art/models/common/ore-mine/run_coming_back.sh level-2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-2 passes: the approved ruin, half restored mine and light model, but loose stones lie turned another way. Some pieces may pass through each other on their way. 17,530 triangles at most at once, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-2-stage-1@v001",
+            "model/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: volta da mina"
     }
   },
   "steps": {
