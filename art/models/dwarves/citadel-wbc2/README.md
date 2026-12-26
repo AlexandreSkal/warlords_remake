@@ -54,6 +54,7 @@ end with their own; what a level keeps stands all the time.
 | `align_places.py <places-N.pickle> <light> <level>` | Puts the pieces where the approved model has them on the picture. Always after `places` |
 | `raising.py` | Shared: walls laid in layers or given a new shape (`coat`), domes in plates, scaffolds round any wall, the crane |
 | `going_up.py`, `upgrades.py` | The hours of every piece: level 1; levels 2 to 5 |
+| `site_move.py`, `verify_site_move.py` | The movement of level 1 as shader code for Unreal, and its check (T419) |
 | `smiths.py` | Ways and jobs of the Smiths, only for the films |
 | `empty_ground.py -- <work> <before, site or after>` | The meadow of the films, empty |
 | `make_going_up.py`, `run_going_up.sh <mesh, glb, still, film or back> <level> <work> ...` | Shade, GLB with its JSON, pictures, films |

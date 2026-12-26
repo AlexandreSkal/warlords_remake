@@ -605,12 +605,12 @@ with its three versions by distance. Rebuild:
   where it comes from and for how long, colour alpha its kind (crane, rope, load, stone).
   The rules are those of `art/models/dwarves/citadel/fortress/going_up.py` (`SITE` in `import_building.py`).
 - The front of a building is +X in the rules; the art looks to -Y. `faced()` in the export turns it. The
-  clay Citadel did not, so its gate stood on a side of its footprint (T356).
+  first clay Citadel did not, so its gate stood on a side of its footprint (T356).
 - Exports are made for cells of 2 m (`War::Cell`): 16 m wide, the 8 x 8 cells of the balance; the art is 25 m.
   In a match buildings and mines are smaller (T420): `cell-cm` in `content/mechanics/building-scale.json`, 125, is the
   side of a cell of a footprint (`War::BuildCell`), and `War::ModelScale` (0.625) scales the actors at run time, with
   what blocks, flags and lamps. So change that one number, not the exports. Range, sight and speed keep the 2 m.
-- The clay Citadel is kept in `~/Projects/warlords-media/unreal-retired/*/Citadel-clay`.
+- The first clay Citadel (not that of T419) is kept in `~/Projects/warlords-media/unreal-retired/*/Citadel-clay`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
 - The banners take the colour of the side (T284): `SetBanners`, primitive data 1-3,
   read by `DYE` in `import_building.py`, which finds the banner by its place in
@@ -690,6 +690,22 @@ name is that of `content/balance/` without spaces, because the match looks for `
   BUILD_NEEDS=citadel
   BUILD_RUNNER="-12 12" BUILD_HERO="560 620" BUILD_SPOT="1080 480" BUILD_OTHER="15 -13" BUILD_WIDE_BOTH=62 scripts/play_match.sh --build <out-dir>`. `fbx.finished` and `fbx.site` read what `make_light.py` and `make_going_up.py`
   leave, for the next clay building too. Its two weapon racks stand on cells that the footprint leaves free.
+
+### The base in two styles: the clay Citadel (T419, 2026-12-25)
+
+`gameStyle` in `content/art/<race>/style.json` says which of the `buildingStyles` the match shows: `wbc2` (the original, the
+owner's choice) or `granite-iron`. Change that line and start the game again. `WarBuildingLook::ClassOf` looks for
+`BP_<Name><level, from 2 on><Style>`, as `BP_Citadel3Wbc2`, then for a lower level of that style, then for the names without a
+style. So `BP_Citadel` is the one of Granite and Iron, and the Armory and the Tower, with one style, are found in every base.
+
+1. `blender -b --factory-startup --python-exit-code 1 -P scripts/blender/export_citadel_wbc2.py -- <light> <citadel-going-up.npz>
+   WarlordsSpike/SourceArt`. `<light>` holds the approved GLB files and picture sets of `make_light.py`, the second comes from
+   `make_going_up.py mesh 1`, both in `art/models/dwarves/citadel-wbc2/`. `verify_site_move.py` there checks the shader of the work.
+2. `scripts/headless.sh "scripts/ue/import_building.py CitadelWbc2" "scripts/ue/import_building.py Citadel2Wbc2"`, and so on to
+   `Citadel5Wbc2`. Levels 2 to 5 have `site: false`: only the finished look.
+
+- A new level shows its look when its work is done. The approved upgrades of T413, which raise it piece by piece, are not in
+  the game: they need three picture sets on one mesh, and progress of the upgrade in `ARTSBuilding`.
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 

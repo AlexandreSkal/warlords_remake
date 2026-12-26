@@ -1,0 +1,150 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "eyrie",
+  "name": "Eyrie",
+  "kind": "building",
+  "unitId": "bae0",
+  "style": "wbc2",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:45:40.832Z",
+          "author": "claude",
+          "note": "The WBC2 Eyrie itself with real materials: straw ring, six eggs, slabby crag with dry roots, four stones with a narrow blue stripe",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2129040,
+              "sha256": "d7bfd7d7786ff049b9f54dff2614563cec2a8e5990866526a2dc92b1828300f0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2614907,
+              "sha256": "36cab46a1195e537f03b1a1a36077dfcbe69efe8f4e255036f74d2cbcc4d1f23"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/eyrie/option-prompt.txt + option-a.txt, then the game picture with fix-prompt.txt + option-a-fix.txt",
+            "references": [
+              "WBC2 Eyrie level 1 (BAE0), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/eyrie/scale",
+              "armory, citadel-wbc2, foundry, tower-dwarf: concept/character v001 in-game",
+              "aaeg concept/character v001 in-game (dwarves and Eagle)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 15 parts are there, nothing added. Small differences: the boulders are squarer, the rock a little greyer than in WBC2. The back is a guess."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Ninho de Palha e Seis Ovos"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:45:41.161Z",
+          "author": "claude",
+          "note": "Ochre-stained rock, bundled straw on a pale clay collar, thicker roots, riveted blue iron hoops twice as high on the stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2166100,
+              "sha256": "9be5ab715e0d195b3a8f28c6b5a9c78517c7445e5716570e01d4f25ec5894a0b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2519418,
+              "sha256": "b58a724a0b468a869af9b0701d6025c7c0a512b89dc4e20b6bb72fb4e68a80e1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/eyrie/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt",
+            "references": [
+              "WBC2 Eyrie level 1 (BAE0), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/eyrie/scale",
+              "armory, citadel-wbc2, foundry, tower-dwarf: concept/character v001 in-game",
+              "aaeg concept/character v001 in-game (dwarves and Eagle)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: the round boss of the foot reads as a loose ball and shows from behind too; eight root tufts instead of seven; the four boulders are nearly equal. The back is a guess."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Colar de Barro e Cintas de Ferro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:45:41.437Z",
+          "author": "claude",
+          "note": "Woven nest on oak beams and struts, iron hoops around the neck, rock perch, few large slabs, slim menhirs with a blue band and an iron ring",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2274396,
+              "sha256": "bed4f09df96edf442093062033c7c8432309842b1553e5ca7317164a88e1f8db"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2528392,
+              "sha256": "e019b488d5abc0df69d7e523173f674044b46b243eb5a9701469eb02915f18b5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/eyrie/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 Eyrie level 1 (BAE0), enlarged (make_original.py)",
+              "scale guide, art/concepts/dwarves/eyrie/scale",
+              "armory, citadel-wbc2, foundry, tower-dwarf: concept/character v001 in-game",
+              "aaeg concept/character v001 in-game (dwarves and Eagle)"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying detail is there. Faults: in the game picture the nest is about 10 % smaller than in the guide and one dwarf stands far off; six root tufts on the sheet instead of seven; iron straps hold the blue bands. The back is a guess."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Berço de Carvalho e Menires"
+    }
+  }
+}

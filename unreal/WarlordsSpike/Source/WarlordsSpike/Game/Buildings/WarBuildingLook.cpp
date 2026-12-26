@@ -7,8 +7,11 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
+#include "Misc/FileHelper.h"
 #include "NavAreas/NavArea_Null.h"
 #include "RTSBuilding.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 
 namespace
 {
@@ -115,11 +118,52 @@ UClass* WarBuildingLook::ModelOf(const FString& Name)
 	return Class;
 }
 
-UClass* WarBuildingLook::ClassOf(FName Type)
+FName WarBuildingLook::StyleOf(FName Race)
+{
+	static TMap<FName, FName> Known;
+	if (const FName* Found = Known.Find(Race))
+	{
+		return *Found;
+	}
+	FString Text;
+	FString Style;
+	TSharedPtr<FJsonObject> Json;
+	const FString File = FWarCatalog::ContentFolder() / TEXT("art") / Race.ToString() / TEXT("style.json");
+	if (FFileHelper::LoadFileToString(Text, *File, FFileHelper::EHashOptions::None, FILEREAD_Silent) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json)
+	{
+		Json->TryGetStringField(TEXT("gameStyle"), Style);
+	}
+	return Known.Add(Race, FName(*Style));
+}
+
+UClass* WarBuildingLook::ClassOf(FName Type, int32 Level, FName Style)
 {
 	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
-	UClass* Class = ModelOf(Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString());
-	return Class ? Class : AWarPlainBuilding::StaticClass();
+	const FString Name = Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString();
+	FString Suffix; // granite-iron is GraniteIron
+	TArray<FString> Words;
+	(Style.IsNone() ? FString() : Style.ToString()).ParseIntoArray(Words, TEXT("-"));
+	for (const FString& Word : Words)
+	{
+		Suffix += Word.Left(1).ToUpper() + Word.Mid(1);
+	}
+	for (const FString& End : {Suffix, FString()})
+	{
+		for (int32 Own = Name.IsEmpty() ? 0 : FMath::Max(Level, 1); Own > 0; --Own)
+		{
+			if (UClass* Class = ModelOf(Name + (Own > 1 ? FString::FromInt(Own) : FString()) + End))
+			{
+				return Class;
+			}
+		}
+	}
+	return AWarPlainBuilding::StaticClass();
+}
+
+UClass* WarBuildingLook::ClassOf(FName Type, int32 Level)
+{
+	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
+	return ClassOf(Type, Level, Sheet ? StyleOf(Sheet->Race) : FName());
 }
 
 UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour)
@@ -198,6 +242,10 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
 	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Made))
 	{
+		if (const ARTSBuilding* Seen = Cast<ARTSBuilding>(&Of))
+		{
+			Model->Wear(*Seen); // of the level it had
+		}
 		Model->SetBanners(Colour);
 		Model->SetProgress(Built);
 		Flags(*Made, Plan, Colour);

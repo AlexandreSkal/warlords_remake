@@ -127,6 +127,11 @@ void UWarBuilding::Show()
 	}
 	if (Model)
 	{
+		const ARTSBuilding* Look = Cast<ARTSBuilding>(WarBuildingLook::ClassOf(Type, Level)->GetDefaultObject());
+		if (Look && Model->Finished != Look->Finished)
+		{
+			Model->Wear(*Look); // a level of its own look
+		}
 		Model->SetBanners(Colour);
 		Model->SetProgress(Built);
 		for (UStaticMeshComponent* Flag : Flags)

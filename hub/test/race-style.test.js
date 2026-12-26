@@ -32,6 +32,11 @@ async function setup(t, source = JSON.stringify(style)) {
 
 test('the committed Dwarf style is valid', () => assert.deepEqual(validateRaceStyle(style, 'dwarves'), []));
 
+test('the style of the bases in the game is one of the race (T419)', () => {
+  assert.deepEqual(validateRaceStyle({ ...style, gameStyle: 'granite-iron' }, 'dwarves'), []);
+  assert.match(validateRaceStyle({ ...style, gameStyle: 'marble' }, 'dwarves').join(), /gameStyle/);
+});
+
 test('only units with an approved concept are references', async t => {
   const { content, unit } = await setup(t);
   await unit('dwarf-infantry', 'Dwarf Infantry', true);

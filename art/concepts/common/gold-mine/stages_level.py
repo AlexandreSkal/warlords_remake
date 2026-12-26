@@ -1,4 +1,5 @@
 """The two stages before the finished Gold Mine of level 3 (T391): 1 the ruin, 2 half restored.
+Those of level 2 are in stages_level_2.py, with the helpers of this file.
 
 build_level.py builds the finished mine, its posts in two timbers, and calls take_apart(). As at
 level 1 a stage hides groups or lays them down (`lay`), so all stages are made of the same pieces
@@ -156,4 +157,8 @@ def take_apart(stage, names):
     G = {**names, "pieces": solid.pieces}
     if stage == 1:
         drop("flow", "line")
-    (ruin if stage == 1 else half_restored)()
+    if G["LEVEL"] == 2:
+        import stages_level_2 as level_2
+        (level_2.ruin if stage == 1 else level_2.half_restored)(G)
+    else:
+        (ruin if stage == 1 else half_restored)()
