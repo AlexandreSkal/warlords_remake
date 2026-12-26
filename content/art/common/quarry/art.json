@@ -2049,6 +2049,66 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "animation/level-2-construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:18:36.392Z",
+          "author": "claude",
+          "note": "The quarry of level 2 comes back by itself, 28 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T455). One number drives it all. The two carts get up one after the other, the fallen stones fly back into the brow, the second cart fills from the last rubble. It ends grey, neutral; the last second shows it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4506838,
+              "sha256": "b7bc3b00d9094f3df59cc6233d119e2dbdbcb1ee55924e74bbc44ca9498d462c"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3513024,
+              "sha256": "64e947e40008d47d0d39d1067e0e391b89a294e276d86d7f0631bd69af0b3ef9"
+            },
+            {
+              "name": "level-2-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2669807,
+              "sha256": "77f226606b4bda0ca178dc0336dafd303b4afe9b38dbc790a48494ed14040e0e"
+            },
+            {
+              "name": "quarry-level-2-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31220172,
+              "sha256": "daa278ad99fc1bb1299bcbb373df7e8ca11c8791f437c7fd1bd3506eafdd9525"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level_2.py",
+            "settings": "art/models/common/quarry/run_coming_back.sh level-2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-2 passes: every corner of the approved ruin, half restored quarry and light model is in its place. Some pieces may pass through each other on their way. 25,309 triangles at most at once, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-2-stage-1@v001",
+            "model/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: volta da pedreira"
     }
   },
   "steps": {
