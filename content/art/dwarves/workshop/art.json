@@ -719,6 +719,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:47:14.204Z",
+          "author": "claude",
+          "note": "The Workshop going up, 51 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T449). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 15860667,
+              "sha256": "50df0b14eaa4f772211cdf2d42a4db9b590a07ad7779b7fa521f079e8d4a7186"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4895406,
+              "sha256": "9d34344089cb59c89bd2f333e9473a2de6e5f29b018f8700c96ab61ab6e3e85b"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5208551,
+              "sha256": "26bb61de939d1bc442c4c0f28031d506d2232f43bf3843daff602f29e47fae57"
+            },
+            {
+              "name": "workshop-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34156676,
+              "sha256": "60c2bce05e1b61071bd1479ac4e5e00f634f44c865cb004a390a4944bc4fb348"
+            },
+            {
+              "name": "workshop-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 45070,
+              "sha256": "2a313c298d895be992ff885a79acfa0bbebd465b1b731950151c7c73ec74c013"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/workshop/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The second hoist, for the chimneys, and the order after stage 2 are in no approved picture; its arm leaves the picture at the top for a moment. Smiths may pass through things, and one stands in the air for a moment when his scaffold is taken down. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

@@ -1,7 +1,7 @@
 ---
 id: T440
 title: Concept of the Crystal Mine, level 2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T440-crystal-mine-level-2
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the concept of the Crystal Mine, level 2, in the Hub and approve it or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ approved `concept/character` (VA02) and the WBC2 picture BRC1, told apart from l
 - [x] `concept/level-2` has `sheet.png` and `in-game.png`, linked with `--from concept/character@v001`.
 - [x] `concept/levels` shows the three levels at one scale, each told apart at once.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves it.
+- [x] The owner approves it.
 
 ## Implementer report
 

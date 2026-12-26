@@ -1,7 +1,7 @@
 """High detail Ore Mine: the solid of its approved views with its materials baked (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <pyramid|works|front> [pixels] [level-3]
-    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> join [level-3]
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> <pyramid|works|front> [pixels] [level-2|level-3]
+    blender -b --factory-startup --python-exit-code 1 -P make_high.py -- <out dir> join [level-2|level-3]
 
 One process for each part, each with its own picture set, so they can run together; `join` writes ore-mine-high.glb.
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with.
@@ -15,9 +15,9 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 OUT, PART, *rest = sys.argv[sys.argv.index("--") + 1:]
-LEVEL = 3 if "level-3" in rest else 1
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in rest), 1)
 SIZE = next((int(a) for a in rest if a.isdigit()), 4096)
-NAME = "ore-mine-level-3-high" if LEVEL > 1 else "ore-mine-high"
+NAME = f"ore-mine-level-{LEVEL}-high" if LEVEL > 1 else "ore-mine-high"
 PARTS = {"works": ("vat", "upper", "lower", "bars", "roller", "line", "tub-", "metal", "rocks", "hood", "prop", "chimney"),
          "front": ("cart", "ore", "keg", "rail", "sleeper", "jamb", "stone", "tube", "buttress", "tongue", "bench")}
 Path(OUT).mkdir(parents=True, exist_ok=True)

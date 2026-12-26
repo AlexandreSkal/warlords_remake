@@ -472,8 +472,13 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   clicks, room, blows and the selection ring. A group gives wide bodies more room. The nav mesh
   does not know them: a machine still takes every lane a man fits through.
   `forward` in `capsule` (cm) moves the model to the middle of its circle when it is longer in front (the Battering Ram, T444).
+  `at` in `wheel` says where its wheels stand (cm to the front and to the side of the model, one of each pair): the renderer
+  looks for the ground under each and draws the machine leaning with it, also its wreck (`URTSUnitRenderer::Lean`, T452). It
+  is stiff, so over a hump the middle wheels may be some centimetres in the ground. Only the look leans: capsule, ring and
+  rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
-  films it (`film <name>`, `film off`); `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
+  films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
+  the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
@@ -622,6 +627,17 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
+### What is left of a destroyed building (T452)
+
+`AWarRuins` (`Game/Buildings/WarRuins.h`) takes the look of the building as it stood, breaks it down into the ground behind
+dust (`UWarEffects::Crumble`) and leaves `SM_<Name>Rubble`, its own broken walls in its own material, for `rubble-seconds`.
+
+    blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_rubble.py -- WarlordsSpike/SourceArt/<Name> [look.png]
+    scripts/headless.sh "scripts/ue/import_building.py <Name> --rubble"
+
+Do both for every new building or level, after its import; without its own it leaves that of the Armory, as stand-ins do.
+Under a minute each; the same name gives the same ruin.
+
 ## Mines: the Ore Mine (T381)
 
 A mine is found on the map, so it is drawn by `AWarMineSite` (`Game/Economy/WarMine.h`), which wears `BP_<Name>`:
@@ -647,7 +663,7 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
 - The Gold Mine (T384): `export_mine.py -- GoldMine gold-mine ...`, `import_mine.py GoldMine`, `MINE_KIND=gold`. Its shade
   comes as one `tones.npz`. A loose stone that swells or shrinks stays one column: its size is the length of its turn in
-  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. The maps have none of level 1, only 2 and 3, which wear it larger.
+  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. The maps have none of level 1, only 2 and 3.
 - Kill an import that hangs, and import again before you look: a new table with an old mesh tears the pieces apart. The
   `timeout` of a shell does not end the editor under `headless.sh`; look with `pgrep -af UnrealEditor`.
 - The Quarry (T386): `export_mine.py -- Quarry quarry <work> <light.glb> <pictures> .../SourceArt/Quarry`, then
@@ -665,6 +681,8 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
 - The Gold Mine of level 3 (T417) is 13 m tall and 0.9 m wider than its round plot at the heap and the carts: units walk
   round its simple shapes there. 2,483 columns, 10 MB. `L_Match` and `L_Westeros` have gold mines of this level.
+- The Gold Mine of level 2 (T447): `export_mine.py -- GoldMine2 gold-mine ... level-2`, `import_mine.py GoldMine2`, `MINE_KIND=gold
+  MINE_LEVEL=2`. With `level-2` the export takes `coming_back_level_2.py` when the mine has one, else `coming_back_level.py`.
 - The Crystal Mine of level 3 (T424): `CrystalMine3 crystal-mine`. Its `dull` also finds the orange and red crystals: they
   are purer in colour than wood. The stone stands 1.8 m of the art behind the middle, for the carts to fit. 2,857 columns, 12 MB.
 - The Quarry of level 3 (T425): `export_mine.py -- Quarry3 quarry ... level-3`, `import_mine.py Quarry3`, `MINE_KIND=stone
@@ -695,6 +713,11 @@ name is that of `content/balance/` without spaces, because the match looks for `
   BUILD_NEEDS=citadel
   BUILD_RUNNER="-12 12" BUILD_HERO="560 620" BUILD_SPOT="1080 480" BUILD_OTHER="15 -13" BUILD_WIDE_BOTH=62 scripts/play_match.sh --build <out-dir>`. `fbx.finished` and `fbx.site` read what `make_light.py` and `make_going_up.py`
   leave, for the next clay building too. Its two weapon racks stand on cells that the footprint leaves free.
+- The Dwarf Foundry (T450): `export_foundry.py -- <foundry-light.glb> <foundry-going-up.npz> <folder of foundry_*.png>
+  .../SourceArt/Foundry`, `import_building.py Foundry`. Only its crane has a movement of its own, that of the clay Citadel with
+  other numbers (`citadel.code(C=...)` in its `site_move.py`); boulders, axle, hoop and saw go in hops of copies with straight paths.
+  Seen with `BUILD="foundry B F" BUILD_NAME=Foundry BUILD_WIDE=36 BUILD_NEEDS=citadel BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
+  BUILD_SPOT="1080 480" BUILD_OTHER="13 -8" BUILD_WIDE_BOTH=50 scripts/play_match.sh --build <out-dir>`.
 
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 

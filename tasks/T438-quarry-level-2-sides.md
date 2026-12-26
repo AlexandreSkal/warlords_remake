@@ -1,7 +1,7 @@
 ---
 id: T438
 title: Sides and stages of the Quarry, level 2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T438-quarry-level-2-sides
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides, the ruin and the half restored stage of the Quarry, level 2, in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ each with `sheet.png`, `in-game.png` and four sides.
 - [x] No builders, scaffolding, crane, emblem or people of the quarry; the owner's colour is grey in the stages.
 - [x] The stages of level 3 did not change (hash of every name, place and vertex, before and after).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner approved them (2026-12-26, by starting the next stage in the Hub).
 
 ## Implementer report
 

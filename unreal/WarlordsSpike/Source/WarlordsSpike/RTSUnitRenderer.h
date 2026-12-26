@@ -26,6 +26,22 @@ namespace RTSUnitAnimation
 	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action);
 }
 
+/** How a machine rests on the ground (T452). */
+struct FRTSUnitRest
+{
+	double Height = 0.0;                      // of the ground under its middle
+	FVector2D Slope = FVector2D::ZeroVector;  // how much it rises for each cm along X and Y
+
+	double At(const FVector2D& Off) const { return Height + (Slope | Off); }
+	/** From upright to leaning. */
+	FQuat Lean() const { return FQuat::FindBetweenNormals(FVector::UpVector, FVector(-Slope.X, -Slope.Y, 1.0).GetSafeNormal()); }
+	/**
+	 * The stiff frame that fits the ground under its wheels best, no wheel deeper in it than need be. Ground: X and Y from its
+	 * middle, Z a height. False when the points say nothing, as those of one side only.
+	 */
+	WARLORDSSPIKE_API static bool On(TConstArrayView<FVector> Ground, FRTSUnitRest& Rest);
+};
+
 /** All copies of one mesh (a body, a helmet, an axe), drawn as one. */
 USTRUCT()
 struct FRTSUnitBatch
@@ -99,6 +115,13 @@ private:
 		FVector WasSized = FVector::OneVector;
 		bool bWasGone = false;
 		bool bMoved = false; // one of its pieces moved then
+
+		// Of a machine
+		FRTSUnitRest Rest;                       // as it is drawn
+		FRTSUnitRest Ground;                     // where it is going to
+		FVector RestAt = FVector::ZeroVector;    // the middle of its foot then
+		bool bRests = false;                     // both are known
+		bool bSettles = false;                   // it is not there yet
 	};
 
 	void Show(FUnit& Unit);
@@ -106,6 +129,8 @@ private:
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
 	/** Army: where units that walk there truly are, or null. bAll: also when the unit itself did not move. */
 	void Move(FUnit& Unit, const class URTSUnitMovement* Army, bool bAll);
+	/** A machine leans with the ground under its wheels: At, its middle, and how it is turned. False when it stands upright. */
+	bool Lean(FUnit& Unit, const FVector& At, const FQuat& Turned);
 	/** Whether its own meshes draw it, which the movement has to know. */
 	void Tell(const FUnit& Unit) const;
 	void Dye(const FUnit& Unit);
@@ -118,6 +143,7 @@ private:
 	TArray<FUnit> Units;
 	bool bOnGpu = true;
 	int32 LookedAt = 0;
+	float Frame = 0.f;   // seconds of this one
 	uint32 Turn = 0;     // of the units that are looked at though they stand
 	float SeenIn = 0.f;  // seconds to the next MarkSeen
 };

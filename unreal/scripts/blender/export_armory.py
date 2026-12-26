@@ -7,13 +7,11 @@ place, moved by site_move.py there. The texture coordinates are those told in ex
 The art is in the metres of the game: 11 m wide on the 6 x 6 cells of 2 m of the rules.
 """
 import json
-import math
 import os
 import shutil
 import sys
 
 import bpy
-import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "..", "art", "models", "dwarves", "armory")]
@@ -25,26 +23,14 @@ NAME, SIDE = "Armory", 7
 os.makedirs(OUT, exist_ok=True)
 
 
-def round_shape(x, y, low, high, n=12):
-    """low, high: height and radius."""
-    return [(x + r * math.sin(a), y - r * math.cos(a), z) for z, r in (low, high) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
-
-
-def box(low, high, top=None):
-    """top: x and y of the upper face, when it is smaller."""
-    (x0, y0, z0), (x1, y1, z1) = low, high
-    u0, v0, u1, v1 = top or (x0, y0, x1, y1)
-    return [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (u0, v0, z1), (u1, v0, z1), (u1, v1, z1), (u0, v1, z1)]
-
-
 def hulls(name):
     """Skirt, wall and dome; four pillars and four turrets; three buttresses, gate, ramp and the racks."""
-    shapes = [round_shape(0, 0, (0, 4.75), (2.2, 4.0)), round_shape(0, 0, (2.2, 3.95), (8.95, 3.3)), round_shape(0, 0, (8.95, 3.1), (11.9, 1.0))]
-    shapes += [round_shape(3.13 * x, 3.13 * y, (0, 1.36), (6.6, .85), 8) for x in (-1, 1) for y in (-1, 1)]
-    shapes += [round_shape(x, y, (6, .2), (11.7, .8), 8) for x, y in ((0, -3.1), (3.1, 0), (0, 3.1), (-3.1, 0))]
-    shapes += [box((3.2, -1.06, 0), (5.48, 1.06, 2.7), (3.2, -.5, 4.0, .5)), box((-5.48, -1.06, 0), (-3.2, 1.06, 2.7), (-4.0, -.5, -3.2, .5)), box((-1.06, 3.2, 0), (1.06, 5.5, 2.7), (-.5, 3.2, .5, 4.0))]
-    shapes += [box((-1.28, -4.88, 0), (1.28, -3.5, 3.55)), box((-1.17, -6.15, 0), (1.17, -4.45, .95), (-1.17, -4.6, 1.17, -4.45))]
-    shapes += [box((x, -5.47, 0), (x + 2, -4.63, 2.3)) for x in (-4.05, 2.05)]
+    shapes = [fbx.round_shape(0, 0, (0, 4.75), (2.2, 4.0)), fbx.round_shape(0, 0, (2.2, 3.95), (8.95, 3.3)), fbx.round_shape(0, 0, (8.95, 3.1), (11.9, 1.0))]
+    shapes += [fbx.round_shape(3.13 * x, 3.13 * y, (0, 1.36), (6.6, .85), 8) for x in (-1, 1) for y in (-1, 1)]
+    shapes += [fbx.round_shape(x, y, (6, .2), (11.7, .8), 8) for x, y in ((0, -3.1), (3.1, 0), (0, 3.1), (-3.1, 0))]
+    shapes += [fbx.box((3.2, -1.06, 0), (5.48, 1.06, 2.7), (3.2, -.5, 4.0, .5)), fbx.box((-5.48, -1.06, 0), (-3.2, 1.06, 2.7), (-4.0, -.5, -3.2, .5)), fbx.box((-1.06, 3.2, 0), (1.06, 5.5, 2.7), (-.5, 3.2, .5, 4.0))]
+    shapes += [fbx.box((-1.28, -4.88, 0), (1.28, -3.5, 3.55)), fbx.box((-1.17, -6.15, 0), (1.17, -4.45, .95), (-1.17, -4.6, 1.17, -4.45))]
+    shapes += [fbx.box((x, -5.47, 0), (x + 2, -4.63, 2.3)) for x in (-4.05, 2.05)]
     return fbx.hulls(name, shapes, 1)
 
 

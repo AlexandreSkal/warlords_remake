@@ -76,3 +76,6 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
   dome by crane, then paddles, blue ring, and the crane is taken down.
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load) as in the Armory, with the turns of the
   crane in the `.json`.
+
+In Unreal (T450): `site_move.py` is this movement as shader code, `verify_site_move.py <work>/foundry-going-up.npz` compiles
+it and compares every corner (within 0.19 mm). `unreal/scripts/blender/export_foundry.py` writes the files.

@@ -26,6 +26,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> MoveFast;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "1")) float MoveFastSpeed = 400.f;
 
+	/**
+	 * Where the wheels of a machine touch the ground, cm from its middle, front to +X. With them it is drawn leaning with
+	 * the ground (T452); without, a unit stands upright on any slope, as men do.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Wheels;
+
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;

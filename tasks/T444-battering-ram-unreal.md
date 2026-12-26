@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Battering Ram in the Hub and press "Approve it in the game", or leave a note
+owner_action: Look at the newer version, VA03 of T452; it answers both notes on VA02
 ---
 
 ## Goal

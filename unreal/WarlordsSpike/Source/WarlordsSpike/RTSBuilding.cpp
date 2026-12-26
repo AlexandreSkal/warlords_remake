@@ -67,6 +67,7 @@ void ARTSBuilding::Wear(const ARTSBuilding& Other)
 {
 	Finished = Other.Finished;
 	Site = Other.Site;
+	Rubble = Other.Rubble;
 	SmokePuffs = Other.SmokePuffs;
 	Lights = Other.Lights;
 	BuildSeconds = Other.BuildSeconds;

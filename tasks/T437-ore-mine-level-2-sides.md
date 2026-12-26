@@ -1,7 +1,7 @@
 ---
 id: T437
 title: Sides and stages of the Ore Mine, level 2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T437-ore-mine-level-2-sides
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the four sides, the ruin and the half restored stage of the Ore Mine, level 2, in the Hub and approve them or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ stage, each with `sheet.png`, `in-game.png` and four sides.
 - [x] `check_views.py <out> 12.2 foot vat`: opposite sides mirror each other, foot and vat never move,
       every stage has the size it may have.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] The owner approves them.
+- [x] The owner accepted them (2026-12-26, by starting the next stage in the Hub).
 
 ## Implementer report
 

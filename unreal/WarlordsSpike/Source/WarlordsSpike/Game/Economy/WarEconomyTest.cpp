@@ -442,9 +442,13 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
 	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2 * War::ModelScale(), 0.001);
 
+	bAll &= TestModel(*this, EWarResource::Gold, 2);
+	const AWarMineSite* Middle = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 2, War::Neutral, -20000.f)->GetOwner());
+	TestTrue(TEXT("level 2 of the Gold Mine has its own"), Middle->Finished && Middle->Finished != Gold && FMath::IsNearlyEqual(Middle->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+
 	bAll &= TestModel(*this, EWarResource::Gold, 3);
 	const AWarMineSite* Tall = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Gold, 3, War::Neutral, -12000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && FMath::IsNearlyEqual(Tall->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+	TestTrue(TEXT("level 3 of the Gold Mine has its own"), Tall->Finished && Tall->Finished != Gold && Tall->Finished != Middle->Finished && FMath::IsNearlyEqual(Tall->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
 	bAll &= TestModel(*this, EWarResource::Crystal, 3);
 	const AWarMineSite* Rich = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Crystal, 3, War::Neutral, -16000.f)->GetOwner());

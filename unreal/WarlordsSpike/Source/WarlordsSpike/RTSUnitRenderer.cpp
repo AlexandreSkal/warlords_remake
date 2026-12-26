@@ -5,6 +5,7 @@
 #include "Animation/AnimSequenceTransformProviderBuilder.h"
 #include "Animation/AnimSequenceTransformProviderData.h"
 #include "Animation/AnimSingleNodeInstance.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/InstancedSkinnedMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameViewportClient.h"
@@ -34,6 +35,36 @@ namespace
 	constexpr uint32 LookEvery = 8;
 	// The engine calls a thing rendered for 0.2 s after it was last marked.
 	constexpr float SeenEvery = 0.1f;
+	// Of machines: how far over and under a wheel its ground is looked for, the steepest it leans and how fast.
+	constexpr double WheelReach = 150.0, Steepest = 0.7, LeanRate = 9.0;
+}
+
+bool FRTSUnitRest::On(TConstArrayView<FVector> Ground, FRTSUnitRest& Rest)
+{
+	if (Ground.Num() < 3)
+	{
+		return false;
+	}
+	FVector Middle = FVector::ZeroVector;
+	for (const FVector& Each : Ground) { Middle += Each / Ground.Num(); }
+	double XX = 0.0, XY = 0.0, YY = 0.0, XZ = 0.0, YZ = 0.0;
+	for (const FVector& Each : Ground)
+	{
+		const FVector D = Each - Middle;
+		XX += D.X * D.X; XY += D.X * D.Y; YY += D.Y * D.Y; XZ += D.X * D.Z; YZ += D.Y * D.Z;
+	}
+	const double Spread = XX * YY - XY * XY;
+	if (Spread <= 0.001 * FMath::Square(XX + YY))
+	{
+		return false; // all in one line
+	}
+	Rest.Slope = FVector2D(XZ * YY - YZ * XY, YZ * XX - XZ * XY) / Spread;
+	Rest.Slope = Rest.Slope.GetClampedToMaxSize(Steepest);
+	Rest.Height = Middle.Z - (Rest.Slope | FVector2D(Middle));
+	double Deepest = 0.0;
+	for (const FVector& Each : Ground) { Deepest = FMath::Max(Deepest, Each.Z - Rest.At(FVector2D(Each))); }
+	Rest.Height += Deepest * 0.5; // a wheel a little in the ground and another a little over it, not one half buried
+	return true;
 }
 
 RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action)
@@ -276,6 +307,51 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 	Unit.ActionTimes = Clips.ActionTimes;
 }
 
+bool URTSUnitRenderer::Lean(FUnit& Unit, const FVector& At, const FQuat& Turned)
+{
+	const TArray<FVector2D>& Wheels = Unit.Clips->Wheels;
+	const ACharacter* Machine = Wheels.IsEmpty() ? nullptr : Cast<ACharacter>(Unit.Owner);
+	if (!Machine)
+	{
+		return false;
+	}
+	const FVector Foot = At - FVector(0.f, 0.f, Machine->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(RTSUnitWheels), false, Machine);
+	TArray<FVector, TInlineAllocator<8>> Ground;
+	for (const FVector2D& Wheel : Wheels)
+	{
+		const FVector Off = Turned.RotateVector(FVector(Wheel, 0.0));
+		FHitResult Hit;
+		// Only what never moves: neither a building nor another unit is ground.
+		if (GetWorld()->LineTraceSingleByObjectType(Hit, Foot + Off + FVector(0.0, 0.0, WheelReach), Foot + Off - FVector(0.0, 0.0, WheelReach), FCollisionObjectQueryParams(ECC_WorldStatic), Query)
+			&& !Hit.bStartPenetrating && FMath::Abs(Hit.ImpactPoint.Z - Foot.Z) < Steepest * Off.Size2D() + 15.0) // else it is a rock beside it
+		{
+			Ground.Add(FVector(Off.X, Off.Y, Hit.ImpactPoint.Z));
+		}
+	}
+	const bool bFound = FRTSUnitRest::On(Ground, Unit.Ground);
+	const FVector2D Went(Foot - Unit.RestAt);
+	Unit.RestAt = Foot;
+	if (!Unit.bRests || Went.SizeSquared() > FMath::Square(300.0)) // new here, or put somewhere else
+	{
+		Unit.bRests = bFound;
+		Unit.Rest = Unit.Ground;
+		Unit.bSettles = false;
+		return bFound;
+	}
+	if (!bFound)
+	{
+		Unit.Ground.Height = Unit.Ground.At(Went);
+	}
+	// It goes on along the slope it is on, so that on an even one nothing lags behind.
+	Unit.Rest.Height = Unit.Rest.At(Went);
+	const double Share = 1.0 - FMath::Exp(-LeanRate * Frame);
+	Unit.Rest.Height += (Unit.Ground.Height - Unit.Rest.Height) * Share;
+	Unit.Rest.Slope += (Unit.Ground.Slope - Unit.Rest.Slope) * Share;
+	Unit.bSettles = FMath::Abs(Unit.Ground.Height - Unit.Rest.Height) > 0.1 || !Unit.Ground.Slope.Equals(Unit.Rest.Slope, 0.001);
+	return true;
+}
+
 void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll)
 {
 	const ACharacter* Walker = !Unit.Place && Army ? Cast<ACharacter>(Unit.Owner) : nullptr;
@@ -291,7 +367,7 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll
 	const FQuat Turned = bOurs ? Place->FacingOf(*Unit.Owner).Quaternion() : Stands.GetRotation();
 	const bool bGone = Unit.Owner->IsHidden() || Unit.Clips->bUnseen;
 	// Most of an army stands: nothing of such a unit changed, and its meshes are where they were.
-	if (!bAll && !Unit.bMoved && bGone == Unit.bWasGone && At == Unit.WasAt && Turned == Unit.WasTurned && Stands.GetScale3D() == Unit.WasSized)
+	if (!bAll && !Unit.bMoved && !Unit.bSettles && bGone == Unit.bWasGone && At == Unit.WasAt && Turned == Unit.WasTurned && Stands.GetScale3D() == Unit.WasSized)
 	{
 		return;
 	}
@@ -303,12 +379,19 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll
 	++LookedAt;
 	const bool bAhead = bOurs && !(At == Stands.GetLocation() && Turned.Equals(Stands.GetRotation(), 1.e-6f));
 	const FTransform Lag = bAhead ? Stands.Inverse() * FTransform(Turned, At, Stands.GetScale3D()) : FTransform::Identity;
+	const bool bLeans = Lean(Unit, At, Turned);
+	const FQuat Tilt = bLeans ? Unit.Rest.Lean() : FQuat::Identity;
 	for (FPiece& Piece : Unit.Pieces)
 	{
 		FTransform Now = Piece.Own->GetComponentTransform();
 		if (bAhead)
 		{
 			Now = Now * Lag;
+		}
+		if (bLeans)
+		{
+			Now.SetLocation(FVector(Unit.RestAt.X, Unit.RestAt.Y, Unit.Rest.Height) + Tilt.RotateVector(Now.GetLocation() - Unit.RestAt));
+			Now.SetRotation(Tilt * Now.GetRotation());
 		}
 		if (bGone)
 		{
@@ -333,6 +416,7 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 	const bool bWanted = CVarGpuUnits.GetValueOnGameThread();
 	const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
 	LookedAt = 0;
+	Frame = DeltaTime;
 	++Turn;
 	for (int32 Index = 0; Index < Units.Num(); ++Index)
 	{

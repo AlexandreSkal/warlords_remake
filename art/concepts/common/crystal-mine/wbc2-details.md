@@ -69,6 +69,11 @@ At a glance: two colours of crystal, two carts, and the upper third of the stone
 Guesses: the outline of the second sign; the back. Different from the picture: rocks and barrels at the front right
 stand 0.6 to 0.9 m farther out, as at level 3, for the wheels of the orange cart.
 
+Razed (`BRC1d.RLE`, found in T445): the stone lies over the violet crystals and their cart as at level 1. The orange
+cart is thrown on its side, away from the stone, two wheels up, its load at its mouth; the orange crystals are short
+stumps with pieces round them; the two barrels stay near their place. `BRC2d.RLE` is the same with the red group
+broken and the red cart on its side too; our approved ruin of level 3 has that cart on its nose instead.
+
 ## Level 3 (BRC2)
 
 Sources: the game picture `BRC2.RLE` (142 x 172 pixels without its shadow; level 1 has 124 x 158) and the

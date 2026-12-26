@@ -2,8 +2,11 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/InstancedSkinnedMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "UObject/Package.h"
 #include "GameFramework/Character.h"
@@ -298,6 +301,127 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 		TestTrue(FString::Printf(TEXT("its actor is behind it: %.0f cm"), Behind), Behind > 10.0);
 		TestEqual(TEXT("in every frame it is drawn where it is"), DrawnThere, 20);
 	}
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitRestTest, "Warlords.RTSUnits.Rest",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSUnitRestTest::RunTest(const FString&)
+{
+	// Six wheels, more of the machine behind its middle than before it, as the Battering Ram.
+	const TArray<FVector2D> Wheels = {{72, 71}, {72, -71}, {-4, 71}, {-4, -71}, {-153, 71}, {-153, -71}};
+	const auto On = [&](TFunctionRef<double(const FVector2D&)> Height)
+	{
+		TArray<FVector> Ground;
+		for (const FVector2D& Each : Wheels) { Ground.Add(FVector(Each, Height(Each))); }
+		return Ground;
+	};
+	FRTSUnitRest Rest;
+	TestTrue(TEXT("an even slope"), FRTSUnitRest::On(On([](const FVector2D& P) { return 40.0 + 0.3 * P.X - 0.1 * P.Y; }), Rest));
+	TestTrue(TEXT("is followed as it is"), Rest.Slope.Equals(FVector2D(0.3, -0.1), 1.e-6) && FMath::IsNearlyEqual(Rest.Height, 40.0, 1.e-6));
+	const FVector Forward = Rest.Lean().RotateVector(FVector::ForwardVector);
+	TestTrue(TEXT("its nose goes up with it"), FMath::IsNearlyEqual(Forward.Z / Forward.Size2D(), 0.3, 0.02));
+	const TArray<FVector> Hump = On([](const FVector2D& P) { return FMath::Abs(P.X + 4) < 1 ? 20.0 : 0.0; });
+	TestTrue(TEXT("over a hump"), FRTSUnitRest::On(Hump, Rest));
+	double Deepest = 0.0, Highest = 0.0;
+	for (const FVector& Each : Hump)
+	{
+		Deepest = FMath::Max(Deepest, Each.Z - Rest.At(FVector2D(Each)));
+		Highest = FMath::Max(Highest, Rest.At(FVector2D(Each)) - Each.Z);
+	}
+	TestTrue(FString::Printf(TEXT("no wheel is deep in it or far above it: %.0f, %.0f"), Deepest, Highest), Deepest < 10.0 && Highest < 20.0);
+	TestFalse(TEXT("one side alone says nothing"), FRTSUnitRest::On(TArray<FVector>{{72, 71, 0}, {-4, 71, 5}, {-153, 71, 0}}, Rest));
+
+	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Warlords/DwarfRunner/SK_DwarfRunner.SK_DwarfRunner"));
+	UAnimSequence* Idle = Clip(TEXT("Idle"));
+	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (!TestTrue(TEXT("Runner content"), Body && Idle && Cube))
+	{
+		return false;
+	}
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	World->GetWorldSettings()->NotifyBeginPlay();
+	URTSUnitRenderer* Renderer = World->GetSubsystem<URTSUnitRenderer>();
+	// Ground that rises 15 degrees along X, its surface through the origin.
+	const FRotator Rise(15.f, 0.f, 0.f);
+	AStaticMeshActor* Hill = World->SpawnActor<AStaticMeshActor>(Rise.RotateVector(FVector(0, 0, -50)), Rise);
+	Hill->SetMobility(EComponentMobility::Movable);
+	Hill->GetStaticMeshComponent()->SetStaticMesh(Cube);
+	Hill->SetActorScale3D(FVector(100, 100, 1));
+	const auto Spawn = [&](double X, double Y, double Yaw, bool bMachine)
+	{
+		const FTransform At(FRotator(0, Yaw, 0), FVector(X, Y, X * FMath::Tan(FMath::DegreesToRadians(15.0)) + 88.0));
+		ACharacter* Unit = World->SpawnActorDeferred<ACharacter>(ACharacter::StaticClass(), At);
+		Unit->GetCharacterMovement()->GravityScale = 0.f;
+		Unit->GetMesh()->SetSkeletalMeshAsset(Body);
+		Unit->GetMesh()->SetRelativeLocation(FVector(0, 0, -88));
+		URTSUnitClips* Clips = NewObject<URTSUnitClips>(Unit, TEXT("Clips"));
+		Clips->Idle = Idle;
+		if (bMachine)
+		{
+			Clips->Wheels = Wheels;
+		}
+		Clips->RegisterComponent();
+		Unit->AddInstanceComponent(Clips);
+		Unit->FinishSpawning(At);
+		return Unit;
+	};
+	const auto Drawn = [&](const ACharacter* Unit)
+	{
+		const UInstancedSkinnedMeshComponent* All = Renderer->Drawn(Body);
+		FTransform Best = FTransform::Identity, Each;
+		double Least = MAX_dbl;
+		for (int32 Index = 0; All && Index < All->GetInstanceCount(); ++Index)
+		{
+			if (All->GetInstanceTransform(All->GetInstanceId(Index), Each, true) && FVector::Dist(Each.GetLocation(), Unit->GetActorLocation()) < Least)
+			{
+				Least = FVector::Dist(Each.GetLocation(), Unit->GetActorLocation());
+				Best = Each;
+			}
+		}
+		return Best;
+	};
+	const auto Off = [&](const ACharacter* Unit) // the wheel that is farthest from the ground
+	{
+		const FTransform At = Drawn(Unit);
+		double Most = 0.0;
+		for (const FVector2D& Each : Wheels)
+		{
+			const FVector P = At.TransformPosition(FVector(Each, 0.0));
+			Most = FMath::Max(Most, FMath::Abs(P.Z - P.X * FMath::Tan(FMath::DegreesToRadians(15.0))));
+		}
+		return Most;
+	};
+	ACharacter* Man = Spawn(-1000, 0, 0, false);
+	ACharacter* Machine = Spawn(0, 0, 0, true);
+	ACharacter* Across = Spawn(0, 1500, 90, true);
+	World->Tick(LEVELTICK_All, 0.05f);
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("a man stands upright on a slope"), Drawn(Man).GetUnitAxis(EAxis::Z).Equals(FVector::UpVector, 0.001));
+	TestTrue(FString::Printf(TEXT("a machine has its wheels on it: %.1f cm"), Off(Machine)), Off(Machine) < 3.0);
+	TestTrue(FString::Printf(TEXT("also across it: %.1f cm"), Off(Across)), Off(Across) < 3.0);
+	double Worst = 0.0;
+	for (int32 i = 0; i < 30; ++i)
+	{
+		const double X = i * 14.0;
+		Machine->SetActorLocation(FVector(X, 0, X * FMath::Tan(FMath::DegreesToRadians(15.0)) + 88.0));
+		Renderer->Tick(0.05f);
+		Worst = FMath::Max(Worst, Off(Machine));
+	}
+	TestTrue(FString::Printf(TEXT("and while it rolls uphill: %.1f cm"), Worst), Worst < 3.0);
+	Machine->SetActorRotation(FRotator(0, 180, 0));
+	Renderer->Tick(0.05f);
+	for (int32 i = 0; i < 40; ++i) { Renderer->Tick(0.05f); }
+	TestTrue(FString::Printf(TEXT("turned round it settles again: %.1f cm"), Off(Machine)), Off(Machine) < 3.0);
+	TestTrue(TEXT("its nose down now"), Drawn(Machine).GetUnitAxis(EAxis::X).Z < -0.2);
 
 	World->EndPlay(EEndPlayReason::Quit);
 	GEngine->DestroyWorldContext(World);
