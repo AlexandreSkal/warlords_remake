@@ -1,0 +1,5 @@
+CANVAS of second.png: the picture was made smaller and lies on a flat dark green canvas. The BUILDING now has the right size and place: do not enlarge or move it. Continue the grass, mud and path over the whole flat green area up to all four edges, with no seam and no border: one natural picture. The eight dwarves became too small: draw each one again LARGER, about 10 % of the height of the picture, as in guide-game.png and about at the places they have there; a dwarf is as tall as the opening of the door.
+Round plate [11], second.png: the shape cut out of the iron plate is a beer mug with one handle at the right, clear and dark, as large as the plate allows; in first.png too, one handle only.
+Copper hatch [17], second.png: it lies apart from the window above it, lower and to the right, as in first.png.
+Iron ball [19], both pictures: the kettle is a full round ball on the turret, not a dome.
+Tower roof [14], both pictures: a pointed ONION as in original.png, with a bulging belly that curves in again under the eaves.

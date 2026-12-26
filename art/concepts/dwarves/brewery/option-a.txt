@@ -1,0 +1,25 @@
+PARTS:
+1. Hall pole - KEEP: thin upright black iron post with a small ball on top, on the tip of the cap.
+2. Pointed cap - KEEP: a wide round hat with a pointed tip, slopes curving out to a flat edge, in neat rows of small golden tan wooden shingles with round lower ends, dark lines between.
+3. Timber ring - KEEP: a flat ring of straight light reddish brown beams around the cap, wider than the cap, open inside: a dark hollow shows between ring and cap.
+4. Six spokes - KEEP: square beams of the same wood from under the cap to the ring, their ends lying on it: two in front, one at each side, two behind.
+5. Shingle belt - KEEP: a wide sloping round belt of the same golden shingles, eight or nine rows, from the ring down to the stone rim.
+6. Stone rim - KEEP: one course of square cushion-like pale pinkish tan blocks with thin gaps, all around, between shingles and wall.
+7. Domed wall - KEEP: round and bulging like a beehive, much wider at the foot, plain warm ochre-brown clay with fine wavy level layers.
+8. Six windows - KEEP: upright pointed almonds, open and black, with a thick bright copper orange frame, in one row on the front and right of the wall.
+9. Door frame - KEEP: low round arch of rough separate blocks, leaning back with the wall, painted BLUE instead of green.
+10. Door - KEEP: two closed leaves of dark brown upright planks with black gaps.
+11. Two knockers - KEEP: side by side in the middle of the door, each a small pale gold head, pointed on top, over a round ring.
+12. Door sill - KEEP: one low flat pale tan step, its front edge round like the wall.
+13. Round tower - KEEP: upright, plain, the same clay, at the back right, growing out of the flank of the hall.
+14. Tower roof - KEEP: a pointed onion of the same golden shingles, bulging below and curving in under the eaves, with a straight tip.
+15. Tower pole - KEEP: short black iron post with a small pale ball.
+16. Two tower windows - KEEP: the same copper almonds, half as large: one under the eaves, one lower to its right.
+17. Blind window - KEEP: the same frame filled with brown clay, lower and further right.
+18. Turret - KEEP: thin upright clay cylinder with a thin lip, touching the right side of the tower, lower than its eaves.
+19. Iron ball - KEEP: one smooth dark iron ball with a little rust, on the turret like a head, a tiny bolt at its right.
+20. Turret window - KEEP: one small copper almond in its upper part.
+21. Two barrels - KEEP: upright, swelling in the middle, flat lid, raised hoops, all of black-grey iron, before the wall just right of the door.
+22. Rail - KEEP: six short black iron posts with small round heads, in three pairs with one thin rod in each pair and open gaps between the pairs, along the foot of the wall to the right of the barrels.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO iron dome, NO further blue, NO further windows, NO lamps, NO moss, NO iron straps on the door. Image 4 gives only realism and light.

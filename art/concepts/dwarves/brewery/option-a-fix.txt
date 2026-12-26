@@ -1,0 +1,4 @@
+CANVAS of second.png: the picture was made smaller and lies on a flat dark green canvas. The BUILDING now has the right size and place: do not enlarge or move it. Continue the grass, mud and path over the whole flat green area up to all four edges, with no seam and no border: one natural picture. The eight dwarves became too small: draw each one again LARGER, about 10 % of the height of the picture, as in guide-game.png and about at the places they have there; a dwarf is as tall as the opening of the door.
+Windows [8], second.png: SIX copper almonds in the row on the hall wall, as in first.png; the last one, at the right edge of the wall, is seen almost edge-on. One is missing.
+Rail [22], second.png: only ONE thin rod in each pair of posts, at the top, as in first.png.
+first.png: keep it as it is; copy it unchanged as sheet.png.

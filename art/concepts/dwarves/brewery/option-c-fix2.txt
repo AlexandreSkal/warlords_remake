@@ -1,0 +1,3 @@
+first.png: keep it as it is; copy it unchanged as sheet.png.
+Turret window [20] of second.png: one small open black almond with a copper frame in the upper part of the thin turret, facing the viewer, as in first.png; now it is missing.
+Dwarves of second.png: all eight a little LARGER, feet at the same places: 93 pixels tall in a picture 941 pixels high. The building keeps its size and place.
