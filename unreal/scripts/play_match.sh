@@ -18,7 +18,8 @@
 #     ("citadel 2": one of level 2)
 #   play_match.sh --raise <out-dir>  without one: a Citadel from level 1 to 5 by its key and
 #     its button, each level cancelled once; pictures and films (RAISE_QUICK=1: only pictures;
-#     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side)
+#     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side;
+#     RAISE_TYPE=eyrie RAISE_NAME=Eyrie: another building, beside a Citadel of level 5)
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
 #     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
