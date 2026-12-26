@@ -439,7 +439,7 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const UStaticMesh* Crystal = Model(EWarResource::Crystal, 8000.f);
 	TestEqual(TEXT("each kind has a model of its own"), TSet<const UStaticMesh*>({Metal, Stone, Gold, Crystal}).Num(), 4);
 
-	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
+	const auto Scale = [&](int32 Level, float X) { return CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, Level, War::Neutral, X)->GetOwner())->GetActorScale3D().X; };
 	TestEqual(TEXT("a level without a model of its own shows the first, as wide as its plot"), Scale(2, -8000.f), 1.2 * War::ModelScale(), 0.001);
 
 	bAll &= TestModel(*this, EWarResource::Gold, 2);
@@ -458,17 +458,23 @@ bool FWarMineModelTest::RunTest(const FString&)
 	const AWarMineSite* Hill = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Stone, 3, War::Neutral, 16000.f)->GetOwner());
 	TestTrue(TEXT("level 3 of the Quarry has its own"), Hill->Finished && Hill->Finished != Stone && FMath::IsNearlyEqual(Hill->GetActorScale3D().X, double(War::ModelScale()), 0.001));
 
-	bAll &= TestModel(*this, EWarResource::Metal, 3);
-	const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, 3, War::Neutral, 12000.f)->GetOwner());
-	TestTrue(TEXT("level 3 of the Ore Mine has its own"), Large->Finished && Large->Finished != Metal && FMath::IsNearlyEqual(Large->GetActorScale3D().X, double(War::ModelScale()), 0.001));
-	const UPrimitiveComponent* Flames = FindObjectFast<UPrimitiveComponent>(const_cast<AWarMineSite*>(Large), TEXT("Smoke"));
-	TestTrue(TEXT("with fire in it"), Large->SmokePuffs && Flames && Flames->IsVisible());
-	const TArray<float> Told = Flames ? Flames->GetCustomPrimitiveData().Data : TArray<float>();
-	TestTrue(TEXT("full grown, because the flames know the progress"), Told.Num() > 0 && Told[0] == 1.f);
-	UWarMine* Mine = Large->FindComponentByClass<UWarMine>();
-	Mine->Stock = 0;
-	Mine->Show();
-	TestFalse(TEXT("that goes out when it is dry"), Flames && Flames->IsVisible());
+	const UStaticMesh* Second = nullptr;
+	for (const int32 Level : {2, 3})
+	{
+		bAll &= TestModel(*this, EWarResource::Metal, Level);
+		const AWarMineSite* Large = CastChecked<AWarMineSite>(Test.Mine(EWarResource::Metal, Level, War::Neutral, 12000.f + 8000.f * (3 - Level))->GetOwner());
+		TestTrue(FString::Printf(TEXT("level %d of the Ore Mine has its own"), Level),
+			Large->Finished && Large->Finished != Metal && Large->Finished != Second && FMath::IsNearlyEqual(Large->GetActorScale3D().X, double(War::ModelScale()), 0.001));
+		Second = Large->Finished;
+		const UPrimitiveComponent* Flames = FindObjectFast<UPrimitiveComponent>(const_cast<AWarMineSite*>(Large), TEXT("Smoke"));
+		TestTrue(TEXT("with fire in it"), Large->SmokePuffs && Flames && Flames->IsVisible());
+		const TArray<float> Told = Flames ? Flames->GetCustomPrimitiveData().Data : TArray<float>();
+		TestTrue(TEXT("full grown, because the flames know the progress"), Told.Num() > 0 && Told[0] == 1.f);
+		UWarMine* Mine = Large->FindComponentByClass<UWarMine>();
+		Mine->Stock = 0;
+		Mine->Show();
+		TestFalse(TEXT("that goes out when it is dry"), Flames && Flames->IsVisible());
+	}
 	return bAll;
 }
 

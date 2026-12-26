@@ -2185,6 +2185,64 @@
         }
       ],
       "title": "Nível 2: volta da mina"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:21:52.017Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 2: held by blue in a match, and razed, coming back by itself (0.30 to 1), with flames in the chimney and both low hoods. In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4307599,
+              "sha256": "615e421b7f9d96f6c4a33ca45108ca431102b32c03a898c1cf083ffcdd72a622"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4041334,
+              "sha256": "e1ce8bdea2cb3119408e3425258048dd552d7d02f94fd04963c0945b3e1663d5"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9845249,
+              "sha256": "aee5d3f51a818dadc64600acc57cd452a74dc09bc0980757a471014ec7046aa5"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3519125,
+              "sha256": "54996ef077cdc45538489b9e0a1ccbb390165db85f17af60ca4ead5bdccfe8a6"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on gate and carts, ruin and return, flames that go out when it is dry"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: no jogo"
     }
   },
   "steps": {

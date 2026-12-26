@@ -129,4 +129,5 @@ comes back when the blocks on its place are gone. Fallen pieces of the ruin may 
 
 `unreal.json` tells what the export needs besides the art: simple shapes, lamp, seconds of the return. How to make it:
 "Mines" in `unreal/NOTES.md`.
-Level 3 (T410) has its own numbers in `unreal-level-3.json`, with the flames (`fires`) that the models leave out.
+Levels 2 (T461) and 3 (T410) have their own numbers in `unreal-level-2.json` and `unreal-level-3.json`, with the flames
+(`fires`) that the models leave out.

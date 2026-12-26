@@ -1,7 +1,7 @@
 ---
 id: T454
 title: Return animation of the Ore Mine, level 2
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T454-ore-mine-level-2-return
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the return of the Ore Mine, level 2, in the Hub and approve it or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ mine of level 2 (`BRM1`) from its ruin to the finished mine, as at level 1, driv
 - [x] Levels 1 and 3 move exactly as before.
 - [x] The film shows the approved ruin, half restored mine and finished mine; a second one stops and runs backwards.
 - [x] In the Hub as review.
-- [ ] The owner accepted it.
+- [x] The owner accepted it (2026-12-26, by starting the next stage in the Hub).
 
 ## Implementer report
 
