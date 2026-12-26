@@ -130,4 +130,5 @@ The commands of level 3 with `level-2`; `coming_back_level_2.py` has its sizes, 
 ## In Unreal (T384)
 
 `unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return. How to import it
-again: "Mines" in `unreal/NOTES.md`. Level 3 (T417) has its own numbers in `unreal-level-3.json`.
+again: "Mines" in `unreal/NOTES.md`. Levels 2 (T447) and 3 (T417) have their own numbers in
+`unreal-level-2.json` and `unreal-level-3.json`.

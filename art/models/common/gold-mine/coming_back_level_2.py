@@ -7,7 +7,7 @@ are stacked on the deck, and the trough waits beside the heap from then until th
 import numpy as np
 
 import coming_back_level as three
-from coming_back_level import up
+from coming_back_level import one, up  # one: the rules of level 1, which export_mine.py asks for
 
 # What leans on each other in the ruin comes up as one piece: the broken deck with the timber across it, and the platform.
 WRECK = r"deck0-|rail0-|rim0-|joist0-|strut0-|post-fl-up"
