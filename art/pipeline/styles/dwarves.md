@@ -24,7 +24,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Dwarf heavy | berserker | same skeleton, wider mesh with armour skinned on |
 | Titan | titan-dwarf | own body and rig |
 | Creature | griffon | own quadruped + wings rig |
-| Machine | ballista, battering-ram | no T-pose; parts and wheels as separate objects |
+| Machine | ballista, battering-ram, catapult | no T-pose; parts and wheels as separate objects |
 
 ## Units: what stays, what changes
 
@@ -41,6 +41,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Griffon | pale plumage, eagle head, lion body | heavier mountain griffon, thick neck ruff, brass leg rings |
 | Ballista | four-wheeled wooden bolt thrower | iron-bound low carriage, stepped side plates |
 | Battering Ram | horned beast head, bark log in two rope slings, ridge pole on three A frames, round half-and-half shields, row of spikes, six solid wheels; no roof, no crew | the original with real materials (option A, owner, T320): warm red-brown wood, blue-grey iron, goat-like head of worn copper-bronze, blue on the log band, the front half of the shields and the spike bands |
+| Catapult | long arm over two fan-shaped towers, round-bellied counterweight with stones, yellow teardrop sling with an iron ball, half-moon plates, riveted plough ends, four drum wheels; no crew | three options wait for the owner (T484) |
 
 ## Prompt skeleton
 

@@ -476,6 +476,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:32:16.337Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 555,862 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Without barrels and rail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2018103,
+              "sha256": "11a518d88624a359e78d0e2c8ae5dcac384a9f5ce75fb9b5fb3fedbc68b3e477"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1872375,
+              "sha256": "d7b8255ee711fd7f08950a8ce1bb351a6d4e5af37ebd45ff0b03bd3a724510f1"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5464922,
+              "sha256": "6ea59564d809b52c54909af221c201d01013f0472de24be580a2bf487ac813ce"
+            },
+            {
+              "name": "brewery-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 50996320,
+              "sha256": "d033524c8c5b4b9339e7984fb7de7bcd69072e8409950345d5958a9e8331ffdd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/brewery/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.9% the same, 5% lighter, clay up to 10%"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Brewery pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:32:17.947Z",
+          "author": "claude",
+          "note": "10,273 triangles with barrels and rail (1,026, loose object), two materials (brewery, and team for the blue stones of the door arch), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4044009,
+              "sha256": "71c256ea61bf9bc25cc1076ef29bdb98220e7e2e4d9cc63859514e4dd128b545"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2032127,
+              "sha256": "bcd997d8c19cfbad5afe4ea1a35a53c2835759713b4fba42c3f5e8adab535b7e"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1926232,
+              "sha256": "a13a1036b223a87a75ca1302f396e2eabc85b79d3b0a4cf545490073f10db6c8"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5261668,
+              "sha256": "e3505cb18fdba5e4fe284e9284eeddd288eb106ecb368ede543c34c3ceb29f4f"
+            },
+            {
+              "name": "brewery-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13093388,
+              "sha256": "d56300fe76b8d09ca24e92703e4d83f6108856da93b0c09cfdc7c66c203154e8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/brewery/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.4% the same, colour within 4% of the approved sides, the blue arch up to 10% darker. Up close the shingle ends have corners and the edge of the tower roof is a little ragged. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Brewery pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:32:18.777Z",
+          "author": "claude",
+          "note": "7,022 triangles with crane and stock: walls of hall, tower and turret of the light model cut, same surface and same picture. Objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3911030,
+              "sha256": "db659d6d02d465404dac66ac6beea30795a20448fdba4ecca32358acc2b781ed"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2117802,
+              "sha256": "c1454a202613703a77c8bcceb1f35782a709c0dccd843a41f6da76f8407e87b2"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 783614,
+              "sha256": "004758751cfcb478993ee59f41ab26417e8ad64781bca947c04da36adeb6cfc5"
+            },
+            {
+              "name": "brewery-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12756364,
+              "sha256": "d79bcea4b8e774a549cfd5da801f175b09875732a3e860175dc0150baa6cc944"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/brewery/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.6% the same, colour within 5% of the approved stage; stones on the ground a little lighter. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:32:19.649Z",
+          "author": "claude",
+          "note": "11,485 triangles with scaffolding, crane and stock: walls of the light model with their rim, same surface and same picture; arch, door, timber ring, shingles and ball wait on the ground. Objects wall, props, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3905030,
+              "sha256": "f4d2360b1d60415565d4173eeb11fa39774a3b7b1c0b53a6c3e0d36ebbd1cdfc"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2621175,
+              "sha256": "8edd2069b4d72f637bfc659d800cbb1ded0048355844edd3455a87532c5862d4"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 889550,
+              "sha256": "7ad49d09218218ed0dd0cd5de6d6acec51e11310511148c81b1953a1939c4755"
+            },
+            {
+              "name": "brewery-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13323588,
+              "sha256": "0386ba04b1f66e05ea51ac419b0e4a7f6e0644dab93322f17785f40b7345eaa9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/brewery/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.3% the same, colour within 2% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {
