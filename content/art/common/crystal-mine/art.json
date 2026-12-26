@@ -1470,8 +1470,8 @@
       "title": "Nível 3: volta da mina"
     },
     "model/level-3-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2074,8 +2074,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "animation/level-2-construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
