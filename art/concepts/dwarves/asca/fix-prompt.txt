@@ -1,0 +1,6 @@
+Use your image generation tool to EDIT one existing picture, old-sheet.png: three views of one siege machine on white. Save the result in the current folder as sheet.png (copy the full size original from where the tool stores it). Image 2 (original.png) and image 3 (original-game.png) are the original of the old game: they show how the corrected parts look. Look at the result; if a listed change is missing, or something else changed, do it once more. Do nothing else.
+
+CHANGES, in every view where the part is seen:
+@FIX@
+
+KEEP EVERYTHING ELSE exactly as it is: the three views, their places, size and camera, every other part, colours, plain pure white background, no shadow on the ground, no text, no new parts. The three views show one and the same machine.
