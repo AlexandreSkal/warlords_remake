@@ -147,8 +147,8 @@
       "title": "Moderna: Casa da Caldeira"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -199,6 +199,11 @@
       "done": "2026-12-26T21:45:46.969Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T22:00:59.158Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
