@@ -9,8 +9,8 @@
   "style": "wbc2",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -145,6 +145,13 @@
         }
       ],
       "title": "Moderna: Berço de Carvalho e Menires"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-26T03:14:30.446Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
