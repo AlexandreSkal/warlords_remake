@@ -2020,6 +2020,58 @@
         }
       ],
       "title": "Nível 2: ruína"
+    },
+    "model/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:43.254Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 12,427 triangles, same picture set, foot, rubble and lower stone exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3247409,
+              "sha256": "15c84c52351b654655fbcb927c73d3ffb7ebc7061b08f6df0bacabf6f5dd137f"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1404887,
+              "sha256": "f4a4d69d700961c2c122445dee52f4404500e20e520186344f672554ad316907"
+            },
+            {
+              "name": "crystal-mine-level-2-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10961704,
+              "sha256": "b3ba3632737b8a460be1a955acf46df943c2479867ad7017fed16dca2df30826"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
