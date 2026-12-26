@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "eyrie",
+  "name": "Eyrie",
+  "kind": "building",
+  "unitId": "bae0",
+  "style": "wbc2",
+  "slots": {}
+}
