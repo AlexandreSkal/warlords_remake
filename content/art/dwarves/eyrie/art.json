@@ -287,6 +287,43 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/levels": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:06.344Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera, to compare",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4302508,
+              "sha256": "8e30c16d9cd7466464237e83d26cde6d0b6eacb42349c6aadf688d1bdc1e4e18"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/dwarves/eyrie/character/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Told apart at once: squat folded crag; tall pointed crag; hood and second nest"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
