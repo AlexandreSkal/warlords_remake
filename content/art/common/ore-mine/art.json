@@ -1895,6 +1895,56 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:09.532Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 381,054 triangles, source of the detail, not the game model. Not made in Tripo, whose file server still answers 403. The flames of the concept are left out: in the game they are an effect",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1682729,
+              "sha256": "cd5487e78596202390ccb9713ed35410d81fee9da8c56d759aec7626b733447a"
+            },
+            {
+              "name": "level-2-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2955968,
+              "sha256": "8902b151e35f6f7c1c6031ee579e3f8c2cdf515a0ec4183f29870418d0480f29"
+            },
+            {
+              "name": "ore-mine-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42200512,
+              "sha256": "3e8ef99b64c1db56b0b2535f1d883ed5daafc2a2239c20a27dc6a4aca86f8700"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/ore-mine/make_high.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo detalhado"
     }
   },
   "steps": {
