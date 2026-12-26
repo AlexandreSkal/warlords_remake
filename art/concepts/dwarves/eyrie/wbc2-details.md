@@ -91,3 +91,22 @@ disk, not `/tmp`. `fix_option.sh` corrected single parts of A and B (`fix-prompt
 Not drawn but modelled: `character/eyrie.py` builds the solid of each level from option A (VA01) and renders it,
 `character/render_level.sh` runs it all, `character/compare_levels.sh` puts the levels side by side. What two levels share is
 the same piece with the same seed, so sides, construction stages and the upgrades can come from the same solid.
+
+## Sides and stages (T439)
+
+`stages/stages.py` puts the approved solids of the concepts before four cameras and takes level 1 apart;
+`stages/render_all.sh` renders everything and runs `check_sides.py`. Nothing moves from one picture to the next.
+
+| Stage | There | WBC2 (`BAE0z.RLE`) |
+|---|---|---|
+| 1, foundation | The whole crag with roots and boulders and the four stones with their bands, bare top without nest; ours: raking props, one bay of scaffold at the shoulder, a ladder to the top | First stage: the same crag, no timber |
+| 2, half built | The same, and the nest begun as a round pad of straw, 2.5 m across; ours: two high bays with gangways | Second stage: the same pad, no timber |
+
+WBC2 has a third picture, the full nest without eggs: a moment for the construction animation. In stage 2 the six eggs
+wait on the ground in two trays of straw, with sheaves for the ring; in stage 1 slabs of rock wait. The crane lifts a slab, then sheaves.
+The pad is higher in the middle than the floor of the finished nest: the ring and the eggs press it down.
+Crane, stock and Smiths are only in the concepts. The Smiths have the size of the match (T420), 2.24 m in art metres.
+
+Levels 2 and 3 are only raised from the level below, so they have no stages. WBC2 shows one side only: front and the part of the
+left and right sides that its camera sees follow it; the backs, the far half of both sides, the pillar under the hood and the depth
+of the second nest are guesses.
