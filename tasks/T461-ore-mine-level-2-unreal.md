@@ -32,12 +32,25 @@ match wears its own model, takes the colour of its owner, and when razed lies in
 
 ## Acceptance checks
 
-- [ ] `Economy.Model` failed for level 2 before the import and passes after it.
-- [ ] Units walk round it; converted, razed and back in a match.
+- [x] `Economy.Model` failed for level 2 before the import and passes after it.
+- [x] Units walk round it; converted, razed and back in a match.
 - [ ] Imported and tested in the primary checkout.
-- [ ] In the Hub as review.
+- [x] In the Hub as review.
 
 ## Implementer report
+
+- `BP_OreMine2`: 12,217 / 6,108 / 2,199 triangles by distance (limit 15,000), 2 materials, 8 simple shapes; 11.7 x 7.6 x
+  5.5 m on a plot of 12 m in the export, 0.625 of that in a match (T420).
+- The match already chose a look by level through the name (`AWarMineSite::Model`, T381; mines are not drawn by
+  `WarBuildingLook::ClassOf`), so no game code changed. The assets of levels 1 and 3 were not touched.
+- Table of places against `coming_back_level_2.py`, 51 moments: nothing shows early or late; over the ground a corner is at
+  most 11 cm off, in flight. Under the ground some drift more, where nobody sees it.
+- In a match three Dwarves sent through it arrive, 4.1 m from its middle at the nearest (its plot reaches 3.75 m).
+- The flames burn over the chimney and in both hoods, and go out with the glow when the mine is dry.
+- `check_mine.py`: the blue company razed the red mine before its picture, and the dry one was then gone; now it leaves first.
+- The rule "a level without a model shows the first one" is now tested with the Quarry, whose level 2 has none yet.
+- `L_Match` has ore mines of level 2: they wear it. The pictures show one put there with `warlords.Mine`.
+- No dust when it falls.
 
 ## Review
 
