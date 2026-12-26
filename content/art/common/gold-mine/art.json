@@ -2046,6 +2046,66 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "animation/level-2-construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:20:08.420Z",
+          "author": "claude",
+          "note": "The mine of level 2 comes back by itself, 31 s, in the game camera: empty ground, ruin (0.30), half restored (0.56), finished, no builders (T441). One number drives it all. The broken deck closes first; the drums wait where the second cart will stand. It ends grey, neutral; the last seconds show it converted to blue. Second film: it stops, falls back into the ruin, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 9618124,
+              "sha256": "0b181b81bd57d4432f84d8f1ea906c62d060030635204b447ce123732f39bb8b"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 6236585,
+              "sha256": "f37c6cd4523c305ad090030bef87c3d5eb5c954c9b279cec4ade4013c54fd07e"
+            },
+            {
+              "name": "level-2-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232785,
+              "sha256": "20949cf2ad6666c14f633f9c5468b9bef207131165fefc7ca0957fc89981aef3"
+            },
+            {
+              "name": "gold-mine-level-2-coming-back.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21610976,
+              "sha256": "ea2e5921ea0c491dd6a5e0e9a2121edfab9fb24f1c52ea28ceb852b8cc2f8dd2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "coming_back_level_2.py",
+            "settings": "art/models/common/gold-mine/run_coming_back.sh level-2, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_coming_back.py level-2 passes: the approved ruin, half restored mine and light model corner by corner, but for the clods in the bucket. Some pieces may pass through each other on their way. 17,328 triangles at most at once, only while it comes back. Not in Unreal yet."
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "model/level-2-stage-1@v001",
+            "model/level-2-stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: volta da mina"
     }
   },
   "steps": {
