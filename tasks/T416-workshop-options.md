@@ -1,7 +1,7 @@
 ---
 id: T416
 title: Three options of the Dwarf Workshop in the Original (WBC2) style
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T416-workshop-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of the three Workshop options in the Hub
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
