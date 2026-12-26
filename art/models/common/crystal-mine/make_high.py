@@ -1,6 +1,6 @@
 """High detail Crystal Mine: the solid of its approved views, its colours baked on the points (T357).
 
-    blender -b <work>/mine.blend --python-exit-code 1 -P make_high.py -- <out.glb>        (level 3, T406: <work>/level.blend)
+    blender -b <work>/mine.blend --python-exit-code 1 -P make_high.py -- <out.glb>        (levels 2 and 3: <work>/level.blend)
 
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with: the light one is
 baked straight from the solid (make_mine.py). Points lie 1 to 2 cm apart, close enough to hold the colours.

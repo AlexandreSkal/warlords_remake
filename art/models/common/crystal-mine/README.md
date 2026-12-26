@@ -76,7 +76,7 @@ The same scripts on the solid of level 3; `<work>` holds `level.blend` and `stag
 blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out> level-3          (also shape, keep or pieces)
 blender -b <work>/level.blend --python-exit-code 1 -P make_high.py -- <out>/crystal-mine-level-3-high.glb
 python3 verify.py <out> level-3
-draw_level.sh <work of the pictures> <out> <checkout with unreal SourceArt> <warlords-media>
+draw_level.sh 3 <work of the pictures> <out> <checkout with unreal SourceArt> <warlords-media>
 ```
 
 | Model | Triangles (limit 15,000) |
@@ -103,3 +103,17 @@ The same scripts with `level-3` at the end (`make_mine.py -- <work> <out> level-
 - The dark board under a load waits inside the floor of the cart: it must stay under the pieces that lie there already.
 - Each Blender of a film takes 1.5 to 3 GB of memory and about as much of the graphics card. With other sessions
   rendering, use `JOBS=2` and look at `free -m` first: on 2026-12-25 the PC ran out of memory and every session died.
+
+## Level 2 (T453)
+
+As level 3, with `level-2` and `draw_level.sh 2`; `<work>` holds the files of `render_level.sh 2` and `render_stages_level.sh 2`.
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 13,530 |
+| Stage 1, ruin | 14,061 |
+| Stage 2, half restored | 12,427 |
+| High detail, source only | 1,225,725 |
+
+- Rocks, wheels and barrels are as simple as at level 3, so the two levels look alike.
+- `coming_back_level.py` was written for level 3 and expects its red cart: the return of level 2 needs changes there.

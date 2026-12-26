@@ -1,4 +1,4 @@
-"""Checks of the light Crystal Mine and its stages (T357): python3 verify.py <out dir of make_mine.py> [level-3]"""
+"""Checks of the light Crystal Mine and its stages (T357): python3 verify.py <out dir of make_mine.py> [level-2|level-3]"""
 import json
 import struct
 import sys
@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(sys.argv[1])
-FILE, GROUND = ("crystal-mine-level-3", 12) if "level-3" in sys.argv else ("crystal-mine", 10.4)  # metres
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in sys.argv), 1)
+FILE, GROUND = (f"crystal-mine-level-{LEVEL}", 12) if LEVEL > 1 else ("crystal-mine", 10.4)  # metres
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
 LIMITS = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]
 KIND = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}

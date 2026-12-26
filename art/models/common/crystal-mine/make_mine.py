@@ -1,7 +1,7 @@
 """Light Crystal Mine and its two stages, baked from the solid of its approved views (T357).
 
     blender -b <work>/mine.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
-    blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep|pieces] [pixels]
+    blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3|level-2 [shape|keep|pieces] [pixels]
 
 <work> holds mine.blend, stage-1.blend and stage-2.blend of art/concepts/common/crystal-mine
 (draw_character.sh, render_stages.sh). Every piece gets a light twin once; the stages take the same twins
@@ -10,8 +10,8 @@ always the three pieces it breaks into. Writes crystal-mine-{light,stage-1,stage
 ground 0, materials `mine` and `team` (sign on the stone and rim of the cart). `shape` stops before the
 bake and prints the triangles, `keep` uses the pictures of the last run, `pieces` only writes pieces.npz:
 every piece and its place in each stage, for coming_back.py (T374).
-`level-3` (T406): <work> holds level.blend, stage-1.blend and stage-2.blend of render_level.sh and
-render_stages_level.sh; writes crystal-mine-level-3-{light,stage-1,stage-2}.glb.
+`level-3` (T406), `level-2` (T453): <work> holds level.blend, stage-1.blend and stage-2.blend of render_level.sh and
+render_stages_level.sh; writes crystal-mine-level-<n>-{light,stage-1,stage-2}.glb.
 """
 import json
 import math
@@ -34,8 +34,8 @@ from light_solid import ball, outward
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
 SHAPE, KEEP, PIECES = "shape" in args, "keep" in args, "pieces" in args
-LEVEL = 3 if "level-3" in args else 1
-FILE = "crystal-mine-level-3" if LEVEL == 3 else "crystal-mine"
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in args), 1)
+FILE = f"crystal-mine-level-{LEVEL}" if LEVEL > 1 else "crystal-mine"
 ROUND, KEG, SHARE = (12, 14, .88) if LEVEL == 3 else (16, 10, 1)  # sides of a wheel, step round a barrel, share of the rocks
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
@@ -98,8 +98,8 @@ clean = next(o for o in D if o.name.startswith("standing stone.") and o.name not
 stone.data.color_attributes["col"].data.foreach_set("color", array(clean, "col").astype(np.float32).ravel())
 D.remove(clean)
 signs = [ch["RUNE"]]
-if LEVEL == 3:  # more signs over the first, and no dots
-    signs += script("build_level.py", '\nrun("import math"', ["3", "x"])["SIGNS"]
+if LEVEL > 1:  # more signs over the first, and no dots
+    signs += script("build_level.py", '\nrun("import math"', [str(LEVEL), "x"])["SIGNS"]
     ch["DOTS"] = []
 grid = array(stone).reshape(720, 640, 3)
 st = script("stages.py", "# ---------- small pieces", ["1", "x"])

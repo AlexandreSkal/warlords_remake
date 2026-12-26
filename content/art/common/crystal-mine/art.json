@@ -1863,6 +1863,215 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:53:54.926Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, colours baked on its points: 1225725 triangles, source of the detail, not the game model. Not from Tripo, as accepted for levels 1 and 3; no credits were spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552089,
+              "sha256": "0c6949331ed8d64cbac1e62c8dda879c32b5c6e44891ea82a4471a59a43da5ba"
+            },
+            {
+              "name": "crystal-mine-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 55090872,
+              "sha256": "938c87b09f00013bcf16276734a7d3ddcf65206dcf437be7303df4004b20baa9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "model": "make_high.py",
+            "settings": "art/models/common/crystal-mine/make_high.py",
+            "references": [
+              "views/level-2 v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta, alto detalhe"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:42.209Z",
+          "author": "claude",
+          "note": "13,530 triangles, two materials, one 4096 px picture set. The colour of the owner (signs on the stone, rims of the two carts) is a material of its own. In the comparison: high detail at the left, this one at the right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3257791,
+              "sha256": "b745373d4149752ef181af47b78a05b3aa383fbe6a311a533c514796b847d580"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231558,
+              "sha256": "7499779d79ff1a53b8251452fe41f93beb7e180c0e66074ccf789f5632c5511d"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1669519,
+              "sha256": "e8301c0c02edaeb1e358152255a4f7b18321155c0dce54592e6b4af8961baed6"
+            },
+            {
+              "name": "crystal-mine-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11090816,
+              "sha256": "bb70d3c8ef1f1f01e5f93b97e959803c7c52bf0ea21e642f3beb7a9bf450eaa8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: mina pronta, para o jogo"
+    },
+    "model/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:42.819Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved ruin: 14,061 triangles, same picture set, foot and rubble in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3266349,
+              "sha256": "d026116d63c66e3668a90ce887ba2ec61867b75f9917128b92978d69c84e1abd"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1242179,
+              "sha256": "48735a36bbe6903a56fd3336b239768a84bea736ea28d564ef2c77f99038f5a9"
+            },
+            {
+              "name": "crystal-mine-level-2-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11218968,
+              "sha256": "0bf2fa5c68ac6045ad39fb9ffb3a6fbb7d7648f42535ee850bac673edf6e7dec"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "model/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:43.254Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 12,427 triangles, same picture set, foot, rubble and lower stone exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3247409,
+              "sha256": "15c84c52351b654655fbcb927c73d3ffb7ebc7061b08f6df0bacabf6f5dd137f"
+            },
+            {
+              "name": "stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1404887,
+              "sha256": "f4a4d69d700961c2c122445dee52f4404500e20e520186344f672554ad316907"
+            },
+            {
+              "name": "crystal-mine-level-2-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10961704,
+              "sha256": "b3ba3632737b8a460be1a955acf46df943c2479867ad7017fed16dca2df30826"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
