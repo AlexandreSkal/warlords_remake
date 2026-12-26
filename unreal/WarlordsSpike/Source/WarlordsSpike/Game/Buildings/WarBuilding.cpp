@@ -85,7 +85,7 @@ float UWarBuilding::DistanceTo(const FVector& At) const
 
 float UWarBuilding::Radius() const
 {
-	return Plan().Size.GetMin() * War::Cell * 0.5f;
+	return Plan().Size.GetMin() * War::BuildCell() * 0.5f;
 }
 
 void UWarBuilding::Show()
@@ -101,6 +101,10 @@ void UWarBuilding::Show()
 	if (!bBlocks)
 	{
 		bBlocks = true;
+		if (Model)
+		{
+			Model->SetActorScale3D(FVector(War::ModelScale())); // before what hangs on it
+		}
 		WarBuildingLook::Block(*Actor, Plan());
 		if (Model)
 		{

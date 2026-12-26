@@ -279,8 +279,8 @@ bool FWarHudGridCellsTest::RunTest(const FString&)
 	const TArray<FVector2D> Cells = WarHud::Cells(Eyrie, 0);
 	const FBox2D Straight(Cells), Turned(WarHud::Cells(Eyrie, 1));
 	TestEqual(TEXT("the shape has eleven cells"), Cells.Num(), 11);
-	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(400.0, 800.0)));
-	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(800.0, 400.0)));
+	TestTrue(TEXT("3 rows deep along X, 5 cells wide"), Straight.GetSize().Equals(FVector2D(2.0, 4.0) * War::BuildCell()));
+	TestTrue(TEXT("a quarter turn"), Turned.GetSize().Equals(FVector2D(4.0, 2.0) * War::BuildCell()));
 	return true;
 }
 

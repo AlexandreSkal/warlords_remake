@@ -172,7 +172,7 @@ bool FWarComputerRallyTest::RunTest(const FString&)
 
 	// One that the crowd pushed in between the walls of the Armory finds its way out.
 	UWarUnit* Pushed = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
-	Pushed->GetOwner()->SetActorLocation(FVector(2317.f, 237.f, 96.f));
+	Pushed->GetOwner()->SetActorLocation(Armory->Place() + FVector(-1.415f, 1.185f, 0.f) * War::BuildCell() + FVector(0.f, 0.f, 96.f));
 	Test.Run(1.f);
 	TestTrue(TEXT("it stands inside"), Armory->DistanceTo(Pushed->Place()) <= 0.f);
 	FWarOrder Go;
@@ -632,14 +632,15 @@ WAR_TEST(FWarComputerReachTest, "Computer.Reach")
 bool FWarComputerReachTest::RunTest(const FString&)
 {
 	// Where the first building goes, and then the same with that place inside a closed ring of walls.
+	const float Ring = 4.5f * War::BuildCell();
 	FVector First = FVector::ZeroVector;
 	for (const bool bRing : {false, true})
 	{
 		FMatchField Test;
 		Test.Building(TEXT("citadel"), 2, Test.Start(2));
-		for (float Out = -900.f; bRing && Out <= 900.f; Out += War::Cell)
+		for (float Out = -Ring; bRing && Out <= Ring; Out += War::BuildCell())
 		{
-			for (const float Way : {-900.f, 900.f})
+			for (const float Way : {-Ring, Ring})
 			{
 				Test.Building(TEXT("wall"), 1, First + FVector(Out, Way, 0.f));
 				Test.Building(TEXT("wall"), 1, First + FVector(Way, Out, 0.f));
@@ -654,7 +655,7 @@ bool FWarComputerReachTest::RunTest(const FString&)
 			return false;
 		}
 		const FVector At = Smith->Now()->Place;
-		TestTrue(TEXT("not to a place without a way"), !bRing || FVector::Dist2D(At, First) > 900.f);
+		TestTrue(TEXT("not to a place without a way"), !bRing || FVector::Dist2D(At, First) > Ring);
 		First = At;
 	}
 	return true;
@@ -667,19 +668,20 @@ bool FWarComputerExitTest::RunTest(const FString&)
 	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, FVector::ZeroVector, 0.f);
 	Site->Built = 0.95f;
 	Site->Hits = Site->MaxHits * 0.95f;
-	// A closed yard before its gate, 4 m deep.
-	const float Edge = 600.f;
-	for (float Y = -900.f; Y <= 900.f; Y += War::Cell)
+	// A closed yard before its gate, two cells deep.
+	const float Cell = War::BuildCell();
+	const float Edge = 3.f * Cell;
+	for (float Y = -4.5f; Y <= 4.5f; Y += 1.f)
 	{
-		Test.Building(TEXT("wall"), 1, FVector(Edge + 500.f, Y, 0.f));
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 2.5f * Cell, Y * Cell, 0.f));
 	}
 	for (const float Way : {-1.f, 1.f})
 	{
-		Test.Building(TEXT("wall"), 1, FVector(Edge + 100.f, Way * 900.f, 0.f));
-		Test.Building(TEXT("wall"), 1, FVector(Edge + 300.f, Way * 900.f, 0.f));
-		for (float Y = 300.f; Y <= 900.f; Y += War::Cell)
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 0.5f * Cell, Way * 4.5f * Cell, 0.f));
+		Test.Building(TEXT("wall"), 1, FVector(Edge + 1.5f * Cell, Way * 4.5f * Cell, 0.f));
+		for (float Y = 1.5f; Y <= 4.5f; Y += 1.f)
 		{
-			Test.Building(TEXT("wall"), 1, FVector(Edge - 100.f, Way * Y, 0.f)); // up to the corner of the Armory
+			Test.Building(TEXT("wall"), 1, FVector(Edge - 0.5f * Cell, Way * Y * Cell, 0.f)); // up to the corner of the Armory
 		}
 	}
 	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -1500.f, 0.f);

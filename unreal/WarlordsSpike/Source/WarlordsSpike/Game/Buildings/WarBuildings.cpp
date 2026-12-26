@@ -278,7 +278,7 @@ FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 	const FIntPoint Size = TurnedSize(Plan, Turns);
 	const auto Side = [](double Where, int32 Cells)
 	{
-		return Cells % 2 ? (FMath::FloorToDouble(Where / War::Cell) + 0.5) * War::Cell : FMath::RoundToDouble(Where / War::Cell) * War::Cell;
+		return Cells % 2 ? (FMath::FloorToDouble(Where / War::BuildCell()) + 0.5) * War::BuildCell() : FMath::RoundToDouble(Where / War::BuildCell()) * War::BuildCell();
 	};
 	FVector Place(Side(At.X, Size.X), Side(At.Y, Size.Y), At.Z);
 	double Sum = 0.0;
@@ -373,7 +373,7 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 		for (int32 Y = -Edge; Y < Size.Y + Edge; ++Y)
 		{
 			const bool bInside = X >= 0 && X < Size.X && Y >= 0 && Y < Size.Y;
-			if (!bInside && !Ground(Place + FVector(X + 0.5 - Size.X * 0.5, Y + 0.5 - Size.Y * 0.5, 0.0) * War::Cell, Height))
+			if (!bInside && !Ground(Place + FVector(X + 0.5 - Size.X * 0.5, Y + 0.5 - Size.Y * 0.5, 0.0) * War::BuildCell(), Height))
 			{
 				return TEXT("Too near the edge of the map");
 			}
@@ -403,15 +403,15 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 			if (Body->IsA<UWarBuilding>())
 			{
 				const float Far = Body->DistanceTo(Middle);
-				if (Far < War::Cell * 0.5f - 1.f)
+				if (Far < War::BuildCell() * 0.5f - 1.f)
 				{
 					return TEXT("Another building is in the way");
 				}
-				bWalls |= Far < War::Cell;
+				bWalls |= Far < War::BuildCell();
 				continue;
 			}
 			const FVector Away = (Body->Place() - Middle).GetAbs();
-			const FVector2D Out(FMath::Max(Away.X - War::Cell * 0.5, 0.0), FMath::Max(Away.Y - War::Cell * 0.5, 0.0));
+			const FVector2D Out(FMath::Max(Away.X - War::BuildCell() * 0.5, 0.0), FMath::Max(Away.Y - War::BuildCell() * 0.5, 0.0));
 			if (Out.Size() < Body->Radius() - 1.f)
 			{
 				const UWarUnit* Unit = Cast<UWarUnit>(Body);
@@ -505,7 +505,7 @@ EWarStep UWarBuildings::Build(UWarUnit& Unit, FWarOrder& Order, float Seconds)
 		{
 			return EWarStep::Done;
 		}
-		const float Near = FWarBuildingPlan::Of(Order.What).Size.GetMax() * War::Cell * 0.5f + Reach;
+		const float Near = FWarBuildingPlan::Of(Order.What).Size.GetMax() * War::BuildCell() * 0.5f + Reach;
 		const EWarWalk Walked = Unit.Walk(Order.Place, Near);
 		if (Walked != EWarWalk::Arrived)
 		{
@@ -593,7 +593,7 @@ FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) con
 	const UNavigationSystemV1* Nav = nullptr;
 	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);
 	const FVector Place = Building.Place();
-	const FVector2D Half = FVector2D(TurnedSize(Building.Plan(), Building.Turns())) * War::Cell * 0.5;
+	const FVector2D Half = FVector2D(TurnedSize(Building.Plan(), Building.Turns())) * War::BuildCell() * 0.5;
 	const auto Free = [&](FVector& At)
 	{
 		double Height = 0.0;

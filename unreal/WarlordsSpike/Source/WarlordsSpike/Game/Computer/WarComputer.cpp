@@ -595,7 +595,7 @@ bool UWarComputer::Place(FMind& Mind, const FScene& Now, FName Type)
 		return false;
 	}
 	int32& Tried = Mind.Tried.FindOrAdd(Type);
-	const float Half = Sheet->Footprint.GetMax() * War::Cell * 0.5f;
+	const float Half = Sheet->Footprint.GetMax() * War::BuildCell() * 0.5f;
 	int32 Left = TriesInOne;
 	for (int32 Seen = 0; Seen < Mind.Places.Num() && Left > 0; ++Seen, ++Tried)
 	{
