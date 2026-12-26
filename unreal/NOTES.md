@@ -647,7 +647,7 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `warlords.MineSet <x> <y> <side|raze> [seconds]` changes the nearest one.
 - The Gold Mine (T384): `export_mine.py -- GoldMine gold-mine ...`, `import_mine.py GoldMine`, `MINE_KIND=gold`. Its shade
   comes as one `tones.npz`. A loose stone that swells or shrinks stays one column: its size is the length of its turn in
-  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. The maps have none of level 1, only 2 and 3, which wear it larger.
+  the table. So 1,968 columns, 8 MB, and at most 14 cm off the approved way in flight. The maps have none of level 1, only 2 and 3.
 - Kill an import that hangs, and import again before you look: a new table with an old mesh tears the pieces apart. The
   `timeout` of a shell does not end the editor under `headless.sh`; look with `pgrep -af UnrealEditor`.
 - The Quarry (T386): `export_mine.py -- Quarry quarry <work> <light.glb> <pictures> .../SourceArt/Quarry`, then
@@ -665,6 +665,8 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
   `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
 - The Gold Mine of level 3 (T417) is 13 m tall and 0.9 m wider than its round plot at the heap and the carts: units walk
   round its simple shapes there. 2,483 columns, 10 MB. `L_Match` and `L_Westeros` have gold mines of this level.
+- The Gold Mine of level 2 (T447): `export_mine.py -- GoldMine2 gold-mine ... level-2`, `import_mine.py GoldMine2`, `MINE_KIND=gold
+  MINE_LEVEL=2`. With `level-2` the export takes `coming_back_level_2.py` when the mine has one, else `coming_back_level.py`.
 - The Crystal Mine of level 3 (T424): `CrystalMine3 crystal-mine`. Its `dull` also finds the orange and red crystals: they
   are purer in colour than wood. The stone stands 1.8 m of the art behind the middle, for the carts to fit. 2,857 columns, 12 MB.
 - The Quarry of level 3 (T425): `export_mine.py -- Quarry3 quarry ... level-3`, `import_mine.py Quarry3`, `MINE_KIND=stone

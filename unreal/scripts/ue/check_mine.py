@@ -27,8 +27,10 @@ NEAR, FAR = 3300 if KIND == "crystal" else 2500 if LEVEL == 1 else 2900, 4600  #
 LIFT = 3.8 if KIND == "crystal" else 1  # m up the view: its stone is tall
 if (KIND, LEVEL) == ("gold", 3):  # and its tower even more
     NEAR, FAR, LIFT = 3900, 5200, 5.5
+elif (KIND, LEVEL) == ("gold", 2):
+    NEAR, FAR, LIFT = 3500, 4900, 4
 # What stands out of the round plot (cm of Unreal), and how near units may come to its middle (m): walked round too.
-PROP = {("metal", 1): (-455, -209, 1), ("crystal", 1): (485, -20, 1), ("gold", 3): (-160, 380, 2.7)}.get((KIND, LEVEL))
+PROP = {("metal", 1): (-455, -209, 1), ("crystal", 1): (485, -20, 1), ("gold", 2): (-130, 340, 2.6), ("gold", 3): (-160, 380, 2.7)}.get((KIND, LEVEL))
 NEAR, LIFT = NEAR * (.1 + SCALE), LIFT * SCALE
 if PROP:
     PROP = PROP[0] * SCALE, PROP[1] * SCALE, PROP[2] * SCALE
