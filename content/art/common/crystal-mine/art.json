@@ -1968,6 +1968,58 @@
         }
       ],
       "title": "Nível 2: mina pronta, para o jogo"
+    },
+    "model/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T19:54:42.819Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved ruin: 14,061 triangles, same picture set, foot and rubble in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3266349,
+              "sha256": "d026116d63c66e3668a90ce887ba2ec61867b75f9917128b92978d69c84e1abd"
+            },
+            {
+              "name": "stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1242179,
+              "sha256": "48735a36bbe6903a56fd3336b239768a84bea736ea28d564ef2c77f99038f5a9"
+            },
+            {
+              "name": "crystal-mine-level-2-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11218968,
+              "sha256": "0bf2fa5c68ac6045ad39fb9ffb3a6fbb7d7648f42535ee850bac673edf6e7dec"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_mine.py",
+            "settings": "art/models/common/crystal-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py level-2 passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
     }
   },
   "steps": {
