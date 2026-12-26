@@ -1,0 +1,2 @@
+Furnace walls [15], in all views and in the game picture: now they look like wood. Make them old ochre-brown CLAY, matt and dusty, laid by hand in deep, wavy, broken, nearly level layers with dark rain streaks and small chips: exactly the wall of the round buildings in family.png. No wood grain. Iron corner bars and pale clay rim stay.
+Dwarves in in-game.png: they are too small now; make them larger as said below.

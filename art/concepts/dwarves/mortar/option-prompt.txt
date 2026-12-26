@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy the full size originals from where the tool stores them, never shrink them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same machine. Look at each result and check it against the PARTS list, counting spikes, hoses, trunnions and beams; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the MORTAR OF THE DWARVES, a huge fixed siege mortar that guards their base, as big as a small house, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original of the old game, enlarged: upper left as it stands in the game, upper right its portrait from a lower angle; below, two moments of its construction that show the empty frame and the bare barrel (use them only to understand the parts). This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green (copper in the portrait) is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same machine as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, pose, number and position of every part, and layout of sheet.png. Its flat surfaces mean nothing.
+Image 3 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing and SCALE of in-game.png: size of the machine on the screen and against the dwarves.
+Image 4 (family.png): four approved buildings of the same base. Same hands, same dark bare iron with a little rust, orange copper, blue paint and wear. Use them for realism, light and materials; do not copy their shapes.
+Image 5 (infantry.png): approved dwarf soldiers in the game: the units to show in in-game.png, their clothes, and the realism.
+
+SCALE: 5.3 m high to the lip, barrel 3.4 m wide, beams 5.3 m long and 0.8 m thick, furnace 2.4 m high. A dwarf stands 2.2 m high here: he reaches to the axle of the barrel and is as high as the furnace.
+
+POSE: the machine lies diagonally. The front ends of both beams point to the lower left of the picture, the furnace is behind the barrel to the upper right. Keep it so in both front views; the back view shows it from behind, furnace nearest, as in image 2.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK (the original does not show it): the furnace with its sloping shoulder nearest to the viewer, plain; the same three hoses on each long side; the barrel behind and above it with the same spikes, zigzags and hoop.
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real old machine, used for years: soot in the mouth, rust in the joints, rain streaks, dents, chips in the paint, scratched edges, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no gold, no filigree, no Celtic knots, no letters, no runes, no text, no glowing magic, no smoke, no flames, no wheels.
+
+sheet.png: three views of the same machine side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.
+in-game.png: the game seen by the camera of image 3, same framing, 16:9: the machine stands at the same place and has the same size on the screen as there, small in the picture, whole, with wide grass all around it. Open grass with trodden mud around the machine and a muddy path, overcast daylight. Eight Dwarf Infantry as in image 5, of the SIZE of the dwarves of image 3 and at about the same places, walk past and stand guard. No other building, no interface, no text, no health bars.

@@ -1,0 +1,7 @@
+Use your image generation tool to EDIT existing pictures of one siege mortar. first.png has three views on white, second.png is the same machine in the game. Save the results in the current folder at full size (copy the originals from where the tool stores them) as sheet.png and in-game.png. original.png is the design from the old game; guide-game.png gives the exact camera, framing and scale of second.png; family.png shows approved buildings of the same base, for the material only. Look at each result; if a change is missing, or something else changed, do that image once more. Do nothing else.
+
+@FIX@
+
+SIZE of in-game.png: show the scene exactly as in guide-game.png, from a little farther away: from the front tip of the left beam to the back tip of the right beam the machine takes 16 % of the width of the picture. Each of the eight dwarves is 11 % of the height of the picture, stands where a dwarf of guide-game.png stands, and his height is a third of the width of the machine: a dwarf beside the machine reaches to the axle of the barrel. Wide grass all around.
+
+KEEP EVERYTHING ELSE exactly as it is: camera, layout of the views, barrel, twelve spikes, both zigzags, hoop, rivets, trunnions, beams, furnace, grate, hoses, ground, light. No text, no new parts.

@@ -1,0 +1,2 @@
+Beams [11, 12], in all views and in the game picture: the wood is too dark. Make it the warm orange-brown of original.png, with clear long grain, still used and a little dirty. The top edge of each beam rises a little from the bracket to a slight bend and then runs straight to the back, as in original.png.
+Barrel [5]: less brown rust, more smooth bare dark grey iron with a soft shine, as in original.png.
