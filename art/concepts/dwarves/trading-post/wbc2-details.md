@@ -57,3 +57,19 @@ may be sacks or large nuts, the stripes speak for casks; 23 may be cut logs; 21 
 say `KEEP`, `ADAPT` or `REPLACE` for each number of this list. Scale guide: `scale/blockout.py`.
 
 The final concept (T462) is the solid `character/character.py`, rendered by `character/render_character.sh`.
+
+## Sides and stages (T470)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. A wall under work is the finished wall only up to a height, with a thickness of 0.45 m
+and an inside, so nothing moves.
+
+| Stage | There | WBC2 (`BPTPz.RLE`) |
+|---|---|---|
+| 1, foundation | Hollow L of clay walls 0.9 to 1.2 m high with the gap of the door, six of the pillars at full height, foot of the turret, a gangway in each wing, ramp of planks, three shutters; jars and the cart with timber in the yard | First stage; there the foot of the turret is missing and slabs and boards lie about |
+| 2, half built | Walls up to the eaves, all ten pillars, windows with their stones, door hole on its centring, turret without its dome, tie beams, a trestle behind each wing with a gangway across, two ladders; fence, jars, awning, cart and three slabs in the yard | Second stage; there the door is closed with bricks under its arch and the ladders stand before the windows |
+
+In stage 2 the shingled dome, both tusks, the door with its skull, the chimneys, five slabs, rafters, shingles
+and the painted boards of the band wait on the ground. The third WBC2 stage, the frame of the roof, is for the animation.
+`front-clear.png` of `views/body` is the front without the wares, which hide door and windows; `yard.png` has them alone.
+Crane, stock and Smiths are only in the concepts, outside the cells; the Smiths are 2.24 m (T420).
