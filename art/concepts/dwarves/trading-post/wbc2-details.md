@@ -55,3 +55,5 @@ may be sacks or large nuts, the stripes speak for casks; 23 may be cut logs; 21 
 
 `make_option.sh` draws an option with Codex from `option-prompt.txt` + `option-<a|b|c>.txt`. The prompts
 say `KEEP`, `ADAPT` or `REPLACE` for each number of this list. Scale guide: `scale/blockout.py`.
+
+The final concept (T462) is the solid `character/character.py`, rendered by `character/render_character.sh`.
