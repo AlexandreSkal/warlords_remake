@@ -49,7 +49,7 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 	});
 	const ARTSBuilding* Model = Cast<ARTSBuilding>(&Building);
 	UStaticMesh* Walls = Model ? Model->Rubble.Get() : nullptr;
-	FVector Size = FVector::OneVector;
+	FVector Size(1.0, 1.0, 0.7); // lower than the pieces fell: a heap, not another tower
 	if (!Walls)
 	{
 		// A stand-in, or a model without its own: the broken walls of the Armory, as wide as its footprint.
