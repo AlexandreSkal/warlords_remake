@@ -1,7 +1,7 @@
 ---
 id: T463
 title: Crystal Mine, level 2, in the Unreal game with its return
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T463-crystal-mine-level-2-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Approve model/level-2-assembled (VA01) of the Crystal Mine in the Hub, or ask for changes.
 ---
 
 ## Goal
@@ -32,12 +32,29 @@ the match wears its own model, takes the colour of its owner, and when razed lie
 
 ## Acceptance checks
 
-- [ ] `Economy.Model` failed for level 2 before the import and passes after it.
-- [ ] Units walk round it; converted, razed and back in a match.
+- [x] `Economy.Model` failed for level 2 before the import and passes after it.
+- [x] Units walk round it; converted, razed and back in a match.
 - [ ] In the primary checkout too, built and tested there.
-- [ ] In the Hub as review.
+- [x] In the Hub as review.
 
 ## Implementer report
+
+- `BP_CrystalMine2`: 13,530 / 6,764 / 2,436 triangles by distance (limit 15,000), 2 materials, 8 simple shapes; 9.7 x 8.6 x
+  9.4 m on a plot of 12 m in the export, 0.625 of that in a match (T420). Its numbers are those of level 3 without the red cart.
+- The match already chose a look by level through the name (`AWarMineSite::Model`, T381; mines are not drawn by
+  `WarBuildingLook::ClassOf`), so no game code changed. The assets of levels 1 and 3 were not touched.
+- `coming_back_level_2.py` now hands on `one`, which `export_mine.py` asks for; the way of the pieces is unchanged.
+- Table of places against `coming_back_level_2.py`, 51 moments: nothing shows early or late; over the ground a corner is at
+  most 16 cm off, in flight; 99 % within 5 cm. Under the ground some drift more, where nobody sees it.
+- In a match three Dwarves sent through it arrive, 4.1 m from its middle at the nearest (its plot reaches 3.75 m).
+- No map has a crystal mine of level 2 yet: those of `L_Match` and `L_Westeros` are all level 3. The pictures show one put
+  there with `warlords.Mine`. `check_mine.py` now runs for a level that no map has.
+- No dust when it falls.
+
+## Validation results
+
+`Economy.Model` failed first ("level 2 of the Crystal Mine has its own") and passes with the model. In the worktree all 157
+`Warlords.Game` tests that ran pass; `Hud.Screen.Upgrade` was not run (over 20 GB of memory, T444).
 
 ## Review
 

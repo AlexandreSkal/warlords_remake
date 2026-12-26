@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "mortar",
+  "name": "Mortar",
+  "kind": "building",
+  "unitId": "bwmo",
+  "style": "wbc2",
+  "slots": {}
+}

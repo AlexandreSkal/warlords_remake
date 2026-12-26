@@ -2051,8 +2051,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "animation/level-2-construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

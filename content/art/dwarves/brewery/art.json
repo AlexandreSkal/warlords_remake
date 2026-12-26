@@ -1,0 +1,11 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "brewery",
+  "name": "Brewery",
+  "kind": "building",
+  "unitId": "bpbr",
+  "style": "wbc2",
+  "slots": {}
+}
