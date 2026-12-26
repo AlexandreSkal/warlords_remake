@@ -716,6 +716,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:31:37.865Z",
+          "author": "claude",
+          "note": "The Mortar going up, 55 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T483). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 15337645,
+              "sha256": "6919fb95b0d43eb99dbe36eeba8bf6402408b83f4f250aa139d8e027be983691"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3700514,
+              "sha256": "66d42b6af4cba18a35e3dd99f130e08e4ae81c14070c88cc73750d411be4c979"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4981956,
+              "sha256": "93a775b2a26c4c54dc368b4271672a316072cae47d704536dcefdacdbbd6bfba"
+            },
+            {
+              "name": "mortar-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30002676,
+              "sha256": "906791c14466e0d72a429e3d6b517f47b9766a0c173f9042f03296237520a574"
+            },
+            {
+              "name": "mortar-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 44495,
+              "sha256": "2eb48e6563cc0ea7924d3fba59f656441a05fb76e52e7245533d886b4c3e4cd3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/mortar/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The order of the work between the stages (sled, slipway, hoses on poles, sheets of the coat) is in no approved picture. Smiths may pass through each other or the mantle for a moment and carry with a tool in the hand; the far hoses go up mostly hidden behind the machine. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
