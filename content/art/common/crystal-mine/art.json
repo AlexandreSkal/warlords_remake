@@ -2132,6 +2132,64 @@
         }
       ],
       "title": "Nível 2: volta da mina"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:33:14.949Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 2: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4304264,
+              "sha256": "f5d06b97dc6aa9782c1e0360a8de2c1f1e6e5b3cbf0702f960fd3e30fef39dcb"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4040920,
+              "sha256": "ee5af49e879414891c65bc861926f8a94b998e33b0a22f4c9997597b83b942cc"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9830023,
+              "sha256": "a99d7a5b2be900f883ff78d62322070ec7a9cfc11c14f817392f8d1feeeeec89"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3077113,
+              "sha256": "a66e3a090619191d89680663030efeaf7bff5859f94043b72e2de605dd6d3fca"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on the two carts and the signs of the stone, ruin and return. The violet and orange crystals turn grey when the mine is dry"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: no jogo"
     }
   },
   "steps": {

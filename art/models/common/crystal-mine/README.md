@@ -65,7 +65,7 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 ## In Unreal (T383)
 
 `unreal.json` tells what the export needs besides the art: simple shapes, seconds of the return, and which colours of the
-picture turn grey when the mine is dry (`dull`). How to make it: "Mines" in `unreal/NOTES.md`. Level 3 has its own, `unreal-level-3.json` (T424).
+picture turn grey when the mine is dry (`dull`). How to make it: "Mines" in `unreal/NOTES.md`. Levels 2 and 3 have their own, `unreal-level-2.json` (T463) and `unreal-level-3.json` (T424).
 
 ## Level 3 (T406)
 
