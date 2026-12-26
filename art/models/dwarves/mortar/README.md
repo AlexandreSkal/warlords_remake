@@ -41,3 +41,36 @@ python3 verify.py <light>
 - The ribs of the hoses are only on their picture. The far hoses are the near ones mirrored and share it.
 - The crane is set in place mirrored: `corners()` in `pieces.py` winds its faces back.
 - The shade of pieces on each other is the vertex colour (`Tone`), made for each stage.
+
+# The Mortar going up (T483)
+
+Building step 7, `animation/construction`. One number, 0 to 1: 0 empty ground, .30 stage 1, .56 stage 2, 1 finished.
+Every picture depends on that number only, so the work can stop anywhere and run backwards. Made as `../workshop/`.
+
+| File | What it does |
+|---|---|
+| `align_places.py` | Moves the picture places of a new `places` pickle to those of the approved models (caps face by face), and marks the faces they hide. Run it once on every new pickle |
+| `going_up.py` | The plan, numpy only: when each piece comes, by which way, when it goes |
+| `verify_going_up.py` | Checks: empty at 0, approved models at .30, .56, 1, no jumps, loads clear what is under them, never over 15,000 triangles |
+| `make_going_up.py`, `run_going_up.sh` | Shade, GLB, stills and both films, with the Smiths |
+| `empty_ground.py` | The meadow without a building: before, trodden, after |
+
+```
+blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <light> places    writes the pickle
+python3 align_places.py <work>/places.pickle <light>
+python3 verify_going_up.py <work>/places.pickle <light> [<work>/mortar-going-up.glb]
+./run_going_up.sh mesh <work>; ./run_going_up.sh glb <work> <light>
+AT=".30,.56 .78,1" ./run_going_up.sh still <work> <light> <ground> <smith clips>
+JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `back` for the second film
+```
+
+- It is a machine, so nothing grows: parts are put together on the ground and set in place whole. The crane lifts six
+  loads: bowl, tub of rivets, barrel, mouth, and the sheets of the blue band and of the brass mantle.
+- The crane follows a table, `ROWS` (progress, turn, height of the load), not equal turns as in the other buildings.
+- The barrel is pushed on a sled over planks to the crane (`BARREL_WAY`), the lid of the furnace goes up a slipway
+  (`LID_WAY`), the hoses are carried on poles (`Load`), and the case of the furnace grows by plates (`slab`).
+- `FIRE`: from there on the grate glows.
+- UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
+
+Not in Unreal yet. That step has to write `site_move.py` for a crane that follows a table (the other buildings compute
+theirs from equal turns) with its `verify_site_move.py`, and connect `mortar_glow`.
