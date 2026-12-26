@@ -45,3 +45,34 @@ python3 verify.py <light>
 - The broken faces of the crag in stage 1 are averaged before the bake, or their folds bake black.
 - Known: blurred patches and one dark hole on the light crag, comb-like stripes in cracks of the high one, the hollow
   end of the saw shaft in stage 2. Only seen up close.
+
+# The foundry going up (T442)
+
+Building step 7, `animation/construction`. One number, 0 to 1: 0 empty ground, .30 stage 1, .56 stage 2, 1 finished.
+Every picture depends on that number only, so the work can stop anywhere and run backwards. Made as `../armory/`.
+
+| File | What it does |
+|---|---|
+| `align_places.py` | Moves the picture places of a new `places` pickle to those of the approved models. Run it every time |
+| `going_up.py` | The plan, numpy only: when each piece comes, by which way, when it goes. `Crag`, `Way` are new here |
+| `verify_going_up.py` | Checks: empty at 0, approved models at .30, .56, 1, no jumps, nothing sinks into the ground |
+| `make_going_up.py`, `run_going_up.sh` | Shade, GLB, stills and both films, with the Smiths |
+| `empty_ground.py` | The meadow without a building: before, trodden, after |
+
+```
+blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <light> places    writes the pickle
+python3 align_places.py <work>/places.pickle <light>
+python3 verify_going_up.py <work>/places.pickle <light> [<work>/foundry-going-up.glb]
+./run_going_up.sh mesh <work>; ./run_going_up.sh glb <work> <light>
+AT=".30,.56 .78,1" ./run_going_up.sh still <work> <light> <ground> <smith clips>
+JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `back` for the second film
+```
+
+- `Crag`: the rock rises spot by spot (`LOW`, `HIGH`), each round a boulder rolled from the pile (`ROLLS`). Only faces
+  whose height changes are copied.
+- `Way`: a big piece goes in short hops, each a copy of it, because the GLB knows only straight paths. The longest way
+  sets its hours: `timed` counts turning too. The jump check allows .8 m in 1/720 of the work.
+- After stage 2: axle and hub up the slipway, the hoop after them, the saw blade round the back into its frame, the
+  dome by crane, then paddles, blue ring, and the crane is taken down.
+- UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load) as in the Armory, with the turns of the
+  crane in the `.json`.
