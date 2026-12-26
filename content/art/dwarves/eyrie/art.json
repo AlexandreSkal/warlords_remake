@@ -493,6 +493,114 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:41.366Z",
+          "author": "claude",
+          "note": "Half built: the nest begun as a round pad of straw, two high bays with gangways; the six eggs wait on the ground in trays of straw",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2769433,
+              "sha256": "2eee48742e122a376e6518332ebcf10261808e26e391e7cec0e5b880e3ff0328"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3855057,
+              "sha256": "9ae0b9d7be1cf7f221e667564e9689404226710356f4db1ee864f723c0f860de"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02) and its solid",
+              "WBC2 construction stages (BAE0z)",
+              "workshop stages v001 (crane, timber, Smiths)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second WBC2 stage, with its pad of straw. The timber is ours. The pad is higher than the floor of the finished nest"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:10:41.689Z",
+          "author": "claude",
+          "note": "Four sides from 30 degrees above, at the scale of the finished building, with the scaffold; no crane or stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2162566,
+              "sha256": "fb9f21a887334af69cf66c00ecc51adc7cf6847186cf8f675b1daa0a293b8d87"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1704380,
+              "sha256": "f415f33406f3aef1277571247b4f404d118f5597f6030a038d2f589ed9ba43ee"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1839465,
+              "sha256": "17d7d807a6e11a0c125207c57a4ba3ee347f35ff629514bc48cc204784fd3b32"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1654300,
+              "sha256": "24747756d7d58475956de1b7ec614e805e5066c667e98d6b1cd22ba1d2c707fc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/character v001 (VA02) and its solid",
+              "WBC2 construction stages (BAE0z)",
+              "workshop stages v001 (crane, timber, Smiths)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; inside the outline of the finished building, rock of the same colour"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
