@@ -74,7 +74,6 @@ The commands of level 3 with `level-2`; `<work>` comes from `LEVEL=2 render_leve
 
 - Two carts, ladders and signs, six kegs. Hill, boulders and slabs have triangles between those of levels 1 and 3.
 - The ruin is 82 triangles under the limit: anything added to it must be paid for in `HILL, PATCH` or `ROCKS`.
-- `pieces` takes `level-2` too, but was not run; `coming_back_level.py` still knows only three carts.
 
 ## The quarry coming back (T379)
 
@@ -110,6 +109,14 @@ what level 3 has more: three carts, ladders and signs, six kegs. Hours of its ow
 - The carts that stand empty half restored are filled out of the last rubble while it drains (`reload`).
 - The hill is 5 m high and steep, so rock of another stage must also keep clear of its sides (`TUCK`, `under`).
 - 26,441 triangles at most at once. Swap to the light model when it is finished.
+
+### Level 2 (T455)
+
+The commands of level 3 with `level-2`. `coming_back_level_2.py` has only its hours, on the class of level 3: two carts,
+ladders and signs. 25,309 triangles at most at once.
+
+- The second cart stands empty half restored; 34 of its stones come out of the last rubble while it drains.
+- `glb` has a key where each way begins and ends: without them a small stone in flight was 7 cm off the film.
 
 ## In Unreal (T386)
 

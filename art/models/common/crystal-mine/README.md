@@ -116,4 +116,8 @@ As level 3, with `level-2` and `draw_level.sh 2`; `<work>` holds the files of `r
 | High detail, source only | 1,225,725 |
 
 - Rocks, wheels and barrels are as simple as at level 3, so the two levels look alike.
-- `coming_back_level.py` was written for level 3 and expects its red cart: the return of level 2 needs changes there.
+
+### The mine of level 2 coming back (T458)
+
+The same scripts with `level-2` at the end. `coming_back_level_2.py` is the mine of level 3 without the red cart and crystals,
+with the same hours, so whatever the levels share moves alike.

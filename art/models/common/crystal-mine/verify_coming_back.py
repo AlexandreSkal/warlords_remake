@@ -1,4 +1,4 @@
-"""Checks of the Crystal Mine coming back (T374): python3 verify_coming_back.py <work dir> <dir with crystal-mine-{light,stage-1,stage-2}.glb> [level-3]"""
+"""Checks of the Crystal Mine coming back (T374): python3 verify_coming_back.py <work dir> <dir with crystal-mine-{light,stage-1,stage-2}.glb> [level-3|level-2]"""
 import json
 import struct
 import sys
@@ -8,9 +8,10 @@ import numpy as np
 
 import coming_back as cb
 import coming_back_level
+import coming_back_level_2
 
-WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
-NAME = "crystal-mine-level-3" if LEVEL else "crystal-mine"
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), next((n for n in (2, 3) if f"level-{n}" in sys.argv), 1)
+NAME = f"crystal-mine-level-{LEVEL}" if LEVEL > 1 else "crystal-mine"
 KIND = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}
 bad = []
 
@@ -34,7 +35,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
+mine = {1: cb, 2: coming_back_level_2, 3: coming_back_level}[LEVEL].Return(WORK / "pieces.npz")
 d = np.load(WORK / "pieces.npz")
 o = mine.owner
 face_part = o[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
@@ -93,9 +94,9 @@ for t in edges:
         if np.ptp(co[o == n], axis=0).max() > .05 and not str(mine.names[n]).startswith(HIDDEN):
             pop.add((str(mine.names[n]), round(float(t), 3)))
 check("nothing appears or goes in sight, but what others cover", not pop, sorted(pop)[:8])
-if LEVEL:  # the boards under the loads begin inside the floor, and never rise through what lies on them
+if LEVEL > 1:  # the boards under the loads begin inside the floor, and never rise through what lies on them
     low = {}
-    for bed, kind in (("Cube.069", "load-orange "), ("Cube.105", "load-red ")):
+    for bed, kind in (("Cube.069", "load-orange "), ("Cube.105", "load-red "))[:LEVEL - 1]:
         b = mine.names.tolist().index(bed)
         lying = [n for n in range(len(mine.names)) if str(mine.names[n]).startswith(kind) and np.isfinite(mine.matrix[str(mine.names[n])].get(2, np.nan)).all()]
         z = mine.at(mine.start[b])[o == b][:, 2]
@@ -107,12 +108,12 @@ if LEVEL:  # the boards under the loads begin inside the floor, and never rise t
 # The new crystal begins inside its stump, and the stump ends inside the crystal.
 part = {str(n): k for k, n in enumerate(mine.names)}
 colours = {0: [""] + [f".{n:03d}" for n in range(1, 7)]}  # the crystals of each colour, by the end of their names
-if LEVEL:
+if LEVEL > 1:
     colours = {}
     for k in (n[7:] for n in part if n.startswith("crystal")):
-        colours.setdefault(coming_back_level.group_of(mine.parts[part["crystal" + k]].pivot), []).append(k)
-    check("three groups of crystals", sorted(map(len, colours.values())) == [7, 7, 8])
-grow = {c: (coming_back_level.GROW[c] if LEVEL else cb.GROW)[0] for c in colours}
+        colours.setdefault(mine.group_of(mine.parts[part["crystal" + k]].pivot), []).append(k)
+    check("the groups of crystals", sorted(map(len, colours.values())) == ([7, 7, 8] if LEVEL == 3 else [7, 8]))
+grow = {c: (coming_back_level.GROW[c] if LEVEL > 1 else cb.GROW)[0] for c in colours}
 for c, t, inner, outer in [(c, t, *q) for c, (a, b) in grow.items() for t, q in ((a, ("crystal", "1 crystal")), (b - 1e-6, ("1 crystal", "crystal")))]:
     co = mine.at(t)
     boxes = [(co[o == part[inner + k]], co[o == part[outer + k]]) for k in colours[c]]

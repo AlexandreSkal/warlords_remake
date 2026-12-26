@@ -1,0 +1,27 @@
+PARTS:
+1. L roof - ADAPT: same L of two bulging barrel roofs meeting at the back corner; today each slope is built in three broad overlapping lifts like the plates of a barrel, each covered with long round-ended golden tan shingles, the eaves lifted a little over door and windows.
+2. Outer slope - ADAPT: the same lifts in dark tarred shingles; heavy log along the outer eaves.
+3. Team stripes - ADAPT: same place along each ridge; a high rounded ridge cap of worn BLUE painted iron with raised seams, cut by the chimney.
+4. Two chimneys - ADAPT: same places; short square iron vents, narrower above, with louvres and a small flat iron hood.
+5. Valley pole - ADAPT: a broad hollowed oak gutter in the fold between the roofs, from ridge to eaves.
+6. Round turret - ADAPT: same ball-like shingled dome at the yard side of the LEFT wing near the corner, larger, with a small bare iron cap on top.
+7. Turret bars - ADAPT: the space under the dome is a round counting house with a money changer's counter: heavy upright iron bars all around, a dark opening behind.
+8. Turret foot - ADAPT: same round drum of rough dark clay, with a pale stone counter on it.
+9. Tusk door - ADAPT: the same two giant ivory tusks meeting in a point, larger and standing free before the wall as a gate, each foot in a dark iron shoe; at the yard side of the RIGHT wing near the corner.
+10. Knot - ADAPT: a forged iron clamp that holds both points.
+11. Door - ADAPT: wide closed double door of dark upright planks with iron straps.
+12. Skull - REPLACE: by one flat round iron plate with a balance scale cut out of it. No skull.
+13. Eight pillars - ADAPT: same places, leaning in like buttresses, much thicker at the foot, rammed dark red-brown clay with bold fish bone grooves.
+14. Wall - ADAPT: thick level lifts of rammed ochre clay of slightly different browns, rain streaks.
+15. Seven beam ends - ADAPT: long square oak beam ends that carry the eaves.
+16. Gables - ADAPT: same low arch, dark planks with a loading hatch and one short hoist beam with a hook.
+17. Two windows - ADAPT: same low half circles with flat sill and pale stone rim, larger; the left one is a shop window with an oak shutter propped open above it.
+18. Banner - ADAPT: same place in the yard, same post with an arm to the right; a tall heavy worn BLUE cloth with a ragged lower edge, a large flat pale hammer with four pale dots above it, two iron weights at its lower corners.
+19. Eight slabs - ADAPT: same straight row from the pillar of the right wing to the front left; pale squared stone blocks on two oak runners.
+20. Handcart - ADAPT: same two-wheeled cart with two shafts to the lower left, dark oak and iron, loaded with ore and one sack.
+21. Awning - ADAPT: same cream cloth with one sharp peak and four pulled corners, larger, over a low oak market table with iron bars.
+22. Three large casks - ADAPT: same places and swelling form, hooped oak casks on a low rack.
+23. Four small jars - ADAPT: same two by two, pale clay jars with iron lids.
+24. Fence - ADAPT: same line of four short pale posts with one thick rail that turns once.
+OPTION:
+THIS OPTION is "Modern": what this building would be if the old game were designed today. Same role, same outline: the L of two golden barrel roofs with blue ridges, the round shingled turret, the door of two giant tusks, the thick pillars, the hammer banner and the yard with casks, slabs, cart and awning: these must be seen first. Cut, construction and secondary parts are new as described. NO other props.

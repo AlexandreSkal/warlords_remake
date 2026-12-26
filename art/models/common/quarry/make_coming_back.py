@@ -7,7 +7,7 @@
     $B glb <work dir> <pictures>                quarry-coming-back.glb: one bone for each part, the rock of the hill as
                                                 shape keys; its clip lasts 1 s, so time = progress
 
-level-3 at the end: the quarry of level 3 (T409), from coming_back_level.py.
+level-3 or level-2 at the end: the quarry of that level (T409, T455), from coming_back_level.py or coming_back_level_2.py.
 
 <pictures>: mine_color, mine_orm, mine_normal .png of make_mine.py. Meadow, light and camera are those of the approved
 picture in the game (character.py), drawn by Eevee. The quarry comes back grey, without owner; the last second of the
@@ -31,18 +31,16 @@ ROOT = next(p for p in HERE.parents if (p / "content/art/building-standard.json"
 CONCEPT = ROOT / "art/concepts/common/quarry"
 sys.path.insert(0, str(HERE))
 import coming_back
-import coming_back_level
-from quarry_level import level_source
+from quarry_level import level_source, return_of
 
 MODE, WORK, *rest = sys.argv[sys.argv.index("--") + 1:]
-LEVEL = "level-3" in rest
-rest = [r for r in rest if r != "level-3"]
-NAME = "quarry-level-3" if LEVEL else "quarry"
+LEVEL, NAME, Return = return_of(rest)
+rest = [r for r in rest if not r.startswith("level-")]
 FPS, SECONDS, HOLD = 24, 24, 4
 PAINT, GREY, BLUE = .62, (.150, .146, .138), (.021, .083, .30)  # as in make_mine.py
 WIDE = int(os.environ.get("WIDE", 1920))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-mine = (coming_back_level if LEVEL else coming_back).Return(f"{WORK}/pieces.npz")
+mine = Return(f"{WORK}/pieces.npz")
 FIRST = np.cumsum(mine.sizes) - mine.sizes
 FACES = [mine.corner[a:a + n].tolist() for a, n in zip(FIRST, mine.sizes)]
 LOOP_PART = mine.owner[mine.corner]
@@ -217,7 +215,7 @@ def film(shots):
     at = bpy.data.objects.new("mine", None)
     bpy.context.scene.collection.objects.link(at)
     sys.argv = ["character.py", "--", "game", "-", src, media]
-    text = (level_source(CONCEPT) if LEVEL else (CONCEPT / "character.py").read_text()).split('if SHOT == "game":')[0]
+    text = (level_source(CONCEPT, LEVEL) if LEVEL > 1 else (CONCEPT / "character.py").read_text()).split('if SHOT == "game":')[0]
     q = {"__name__": "mine", "__file__": str(CONCEPT / "character.py")}
     exec(compile(text, "character.py", "exec"), q)
     at.location = (0, -q["MIDDLE"], 0)
@@ -325,7 +323,7 @@ def glb(tex):
     q_up = lambda q: np.stack([q[..., 1], q[..., 3], -q[..., 2], q[..., 0]], -1)
     n = len(mine.parts)
     turns = np.ceil(np.r_[mine.start, mine.end[mine.end < 1], mine.gap[mine.gap < 1]] * 1e6 + .01) / 1e6  # what comes or goes does so within 0.00002
-    grid = np.unique(np.r_[np.linspace(0, 1, 481), .30, .56, coming_back.KEYS, turns, turns - 2e-5].round(6))
+    grid = np.unique(np.r_[np.linspace(0, 1, 481), .30, .56, coming_back.KEYS, mine.t0, mine.t1[mine.t1 < 1], turns, turns - 2e-5].round(6))
     poses = [mine.pose(p) for p in grid]
     C, Q, S = (np.stack([q[k] for q in poses]) for k in range(3))
     on = np.stack([mine.there(p) for p in grid])

@@ -1,5 +1,5 @@
 #!/bin/sh
-# run_coming_back.sh <shade|touch|glb|still|film|back> <work dir with pieces.npz> [<pictures of make_mine.py> <warlords-media> <checkout with unreal SourceArt>] [level-3]
+# run_coming_back.sh <shade|touch|glb|still|film|back> <work dir with pieces.npz> [<pictures of make_mine.py> <warlords-media> <checkout with unreal SourceArt>] [level-3|level-2]
 # shade first, then the others in any order. still: AT=".30,.56 .78,1" is one Blender for each group. Films use four and keep frames already made; JOBS=2 for fewer at once.
 cd "$(dirname "$0")" || exit 1
 mode=$1; shift
