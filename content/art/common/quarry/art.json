@@ -1565,8 +1565,8 @@
       "title": "Nível 2: Duas Carroças"
     },
     "views/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1627,8 +1627,8 @@
       "title": "Nível 2: pedreira pronta"
     },
     "concept/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1676,8 +1676,8 @@
       "title": "Nível 2: ruína"
     },
     "concept/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1725,8 +1725,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "views/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1787,8 +1787,8 @@
       "title": "Nível 2: ruína"
     },
     "views/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
