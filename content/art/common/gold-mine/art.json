@@ -1844,8 +1844,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "model/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1888,8 +1888,8 @@
       "title": "Nível 2: modelo detalhado"
     },
     "model/level-2-light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1946,8 +1946,8 @@
       "title": "Nível 2: modelo leve"
     },
     "model/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1997,8 +1997,8 @@
       "title": "Nível 2: ruína"
     },
     "model/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

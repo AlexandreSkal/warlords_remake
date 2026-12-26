@@ -147,8 +147,8 @@
       "title": "Moderna: Berço de Carvalho e Menires"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -195,8 +195,8 @@
       ]
     },
     "concept/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -242,8 +242,8 @@
       ]
     },
     "concept/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -331,6 +331,11 @@
       "done": "2026-12-26T03:14:30.446Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T12:04:11.469Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
