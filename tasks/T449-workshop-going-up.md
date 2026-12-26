@@ -1,7 +1,7 @@
 ---
 id: T449
 title: Construction animation of the Dwarf Workshop, from empty ground to the finished building
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T449-workshop-going-up
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch animation/construction (VA01) of the Dwarf Workshop in the Hub and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ run backwards. Style Original (WBC2). Method of the Foundry (T442).
 - [x] `verify_going_up.py` passes: empty ground at 0; at 0.30, 0.56 and 1 the approved stages and light model; no jumps.
 - [x] The film shows it in the game camera, with only Dwarven Smiths, each with a job.
 - [x] A second film stops the work and runs it backwards.
-- [ ] The owner approves; then mark `animation`.
+- [x] The owner approved it on 2026-12-26.
 
 ## Implementer report
 
