@@ -193,6 +193,53 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:48:05.670Z",
+          "author": "claude",
+          "note": "Raised on VA02: the same nest and four stones, 1.6 m higher; a tall crag of pointed wedges with a narrow neck and three large boulders in place of the folds; fewer roots",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2489668,
+              "sha256": "f1b55062bea7ead01c0787855892bca9546485efc223fac26cc12a8b3a62ea8d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3856072,
+              "sha256": "8b46588472c7c5fd80076614bd3c964764f30ccb249df8e75f4072e16fc382b8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid)",
+            "prompt": "art/concepts/dwarves/eyrie/character/eyrie.py, level 2",
+            "references": [
+              "concept/character@v001 and its solid",
+              "WBC2 Eyrie level 2 (BAE1), enlarged",
+              "scale guide, art/concepts/dwarves/eyrie/scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Parts 21 to 26 of wbc2-details.md are there. The point at the front left is blunter than in WBC2, and the pale boulder has no rusty specks. The back is a guess."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
