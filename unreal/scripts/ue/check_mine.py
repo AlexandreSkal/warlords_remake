@@ -5,6 +5,7 @@
   LOOK_PART=film    LOOK_FILM frames, 15 a second: held, razed, and its return FASTER times as fast
   LOOK_PART=walk    Dwarves are sent through it and must go round
 Several parts in one run: LOOK_PART="walk looks stages". MINE_KIND is metal unless told: gold, crystal, stone. MINE_LEVEL is 1 unless told: 2 or 3."""
+import json
 import math
 import os
 
@@ -15,7 +16,9 @@ PART.sort(key=lambda part: part == "looks")  # last: it leaves the mine dry, and
 KIND = os.environ.get("MINE_KIND", "metal")
 LEVEL = int(os.environ.get("MINE_LEVEL", "1"))
 MODEL = dict(gold="GoldMine", metal="OreMine", crystal="CrystalMine", stone="Quarry")[KIND] + (str(LEVEL) if LEVEL > 1 else "")
-PLOT = 5 if LEVEL == 1 else 6  # m from the middle to the edge: "Cells across" in content/mechanics/mine.json
+with open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "..", "..", "content", "mechanics", "building-scale.json")) as file:
+    SCALE = next(p["default"] for p in json.load(file)["parameters"] if p["id"] == "cell-cm") / 200  # mines are smaller than their exports (T420); units are not
+PLOT = (5 if LEVEL == 1 else 6) * SCALE  # m from the middle to the edge: "Cells across" in content/mechanics/mine.json
 FILM = int(os.environ.get("LOOK_FILM", "0") or 0)
 FASTER = 4
 AT = [float(x) for x in os.environ.get("BUILD_AT", "0.3 0.45 0.56 0.68 0.8 1").split()]
@@ -26,6 +29,9 @@ if (KIND, LEVEL) == ("gold", 3):  # and its tower even more
     NEAR, FAR, LIFT = 3900, 5200, 5.5
 # What stands out of the round plot (cm of Unreal), and how near units may come to its middle (m): walked round too.
 PROP = {("metal", 1): (-455, -209, 1), ("crystal", 1): (485, -20, 1), ("gold", 3): (-160, 380, 2.7)}.get((KIND, LEVEL))
+NEAR, LIFT = NEAR * (.1 + SCALE), LIFT * SCALE
+if PROP:
+    PROP = PROP[0] * SCALE, PROP[1] * SCALE, PROP[2] * SCALE
 s = {"n": 0}
 
 
@@ -96,7 +102,7 @@ def start():
 def company():
     for kind, right, up in (("dwarf-infantry", -6.5, -4), ("dwarf-infantry", -5, -5.2), ("dwarf-crossbow", 5.5, -5), ("dwarven-smith", 7.2, -2.5),
                             ("runelord", 0, -8), ("dwarf-lord", -8, 0.5), ("dwarf-runner", 3, -7.6)):
-        bring(kind, right, up)
+        bring(kind, right * (.1 + SCALE), up * (.1 + SCALE))
 
 
 def looks(n):
