@@ -1,4 +1,4 @@
-"""Checks of the Gold Mine coming back (T359): python3 verify_coming_back.py <work dir> <dir with gold-mine-{light,stage-1,stage-2}.glb> [level-3]"""
+"""Checks of the Gold Mine coming back (T359): python3 verify_coming_back.py <work dir> <dir with gold-mine-{light,stage-1,stage-2}.glb> [level-2|level-3]"""
 import json
 import struct
 import sys
@@ -8,9 +8,10 @@ import numpy as np
 
 import coming_back as cb
 import coming_back_level
+import coming_back_level_2
 
-WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), "level-3" in sys.argv
-NAME = "gold-mine-level-3" if LEVEL else "gold-mine"
+WORK, APPROVED, LEVEL = Path(sys.argv[1]), Path(sys.argv[2]), next((n for n in (2, 3) if f"level-{n}" in sys.argv), 1)
+NAME = f"gold-mine-level-{LEVEL}" if LEVEL > 1 else "gold-mine"
 KIND = {5126: "f4", 5125: "u4", 5123: "u2", 5121: "u1"}
 bad = []
 
@@ -34,7 +35,7 @@ def load(path):
 
 
 z_up = lambda v: np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-mine = (coming_back_level if LEVEL else cb).Return(WORK / "pieces.npz")
+mine = {1: cb, 2: coming_back_level_2, 3: coming_back_level}[LEVEL].Return(WORK / "pieces.npz")
 d = np.load(WORK / "pieces.npz")
 face_part = mine.owner[mine.corner[np.cumsum(mine.sizes) - mine.sizes]]
 tris = mine.sizes - 2
@@ -77,7 +78,7 @@ for s, p, name in ((1, .30, "stage-1"), (2, .56, "stage-2"), (3, 1.0, "light")):
                 off.append(f"{mine.names[o[np.linalg.norm(co - q, axis=1).argmin()]]} {gap:.3f} {own:.3f}")
     check(f"{name}: every corner of the approved model is in its place, with its place on the picture", far == 0, f"{far} of {count} off, {len(off) - far} of the clods in the bucket {sorted({q for q in off if float(q.split()[-1]) > .003})[:6] if far else ''}")
 
-# One frame of the film is 1/576, at level 3 1/720.
+# One frame of the film is 1/576, at level 2 1/648, at level 3 1/720.
 steps = np.linspace(0, 1, mine.SECONDS * 24 + 1)
 most, who, pop = 0, None, set()
 old, was = mine.at(0), mine.there(0)

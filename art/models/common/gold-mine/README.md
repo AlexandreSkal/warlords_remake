@@ -117,6 +117,16 @@ The same scripts with `level-3` at the end (`make_mine.py -- <textures> <work> l
 - The film is 30 s and 4 s more, 6:5, because the mine is tall. On a full `/tmp` set `TMPDIR` to a folder on the disk.
 - 1,956 parts, 18,448 triangles at most at once, only while it comes back: moving pieces keep their hidden sides.
 
+### Level 2 (T441)
+
+The commands of level 3 with `level-2`; `coming_back_level_2.py` has its sizes, hours and ways, on the class of level 3.
+
+- The halves of the broken deck and the timber across them come up as one piece, then part and close.
+- The spool waits where the second cart will stand. The trough goes from the deck to the ground beside the heap when the
+  front posts come, and up to the platform when it is there (`travel`).
+- Boards that hang over the floor and are away in stage 2 go into the ground beside the tower (`SHED`).
+- The film is 27 s and 4 s more, 3:2, the camera a little above that of the approved picture: the wheels fly over the frames.
+
 ## In Unreal (T384)
 
 `unreal.json` has the shapes units walk round, the middle of the plot and the seconds of the return. How to import it

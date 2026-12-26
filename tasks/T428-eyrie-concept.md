@@ -1,7 +1,7 @@
 ---
 id: T428
 title: Final concept of the Dwarf Eyrie, levels 1 to 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T428-eyrie-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve or comment on concept/character, level-2 and level-3 of the Eyrie in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ on the same plot, after BAE1 and BAE2.
 - [x] Places, size and cameras of `scale/blockout.py`; units of one size at all levels.
 - [x] The three levels side by side are told apart from above at once.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved the three concepts.
+- [x] Owner approved the three concepts (2026-12-26, in the Hub).
 
 ## Implementer report
 
