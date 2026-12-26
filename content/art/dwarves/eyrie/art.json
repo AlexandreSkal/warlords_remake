@@ -601,6 +601,67 @@
           "code": "VA01"
         }
       ]
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:17:27.342Z",
+          "author": "claude",
+          "note": "Four sides of level 2, straight on, at the scale of views/body, from the solid of the approved concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1762844,
+              "sha256": "61fcb6981c48726dab710e95ca91e6255e5c5a6fb2c6d3b5396b8b5a7aebcad6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1526352,
+              "sha256": "85747d8196c8fac6761d1223769c811da4e92c7098acd74cc56ad725c9fe950f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1687914,
+              "sha256": "46826368e256c090e74ee5193d6beafdec5336a08783c028b447a615360b37a5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1507859,
+              "sha256": "73ccf6ba03bcc081f68948ea4df53655cf971fdcfa049d5ad471a6d12bf142e6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 Cycles (solid, art/concepts/dwarves/eyrie/stages/stages.py)",
+            "prompt": "art/concepts/dwarves/eyrie/stages/stages.py, render_all.sh",
+            "references": [
+              "concept/level-2 v001 (VA01) and its solid",
+              "views/body v001",
+              "WBC2 Eyrie level 2 (BAE1)"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_sides.py: back is the front mirrored, right is the left mirrored; stones at the same place as at level 1. The back and the far half of both sides are guesses"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
