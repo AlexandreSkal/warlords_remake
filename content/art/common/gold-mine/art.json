@@ -1558,6 +1558,290 @@
         }
       ],
       "title": "Nível 3: no jogo"
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:46:58.694Z",
+          "author": "claude",
+          "note": "Four sides of the finished level 2, 183 px per metre and the ground line of views/body. The back and the left side are never seen in WBC2: a guess",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2154256,
+              "sha256": "05de4c7e418d0595e9675717c40754569eca3dedf22b1d3ab9298ea407839149"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1678446,
+              "sha256": "ad4d8d31388655dcf49e63135004958d46a74d81516048967ffbebb827f02a50"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2161716,
+              "sha256": "88648da72cd848a8d8aa599025486073550225a88b48749707f0d62a01e4cdc5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1793747,
+              "sha256": "69e26059582d43cbee88222eadc0e9f8520e784a85baa962729a8a07cc5b220e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; feet and shaft on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: mina pronta"
+    },
+    "views/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:47:00.687Z",
+          "author": "claude",
+          "note": "Four sides of the ruin, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1220535,
+              "sha256": "929fbc5098d407009be847f831cbabcf462b1473e948242f90758600bdba9297"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1190910,
+              "sha256": "e9d1ff0f15bf458b71f769c60cf321533db1d0316d7c6fba27b6f4a65f056715"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1173202,
+              "sha256": "11a17327e1419df1b13a20c4049001fcacbdef3bfee966fd2e120eca08524428"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1235513,
+              "sha256": "21ca882deab6bceb918169f7e8f0ba8daa951d5791a8f6f3b58ce0b3614618e9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; feet and shaft on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "views/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:47:01.638Z",
+          "author": "claude",
+          "note": "Four sides of the half restored mine, same scale and ground line as the finished level 2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1534244,
+              "sha256": "cce4cc48a015deb37d7088d524bb0dc60c631686be236a895efab994d7a820a6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1218067,
+              "sha256": "b7dca80ae7defa430a18cb8f11db2d510e4b3a23812f0000cf4dd4f22dfcc155"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1537454,
+              "sha256": "af2872b610fd2f4df0f4817ef922d556719fafac405e7ef0b0ce61d98983a007"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1287060,
+              "sha256": "69c816fb4d4c32e63e37bd493f87d4005cdb22a4a7faec7d011874474c16416e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored (over 99 %), one ground line; feet and shaft on one place in the three stages"
+          },
+          "sources": [
+            "concept/level-2-stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "concept/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:49:53.627Z",
+          "author": "claude",
+          "note": "The razed mine: feet, shaft and four stumps stand; the lower deck broke in two halves that slope opposite ways, a post lies across the shaft, the platform leans behind, both drums are down, two carts tipped over, heap slumped; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5400765,
+              "sha256": "9db4be0f35f4926ffae47cf552b749b4018ff8e3164385eeb0be8d5c05c949ef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4219670,
+              "sha256": "fa1bcab160f1ab1d2feceb6ff9412fb29faf5573bfa49f9a82f4f81999f4b257"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, feet, shaft and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "concept/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T02:49:53.832Z",
+          "author": "claude",
+          "note": "The lower storey stands, its deck half laid; above it the two back posts with their brace and a beam; the trough waits on the deck, drums and coil as one spool where the second cart will be, the winding frames lie behind; the owner's colour is grey",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5517130,
+              "sha256": "b6d34e7b33a4484a0430f32404c2c62440fb02c231c80324e05bd6c14764bc7d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4184390,
+              "sha256": "74014e56d2826d1126999381551230bea13922a09645d8f25e4a29f5edebc676"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/common/gold-mine/build_level.py and stages_level_2.py, render_level_sides.sh",
+            "references": [
+              "concept/level-2 v001",
+              "concept/stage-1, stage-2 v001",
+              "wbc2-details.md"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, feet, shaft and materials as the finished level; no builders, scaffolding or crane"
+          },
+          "sources": [
+            "concept/level-2@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
     }
   },
   "steps": {
