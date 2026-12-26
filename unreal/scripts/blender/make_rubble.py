@@ -1,8 +1,9 @@
 """What is left of a destroyed building (T452): its own walls, broken. The finished house of SourceArt/<Name> is cut into
 uneven pieces; those at its foot stay as a ragged ring of walls, some of the others lie in a heap on and among them. Same pictures, colours and marks as the house, so it needs no material of its own.
 
-  blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_rubble.py -- WarlordsSpike/SourceArt/<Name> [picture.png]
+  blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_rubble.py -- WarlordsSpike/SourceArt/<Name> [picture.png] [--no-rods]
 
+--no-rods leaves out the thin things, as weapon racks and studs: made as thick as a wall they look like lumps (Workshop).
 Then scripts/headless.sh "scripts/ue/import_building.py <Name> --rubble"."""
 import math
 import os
@@ -16,6 +17,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
+NO_RODS = "--no-rods" in args
+args = [a for a in args if a != "--no-rods"]
 SRC, NAME = args[0].rstrip("/"), os.path.basename(args[0].rstrip("/"))
 MOST = 7000        # triangles
 PIECES = 95        # cuts of the whole house
@@ -44,6 +47,37 @@ unit = max(abs(house.dimensions.x), abs(house.dimensions.y))
 GROW = 10 / unit
 house.data.transform(Matrix.Scale(GROW, 4) @ OUT)
 house.matrix_world = Matrix()
+
+
+def without_rods(me):
+    """Takes out what hangs together and is thinner than a third of a unit in two directions."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.002)
+    seen, out = set(), []
+    for first in bm.verts:
+        if first in seen:
+            continue
+        seen.add(first)
+        part = [first]
+        for v in part:
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w not in seen:
+                    seen.add(w)
+                    part.append(w)
+        c = np.array([v.co for v in part])
+        c = c - c.mean(0)
+        along = c @ np.linalg.svd(c, full_matrices=False)[2].T
+        if np.sort(np.ptp(along, axis=0))[1] < .33:
+            out += part
+    bmesh.ops.delete(bm, geom=out, context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+
+
+if NO_RODS:
+    without_rods(house.data)
 co = np.array([v.co for v in house.data.vertices])
 lo, hi = co.min(0), co.max(0)
 print("house", lo / GROW, hi / GROW, len(house.data.polygons), [u.name for u in house.data.uv_layers])

@@ -89,6 +89,18 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -6000.f : -8000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for as well"), Test.Last(TEXT("place"), TEXT("foundry")));
 	}
+	for (UWarBody* Body : Test.Match->Bodies())
+	{
+		if (UWarBuilding* Base = Cast<UWarBuilding>(Body)) { Base->Level = 2; } // the Workshop needs it
+	}
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Pick(TEXT("workshop"));
+		TestTrue(TEXT("a Workshop is in hand"), Screen.Placing().Type == TEXT("workshop"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -10000.f : -12000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for like the others"), Test.Last(TEXT("place"), TEXT("workshop")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));

@@ -635,6 +635,7 @@ dust (`UWarEffects::Crumble`) and leaves `SM_<Name>Rubble`, its own broken walls
     blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_rubble.py -- WarlordsSpike/SourceArt/<Name> [look.png]
     scripts/headless.sh "scripts/ue/import_building.py <Name> --rubble"
 
+`--no-rods` leaves out thin things, as weapon racks, which would turn into lumps (Workshop). Made before the import, it comes in with it.
 Do both for every new building or level, after its import; without its own it leaves that of the Armory, as stand-ins do.
 Under a minute each; the same name gives the same ruin.
 
@@ -718,6 +719,12 @@ name is that of `content/balance/` without spaces, because the match looks for `
   other numbers (`citadel.code(C=...)` in its `site_move.py`); boulders, axle, hoop and saw go in hops of copies with straight paths.
   Seen with `BUILD="foundry B F" BUILD_NAME=Foundry BUILD_WIDE=36 BUILD_NEEDS=citadel BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
   BUILD_SPOT="1080 480" BUILD_OTHER="13 -8" BUILD_WIDE_BOTH=50 scripts/play_match.sh --build <out-dir>`.
+
+- The Dwarf Workshop (T457): `export_workshop.py -- <workshop-light.glb> <workshop-going-up.npz> <folder of workshop_*.png>
+  .../SourceArt/Workshop`, `make_rubble.py -- .../SourceArt/Workshop --no-rods`, `import_building.py Workshop`. Hoist and chimneys
+  go in hops of copies, so its shader is that of the Foundry with other numbers. It needs a Citadel of level 2:
+  `BUILD="workshop B W" BUILD_NAME=Workshop BUILD_WIDE=32 BUILD_NEEDS="citadel 2" BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
+  BUILD_SPOT="1080 480" BUILD_OTHER="11 -7" BUILD_WIDE_BOTH=46 scripts/play_match.sh --build <out-dir>`.
 
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
