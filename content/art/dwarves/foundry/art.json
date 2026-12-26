@@ -470,6 +470,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:10:19.400Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 733,558 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2503450,
+              "sha256": "20355c4dc215f50517e292a7dd317e44f82857c29df23fd0fef5696d52448cdb"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1394200,
+              "sha256": "9f925addffc8c62a305d8fd3b66afe68f69e5382642f1c8fa305b6ceb8d699a3"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5094338,
+              "sha256": "3f33054a47e156bcda49098fc30d78ccb7789e64b9f3f40e5f5f450929929abd"
+            },
+            {
+              "name": "foundry-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54439084,
+              "sha256": "a2b30e978427142ac73d1720dd756ec00306bc39a90a7002d2a14c5829d51bed"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/foundry/make_high.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Compared with the approved front and left: outline 99.6% the same or more, colour within 4%. The folds of the crag came out a little different from the approved ones, and some of its cracks show fine comb-like stripes up close"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Foundry pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:10:26.112Z",
+          "author": "claude",
+          "note": "8,450 triangles, two materials (foundry, and team for the blue ring of the dome), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3919825,
+              "sha256": "6144f9673b4493ab43bf2037c888d82afad0bae77d70827d4ae96072fb0d0145"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2487018,
+              "sha256": "7ebd44d4c9723dabcfbb548e23f8f12a95f94bd2553cd9aac088d469f3343d87"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1386420,
+              "sha256": "a0218f4a4e0ee7c6104eac2abced96c20ea1603c9cdd75e41c9493bb4fdb29d0"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4974899,
+              "sha256": "513dbd0c7d1fe4b6f40edafc2d96e36825efd71c488488687db8704afd8eab3d"
+            },
+            {
+              "name": "foundry-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12275792,
+              "sha256": "ed6c3fa86d3fd7136dc826bf97870ad7507c270efef615438912282b673d53f6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/foundry/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98.9% the same or more, colour within 3% of the approved sides. Up close the crag has a few blurred grey patches, one small dark hole above its lower shoulder, and the upper roll thin dark slits. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Foundry pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:10:26.353Z",
+          "author": "claude",
+          "note": "8,211 triangles with crane and stock: drum, crag and timber of the light model cut, same surface and same picture; the crag above 1.9 m is pressed down as in the approved stage. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3887109,
+              "sha256": "dd6f0af8a1712ca75dd5d3ecb02a6d9b5a823eb7a23e24657633b2b269fe1995"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2015423,
+              "sha256": "b9d97d1ac1d6e712062b4cad6f890db82c08c66dcff1782dd0609d490a0b73a8"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 642392,
+              "sha256": "e0fbddff17c54b00982bbfe8285651795963d5dc65dc9ecf489e0ff6e913f725"
+            },
+            {
+              "name": "foundry-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12453100,
+              "sha256": "a6ab52bafb25a9f6bdf7b436e9ce6b85450e1145107b87dac946cefa22cabe5e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/foundry/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98.4% the same or more, colour up to 6% lighter than the approved stage. The crag is smoother than the approved one; a small dark spot beside a leg of the table. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T04:10:26.546Z",
+          "author": "claude",
+          "note": "12,658 triangles with scaffolding, crane and stock: drum, crag and timber of the light model, same surface and same picture; dome, wheel parts, blade and grate wait on the ground. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3885116,
+              "sha256": "ad23f6bbbd456927ade6d51fcbb2b8630ada1421a7010052887366aea96984a5"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2948542,
+              "sha256": "27250e7c9d3d79df0bd537db5856f0596d7d3c472cb27abc72246c71e619ffe2"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 888671,
+              "sha256": "45a256d7ffa1659dfa30a1862c3a899eba72a275795e86f736df937b4dd715d0"
+            },
+            {
+              "name": "foundry-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12872212,
+              "sha256": "65d8c6bedb585abd391e4133ff47aa1454362e68b4522045d8e041bc8810621b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/foundry/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98.5% the same or more, colour within 2% of the approved stage. The small dark hole of the crag shows here, and the end of the saw shaft looks dark and hollow. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {

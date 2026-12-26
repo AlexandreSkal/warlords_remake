@@ -1,7 +1,7 @@
 ---
 id: T421
 title: Sides and stages of the Dwarf Foundry
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T421-foundry-views
@@ -13,8 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept or comment on the sides and stages of the Foundry in the Hub
+waiting_on: none
 ---
 
 ## Goal
@@ -31,7 +30,7 @@ match. Style Original (WBC2). Steps `views` and `construction`.
 - [x] `stages/check_sides.py`: sides match; stages inside the outline of the finished building, same clay.
 - [x] One crane, stock in rows, every worker busy.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `views` and `construction`.
+- [x] Owner accepted them; then mark `views` and `construction`.
 
 ## Implementer report
 
