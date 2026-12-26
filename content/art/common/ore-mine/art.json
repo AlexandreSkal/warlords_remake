@@ -1479,8 +1479,8 @@
       "title": "Nível 3: volta da mina"
     },
     "model/level-3-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
