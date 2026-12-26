@@ -1,0 +1,130 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "asca",
+  "name": "Catapult",
+  "unitId": "asca",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:42:54.053Z",
+          "author": "claude",
+          "note": "The WBC2 original with real materials: all 27 parts, blue only on the two tower caps.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1864058,
+              "sha256": "c659d6a6f02ab9cb18955566844b9029febf01e10e2957e0da3c71385e96e8cf"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2876374,
+              "sha256": "9a73290d7a3868c1126390f4577487c7445b0bb3de342c906250c3022bfc9cb3"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/asca/option-prompt.txt + option-a.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 27 parts of wbc2-details.md. The left rear ring is hidden behind the sling in the rear view."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Madeira Quente e Funda Amarela"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:42:54.618Z",
+          "author": "claude",
+          "note": "Dark oak, dark iron, granite stones, larger caps and rivets, rope on the winch, a ring on every corner and a blue winding on the arm.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1774526,
+              "sha256": "50634581647784455e6b92941a5af4594ad6d1904db6bdb86a95fcc5e4b41c0d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2850229,
+              "sha256": "28d20a9270e47018fcf4e9933e31e910e3b2de2ec65153bce76f6eb831789385"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/asca/option-prompt.txt + option-b.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying part is there. Small faults: the cord of the sling is very short, the rope on the winch has no gap in the middle, iron a little too dented; the front of the counterweight was patched from the middle view."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho e Faixa Azul"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T23:42:55.033Z",
+          "author": "claude",
+          "note": "Two-beam arm, barrel-stave counterweight behind bars, ratchet winch with hand spokes, front plates like a bow, ribbed treads.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2084684,
+              "sha256": "698a1c07e0e93f3fb30e1e4e259ac5864328e1eb386e7467231ad56cdb1207c9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2691289,
+              "sha256": "c8431cb24476de67cf409aec2d131c0507bf32ff56befac0ed2829169673028d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/asca/option-prompt.txt + option-c.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Every identifying part is there, but the views differ: two rows of rivets on the bow from the front and three plates from above; the half-moon has five openings, not four; the bolts of the caps are on the front, not on the outer side."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Proa de Ferro e Catraca"
+    }
+  }
+}

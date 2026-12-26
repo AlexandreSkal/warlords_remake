@@ -1,0 +1,22 @@
+Use your image generation tool. Make exactly one landscape image and save it in the current folder as sheet.png (copy the full size original from where the tool stores it, never shrink it). Look at the result and check it against the PARTS list, counting domes, turrets, windows, stars, slabs and posts; if a part is missing or wrong, regenerate it once. Do nothing else.
+
+SUBJECT: the COLLEGE OF THE DWARVES, a tall slim clay tower where runelords, engineers and masons are taught, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged: upper left as it stands in the game, upper right its portrait; below, details of the turrets with the collar of ribs, and of the stars, the door, the slabs and the rails. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. Its bright green (pale stone in the portrait) is the team colour: BLUE here.
+Image 2 (guide-sheet.png): the same building as plain blocks: front at eye level, front from the game camera, back from the game camera. Exact proportions, pose, number and position of every part, and layout of the picture. Its flat surfaces mean nothing.
+Image 3 (family.png): four approved buildings of the same base. Same hands, same ochre clay, bare iron domes, pale rims, copper windows, blue paint and wear. Use them for realism, light and materials; do not copy their shapes, skulls, banners, fences or bands.
+
+SCALE: 14.2 m high, foot 4.4 m wide, 6.3 m across the turrets. A dwarf stands 2.2 m high here: he just fits through the door.
+
+POSE: seen from the front, the door is at the RIGHT (it looks to the lower right), one turret stands in front of the shaft, one at its left, one at its right. Keep it so in both front views.
+
+PARTS of the original, from top to bottom, and what to do with each one:
+@PARTS@
+
+THE BACK (the original does not show it): the same tower with a fourth turret in front of the shaft and the two side turrets, the collar all around, two large windows on the lower tower, slabs around the foot, no door; only the edge of the blue arch and one rail show at the far left. No stars.
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real old building, used for years: rain streaks, dust, chips, rust, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Walls are clay laid by hand, never bricks or cut blocks. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no filigree, no Celtic knots, no skulls, no letters, no runes, no text, no glowing magic, no fire, no smoke.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no shadow on the ground, no people, no loose props, flat even light, no text: (1) front at eye level, (2) front from the game camera, pitched 38 degrees down, (3) back from the same game camera.

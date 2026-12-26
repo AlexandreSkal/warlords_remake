@@ -1,0 +1,4 @@
+CHANGE ONLY THIS:
+1. In the two front views the six brass stars over the door have five or six points. Every star must have EIGHT straight pointed rays of equal length, like a compass rose, as in original.png. Same six places on the dark iron band, same size; duller, aged brass.
+2. In all three views the lower tower lacks the large windows at its left and right edge: add them, level with the large window in the middle, seen from the side at the outline of the wall, only their copper frames standing out a little, as in guide-sheet.png.
+3. In the left view one of the four stone posts before the door is missing: show two pairs, four posts, each pair joined by its iron bar, as in guide-sheet.png.
