@@ -49,7 +49,7 @@ blender -b --factory-startup -P make_mine.py -- <textures> <out> level-3        
 for p in tower gear heap yard; do blender -b --factory-startup -P make_high.py -- <textures> <high> $p level-3; done     (up to 3 GB each)
 blender -b --factory-startup -P make_high.py -- <textures> <high> join level-3
 python3 verify.py <out> level-3
-draw_level.sh <out> <high> <pictures> <textures> <idle.glb> <walk.glb>
+draw_level.sh 3 <out> <high> <pictures> <textures> <idle.glb> <walk.glb>
 ```
 
 | Model | Triangles (limit 15,000) |
@@ -66,6 +66,21 @@ draw_level.sh <out> <high> <pictures> <textures> <idle.glb> <walk.glb>
 - To stay in the limit the drums have 36 sides (48 at level 1), the coil 12 (18), and the heap, the falling earth and the
   carts fewer loose stones: `light.STATE` and `light.RULES` in `make_mine.py`.
 - The ruin reaches 12.6 m, a little over the 12 m of its place, as in the approved picture.
+
+## Level 2 (T430)
+
+The commands of level 3 with `level-2` (and `draw_level.sh 2`); `stages_level_2.py` takes it apart.
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 14,172 |
+| Stage 1, ruin | 12,283 |
+| Stage 2, half restored | 10,505 |
+| High detail, source only | 914,414 |
+
+- 124 px a metre on the 4096 px picture set. Drums of 40 sides, a coil of 14; loose stones between levels 1 and 3.
+- The high detail model is the solid of the approved sides, as at the other levels: Tripo's site still answers 403 (2026-12-26).
+- The posts are two timbers in every stage, joined inside the lower deck.
 
 ## The mine coming back (T359)
 

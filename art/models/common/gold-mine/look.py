@@ -5,7 +5,7 @@
 The angles, size and light of the approved views (build_mine.py): front, left, back, right straight on,
 corner and rear from the game pitch (38 degrees), top, and close-ups gear, cart and yard. `turn`: degrees
 that bring the front of a Tripo model to -Y; such a model is also scaled to the height of the mine.
-A model with `level-3` in its name gets the frame of views/level-3 and close-ups of its own (T397).
+A model with `level-2` or `level-3` in its name gets the frame of the views of that level and close-ups of its own (T430, T397).
 """
 import math
 import sys
@@ -48,6 +48,11 @@ TURNS = {"front": (0, 0, (-.6, 0, 3.75), 11.2), "left": (0, 90, (0, 0, 3.75), 11
          "corner": (38, 45, (-.8, -.3, 3), 11.2), "rear": (38, 225, (-.8, -.3, 3), 11.2), "top": (89, 0, (-.6, 0, 0), 11.2),
          "gear": (30, 35, (0, 0, 5.2), 5), "cart": (35, 20, (-.4, -3, .8), 4.6), "yard": (38, 60, (2.2, -.8, 1.2), 5), "heap": (30, 300, (-3.4, 0, 1.6), 5.4)}
 
+if "level-2" in SRC:
+    mid = (-1.8, -1.2, 4.8)
+    TURNS = {"front": (0, 0, mid, 13.3), "left": (0, 90, mid, 13.3), "back": (0, 180, mid, 13.3), "right": (0, 270, mid, 13.3),
+             "corner": (38, 45, (-1.4, -.3, 3.3), 17.2), "rear": (38, 225, (-1.4, -.3, 3.3), 17.2), "top": (89, 0, (-1.8, -.8, 0), 13.3),
+             "gear": (30, 35, (0, 0, 8.4), 5.4), "cart": (35, 20, (-.1, -4.5, .8), 6), "decks": (30, 50, (0, 0, 3.8), 7), "yard": (38, 60, (2.6, -.8, 1.3), 6), "heap": (30, 300, (-4.7, 0, 2.6), 7.6)}
 if "level-3" in SRC:
     mid = (-1.8, -1.75, 5.85)
     TURNS = {"front": (0, 0, mid, 15.4), "left": (0, 90, mid, 15.4), "back": (0, 180, mid, 15.4), "right": (0, 270, mid, 15.4),
