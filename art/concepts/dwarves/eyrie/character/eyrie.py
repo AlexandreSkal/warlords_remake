@@ -1,6 +1,6 @@
 """The Dwarf Eyrie, Original (WBC2), levels 1 to 3, as one Blender solid, from option A (T428).
 
-    blender -b --factory-startup -P eyrie.py -- build <level 1|2|3> <folder> <rock|nests|stones>
+    blender -b --factory-startup -P eyrie.py -- build <level 1|2|3> <folder> <rock|nests|stones|stock>
     blender -b --factory-startup -t 8 -P eyrie.py -- <front|high|back|game> <level> <out.png> <warlords-media> <folder of the parts> [scale of the picture, 1]
 
 Metres, front -Y, right +X, ground 0; places and cameras of ../scale/blockout.py. Numbers in brackets
@@ -395,6 +395,73 @@ def roots():
     strands("roots", ROOT, lines, radii, colours, 6)
 
 
+# ---------- what only the construction shows (T439, ../stages/stages.py) ----------
+def straw_colour(g, many, n, low=.12):
+    pale, gold, brown = np.array([.74, .475, .20]), np.array([.52, .275, .085]), np.array([.25, .115, .035])
+    pick = np.clip(g.random(many) * .85 + low, 0, 1)[:, None]
+    return np.where(pick < .5, mix(brown[None], gold, pick[:, 0] * 2), mix(gold[None], pale, pick[:, 0] * 2 - 1))[:, None] * np.ones((1, n, 1))
+
+
+def cushion():
+    """The start of the nest, as in the second WBC2 stage: a round pad of straw, combed from its middle over the edge."""
+    g, many, n = np.random.default_rng(439), 9000, 24
+    at, R, high = HOME + [-.37, 0, 6.02], 1.22, .80
+
+    def dome(a, t, k):
+        wide = R * k * (1 + .05 * (noise(np.stack([np.cos(a) * 1.6, np.sin(a) * 1.6, t * 0], -1), 440) - .5) * 2)
+        s, c = np.sin(t), np.cos(t)
+        z = np.sign(c) * np.abs(c) ** .8 * high * k - .20 * np.exp(-(t / .30) ** 2)
+        return at + np.stack([wide * s ** .85 * np.cos(a), wide * s ** .85 * np.sin(a), z], -1)
+
+    t, a = np.meshgrid(np.linspace(0, 2.2, 80), np.linspace(0, 2 * np.pi, 300, endpoint=False), indexing="ij")
+    p = dome(a, t, .955)
+    c = np.array([.20, .095, .030]) * (.5 + fbm(np.stack([np.cos(a) * 30, np.sin(a) * 30, t], -1), 2, 441))[..., None]
+    add("cushion-body", p.reshape(-1, 3), grid_faces(80, 300), STRAW, c.reshape(-1, 3))
+    a0, start = g.uniform(0, 2 * np.pi, many), np.where(g.random(many) < .4, g.uniform(.02, .25, many), g.uniform(.2, 1.3, many))
+    t = np.minimum(start[:, None] + g.uniform(.9, 1.9, many)[:, None] * np.linspace(0, 1, n), 2.15)
+    a = a0[:, None] + g.normal(scale=.05, size=many)[:, None] * (t - .6)
+    lines = dome(a, t, g.uniform(.955, 1.02, many)[:, None])
+    c = straw_colour(g, many, n) * (.86 + .28 * noise(lines * 2.2, 442))[..., None]
+    c = mix(c, c * [.55, .47, .40], np.maximum(smooth(1.5, 2.1, t), smooth(.35, .05, t)))
+    strands("cushion-straw", STRAW, lines, g.uniform(.007, .0135, many)[:, None] * np.sin(np.linspace(.35, 2.8, n)) ** .5, c)
+
+
+def sheaf():
+    """A sheaf of straw, 1.3 m, standing on the origin; the same straw as the nest."""
+    g, many, n = np.random.default_rng(443), 1500, 14
+    a, k = g.uniform(0, 2 * np.pi, many), np.sqrt(g.uniform(.12, 1, many))
+    h = np.linspace(0, 1, n)[None]
+    high = g.uniform(1.12, 1.36, many)[:, None]
+    wide = k[:, None] * (.17 + .62 * np.abs(h - .48) ** 1.7 + .10 * h)
+    twist = a[:, None] + .35 * (h - .5)
+    lines = np.stack([wide * np.cos(twist), wide * np.sin(twist), h * high], -1)
+    lines += (noise(lines * 4 + a[:, None, None] * 3, 444) - .5)[..., None] * .03
+    lines[..., 2] = np.maximum(lines[..., 2], .01)
+    c = straw_colour(g, many, n) * (.55 + .5 * k)[:, None, None]
+    strands("sheaf-straw", STRAW, lines, np.full((many, n), .0095) * np.linspace(1.1, .7, n), c)
+    turn = np.linspace(0, 2 * np.pi, 60)
+    ties = [np.stack([.185 * np.cos(turn), .185 * np.sin(turn), .60 + z + turn * 0], -1) for z in (-.03, 0, .03)]
+    strands("sheaf-tie", STRAW, ties, np.full((3, 60), .020), np.ones((3, 60, 1)) * [.30, .15, .05], 6)
+
+
+def litter():
+    """A bed of loose straw, 1 x 1 m, for the eggs that wait on the ground."""
+    g, many, n = np.random.default_rng(445), 2200, 8
+    mid, a, long = g.uniform(-.5, .5, (many, 2)), g.uniform(0, np.pi, many), g.uniform(.12, .32, many)
+    s = np.linspace(-1, 1, n)[None] * long[:, None]
+    x, y = (np.clip(mid[:, i, None] + s * f(a)[:, None], -.5, .5) for i, f in enumerate((np.cos, np.sin)))
+    z = g.uniform(0, .20, many)[:, None] + g.normal(scale=.10, size=many)[:, None] * s
+    lines = np.stack([x, y, np.maximum(z, .005)], -1)
+    strands("litter", STRAW, lines, np.full((many, n), .0095), straw_colour(g, many, n) * (.45 + 2.5 * np.clip(z, 0, .22))[..., None])
+
+
+def slabs():
+    """Blocks of the same rock for the top of the crag, each standing on the origin."""
+    for i in range(7):
+        g = random.Random(4390 + i)
+        block((0, 0, .26), (g.uniform(.62, .74), g.uniform(.42, .50), g.uniform(.28, .34)), (0, 0, 0), 1.0, 0, None).name = f"slab-{i}"
+
+
 # ---------- the four standing stones ----------
 def standing_stones():
     """[14, 15] Three like eggs with a point, the front left one square with a pyramid top; a stripe painted round each."""
@@ -442,7 +509,7 @@ if SHOT == "build":
     bpy.ops.object.delete()
     ROCK, STRAW = rock_material("rock", 6, .26), painted("straw", .68, .15, 30)
     SHELL, ROOT = painted("shell", .42, .10, 22), painted("root", .85, .4, 40)
-    for part in {"rock": (rock, boulders, roots), "nests": (nests,), "stones": (standing_stones,)}[REST[0]]:  # apart, so that they are made at the same time
+    for part in {"rock": (rock, boulders, roots), "nests": (nests,), "stones": (standing_stones,), "stock": (cushion, sheaf, litter, slabs)}[REST[0]]:  # apart, so that they are made at the same time
         start = time.time()
         part()
         print("time", part.__name__, round(time.time() - start, 1))
