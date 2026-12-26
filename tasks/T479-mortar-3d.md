@@ -1,7 +1,7 @@
 ---
 id: T479
 title: Dwarf Mortar in 3D, high detail, light and the two stages
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T479-mortar-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the four models in the Hub; go on to the construction animation there, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ the scaffolding and the crane. Style Original (WBC2).
 - [x] `art/models/dwarves/mortar/verify.py` passes: limits, one picture set, parts of the stages line up.
 - [x] Stages look like the approved concepts.
 - [x] Everything in the Hub as review; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] The owner accepted them on 2026-12-26.
 
 ## Implementer report
 
