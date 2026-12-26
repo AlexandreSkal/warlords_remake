@@ -1,8 +1,9 @@
-"""The two stages before the finished Ore Mine of level 3 (T390): 1 the ruin, 2 half restored.
+"""The two stages before the finished Ore Mine of level 3 (T390) or 2 (T437): 1 the ruin, 2 half restored.
 
 build_level.py builds the finished mine and calls take_apart(). Walls, hoist and gate break and come
-back as at level 1, with the code of stages.py; here is what level 3 has more: chimney, two hoods
-over two crucibles, bench, three carts. How the pieces fell is kept in ruin-level-3.json.
+back as at level 1, with the code of stages.py; here is what a larger level has more: chimney, two
+hoods over two crucibles, carts, and at level 3 the bench and the cart on the track. Level 2 has low
+hoods and an empty track. How the pieces fell is kept in ruin-level-<n>.json.
 No fire is left in a stage, only the glow of the metal. Coordinates before K, front -Y.
 """
 import math
@@ -13,8 +14,8 @@ from mathutils import Matrix, Quaternion, Vector
 import stages as S
 from stages import crumbs, drop, lay, pieces, remove, rnd, shift, wave
 
-FELL = Path(__file__).with_name("ruin-level-3.json")
-LIMITS = (5.75, -5.75, 5.85)  # metres; the place of a level 3 mine is 12 m
+FELL = "ruin-level-{}.json"
+LIMITS = (5.75, -5.75, 5.85)  # metres; the place of a level 2 or 3 mine is 12 m
 LEFT, RIGHT = -1, 1
 C = None  # the names of build_level.py
 
@@ -62,6 +63,23 @@ def one_layer(i):
     remove(ore[46:])
 
 
+def broken_bench():
+    """Its outer posts gave way, so it slopes to the ground; two boards slid off."""
+    boards = pieces("bench-top")
+    out, along = Vector((1, -1, 0)).normalized(), Vector((1, 1, 0)).normalized()
+    start = Vector((2.55, 5.55, 0)) + out * 2.05
+    hinge = start + out * .16 + Vector((0, 0, 1.18))
+    slope = Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(-27), 4, along) @ Matrix.Translation(-hinge)
+    if (slope @ (hinge + out)).z > hinge.z:
+        slope = slope.inverted()
+    for o in pieces("bench-rail*") + boards[1:4]:
+        o.matrix_basis = slope @ o.matrix_basis
+    lay([boards[0]], (0, 0, 30), (4.4, 1.75), .02)
+    lay([boards[4]], (0, 4, -62), (6.1, 3.7), .02)
+    for n, turn, to in (("bench-leg-12", (88, 0, 15), (5.6, 1.7)), ("bench-leg12", (88, 0, -50), (6.2, 2.7)), ("bench-cross2", (0, 0, 70), (5.0, 1.3))):
+        lay(pieces(n), turn, to)
+
+
 # ---------------------------------------------------------------- stage 1
 def ruin():
     """As level 1, and both hoods thrown down and beaten in, the bench broken, the carts tipped over."""
@@ -82,7 +100,7 @@ def ruin():
         if k % 3 == 2:
             remove([o])
         else:
-            a = rnd.uniform(-1.9, .5)
+            a = rnd.uniform(-1.9, .5 if C.LEVEL == 3 else -.6)  # not onto the low hood
             let(o, (2.75 + 1.8 * math.cos(a), 5.1 + 1.9 * math.sin(a), 1.2 + .15 * k))
     for k, o in enumerate(tub(LEFT, 3)):
         if k % 2:
@@ -95,38 +113,34 @@ def ruin():
     C.lathe("molten", [(.70, .74), (.3, .77), (0, .78)], (-2.55, 5.55, 0), wobble=.06)
 
     # The hoods lie on their sides, mouth outwards, with some of their props about them.
-    dent(RIGHT, 200, 3.1, .42)
-    dent(LEFT, 20, 2.6, .38)
-    lay(hood(RIGHT), (0, 98.5, 14), (5.35, 5.85), .02)
-    lay(hood(LEFT), (98.5, 0, -12), (-5.05, 4.7))
+    if C.LEVEL == 3:
+        dent(RIGHT, 200, 3.1, .42)
+        dent(LEFT, 20, 2.6, .38)
+        lay(hood(RIGHT), (0, 98.5, 14), (5.35, 5.85), .02)
+        lay(hood(LEFT), (98.5, 0, -12), (-5.05, 4.7))
+    else:  # low and wide: they rolled less far
+        dent(RIGHT, 200, 2.5, .34)
+        dent(LEFT, 20, 2.4, .32)
+        lay(hood(RIGHT), (0, 95, 14), (5.1, 5.75), .02)
+        lay(hood(LEFT), (95, 0, -28), (-5.0, 4.6))
     for side in (LEFT, RIGHT):
         some = props(side)
         remove(some[5:])
         for k, o in enumerate(some[:5]):
             let(o, (side * (4.3 + .25 * k), 2.9 + .3 * k, 1.2 + .2 * k), Quaternion((0, 0, 1), rnd.uniform(0, 3)) @ Quaternion((0, 1, 0), 1.4))
 
-    # The bench: its outer posts gave way, so it slopes to the ground; two boards slid off.
-    boards = pieces("bench-top")
-    out, along = Vector((1, -1, 0)).normalized(), Vector((1, 1, 0)).normalized()
-    start = Vector((2.55, 5.55, 0)) + out * 2.05
-    hinge = start + out * .16 + Vector((0, 0, 1.18))
-    slope = Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(-27), 4, along) @ Matrix.Translation(-hinge)
-    if (slope @ (hinge + out)).z > hinge.z:
-        slope = slope.inverted()
-    for o in pieces("bench-rail*") + boards[1:4]:
-        o.matrix_basis = slope @ o.matrix_basis
-    lay([boards[0]], (0, 0, 30), (4.4, 1.75), .02)
-    lay([boards[4]], (0, 4, -62), (6.1, 3.7), .02)
-    for n, turn, to in (("bench-leg-12", (88, 0, 15), (5.6, 1.7)), ("bench-leg12", (88, 0, -50), (6.2, 2.7)), ("bench-cross2", (0, 0, 70), (5.0, 1.3))):
-        lay(pieces(n), turn, to)
+    if C.LEVEL == 3:
+        broken_bench()
 
-    # The carts: left on its side, middle off the rails, right on its back; the ore lies before them.
+    # The carts: left on its side, right on its back, the ore before them; the one on the track is off the rails.
+    right = len(C.S["carts"])
     lay(wagon(1), (0, 78, -18), (-4.0, -4.7))
     heap(pieces("ore-1"), -3.1, -5.0, 1.05, .34)
-    lay(wagon(2), (9, -13, -17), (.25, -5.2), .12)
-    drop("ore-2")
-    lay(wagon(3), (172, 0, 58), (3.9, -4.9))
-    ore = pieces("ore-3")
+    if right == 3:
+        lay(wagon(2), (9, -13, -17), (.25, -5.2), .12)
+        drop("ore-2")
+    lay(wagon(right), (172, 0, 58), (3.9, -4.9))
+    ore = pieces(f"ore-{right}")
     remove(ore[::2])
     heap([o for o in ore[1::2]], 3.2, -5.9, .8, .25)
     lay(pieces("keg-l"), (90, 0, 40), (2.2, -4.0))
@@ -143,7 +157,7 @@ def ruin():
 
     S.rubble_about(top)
     crumbs("ore", 40, lambda: (-3.0 + rnd.gauss(0, .8), -5.2 + rnd.gauss(0, .5), 0), (.05, .11))
-    S.settle(fall, fell=FELL, limits=LIMITS)
+    S.settle(fall, fell=Path(__file__).with_name(FELL.format(C.LEVEL)), limits=LIMITS)
 
 
 # ---------------------------------------------------------------- stage 2
@@ -151,11 +165,12 @@ def half_restored():
     """Walls and hoist as level 1; the left hood stands, cold; the right tub heats, its hood waits beside it."""
     row, top = S.half_walls()
     drop("chimney-*", "hood-fire-*", "tub-fire-*", "ore-fill-*", *(f"prop-r{i}" for i in range(8)))
-    # The next blocks lie in low rows where the third cart will stand, the slabs of the chimney at the left.
+    # The next blocks lie in low rows where the right cart will stand, the slabs of the chimney at the left.
     for k, o in enumerate(row):
         facing = 0 if S.middle([o]).y < 0 else 180
         lay([o], (0, 0, facing + rnd.uniform(-4, 4)), (3.5 + rnd.uniform(-.08, .08), -5.3 + .72 * (k % 3) + .1 * (k // 3)), .49 * (k // 3))
-    drop("cart-3", "tongue-3", "ore-3")
+    right = len(C.S["carts"])
+    drop(f"cart-{right}", f"tongue-{right}", f"ore-{right}")
     for n, turn, to, rest in (("cap-fa", 86, (-5.35, -1.7), 0), ("cap-fb", 94, (-5.95, -1.75), 0), ("cap-ba", 88, (-5.6, -1.7), .52), ("cap-l", 4, (-5.35, -.2), 0), ("cap-r", 176, (-5.4, -.15), .52)):
         lay(pieces(n), (0, 0, turn), to, rest)
     drop("cap-bb")
@@ -170,15 +185,13 @@ def half_restored():
     for o in metal:
         side = S.middle([o]).x
         shift([o], (0, 0, -.22 if side > 0 else 0))
-    lay(hood(RIGHT), (0, 0, 20), (5.45, 5.9))
+    lay(hood(RIGHT), (0, 0, 20), (5.45, 5.9) if C.LEVEL == 3 else (5.3, 5.6))
 
-    # The bench has its frame and two boards; the others wait on the ground.
-    boards = pieces("bench-top")
-    for k, o in enumerate(boards[2:]):
-        lay([o], (0, 0, rnd.uniform(-3, 3)), (5.5 + .06 * k, 1.95 - .29 * k), 0)
-
-    drop("ore-1")
-    one_layer(2)
+    if C.LEVEL == 3:  # the bench has its frame and two boards; the others wait on the ground
+        for k, o in enumerate(pieces("bench-top")[2:]):
+            lay([o], (0, 0, rnd.uniform(-3, 3)), (5.5 + .06 * k, 1.95 - .29 * k), 0)
+        drop("ore-1")
+    one_layer(right - 1)  # at level 3 the cart on the track, at level 2 the left one
     S.little_rubble(top)
 
 

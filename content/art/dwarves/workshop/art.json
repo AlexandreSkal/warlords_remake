@@ -477,6 +477,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:27:47.576Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 571,185 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Without the three racks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2700694,
+              "sha256": "f8bbba2e7093a1005f1f24226ce74cfa20b53bfaa6c204e2b754db67d7cce5ee"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1120644,
+              "sha256": "d71f5f6130386108aafbcd82eecd886450f34c8187a9c611cba35357b26ad187"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5218286,
+              "sha256": "e71a18dca5ef5f8c93aa956c707ba73786c671a81c28de0917691e56bbd635d7"
+            },
+            {
+              "name": "workshop-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 46696368,
+              "sha256": "ffb091170a6723bdfc18c6f87d77d70641492a7f51f451afa5633ac28aadb47e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/workshop/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.9% the same or more, colour within 2%, clay up to 6% lighter"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Workshop pronta, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:27:47.662Z",
+          "author": "claude",
+          "note": "8,345 triangles with the three racks (574, loose object), two materials (workshop, and team for the blue bands of the chimneys), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3876228,
+              "sha256": "bea2ba4ab457d58144325d0cfbe7c42ec8b7c469396b4d3235c84616c05f66cd"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2676390,
+              "sha256": "eefda3a86ff2095e49089fe1a659aadc1bf3b3ec20f85214854de102839a7368"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1137540,
+              "sha256": "e1fdd94e93c98e1dce51b64668e8c236ce1df84d771bd3543f595e1761db4420"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5116261,
+              "sha256": "22c277062fb42d0be9761ff9f5960d56c59c4eb637ea81e7b52b91891a18f3d3"
+            },
+            {
+              "name": "workshop-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12421388,
+              "sha256": "929d9172c6979f8e5a10f9daaab90f8eebd178389f51d265b025afd9f5c77755"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/workshop/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.5% the same or more, colour within 2% of the approved sides. Up close the shavings behind the window look flatter and a few frame stones have dark specks at their edges. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Workshop pronta para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:27:47.752Z",
+          "author": "claude",
+          "note": "10,901 triangles with crane and stock: drum, rolls, ramp and chimneys of the light model cut, same surface and same picture. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3901005,
+              "sha256": "4773cb5b103ad5b7198351a0aa93be67f3741e33ea82445550c337d219de1438"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1910185,
+              "sha256": "831effc0a032759f8c21396eda05e6b1b5e6c2d2aa1d05fcf3b0c4a306cdf5b2"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 475664,
+              "sha256": "5cde56994abe9579ab73196184546cee89ffe986c1837154dab14539495544ab"
+            },
+            {
+              "name": "workshop-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12977476,
+              "sha256": "0096c7868f71f03ce16e8e7d36296e17e3053162bbba27330b21f7c4777a7df5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/workshop/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.6% the same, colour within 2% of the approved stage. Fewer shavings with a body of their own than in the approved one. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T13:27:47.843Z",
+          "author": "claude",
+          "note": "14,191 triangles with scaffolding, crane and stock: drum, rolls and chimneys of the light model, same surface and same picture; dome, chimney tops, door frame and door wait on the ground. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3862960,
+              "sha256": "9e3e5e1b3601d4f38d0d1bc5dfb5c5e9328a8758e98d76f316e8b2dc94476554"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2923701,
+              "sha256": "940454180171c7fa21855b8c45c935badedda49999037906cbb30a8983e722ab"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600505,
+              "sha256": "d77f3ff2015f35ce5ddb58a5563b5ee142fde4a3cf177c381c765e67fa13438b"
+            },
+            {
+              "name": "workshop-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13234180,
+              "sha256": "e2c21e30cb2054ef85ec3c1d7c65f38546003e45244bae2b258aef3ceb2daf8f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/workshop/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.2% the same or more, colour within 3% of the approved stage. Close to the limit of 15,000. A thin dark seam inside the upper rim. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {

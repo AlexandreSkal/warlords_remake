@@ -882,6 +882,36 @@
             "concept/level-3@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T12:09:57.134Z",
+          "author": "claude",
+          "note": "The three levels at one scale, large and as small as on a far camera",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "levels.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4786681,
+              "sha256": "b3ab4d89e2c46637524f8b73b90cfcc510f6f262d19153995d1bb2b44a79be4d"
+            }
+          ],
+          "tool": {
+            "provider": "ImageMagick",
+            "prompt": "art/concepts/common/crystal-mine/compare_levels.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One, two and three colours of crystal, with as many carts and signs: told apart at once, small too"
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/level-2@v001",
+            "concept/level-3@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Níveis lado a lado"
@@ -1496,6 +1526,54 @@
         }
       ],
       "title": "Nível 3: no jogo"
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T12:09:56.447Z",
+          "author": "claude",
+          "note": "Two signs on the stone, violet and orange crystals, two carts; stone, foot, rubble and materials are those of VA02",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1628072,
+              "sha256": "690928c01ee81ebb5c8aee7e0f92a8055658573d2b8f1c877fde2750ba14b31a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3699578,
+              "sha256": "297df83419289b01a3f37e33f16813b3fa74f0cbd556efe6a036309d6ac3ac53"
+            }
+          ],
+          "tool": {
+            "provider": "Blender 5.3 (Cycles)",
+            "prompt": "art/concepts/common/crystal-mine/build_level.py",
+            "references": [
+              "concept/character v001 and its solid, character.py",
+              "WBC2 Crystal Mine level 2 (BRC1), portrait and game picture, enlarged",
+              "Dwarf Infantry clips, for the scale"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md is there. From behind, the stone hides half of the orange cart. The outline of the second sign is read off a very small picture."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: Dois Cristais"
     }
   },
   "steps": {
