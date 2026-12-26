@@ -1,7 +1,7 @@
 ---
 id: T450
 title: The Dwarf Foundry (Original, WBC2) into the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T450-foundry-unreal
@@ -27,3 +27,34 @@ Owner (2026-12-26, button in the Hub): put the approved Foundry in the Unreal ga
 2. `import_building.py` serves this building too; the Citadel, the Tower and the Armory do not change.
 3. The match shows `/Game/Warlords/Foundry/BP_Foundry` by the name in `content/balance/`.
 4. Pictures and a film from a real match in the Hub, as review. The step stays the owner's to mark.
+
+## Acceptance checks
+
+- [x] The shader moves every piece as `going_up.py` does
+- [x] Limits of `content/art/building-standard.json`
+- [x] Built in a match by keys and a true click
+- [ ] Tests, also in the primary checkout
+- [x] `model/assembled` in the Hub for review
+
+## Implementer report
+
+- `verify_site_move.py`: the shader is within 0.19 mm of `going_up.py` over 300 moments. Only the crane needed code, that of the
+  clay Citadel with other numbers; the Citadel (levels 1 and 3 tried) still passes its own check.
+- 8,450 / 4,225 / 1,520 triangles, one material; the building site has 88,801 and shows only while it is built.
+- `import_building.py` did not change. The Armory, exported again, is the same but for 400 bytes of names and dates.
+- `Buildings.Banners` failed without `BP_Foundry` and passes with it: the match finds it by its name, the ring of the dome has
+  the colour of the side, no stand-in flags. `Hud.Screen.Build` takes the Foundry in hand by B, F and by the buttons.
+- `play_match.sh --build` in the worktree: exit 0. A Foundry needs a Citadel first (`BUILD_NEEDS=citadel`).
+- The importer saved everything and then crashed while closing (signal 11); that editor was ended by hand.
+
+Seen, not changed:
+
+- Back and saw posts pass the plot by up to 0.9 m of the art (0.55 m in the match), as approved: units can walk through there.
+- During the work the stock and the crane stand beside the plot, over what is there; they stop nobody.
+- The wheel and the saw stand still in the finished building: no approved clip turns them.
+
+Not measured: frame time with many of them. Not tried on `L_Westeros`.
+
+## Review
+
+No independent reviewer ran.
