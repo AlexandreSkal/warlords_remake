@@ -1,7 +1,7 @@
 ---
 id: T456
 title: Dwarf Eyrie goes up, and is raised to levels 2 and 3
-status: in_progress
+status: in-progress
 implementer: claude
 reviewer: claude
 branch: claude/T456-eyrie-going-up
@@ -26,7 +26,7 @@ the finished level below, with scaffolding and the crane only where it changes; 
 ## Acceptance checks
 
 - [x] Level 1: `verify_going_up.py 1` passes; film, stop and back, moments, GLB and JSON in the Hub as review.
-- [ ] Level 2: the same with `verify_going_up.py 2`.
+- [x] Level 2: the same with `verify_going_up.py 2`.
 - [ ] Level 3: the same with `verify_going_up.py 3`.
 - [ ] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] Owner accepts them; then mark `animation`.

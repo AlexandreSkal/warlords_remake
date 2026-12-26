@@ -1282,6 +1282,72 @@
         }
       ],
       "title": "Construção"
+    },
+    "animation/level-2-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T20:29:00.767Z",
+          "author": "claude",
+          "note": "Do nível 1 pronto ao nível 2 em 32 s: duas vigas entram por baixo do ninho e ele sobe 1,6 m com os ovos, em quatro puxadas, enquanto a rocha nova cresce embaixo. Depois a rocha velha é trabalhada na nova. O segundo filme é o cancelamento: volta até o nível 1. GLB e JSON são os do jogo.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 9829538,
+              "sha256": "fb6bc1b0165ec44be585a6f5f1540c0526de894eea6b8679cf3aae407b212093"
+            },
+            {
+              "name": "level-2-upgrade-stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4244956,
+              "sha256": "989b84b01d42807b94e47e276633951d2364067b161b7254319ee52ac9e49ca5"
+            },
+            {
+              "name": "level-2-upgrade-moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2195926,
+              "sha256": "e1632e3a05ad7e6ac5fb739feb086faae79aba1e598f095e102f91e044a03fab"
+            },
+            {
+              "name": "eyrie-level-2-upgrade.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31546152,
+              "sha256": "1916dc2d66649dbefba4a66afb954f47d72a987bda4edb32bf15b0392c1d7eef"
+            },
+            {
+              "name": "eyrie-level-2-upgrade.json",
+              "kind": "file",
+              "store": "media",
+              "size": 44860,
+              "sha256": "29ff43f1c7e4587d1f46dab672ca17f7c69fc2e0bd1b8eb42a73734c4bb5238c"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "upgrades.py",
+            "settings": "art/models/dwarves/eyrie/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: level 1 at 0, level 2 at 1, no jumps, no holes, same picture both ways"
+          },
+          "sources": [
+            "model/light@v001",
+            "model/level-2-light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Melhoria para o nível 2"
     }
   },
   "steps": {

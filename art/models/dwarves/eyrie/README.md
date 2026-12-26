@@ -48,3 +48,36 @@ python3 verify.py <light> <level>
 - A bake needs 5 to 6 GB and 3 to 5 minutes. Run one level at a time when others use the PC.
 - Known: straws and thin roots are only on the picture, so the outline of the nest is smooth, and up close the ring shows its flat faces.
 - Level 3: at the back the hood passes the plot by 1.3 m, from about 3 m up, as in the approved sides. To settle in the game step.
+
+## Going up, and raised to levels 2 and 3 (T456)
+
+One number, progress 0 to 1, gives the place of every piece, so the work stops at any moment and runs backwards.
+
+| Film | Seconds | Triangles in the file | Most at once |
+|---|---|---|---|
+| `animation/construction` | 52 | 74,361 | 17,006 |
+| `animation/level-2-upgrade` | 32 | 49,497 | 18,572 |
+| `animation/level-3-upgrade` | 38 | 56,236 | 19,277 |
+
+```sh
+# <work> with room for 3 GB; <light>: models and pictures of run_light.sh; <clips>: animation folder of the Dwarven Smith
+blender -b --factory-startup -P make_light.py -- ... places        # places-N.pickle, then align_places.py once on each
+blender -b --factory-startup -P empty_ground.py -- <work>/ground before|site|after
+python3 verify_going_up.py <level> <work> <light> [<glb>]
+./run_going_up.sh mesh <level> <work>
+./run_going_up.sh glb|film|back <level> <work> <light> <work>/ground <clips>     # AT=".30,.56" ... still
+```
+
+- `work.py`: what the three share. `Rock` grows through a list of shapes, `wind` lays a nest in layers, `Hook` is the crane.
+  `going_up.py`: level 1. `upgrades.py`: levels 2 and 3 and their Smiths. `smiths.py`: the Smiths of level 1, how they move.
+- Level 1: the approved stages stand at 0.30 and 0.56. The wood of the crane keeps the picture of stage 1; stage 2 took it
+  from other places of the same picture, which does not show.
+- Level 2: the nest with its eggs is carried by two beams between two frames and goes up 1.6 m in four hops, while the new
+  crag grows under it; then the old crag is worked into the new one, sector by sector. Three of the four boulders roll to
+  their new places, one is broken up.
+- Level 3: the crane stands on the right with its mast 1.5 m taller. The hood grows behind the nest, the ledge out of the
+  crag on props; there the second nest is wound and gets five eggs. While slabs go to the hood, the top of the crane
+  leaves the picture for a moment.
+- Pressed rock folds over under an overhang. Where the game camera would then see the back of a face it gets a second side
+  for that time (`Rock.backs`); `verify_going_up.py` looks for holes at 48 moments.
+- The limit of 15,000 triangles is for the standing models. During the work more are there, as for the Citadel (up to 24,000).
