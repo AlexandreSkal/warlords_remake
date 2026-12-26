@@ -1,0 +1,22 @@
+PARTS:
+1. Great dome - KEEP: smooth bare half ball of dark polished iron as wide as the shaft, a few brown rust specks; no spike, no ribs, no seams.
+2. Lip under the dome - KEEP: thin pale clay line over a dark joint.
+3. Shaft - KEEP: straight round tube of plain ochre-brown clay with fine wavy grain.
+4. Turrets - KEEP: thin straight round tubes standing free of the shaft, in smoother, darker red-brown clay, their lower ends cut aslant, shorter at the outside; all equally high, lower than the shaft.
+5. Turret domes - KEEP: one smooth bare iron dome on each turret, a little higher than half a ball, one rust spot.
+6. Turret lips - KEEP: thin raised pale tan clay rim under each small dome.
+7. Turret windows - KEEP: one small upright pointed almond with a black slit and a bright copper orange frame on the outer face of each turret.
+8. Struts - KEEP: one short thin dark level bar from each turret to the shaft.
+9. Shaft windows - KEEP: the same almonds, a little larger: two at the right, one above the other, one at the left.
+10. Collar of ribs - KEEP: upright flat dark brown wooden ribs with dark gaps all around the waist, starting on one level line; under each turret they spread outwards as a fan and carry it, with gaps of daylight between them.
+11. Lower tower - KEEP: round, narrow at the waist, flaring out to the foot, the same clay with stronger grain and a few long slanting scratches below the collar.
+12. Large windows - KEEP: the same almonds, the largest, thick frame: one left of the middle, one at each edge.
+13. Stars - KEEP: six small raised stars of eight thin points, pale shiny gold, in an arc over the door that follows its arch.
+14. Door frame - KEEP: tall, almost pointed arch of about eight long flat stones with thin dark joints, leaning back with the wall, painted BLUE instead of green.
+15. Door - KEEP: one leaf of very dark brown upright planks with black gaps.
+16. Knob - KEEP: one small pale metal ball at the right side of the door.
+17. Door sill - KEEP: low flat step of pale tan clay.
+18. Slabs at the foot - KEEP: short thick square-ended slabs of smooth paler tan clay leaning against the wall like buttresses, around the foot, not at the door.
+19. Rails - KEEP: two pairs of low pale tan posts, thicker at the foot, a knob on top, one short bar in each pair, along both sides of the way to the door.
+OPTION:
+THIS OPTION is "Faithful": the original itself, only with real materials in place of pixels. Same shapes, places, colours and proportions. Nothing added, nothing removed, nothing swapped: NO blue band, NO further windows, NO iron straps on the door, NO lamps, NO moss. Image 3 gives only realism and light.

@@ -1,0 +1,5 @@
+Use your image generation tool to EDIT an existing picture. first.png has three views of one building on white. Save the result in the current folder at full size (copy the original from where the tool stores it) as sheet.png. original.png is the design from the old game; guide-sheet.png shows the same building as plain blocks, for the number and place of parts. Look at the result; if a change is missing, or something else changed, do it once more. Do nothing else.
+
+@FIX@
+
+KEEP EVERYTHING ELSE exactly as it is: layout and size of the three views, camera, white background, domes, rims, turrets, ribs, walls, bands, door, slabs, rails, colours, light. No text, no new parts.
