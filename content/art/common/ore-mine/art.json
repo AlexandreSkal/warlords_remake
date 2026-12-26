@@ -1567,8 +1567,8 @@
       "title": "Nível 3: no jogo"
     },
     "concept/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
