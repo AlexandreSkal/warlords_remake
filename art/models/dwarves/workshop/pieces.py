@@ -394,6 +394,10 @@ def load(site=True):
     # A black metal gives back no light at all: the dark of the chimneys needs no material of its own.
     next(n for n in T.M["black"].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Metallic"].default_value = 1
     whole = [o for o in scene.objects if o.type == "MESH"]
+    for o in whole:  # a ribbon seen from behind would shade the picture black: give it two sides
+        if site and o.name.startswith("curls"):
+            k = o.modifiers.new("two sides", "SOLIDIFY")
+            k.thickness, k.offset = .006, 0
     WHOLE[:] = whole
     CLOSED.update(m.closed)
     finished = m.finished = m.out

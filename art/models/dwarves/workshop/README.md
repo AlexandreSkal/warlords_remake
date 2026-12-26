@@ -23,8 +23,8 @@ python3 verify.py <light>
 |---|---|
 | Finished, with the three racks (574) | 8,345 |
 | Stage 1, foundation, with crane and stock | 10,901 |
-| Stage 2, half built, with scaffolding, crane and stock | 14,195 |
-| High detail, source only, without racks | 571,105 |
+| Stage 2, half built, with scaffolding, crane and stock | 14,191 |
+| High detail, source only, without racks | 571,185 |
 
 - The high detail model is the solid the approved sides were rendered from, not Tripo's: its file server still refuses
   downloads from this machine (403, tried again on 2026-12-26 with an old export), as for the other clay buildings, so
@@ -41,3 +41,6 @@ python3 verify.py <light>
 - The crane is set in place mirrored: `corners()` in `pieces.py` winds its faces back.
 - The shade of pieces on each other is the vertex colour (`Tone`), made for each stage.
 - `CLAYS` in `pieces.py` darkens the materials whose relief is deeper than a picture can shade.
+- Known, only up close: shavings on the picture look flatter than the approved ones, a thin dark seam inside the upper rim
+  in stage 2, dark specks at the edges of a few frame stones.
+- `run_light.sh` needs about 9 GB at 4096 px: do not run it beside many other renders.
