@@ -784,6 +784,58 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T20:16:50.271Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: the blue Peasant beside an Infantry, a Lord and a Berserker, and a red Peasant; he runs in a group on a click, then the two Peasants fight with their hammers and the red one dies, helped by an arrow of a blue tower. Same model as v001, 4 versions by distance (T459)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3997429,
+              "sha256": "fb79c308fb261a236826ba93fa8a4fd42b40b094e4e781e07d8d8dfa859a0460"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3386592,
+              "sha256": "1c22e700b79d30cfdc9af59e7af662394117edd6cff43877ffe27f3a5ca3cce8"
+            },
+            {
+              "name": "in-game-blow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4075679,
+              "sha256": "844e4e24557fd88edb30f478cbd516b857f207eace022414ee1ce6386796ff84"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3714257,
+              "sha256": "a0680c718ee7440461616df66f4dce98d0e3c5f0e2d05d985535c29688555d23"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/peasant.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/idle-wipe@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1243,6 +1295,11 @@
     "animation": {
       "done": "2026-12-26T19:58:36.903Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-26T20:16:50.559Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

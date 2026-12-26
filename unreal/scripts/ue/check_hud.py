@@ -493,9 +493,9 @@ if os.environ.get("HUD_BUILD"):  # on L_Match, by play_match.sh --build: a build
     TYPE, *KEYS = os.environ["HUD_BUILD"].split()  # "tower W T": its id and the keys that take it in hand
     WIDE = os.environ.get("BUILD_WIDE", "38")  # metres across the view
     SPOT = os.environ.get("BUILD_SPOT", "1160 600")  # where on the screen: open ground of the first base
-    NEEDS = os.environ.get("BUILD_NEEDS")  # what must stand first, as "citadel": below the view, where it is in nobody's way
+    NEEDS, _, AT_LEVEL = os.environ.get("BUILD_NEEDS", "").partition(" ")  # what must stand first, as "citadel" or, of a higher level, "citadel 2": below the view, where it is in nobody's way
     RUNNER = os.environ.get("BUILD_RUNNER", "4 0")  # where the runner comes who tells the origin of "bring"
-    FIRST = f"bring {NEEDS} 1 21 -21" if NEEDS else "1"
+    FIRST = f"bring {NEEDS} 1 21 -21" + "\n10\nwork 1 1 upgrade\n20" * (int(AT_LEVEL or 1) - 1) + "\nstock 1000 1000 1000 1000" if NEEDS else "1"
     HERO = os.environ.get("BUILD_HERO")  # where on the screen the hero goes first, so that he does not stand in the work
     AWAY = f"key H\n5\nclick {HERO} right\n120" if HERO else "1"
     NEAR = "\n".join(f"beside {kind} 1 {right} {up}" for kind, right, up in (
