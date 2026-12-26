@@ -680,6 +680,8 @@ a model shows the first one, as wide as its own plot; a kind without any keeps t
 - A mine of a higher level (T410): `export_mine.py -- OreMine3 ore-mine <work> <light.glb> <pictures> .../SourceArt/OreMine3
   level-3`, `import_mine.py OreMine3`, `MINE_LEVEL=3` for the pictures. With `level-3` it reads `coming_back_level.py` and
   `unreal-level-3.json`. The match finds `BP_OreMine3` by its name; a level without one wears the first.
+- The Ore Mine of level 2 (T461): `OreMine2 ore-mine ... level-2`, `import_mine.py OreMine2`, `MINE_LEVEL=2`. Flames in the
+  chimney and both low hoods, as at level 3. 3,704 columns, 15 MB; over the ground at most 11 cm off the approved way.
 - The Gold Mine of level 3 (T417) is 13 m tall and 0.9 m wider than its round plot at the heap and the carts: units walk
   round its simple shapes there. 2,483 columns, 10 MB. `L_Match` and `L_Westeros` have gold mines of this level.
 - The Gold Mine of level 2 (T447): `export_mine.py -- GoldMine2 gold-mine ... level-2`, `import_mine.py GoldMine2`, `MINE_KIND=gold
