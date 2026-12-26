@@ -881,6 +881,59 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T02:58:37.869Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: three Dwarf Lords of the blue side run in a group with two Infantry, a Crossbow and a Berserker, then cut down a red Minotaur and Infantry; a red Lord stands on the right. Same model as v001, 4 versions by distance (T412)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4209542,
+              "sha256": "71635efa4b388f1cd4195360aebc4ea595f708efbbae936e1dcd4d2d226e7fbd"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3432939,
+              "sha256": "60768e3822547fa5e5d7826f5bc2a8ea0339785274e9f91e7a6ff97a0755486c"
+            },
+            {
+              "name": "in-game-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3764855,
+              "sha256": "7393ce6b49eff13e5410c5898a480851912ba85c1a727c42cba6380881a85530"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4467751,
+              "sha256": "2e73badf8ea4cfcd391d0484232746ea7a0ed57092eb7d5ed7d85581d2553430"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/dwarf-lord.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v002",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/jog@v001",
+            "animation/sprint@v001",
+            "animation/attack@v001",
+            "animation/idle-lean@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },

@@ -164,6 +164,15 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		Screen.PressKey(EKeys::Escape);
 	}
 	College->GetOwner()->Destroy();
+	Test.Player->Select({Citadel});
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::L) : Screen.Pick(TEXT("dwarf-lord"));
+		TestTrue(TEXT("a Lord"), Test.Last(TEXT("train"), TEXT("dwarf-lord")) && Test.Asked.Last().Subject == Citadel);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
 	Citadel->Level = 1;
 	Test.Player->Select({Works});
 	Screen.PressKey(EKeys::K);
