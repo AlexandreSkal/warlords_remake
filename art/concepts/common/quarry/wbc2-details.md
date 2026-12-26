@@ -51,6 +51,29 @@ flag, emblem, letters, plants.
 Guesses: the whole back (a plain slope); the depth of the hill; whether the boulders at the
 left are rock or heaps of gravel; the spokes; that the marks on the sign mean nothing.
 
+## Level 2 (BRS1)
+
+Sources: the game picture `Brs1.rle` (152 x 107 pixels without its shadow) and the portrait `BRS1i.RLE`.
+Boulders, foot of the hill, first cart, first sign, the kegs in the cut and the stray blocks stand at the
+very pixels of level 1. Part numbers are those of the level 1 table.
+
+| # | Part | Shape | Colour and material | Place and size | New against level 1 |
+|---|---|---|---|---|---|
+| 1 | **ID** Higher hill | The same foot, a little higher: a blunt summit and a lower shoulder left of it, the left side steeper | As part 1 | 3.9 m high; level 1 has 3.2 m, level 3 has 5.0 m | higher |
+| 2 | Cut and scar | Reach up with the hill | As parts 2 and 3 | As at level 1 | higher |
+| 3 | **ID** Two ladders | As part 6, longer: six rungs in the cut, nine on the slope | Orange-brown wood | One in the cut, one on the outer slope at the front right | the right one |
+| 4 | **ID** Two carts | As parts 14 to 18, each full of slabs | Rims in TEAM COLOUR | The first as at level 1; the second left of it and behind, turned more to the left | the left one |
+| 5 | **ID** Two signs | As parts 19 and 20 | Panels in TEAM COLOUR | The first as at level 1; the second beside the foot of the right ladder, turned to the right | the right one |
+| 6 | Four more kegs | As part 7, in pairs | Yellow-brown wood | Before the right ladder and at the far right end | all four |
+| 7 | Rubble | As parts 10 to 13 | As the hill | The same places | - |
+
+At a glance: a hill **a little higher**, with **two carts** and **two ladders**. Level 1 has one of each;
+level 3 has three of each, a much higher hill and a sign on the large boulder.
+
+Guesses: the back, a plain slope.
+Different from the picture: the second cart stands further out, clear of the split boulder; the second sign
+and the wheels are as at level 3.
+
 ## Level 3 (BRS2)
 
 Sources: the game picture `Brs2.rle` (160 x 129 pixels without its shadow; level 1 has 151 x 95) and the

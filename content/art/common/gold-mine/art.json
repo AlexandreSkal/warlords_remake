@@ -1560,8 +1560,8 @@
       "title": "Nível 3: no jogo"
     },
     "views/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1622,8 +1622,8 @@
       "title": "Nível 2: mina pronta"
     },
     "views/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1684,8 +1684,8 @@
       "title": "Nível 2: ruína"
     },
     "views/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1746,8 +1746,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "concept/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1795,8 +1795,8 @@
       "title": "Nível 2: ruína"
     },
     "concept/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1837,6 +1837,210 @@
           "sources": [
             "concept/level-2@v001",
             "concept/stage-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:38:23.125Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 914,414 triangles, source of the detail, not the game model. Not made in Tripo: its site still refuses downloads on this machine (403)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1321585,
+              "sha256": "733a2eb752d6b15db343132448ba113106dcab5e7404496dd6d45da51467d3ba"
+            },
+            {
+              "name": "level-2-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3839404,
+              "sha256": "e9629e70497e3b8a19e8d41d5951d5794e21673b9afdd212419ae12c560b9565"
+            },
+            {
+              "name": "gold-mine-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 72897552,
+              "sha256": "62c6b453ac18c2b5c8403f2b84c700891c848a8198cb466387c27f0984b05adb"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: modelo detalhado"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:38:26.193Z",
+          "author": "claude",
+          "note": "14,172 triangles, two materials, one 4096 px picture set. The colour of the owner (shoes of the frames, rims of the two carts) is a material of its own. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4143131,
+              "sha256": "541037860ada406154d9a6122c4e64b86036d107b202b9292539a81fc539fd3a"
+            },
+            {
+              "name": "level-2-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1835783,
+              "sha256": "ccf5c83617a0e1d010e2865215160fbba5ccc2e41bcbc9b94a58ddf529bb1bf1"
+            },
+            {
+              "name": "level-2-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1298514,
+              "sha256": "46dd6154da14bf69b6e53c3516e23d640e102c94325171644d229319e6ede7ec"
+            },
+            {
+              "name": "level-2-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3747412,
+              "sha256": "b6bb3f9ac9d100b05c61d30c47dc8f8f56798237b9751f809e4233cc4cd22cac"
+            },
+            {
+              "name": "gold-mine-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11004120,
+              "sha256": "a039f2eee6d3f296bf5c0016506a39642b35740a865dec3bd9b85ea04d769899"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: modelo leve"
+    },
+    "model/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:38:28.331Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 12,283 triangles, same picture set, stone feet in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4240232,
+              "sha256": "2f0703b3079f04cb34503e2b9746f7244ffdf6de061fedae7ae1a8b7c028cb59"
+            },
+            {
+              "name": "level-2-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1035503,
+              "sha256": "3cdde18b58635006ce887100f63c9814ddd960d09f11543e62e0410057482764"
+            },
+            {
+              "name": "level-2-stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3017498,
+              "sha256": "59f1df53c51426fd23b5ff122d5961838a7753d06159053eef14778c0d65474b"
+            },
+            {
+              "name": "gold-mine-level-2-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10783532,
+              "sha256": "e8e5572c438f14f4dbb2aecdd9c6eb064fe3d73cb744cbab9f12d2e7540fceec"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-2-stage-1@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "model/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T03:38:30.072Z",
+          "author": "claude",
+          "note": "The pieces of the light model as in the approved half restored mine: 10,505 triangles, same picture set, standing pieces exactly those of the finished mine. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4204160,
+              "sha256": "1d1e71d936908fb8e7ba48261787c33c01095a20c6a5398dc4052c960ab446de"
+            },
+            {
+              "name": "level-2-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1083116,
+              "sha256": "fd7d8dfea2667b02d318adbf6d7058437892bbf1528f614aafb3ae94f602a552"
+            },
+            {
+              "name": "level-2-stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3077797,
+              "sha256": "894662a4beb469a779ddf60fac6ceb2c44e6f46a3a73130f8aa36ea09cb59856"
+            },
+            {
+              "name": "gold-mine-level-2-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10582472,
+              "sha256": "269372001fcfa168f52af468b3d46a74239b7af045dbeb36e3ed94be844b8592"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/level-2-stage-2@v001"
           ],
           "code": "VC01"
         }
