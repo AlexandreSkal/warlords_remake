@@ -1059,6 +1059,59 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-26T03:42:01.487Z",
+          "author": "claude",
+          "note": "In the Unreal match, camera of the game: Dwarven Smiths of the blue side, trained by S and by a click, run in a group with the hero, a Runner, a Crossbow, a Berserker and a Lord; then three Smiths strike down a red Infantry with their hammers. in-game-close is a part of in-game, enlarged. Same model as v001, 4 versions by distance (T435)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3932600,
+              "sha256": "48c385979b3dad94707801c93f5b5723aa0b1adc43c998c02a669357acab8e9f"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3524135,
+              "sha256": "5c47e79cf730fdc3c3413f003eaea5489c3eb08eb7e89ce870b340df7fef6dcb"
+            },
+            {
+              "name": "in-game-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2516793,
+              "sha256": "3a46a5e1835d6a65befa1552791357c92793a7ef01a6dc4ab7fc8db1a0259335"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2846547,
+              "sha256": "e641c7d8924fe2892fcfbefdd57c75896e844544fdecacdc50d4c911d7ec1b4b"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/dwarven-smith.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/jog@v001",
+            "animation/sprint@v001",
+            "animation/attack@v001",
+            "animation/idle-inspect@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
