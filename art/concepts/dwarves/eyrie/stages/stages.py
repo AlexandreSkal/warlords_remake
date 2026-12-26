@@ -291,7 +291,7 @@ def studio():
     """Light of the concept (../character/eyrie.py)."""
     s = bpy.context.scene
     s.render.engine = "CYCLES"
-    s.cycles.device, s.cycles.samples = "CPU", max(16, int(72 * K))
+    s.cycles.device, s.cycles.samples = "CPU", max(16, int(40 * K))
     s.cycles.use_denoising, s.cycles.adaptive_threshold, s.cycles.max_bounces = True, .03, 6
     s.view_settings.view_transform = "Standard"
     s.render.film_transparent = True
