@@ -1,10 +1,10 @@
 """Pictures of an Ore Mine model with the cameras, light and meadow of its approved views (T360).
 
-    blender -b --factory-startup --python-exit-code 1 -P look.py -- <model.glb> <out dir> <views> <1|2|3> [scale 0..1] [dwarf.glb] [samples] [level-3] [fire]
+    blender -b --factory-startup --python-exit-code 1 -P look.py -- <model.glb> <out dir> <views> <1|2|3> [scale 0..1] [dwarf.glb] [samples] [level-2|level-3] [fire]
 
 views: those of character.py (front, high, back, side-front, side-left, side-back, side-right, game) and the close-ups
 gate, vat, tub, tubes and top. The second half of character.py makes the picture; the mine itself is the model.
-level-3: the cameras of build_level.py (T395). fire: the flames of the concept, which the game will make as an effect.
+level-2, level-3: the cameras of build_level.py (T395, T446). fire: the flames of the concept, which the game will make as an effect.
 """
 import sys
 from pathlib import Path
@@ -14,14 +14,14 @@ import bpy
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "content/art/building-standard.json").exists())
 CONCEPT = ROOT / "art/concepts/common/ore-mine"
 GLB, OUT, VIEWS, STAGE, *rest = sys.argv[sys.argv.index("--") + 1:]
-LEVEL, FIRE = "level-3" in rest, "fire" in rest
-rest = [r for r in rest if r not in ("level-3", "fire")]
+LEVEL, FIRE = next((n for n in (2, 3) if f"level-{n}" in rest), 0), "fire" in rest
+rest = [r for r in rest if r not in ("level-2", "level-3", "fire")]
 Q, DWARF, SAMPLES = (rest + ["1", "-", "28"][len(rest):])[:3]
 CLOSE = {"gate": (30, 25, (0, -3, 1.2), 5.5), "vat": (38, 215, (0, 3.2, 2.2), 6.5), "tub": (38, 75, (2.4, 3.6, .8), 5), "tubes": (30, 80, (3, 0, .8), 4.5), "top": (38, 45, (0, 0, 3), 5.5)}
 if LEVEL:
     CLOSE = {"gate": (30, 25, (0, -3.6, 1.0), 7.5), "hoods": (38, 135, (.2, 4.4, 2.0), 7.5), "tub": (30, 75, (2.6, 3.8, 1.6), 5.5), "bench": (38, 60, (3.8, 2.0, .6), 5), "top": (45, 45, (0, 0, 4.6), 3.6),
              "left": (30, 215, (-2.2, 4.4, 1.8), 6)}
-sys.argv = ["character.py", "--", *(["3"] if LEVEL else []), VIEWS, OUT, Q, DWARF, STAGE, SAMPLES]
+sys.argv = ["character.py", "--", *([str(LEVEL)] if LEVEL else []), VIEWS, OUT, Q, DWARF, STAGE, SAMPLES]
 text = (CONCEPT / "character.py").read_text()
 head, rest = text.split("pyramid(), cap(), gate()")
 tail = "# ---------------------------------------------------------------- the field" + rest.split("# ---------------------------------------------------------------- the field")[1]
@@ -40,7 +40,7 @@ bpy.ops.import_scene.gltf(filepath=GLB)
 if FIRE:  # sizes of chimney() and hood() in build_level.py
     names["flames"]("chimney-fire", 0, 0, names["CAP"] + .08, .46, 1.35, 6)
     for x in (2.55, -2.55):
-        names["flames"]("hood-fire", x, 5.55, 4.35 - .85, .64 * .72, 1.45, 5)
+        names["flames"]("hood-fire", x, 5.55, names["S"]["hood"] - .85, names["S"]["mouth"] * .72, 1.45, 5)
         names["flames"]("tub-fire", x, 5.55, 1.06, .55, .75, 5)
 print("TRIANGLES", sum(len(p.vertices) - 2 for o in bpy.context.scene.objects if o.type == "MESH" for p in o.data.polygons))
 exec(compile(a, "character.py", "exec"), names)

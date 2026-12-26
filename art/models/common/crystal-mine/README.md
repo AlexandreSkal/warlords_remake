@@ -70,7 +70,7 @@ picture turn grey when the mine is dry (`dull`). How to make it: "Mines" in `unr
 ## Level 3 (T406)
 
 The same scripts on the solid of level 3; `<work>` holds `level.blend` and `stage-{1,2}.blend` of
-`render_level.sh 3` and `render_stages_level.sh`.
+`render_level.sh 3` and `render_stages_level.sh 3`.
 
 ```
 blender -b <work>/level.blend --python-exit-code 1 -P make_mine.py -- <work> <out> level-3          (also shape, keep or pieces)
