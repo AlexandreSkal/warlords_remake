@@ -3,7 +3,7 @@
     blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_high.py -- <out.glb>
 
 Metres, front -Y, ground 0. Only the source of the detail and the model to compare with: the light one is
-baked straight from the solid (make_mine.py). Points lie 1 to 3 cm apart, wood at level 3 up to 7 cm, close enough to hold the colours.
+baked straight from the solid (make_mine.py). Points lie 1 to 3 cm apart, wood at levels 2 and 3 up to 7 cm, close enough to hold the colours.
 """
 import random
 import sys
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import light_set as ls
 
 OUT = sys.argv[-1]
-COARSE = 1.5 if "cart-3" in bpy.data.objects else 1  # level 3 (level-3.blend): three carts, or the file is 190 MB
+COARSE = 1.5 if "cart-3" in bpy.data.objects else 1.25 if "cart-2" in bpy.data.objects else 1  # levels 3 and 2: more carts, or the file is 190 MB
 D, s = bpy.data.objects, bpy.context.scene
 bpy.context.view_layer.update()
 KIND = {"stone": "rock", "rock": "rock", "plank": "wood", "barrel": "wood", "ladder": "wood", "iron": "iron", "paint": "paint"}

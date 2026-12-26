@@ -6,7 +6,7 @@
 Views as in character.py. WBC2 draws the stone, its foot and the rubble the same at every level, so they
 run from character.py itself, with the same rocks; only what a larger level adds is written here. Numbers
 in brackets are the parts of "Level 3" in wbc2-details.md; "Level 2" there says which of them it has. Metres, front -Y, right +X, ground 0.
-stages_level.py takes level 3 apart (T400); level 2 has no stages yet.
+stages_level.py takes a larger level apart (T400, T445).
 """
 import sys
 from pathlib import Path
