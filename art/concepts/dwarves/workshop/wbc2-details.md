@@ -56,3 +56,19 @@ pixels wide; 13 is read with the help of the construction stages.
 `make_option.sh` draws an option with Codex from `option-prompt.txt` + `option-<a|b|c>.txt`;
 `fix_option.sh` corrected single parts of A and B (`fix-prompt.txt` + `option-<a|b>-fix.txt`). Use a work
 folder on the disk: `/tmp` is small and shared by every session.
+
+## Sides and stages (T429)
+
+`stages/stages.py` takes the solid of VA02 apart; `stages/render_all.sh` renders everything and runs
+`check_sides.py`. What is under work is the finished surface cut at a height, so nothing moves.
+
+| Stage | There | WBC2 (`BPWSz.RLE`) |
+|---|---|---|
+| 1, foundation | Both parts of the foot, ramp, hollow drum up to 2.3 m with the door and the window sill begun, two shutters, stumps of the chimneys (1.5 m), gangway over the drum, shavings and blocks on its floor | First stage; there the stumps are closed |
+| 2, half built | Whole drum with its upper rim, door and window open on their centring, chimneys open at 6 m, two trestles with a gangway, a ladder outside and one inside | Second stage; there the lower chimneys already have their caps |
+
+In stage 2 the two shells of the dome, the chimney tops with band and mouth, the door frame, the door with
+its skulls and the blocks of the window wait on the ground; in stage 1 the next lengths of the chimneys.
+The racks are loose props: not in the sides, alone in `racks.png` of `views/body`.
+Crane, stock and Smiths are only in the concepts, outside the cells. The Smiths have the size of the
+match (T420): 2.24 m beside the building in art metres, not the 1.40 m of the dwarves of VA02.
