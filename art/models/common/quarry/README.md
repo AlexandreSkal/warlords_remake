@@ -61,6 +61,21 @@ LEVEL=level-3 draw.sh <pictures> <out> <checkout with unreal SourceArt> <warlord
 - Known up close, in the stages: thin dark cracks where the patch of the brow meets the unchanged rock. Not seen from the game camera.
 - Set `TMPDIR` to a folder on disk: Cycles writes there, and a full `/tmp` gives empty pictures ("reached 0.00") without an error.
 
+## Level 2 (T448)
+
+The commands of level 3 with `level-2`; `<work>` comes from `LEVEL=2 render_level_sides.sh` and holds `level-2.blend`.
+
+| Model | Triangles (limit 15,000) |
+|---|---|
+| Finished | 13,195 |
+| Stage 1, ruin | 14,918 |
+| Stage 2, half restored | 13,646 |
+| High detail, source only | 1,826,784 |
+
+- Two carts, ladders and signs, six kegs. Hill, boulders and slabs have triangles between those of levels 1 and 3.
+- The ruin is 82 triangles under the limit: anything added to it must be paid for in `HILL, PATCH` or `ROCKS`.
+- `pieces` takes `level-2` too, but was not run; `coming_back_level.py` still knows only three carts.
+
 ## The quarry coming back (T379)
 
 One number, progress 0 to 1, gives the place of every part, so the return stops anywhere and runs backwards. 0 is empty
@@ -91,7 +106,7 @@ In the rules a razed mine is a ruin already, so there the return starts at 0.30;
 `make_mine.py -- <work> <out> level-3 pieces`, then the same commands with `level-3` at the end. `coming_back_level.py` has
 what level 3 has more: three carts, ladders and signs, six kegs. Hours of its own are at the top of the file.
 
-- `quarry_level.py` gives the code of `character.py` as `build_level.py` changes it: hill, meadow and camera of level 3.
+- `quarry_level.py` gives the code of `character.py` as `build_level.py` changes it: hill, meadow and camera of level 3 (or 2).
 - The carts that stand empty half restored are filled out of the last rubble while it drains (`reload`).
 - The hill is 5 m high and steep, so rock of another stage must also keep clear of its sides (`TUCK`, `under`).
 - 26,441 triangles at most at once. Swap to the light model when it is finished.

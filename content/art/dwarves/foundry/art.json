@@ -714,8 +714,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -779,6 +779,64 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:40:39.012Z",
+          "author": "claude",
+          "note": "In the Unreal game (T450): the Foundry in a real match, in the game camera, beside Dwarf units and the Towers. Three versions by distance (8,450 / 4,225 / 1,520 triangles, one material); the ring of the dome takes the colour of the side, the red one is in the last picture of the stages; built by the keys B and F and a true click, the construction follows the progress of the building.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3844320,
+              "sha256": "c39afd99b8667b7461aaf5c225ab6740028ea7f34d72359a2ff107f639820d45"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3176127,
+              "sha256": "43e9486d74a9f9df1981f9967358c39d5a1db2ceeb70234a872691a13d9ffd64"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5109038,
+              "sha256": "79ae45a7867d20da3ed9286d2e175595193049cb40f9d6a06dabd416bdada120"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1313398,
+              "sha256": "2181dd2c15d7652877a4b3397c49ff5b0c08dbabd1baf5b8717e2f4f71f80684"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.19 mm). Wheel and saw stand still; back and saw posts pass the plot a little and stop nobody."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
@@ -809,6 +867,11 @@
     },
     "light": {
       "done": "2026-12-26T12:05:05.932Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T14:15:20.787Z",
       "by": "owner",
       "concept": "v001"
     }

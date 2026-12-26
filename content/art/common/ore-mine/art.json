@@ -1615,8 +1615,8 @@
       "title": "Nível 2: Fornos Baixos"
     },
     "views/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1677,8 +1677,8 @@
       "title": "Nível 2: mina pronta"
     },
     "concept/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1725,8 +1725,8 @@
       "title": "Nível 2: ruína"
     },
     "concept/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1773,8 +1773,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "views/level-2-stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1835,8 +1835,8 @@
       "title": "Nível 2: ruína"
     },
     "views/level-2-stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1890,6 +1890,236 @@
           },
           "sources": [
             "concept/level-2-stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:09.532Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 381,054 triangles, source of the detail, not the game model. Not made in Tripo, whose file server still answers 403. The flames of the concept are left out: in the game they are an effect",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1682729,
+              "sha256": "cd5487e78596202390ccb9713ed35410d81fee9da8c56d759aec7626b733447a"
+            },
+            {
+              "name": "level-2-high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2955968,
+              "sha256": "8902b151e35f6f7c1c6031ee579e3f8c2cdf515a0ec4183f29870418d0480f29"
+            },
+            {
+              "name": "ore-mine-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42200512,
+              "sha256": "3e8ef99b64c1db56b0b2535f1d883ed5daafc2a2239c20a27dc6a4aca86f8700"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/models/common/ore-mine/make_high.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo detalhado"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:10.286Z",
+          "author": "claude",
+          "note": "12,217 triangles, two materials, one 4096 px picture set. The colour of the owner (three stones over the tunnel, rims of the two carts) is a material of its own; the embers in the chimney and the metal in both tubs glow. The flames in the battle picture are those of the concept, an effect of the game and no part of the model. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2822656,
+              "sha256": "3dad20331813392caa8a7a15e063db9506ed19def20ce8885d924aeba9618948"
+            },
+            {
+              "name": "level-2-high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2190182,
+              "sha256": "de106c177ae15eab5f17f27168380a43565a70139fbc8419d1558bf2f36c39a5"
+            },
+            {
+              "name": "level-2-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1669317,
+              "sha256": "8c9495bad5c3d209825df495cae0c6bb15af6490a4b3ddbec4027dbd8f698465"
+            },
+            {
+              "name": "level-2-light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2875777,
+              "sha256": "71b84f28d5fdb40b2ce57606285e6193da45f709389fb5c83e3dd9a4b8a007eb"
+            },
+            {
+              "name": "ore-mine-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13302240,
+              "sha256": "71cd1877ff4fcdc96a8f09a99e3bfd7a23297567ce6918a2b31e9b3c4d80b21d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo leve"
+    },
+    "model/level-2-stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:11.033Z",
+          "author": "claude",
+          "note": "The pieces of the light model, broken and fallen as in the approved ruin: 14,884 triangles, same picture set, standing walls in the same place; the smallest crumbs are left out. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2838438,
+              "sha256": "8b0c8691b59179b9ab3c0d6fa8c566134168e0f1ff19c94f561ab3cc43a74b31"
+            },
+            {
+              "name": "level-2-stage-1-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1428917,
+              "sha256": "90c325cb4bac8a9b57ffbd1edb1bd628c7e7d2c12c705b290822f6edb081151d"
+            },
+            {
+              "name": "level-2-stage-1-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3483243,
+              "sha256": "1665682a8da3f98c903ef26e7c498628455bae11d7dcc1c34a01365781912032"
+            },
+            {
+              "name": "ore-mine-level-2-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13693788,
+              "sha256": "dc58c417e59b27afa24c9dbd108f0562f7007f60912f1b60c4badebb0f11275a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "views/level-2-stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: ruína"
+    },
+    "model/level-2-stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:41:11.490Z",
+          "author": "claude",
+          "note": "The pieces of the light model, half of them back as in the approved stage: 9,999 triangles, same picture set, walls in the same place. No builders, scaffolding or crane; grey, without owner",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2803004,
+              "sha256": "03976454b52d77165bf05ddbe23a871a435249ae3db22ced539d9fb523ad3f87"
+            },
+            {
+              "name": "level-2-stage-2-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1344815,
+              "sha256": "2c2550d2b9f8f1e6adb5e46c115b3d8233c32f0c3c990e3303605dde7e26ef7e"
+            },
+            {
+              "name": "level-2-stage-2-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3180073,
+              "sha256": "85ad9aa6569cee4b8506bede727878a645439a1fc84d46960722ae761a6c99ae"
+            },
+            {
+              "name": "ore-mine-level-2-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12927376,
+              "sha256": "b83da48e368ccd03966c2160ade221b036f36fe4a9f1ec962c49fd7a2989c0f8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/ore-mine/make_mine.py level-2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures; verify.py passes"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "views/level-2-stage-2@v001"
           ],
           "code": "VA01"
         }

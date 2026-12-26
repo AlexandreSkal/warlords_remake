@@ -2048,8 +2048,8 @@
       "title": "Nível 2: meio restaurada"
     },
     "animation/level-2-construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2106,6 +2106,64 @@
         }
       ],
       "title": "Nível 2: volta da mina"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:42:57.938Z",
+          "author": "claude",
+          "note": "In the Unreal game, level 2: held by blue in a match, and razed, coming back by itself (0.30 to 1). In the film the return runs four times as fast; in the game it takes 60 s, after 180 s in ruins",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3999743,
+              "sha256": "a6550e35fadb2eaf31207ce5845ed967dc0ef997a92a8aa2c0a690a589cbc923"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4218880,
+              "sha256": "7ff4c754dea50553c4581cd827b618862f3b8c53dfdc73690c68ee1a88ba4630"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9681945,
+              "sha256": "153bf1bbbaf8263aef42c388b594ce18db1d47db6718239c6d33de2b4dff55f1"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3922924,
+              "sha256": "9b6a64e0707ca8eea6cff871147dafef9928b9c34cd5ca24f06b95a42b9e9bbd"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_mine.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pictures of a match: units walk round it, colour of the owner on carts and frame shoes, ruin and return"
+          },
+          "sources": [
+            "model/level-2-light@v001",
+            "animation/level-2-construction@v001"
+          ],
+          "code": "VC01"
+        }
+      ],
+      "title": "Nível 2: no jogo"
     }
   },
   "steps": {

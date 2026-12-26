@@ -851,6 +851,15 @@ bool FWarBannersTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("its door frame shows its side"), Domed->GetBanners().Equals(Test.Match->Side(2)->Colour));
 	TestEqual(TEXT("it goes up with the work too"), Domed->Progress, Armory->Built);
+	UWarBuilding* Foundry = Test.Building(TEXT("foundry"), 9000.f, 0.f, 2, false);
+	const ARTSBuilding* Wheeled = Foundry ? Cast<ARTSBuilding>(Foundry->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Foundry has its model"), Wheeled))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the ring of its dome shows its side"), Wheeled->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("so it needs no flags either"), Parts(*Foundry) == 1);
+	TestEqual(TEXT("and it goes up with the work"), Wheeled->Progress, Foundry->Built);
 	return true;
 }
 

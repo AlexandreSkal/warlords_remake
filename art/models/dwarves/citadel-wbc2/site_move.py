@@ -22,8 +22,9 @@ def crane(level):
     return upgrades.crane(level)
 
 
-def code(level=1):
-    C = crane(level)
+def code(level=1, C=None):
+    """C: the crane of another building that goes up by the rules of raising.py, as the Foundry."""
+    C = C or crane(level)
     vec = lambda v: "float3(" + ", ".join(num(x) for x in v) + ")"  # noqa: E731
     row = lambda v: "{" + ", ".join(num(x) for x in v) + "}"  # noqa: E731
     wheel, jib, load = (raising.KINDS[k] for k in ("wheel", "jib", "load"))

@@ -1,9 +1,9 @@
 """Write a mine for Unreal (T381): the finished one and its return by itself, piece by piece.
 
-    blender -b --factory-startup --python-exit-code 1 -P export_mine.py -- <OreMine> <ore-mine> <work> <light.glb> <pictures> <WarlordsSpike/SourceArt/OreMine> [level-3]
+    blender -b --factory-startup --python-exit-code 1 -P export_mine.py -- <OreMine> <ore-mine> <work> <light.glb> <pictures> <WarlordsSpike/SourceArt/OreMine> [level-2|level-3]
 
-With a level at the end (T410) the return is that of coming_back_level.py and the numbers those of unreal-<level>.json;
-<OreMine> is then OreMine3, the name the match looks for.
+With a level at the end (T410) the return is that of coming_back_level_<n>.py if there is one (T447), or else coming_back_level.py,
+and the numbers those of unreal-<level>.json; <OreMine> is then OreMine2 or OreMine3, the name the match looks for.
 <ore-mine> is the folder in art/models/common with coming_back.py; <work> holds pieces.npz and the tones
 (tones-N.npy or tones.npz) of its run_coming_back.sh; <light.glb> is the approved light model; <pictures> has
 mine_{color,normal,orm}.png, and mine_glow.png when something in it glows.
@@ -34,7 +34,8 @@ ART = os.path.join(HERE, "..", "..", "..", "art", "models", "common", MODEL)
 SPEC = json.load(open(os.path.join(ART, f"unreal-{LEVEL[0]}.json" if LEVEL else "unreal.json")))
 STEPS = 256
 os.makedirs(OUT, exist_ok=True)
-spec = importlib.util.spec_from_file_location("mine_return", os.path.join(ART, "coming_back_level.py" if LEVEL else "coming_back.py"))
+own = f"coming_back_{LEVEL[0].replace('-', '_')}.py" if LEVEL else "coming_back.py"
+spec = importlib.util.spec_from_file_location("mine_return", os.path.join(ART, own if os.path.exists(os.path.join(ART, own)) else "coming_back_level.py"))
 back = importlib.util.module_from_spec(spec)
 sys.path.insert(0, ART)
 spec.loader.exec_module(back)

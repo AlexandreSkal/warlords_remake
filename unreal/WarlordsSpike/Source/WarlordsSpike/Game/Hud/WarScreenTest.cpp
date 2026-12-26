@@ -81,6 +81,14 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -2000.f : -4000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for too"), Test.Last(TEXT("place"), TEXT("armory")));
 	}
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Pick(TEXT("foundry"));
+		TestTrue(TEXT("a Foundry is in hand"), Screen.Placing().Type == TEXT("foundry"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -6000.f : -8000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for as well"), Test.Last(TEXT("place"), TEXT("foundry")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));

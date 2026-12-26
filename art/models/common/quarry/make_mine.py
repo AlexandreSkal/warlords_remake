@@ -2,12 +2,13 @@
 
     blender -b --factory-startup <work>/quarry.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> [shape|keep|pieces] [pixels]
     blender -b --factory-startup <work>/level-3.blend --python-exit-code 1 -P make_mine.py -- <work> <out dir> level-3 [shape|keep|pieces] [pixels]
+    (level 2, T448: the same with level-2.blend and level-2)
 
 <work> holds quarry.blend, stage-1.blend and stage-2.blend of art/concepts/common/quarry (render_stages.sh).
 Every piece gets a light twin once and the stages take the same twins to where stages.py put the pieces.
 The hill of a stage is the light hill of the finished quarry wherever the rock did not change, and a patch
 of its own where the brow came down; the edge of the patch dives under the shared rock. Writes
-quarry-{light,stage-1,stage-2}.glb (level 3, T405: from render_level_sides.sh, quarry-level-3-*.glb): metres, front -Y, ground 0, materials `mine` and `team` (panel of the
+quarry-{light,stage-1,stage-2}.glb (levels 2 and 3, T448 and T405: from render_level_sides.sh, quarry-level-N-*.glb): metres, front -Y, ground 0, materials `mine` and `team` (panel of the
 sign and rim of the cart). `shape` stops before the bake and prints the triangles, `keep` uses the pictures
 of the last run, `pieces` writes pieces.npz for coming_back.py (T379) and nothing else.
 """
@@ -34,18 +35,20 @@ from quarry_level import level_source
 
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = Path(args[0]), Path(args[1])
-SHAPE, KEEP, BIG = "shape" in args, "keep" in args, "level-3" in args
+SHAPE, KEEP = "shape" in args, "keep" in args
+LEVEL = next((n for n in (2, 3) if f"level-{n}" in args), 1)
 SIZE = next((int(a) for a in args[2:] if a.isdigit()), 4096)
 OUT.mkdir(parents=True, exist_ok=True)
 LIMIT = json.load(open(ROOT / "content/art/building-standard.json"))["limits"]["triangles"]
 NAMES = {3: "light", 1: "stage-1", 2: "stage-2"}
 TEAM = {3: (.021, .083, .30), 1: (.150, .146, .138), 2: (.150, .146, .138)}  # as the Crystal Mine
-HILL, PATCH = (4200, 3500) if BIG else (5000, 4600)  # triangles of a whole hill
-# Three carts and six kegs share the limit at level 3: boulder, slab of a cart, sides of wheel and keg, rows of a keg.
-ROCKS, SLAB, ROUND, STAVES, ROWS = (500, 36, 16, 10, (0, 11, 28, 39, 40, 41)) if BIG else (560, 48, 18, 14, (0, 9, 20, 30, 39, 40, 41))
+HILL, PATCH = {1: (5000, 4600), 2: (4600, 4000), 3: (4200, 3500)}[LEVEL]  # triangles of a whole hill
+# More carts and kegs share the same limit at levels 2 and 3: boulder, slab of a cart, sides of wheel and keg, rows of a keg.
+ROCKS, SLAB, ROUND, STAVES, ROWS = {
+    1: (560, 48, 18, 14, (0, 9, 20, 30, 39, 40, 41)), 2: (530, 42, 16, 10, (0, 11, 28, 39, 40, 41)), 3: (500, 36, 16, 10, (0, 11, 28, 39, 40, 41))}[LEVEL]
 ls.CELL = 9.0  # the hill is 7 m wide
 D = bpy.data.objects
-CARTS = [D[f"cart-{i}"] for i in (1, 2, 3)] if BIG else [D["cart"]]
+CARTS = [D["cart"]] if LEVEL == 1 else [D[f"cart-{i + 1}"] for i in range(LEVEL)]
 gentle = ls.shade
 
 
@@ -333,8 +336,8 @@ def write_pieces(path):
     each stage as heights on a grid, and the spot of that ground each corner of the hill sits on."""
     places = ls.bake([p for p in pieces if p.like is None and ever[p.key]], ever, OUT, SIZE, False)
     text = (ROOT / "art/concepts/common/quarry/character.py").read_text()
-    if BIG:
-        text = level_source(ROOT / "art/concepts/common/quarry")
+    if LEVEL > 1:
+        text = level_source(ROOT / "art/concepts/common/quarry", LEVEL)
     need = {"hashed", "TILT", "noise", "fbm", "smooth", "FOOT", "BITE", "hill_height"}
     names = {"np": np, "math": math, "Matrix": Matrix}
     for n in ast.parse(text).body:
@@ -364,7 +367,7 @@ def write_pieces(path):
         return ("load" if o in load else "wheel" if name.startswith("wheel") else "cart") if o.parent in CARTS else name.split(".")[0]
 
     def cart_of(p):
-        """1, 2 or 3: the cart it belongs to in the finished quarry; 0: none."""
+        """1 to 3: the cart it belongs to in the finished quarry; 0: none."""
         o = D.get(str(p.key[0] if isinstance(p.key, tuple) else p.key))
         return CARTS.index(o.parent) + 1 if o and o.parent in CARTS else 0
     kinds = {p.key: kind(p) for p in pieces}
@@ -400,8 +403,8 @@ def write_pieces(path):
                     rows["at_stage"].append(s)
                     rows["at"].append(np.array(m))
     carts = np.array([[np.array(stand[s][c.name]) for c in CARTS] for s in (1, 2, 3)])  # stage, cart
-    more = {"cart_of": np.array([cart_of(p) for p in pieces])} if BIG else {}
-    np.savez_compressed(path, ground=ground, gx=gx, gy=gy, cart=carts if BIG else carts[:, 0], **more, **{k: np.array(v) for k, v in rows.items()})
+    more = {"cart_of": np.array([cart_of(p) for p in pieces])} if LEVEL > 1 else {}
+    np.savez_compressed(path, ground=ground, gx=gx, gy=gy, cart=carts if LEVEL > 1 else carts[:, 0], **more, **{k: np.array(v) for k, v in rows.items()})
     print("PIECES", len(pieces), "faces", len(rows["sizes"]), "borrowed", borrowed, path, flush=True)
 
 
@@ -414,7 +417,7 @@ if not SHAPE:
     both = [ls.material("mine", OUT), ls.material("team", OUT)]
     report = {}
     for s in (3, 1, 2):
-        path = OUT / f"quarry-{'level-3-' * BIG}{NAMES[s]}.glb"
+        path = OUT / f"quarry-{f'level-{LEVEL}-' if LEVEL > 1 else ''}{NAMES[s]}.glb"
         report[NAMES[s]] = ls.export(path, placed[s], turns[s], kept[s], trees[s], places, both, TEAM[s])
         print("STATS", NAMES[s], report[NAMES[s]], path.stat().st_size >> 20, "MB", flush=True)
     (OUT / "stats.json").write_text(json.dumps(report, indent=1))
