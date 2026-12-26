@@ -1,12 +1,12 @@
-"""Level 3 of the Crystal Mine as a Blender solid (T396), out of the very code of level 1.
+"""Levels 2 and 3 of the Crystal Mine as a Blender solid (T440, T396), out of the very code of level 1.
 
     blender -b --factory-startup -t 8 -P build_level.py -- <3|2> build <level.blend> <checkout with unreal SourceArt> <warlords-media>
     blender -b <level.blend> -t 8 -P build_level.py -- <3|2> <view> <out.png> <checkout> <warlords-media> [scale of the picture, 1]
 
 Views as in character.py. WBC2 draws the stone, its foot and the rubble the same at every level, so they
 run from character.py itself, with the same rocks; only what a larger level adds is written here. Numbers
-in brackets are the parts of "Level 3" in wbc2-details.md. Metres, front -Y, right +X, ground 0.
-Level 2 is only a draft, to check that level 3 is told apart from it; it has no slot in the Hub yet.
+in brackets are the parts of "Level 3" in wbc2-details.md; "Level 2" there says which of them it has. Metres, front -Y, right +X, ground 0.
+stages_level.py takes level 3 apart (T400); level 2 has no stages yet.
 """
 import sys
 from pathlib import Path
