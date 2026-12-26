@@ -1243,6 +1243,57 @@
             "animation/death@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-26T15:18:37.018Z",
+          "author": "claude",
+          "note": "Both notes of the owner on VA02: the Ram now leans with the ground, every wheel follows the ramp as it climbs; and the Armory it breaks comes down in dust and leaves its own broken walls, no square any more. A real match, camera of the game, beside an Infantry, a Berserker and a Crossbow. Same model as v002 (T452)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552118,
+              "sha256": "731cc7a0c258b8f60f0fc8b6dda65e6198d74e5e2a489f283243f39341c11a54"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3442233,
+              "sha256": "3bcf727e3ae2e7a3e307c76d601b5473e44752cb12ad54de423e2992de4f2766"
+            },
+            {
+              "name": "in-game-ruins.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1711172,
+              "sha256": "9d76c3b368702a72a955ea554df94db4bf5d7785a83afb92add2b63850503cf4"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4875188,
+              "sha256": "20049bb4231368d3a4cb8618d2837e833e5b751981c64ad5e2133513e73e9b16"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal Engine 5.9",
+            "task": "unreal/units/battering-ram.json, a match on L_Match"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
