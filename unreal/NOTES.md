@@ -706,10 +706,16 @@ style. So `BP_Citadel` is the one of Granite and Iron, and the Armory and the To
    WarlordsSpike/SourceArt`. `<light>` holds the approved GLB files and picture sets of `make_light.py`, the second comes from
    `make_going_up.py mesh 1`, both in `art/models/dwarves/citadel-wbc2/`. `verify_site_move.py` there checks the shader of the work.
 2. `scripts/headless.sh "scripts/ue/import_building.py CitadelWbc2" "scripts/ue/import_building.py Citadel2Wbc2"`, and so on to
-   `Citadel5Wbc2`. Levels 2 to 5 have `site: false`: only the finished look.
+   `Citadel5Wbc2`. Levels 2 to 5 have `site: false`, and `raise` for their upgrade.
 
-- A new level shows its look when its work is done. The approved upgrades of T413, which raise it piece by piece, are not in
-  the game: they need three picture sets on one mesh, and progress of the upgrade in `ARTSBuilding`.
+- The upgrades (T436): `SM_Citadel<N>Wbc2Raise` is the approved work of T413 from the level below, `FromBelow` in the Blueprint.
+  `export_citadel_wbc2.py ... --raise` and `import_building.py Citadel<N>Wbc2 --raise` bring in only that, from the
+  `citadel-level-<N>-upgrade.npz` beside the first file. It shows three picture sets, those of the level below, its own and
+  that of level 1 for timber and crane, so it needs these buildings imported first; no picture is stored twice.
+- `UWarBuilding::Show` tells `ARTSBuilding::SetRaising` how far the first work of the queue is. Cancelled, the pieces go back
+  twice as fast as they came (`BackPace`); asked for again meanwhile, they go down until they meet the new work. Only the
+  look goes back: the price is paid back at once. A building without `FromBelow` changes its look at the end, as before.
+- Pictures: `scripts/play_match.sh --raise <out-dir>`; `RAISE_QUICK=1` skips the waiting, `RAISE_TO=3` stops at a level.
 
 ## Ground, light and team colour after War for Westeros (T230, 2026-12-24)
 

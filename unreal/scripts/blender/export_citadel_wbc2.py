@@ -1,10 +1,13 @@
-"""Write the clay Dwarf Citadel, Original (WBC2), for Unreal (T419): five levels, and the work that makes the first.
+"""Write the clay Dwarf Citadel, Original (WBC2), for Unreal (T419): five levels, the work that makes the first, and the
+work that raises each level into the next (T436).
 
-    blender -b --factory-startup --python-exit-code 1 -P export_citadel_wbc2.py -- <light> <citadel-going-up.npz> <WarlordsSpike/SourceArt>
+    blender -b --factory-startup --python-exit-code 1 -P export_citadel_wbc2.py -- <light> <citadel-going-up.npz> <WarlordsSpike/SourceArt> [levels, as 23] [--raise]
 
 <light> has the approved GLB files and the citadel-N_*.png of art/models/dwarves/citadel-wbc2/make_light.py. Level 1 goes to
 SourceArt/CitadelWbc2, with every piece of going_up.py there, moved by site_move.py; levels 2 to 5 to SourceArt/Citadel<N>Wbc2,
-only finished. The names are those WarBuildingLook looks for. The texture coordinates are those told in export_tower.py.
+finished and with the pieces of upgrades.py, from the citadel-level-<N>-upgrade.npz beside the first file. An upgrade uses
+the pictures of the level below, its own, and those of level 1 for the timber and the crane: its materials have the names of
+those buildings. --raise writes only the upgrades. The names are those WarBuildingLook looks for. The texture coordinates are those told in export_tower.py.
 The art is in the metres of the game: 16 m, the 8 x 8 cells of the rules.
 """
 import json
@@ -23,6 +26,8 @@ import building_fbx as fbx
 import site_move
 
 LIGHT, WORK, ART = sys.argv[sys.argv.index("--") + 1:][:3]
+LEVELS = [int(c) for a in sys.argv[sys.argv.index("--") + 4:] if a.isdigit() for c in a] or range(1, 6)
+RAISE = "--raise" in sys.argv
 SIDE = 7
 MAIN = 4.6  # inside this radius is the main building
 
@@ -53,12 +58,34 @@ def hulls(name, t):
     return out
 
 
-for level in range(1, 6):
-    name = f"Citadel{level if level > 1 else ''}Wbc2"
+def called(level):
+    return f"Citadel{level if level > 1 else ''}Wbc2"
+
+
+def upgrade(level, folder, light):
+    """The work from the level below; for building.json."""
+    works, data, pic = fbx.site(os.path.join(os.path.dirname(WORK), f"citadel-level-{level}-upgrade.npz"), SIDE, sets=True)
+    uses = [called(max(1, level - 1)), called(level), called(1)]  # raising.OLD, NEW and SITE
+    names = sorted(set(uses))
+    slot = np.array([names.index(n) for n in uses])[pic]
+    mesh = f"SM_{called(level)}Raise"
+    fbx.write(folder, mesh, [fbx.to_object(mesh, works, 1, [bpy.data.materials.new(n) for n in names], slot, extra=data), *hulls(mesh, light)])
+    print("EXPORT", mesh, len(works), "triangles,", {n: int((slot == i).sum()) for i, n in enumerate(names)})
+    return {"triangles": len(works), "pictures": names, "move": site_move.code(level).strip().split("\n")}
+
+
+for level in LEVELS:
+    name = called(level)
     folder = os.path.join(ART, name)
     os.makedirs(folder, exist_ok=True)
     fbx.fresh()
     light, mark = fbx.finished(os.path.join(LIGHT, "citadel-light.glb" if level == 1 else f"citadel-level-{level}-light.glb"), SIDE)
+    if RAISE:
+        if level > 1:
+            info = json.load(open(os.path.join(folder, "building.json")))
+            info["raise"] = upgrade(level, folder, light)
+            json.dump(info, open(os.path.join(folder, "building.json"), "w"), indent=1)
+        continue
     paint = [bpy.data.materials.new(name)]
     shapes = hulls(f"SM_{name}", light)
     fbx.write(folder, f"SM_{name}", [fbx.to_object(f"SM_{name}", light, 1, paint, extra=(mark,)), *shapes])
@@ -68,6 +95,8 @@ for level in range(1, 6):
         works, data = fbx.site(WORK, SIDE)
         fbx.write(folder, f"SM_{name}Site", [fbx.to_object(f"SM_{name}Site", works, 1, paint, extra=data), *hulls(f"SM_{name}Site", light)])
         info.update(siteTriangles=len(works), move=site_move.code().strip().split("\n"))
+    else:
+        info["raise"] = upgrade(level, folder, light)
     for kind in ("color", "normal", "orm"):
         shutil.copy(os.path.join(LIGHT, f"citadel-{level}_{kind}.png"), os.path.join(folder, f"T_{name}_{kind}.png"))
     json.dump(info, open(os.path.join(folder, "building.json"), "w"), indent=1)

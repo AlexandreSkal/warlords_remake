@@ -10,6 +10,7 @@
 #include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarPlayerController.h"
+#include "RTSBuilding.h"
 #include "Misc/ConfigCacheIni.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -220,6 +221,72 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	TestTrue(TEXT("Ctrl+C converts from the Citadel"), Test.Last(TEXT("convert"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	Screen.PressKey(EKeys::D, true);
 	TestTrue(TEXT("Ctrl+D razes"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+	return true;
+}
+
+WAR_TEST(FWarScreenUpgradeTest, "Hud.Screen.Upgrade")
+bool FWarScreenUpgradeTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FWarHudWorld Test; // here the orders are carried out
+		AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
+		Player->Possess(Test.World->SpawnActor<AWarCameraPawn>());
+		FActorSpawnParameters How;
+		How.Owner = Player;
+		AWarScreen& Screen = *Test.World->SpawnActor<AWarScreen>(How);
+		UWarBuilding* Citadel = Test.World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("citadel"), 1, FVector::ZeroVector, 0, true);
+		const ARTSBuilding* Model = Citadel ? Cast<ARTSBuilding>(Citadel->GetOwner()) : nullptr;
+		if (!TestNotNull(TEXT("the Citadel has its model"), Model))
+		{
+			return false;
+		}
+		const UStaticMeshComponent* Body = CastChecked<UStaticMeshComponent>(Model->GetRootComponent());
+		const auto Seen = [&] { return GetNameSafe(Body->GetStaticMesh()); };
+		const auto Share = [&] { return Body->GetCustomPrimitiveData().Data[0]; };
+		const auto Ask = [&] { Screen.Refresh(); bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Press(TEXT("upgrade")); };
+		Player->Select({Citadel});
+		for (int32 Level = 2; Level <= 5; ++Level)
+		{
+			const FString Below = Level == 2 ? FString(TEXT("SM_CitadelWbc2")) : FString::Printf(TEXT("SM_Citadel%dWbc2"), Level - 1);
+			const FString Own = FString::Printf(TEXT("SM_Citadel%dWbc2"), Level);
+			const FString Says = FString::Printf(TEXT(" (%s to level %d)"), bKeys ? TEXT("key") : TEXT("button"), Level);
+			const FWarCost Full{5000, 5000, 5000, 5000};
+			Test.Match->Side(1)->Stock = Full;
+			Ask();
+			if (!TestTrue(TEXT("it is in work") + Says, Citadel->Queue.Num() == 1 && Citadel->Queue[0].What == TEXT("citadel")))
+			{
+				return false;
+			}
+			for (const float Part : {0.1f, 0.4f, 0.7f})
+			{
+				Citadel->Queue[0].Done = Citadel->Queue[0].Seconds * Part;
+				Test.Run(0.2f);
+				const FWarWork& Now = Citadel->Queue[0];
+				TestEqual(TEXT("the work is seen") + Says, Seen(), Own + TEXT("Raise"));
+				TestEqual(TEXT("as far as it is") + Says, Share(), Now.Done / Now.Seconds, 0.002f);
+			}
+			const float High = Share();
+			bKeys ? (void)Screen.PressKey(EKeys::Delete) : Screen.CancelQueued(0);
+			TestTrue(TEXT("cancelled and paid back") + Says, Citadel->Queue.IsEmpty() && Test.Match->Side(1)->Stock == Full);
+			Test.Run(3.f);
+			TestTrue(TEXT("it goes back piece by piece") + Says, Seen() == Own + TEXT("Raise") && Share() < High - 0.04f && Share() > 0.f);
+			Ask();
+			const float Back = Share();
+			Test.Run(1.f);
+			TestTrue(TEXT("asked for again it still goes down to meet the new work") + Says, Citadel->Queue.Num() == 1 && Share() < Back && Share() > 0.f);
+			bKeys ? (void)Screen.PressKey(EKeys::Delete) : Screen.CancelQueued(0);
+			TestTrue(TEXT("until the level below stands there") + Says, Test.Until([&] { return Model->Raised <= 0.f; }, 60.f) > 0.f && Seen() == Below && Citadel->Level == Level - 1);
+
+			Ask();
+			Test.Run(1.f);
+			Citadel->Queue[0].Done = Citadel->Queue[0].Seconds - 0.5f;
+			Test.Run(1.f);
+			TestTrue(TEXT("the new level stands at the end") + Says, Citadel->Level == Level && Seen() == Own && Model->Raised == 0.f && Share() == 1.f);
+		}
+		Ask();
+		TestTrue(TEXT("nothing above level 5"), Citadel->Queue.IsEmpty());
+	}
 	return true;
 }
 

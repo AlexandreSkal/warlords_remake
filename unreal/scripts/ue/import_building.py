@@ -12,9 +12,12 @@ What a building has is in its building.json: `move` is the shader code of its
 work (without it, the rules of the Citadel, `SITE`), `side` how it takes the
 colour of its side (without it, `banner`), `smoke`, `lights`, and `flags`, false
 when it needs no stand-in flags to tell whose it is. `site` is false for a higher
-level that only has its finished look, as Citadel3Wbc2 (T419). Pictures `glow` and those
+level that only has its finished look, as Citadel3Wbc2 (T419). `raise` is the work
+that turns the level below into this one (T436): SM_<Name>Raise, whose materials are
+named after the buildings whose pictures they show; import those buildings first. Pictures `glow` and those
 of the works (`T_<Name>Works_*`) are only for a building that has them.
-`--look` only remakes the materials, `--meshes` leaves the pictures as they are.
+`--look` only remakes the materials, `--meshes` leaves the pictures as they are,
+`--raise` only brings in that work for a building that is here already.
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -60,9 +63,9 @@ SCALE = INFO["scale"]
 SWAY = sway()
 
 
-def own_site():
+def own_site(move):
     """The movement a building brings along: it works in metres of the art, whose front (-Y) is +X here."""
-    code = "\n".join(INFO["move"]).replace("GONE", "float3(0, 0, -20000)")
+    code = "\n".join(move).replace("GONE", "float3(0, 0, -20000)")
     return SWAY + f"""
 float3 A = float3(-L.y, -L.x, L.z) / {100 * SCALE:.4f};
 float Kind = Mark.x;
@@ -101,7 +104,7 @@ return Move + float3(-O.y, -O.x, O.z) * {100 * SCALE:.4f};"""
 
 
 HAS_SITE = INFO.get("site", True)
-SITE = "" if not HAS_SITE else own_site() if "move" in INFO else citadel_site()
+SITE = "" if not HAS_SITE else own_site(INFO["move"]) if "move" in INFO else citadel_site()
 
 
 def dye():
@@ -126,15 +129,15 @@ DYE = dye()
 MARK = {False: 1, True: 4} if "side" in INFO else None  # the pair (kind, shade) of a finished house and of a site
 
 
-def surface(path, textures, code, inputs, name=NAME):
-    """Colour times tone, normal, ORM, glow that flickers, and a move of the points."""
+def surface(path, textures, code, inputs, name=NAME, own=None):
+    """Colour times tone, normal, ORM, glow that flickers, and a move of the points. own: what is of the side takes its colour."""
     m = matgraph.material(path)
     m.set_editor_property("two_sided", inputs)  # an unfinished dome is seen from inside
     g = matgraph.Graph(m)
     tone = g.node(M.MaterialExpressionVertexColor)
     mark = g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=MARK[inputs]) if MARK else None
     color, normal, orm = (g.tex(textures[f"T_{name}_{k}"], param=k) for k in ("color", "normal", "orm"))
-    own = name == NAME
+    own = name == NAME if own is None else own
     team = g.vector("TeamColor", (0.05, 0.15, 0.8))  # RTSBuilding.cpp always gives it
     team.set_editor_property("use_custom_primitive_data", True)
     team.set_editor_property("primitive_data_index", 1)
@@ -231,6 +234,36 @@ def read_mesh(name, walls=False):
     return mesh
 
 
+def raising():
+    """The work from the level below, or None: one mesh, with a material for each building whose pictures it shows."""
+    if "raise" not in INFO:
+        return None
+    mesh = read_mesh(f"SM_{NAME}Raise", walls=True)
+    names = [str(one.get_editor_property("material_slot_name")) for one in mesh.get_editor_property("static_materials")]
+    if sorted(names) != sorted(INFO["raise"]["pictures"]):
+        raise RuntimeError(f"{mesh.get_name()} has the materials {names}")
+    for slot, who in enumerate(names):
+        pictures = {f"T_{who}_{k}": eal.load_asset(f"/Game/Warlords/{who}/T_{who}_{k}") for k in ("color", "normal", "orm")}
+        if None in pictures.values():
+            raise RuntimeError(f"import {who} first: {NAME} is raised from it")
+        mesh.set_material(slot, surface(f"{ROOT}/M_{NAME}Raise_{who}", pictures, own_site(INFO["raise"]["move"]), True, who, True))
+    # The crane swings and pieces come from beside their places.
+    mesh.set_editor_property("positive_bounds_extension", unreal.Vector(300, 300, 300))
+    mesh.set_editor_property("negative_bounds_extension", unreal.Vector(300, 300, 0))
+    if meshes.get_convex_collision_count(mesh) < 4:
+        raise RuntimeError("the mouse would not find it during the work")
+    eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    print(f"raise {mesh.get_num_triangles(0)} triangles, materials {names}")
+    return mesh
+
+
+def set_raising(mesh):
+    bp = eal.load_asset(f"{ROOT}/BP_{NAME}")
+    unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp)).set_editor_property("from_below", mesh)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+
+
 def blueprint(finished, site, puffs):
     where = f"{ROOT}/BP_{NAME}"
     if eal.does_asset_exist(where):
@@ -306,6 +339,7 @@ def build():
     if min(shapes) < 4:
         raise RuntimeError(f"units would walk through the walls: {shapes} simple shapes")
     blueprint(finished, site, puffs)
+    set_raising(raising())
     for old in (f"{ROOT}/SM_{NAME}_1", f"{ROOT}/SM_{NAME}_2"):  # the far versions are made here since T356
         if eal.does_asset_exist(old):
             eal.delete_asset(old)
@@ -314,5 +348,9 @@ def build():
 
 if "--look" in sys.argv:
     materials({k: eal.load_asset(f"{ROOT}/{k}") for k in FILES})
+    raising()
+elif "--raise" in sys.argv:
+    set_raising(raising())
+    print(f"{NAME} ready")
 else:
     build()
