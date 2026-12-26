@@ -9,8 +9,8 @@
   "style": "wbc2",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -145,6 +145,13 @@
         }
       ],
       "title": "Moderna: Cúpula que Abre e Balcão"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-26T02:28:34.874Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
