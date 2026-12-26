@@ -1,0 +1,6 @@
+Slabs [19]: exactly EIGHT square stones in the row, in both pictures.
+Beam ends [15]: the yard wall of the RIGHT wing has two: one between door and window, one to the right of its pillar, just under the eaves. The second one is missing.
+Jars [23]: four short plain closed pale clay cylinders with rounded tops, two by two; no open mouths, no necks, no handles.
+Casks [22]: smooth egg shapes of red-brown wood with upright stripes only; no hoops.
+Awning [21]: its four corners are pulled down nearly to the ground by short cords; no legs, only the one thin dark pole in the middle.
+SIZE of second.png: the building is too large on the screen. Show the same scene from farther away, as in guide-game.png: the building from the tip of one roof to the tip of the other takes 46 % of the width of the picture, a dwarf 11 % of the height, each dwarf at the place he has in guide-game.png, much more grass around them.
