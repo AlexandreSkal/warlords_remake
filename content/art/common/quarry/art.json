@@ -1847,6 +1847,49 @@
         }
       ],
       "title": "Nível 2: meio restaurada"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T14:36:10.277Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its colours baked: 1,826,784 triangles, source of the detail, not the game model. Not made in Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2769280,
+              "sha256": "1f0fadd89db92cafdf1c79a99f75a3ea046ad9099f792583636a8fbc09d70c5b"
+            },
+            {
+              "name": "quarry-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 101266764,
+              "sha256": "6fad816ec569b57a9086846e9b654f9a6814d4a6f9baaab38d82cbcf465e7e66"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "prompt": "art/models/common/quarry/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved pictures"
+          },
+          "sources": [
+            "views/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Nível 2: modelo detalhado"
     }
   },
   "steps": {
