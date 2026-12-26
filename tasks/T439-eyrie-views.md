@@ -26,9 +26,24 @@ Same footprint and rock in all; the sides match. Style Original (WBC2).
 
 ## Acceptance checks
 
-- [ ] `views/body`, `views/stage-1`, `views/stage-2`, `views/level-2`, `views/level-3`: front, left, back, right, 2048 px, one scale.
-- [ ] `concept/stage-1`, `concept/stage-2`: `sheet.png` and `in-game.png`.
-- [ ] `stages/check_sides.py`: sides match; stages inside the outline of the finished building; stones at the same place at all levels.
-- [ ] One crane, stock in rows, every worker busy.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] `views/body`, `views/stage-1`, `views/stage-2`, `views/level-2`, `views/level-3`: front, left, back, right, 2048 px, one scale.
+- [x] `concept/stage-1`, `concept/stage-2`: `sheet.png` and `in-game.png`.
+- [x] `stages/check_sides.py`: sides match; stages inside the outline of the finished building; stones at the same place at all levels.
+- [x] One crane, stock in rows, every worker busy.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] Owner accepted them; then mark `views` and `construction`.
+
+## Implementer report
+
+- Rendered in Blender from the solids of T428, no image generator: the same pieces in all pictures. `stages/stages.py`, `render_all.sh`;
+  what each stage has: "Sides and stages" in `wbc2-details.md`.
+- `check_sides.py` passes: opposite sides mirrored 100 %; at most 0.02 % of a stage outside the finished outline; colour of the
+  crag within 4 of 255; at levels 2 and 3 91 % or more of the blue of the stones at the same pixels (a boulder hides a little on the left).
+- The foundation is the whole crag, as in WBC2, where only the nest is missing: not a low foot as in the other buildings.
+- Level 3: at the back the hood hangs free over the wedges and passes the 3 cells of the plot by 1.3 m, from about 3 m up. It
+  follows the approved solid and is a guess; to settle before its 3D.
+- Levels 2 and 3 did not change, so nothing above has to be redone.
+
+## Review
+
+Self-review by Claude, looking at every picture; no independent reviewer ran.
