@@ -27,7 +27,7 @@ Owner request from the Hub Flow (2026-12-26): art step `unreal` of the Peasant, 
 - [x] Audit without warnings; `content/art/unreal-units.json` committed
 - [x] Selected with a click and ordered with a click in a match; the blow lands on frame 16 of 35
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v002
 
 ## Notes
@@ -45,6 +45,10 @@ Owner request from the Hub Flow (2026-12-26): art step `unreal` of the Peasant, 
 In the worktree: the new line of `Combat.Rules.Missile` failed without the row in `attack-rate.json` and passes with it.
 53 Hub tests (art, steps, standard, mechanics, balance). Looked at in a match: standing, run in a group, blow, death, cloth in
 the colour of both sides. In the film an arrow of a blue tower also hits the red Peasant.
+
+In the primary checkout after the merge: built, 157 of 158 of `Warlords.Game` in two engines side by side, audit the same units,
+a Peasant selected by a click in a match, 91 Hub tests. Not run: `Hud.Screen.Upgrade`, over 20 GB of memory (T444).
+
 Not looked at: Walk, IdleWipe, building, work in a mine, `L_Westeros`, a large army.
 
 ## Review
