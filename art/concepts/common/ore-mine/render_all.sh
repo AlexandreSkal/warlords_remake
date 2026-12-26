@@ -9,7 +9,7 @@ sides=side-front,side-left,side-back,side-right
 mkdir -p "$out"
 job() { [ -f "$out/stage-$1/${2##*,}.png" ] || echo "nice blender -b --factory-startup --python-exit-code 1 -t $threads -P $make $2 $out/stage-$1 $q $dwarf $1 28 > $out/log-$1-$3.txt 2>&1"; }
 { job 3 $sides front-left-back-right; job 1 $sides front-left-back-right; job 2 $sides front-left-back-right; job 1 front,high,back sheet; job 2 front,high,back sheet
-  job 1 game game; job 2 game game; } | xargs -P $many -d '\n' -n 1 bash -c
+  job 1 game game; job 2 game game; } | xargs -r -P $many -d '\n' -n 1 bash -c
 for s in 1 2 3; do
   mkdir -p "$out/stage-$s/views"
   for v in front left back right; do magick "$out/stage-$s/side-$v.png" -background white -alpha remove -alpha off "$out/stage-$s/views/$v.png"; done
