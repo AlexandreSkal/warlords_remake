@@ -1,7 +1,7 @@
 ---
 id: T460
 title: Three options of the Dwarf Trading Post, Original (WBC2)
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T460-trading-post-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of VA01, VB01 and VC01 in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
