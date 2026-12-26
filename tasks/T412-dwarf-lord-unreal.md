@@ -39,7 +39,7 @@ So nothing is imported again. Missing were the test of his recruitment by key an
 ## Implementer report
 
 - In the game since T230: 5,991 triangles, 4 versions by distance, 537 points far away, 24 bones, one material.
-  Jog 208 and Sprint 385 cm/s; Speed 4 is 333 cm/s, so the Sprint plays at 0.86. Not imported again: his files in
+  Jog 208 and Sprint 385 cm/s; Speed 4 is 333 cm/s, so the Sprint plays at 0.87. Not imported again: his files in
   `Content/` were the same, byte by byte, in this worktree and in the primary checkout, but the Blueprint, which was
   copied from the primary.
 - New: `Hud.Screen.Produce` trains him from a Citadel of level 5 by L and by a click. It covers what worked already,
