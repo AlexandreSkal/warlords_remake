@@ -723,6 +723,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:29:19.696Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, every straw and root in it, materials baked: 783,105 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3689665,
+              "sha256": "8fd5db98f8648d0523c44a7dc7b67e2cc218de3cc3bb2b46ca8a50aaa44c21cc"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 961673,
+              "sha256": "d46c3aadaf68fabc059d9308e371c7d0c8ec3bc49e0c71c9aa5b1ad8df10c2bd"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4894917,
+              "sha256": "719b4bfa16aa3be537433e33ad23ad4b549d90c5aaa8b490e09bb91d135d9e76"
+            },
+            {
+              "name": "eyrie-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 43568192,
+              "sha256": "fdb5b9e99e54160008056039924ab41836827b4cfc04655bc3eb087d93ccea95"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/eyrie/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved sides: outline 99.7 % the same in all four, rock 4 to 5 % lighter, straw 10 % darker. Source of the detail only; far over the limit on purpose"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Eyrie pronto, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:29:20.138Z",
+          "author": "claude",
+          "note": "11,317 triangles, two materials (eyrie, and team for the blue stripe of the four stones), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3944315,
+              "sha256": "95e08c6ad3777e55f473f9a45961a78be4ba94d58a801bf2c50d41d87e8265e9"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3623055,
+              "sha256": "d52d194be0cd93b8274581db77f99a1276511a480011d440d566a10437c9699a"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 927777,
+              "sha256": "d6c1d21611948a7360adefc4b3de4a4c835494b2b5b500dc75389ee88cdec74b"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4757682,
+              "sha256": "78ec75ca59eb19e57cf5ec05a08dfe39917d0308b1f28f5e5a3cc22212807c57"
+            },
+            {
+              "name": "eyrie-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10971184,
+              "sha256": "b921fbe097d94a1bf0cb8fba4997a6e6f39181e6cf7418e61646609a86fc4403"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/eyrie/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: 11,317 of 15,000 triangles, two materials, no hole from the game camera. Against the approved sides: outline 98.4 % the same, rock 3 to 6 % and straw up to 10 % lighter. Straws and thin roots are only on the picture, so up close the nest has a smooth outline and shows its flat faces"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Eyrie pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:29:20.586Z",
+          "author": "claude",
+          "note": "12,135 triangles with crane and stock: the whole crag of the light model, bare top, same corners and same picture. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3930394,
+              "sha256": "9152949e9a4db0d6fe28f594e9830a760e40204f4a1fd13aaec78a082c3dfb5d"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4050312,
+              "sha256": "18991a5bbf9a5914041ce681487acda3aa74c8229be26f2187ff3d12323a71b3"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 808674,
+              "sha256": "1ea07d69f2efd2893f6421ed1e828e202e1f5c5862a3cd296cc0490f0f341050"
+            },
+            {
+              "name": "eyrie-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11248072,
+              "sha256": "dab104912006ee2b3178efa6d04b24d1b4b186135c85bd7c75df56015d8e72a5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/eyrie/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: 12,135 triangles; the corners of rock and stones are those of the finished model (8 of 7,372 apart, behind timber). Outline 98 % that of the approved concept"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T15:29:20.948Z",
+          "author": "claude",
+          "note": "14,053 triangles with crane and stock: the same crag, pad of straw, two bays of scaffold; the six eggs wait in trays. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3947083,
+              "sha256": "b8d644a470170d6463ef4a07ad4d21a3f2ba84687a71585da76685fcada7bec5"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4723588,
+              "sha256": "51fcfff3cf5df7bf640c56bb2ffb24da9b1c61e4276fc76444c4868dd749877f"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 893044,
+              "sha256": "f22f7d6b7ccda8fe7e5f897958945dc7851fb6b40a399d7608d145222ba8bc6f"
+            },
+            {
+              "name": "eyrie-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11486820,
+              "sha256": "78ba282fb53d9a280c9682e166e3d85dcc6f062a5822d495c58e3dff377c65a8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/eyrie/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: 14,053 triangles; the corners of rock and stones are those of the finished model (14 of 7,372 apart, behind timber). Outline 98 % that of the approved concept"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meio construído"
     }
   },
   "steps": {
