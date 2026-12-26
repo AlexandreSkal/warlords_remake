@@ -1414,6 +1414,64 @@
         }
       ],
       "title": "Melhoria para o nível 3"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-26T21:58:00.558Z",
+          "author": "claude",
+          "note": "In the Unreal game (T467): the Eyrie in a real match, in the game camera, beside Dwarf units and Towers. Three versions by distance (11,317 / 5,659 / 2,038 triangles, one material); the stripes of the four stones take the colour of the side, the red ones are in the last picture of the stages. Built by the keys B and E and a true click; the construction follows the progress of the building. It needs a Citadel of level 3.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3844376,
+              "sha256": "c93015b1bc678465889b3c5c9e57e025903a5b9eaef4e1922d88faf01e2ea7e1"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3177189,
+              "sha256": "b23e72fcea2617e3894c63fd6b155eee6a5cbf2561c4612ddc24619bc1eaef63"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5051543,
+              "sha256": "ba7fcaca18e0f526235dc3f541f1d20d954953f6406c7e4d3e14fce571a94dca"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1631507,
+              "sha256": "377910e24bfc99861326da040c8b001f03ce2b115f473c15e202d5a74693ca0c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.02 mm). Crane and stock stand beside the plot during the work and stop nobody."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
