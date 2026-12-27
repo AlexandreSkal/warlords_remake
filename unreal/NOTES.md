@@ -481,6 +481,11 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
+- A machine whose missile starts far from its body (the Catapult, T511) has a row in the table `leaves` of
+  `content/mechanics/missile-flight.json`: metres in front of its middle and over the ground. Others shoot from 0.7 of their
+  height. `top` in its file covers the arm when it swings, or the shadow is dropped.
+- In a file of steps, `around DwarfLord` finds the hero, who has the same Blueprint: put a `dwarf-runner` in the middle.
+- Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
 - A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is

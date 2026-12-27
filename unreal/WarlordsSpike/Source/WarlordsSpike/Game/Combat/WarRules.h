@@ -24,6 +24,7 @@ struct FWarArms
 	const FWarMissileKind* Missile = nullptr; // null: it strikes by hand
 	float Delay = 0.f;       // seconds added to each shot
 	float Contact = 0.5f;    // part of the clip at which it lands
+	FVector2f Leaves = FVector2f::ZeroVector; // cm in front of its middle and over the ground where its missile starts; zero: as high as its body tells
 	bool bLeastRange = false;
 	bool bGround = true;
 	bool bAir = false;

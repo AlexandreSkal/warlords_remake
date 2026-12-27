@@ -98,6 +98,10 @@ namespace
 			const TCHAR* Usual = Sheet.DamageType == EWarDamage::Fire ? TEXT("fire") : Sheet.DamageType == EWarDamage::Magic ? TEXT("magic") : TEXT("arrow");
 			Arms.Missile = Tables.Kind(Named.IsEmpty() ? FName(Usual) : FName(*Named));
 			Arms.bLeastRange = !Word(TEXT("missile-flight"), TEXT("least-range-units"), Id).IsEmpty();
+			if (const FWarTable* Leaves = FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("leaves")))
+			{
+				Arms.Leaves = FVector2f(Leaves->At(Id, 1), Leaves->At(Id, 2)) * 100.f;
+			}
 		}
 		Arms.bAir = Arms.bFlies || (Arms.Missile && !Arms.Missile->bBursts);
 		Arms.Delay = FCString::Atof(*Word(TEXT("attack-rate"), TEXT("reload-delay"), Id));
