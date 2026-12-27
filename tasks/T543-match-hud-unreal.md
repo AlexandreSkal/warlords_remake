@@ -1,7 +1,7 @@
 ---
 id: T543
 title: Build the approved Match HUD (VE02) in Unreal
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T543-match-hud-unreal
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the pictures of model/assembled of the Match HUD in the Hub, and approve or refuse them
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -64,4 +64,4 @@ tests were not seen failing first. No independent reviewer or critic ran.
 
 ## Review
 
-(Reviewer and critic findings, decision.)
+Accepted by the owner on 2026-12-27 (`model/assembled` v001 approved in the Hub, 4 of 4 steps). No independent reviewer or critic ran.

@@ -850,6 +850,162 @@
         }
       ],
       "title": "No jogo"
+    },
+    "upgrade/income-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:33.327Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165709,
+              "sha256": "599eaf0ca1e1eea342efbeefa6a427e3778703743f31030a228d32052bed5aa3"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 243000,
+              "sha256": "0a974e0be73e2d1a30ed905bed22d9fc3ee62e4a1623ae3a83545b4bc7d0478d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "income-1",
+              "code": "PIB0"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Income (I)"
+    },
+    "upgrade/income-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:33.426Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165699,
+              "sha256": "8f71ea0b637b44c5a36c4b8dda4e1eb50b01c0cc8e1ed3cedfb1934576a8cd26"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 243000,
+              "sha256": "0a974e0be73e2d1a30ed905bed22d9fc3ee62e4a1623ae3a83545b4bc7d0478d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "income-2",
+              "code": "PIB1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Income (II)"
+    },
+    "upgrade/income-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:33.543Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165828,
+              "sha256": "189a126dcbfff0982396bf1e27b117969d8defff8d1f570edd29c1a4aa6c2df8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 243000,
+              "sha256": "0a974e0be73e2d1a30ed905bed22d9fc3ee62e4a1623ae3a83545b4bc7d0478d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "income-3",
+              "code": "PIB2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Income (III)"
+    },
+    "upgrade/trade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:33.895Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 183660,
+              "sha256": "c60def074b0040e5c4e5eac64bb08577b4cbdb77e96177a617b8c186fb5c7386"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 299966,
+              "sha256": "2cd91bf640d48e004f77dbbcf26ad41a4b433c7886d04329a69f937e104a9476"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "trade",
+              "code": "PTRA"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Trade"
     }
   },
   "steps": {

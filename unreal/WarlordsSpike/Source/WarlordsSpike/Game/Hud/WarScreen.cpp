@@ -519,7 +519,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
 		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
 		if (Key == EKeys::F4) { SetWeatherSound(EWarWeatherSound((int32(Weather().Sound()) + 1) % int32(EWarWeatherSound::Count))); return true; }
-		if (Key == EKeys::F3) { SetMusic(EWarMusic((int32(Music().Whose()) + 1) % int32(EWarMusic::Count))); return true; }
+		if (Key == EKeys::F3) { SetMusic(!Music().IsOn()); return true; }
 		if (Key == EKeys::F2) { Music().Next(); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
@@ -1292,10 +1292,10 @@ UWarMusic& AWarScreen::Music() const
 	return *GetWorld()->GetSubsystem<UWarMusic>();
 }
 
-void AWarScreen::SetMusic(EWarMusic Wanted)
+void AWarScreen::SetMusic(bool bOn)
 {
-	Music().Choose(Wanted);
-	Keep(TEXT("Music"), int32(Wanted));
+	Music().SetOn(bOn);
+	Keep(TEXT("MusicOn"), int32(bOn));
 }
 
 FString AWarScreen::BloodName() const

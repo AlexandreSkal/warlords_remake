@@ -48,5 +48,5 @@
       ]
     }
   ],
-  "notes": "Pieces and moments from WBC2 (Music/Battlecry2.ini, 0x5062f0, 0x5065d0; reverse-engineering/notes/sounds.md): it draws one of the four when it is silent, looks every five seconds, and may repeat one. Ours: all four are heard before one comes again, never the same twice in a row, and the music steps back while a unit speaks. Read by Unreal (T556). Making the pieces: art/pipeline/music/README.md."
+  "notes": "Pieces and moments from WBC2 (Music/Battlecry2.ini, 0x5062f0, 0x5065d0; reverse-engineering/notes/sounds.md): it draws one of the four when it is silent, looks every five seconds, and may repeat one. In our game all four are heard before one comes again, never the same twice in a row, and the music steps back while a unit speaks. The recordings are those of WBC2 (owner, 2026-12-27, T557). Read by Unreal (T556)."
 }

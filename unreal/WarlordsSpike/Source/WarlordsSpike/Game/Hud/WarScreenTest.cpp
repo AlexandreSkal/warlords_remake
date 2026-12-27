@@ -1086,8 +1086,8 @@ bool FWarScreenTryTest::RunTest(const FString&)
 		TestTrue(TEXT("by itself, always fine"), Sky(EWarSky::Turns) && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
 		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
 		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
-		const auto Music = [&](EWarMusic Next) { Do(EKeys::F3, [&] { Screen.SetMusic(Next); }); return Screen.Music().Whose() == Next; };
-		TestTrue(TEXT("the music of WBC2, none, ours again"), Music(EWarMusic::Wbc2) && Music(EWarMusic::None) && Music(EWarMusic::Ours));
+		const auto Music = [&](bool Next) { Do(EKeys::F3, [&] { Screen.SetMusic(Next); }); return Screen.Music().IsOn() == Next; };
+		TestTrue(TEXT("no music, and music again"), Music(false) && Music(true));
 		Screen.Music().Teach(TEXT("ambient-1"), 60.f);
 		Screen.Music().Teach(TEXT("ambient-2"), 60.f);
 		Screen.Music().Teach(TEXT("ambient-3"), 60.f);

@@ -9,12 +9,9 @@ class UAudioComponent;
 class USoundBase;
 class UWarMatch;
 
-/** Whose music is heard (T556): made for Warlords, that of WBC2 to compare, or none. */
-enum class EWarMusic : uint8 { Ours, Wbc2, None, Count };
-
 /**
  * The music of the player (T556): one piece in the start menu, four in turn
- * during a match, one at its end. It only listens, with dice of its own, and
+ * during a match, one at its end; those of WBC2 (T557). It only listens, with dice of its own, and
  * goes on while the match is paused. Values: content/mechanics/match-music.json.
  * The sounds are brought in by unreal/scripts/ue/import_music.py.
  */
@@ -24,12 +21,11 @@ class WARLORDSSPIKE_API UWarMusic : public UTickableWorldSubsystem
 	GENERATED_BODY()
 
 public:
-	/** From now on this player hears music, whose as he left it the last time. */
+	/** From now on this player hears music, or none if he left it so the last time. */
 	void Listen(AWarPlayerController& Player);
 
-	EWarMusic Whose() const { return Chosen; }
-	/** The same piece goes on from its beginning in the other version, to compare them. */
-	void Choose(EWarMusic Wanted);
+	bool IsOn() const { return bOn; }
+	void SetOn(bool bWanted);
 	/** Another piece, now. */
 	void Next();
 
@@ -63,7 +59,7 @@ private:
 	TMap<FName, float> Taught;
 	TArray<FName> Left;
 	FRandomStream Dice;
-	EWarMusic Chosen = EWarMusic::Ours;
+	bool bOn = true;
 	/** How it ended for the player; none before. */
 	FName Outcome;
 	FName Now;
