@@ -40,3 +40,34 @@ python3 verify.py <light>
 - `CLAYS` darkens the materials whose baked picture comes out lighter than the approved sides; the high detail model takes them too.
 - `run_light.sh` keeps the places on the picture in `uv.npy`: packing differs from run to run, and the three pictures are baked by separate runs.
 - Known, only up close: the layers of the clay are flatter at the outline than in the approved sides, and the door is up to 18 % darker.
+
+# The College going up (T498)
+
+Building step 7, `animation/construction`. One number, 0 to 1: 0 empty ground, .30 stage 1, .56 stage 2, 1 finished.
+Every picture depends on that number only, so the work can stop anywhere and run backwards. Made as `../brewery/`.
+
+| File | What it does |
+|---|---|
+| `mark_seen.py` | Moves the picture places of a new `places` pickle to those of the approved models, and marks the faces they hide. Run it once on every new pickle |
+| `uv.npy` | Places on the picture of the approved model; `make_light.py places` reads it, so it does not pack the picture anew |
+| `going_up.py` | The plan, numpy only: when each piece comes, by which way, when it goes |
+| `verify_going_up.py` | Checks: empty at 0, approved models at .30, .56, 1, no jumps, loads and pushed domes clear what is near them, never over 15,000 triangles |
+| `make_going_up.py`, `run_going_up.sh` | Shade, GLB, stills and both films, with the Smiths |
+| `empty_ground.py` | The meadow without a building: before, trodden, after |
+
+```
+blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <light> places    writes the pickle
+python3 mark_seen.py <work>/places.pickle <light>
+python3 verify_going_up.py <work>/places.pickle <light> [<work>/college-going-up.glb]
+./run_going_up.sh mesh <work>; ./run_going_up.sh glb <work> <light>
+AT=".30,.56 .78,1" ./run_going_up.sh still <work> <light> <ground> <smith clips>
+JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `back` for the second film
+```
+
+- The tower is higher than the crane of the approved stages: after stage 2 its mast grows by 4.4 m and the jib runs out to
+  the axis (`GROW`, `RAISE`, `LONGER`). Its moves are a table (`rows`), not a fixed cycle.
+- The small domes are put into one another on a sled, go up in one load to the top deck and are carried round it to their
+  turrets (`small`, `CARRY`). The great dome goes round the front on a sled and is lowered whole (`great`).
+- Triangles are tight: 14,932 at once about .74. What saved them: the inside of the shaft goes once the wall is 2.3 m over it
+  (`under`), and in the pile only the rims of the lower domes are there (`rim_of`).
+- UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
