@@ -13,7 +13,7 @@ LOOK_RES="${LOOK_RES:-1920x1080}"
 export LOOK_OUT="$(realpath "$1")" LOOK_FILM="${3:-0}"
 export LOOK_SHOTS="${2:-default 0 0 4000 0;swamp -62 -8 4500 0;lake -46 -60 6000 0;desert 54 -62 5000 0;snow 54 54 5000 0;forest -50 54 5000 0;dead 34 -10 4000 0}"
 timeout "${LOOK_TIMEOUT:-500}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$here/../WarlordsSpike/WarlordsSpike.uproject" \
-  "${LOOK_MAP:-/Game/Warlords/Maps/L_TerrainLook}" -game -vulkan -RenderOffscreen -unattended -nosplash -nosound -ResX="${LOOK_RES%x*}" -ResY="${LOOK_RES#*x}" -ForceRes \
+  "${LOOK_MAP:-/Game/Warlords/Maps/L_TerrainLook}" -game -vulkan -RenderOffscreen -unattended -WarSky=fine -nosplash -nosound -ResX="${LOOK_RES%x*}" -ResY="${LOOK_RES#*x}" -ForceRes \
   ${LOOK_CLOCK--benchmark -fps=${LOOK_FPS:-30}} -ExecCmds="py $here/ue/${LOOK_CHECK:-capture_look.py}" > "$log" 2>&1 || true
 grep -aE 'LogPython: (LOOK|Error|Trace)|Traceback|rror:' "$log" | tail -20
 grep -aq 'LOOK DONE' "$log"

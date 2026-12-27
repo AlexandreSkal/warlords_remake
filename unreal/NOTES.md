@@ -1223,7 +1223,10 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_weather.py`, once in each checkout and after a change of
   `fx_rain_*.ush`. Without them it gets dark, but no drops fall.
 - The sun keeps its direction at night: turning it made all shadows crawl. Only its light and colour change.
-- The drops are 16,000 instances placed by their material around the view; the ground is a post process before the
+- Less is more (owner, T555): the first rain was white and made the whole ground move. How much it covers is `drops`,
+  `opacity` and `rings` in `content/effects/weather.json`, without a build; from one picture to the next a storm now
+  changes 6% of the pixels and no longer 19%. Look at it near and far: thin drops vanish in a wide view.
+- The drops are 9,000 instances placed by their material around the view; the ground is a post process before the
   average over frames. No cost could be measured: 7.4 to 7.6 ms a frame in a storm, 7.7 by day, on L_Match.
 - Sounds of rain and thunder (T547), once in each checkout: `python3 scripts/make_weather_sounds.py`, then
   `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py`. Without them the weather is silent.

@@ -12,8 +12,8 @@ float3 way = normalize(Fall);
 float3 side = normalize(cross(way, Eye - at));
 float far = length(Eye - at);
 float pixel = far / 1900.0; // about one pixel at that place
-float wide = max(1.6, pixel * 2.3);
-float lengthOf = max(length(Fall) * 0.045, pixel * 22.0) * (0.7 + 0.6 * frac(Seed.w * 531.0));
+float wide = max(1.2, pixel * 2.0);
+float lengthOf = max(length(Fall) * 0.045, pixel * 20.0) * (0.7 + 0.6 * frac(Seed.w * 531.0));
 // Drops near the edge of the box fade, so nothing appears at once.
 float3 edge = abs(at - Centre) / (Across * 0.5);
 Fade = saturate((1.0 - max(edge.x, max(edge.y, edge.z))) * 6.0) * saturate(far / 900.0 - 0.8);

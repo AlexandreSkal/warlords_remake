@@ -58,18 +58,6 @@ bool FWarWeatherRainTest::RunTest(const FString&)
 {
 	FWarTestWorld Test;
 	UWarWeather& Weather = *Test.World->GetSubsystem<UWarWeather>();
-	Weather.Dice.Initialize(7);
-	int32 Light = 0, Storms = 0;
-	for (int32 Try = 0; Try < 200; ++Try)
-	{
-		Weather.SetSky(EWarSky::Rainy);
-		(Weather.Rain() == EWarRain::Light ? Light : Storms) += Weather.Rain() != EWarRain::None;
-	}
-	TestTrue(TEXT("rainy: light more often than a storm, and never dry"), Light + Storms == 200 && Light > Storms && Storms > 40);
-	const EWarRain First = Weather.Rain();
-	TestTrue(TEXT("it changes by itself"), Test.Until([&] { return Weather.Rain() != First; }, 1500.f) > 0.f);
-	TestTrue(TEXT("and stays rainy"), Weather.Sky() == EWarSky::Rainy && Weather.Rain() != EWarRain::None);
-
 	Weather.SetSky(EWarSky::Light);
 	Test.Run(1.f);
 	int32 Before = Weather.Strikes();
@@ -139,5 +127,35 @@ bool FWarWeatherSoundTest::RunTest(const FString&)
 	TestTrue(TEXT("each flash has one"), Weather.Strikes() >= 4 && Weather.Strikes() - Weather.Thunders() <= 1);
 	Weather.SetSound(EWarWeatherSound::None);
 	TestTrue(TEXT("silent when the player wants it"), Weather.Loudness(EWarRain::Storm) == 0.f && Weather.Rain() == EWarRain::Storm);
+	return true;
+}
+
+WAR_TEST(FWarWeatherTurnsTest, "Weather.Turns")
+bool FWarWeatherTurnsTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarWeather& Weather = *Test.World->GetSubsystem<UWarWeather>();
+	TestEqual(TEXT("in a match the weather changes by itself"), GetDefault<UWarWeather>()->Sky(), EWarSky::Turns);
+	Weather.SetSky(EWarSky::Turns);
+	Weather.Dice.Initialize(7);
+	TestEqual(TEXT("it begins fine"), Weather.Rain(), EWarRain::None);
+	Test.Run(99.f);
+	TestEqual(TEXT("and stays so for a while"), Weather.Rain(), EWarRain::None);
+	int32 Begins = 0, Ends = 0, Dry = 0, Light = 0, Storm = 0;
+	EWarRain Was = EWarRain::None;
+	for (int32 Turn = 0; Turn < 60; ++Turn)
+	{
+		Test.Run(100.f);
+		const EWarRain Now = Weather.Rain();
+		Begins += Was == EWarRain::None && Now != EWarRain::None;
+		Ends += Was != EWarRain::None && Now == EWarRain::None;
+		++(Now == EWarRain::None ? Dry : Now == EWarRain::Light ? Light : Storm);
+		Was = Now;
+	}
+	TestTrue(TEXT("rain begins and ends, again and again"), Begins >= 3 && Ends >= 3);
+	TestTrue(TEXT("both kinds fall, but it is fine most of the time"), Light > 0 && Storm > 0 && Dry > Light + Storm);
+	Weather.SetSky(EWarSky::Light);
+	Weather.SetSky(EWarSky::Turns);
+	TestEqual(TEXT("by turns goes on from the weather there is"), Weather.Rain(), EWarRain::Light);
 	return true;
 }

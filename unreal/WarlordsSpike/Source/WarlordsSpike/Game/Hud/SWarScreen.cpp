@@ -1018,7 +1018,7 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	{
 		Times->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetTime(Each.Key); }, [this, Each] { return Screen->Weather().Time() == Each.Key; })];
 	}
-	for (const TPair<EWarSky, const TCHAR*>& Each : {TPair<EWarSky, const TCHAR*>(EWarSky::Fine, TEXT("Fine")), {EWarSky::Rainy, TEXT("Rainy")}, {EWarSky::Light, TEXT("Light")}, {EWarSky::Storm, TEXT("Storm")}})
+	for (const TPair<EWarSky, const TCHAR*>& Each : {TPair<EWarSky, const TCHAR*>(EWarSky::Turns, TEXT("By turns")), {EWarSky::Fine, TEXT("Fine")}, {EWarSky::Light, TEXT("Light")}, {EWarSky::Storm, TEXT("Storm")}})
 	{
 		Skies->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetSky(Each.Key); }, [this, Each] { return Screen->Weather().Sky() == Each.Key; })];
 	}

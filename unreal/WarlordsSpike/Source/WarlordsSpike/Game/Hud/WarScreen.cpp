@@ -1277,7 +1277,7 @@ void AWarScreen::SetSky(EWarSky Wanted)
 		return;
 	}
 	Weather().SetSky(Wanted);
-	Keep(TEXT("Sky"), int32(Wanted));
+	Keep(TEXT("Weather"), int32(Wanted));
 	Refresh();
 }
 

@@ -47,6 +47,8 @@ The rules of a match. The server decides; clients see what is replicated.
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
   nothing else may change them in play. Console: `warlords.Weather night storm`, `warlords.Lightning`,
   `warlords.WeatherVolume 0.5`. It plays the rain too, and a thunder after each flash: near ones soon and loud (T547).
+  In a match rain begins and ends by chance (T555): `FWarTestWorld` and `-WarSky=fine`, which the scripts of pictures
+  pass, keep it fine, for rain changes Combat. `-WarSeed` brings the same weather again.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

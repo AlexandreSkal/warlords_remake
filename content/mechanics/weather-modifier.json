@@ -23,13 +23,25 @@
       "id": "rain-change-seconds",
       "type": "number",
       "default": 100,
-      "description": "While it is rainy, the rain is drawn by chance again after so many seconds of play. WBC2 rolls every 100 s."
+      "description": "The weather is drawn by chance after every so many seconds of play. WBC2 rolls every 100 s."
+    },
+    {
+      "id": "rain-begin-chance",
+      "type": "number",
+      "default": 25,
+      "description": "Percent of the draws in fine weather that let rain begin: every 400 s of fine weather on average. Our value, for the owner to tune (WBC2 with Random Weather: 18% worse)."
+    },
+    {
+      "id": "rain-end-chance",
+      "type": "number",
+      "default": 50,
+      "description": "Percent of the draws in the rain that end it: rain lasts 200 s on average. Our value, for the owner to tune (WBC2 with Random Weather: 32%)."
     },
     {
       "id": "storm-chance",
       "type": "number",
       "default": 40,
-      "description": "Percent of those draws that give a storm with lightning; the others give light rain. Our value, for the owner to tune."
+      "description": "While it rains, percent of the draws that give a storm with lightning; the others give light rain. Our value, for the owner to tune."
     },
     {
       "id": "hero-race",
@@ -137,5 +149,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Weather_Effects.txt. WBC2 (Battlecry II.exe, 0x512a20) applies the same table through race flags of each unit, adds +5 by night to unit AUXX, and keeps Combat at 1 or more. WBC2 starts every match by day and changes it only by spells (Sunshine, Darkstorm, Change Weather, Light/Darkness) and scenario events; its hour clock is off in the code (reverse-engineering/notes/gameplay.md). Unreal (T537): six minutes of day and six of night; rain, light or a storm, only when the player chooses it in the panel of the match (F10); light rain and storm count the same. Buildings and towers keep their Combat. Older prototype (T105): a cycle of day-minutes of day and night-minutes of night from tick 0; a unit's race row (balance race, plural accepted: humans reads Human) changes the Combat of both sides in every melee and missile blow. It had no rain. Buildings and towers keep their Combat."
+  "notes": "Source: WBC2 manual appendix, Weather_Effects.txt. WBC2 (Battlecry II.exe, 0x512a20) applies the same table through race flags of each unit, adds +5 by night to unit AUXX, and keeps Combat at 1 or more. WBC2 starts every match by day and changes it only by spells (Sunshine, Darkstorm, Change Weather, Light/Darkness) and scenario events; its hour clock is off in the code (reverse-engineering/notes/gameplay.md). Unreal (T537): six minutes of day and six of night; rain, light or a storm, comes and goes by chance (T555), or as the player chooses in the panel of the match (F10); light rain and storm count the same. Buildings and towers keep their Combat. Older prototype (T105): a cycle of day-minutes of day and night-minutes of night from tick 0; a unit's race row (balance race, plural accepted: humans reads Human) changes the Combat of both sides in every melee and missile blow. It had no rain. Buildings and towers keep their Combat."
 }

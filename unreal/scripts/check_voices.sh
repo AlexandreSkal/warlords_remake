@@ -42,7 +42,7 @@ trap 'kill "$recorder" "$moving" 2>/dev/null || true; pactl unload-module "$modu
 # game has no focus, and an unfocused game is silent unless told otherwise.
 HUD_OUT="$out" HUD_VOICE=1 SDL_AUDIO_DRIVER=pulseaudio SDL_AUDIODRIVER=pulseaudio \
   timeout "${VOICE_TIMEOUT:-300}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$here/../WarlordsSpike/WarlordsSpike.uproject" \
-  "/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" -game -vulkan -RenderOffscreen -unattended -nosplash \
+  "/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none" -game -vulkan -RenderOffscreen -unattended -WarSky=fine -nosplash \
   -ResX=1280 -ResY=720 -ForceRes "-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0" -LogCmds="LogWar Verbose" \
   -ExecCmds="t.MaxFPS 30, ${volume}py $here/ue/check_hud.py" > "$log" 2>&1 || true
 kill "$recorder" 2>/dev/null || true

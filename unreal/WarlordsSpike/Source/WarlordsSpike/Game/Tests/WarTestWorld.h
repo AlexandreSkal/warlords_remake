@@ -9,6 +9,7 @@
 #include "Game/WarSide.h"
 #include "Game/WarStandIn.h"
 #include "Game/WarUnit.h"
+#include "Game/Weather/WarWeather.h"
 #include "GameFramework/WorldSettings.h"
 #include "Misc/AutomationTest.h"
 #include "NavigationSystem.h"
@@ -35,6 +36,7 @@ struct FWarTestWorld
 		int32 Seed = 7; // -TestSeed=8 plays the matches of the tests with other dice
 		FParse::Value(FCommandLine::Get(), TEXT("TestSeed="), Seed);
 		Match->Dice.Initialize(Seed);
+		World->GetSubsystem<UWarWeather>()->SetSky(EWarSky::Fine); // rain by chance would change the fights
 		Match->AddSide(1);
 		Match->AddSide(2);
 		Match->Begin();
