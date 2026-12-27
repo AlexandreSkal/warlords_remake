@@ -1091,7 +1091,7 @@ void AWarScreen::SetBuildPercent(int32 Percent)
 		return;
 	}
 	GetWorld()->GetSubsystem<UWarBuildings>()->Resize(Percent);
-	Keep(TEXT("BuildPercent"), War::BuildPercent());
+	Keep(TEXT("BuildCell"), FMath::RoundToInt32(War::BuildCell()));
 	if (InHand.bThere)
 	{
 		InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
