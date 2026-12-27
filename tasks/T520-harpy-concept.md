@@ -1,7 +1,7 @@
 ---
 id: T520
 title: Final concept of the Harpy from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T520-harpy-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve VA02 of the Harpy in the Hub, or ask for a new version.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ refine it into `concept/character`, strict front in full detail, with its in-gam
       `in-game.png`, linked with `--from concept/option-a@v001`.
 - [x] All 20 parts of `wbc2-details.md` are there, over the front and the sheet of VA01 (underside of the wings: a guess, not drawn); no detail of VA01 is lost.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character` (2026-12-27); step `concept` marked.
 
 ## Implementer report
 

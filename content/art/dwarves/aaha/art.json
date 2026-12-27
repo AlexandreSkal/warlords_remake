@@ -309,6 +309,214 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:08:06.366Z",
+          "author": "claude",
+          "note": "No gear: the wings are a piece of their own. with-wings: only to see size and place together",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1107506,
+              "sha256": "5982e7fa69d57be40482c3cd02f0708e6db5a7ee7346ac897dacab9e91a59ce7"
+            },
+            {
+              "name": "with-wings.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1687340,
+              "sha256": "70d03778c2761a59a07eb4b65124eef1103d16a22910800b97a6e91cf3361adf"
+            }
+          ],
+          "tool": {
+            "provider": "Drawing of VA02, Tripo multiview for side and back, composed with Pillow",
+            "prompt": "art/concepts/dwarves/aaha/views/README.md",
+            "references": [
+              "concept/character v001",
+              "concept/option-a v001 sheet"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Face, garment, claws and legs are the drawing of VA02. From the T-pose the backs of the hands face the front, not palms down; the feet hang as in VA02."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em T-pose, sem asas"
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:08:06.463Z",
+          "author": "claude",
+          "note": "The right wing; the left is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2422316,
+              "sha256": "208e62bedc6d740645ca45b6ef4a1c1e585e85039070e2000310890dd066f7b7"
+            }
+          ],
+          "tool": {
+            "provider": "Feathers of VA02, composed with Pillow",
+            "prompt": "art/concepts/dwarves/aaha/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, two bands, saw-toothed rear edge and span of VA02, now with its root closed"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Asa"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:08:06.514Z",
+          "author": "claude",
+          "note": "Left is her own left; right is left mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1107506,
+              "sha256": "5982e7fa69d57be40482c3cd02f0708e6db5a7ee7346ac897dacab9e91a59ce7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 614289,
+              "sha256": "0a5b2cca4111022e5c40733031da211fd7dc26bf9669c41e6377127c34ed0b20"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 990450,
+              "sha256": "53b48e4afdff56f65e82e9a9e44aaa5ad5fd9bab4f1405a255e6eb1ab5e4f748"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 626677,
+              "sha256": "df438fa7c634d918a1e2c028bf3e1e5e49d6d6ba67788771f99e43c8d79e36de"
+            }
+          ],
+          "tool": {
+            "provider": "Drawing of VA02, Tripo multiview for side and back, composed with Pillow",
+            "prompt": "art/concepts/dwarves/aaha/views/README.md",
+            "references": [
+              "concept/character v001",
+              "concept/option-a v001 sheet"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The sides match (check_views.py). Side and back are softer than the front; the hand seen from its tip is a rough fist; the shank is thicker from the side than from the front; in the side view one toe of the three is hidden. Face, garment, claws and legs are the drawing of VA02. From the T-pose the backs of the hands face the front, not palms down; the feet hang as in VA02."
+          },
+          "sources": [
+            "concept/character@v001",
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo, quatro lados"
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:08:06.695Z",
+          "author": "claude",
+          "note": "Front: the face seen in VA02. Left: from the root. Right: from the tip",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2422316,
+              "sha256": "208e62bedc6d740645ca45b6ef4a1c1e585e85039070e2000310890dd066f7b7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 512038,
+              "sha256": "b8745b1ea1e05fdb8bcd6967be961538bc51613c4f8f4e452db7eb69ec8ff371"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2283406,
+              "sha256": "b370d648a3c8a953e179a4ea99e979975f2832cdd36ef7d4392df5f40e342d71"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 516480,
+              "sha256": "19b7e38ccff5145b104e611ddb449d58525c96e8af508a8736786f4e6223a658"
+            }
+          ],
+          "tool": {
+            "provider": "Feathers of VA02, composed with Pillow",
+            "prompt": "art/concepts/dwarves/aaha/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Both faces have one outline and match (check_views.py). Thickness, curve and both edges are ours"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Asa, quatro lados"
     }
   },
   "steps": {
