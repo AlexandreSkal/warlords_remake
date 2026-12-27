@@ -1233,6 +1233,9 @@ timed by itself.
   `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py`. Without them the weather is silent.
   To hear a match without a person, record it as `scripts/check_voices.sh` does. Unit voices are near -18 dB;
   keep the storm near -26 and thunder below the voices' peaks (`sound` in `content/effects/weather.json`).
+  They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
+  tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
+  (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
   view mode of the engine: in the panel of F10 they are the next piece, and music on or off.

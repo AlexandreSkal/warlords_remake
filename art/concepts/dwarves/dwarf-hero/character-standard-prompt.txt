@@ -1,0 +1,14 @@
+Use your image generation tool. Make exactly one image, portrait 2:3, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the list; if a part is missing or wrong, regenerate once. Do nothing else.
+
+SUBJECT: the STANDARD of the Dwarf Hero alone, nobody holds it, a master concept for a 3D game model, strict front.
+
+REFERENCES
+Image 1: the design the owner approved. Redraw EXACTLY this standard, sharper, with more real detail, but standing perfectly upright.
+Image 2: the exact emblem: an upright hammer-axe whose head has two flaring concave blades with sharp corners and a small tip in the middle on top, on a long thin shaft, below an arc of FIVE stars. Never a letter T.
+Image 3: the original of the old game, enlarged; its olive cloth is BLUE here.
+
+PARTS, only 1 to 8 of this list; nothing else of it is in the picture:
+@PARTS@
+
+MIND: the whole standard is 2.3 m long and the banner 1.0 m wide at the top: the banner with yoke is the upper 0.9 m, tied to the pole in one knot, one loose tail of 35 cm beside the pole, below it 1.3 m of straight bare pole and the narrow pointed iron shoe. The pole is thick, 4.5 cm. The yoke has short arms and small open gaps beside it. Cloth: worn blue wool #2F5FA8 in soft real folds, the pale grey emblem and the five stars sewn on.
+FRAME: the whole object upright, 92 % of the height, plain pure white background, no shadow, flat even light, orthographic look, no text.

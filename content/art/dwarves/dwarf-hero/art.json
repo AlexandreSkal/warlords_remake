@@ -228,8 +228,8 @@
       "title": "Voice"
     },
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -343,6 +343,81 @@
         }
       ],
       "title": "Moderna: Colar de Três Placas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:38:48.377Z",
+          "author": "claude",
+          "note": "Final concept from option A: strict front with empty hands, back, standard and war hammer each in full detail, and the battle with the final design.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2099546,
+              "sha256": "8e027299586977363236a781eac11096271d0a1597702508fed412dda6d0c8d0"
+            },
+            {
+              "name": "character-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2040925,
+              "sha256": "47cd65f66007ab39c7d2dbb24c2467d3eee76120e554319d343050ced95a724f"
+            },
+            {
+              "name": "standard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 908984,
+              "sha256": "57c29884d466dcdd038735aa7bbe41f12a15e1ff7f990d9446a61c20cccf89a6"
+            },
+            {
+              "name": "war-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 482100,
+              "sha256": "3134af3f991b8ce90c547313862cc1f74f6dcb926705a39cf640b34240f2915b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2588748,
+              "sha256": "2767bf92f4abfd55e5c957789f5888e463c61f6130756d948402faa08e112888"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/dwarf-hero/character-*-prompt.txt",
+            "references": [
+              "concept/option-a@v001",
+              "WBC2 ADHX",
+              "dwarf-lord character v002"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 28 parts of the list are in the detailed pictures. In the battle the short breeches are hidden by the skirt panel and his right forearm guard shows only one golden part. The head of the hammer is 0.43 m from face to spike; the list says 0.32 m."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T23:31:28.955Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }

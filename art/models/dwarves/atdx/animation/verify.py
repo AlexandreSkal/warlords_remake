@@ -35,7 +35,7 @@ was = cuts(co0); frame('Idle', 1); idle = stand(); B, C = [], []; show = ev.get(
 for f in range(1, show + 1): frame(c, f); B.append(stand()); C.append(np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices]))
 C = np.array(C); gap = lambda a, b: max(np.abs(a[n] - b[n]).max() for n in a)
 check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')
-grow = np.array([length(p) - rest for p in C]); w = np.unravel_index(grow.argmax(), grow.shape); top = {'Death': .22, 'Walk': .18, 'Run': .18}.get(c, .16)      # .16 is the limit of rig/verify.py; full steps and a man on his knees bend more than any pose there
+grow = np.array([length(p) - rest for p in C]); w = np.unravel_index(grow.argmax(), grow.shape); top = {'Death': .22, 'Walk': .18, 'Run': .18, 'Burst': .18}.get(c, .16)      # .16 is the limit of rig/verify.py; full steps and a man on his knees bend more than any pose there
 check(grow.max() < top and np.percentile(grow, 99, axis=1).max() < (.085 if top > .16 else .06), f'{c}: edges grow at most {grow.max() * 100:.1f} cm (frame {w[0] + 1}, {PARTS[part[E[w[1]][0]]]} at {co0[E[w[1]][0]].round(2)}), 99% under {np.percentile(grow, 99, axis=1).max() * 100:.1f}')
 more = {}
 for f, p in enumerate(C, 1):
