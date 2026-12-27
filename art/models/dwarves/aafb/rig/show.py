@@ -16,12 +16,13 @@ s.render.engine = 'BLENDER_EEVEE'; s.render.resolution_x = s.render.resolution_y
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.68, .7, .72, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .9
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 2.6; sun.rotation_euler = (math.radians(42), 0, math.radians(35))
 if kind != 'skeleton':
-    bpy.ops.mesh.primitive_plane_add(size=90); g = bpy.context.object; m = bpy.data.materials.new('ground'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    bpy.ops.mesh.primitive_plane_add(size=90, location=(0, 0, -.07 if kind in ('sheet', 'closeups') else 0)); g = bpy.context.object      # at rest the finger tips hang 6 cm under the belly
+    m = bpy.data.materials.new('ground'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value = (.20, .24, .16, 1) if kind == 'game' else (.42, .43, .44, 1); b.inputs['Roughness'].default_value = 1; g.data.materials.append(m)
 c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera = c; c.data.type = 'ORTHO'; done = 0; ground = bpy.data.objects.get('Plane')
 
 
-def shot(az, el, wide=2.8, at=(0, 0, .2)):
+def shot(az, el, wide=3.1, at=(0, 0, .2)):
     global done
     a, e = math.radians(az), math.radians(el); d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); c.data.ortho_scale = wide
     if ground: ground.hide_render = el < 10                                                    # its edges would show
@@ -37,7 +38,7 @@ elif kind == 'closeups':
 elif kind == 'poses':
     for name in [only] if only else poses.POSES:
         poses.make(rig, name); at = (0, 0, .2 + poses.POSES[name]['lift'])
-        for v in ((40, 38), (90, 6), (0, 6), (-140, 38)): shot(*v, 2.8, at)
+        for v in ((40, 38), (90, 6), (0, 6), (-140, 38)): shot(*v, 3.1, at)
 elif kind == 'game':
     for name in ('glide', 'up', 'down', 'spit'): poses.make(rig, name); shot(40, 38, 12, (0, 0, 1.6))
 else:
@@ -53,5 +54,5 @@ else:
         d = b.head_local - b.parent.head_local                                                 # from the joint before it; the last bones go on along their own +Y
         for at, d in [(b.parent.head_local, d)] + ([(b.head_local, (b.tail_local - b.head_local) * 2)] if not b.children and b.name[:4] in ('wing', 'ear_') else []):
             bpy.ops.mesh.primitive_cone_add(radius1=.012, radius2=.003, depth=d.length, location=at + d / 2, rotation=d.to_track_quat('Z', 'Y').to_euler()); bpy.context.object.data.materials.append(mats[1 + i % 8])
-    for v in ((40, 38), (90, 4), (0, 89)): shot(*v, 2.75)
+    for v in ((40, 38), (90, 4), (0, 89)): shot(*v, 3.05)
 print('PICTURES', done)

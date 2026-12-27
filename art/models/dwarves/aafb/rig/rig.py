@@ -8,12 +8,12 @@ import os, sys
 import bpy
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
-from firebat import ARM, BONES, EAR, FINGER, HINGE, PARTS
+from firebat import ARM, BONES, EAR, FINGER, HINGE, PARTS, first
 
 src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'aafb-joined.blend'))
-o = bpy.data.objects['Firebat']; me = o.data; co = np.array([v.co for v in me.vertices]); n = len(co); X, Y, Z = co.T
-part, below = (np.array([d.value for d in me.attributes[k].data]) for k in ('part', 'jaw'))
+o = bpy.data.objects['Firebat']; me = o.data; co = np.array([v.co for v in me.vertices]); n = len(co)
+part, below = (np.array([d.value for d in me.attributes[k].data]) for k in ('part', 'jaw')); co = first(co, part > 0); X, Y, Z = co.T      # weights are set on the first shape
 
 data = bpy.data.armatures.new('Armature'); rig = bpy.data.objects.new('Armature', data); bpy.context.scene.collection.objects.link(rig)
 bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')

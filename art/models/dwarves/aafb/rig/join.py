@@ -1,7 +1,7 @@
 """Join the light body and wings of the Firebat in one mesh with one texture set, and cut its mouth open (T527; from the Dragon, T506).
 
 blender -b --factory-startup --python-exit-code 1 -P join.py -- <light-set.glb of model/light> <out dir> [--draft]
-The pieces stay where the accepted light set has them. Metres, span 2.6 m, facing -Y, belly on the floor.
+The pieces stay where the accepted light set has them. Metres, span 2.88 m, facing -Y, belly on the floor.
 The inner edge of the wing skin, which ended beside the body, goes on into it (`reach`), so no light shows there in a beat.
 The right wing is baked and mirrored after that: both share their part of the picture, which leaves more pixels.
 The light body is closed all round. The firebat spits fire, so the skin is parted along the painted mouth, and a palate

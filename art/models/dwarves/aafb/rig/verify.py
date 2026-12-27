@@ -31,7 +31,7 @@ co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me
 for name, _, at, axes in BONES:
     m = rig.data.bones[name].matrix_local
     if max(abs(x) for r in (m.to_3x3() - axes) for x in r) > .001 or (m.translation - at).length > .001: check(False, f'{name}: place and axes as in firebat.py')
-check(abs(co[:, 2].min()) < .003 and abs(np.ptp(co[:, 0]) - SPAN) < .01, f'belly on the floor, span {np.ptp(co[:, 0]):.2f} m, {np.ptp(co[:, 1]):.2f} m long')
+check(abs(co[of('body'), 2].min()) < .003 and abs(np.ptp(co[:, 0]) - SPAN) < .01, f'belly on the floor, span {np.ptp(co[:, 0]):.2f} m, {np.ptp(co[:, 1]):.2f} m long')
 ws = [{g.group: g.weight for g in v.groups if g.weight > 0} for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w.values()) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 trunk = {n for n, *_ in BONES if not n.startswith('wing')}; core = {'pelvis', 'spine_01', 'neck_01'}
@@ -41,8 +41,8 @@ size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; pr
 check(size == {'aafb_color': limit['colorTexture'], 'aafb_normal': limit['otherTexture'], 'aafb_orm': limit['otherTexture']}, 'one texture set at the sizes of the standard: colour, normal, ORM')
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= -1e-4 and uv.max() <= 1.0001, 'one UV set inside the picture')
 
-E = np.array([e.vertices[:] for e in me.edges]); length = lambda p, e: np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1); rest = length(co, E); faces = [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] == 0]; outer = [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] and min(abs(co[v][0]) for v in f.vertices) > .27]
-roots = {k: of(w) & (abs(co[:, 0]) < .20) for k, w in (('left wing', 'wing_l'), ('right wing', 'wing_r'))}
+E = np.array([e.vertices[:] for e in me.edges]); length = lambda p, e: np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1); rest = length(co, E); faces = [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] == 0]; outer = [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] and min(abs(co[v][0]) for v in f.vertices) > .24]
+roots = {k: of(w) & (abs(co[:, 0]) < .165) for k, w in (('left wing', 'wing_l'), ('right wing', 'wing_r'))}
 touch = lambda p: len(BVHTree.FromPolygons([Vector(x) for x in p], faces).overlap(BVHTree.FromPolygons([Vector(x) for x in p], outer)))      # wing outside its root against the body
 WAYS = [Vector(d).normalized() for d in ((1, .13, .21), (-1, .17, .11), (.19, -1, .15), (.07, 1, .23), (.11, .09, 1))]
 def outside(p):
@@ -72,7 +72,7 @@ for k, mesh in LIGHT.items():
     x = bpy.data.objects[mesh]; q = np.array([TURN @ x.matrix_world @ v.co for v in x.data.vertices]); drop = -q[:, 2].min() if drop is None else drop; q[:, 2] += drop; mine = co[of(k)]
     worst = max(worst, np.abs(q.min(0) - mine.min(0)).max(), np.abs(q.max(0) - mine.max(0)).max())
     if k != 'body':                                                                            # only the skin beside the body was moved, by `reach` in join.py
-        far = mine[abs(mine[:, 0]) > .41]; moved = max(moved, max(np.linalg.norm(q - v, axis=1).min() for v in far))
+        far = mine[abs(mine[:, 0]) > .42]; moved = max(moved, max(np.linalg.norm(q - v, axis=1).min() for v in far))
 check(moved < .001, f'wings beyond the inner skin as in model/light ({moved * 1000:.2f} mm)')
 check(worst < .001, f'every part where model/light has it ({worst * 1000:.2f} mm)')
 print('RESULT', 'FAILED' if bad else 'passed'); sys.exit(bool(bad))
