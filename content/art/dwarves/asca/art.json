@@ -1508,8 +1508,8 @@
       "title": "Skeleton"
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1568,8 +1568,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1628,8 +1628,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1688,8 +1688,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1748,8 +1748,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1806,6 +1806,73 @@
           "code": "VA01"
         }
       ]
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:56:24.594Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189266,
+              "sha256": "a99a07ff5e4a9c0d798c333a2298859044e09294255a72a87226a1554085f440"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "f496eab8a654c021ac8408ea8c046d6fe2ede74ff7aff06c2641b53538d9eb03"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "d0bf667ca6adb3733c622e88ebe43437b217ae41dc83d23142d7b0265c16bdf4"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "ad0c25c3e9e3b4389a34d3cd4fec0e57f0579e2014c03fdf9c39d6da3916ae6b"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 208386,
+              "sha256": "b1e703d9871ea307cec106a551fe546e21023a4604616697609229b0fa083f1f"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 119782,
+              "sha256": "6612e06788b87040271cee6e91de52d2a4e5d10ddcc5387c348fe54a413d0455"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
@@ -1841,6 +1908,11 @@
     },
     "blender": {
       "done": "2026-12-27T11:46:41.264Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T11:56:21.694Z",
       "by": "owner",
       "concept": "v001"
     }
