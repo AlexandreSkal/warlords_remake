@@ -127,8 +127,8 @@
       "title": "Moderna: Lâminas de Ferro e Roxo"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -181,6 +181,11 @@
       "done": "2026-12-27T12:52:14.379Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T13:29:37.135Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
