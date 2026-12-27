@@ -1,0 +1,40 @@
+STYLE: Image 8 (lord.png): an approved dwarf of this race; it gives only realism, body, palette and the worn blue, never shapes or gear.
+PARTS:
+1. Anvil block on the very top - KEEP the place; ADAPT: a clean strong anvil silhouette, black iron.
+2. Standard - KEEP pole and cross bar; ADAPT: the bar bends slightly down at both ends like a yoke, dark oak and iron.
+3. Ends of the cross bar - ADAPT: long plain facetted spear points.
+4. Two banners - KEEP: two, blue, long, swallow-tailed, one on each side of the pole; ADAPT: wider and a little longer, a pale hammer below an arc of five dots, a narrow pale border.
+5. Iron cone - ADAPT: a facetted, four-sided spire.
+6. Throne back - KEEP the peak between two lower slanting points; ADAPT: one clean tapering form of dark stained oak, framed by a broad facetted black iron edge with large rivets.
+7. Large horns - KEEP: THREE on each side, out and up like a claw; ADAPT: broad curved iron blades that grow out of the iron frame, the middle one much longer, so that they read as the wings of the throne.
+8. Small thorns - ADAPT: three short facetted points on each slope, part of the iron frame.
+9. Cushion - KEEP the tall pointed purple panel; ADAPT: deep dark purple, quilted leather.
+10. Armrests - KEEP solid sloping sides; ADAPT: each ends in front in a plain, heavy, square iron block on which a hand can rest.
+11. Side discs - KEEP, blue, round, pale hammer; ADAPT: enamelled iron shield discs with an iron rim.
+12. Back disc - KEEP, blue, large, round, pale hammer below an arc of five dots; ADAPT: enamelled iron, stepped rim.
+13. Platform - KEEP; ADAPT: lower, chamfered corners, iron edge, a step in front.
+14. King's helmet - KEEP: round cap, brow band, two feathered wings spread wide out and up; ADAPT: steel with a short nose guard, the wings made of layered dark bronze feathers, larger.
+15. King's face - KEEP: hard, big drooping moustache, bare chin; ADAPT: older, grey-brown stubble, one scar.
+16. Shoulder mantle - KEEP: two huge domes past the arms, tan to dark brown; ADAPT: each made of three large overlapping plates of thick moulded leather with a dark iron hem.
+17. Neck straps - ADAPT: two broad steel-edged straps.
+18. Buttons - KEEP: two dark slate ovals; ADAPT: framed in bronze.
+19. Tunic - KEEP mustard yellow; ADAPT: a fitted gambeson, muted.
+20. Sash - KEEP: broad diagonal dark band from his right shoulder to his left hip; ADAPT: leather with small iron plates.
+21. Mail sleeves - KEEP: short, dark, steel ring; forearms bare.
+22. Skirt - KEEP: dark mail to the knees; ADAPT: with two long leather panels.
+23. Knee caps - KEEP: gold; ADAPT: facetted, aged bronze.
+24. Shins - ADAPT: moulded brown leather greaves.
+25. Feet - KEEP: steel plates with BARE TOES sticking out in front.
+26. War hammer - KEEP the big square block head with a gold crossed hammer and axe on a dark face; ADAPT: a third larger, facetted, deep bevels.
+27. Hammer shaft - ADAPT: a little longer, bronze collar and knob; in the sheet held in his right hand across the lap, the head over his left thigh.
+28. Two carrying poles - KEEP: long, dark red-brown; ADAPT: eight-sided, iron sleeves where they meet the platform.
+29. Pole ends - KEEP: iron ball with a long spike in front, plain ball behind; ADAPT: facetted ball, four-edged spike.
+30. Four bearers - KEEP: BARE CHESTS; ADAPT: a broad leather harness over the inner shoulder that carries the pole, chest still mostly bare.
+31. Their hair - KEEP: dark headband, one braid down the back; ADAPT: sides of the head shaved.
+32. Their beards - KEEP: long, narrow, brown; ADAPT: one thick braid.
+33. Their belts - KEEP: broad dark leather, square steel buckle.
+34. Their trousers - KEEP: loose, muted mustard yellow.
+35. Their boots - ADAPT: dark, iron toe caps.
+36. Arm rings - REPLACE by one steel bracer on the shield arm.
+37. Their shields - KEEP: round, dark red-brown, steel crossed hammer and axe, on the outer arm; ADAPT: domed, with a stepped iron rim.
+OPTION: THIS OPTION is "Modern": what this very throne would be if it were designed today for a realistic strategy game: same role, outline and identifying parts, but clean, strong, connected shapes and more contrast between dark iron, blue cloth and bare skin. No magic, no glow.

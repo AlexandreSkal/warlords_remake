@@ -5,5 +5,126 @@
   "unit": "atdx",
   "name": "Titan (Dwarf)",
   "unitId": "atdx",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:15:46.849Z",
+          "author": "claude",
+          "note": "The WBC2 original with real wood, iron, hide and skin; blue on the two banners and the three discs.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1835207,
+              "sha256": "9d9998af80b3a6a0a02d413bec2903a32bc4b7889cd1d44031d087ab30d0f9bc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2285088,
+              "sha256": "9be41a7f884b156c1ccc9cf3328aa7abcd84b4f97d8fd0f57dca5820e040bbe4"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/atdx/option-prompt.txt + option-a.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 37 parts are there. The large horns are thicker and stand lower than the thin claws of the original, and the spikes of the poles do not show in the view at eye level."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Trono de Chifres e Madeira Clara"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:15:46.939Z",
+          "author": "claude",
+          "note": "The same throne in dark oak and forged iron, black anvil as emblem, bearded king, ember anvil on the hammer.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2345168,
+              "sha256": "29939845c9a49651a6ee62f9390bf1543534e27e847d0da2a740dda221bfab0d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2411495,
+              "sha256": "8d34edcffc2e4cb6a31d2db603fcb323786aaf5fef005231a547cd9b866db341"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/atdx/option-prompt.txt + option-b.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying parts are there. In the battle the front left bearer has his shield on the inner arm, and the side view still shows the larger anvil on the top."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Carvalho, Ferro e Bigorna"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:15:47.027Z",
+          "author": "claude",
+          "note": "The same throne in one tapering iron frame, broad blades for the horns, wider banners, harness on the bearers.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2272904,
+              "sha256": "62485bb4e43ee9533a32b244a4c606b705db17c7a73257ba5d4187412c79d71e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2497928,
+              "sha256": "7c6a20fb069dc61e8dfc5c72cbb5edb23432d08d3319193c528f1113fddc1bcf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/atdx/option-prompt.txt + option-c.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying parts are there. The blades of the throne are missing in the side view, where they should be seen edge-on, and in the battle the king leans so low that his chest is hidden."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Lâminas de Ferro e Roxo"
+    }
+  }
 }

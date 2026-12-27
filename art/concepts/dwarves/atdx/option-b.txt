@@ -1,0 +1,40 @@
+STYLE: Image 8 (lord.png): an approved dwarf of this race. Take from images 7 and 8 the body, face, materials, palette and wear, never shapes or gear: dark rusty iron with worn edges, cracked brown leather, matted undyed wool, aged brass, one worn blue.
+PARTS:
+1. Anvil block on the very top - ADAPT: a real thick anvil of dark iron, wide top, same place.
+2. Standard - KEEP the pole and one cross bar; ADAPT: thicker, dark weathered oak, iron bands.
+3. Ends of the cross bar - ADAPT: same barbed spearheads, shorter and thicker, rusty iron.
+4. Two banners - KEEP: two, long, swallow-tailed, blue, one on each side of the pole; ADAPT: heavy worn wool, frayed hems, stains; the emblem is one flat black anvil, large, without dots.
+5. Iron cone - ADAPT: broader, stepped, riveted plates.
+6. Throne back - KEEP the peak between two lower side boards with slanting points; ADAPT: thick hand-hewn dark brown oak beams with wide iron straps and large rivets.
+7. Large horns - KEEP: THREE on each side, out and up like a claw, the middle one longest; ADAPT: half thicker, forged, facetted, rusty.
+8. Small thorns - ADAPT: TWO thick ones on each slope instead of three.
+9. Cushion - KEEP the tall pointed panel; ADAPT: worn, faded dark plum wool, almost brown at the edges.
+10. Armrests - KEEP solid sloping sides; ADAPT: oak with iron corners.
+11. Side discs - KEEP, blue, round; ADAPT: painted wood with an iron rim, scratched paint, black anvil.
+12. Back disc - KEEP, blue, large, round, in the middle of the rear; ADAPT: like a great round shield, iron rim and rivets, worn paint, one large black anvil.
+13. Platform - KEEP; ADAPT: oak beams with iron corners.
+14. King's helmet - KEEP: round cap, brow band, ear bosses, two feathered wings spread wide; ADAPT: dark iron with worn edges, aged brass band, real dark eagle feathers, few and broad.
+15. King's face - ADAPT: hard, tired, weathered, broken nose, scars; the same big drooping moustache, now above a full greying brown beard in two short braids with iron rings.
+16. Shoulder mantle - KEEP: two huge domes that reach past the arms; ADAPT: thick stiff cracked hide with a dark brown hem and a rim of matted wool at the neck.
+17. Neck straps - ADAPT: brown leather straps.
+18. Buttons - ADAPT: round aged brass studs.
+19. Tunic - ADAPT: padded, dull ochre wool, stained.
+20. Sash - KEEP: broad diagonal band from his right shoulder to his left hip; ADAPT: dark cracked leather.
+21. Mail sleeves - KEEP: short, dark rusty mail with an iron ring; forearms bare.
+22. Skirt - KEEP: heavy dark mail to the knees, ragged hem.
+23. Knee caps - ADAPT: round, aged brass.
+24. Shins - ADAPT: undyed wool wraps with leather straps.
+25. Feet - KEEP: iron plates with BARE TOES sticking out in front.
+26. War hammer - KEEP the big square block head; ADAPT: a fifth larger, dark forged iron, on its face an anvil cut into the iron that glows faintly in ember orange #FF7A1A; this is the only glow.
+27. Hammer shaft - KEEP: short, dark leather grip, brass collar and knob; in the sheet held in his right hand across the lap, the head over his left thigh.
+28. Two carrying poles - ADAPT: a third thicker, dark oak, iron bands.
+29. Pole ends - KEEP: in front an iron ball with a spike, behind a plain iron ball; ADAPT: the spike is thicker and a third shorter.
+30. Four bearers - KEEP: BARE CHESTS; ADAPT: the natural, broad, heavy body of our dwarves, dirt and scars; each has a folded sheepskin under the pole on his shoulder.
+31. Their hair - KEEP: dark headband, one braid down the back; ADAPT: leather band, thicker braid.
+32. Their beards - KEEP: long, brown; ADAPT: full and natural, with one iron ring.
+33. Their belts - KEEP: broad dark leather, square iron buckle.
+34. Their trousers - ADAPT: loose, dull ochre-brown wool, muddy.
+35. Their boots - KEEP: heavy, dark worn leather.
+36. Arm rings - ADAPT: two rusty iron rings.
+37. Their shields - KEEP: round, on the outer arm, low; ADAPT: thick dark red-brown planks, iron rim, black iron anvil in the middle.
+OPTION: THIS OPTION is "Our style": the same throne and king as the poor, war-hardened mountain dwarves of our game would build them: heavy, quarried, forged, used for years, few big clear shapes that read from the game camera. Nothing shiny, nothing clean.

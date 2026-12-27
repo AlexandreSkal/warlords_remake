@@ -22,7 +22,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Dwarf standard | infantry, crossbow, smith, runelord, lord | yes, the Dwarf Infantry body |
 | Dwarf bare | runner | same rig, own body mesh |
 | Dwarf heavy | berserker | same skeleton, wider mesh with armour skinned on |
-| Titan | titan-dwarf | own body and rig |
+| Titan | titan-dwarf | a group: throne and poles as a machine, king and four bearers on the shared skeleton (to be decided in the 3D steps) |
 | Creature | griffon | own quadruped + wings rig |
 | Machine | ballista, battering-ram, catapult | no T-pose; parts and wheels as separate objects |
 
@@ -37,7 +37,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Dwarf Lord | long two-handed poleaxe, tall plumed helm, big pauldrons | gilded iron, stepped crown helm, cape piece in team colour |
 | Dwarf Runner | bare arms, no armour, belt tool | stout messenger, wrapped fists, rolled sleeves, climbing rope |
 | Dwarven Smith | apron, hammer, cap | leather apron with brass tools, sledgehammer, goggles on the brow |
-| Titan (Dwarf) | winged helm, warhammer emblem, giant king | living stone king, molten seams, anvil-headed hammer |
+| Titan (Dwarf) | dwarf king in a winged helmet with a square hammer, on a horned wooden throne under two banners, on two spiked poles carried by four bare-chested dwarves | three options wait for the owner (T512) |
 | Griffon | eagle head with orange hook, mane in the team colour, cream wings with one dark line and a barred edge, lion body and paws, four coloured ankle bands | option A; final concept approved (T495), views wait for the owner (T499) |
 | Ballista | four-wheeled wooden bolt thrower | iron-bound low carriage, stepped side plates |
 | Battering Ram | horned beast head, bark log in two rope slings, ridge pole on three A frames, round half-and-half shields, row of spikes, six solid wheels; no roof, no crew | the original with real materials (option A, owner, T320): warm red-brown wood, blue-grey iron, goat-like head of worn copper-bronze, blue on the log band, the front half of the shields and the spike bands |
