@@ -96,7 +96,9 @@ class Canvas:
         al[:] = np.maximum(al, inside)
 
 
-def wing():
+def wing(coverts=None):
+    """One wing; `coverts` lays the small feathers another way for the other face (T526)."""
+    global rng
     cv = Canvas()
     at = lambda u, v: curve(LEAD, u) * (1 - v) + curve(REAR, u) * v
 
@@ -122,6 +124,7 @@ def wing():
         end = end + rng.uniform(-3, 3, 2) + (np.array([-5, 4]) if f >= .45 else 0)
         start = at(.74 - .16 * f, .42 - .34 * f)
         cv.feather(start, end, 29 - 6 * f, pick(PRIMARY), rng.uniform(.88, 1.1), bend=-.07, blunt=.60)
+    if coverts: rng = np.random.default_rng(coverts)
     # 3. The coverts, row over row up to the leading edge, smaller and smaller, more and more along the wing.
     #        starts at, reaches, towards the tip, how many, width, which
     rows = [(.30, .34, .05, 30, 34, BIG), (.22, .29, .055, 32, 31, BIG), (.15, .25, .06, 34, 28, BIG), (.09, .20, .065, 38, 24, BIG),
@@ -266,33 +269,34 @@ def body(path):
     return col, a
 
 
-wc, wa = wing()
-size = (round(W * K), round(H * K))
-wc = np.maximum(wc, 0); full_c = np.where((wa > 0)[..., None], wc, 0); full_a = wa
-flip_c, flip_a = full_c[:, ::-1], full_a[:, ::-1]
-rgb = full_c + flip_c * (1 - full_a[..., None]); alpha = np.maximum(full_a, flip_a)
+if __name__ == "__main__":                                # the views import the pieces (views/compose_front.py)
+    wc, wa = wing()
+    size = (round(W * K), round(H * K))
+    wc = np.maximum(wc, 0); full_c = np.where((wa > 0)[..., None], wc, 0); full_a = wa
+    flip_c, flip_a = full_c[:, ::-1], full_a[:, ::-1]
+    rgb = full_c + flip_c * (1 - full_a[..., None]); alpha = np.maximum(full_a, flip_a)
 
-bc, ba = body(sys.argv[1])
-pre = np.dstack([bc * ba[..., None], ba * 255])
-A = (1 / K, 0, -DX, 0, 1 / K, -DY)
-ch = [np.asarray(Image.fromarray(pre[..., i].astype("float32")).transform(size, Image.AFFINE, A, Image.BICUBIC)) for i in range(4)]
-al = np.clip(ch[3] / 255, 0, 1)
-near = blur(al, 7 * K)                                   # the body shades the wing close to it
-rgb = rgb * (1 - .45 * near[..., None])
-rgb = np.dstack(ch[:3]) + rgb * (1 - al[..., None])       # premultiplied by alpha
-alpha = al + alpha * (1 - al)
+    bc, ba = body(sys.argv[1])
+    pre = np.dstack([bc * ba[..., None], ba * 255])
+    A = (1 / K, 0, -DX, 0, 1 / K, -DY)
+    ch = [np.asarray(Image.fromarray(pre[..., i].astype("float32")).transform(size, Image.AFFINE, A, Image.BICUBIC)) for i in range(4)]
+    al = np.clip(ch[3] / 255, 0, 1)
+    near = blur(al, 7 * K)                                   # the body shades the wing close to it
+    rgb = rgb * (1 - .45 * near[..., None])
+    rgb = np.dstack(ch[:3]) + rgb * (1 - al[..., None])       # premultiplied by alpha
+    alpha = al + alpha * (1 - al)
 
-rows, cols = np.where(alpha.max(1) > .1)[0], np.where(alpha.max(0) > .1)[0]
-box = (cols[0], rows[0], cols[-1] + 1, rows[-1] + 1)
-print("span / height: %.2f" % ((box[2] - box[0]) / (box[3] - box[1])))
-k = 2048 * .90 / (box[2] - box[0])
-new = (round((box[2] - box[0]) * k), round((box[3] - box[1]) * k))
-parts = [Image.fromarray(np.ascontiguousarray(x).astype("float32")).crop(box).resize(new, Image.LANCZOS) for x in (*np.moveaxis(rgb, 2, 0), alpha)]
-x, y = (2048 - new[0]) // 2, (2048 - new[1]) // 2
-out, out_a = np.zeros((2048, 2048, 3)), np.zeros((2048, 2048))
-out_a[y:y + new[1], x:x + new[0]] = np.clip(np.asarray(parts[3]), 0, 1)
-out[y:y + new[1], x:x + new[0]] = np.dstack([np.asarray(p) for p in parts[:3]])
-Image.fromarray((out + 255 * (1 - out_a[..., None])).clip(0, 255).astype("uint8")).save(sys.argv[2])
-if len(sys.argv) > 3:
-    straight = out / np.maximum(out_a, .01)[..., None]
-    Image.fromarray(np.dstack([straight.clip(0, 255), out_a * 255]).astype("uint8"), "RGBA").save(sys.argv[3])
+    rows, cols = np.where(alpha.max(1) > .1)[0], np.where(alpha.max(0) > .1)[0]
+    box = (cols[0], rows[0], cols[-1] + 1, rows[-1] + 1)
+    print("span / height: %.2f" % ((box[2] - box[0]) / (box[3] - box[1])))
+    k = 2048 * .90 / (box[2] - box[0])
+    new = (round((box[2] - box[0]) * k), round((box[3] - box[1]) * k))
+    parts = [Image.fromarray(np.ascontiguousarray(x).astype("float32")).crop(box).resize(new, Image.LANCZOS) for x in (*np.moveaxis(rgb, 2, 0), alpha)]
+    x, y = (2048 - new[0]) // 2, (2048 - new[1]) // 2
+    out, out_a = np.zeros((2048, 2048, 3)), np.zeros((2048, 2048))
+    out_a[y:y + new[1], x:x + new[0]] = np.clip(np.asarray(parts[3]), 0, 1)
+    out[y:y + new[1], x:x + new[0]] = np.dstack([np.asarray(p) for p in parts[:3]])
+    Image.fromarray((out + 255 * (1 - out_a[..., None])).clip(0, 255).astype("uint8")).save(sys.argv[2])
+    if len(sys.argv) > 3:
+        straight = out / np.maximum(out_a, .01)[..., None]
+        Image.fromarray(np.dstack([straight.clip(0, 255), out_a * 255]).astype("uint8"), "RGBA").save(sys.argv[3])
