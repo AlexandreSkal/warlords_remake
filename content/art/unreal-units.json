@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-26T20:23:03Z",
+  "audited": "2026-12-27T12:01:15Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -53,6 +53,33 @@
         {
           "clip": "Run",
           "speed": 285
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Catapult/BP_CatapultUnit",
+      "name": "BP_CatapultUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 16,
+      "topBone": "root",
+      "triangles": 5956,
+      "vertices": 8748,
+      "farVertices": 587,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 286,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 147
+        },
+        {
+          "clip": "Run",
+          "speed": 293
         }
       ],
       "movingClips": []
