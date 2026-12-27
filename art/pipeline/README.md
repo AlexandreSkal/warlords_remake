@@ -95,9 +95,9 @@ Size and camera come from plain blocks before any picture is generated
 `construction.py` for the four sides, the stages and a draft film.
 Every option gets a name, given with `--title`.
 
-The art stays in metres of 2 m a cell, but the match draws buildings and mines 0.625 times as large
-(`cell-cm` in `content/mechanics/building-scale.json`, T420). So a dwarf of 1.40 m stands beside them as
-if he were 2.24 m in the art: make doors, steps and the dwarves of a new scale guide for that size.
+The art stays in metres of 2 m a cell, but the match draws buildings and mines half as large
+(`cell-cm` in `content/mechanics/building-scale.json`, T530; 0.625 before). So a dwarf of 1.40 m stands beside them as
+if he were 2.80 m in the art: make doors, steps and the dwarves of a new scale guide for that size.
 
 The Hub starts and follows them like a unit (T229): the page of a building, or
 Flow, has the button for the three concepts. Each stage of the Flow follows the
@@ -514,6 +514,22 @@ scripts left with the old Dwarf Infantry (T180).
 - Crowds: do not rely on Nanite skinned meshes (experimental). Large
   armies use vertex-animation textures (AnimToTexture) or Mass with ISM at
   distance; skeletal meshes only near the camera.
+
+### The picture on the cards (T533)
+
+The cards, the queue, the groups and the selection of the match show a picture of each unit and building, made from its 3D
+model (owner, 2026-12-27): whole, in a pose and from a side close to the WBC2 picture. Without one they show the initials.
+
+The usual way is the Hub (T534): **Picture** in the Flow of the unit, or `node hub/server/picture-cli.js <race> <unit>`; the owner's
+approval puts it in the game. By hand, for many at once:
+
+1. Add the unit to `content/ui/pictures/pictures.json` by its id in `content/balance/`: `art` (folder), `clip` and `at` (the
+   pose; none for a building, which uses `model/light`), `turn` and `up` (where the eye stands).
+2. `blender -b --factory-startup -P art/pipeline/tools/unit_picture.py -- --try <dir> <id>` draws eight turns: compare them
+   with `reverse-engineering/extracted/icons/` and write the best one down.
+3. The same without `--try <dir>` makes `content/ui/pictures/<id>.png`. The game shows it from the next match on, without a build.
+
+The file is transparent: the black behind it and the golden border belong to the game. Make it again when the model changes.
 
 ## 6. Checklist before submitting to Tripo
 

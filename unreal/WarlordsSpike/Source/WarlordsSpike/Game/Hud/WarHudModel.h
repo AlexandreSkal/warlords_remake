@@ -18,7 +18,7 @@ struct FWarButton
 	FString Name;
 	FKey Key;
 	bool bCtrl = false;
-	/** Picture of content/ui/art; none for cards, which show the initials. */
+	/** Picture of content/ui/art; none for cards, which show FWarScreenArt::Face or the initials. */
 	FName Icon;
 	FString Text;
 	FString Requires;

@@ -11,6 +11,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "HAL/FileManager.h"
+#include "ImageCore.h"
 #include "ImageUtils.h"
 #include "Misc/App.h"
 #include "Misc/FileHelper.h"
@@ -18,6 +19,7 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Styling/CoreStyle.h"
+#include "TextureResource.h"
 
 namespace
 {
@@ -25,6 +27,37 @@ namespace
 	constexpr float MapBright = 1.6f;    // the ground alone, without light, is dark
 
 	FLinearColor Hex(const TCHAR* Code) { return FLinearColor(FColor::FromHex(Code)); }
+
+	/** A picture with its smaller versions, so that it does not break up in a small place; null when it cannot be read. */
+	UTexture2D* ReadShrinking(const FString& File)
+	{
+		FImage Image;
+		if (!FImageUtils::LoadImage(*File, Image))
+		{
+			return nullptr;
+		}
+		Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+		UTexture2D* Made = UTexture2D::CreateTransient(Image.SizeX, Image.SizeY, PF_B8G8R8A8, NAME_None, Image.RawData);
+		if (!Made)
+		{
+			return nullptr;
+		}
+		for (int32 Wide = Image.SizeX / 2, High = Image.SizeY / 2; Wide >= 8 && High >= 8; Wide /= 2, High /= 2)
+		{
+			FImage Small;
+			FImageCore::ResizeImageAllocDest(Image, Small, Wide, High);
+			FTexture2DMipMap* Mip = new FTexture2DMipMap(Wide, High, 1);
+			Mip->BulkData.Lock(LOCK_READ_WRITE);
+			FMemory::Memcpy(Mip->BulkData.Realloc(Small.RawData.Num()), Small.RawData.GetData(), Small.RawData.Num());
+			Mip->BulkData.Unlock();
+			Made->GetPlatformData()->Mips.Add(Mip);
+		}
+		Made->SRGB = true;
+		Made->Filter = TF_Trilinear;
+		Made->NeverStream = true;
+		Made->UpdateResource();
+		return Made;
+	}
 }
 
 const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f2c86e"));
@@ -68,6 +101,20 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 			Pictures.Add(Texture);
 			const FName Name(*FPaths::GetBaseFilename(File));
 			Made->Add(Name, Texture, Margins.FindRef(Name));
+		}
+	}
+	const FString FacesFolder = Folder / TEXT("pictures");
+	Files.Reset();
+	IFileManager::Get().FindFiles(Files, *(FacesFolder / TEXT("*.png")), true, false);
+	for (const FString& File : Files)
+	{
+		if (UTexture2D* Texture = ReadShrinking(FacesFolder / File))
+		{
+			Pictures.Add(Texture);
+			TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
+			Brush->SetResourceObject(Texture);
+			Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
+			Made->Faces.Add(FName(*FPaths::GetBaseFilename(File)), Brush);
 		}
 	}
 	Made->Regions = ReadLayout(Folder / TEXT("layout.json"));
@@ -124,6 +171,12 @@ const FSlateBrush* FWarScreenArt::Picture(FName Name) const
 	}
 	UE_LOG(LogWar, Error, TEXT("content/ui/art has no picture %s"), *Name.ToString());
 	return FCoreStyle::Get().GetBrush(TEXT("NoBrush"));
+}
+
+const FSlateBrush* FWarScreenArt::Face(FName Type) const
+{
+	const TSharedPtr<FSlateBrush>* Found = Faces.Find(Type);
+	return Found ? Found->Get() : nullptr;
 }
 
 FSlateFontInfo FWarScreenArt::Font(float Pixels, bool bBold)

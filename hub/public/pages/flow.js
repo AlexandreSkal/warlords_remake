@@ -7,7 +7,7 @@ import { artUrl, firstRun, lightPicture } from '../art-data.js';
 import { artName, entriesOf, kinds, racesOf } from '../art-compare.js';
 import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
-import { isOpen, loadRuns, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
+import { isOpen, loadRuns, pictureButton, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
 const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', finish: 'Approve it in the game', end: 'Finished' };
 
@@ -27,11 +27,13 @@ function unitCard(unit, run, vfxRun, paired, done) {
     el('div', {}, el('h3', {}, link(title, artUrl(unit.race, unit.unit))),
       el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
       open ? stateBadge(run) : el('p', {}, el('strong', {}, (nextFlow(unit).level > 1 ? 'Level ' + nextFlow(unit).level + ': ' : '') + (decisions[nextFlow(unit).action.type] ?? nextFlow(unit).action.label)))),
-    stageTrack(unit.stages, unit.voice, unit.vfx),
+    stageTrack(unit.stages, unit),
     unit.levels ? el('ul', { class: 'flow-wide flow-card-levels', 'aria-label': 'Levels' }, unit.levels.slice(1).map(entry =>
       el('li', {}, link('Level ' + entry.level, artUrl(unit.race, unit.unit, entry.level)), ' ', el('span', { class: 'muted' }, levelState(entry))))) : null,
     unit.voice?.state === 'todo' ? el('div', { class: 'flow-wide' }, voiceButton(unit, done))
       : unit.voice?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Listen to the voice', artUrl(unit.race, unit.unit) + '#voice')) : null,
+    unit.picture?.state === 'todo' && !unit.picture.wait ? el('div', { class: 'flow-wide' }, pictureButton('Make the picture', unit, null, done))
+      : unit.picture?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Approve the picture', artUrl(unit.race, unit.unit) + '#picture')) : null,
     open ? line(run) : null,
     vfxRun && isOpen(vfxRun) ? [el('p', { class: 'flow-wide' }, el('strong', {}, 'VFX '), stateBadge(vfxRun)), line(vfxRun)]
       : vfxWaits(unit) ? el('p', { class: 'flow-wide' }, link(unit.vfx.action.type === 'approve' ? 'Approve the concept of the effect' : 'Approve the effect', artUrl(unit.race, unit.unit) + '#vfx')) : null);

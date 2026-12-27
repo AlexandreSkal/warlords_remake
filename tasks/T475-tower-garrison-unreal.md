@@ -75,7 +75,7 @@ that of the highest Combat. Unload is O as in WBC2, not X. See
 - Panel of an own tower: Combat, Speed, Damage with its type and Range, each with what the
   garrison adds, and who is inside. An enemy does not see it.
 - Damage of the tower was already that of WBC2 (30, piercing). Its range was too
-  long: 13 cells from its middle, now 12 as in WBC2, 22.1 m from its wall
+  long: 13 cells from its middle, now 12 as in WBC2, 22.5 m from its wall
   against 22 m of the Crossbow. The Mortar follows the same rule.
 - The computer does not put units into towers; it does count the longer range of
   a tower that holds some.

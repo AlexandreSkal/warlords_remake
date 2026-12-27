@@ -788,6 +788,25 @@ bool FWarScreenStartTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenFacesTest, "Hud.Screen.Faces")
+bool FWarScreenFacesTest::RunTest(const FString&)
+{
+	TArray<TObjectPtr<UTexture2D>> Kept;
+	const TSharedRef<FWarScreenArt> Art = FWarScreenArt::Load(Kept);
+	for (const TCHAR* Type : {TEXT("ballista"), TEXT("dragon"), TEXT("dwarf-lord"), TEXT("citadel"), TEXT("trading-post")})
+	{
+		const FSlateBrush* Face = Art->Face(Type);
+		const UTexture2D* Texture = Face ? Cast<UTexture2D>(Face->GetResourceObject()) : nullptr;
+		TestNotNull(FString::Printf(TEXT("%s has a picture"), Type), Texture);
+		TestTrue(TEXT("with smaller versions, for the small places"), Texture && Texture->GetNumMips() > 3);
+		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
+	}
+	TestNull(TEXT("a research has none"), Art->Face(TEXT("mithril")));
+	TestNull(TEXT("nor has nothing"), Art->Face(NAME_None));
+	TestTrue(TEXT("a picture of the screen is no face"), Art->Face(TEXT("panel")) == nullptr && Art->Picture(TEXT("panel")) != nullptr);
+	return true;
+}
+
 WAR_TEST(FWarScreenTryTest, "Hud.Screen.Try")
 bool FWarScreenTryTest::RunTest(const FString&)
 {
