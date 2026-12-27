@@ -72,5 +72,5 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
 - `FIRE`: from there on the grate glows.
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
 
-Not in Unreal yet. That step has to write `site_move.py` for a crane that follows a table (the other buildings compute
-theirs from equal turns) with its `verify_site_move.py`, and connect `mortar_glow`.
+In Unreal since T489: `site_move.py` is the movement as shader code, `python3 verify_site_move.py <work>/mortar-going-up.npz`
+checks it, `unreal/scripts/blender/export_mortar.py` writes the files. See `unreal/NOTES.md`.
