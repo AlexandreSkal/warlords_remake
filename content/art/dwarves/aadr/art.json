@@ -535,6 +535,199 @@
         }
       ],
       "title": "Wing, sides"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:42:38.710Z",
+          "author": "claude",
+          "note": "High detail, 721,692 triangles, modelled in Blender on the approved drawings, not a Tripo model (its file server answers 403)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1637928,
+              "sha256": "e597a9f5e0e2ce9949e4785e94ed45fc3b2dc3a925f00fbb4dad420ffce51455"
+            },
+            {
+              "name": "drawings-and-model.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2778103,
+              "sha256": "ce11d187f6c96cc328f65cdcc846dd8454de782b8c44f46af04aebc8ef68cc61"
+            },
+            {
+              "name": "body-drawn-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42658552,
+              "sha256": "1741b0d5750ca7429812d5457139fe67137d62256f211ee0e2ecbd2840123c4a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/light/make_body.py, voxel .0010; pictures 4096 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline of the left view, width of the top view, legs and horns of front and back. From straight ahead the eyes look darker than drawn"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, high detail"
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:42:38.905Z",
+          "author": "claude",
+          "note": "High detail right wing, 927,472 triangles, modelled in Blender on the approved drawings; the left one is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1756705,
+              "sha256": "4b629d5cc4e53731b939bdcd8c4b24b541897c9afb4146f9dda54780853377d3"
+            },
+            {
+              "name": "wing-drawn-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54919604,
+              "sha256": "46c17501e52d11cce7ad31c4e82de7eaecdd483e7a50c6423044ed58dfe03120"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/light/make_wing.py, voxel .0014; pictures 4096 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline of the drawing from above, bones and heights of the accepted edges. The underside follows the accepted guess"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing, high detail"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:42:39.053Z",
+          "author": "claude",
+          "note": "Light Dragon, 5,960 triangles: body 3,760, two wings of 1,100; pieces still apart, each in its place, 5.6 m span",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2527012,
+              "sha256": "0e5644aab83613a7f6457bd4c280d2a909acf7887e5199f976dea6357ce71bda"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4083690,
+              "sha256": "79bb14a100517a5eda3d102d1dcd6d10db7289c6ed884a4c6347ba210651e740"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 47456,
+              "sha256": "d7b97ad0a1d2e48e2ba7a3f33b969bb6235e59eb8429a85c650247c9aeb49b73"
+            },
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1607767,
+              "sha256": "ab01549128fcc7e15a57e51e4bc3d73909207c082817b9a0cd93756510f16a6a"
+            },
+            {
+              "name": "wing-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1757684,
+              "sha256": "530b17ffd397345f6524a385ac74e9d2c8349fcec93f36c38f18822aacb15b8e"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27381344,
+              "sha256": "ad086dbb2fb3b9f787a97154b865c6bd4dd485297e3b18278c5ace78f818e0ac"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16791872,
+              "sha256": "b9315520b7f2569bf81f7bfb8625800e17f06aa4fbd3b1feeb2a021016419141"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16225668,
+              "sha256": "7f70be082de47d392e3a80a95b8c8b0d1762d256f6e022733d907a8554685ee9"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10536880,
+              "sha256": "8c1580f56d9c260cc1de59dbc076bfa2e43a05a6a0ade7a8ac38ea291ebc763a"
+            },
+            {
+              "name": "wing-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10037342,
+              "sha256": "88c1ea1c063201b27de63923482dbd23a2515660c6ac050f4214bd5b42f71835"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/light/make_light.py and make_set.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same as the high model at game size. Horns and claws slightly angular up close"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Light model"
     }
   },
   "steps": {
