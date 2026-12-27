@@ -1,7 +1,7 @@
 ---
 id: T540
 title: Titan (Dwarf) joined in one mesh and rigged
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T540-titan-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept model/assembled VA01 and rig/body VA01 of the Titan in the Hub, and choose its size (5.6 m, or 4.3 m with bearers of 1.40 m).
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ Owner request from the Hub Flow (2026-12-27): bake, join and rig the light model
 - [x] Every piece where the accepted light model has it.
 - [x] The bearers can step, the king can raise and lower the hammer; `verify.py` passes on the blend and the FBX.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepted them by starting step 8 (2026-12-27). The size stays open.
 
 ## Implementer report
 

@@ -44,3 +44,5 @@ root
 - WBC2 bursts the group in dust and splinters; `fallen` shows that the men can also fall and the throne drop. The owner chooses in step 8.
 - Size is still open (T518): all this is at 5.6 m. For bearers of 1.40 m scale everything by 0.765 when it is exported.
 - Not in Unreal yet.
+- `rig/body` v002 (T559): `rig.py` weights only the two cloths to `banner`. In v001 the iron cone and the bar ends swung with them and stretched.
+- Clips: `../animation/README.md` (T559).
