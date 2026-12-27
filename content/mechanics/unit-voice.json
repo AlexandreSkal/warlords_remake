@@ -37,13 +37,7 @@
         [3, 50, 40, 10, 0],
         [4, 45, 35, 12, 8]
       ]
-    },
-    {
-      "id": "borrowed",
-      "name": "Units that speak with the voice of another",
-      "columns": ["Unit", "Voice"],
-      "rows": [["dwarf-hero", "dwarf-lord"]]
     }
   ],
-  "notes": "Weights from WBC2 (0x501b10, 0x501ee0; reverse-engineering/notes/sounds.md). Ours: the same line never comes twice in a row, the hero answers for a group, else its most common type. WBC2 counts 91 ticks between lines and 31 before a deathblow; the length of a tick was not measured. Read by Unreal (T282); not in the simulation. Making the lines: art/pipeline/voice/README.md."
+  "notes": "Weights from WBC2 (0x501b10, 0x501ee0; reverse-engineering/notes/sounds.md). Ours: the same line never comes twice in a row, the hero answers for a group, else its most common type. WBC2 counts 91 ticks between lines and 31 before a deathblow; the length of a tick was not measured. Read by Unreal (T282); not in the simulation. The hero has his own lines, ADHX (T556); he borrowed those of the Dwarf Lord before. Making the lines: art/pipeline/voice/README.md."
 }

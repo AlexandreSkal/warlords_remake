@@ -22,7 +22,7 @@ async function setup(t, python = join(hub, 'e2e/fake-voice.cjs')) {
   const files = ['ADGXSelect1.wav', 'ADGXSelect2.wav', 'ADGXOrder1.wav', 'ADGXReady.wav', 'ADGXConversion.wav'];
   for (const file of files) await writeFile(join(reference, 'sounds/speech', file), file);
   await writeFile(join(reference, 'sounds.json'), JSON.stringify({ units: { ADGX: {
-    select: files.slice(0, 2), order: [files[2]], ready: [files[3]], deathblow: ['ADGXDeathblow.wav'], other: [files[4]] } }, buildings: {} }));
+    select: files.slice(0, 2), order: [files[2]], ready: [files[3]], deathblow: ['ADGXDeathblow.wav'], other: [files[4]] }, ADHX: { select: ['ADHXSelect1.wav'], order: ['ADHXOrder1.wav'] } }, buildings: {} }));
   await writeFile(join(reference, 'units-merged.json'), JSON.stringify([{ name: 'Dwarf Lord', code: 'ADGX', races: ['Dwarves'] }]));
   await writeFile(join(reference, 'tech-tree.json'), JSON.stringify([{ race: 'Dwarves', buildings: [] }]));
   await createArt(content, { ...lord, name: 'Dwarf Lord' });
@@ -51,6 +51,13 @@ test('the voice of a unit is one version with every WBC2 line beside its origina
   await assert.rejects(voices.make(lord), { status: 409 });
   await approveVersion(content, { ...lord, stage: 'voice', slot: 'lines', version: 'v001' });
   assert.equal((await voices.stateOf(await readArt(content, lord))).state, 'done');
+});
+
+test('a hero, whom the catalog does not list, is known by his code', async t => {
+  const { content, voices } = await setup(t);
+  const hero = { race: 'dwarves', unit: 'dwarf-hero' };
+  await createArt(content, { ...hero, name: 'Dwarf Hero', unitId: 'adhx' });
+  assert.deepEqual(await voices.stateOf(await readArt(content, hero)), { lines: 2, state: 'todo' });
 });
 
 test('the page can say what each WBC2 line says', async t => {

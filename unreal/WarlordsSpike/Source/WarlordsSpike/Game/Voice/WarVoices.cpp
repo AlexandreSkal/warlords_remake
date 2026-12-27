@@ -159,8 +159,13 @@ bool UWarVoices::Say(const UWarUnit& Unit, EWarVoice Kind)
 	Now = Kind;
 	Ends = Time + Line.Seconds;
 	UE_LOG(LogWar, Verbose, TEXT("Voice of %s: %s"), *Unit.Type.ToString(), *Line.Name.ToString());
-	OnSaid.Broadcast(VoiceName(Unit.Type), Line.Name);
+	OnSaid.Broadcast(Unit.Type, Line.Name);
 	return true;
+}
+
+bool UWarVoices::IsSpeaking() const
+{
+	return GetWorld()->GetRealTimeSeconds() < Ends;
 }
 
 int32 UWarVoices::Draw(int32 Lines, int32 Last)
@@ -190,36 +195,20 @@ int32 UWarVoices::Draw(int32 Lines, int32 Last)
 	return Drawn;
 }
 
-FName UWarVoices::VoiceName(FName Type)
-{
-	if (const FWarTable* Borrowed = FWarCatalog::Get().Table(File, TEXT("borrowed")))
-	{
-		for (const TArray<FString>& Row : Borrowed->Rows)
-		{
-			if (Row.Num() > 1 && Type == FName(*Row[0]))
-			{
-				return FName(*Row[1]);
-			}
-		}
-	}
-	return Type;
-}
-
 UWarVoices::FVoice& UWarVoices::VoiceOf(FName Type)
 {
-	const FName Name = VoiceName(Type);
-	if (FVoice* Known = Voices.Find(Name))
+	if (FVoice* Known = Voices.Find(Type))
 	{
 		return *Known;
 	}
-	FVoice& Made = Voices.Add(Name);
+	FVoice& Made = Voices.Add(Type);
 	for (int32 Kind = 0; Kind < UE_ARRAY_COUNT(Kinds); ++Kind)
 	{
 		const bool bNumbered = Kind >= int32(EWarVoice::Select);
 		for (int32 Number = 1; Number <= (bNumbered ? MostLines : 1); ++Number)
 		{
 			const FString Line = bNumbered ? FString::Printf(TEXT("%s-%d"), Kinds[Kind], Number) : Kinds[Kind];
-			const FString Path = FString::Printf(TEXT("%s/%s/%s.%s"), Folder, *Name.ToString(), *Line, *Line);
+			const FString Path = FString::Printf(TEXT("%s/%s/%s.%s"), Folder, *Type.ToString(), *Line, *Line);
 			if (USoundBase* Sound = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet))
 			{
 				Kept.Add(Sound);
