@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Accept the clips of the Firebat in the Hub and choose its death, VA01 (falls) or VA02 (bursts as in WBC2).
+owner_action: Accept idle, walk, run and attack of the Firebat in the Hub (each VA01). The death is chosen, VA02.
 ---
 
 ## Goal
@@ -31,7 +31,8 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - [x] `animation/verify.py` passes on the blend and on the six exported FBX.
 - [x] Idle, Run and Attack compared with the WBC2 sheets side by side.
 - [x] The clips are in the Hub as review, death in two versions.
-- [ ] Owner accepts them and chooses the death; then mark `animation`.
+- [x] Owner chooses the death: VA02, bursts in fire (2026-12-27, in chat).
+- [ ] Owner accepts the other four clips; then mark `animation`.
 
 ## Implementer report
 

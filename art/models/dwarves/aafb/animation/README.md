@@ -19,7 +19,7 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 | Death | 50 | Struck, falls with the wings streaming up, one small bounce, the wings come down last. `land`: frame 21 | none, ours |
 | Burst | 27 | Struck, shuts itself in its wings, shakes, is thrown open and bursts. `burst`: frame 20 | `AAFBd.RLE`: a ball of fire and embers, no body |
 
-- **Death or Burst: the owner chooses**, `animation/death` v001 or v002 (VA01, VA02). Only one goes into the game.
+- **The death in the game is Burst** (owner, 2026-12-27), `animation/death` v002 (VA02). Death, v001 (VA01), is not used: import `Burst` as the death clip.
 - No clip was reused: no other unit has this skeleton. The method and scripts are the Dragon's (`../../aadr/animation/`).
 - The fire in the films of Attack and Burst is a stand-in that `film.py` paints from `content/effects/fire-lick.png`.
   It is not in the GLB or FBX. The real effects belong to the VFX track.
