@@ -610,7 +610,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       if (card) return await serve(response, join(content, 'ui/pictures', card[1]), 'image/png');
       if (pathname.startsWith('/reference-assets/icons/')) {
         const relative = decodeURIComponent(pathname.slice('/reference-assets/'.length));
-        if (!/^icons\/[a-z]+\/[A-Za-z0-9_-]+\.png$/.test(relative)) return json(response, 404, { error: 'Icon not found' });
+        if (!/^icons\/(?:upgrades\/[a-z-]+|[a-z]+)\/[A-Za-z0-9_-]+\.png$/.test(relative)) return json(response, 404, { error: 'Icon not found' });
         const iconRoot = await realpath(join(reference, 'icons'));
         const file = await realpath(join(reference, relative));
         if (!file.startsWith(iconRoot + sep)) return json(response, 404, { error: 'Icon not found' });

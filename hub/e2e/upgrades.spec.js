@@ -9,7 +9,7 @@ const dot = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 test('the upgrades of a building are drawn from its flow and seen together (T553)', async ({ page, request, hub }) => {
   test.setTimeout(90_000);
   const row = (race, code, name, number, drawing, building) => ({ race, code, name, building, number, drawing, icon: 'icons/upgrades/' + race + '/' + code + '.png' });
-  const rows = [row('minotaurs', 'PMO0', 'Morale (I)', 1, 'PMO0', 'BPFR'), row('minotaurs', 'PMO1', 'Morale (II)', 2, 'PMO0', 'BPFR'), row('orcs', 'PHAG', 'Haggle', null, 'PHAG', 'BPOO')];
+  const rows = [row('orcs', 'PHAG', 'Haggle', null, 'PHAG', 'BPOO'), row('minotaurs', 'PMO0', 'Morale (I)', 1, 'PMO0', 'BPFR'), row('minotaurs', 'PMO1', 'Morale (II)', 2, 'PMO0', 'BPFR')];
   const reference = join(hub.content, '../catalog');
   await writeFile(join(reference, 'upgrades.json'), JSON.stringify(rows));
   for (const { icon } of rows) { await mkdir(dirname(join(reference, icon)), { recursive: true }); await writeFile(join(reference, icon), dot); }
@@ -23,6 +23,10 @@ test('the upgrades of a building are drawn from its flow and seen together (T553
   const part = flow.getByRole('group', { name: 'Upgrades' });
   await expect(part).toContainText('0 of 2 have a picture');
   await expect(part.getByRole('img', { name: 'Morale (II), WBC2 original' })).toBeVisible();
+  await expect.poll(() => part.getByRole('img', { name: 'Morale (II), WBC2 original' }).evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  await page.goto('/production/upgrades');
+  await expect(page.getByLabel('Civilization')).toHaveValue('minotaurs');
+  await page.goBack();
   await part.getByRole('button', { name: 'Draw the missing pictures' }).tap();
   await expect.poll(async () => (await launches()).at(-1) ?? '').toContain('upgrade/morale-2');
   // The stages do not wait for it.

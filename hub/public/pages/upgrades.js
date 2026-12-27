@@ -9,13 +9,16 @@ import { upgradeCards, upgradeWork } from '../components/upgrades.js';
 
 const nameOf = race => race.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 
+// Buildings with art: with nothing drawn yet the page opens where there is something to draw.
+const begun = entry => entry.buildings.filter(building => building.unit).length;
+
 export default async function render() {
   heading('Upgrades');
   main.append(el('p', { class: 'muted' }, 'What the cards of the game show for researches and next levels, drawn from the WBC2 pictures. They are made along with the concept of each building and go into the game without an approval.'));
   const asked = new URLSearchParams(location.search).get('race');
   let races = (await api('/api/upgrades')).races;
   if (!races.length) return main.append(empty('No upgrades found. Run reverse-engineering/scripts/build_upgrades.py.'));
-  let race = races.find(entry => entry.id === asked)?.id ?? races.reduce((best, entry) => (entry.made > best.made ? entry : best)).id;
+  let race = races.find(entry => entry.id === asked)?.id ?? races.reduce((best, entry) => (entry.made - best.made || begun(entry) - begun(best)) > 0 ? entry : best).id;
   const select = el('select', { id: 'upgrades-race' });
   const board = el('div');
   let shown = '';
