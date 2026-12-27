@@ -1,0 +1,9 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aadr",
+  "name": "Dragon",
+  "unitId": "aadr",
+  "slots": {}
+}
