@@ -1,6 +1,7 @@
 #include "Game/Weather/WarWeather.h"
 
 #include "Camera/PlayerCameraManager.h"
+#include "Components/AudioComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -22,6 +23,7 @@
 #include "Game/WarUnit.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/App.h"
 #include "Misc/ConfigCacheIni.h"
@@ -30,12 +32,14 @@
 #include "RTSCameraComponent.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "Sound/SoundBase.h"
 
 namespace
 {
 	const FName Rules(TEXT("weather-modifier"));
 	constexpr int32 MostDrops = 16000;
 	constexpr float FlashSeconds = 0.55f;
+	TAutoConsoleVariable<float> Volume(TEXT("warlords.WeatherVolume"), 1.f, TEXT("Loudness of rain and thunder, on top of content/effects/weather.json; 0: none"));
 	enum EColumn { ByDay = 1, ByNight, WhenFine, InRain }; // of the table combat-by-race
 
 	/** The row of a race in the table. */
@@ -51,6 +55,16 @@ namespace
 	{
 		const TArray<TSharedPtr<FJsonValue>>* Parts;
 		return From.TryGetArrayField(Field, Parts) && Parts->Num() == 3 ? FLinearColor((*Parts)[0]->AsNumber(), (*Parts)[1]->AsNumber(), (*Parts)[2]->AsNumber()) : FLinearColor::White;
+	}
+
+	USoundBase* SoundOf(EWarWeatherSound Whose, const FString& Name)
+	{
+		const FString Path = FString::Printf(TEXT("/Game/Warlords/Weather/%s/%s.%s"), Whose == EWarWeatherSound::Wbc2 ? TEXT("wbc2") : TEXT("ours"), *Name, *Name);
+		USoundBase* Sound = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+		static bool bTold = false;
+		UE_CLOG(!Sound && !bTold, LogWar, Warning, TEXT("no %s: run scripts/ue/import_weather_sounds.py. Rain and thunder are silent"), *Path);
+		bTold |= !Sound;
+		return Sound;
 	}
 
 	UWarWeather* Of(UWorld* World)
@@ -150,6 +164,10 @@ void UWarWeather::OnWorldBeginPlay(UWorld& World)
 		if (GConfig->GetInt(TEXT("Warlords"), TEXT("Sky"), Kept, GGameUserSettingsIni))
 		{
 			SetSky(EWarSky(FMath::Clamp(Kept, 0, int32(EWarSky::Count) - 1)));
+		}
+		if (GConfig->GetInt(TEXT("Warlords"), TEXT("WeatherSound"), Kept, GGameUserSettingsIni))
+		{
+			SetSound(EWarWeatherSound(FMath::Clamp(Kept, 0, int32(EWarWeatherSound::Count) - 1)));
 		}
 	}
 }
@@ -270,12 +288,108 @@ void UWarWeather::ReadLooks()
 	BoltIntensity = Lightning.GetNumberField(TEXT("intensity"));
 	BoltGain = Lightning.GetNumberField(TEXT("gain"));
 	BoltColour = Colour(Lightning, TEXT("colour"));
+	const FJsonObject& Loud = *Json->GetObjectField(TEXT("sound"));
+	LightLoud = Loud.GetNumberField(TEXT("light"));
+	StormLoud = Loud.GetNumberField(TEXT("storm"));
+	NearLoud = Loud.GetNumberField(TEXT("near"));
+	FarLoud = Loud.GetNumberField(TEXT("far"));
+	NearShare = Loud.GetNumberField(TEXT("nearShare"));
+	const auto Between = [&](const TCHAR* Field, FVector2D& To)
+	{
+		const TArray<TSharedPtr<FJsonValue>>& Ends = Loud.GetArrayField(Field);
+		To = Ends.Num() == 2 ? FVector2D(Ends[0]->AsNumber(), Ends[1]->AsNumber()) : To;
+	};
+	Between(TEXT("nearDelay"), NearDelay);
+	Between(TEXT("farDelay"), FarDelay);
 }
 
 void UWarWeather::Strike()
 {
 	StruckAt = GetWorld()->GetTimeSeconds();
 	++Struck;
+	const bool bNear = Dice.FRand() < NearShare;
+	const FVector2D& Delay = bNear ? NearDelay : FarDelay;
+	Claps.Add({StruckAt + Dice.FRandRange(float(Delay.X), float(Delay.Y)), bNear});
+}
+
+// What is heard
+
+void UWarWeather::SetSound(EWarWeatherSound Wanted)
+{
+	if (Wanted != Heard)
+	{
+		Heard = Wanted;
+		for (TObjectPtr<UAudioComponent>& Each : Loops)
+		{
+			if (Each)
+			{
+				Each->Stop();
+				Each = nullptr; // PlayRain begins with the others
+			}
+		}
+	}
+}
+
+float UWarWeather::Loudness(EWarRain Kind) const
+{
+	return Heard == EWarWeatherSound::None ? 0.f : Kind == EWarRain::Light ? LightShare * LightLoud : Kind == EWarRain::Storm ? StormShare * StormLoud : 0.f;
+}
+
+void UWarWeather::PlayRain()
+{
+	for (int32 Index = 0; Index < 2; ++Index)
+	{
+		const float Loud = Loudness(Index ? EWarRain::Storm : EWarRain::Light) * FMath::Max(Volume.GetValueOnGameThread(), 0.f);
+		TObjectPtr<UAudioComponent>& Loop = Loops[Index];
+		if (Loud <= 0.f)
+		{
+			if (Loop && Loop->IsPlaying())
+			{
+				Loop->Stop();
+			}
+			continue;
+		}
+		if (!Loop && GetWorld()->GetAudioDeviceRaw())
+		{
+			if (USoundBase* Sound = SoundOf(Heard, Index ? TEXT("storm") : TEXT("light")))
+			{
+				Loop = UGameplayStatics::CreateSound2D(this, Sound, 1.f, 1.f, 0.f, nullptr, false, false);
+				if (Loop)
+				{
+					Loop->bIsUISound = false; // it rests while the match is paused
+				}
+			}
+		}
+		if (Loop)
+		{
+			Loop->SetVolumeMultiplier(Loud);
+			if (!Loop->IsPlaying())
+			{
+				Loop->Play();
+			}
+		}
+	}
+}
+
+void UWarWeather::Thunder(bool bNear)
+{
+	++Thundered;
+	const float Loud = (bNear ? NearLoud : FarLoud) * FMath::Max(Volume.GetValueOnGameThread(), 0.f);
+	if (Heard == EWarWeatherSound::None || Loud <= 0.f)
+	{
+		return;
+	}
+	LastClap = (LastClap + Dice.RandRange(0, 1)) % 3 + 1; // never the same twice
+	const FString Name = FString::Printf(TEXT("%s-%d"), bNear ? TEXT("near") : TEXT("far"), LastClap);
+	UE_LOG(LogWar, Verbose, TEXT("Thunder: %s"), *Name);
+	if (USoundBase* Sound = GetWorld()->GetAudioDeviceRaw() ? SoundOf(Heard, Name) : nullptr)
+	{
+		if (UAudioComponent* Clap = UGameplayStatics::CreateSound2D(this, Sound, Loud, Dice.FRandRange(0.92f, 1.06f)))
+		{
+			Clap->bIsUISound = false;
+			Clap->Play();
+		}
+	}
 }
 
 float UWarWeather::Flash() const
@@ -314,6 +428,17 @@ void UWarWeather::Tick(float DeltaTime)
 		Strike();
 		StrikeAt = Now + Dice.FRandRange(LeastBolt, MostBolt);
 	}
+
+	for (int32 Index = Claps.Num() - 1; Index >= 0; --Index)
+	{
+		if (Now >= Claps[Index].At)
+		{
+			const bool bNear = Claps[Index].bNear;
+			Claps.RemoveAt(Index);
+			Thunder(bNear);
+		}
+	}
+	PlayRain();
 
 	const FWarSkyLook Clear;
 	const float Rain = LightShare + StormShare;

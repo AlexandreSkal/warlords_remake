@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The sounds of rain and thunder (T545), made from nothing: no recording is in them.
+"""The sounds of rain and thunder (T547), made from nothing: no recording is in them.
 
   python3 unreal/scripts/make_weather_sounds.py [folder]
 
@@ -128,7 +128,7 @@ def thunder(seed, away, seconds, corner, peak):
             when = ((d[here] / SOUND - begins + 0.004) * RATE).astype(int)
             good = when < count - 2000
             np.add.at(part, when[good], (loud * rough / d * 300.0)[here][good])
-            n = int(rng.uniform(0.009, 0.014) * RATE)  # the N-shaped bang of one piece
+            n = int(rng.uniform(0.0025, 0.0045) * RATE)  # the N-shaped bang of one piece
             bang = np.zeros(count * 2)
             bang[:n] = np.linspace(1, -1, n)
             part = np.fft.irfft(np.fft.rfft(part) * np.fft.rfft(bang), count * 2)
@@ -143,7 +143,7 @@ def thunder(seed, away, seconds, corner, peak):
     x = np.stack(ears, axis=1)
     x = np.stack([np.fft.irfft(np.fft.rfft(c) * (np.fft.rfftfreq(count, 1 / RATE) > 28), count) for c in x.T], axis=1)
     x /= np.abs(x).max()
-    x = np.tanh(x * 2.6)  # the first clap would drown the rest
+    x = np.tanh(x * 2.0)  # the first clap would drown the rest
     fade = np.ones(count)
     tail = int(2.5 * RATE)
     fade[-tail:] = np.cos(np.linspace(0, np.pi / 2, tail)) ** 2
@@ -163,8 +163,8 @@ def save(name, x):
 
 
 if __name__ == "__main__":
-    save("light", rain(1, 17, {30: -34, 120: -26, 400: -17, 1200: -9, 3000: -6, 7000: -7, 20000: -16}, 1.2, 9000, 7.0, -27))
-    save("storm", rain(2, 19, {30: -10, 120: -7, 400: -4, 1200: -5, 3000: -9, 7000: -14, 20000: -26}, 2.6, 16000, 4.0, -22))
+    save("light", rain(1, 17, {30: -24, 120: -20, 400: -15, 1200: -11, 3000: -10, 7000: -13, 20000: -22}, 1.2, 9000, 3.0, -27))
+    save("storm", rain(2, 19, {30: -6, 120: -6, 400: -8, 1200: -13, 3000: -17, 7000: -22, 20000: -32}, 2.6, 14000, 1.6, -22))
     for i in (1, 2, 3):
-        save(f"near-{i}", thunder(10 + i, 330 + 90 * i, 9.5, 2600, 0.95))
-        save(f"far-{i}", thunder(20 + i, 1700 + 350 * i, 11, 420, 0.8))
+        save(f"near-{i}", thunder(10 + i, 250 + 80 * i, 9.5, 5200, 0.92))
+        save(f"far-{i}", thunder(20 + i, 1700 + 350 * i, 11, 900, 0.7))
