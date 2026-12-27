@@ -300,6 +300,7 @@ export const workRules = (first, stop, end = '') => [
   '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
   '- Never approve for the owner. ' + stop,
   '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
+  '- After the merge and the push, delete the scratch files this session made, and only those ("Scratch files" in agents/README.md).',
   '- Finish with a short summary in Portuguese: what to look at and what to decide.' + end,
 ];
 

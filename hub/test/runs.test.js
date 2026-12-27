@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { addFile, approveVersion, createArt, readArt } from '../server/art.js';
 import { buildPrompt } from '../server/art-flow.js';
 import { isHome } from '../server/devices.js';
+import { buildEffectPrompt, buildVfxPrompt } from '../server/vfx.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 
@@ -330,6 +331,18 @@ test('with pairing off, the home network starts runs without a code', async t =>
   assert.equal((await call('/api/runs', { ...archer, stage: 'options' }, { 'Content-Type': 'text/plain' })).status, 415, 'another site cannot send it');
   assert.equal((await call('/api/runs', { ...archer, stage: 'options' })).status, 201);
   assert.equal((await calls('launch')).length, 1);
+});
+
+test('every chat deletes its own scratch files after the merge, and only its own (T545)', () => {
+  const unit = { race: 'dwarves', unit: 'dwarf-lord', name: 'Dwarf Lord' };
+  const chats = { stage: buildPrompt(unit, { stage: 'options' }), version: buildPrompt(unit, { slot: 'model/light', version: 'v001', note: 'Slimmer' }),
+    building: buildPrompt({ ...unit, kind: 'building' }, { stage: 'views' }), vfx: buildVfxPrompt(unit, { stage: 'concept', note: '' }),
+    effect: buildEffectPrompt({ id: 'fire', name: 'Fire', state: 'made' }, 'Redder') };
+  for (const [name, orders] of Object.entries(chats)) {
+    assert.match(orders, /After the merge and the push, delete the scratch files this session made, and only those/, name);
+    assert.ok(orders.indexOf('delete the scratch files') < orders.indexOf('Finish with a short summary'), name + ': before the summary');
+    assert.match(orders, /"Scratch files" in agents\/README\.md/, name);
+  }
 });
 
 test('home network addresses', () => {

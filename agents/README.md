@@ -77,6 +77,23 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
 - Merges happen one at a time; the reviewer rebases the next branch if
   needed before merging.
 
+## Scratch files
+
+`/tmp` is 16 GB of memory shared by every session. On 2026-12-27 old sessions filled it and the work of others stopped
+(T542). So every session, Claude or Codex, deletes its own scratch files when it ends (owner, 2026-12-27; T545):
+
+1. **Keep first.** What the Hub, a README or a next step needs goes to the Hub or to `~/Projects/warlords-media/`: the
+   editable `.blend` of the clips too, not only the exports.
+2. **Delete after the merge and the push**, before the last message. If the work stops halfway or waits for the owner's
+   answer, keep what the next message needs and write its path in the task file.
+3. **Only what this session made**: the contents of its own scratch folder and other temporary folders it created, by
+   their full path. Never the folder of another session, even an old one, nor a pattern such as `/tmp/claude-*`: only the
+   owner asks for that.
+4. **Large files go to the disk**, not to `/tmp`: high detail models, bakes and renders in `~/.cache/warlords-T<n>/`, with
+   `TMPDIR` in it for Blender. Delete that folder at the end too.
+
+No script, hook or timer deletes by age: the session may still be open.
+
 ## Git plumbing (until the GitHub remote exists)
 
 - The Windows clone uses `pc-gamer:Projects/warlords` as `origin`.

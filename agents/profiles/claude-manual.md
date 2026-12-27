@@ -62,6 +62,6 @@ that no independent reviewer ran.
 - New tasks use `implementer: claude` and branch `claude/T<n>-<slug>`. The
   Codex coordinator skips tasks whose implementer is not codex. To continue a
   Codex task, keep its branch and worktree and change only `implementer`.
-- End: commit and push. For unfinished work, write what is done and what is
+- End: commit and push, then delete your own scratch files ("Scratch files" in `agents/README.md`). For unfinished work, write what is done and what is
   next in the task file and set `implementer: codex`, so Codex can resume it
   on the same branch.
