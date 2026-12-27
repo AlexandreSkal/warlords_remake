@@ -1086,6 +1086,16 @@ bool FWarScreenTryTest::RunTest(const FString&)
 			&& Screen.Weather().Rain() == EWarRain::Storm && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
 		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
 		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
+		const auto Music = [&](EWarMusic Next) { Do(EKeys::F3, [&] { Screen.SetMusic(Next); }); return Screen.Music().Whose() == Next; };
+		TestTrue(TEXT("the music of WBC2, none, ours again"), Music(EWarMusic::Wbc2) && Music(EWarMusic::None) && Music(EWarMusic::Ours));
+		Screen.Music().Teach(TEXT("ambient-1"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-2"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-3"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-4"), 60.f);
+		Test.Run(6.f);
+		const FName Piece = Screen.Music().Playing();
+		Do(EKeys::F2, [&] { Screen.Music().Next(); });
+		TestTrue(TEXT("another piece"), !Piece.IsNone() && !Screen.Music().Playing().IsNone() && Screen.Music().Playing() != Piece);
 		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
 		TestFalse(TEXT("it closes"), Screen.IsTryOpen());
 	}

@@ -1,0 +1,8 @@
+{
+  "format": "warlords-music",
+  "version": 1,
+  "summary": "The music of the game: our own pieces, each with the mood, key, pace and length of the one WBC2 plays at that moment, not its melody. In a match F10 changes between ours and WBC2's (F3) and goes to the next piece (F2).",
+  "always": "Instrumental medieval fantasy orchestral score for a real-time strategy game of the year 2002, acoustic orchestra and folk instruments, cinematic, no vocals, spacious hall reverb, clean studio mix",
+  "never": "vocals, singing, lyrics, rap, pop, electronic dance music, synthwave, drum machine, distorted electric guitar, lo-fi, noise",
+  "pieces": {}
+}

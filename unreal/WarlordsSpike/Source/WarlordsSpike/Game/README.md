@@ -65,6 +65,10 @@ The rules of a match. The server decides; clients see what is replicated.
   `ue/import_voices.py`; `unreal/scripts/check_voices.sh <folder>` records a
   match and looks for each line in the sound.
 
+- `Music/`: `UWarMusic` plays one piece in the start menu, four in turn during a match and one at its end (T556). It
+  only listens, as the voices, and steps back while one speaks. Values: `content/mechanics/match-music.json`. Console:
+  `warlords.MusicVolume 0`, `warlords.NextMusic`. Bring pieces in with `ue/import_music.py`.
+
 - `Vision/`: `UWarSight` knows what each side sees now and has seen (T327). It
   hides nothing before `Begin`, which `AWarGameMode` calls, so tests and maps without
   a match see all. Ask `Sees` for what is seen now, `Shows` for what a player may

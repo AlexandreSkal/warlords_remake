@@ -145,6 +145,7 @@ void AWarScreen::BeginPlay()
 	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
 	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
+	GetWorld()->GetSubsystem<UWarMusic>()->Listen(*Mine);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);
@@ -518,6 +519,8 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
 		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
 		if (Key == EKeys::F4) { SetWeatherSound(EWarWeatherSound((int32(Weather().Sound()) + 1) % int32(EWarWeatherSound::Count))); return true; }
+		if (Key == EKeys::F3) { SetMusic(EWarMusic((int32(Music().Whose()) + 1) % int32(EWarMusic::Count))); return true; }
+		if (Key == EKeys::F2) { Music().Next(); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
 		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
@@ -586,7 +589,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -1282,6 +1285,17 @@ void AWarScreen::SetWeatherSound(EWarWeatherSound Wanted)
 {
 	Weather().SetSound(Wanted);
 	Keep(TEXT("WeatherSound"), int32(Wanted));
+}
+
+UWarMusic& AWarScreen::Music() const
+{
+	return *GetWorld()->GetSubsystem<UWarMusic>();
+}
+
+void AWarScreen::SetMusic(EWarMusic Wanted)
+{
+	Music().Choose(Wanted);
+	Keep(TEXT("Music"), int32(Wanted));
 }
 
 FString AWarScreen::BloodName() const

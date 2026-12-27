@@ -30,6 +30,7 @@ import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage } from './ui-layout.js';
 import { artRoute } from './art.js';
 import { effectsPath, effectsRoute, loadEffects } from './effects.js';
+import { loadMusic, musicPath, musicRoute } from './music.js';
 import { loadMechanicsMap } from './mechanics-map.js';
 import { matchesRoute } from './matches.js';
 import { modulePreloads } from './module-preloads.js';
@@ -124,7 +125,8 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   const owner = hero && data.races.find(race => race.id === hero[1]);
   const editable = editablePath(target.path) &&
     await readContentFile(content, target.path).then(file => file.document, () => null);
-  const effects = target.path === effectsPath ? await loadEffects(content).catch(() => null) : null;
+  const effects = target.path === effectsPath ? await loadEffects(content).catch(() => null)
+    : target.path === musicPath ? await loadMusic(content).catch(() => null) : null;
   const record = effects || (editable !== null && typeof editable === 'object' ? editable : null) ||
     Object.values(data).flat().find(item => item.path === target.path) ||
     (owner ? await raceHero(owner) : null);
@@ -444,7 +446,7 @@ async function inboxRows(comments) {
     const orphaned = Boolean(target?.unresolved) || !await validTarget(target, data, loadRows, loadManual);
     const editable = editablePath(target?.path);
     let targetUrl = buildings.get(target?.path) ??
-      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : target?.path === effectsPath ? '/game/effects' : undefined);
+      (editable ? '/edit/' + target.path.slice(0, -('/' + editable.id + '.json').length) + '/' + editable.id : target?.path === effectsPath ? '/game/effects' : target?.path === musicPath ? '/game/music' : undefined);
     const record = !orphaned && referenceTarget(target?.path);
     if (record) {
       const { dataset, key } = record;
@@ -482,6 +484,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
     if (await runsRoute(request, response, pathname, { body, json })) return;
     if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
     if (await effectsRoute(request, response, pathname, searchParams, { json, content, media: artMedia })) return;
+    if (await musicRoute(request, response, pathname, searchParams, { json, content, media: artMedia })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;
     if (request.method === 'GET' && await heroMagicRoute(pathname, { content, response, json, serve, modelTypes })) return;

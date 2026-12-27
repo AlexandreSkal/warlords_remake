@@ -38,3 +38,13 @@ git) with the index `extracted/sounds.json` (T028, 2026-12-09).
 - Dwarf Lord `ADGX`, by Whisper; three short lines were corrected by sense and
   wait for the owner's ear (select 1, select 3, order 3). Text in
   `content/voice/dwarves/dwarf-lord.json`.
+
+## Music (T556, from the decompiled code)
+
+- `Music/Battlecry2.ini`: four tracks `Ambient%d.mp3` for a match; `Intro.mp3` for the menu, a victory and a defeat.
+- `FUN_005062f0(what)` plays: 0 Intro, 1 a random Ambient (`FUN_00453ff0(1, 4, 0)`: 1 to 4, all alike), 2 and 3 the end of a match.
+- `FUN_005065d0` looks every 5,000 ms: when nothing plays, it draws an Ambient. So the same one may come twice in a row.
+- The volume has steps of 32 (`AIL_set_sample_volume`). The music does not change with battles.
+- MP3, 44.1 kHz stereo, 112 kbit/s. Measured, not heard: Intro 119 s, C, 117 a minute; Ambient1 222 s, G minor, 112, most
+  of its energy below 150 Hz; Ambient2 244 s, C minor, 117; Ambient3 304 s, C and G minor, 99; Ambient4 328 s, D minor, 117.
+- The dwarf hero speaks with `ADHX`: 14 lines, among them three spells and "not enough mana". He has no Ready line.

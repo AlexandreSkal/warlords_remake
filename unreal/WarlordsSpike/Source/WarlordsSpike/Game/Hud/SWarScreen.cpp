@@ -984,7 +984,7 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, bases, day and weather (F10)")); }, [this] { Screen->OpenTry(true); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, day, weather and music (F10)")); }, [this] { Screen->OpenTry(true); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
@@ -1027,6 +1027,16 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	{
 		Sounds->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetWeatherSound(Each.Key); }, [this, Each] { return Screen->Weather().Sound() == Each.Key; })];
 	}
+	const TSharedRef<SHorizontalBox> Tunes = SNew(SHorizontalBox);
+	for (const TPair<EWarMusic, const TCHAR*>& Each : {TPair<EWarMusic, const TCHAR*>(EWarMusic::Ours, TEXT("Ours")), {EWarMusic::Wbc2, TEXT("WBC2")}, {EWarMusic::None, TEXT("Off")}})
+	{
+		Tunes->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetMusic(Each.Key); }, [this, Each] { return Screen->Music().Whose() == Each.Key; })];
+	}
+	const auto Tune = [this]
+	{
+		const FName Piece = Screen->Music().Playing();
+		return Piece.IsNone() ? FString(TEXT("Next piece (F2)")) : FString::Printf(TEXT("Next piece (F2), now %s"), *Piece.ToString());
+	};
 	const auto Weather = [this]
 	{
 		const UWarWeather& Now = Screen->Weather();
@@ -1056,6 +1066,9 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 14.f)[Words(Weather, 17.f, FArt::Pale)]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Sound of rain and thunder (F4)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Sounds]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Music (F3)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Tunes]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)[Button(Tune, [this] { Screen->Music().Next(); })]
 				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])
 		]);
 }

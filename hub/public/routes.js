@@ -35,6 +35,7 @@ export const routes = [
   ['decisions', /^\/design\/decisions(?:\/(?<decision>[a-z0-9-]+))?\/?$/],
   ['mechanics-map', /^\/game\/mechanics\/?$/],
   ['effects', /^\/game\/effects\/?$/],
+  ['music', /^\/game\/music\/?$/],
   ['game-ui', /^\/game\/ui\/?$/],
   ['game-ui-layout', /^\/game\/ui\/layout\/?$/],
   ['race', /^\/races\/(?<race>[a-z0-9-]+)\/(?<category>units|buildings)\/?$/],
