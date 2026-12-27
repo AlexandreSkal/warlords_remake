@@ -2432,7 +2432,15 @@
     "animation/death": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-27T23:31:04.714Z",
+          "note": "A morte deve ser uma explosão mesmo, mas essa ficou muito ruim. Faz uma que exploda uma espécie de orbe de raio, pois o ataque dele vai ser de raio",
+          "from": "v002",
+          "closedBy": "v003"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -2533,6 +2541,63 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-27T23:31:04.776Z",
+          "author": "claude",
+          "note": "Bursts in an orb of lightning: struck, the king lifts his hammer, the orb grows round him, lifts the throne off the shoulders, draws in and bursts on frame 28; burnt pieces of the throne, creeping lightning and burnt ground stay. The lightning is the look to build in Unreal, not yet in the game (T565)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "orb.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12363476,
+              "sha256": "933e2208aba71e34443acbac684d646dae427ccea2573be18afd0674d634f4d1"
+            },
+            {
+              "name": "Burst-large.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3268915,
+              "sha256": "90efd7648e36bc88b30271871dec29fea8146a11e619bec2803b5b32746f7039"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2882982,
+              "sha256": "d9dbc508f135253bb992781201395ab50d9f2c67b4c7fed5e8ecbb370d798bfb"
+            },
+            {
+              "name": "Burst-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3308406,
+              "sha256": "db452328ee326c4264caaea33dd4a5b3ad871e75a46db43c3a3f16b6c309a2e3"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1115612,
+              "sha256": "a345c7b0e280fef3a03aa98cc9b8f15654085d390e6f8ec28af32bc58edc4051"
+            },
+            {
+              "name": "A_Titan_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 353564,
+              "sha256": "68a73d58c8eb1ce1869b63fce0bc3e326de7cb550a4311140730b212214d5897"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     }
