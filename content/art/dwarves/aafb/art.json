@@ -181,8 +181,8 @@
       "title": "Conceito final"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -241,8 +241,8 @@
       "title": "Body, without wings"
     },
     "concept/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -280,8 +280,8 @@
       "title": "Wing"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -368,8 +368,8 @@
       "title": "Body, sides"
     },
     "views/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -443,6 +443,16 @@
     },
     "concept": {
       "done": "2026-12-27T14:02:45.943Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T14:27:53.063Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T14:27:53.063Z",
       "by": "owner",
       "concept": "v001"
     }
