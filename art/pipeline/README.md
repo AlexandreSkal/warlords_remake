@@ -515,6 +515,22 @@ scripts left with the old Dwarf Infantry (T180).
   armies use vertex-animation textures (AnimToTexture) or Mass with ISM at
   distance; skeletal meshes only near the camera.
 
+### The picture on the cards (T533)
+
+The cards, the queue, the groups and the selection of the match show a picture of each unit and building, made from its 3D
+model (owner, 2026-12-27): whole, in a pose and from a side close to the WBC2 picture. Without one they show the initials.
+
+The usual way is the Hub (T534): **Picture** in the Flow of the unit, or `node hub/server/picture-cli.js <race> <unit>`; the owner's
+approval puts it in the game. By hand, for many at once:
+
+1. Add the unit to `content/ui/pictures/pictures.json` by its id in `content/balance/`: `art` (folder), `clip` and `at` (the
+   pose; none for a building, which uses `model/light`), `turn` and `up` (where the eye stands).
+2. `blender -b --factory-startup -P art/pipeline/tools/unit_picture.py -- --try <dir> <id>` draws eight turns: compare them
+   with `reverse-engineering/extracted/icons/` and write the best one down.
+3. The same without `--try <dir>` makes `content/ui/pictures/<id>.png`. The game shows it from the next match on, without a build.
+
+The file is transparent: the black behind it and the golden border belong to the game. Make it again when the model changes.
+
 ## 6. Checklist before submitting to Tripo
 
 - [ ] 2048 PNG, white background, 70–90 % fill, margin on every edge.

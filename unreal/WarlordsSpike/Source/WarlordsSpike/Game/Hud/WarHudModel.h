@@ -18,7 +18,7 @@ struct FWarButton
 	FString Name;
 	FKey Key;
 	bool bCtrl = false;
-	/** Picture of content/ui/art; none for cards, which show the initials. */
+	/** Picture of content/ui/art; none for cards, which show FWarScreenArt::Face or the initials. */
 	FName Icon;
 	FString Text;
 	FString Requires;
@@ -77,6 +77,8 @@ struct FWarPanel
 	float Part = -1.f;
 	TArray<FWarTile> Tiles;
 	TArray<FWarSlot> Queue;
+	/** Who is inside an own tower; Part is his hits. */
+	TArray<FWarSlot> Crew;
 	bool bCanDestroy = false;
 	/** Whether its attitude can be set, and which it is when all selected have the same. */
 	bool bHasStance = false;

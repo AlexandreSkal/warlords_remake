@@ -283,7 +283,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Mines and buildings that train or research. A garrison does not stop it until garrisons exist; no temples or flags yet."
+        "note": "Mines and buildings that train or research. Only towers hold units, and nobody converts a tower; no temples or flags yet."
       }
     },
     {

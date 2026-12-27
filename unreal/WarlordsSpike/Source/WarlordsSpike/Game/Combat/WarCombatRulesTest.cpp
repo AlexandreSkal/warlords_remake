@@ -107,6 +107,7 @@ bool FWarRulesHeightTest::RunTest(const FString&)
 	TestEqual(TEXT("but hurts the same"), WarRules::ShotDamage(Catapult, Infantry), 60);
 	TestEqual(TEXT("fire does neither"), WarRules::Reach(Mage, Infantry), 1800.f);
 	TestEqual(TEXT("fire: 30"), WarRules::ShotDamage(Mage, Infantry), 30);
+	TestEqual(TEXT("a tower counts from its middle, 12 cells: as far from its wall as a Crossbow"), WarRules::Reach(Building(TEXT("tower")), Infantry), 2400.f);
 	TestEqual(TEXT("a tower shoots from above"), WarRules::ShotDamage(Building(TEXT("tower")), Infantry), 36);
 
 	TestEqual(TEXT("a Catapult needs 6 cells"), WarRules::LeastReach(Catapult), 1200.f);

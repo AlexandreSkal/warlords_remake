@@ -387,6 +387,10 @@ bool FWarCombatTowerTest::RunTest(const FString&)
 	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 3000.f, 0.f);
 	Test.Run(3.f);
 	TestNull(TEXT("15 cells are out of its range"), Test.Combat.Victim(*Tower));
+	UWarUnit* Edge = Test.Dummy(TEXT("dwarf-infantry"), 2, -2500.f, 0.f);
+	Test.Run(3.f);
+	TestNull(TEXT("nor does it reach 12 and a half from its middle"), Test.Combat.Victim(*Tower));
+	Edge->Hurt(1000000.f, nullptr);
 	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 2400.f);
 	Test.Run(30.f);
 	TestTrue(TEXT("a tower shoots who is within 12"), Near->Hits < 100000.f && Far->Hits == 100000.f);

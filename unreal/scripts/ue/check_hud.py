@@ -126,8 +126,8 @@ key Escape
 expect menu 1
 shot {OUT}/09-menu.png
 10
-click 1157 499
-click 960 417
+click 1157 445
+click 960 363
 10
 expect menu 0
 key One
@@ -167,7 +167,7 @@ click 370 568
 5
 shot {OUT}/11c-trade.png
 5
-click 660 644
+click 780 644
 10
 expect metal 500 crystal 600 stone 300
 key E

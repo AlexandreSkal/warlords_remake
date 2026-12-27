@@ -474,6 +474,33 @@ bool FWarScreenTradeTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenTowerTest, "Hud.Screen.Tower")
+bool FWarScreenTowerTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 0.f, 0.f);
+	TArray<UWarUnit*> Bows;
+	for (int32 Index = 0; Index < 3; ++Index) { Bows.Add(Test.Unit(TEXT("dwarf-crossbow"), 1, 500.f, -200.f + 200.f * Index)); }
+	const auto Inside = [&] { return Bows.FilterByPredicate([&](const UWarUnit* Each) { return Each->Inside() == Tower; }).Num(); };
+	for (const bool bKeys : {true, false})
+	{
+		Test.Match->Click(1, Bows, Tower, Tower->Place(), false);
+		TestTrue(TEXT("a right click sends them in"), Test.Until([&] { return Inside() == 3; }, 15.f) >= 0.f);
+		Test.Player->Select({Tower});
+		bKeys ? (void)Screen.PressKey(EKeys::O) : Screen.Press(TEXT("unload"));
+		TestEqual(TEXT("Unload lets all out"), Inside(), 0);
+	}
+	Test.Match->Click(1, Bows, Tower, Tower->Place(), false);
+	Test.Until([&] { return Inside() == 3; }, 15.f);
+	UWarUnit* Second = Inside() == 3 ? Tower->Crew[1].Get() : nullptr;
+	Screen.LetOut(1);
+	TestTrue(TEXT("a click on one lets out that one"), Second && !Second->Inside() && Inside() == 2);
+	Screen.LetOut(3);
+	TestEqual(TEXT("an empty place lets out nobody"), Inside(), 2);
+	return true;
+}
+
 WAR_TEST(FWarScreenOrdersTest, "Hud.Screen.Orders")
 bool FWarScreenOrdersTest::RunTest(const FString&)
 {
@@ -758,6 +785,25 @@ bool FWarScreenStartTest::RunTest(const FString&)
 		TestFalse(TEXT("and on again"), Screen.HasCheat(EWarCheat::Instant));
 		Screen.PressKey(EKeys::Escape);
 	}
+	return true;
+}
+
+WAR_TEST(FWarScreenFacesTest, "Hud.Screen.Faces")
+bool FWarScreenFacesTest::RunTest(const FString&)
+{
+	TArray<TObjectPtr<UTexture2D>> Kept;
+	const TSharedRef<FWarScreenArt> Art = FWarScreenArt::Load(Kept);
+	for (const TCHAR* Type : {TEXT("ballista"), TEXT("dragon"), TEXT("dwarf-lord"), TEXT("citadel"), TEXT("trading-post")})
+	{
+		const FSlateBrush* Face = Art->Face(Type);
+		const UTexture2D* Texture = Face ? Cast<UTexture2D>(Face->GetResourceObject()) : nullptr;
+		TestNotNull(FString::Printf(TEXT("%s has a picture"), Type), Texture);
+		TestTrue(TEXT("with smaller versions, for the small places"), Texture && Texture->GetNumMips() > 3);
+		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
+	}
+	TestNull(TEXT("a research has none"), Art->Face(TEXT("mithril")));
+	TestNull(TEXT("nor has nothing"), Art->Face(NAME_None));
+	TestTrue(TEXT("a picture of the screen is no face"), Art->Face(TEXT("panel")) == nullptr && Art->Picture(TEXT("panel")) != nullptr);
 	return true;
 }
 

@@ -303,6 +303,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo, lev
     specialNotes(art),
     styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
+    slot?.startsWith('picture/') ? 'This is the picture on the cards of the game, always our 3D model, whole and transparent, close to the pose and side of the WBC2 picture. Read "The picture on the cards" in art/pipeline/README.md and make it with `node hub/server/picture-cli.js ' + art.race + ' ' + art.unit + '` and its options; if the note asks for more than a pose, a side or a height, change `art/pipeline/tools/unit_picture.py` without changing the pictures of the others.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',

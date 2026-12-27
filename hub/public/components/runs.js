@@ -59,6 +59,15 @@ async function makeVoice({ race, unit }) {
 }
 export const voiceButton = (art, done) => pressOnce('Make the voice', () => makeVoice(art), done, { class: 'quiet' });
 
+// The Hub makes the picture on the cards itself too (T534). `view` is asked for at the press.
+export const pictureButton = (label, art, view, done, attrs = { class: 'quiet' }) => pressOnce(label, async () => {
+  if (!await isPaired()) return null;
+  announce('Making the picture…');
+  const made = await api('/api/picture/' + art.race + '/' + art.unit, { view: view?.() ?? {} });
+  announce('The picture of ' + made.name + ' is ready.');
+  return made;
+}, done, attrs);
+
 // The owner saw it in the game: the last steps are done, and no chat starts (T371).
 async function finishArt({ race, unit }, version, level) {
   if (!await isPaired()) return null;
