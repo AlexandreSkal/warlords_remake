@@ -113,6 +113,14 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -14000.f : -16000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for at its price"), Test.Last(TEXT("place"), TEXT("eyrie")));
 	}
+	for (const bool bKeys : {true, false}) // the Mortar needs level 3 too, and is among the walls
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Press(TEXT("walls"));
+		bKeys ? (void)Screen.PressKey(EKeys::M) : Screen.Pick(TEXT("mortar"));
+		TestTrue(TEXT("a Mortar is in hand"), Screen.Placing().Type == TEXT("mortar"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -18000.f : -20000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for beside the walls"), Test.Last(TEXT("place"), TEXT("mortar")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));

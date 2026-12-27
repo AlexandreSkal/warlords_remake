@@ -1,7 +1,7 @@
 ---
 id: T484
 title: Three options of the Catapult
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T484-catapult-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: pick one of the three options in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -49,3 +49,5 @@ with the fixed roles of T233: Fiel, Nosso estilo and Moderna.
 ## Review
 
 Self-review by Claude, picture by picture against `wbc2-details.md`; no independent reviewer ran.
+
+The owner picked option A (VA01) in the Hub, 2026-12-26. Next: T486.

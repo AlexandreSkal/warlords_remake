@@ -41,3 +41,32 @@ python3 verify.py <light>
 - Known, only up close: shingle ends have corners instead of being round, the edge of the tower roof looks ragged against a
   white ground, a dark tick in the rings of the door (also in the approved solid), stones on the ground of stage 1 a little lighter.
 - `run_light.sh` needs about 9 GB at 4096 px: do not run it beside many other renders.
+
+# The Brewery going up (T488)
+
+Building step 7, `animation/construction`. One number, 0 to 1: 0 empty ground, .30 stage 1, .56 stage 2, 1 finished.
+Every picture depends on that number only, so the work can stop anywhere and run backwards. Made as `../workshop/`.
+
+| File | What it does |
+|---|---|
+| `align_places.py` | Moves the picture places of a new `places` pickle to those of the approved models, and marks the faces they hide. Run it once on every new pickle |
+| `going_up.py` | The plan, numpy only: when each piece comes, by which way, when it goes |
+| `verify_going_up.py` | Checks: empty at 0, approved models at .30, .56, 1, no jumps, loads clear what is under them, never over 15,000 triangles |
+| `make_going_up.py`, `run_going_up.sh` | Shade, GLB, stills and both films, with the Smiths |
+| `empty_ground.py` | The meadow without a building: before, trodden, after |
+
+```
+blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <light> places    writes the pickle
+python3 align_places.py <work>/places.pickle <light>
+python3 verify_going_up.py <work>/places.pickle <light> [<work>/brewery-going-up.glb]
+./run_going_up.sh mesh <work>; ./run_going_up.sh glb <work> <light>
+AT=".30,.56 .78,1" ./run_going_up.sh still <work> <light> <ground> <smith clips>
+JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `back` for the second film
+```
+
+- The walls grow in layers of clay, with their openings (`Wall`); the crane brings the clay in baskets and, last, four
+  bundles of shingles (`BUNDLES`).
+- The timber ring of the roof is put together on the ground, pushed whole up a slipway and tipped over the crest on to its
+  posts (`ring_way`). The iron ball goes up a second slipway to the turret (`ball`); the barrels come last, on sleds.
+- The roofs: boards first, then the shingles one by one, row by row (`roofs`).
+- UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
