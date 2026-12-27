@@ -989,8 +989,8 @@
       "title": "Vara de carregar"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1041,8 +1041,8 @@
       "title": "Rei em T-pose"
     },
     "model/bearer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1093,8 +1093,8 @@
       "title": "Carregador em T-pose"
     },
     "model/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1145,8 +1145,8 @@
       "title": "Elmo alado"
     },
     "model/throne": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1188,8 +1188,8 @@
       "title": "Trono e plataforma"
     },
     "model/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1231,8 +1231,8 @@
       "title": "Estandarte"
     },
     "model/pole": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1274,8 +1274,8 @@
       "title": "Vara de carregar"
     },
     "model/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1317,8 +1317,8 @@
       "title": "Martelo de guerra"
     },
     "model/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1360,8 +1360,8 @@
       "title": "Escudo do carregador"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -2056,6 +2056,16 @@
     },
     "views": {
       "done": "2026-12-27T14:03:23.533Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T18:29:28.970Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T18:29:28.970Z",
       "by": "owner",
       "concept": "v001"
     }
