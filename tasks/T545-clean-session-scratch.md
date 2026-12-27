@@ -1,17 +1,17 @@
 ---
-id: T543
+id: T545
 title: Every session deletes its own scratch files when it ends
-status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T543-clean-session-scratch
+status: done
+implementer: claude
+reviewer: claude
+branch: claude/T545-clean-session-scratch
 depends_on: []
 area: [infra, hub]
-scope: [hub/server/art-flow.js, hub/test/runs.test.js, agents/README.md, agents/profiles/claude-manual.md, agents/profiles/profile-2.md, tasks/T543-clean-session-scratch.md, PROGRESS.md]
+scope: [hub/server/art-flow.js, hub/test/runs.test.js, agents/README.md, agents/profiles/claude-manual.md, agents/profiles/profile-2.md, tasks/T545-clean-session-scratch.md, PROGRESS.md]
 validation: [unit]
 critics: [critic-security]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
@@ -45,14 +45,19 @@ Owner request (2026-12-27): each session deletes its own scratch files when it f
 
 ## Acceptance checks
 
-- [ ] A test in `hub/test/runs.test.js` that fails before the change: every prompt built with `workRules` has the cleaning line.
-- [ ] All Hub tests pass.
-- [ ] The rule is written once in `agents/README.md`, and both profiles point to it.
+- [x] A test in `hub/test/runs.test.js` that fails before the change: every prompt built with `workRules` has the cleaning line.
+- [x] All Hub tests pass.
+- [x] The rule is written once in `agents/README.md`, and both profiles point to it.
 
 ## Implementer report
 
-(Changed files, failing test output, passing test output, blockers.)
+- Done by Claude in the owner's session, at the owner's request (2026-12-27), instead of Codex. It was T543 for some minutes;
+  another session was already using that number for the match HUD.
+- `workRules` in `hub/server/art-flow.js` has the line; the rule is in `agents/README.md`, "Scratch files"; both active
+  profiles point to it.
+- Before: the new test fails, the prompt has no such line. After: 333 Hub tests pass.
+- It is an instruction, not a mechanism: a session that crashes or is closed halfway still leaves its files.
 
 ## Review
 
-(Reviewer and critic findings, decision.)
+Self-review by Claude with the checklist of `critic-security` (what may be deleted, and by whom); no independent reviewer ran.
