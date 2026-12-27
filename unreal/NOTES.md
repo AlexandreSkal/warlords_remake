@@ -1193,8 +1193,10 @@ timed by itself.
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
   multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
   box, such as the hand of a body.
-- Breath of the Dragon (T525): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it with puffs of kind Flame,
-  which play `content/effects/flames.png`, burning gas simulated by `scripts/blender/make_flames.py`. Length, width and the rise of the
+- Breath of the Dragon (T525): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it. Fire (T536) is films of burning gas,
+  simulated by `scripts/blender/make_fire.py` and laid on sheets by `pack_fire.py`: kind Jet is one whole breath on a card from the mouth to
+  the target (`content/effects/fire-jet.png`), kind Lick a flame that turns for ever, for bodies and ground (`fire-lick.png`). The sheets hold
+  light, heat and soot; the colour comes from the heat, in `Burn` of `fx_puff_look.ush`. They never stream, or they are blurred. Length, width and the rise of the
   mouth: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number, not a bone.
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way. The CPU writes it at the start and at the end.

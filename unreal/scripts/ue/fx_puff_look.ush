@@ -1,5 +1,5 @@
 // What a puff looks like (T280): Look is age 0-1, kind (0 fire, 1 smoke,
-// 2 dust, 3 blood, 4 spark, 5 flame), seed. Returns colour times opacity; Opacity
+// 2 dust, 3 blood, 4 spark, 5 jet, 6 lick), seed. Returns colour times opacity; Opacity
 // covers what is behind, so light may add up without covering.
 struct FFx
 {
@@ -10,33 +10,47 @@ struct FFx
 		f = f * f * (3.0 - 2.0 * f);
 		return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + 1.0), f.x), f.y);
 	}
+	// Two pictures of a sheet of 8 x 8, one into the other: light, heat, soot.
+	float3 Film(Texture2D sheet, SamplerState how, float2 uv, float a, float b, float t)
+	{
+		float2 one = (float2(fmod(a, 8.0), floor(a / 8.0)) + uv) / 8.0, two = (float2(fmod(b, 8.0), floor(b / 8.0)) + uv) / 8.0;
+		return lerp(Texture2DSample(sheet, how, one).rgb, Texture2DSample(sheet, how, two).rgb, t);
+	}
+	// Burning gas has the colour of its heat: dark red where it is thin, amber, pale only in the heart.
+	float3 Burn(float light, float heat)
+	{
+		float t = saturate(light * lerp(0.65, 1.1, heat));
+		float3 c = lerp(float3(0.16, 0.012, 0.002), float3(0.85, 0.12, 0.012), saturate(t * 3.2));
+		c = lerp(c, float3(1.7, 0.52, 0.06), saturate(t * 2.3 - 0.8));
+		return lerp(c, float3(3.2, 1.6, 0.4), saturate(t * 2.6 - 1.75));
+	}
 	float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
 } fx;
 Opacity = 0.0;
 float age = Look.x, seed = Look.z * 61.0;
 int kind = int(Look.y + 0.5);
 if (age <= 0.0 || age >= 1.0) return 0.0;
-if (kind == 5)
+if (kind >= 5)
 {
-	// Burning gas (Sheet, made by scripts/blender/make_flames.py): two clouds of 32 pictures,
-	// red how much burns in the line of sight, green its soot.
-	float at = min(age * 31.0, 30.99), n = floor(at);
-	float first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
-	float2 one = (float2(fmod(n, 8.0), floor((n + first) / 8.0)) + UV) / 8.0;
-	n += 1.0;
-	float2 two = (float2(fmod(n, 8.0), floor((n + first) / 8.0)) + UV) / 8.0;
-	float2 gas = lerp(Texture2DSample(Sheet, SheetSampler, one).rg, Texture2DSample(Sheet, SheetSampler, two).rg, at - n + 1.0);
-	// The thin of it goes out first, so that tongues are left and not a mist.
-	float burns = saturate((gas.r - lerp(0.05, 0.33, age)) * 1.55) * saturate(age * 14.0) * saturate((1.0 - age) * 3.5) * saturate(Room / 40.0) * Strength;
-	// It cools on its way: white and yellow at the teeth, then orange, then dark red.
-	float heat = burns * lerp(1.15, 0.5, saturate(age * 1.25));
-	float3 fire = lerp(float3(0.22, 0.006, 0.0005), float3(1.05, 0.13, 0.002), saturate(heat * 2.6));
-	fire = lerp(fire, float3(1.9, 0.62, 0.015), saturate(heat * 2.6 - 0.9));
-	fire = lerp(fire, float3(3.4, 2.0, 0.30), saturate(heat * 2.4 - 1.55));
-	float soot = gas.g * saturate(age * 2.0 - 0.7) * (1.0 - age) * 0.7;
-	float seen = saturate(burns * 1.35);
-	Opacity = saturate(seen * 0.8 + soot);
-	return fire * Glow * seen + Smoke * soot;
+	float3 gas;
+	float fade;
+	if (kind == 5)
+	{
+		float at = min(age * 31.0, 30.99), n = floor(at), first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
+		gas = fx.Film(Jets, JetsSampler, float2(UV.x, 1.0 - UV.y), first + n, first + n + 1.0, at - n);
+		fade = saturate(age * 6.0) * saturate((1.0 - age) * 4.0) * smoothstep(0.0, 0.1, UV.x); // no ball at the lips when it is born
+	}
+	else
+	{
+		float first = Look.z >= 4.0 ? 32.0 : 0.0, at = frac(Look.z) * 32.0, n = min(floor(at), 31.0);
+		gas = fx.Film(Licks, LicksSampler, float2(UV.x, 1.0 - UV.y), first + n, first + fmod(n + 1.0, 32.0), at - n);
+		fade = saturate(age * 7.0) * saturate((1.0 - age) * 3.0) * smoothstep(0.03, 0.3, UV.y + (fx.Noise(float2(UV.x * 5.0, seed)) - 0.5) * 0.2); // no flat foot
+	}
+	fade *= saturate(Room / 30.0) * Strength;
+	float light = pow(gas.r, 1.43) * fade;
+	float seen = saturate(light * 2.4), soot = gas.b * fade * 0.8;
+	Opacity = saturate(seen * 0.62 + soot);
+	return fx.Burn(light, gas.g) * Glow * seen + Smoke * soot;
 }
 float2 q = UV * 2.0 - 1.0;
 float edge = 1.0 - length(q);
