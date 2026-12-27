@@ -1,0 +1,5 @@
+Use your image generation tool to EDIT existing pictures of a harpy, a grim winged warrior of a realistic strategy game. Image 1 (old-sheet.png) is her sheet, image 2 (old-in-game.png) her battle. Image 3 (original.png) and image 4 (original-game.png) are the original of the old game: the design to follow; its green garment is BLUE here. Image 5 (guide-sheet.png) and image 6 (guide-game.png) show her build, and the size and place in the battle, as plain shapes. Edit both pictures, sheet first, and save them in the current folder as sheet.png and in-game.png, with the new sheet as reference for the battle. Same size, same layout, same camera, same person, same wings: change ONLY what is listed and keep everything else exactly. The garment always fully covers chest and hips. Look at each result; if a listed change is missing, regenerate that picture once. Copy the full size results into the current folder. Do nothing else.
+
+FEET, everywhere: a black bird foot with exactly THREE long toes in front and ONE behind, each with one crimson claw. No fourth toe in front, no spur on the shank.
+
+CHANGES:

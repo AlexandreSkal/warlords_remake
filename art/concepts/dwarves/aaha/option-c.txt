@@ -1,0 +1,23 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race; it gives only realism and the worn blue, never shapes, beard or clothes.
+PARTS:
+1. Crown - ADAPT: the two dark tufts become two short dark feathers that stand up like those of an owl.
+2. Hair - KEEP: a big wild straw blond mop, wider than the face; ADAPT: swept back, it turns into straw and brown feathers at the nape and runs down between the wings.
+3. Face - KEEP: lean, bony, strong jaw, a woman's face with a human nose and mouth; ADAPT: sharper, the look of a hawk.
+4. Eyes - ADAPT: amber, of a bird of prey, dark skin around them.
+5. Neck - KEEP: long; ADAPT: small feathers at its sides.
+6. Shoulders and arms - KEEP: lean, muscled, tan; ADAPT: small brown feathers over the shoulders, forearms with fine black scales from the elbow down.
+7. Hands - KEEP: black, four long hooked crimson claws; ADAPT: real talons, glossy crimson turning black at the root.
+8. Straps - KEEP: two that meet in a V over the chest; ADAPT: long blue cloth bands, wrapped and crossed over the chest and again over the back.
+9. Garment - KEEP: one short, close, blue piece from chest to hips; ADAPT: made of the same wrapped cloth bands, layer over layer, worn.
+10. Hem - KEEP: ragged; ADAPT: ends of the bands hang to the middle of the thighs, longer at the sides.
+11. Upper back - ADAPT: covered by short brown feathers between the wing roots.
+12. Back of the garment - KEEP: blue over waist and hips; ADAPT: two long torn cloth ends that trail behind her in flight.
+13. Wings - KEEP: two very large bird wings, bent at the height of the hair, one long curve down to a point beside the hips; ADAPT: the anatomy of a real eagle, with separate long feathers at the tip.
+14. Front half of each wing - KEEP: dark brown, a little purple.
+15. Rear half of each wing - KEEP: long parallel orange brown feathers with golden streaks; ADAPT: a thin dark band before their tips.
+16. Rear edge - KEEP: saw teeth of feather tips.
+17. Underside of the wings - ADAPT: the same two bands, paler gold.
+18. Thighs - KEEP: strong; ADAPT: covered by dense short brown and straw feathers, as the thighs of an eagle.
+19. Lower legs - KEEP: of a bird, high sharp heel, thin shank turning black; ADAPT: fine scales.
+20. Feet - KEEP: black, three toes in front and one behind, crimson claws; ADAPT: longer hind claw, as an eagle.
+OPTION: THIS OPTION is "Modern": what this very harpy would be if she were designed today for a realistic strategy game: same role, outline, colours and claws, but bird and woman grow into each other with real anatomy. No armour, no metal, no emblem.
