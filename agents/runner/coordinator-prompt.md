@@ -16,8 +16,9 @@ Portuguese in your final message; files and commits are in English.
    review, and tasks whose implementer is not codex. One task at a time.
 2. Worktree: `../warlords-<id>` on the task's `branch`. Create it from
    the branch, or from `origin/main` if that is missing too (`npm ci` in `hub/`
-   for Hub tasks). If it exists, commit any
-   leftover changes as `WIP <id>` first.
+   for Hub tasks). If it exists and is on the task's branch, commit any
+   leftover changes as `WIP <id>` first; on any other branch it belongs to
+   another session: do not touch it, set the task `blocked` and move on.
 3. Implement with the TDD skill: failing test first, then the code. Stay in
    the task's `scope`. Run `npm test`, `npm run test:e2e` and
    `npm run validate-content` in `hub/` when the task touches the Hub or
@@ -48,7 +49,8 @@ Portuguese in your final message; files and commits are in English.
    `git merge --no-ff origin/<branch>` with the Codex trailer, set the task
    `status: done`, update `PROGRESS.md` in the same commit, push `main`,
    `systemctl --user restart warlords-hub`, remove `/tmp/wl-<id>`. Non-blocking notes go into an existing
-   follow-up task or a new `todo` task.
+   follow-up task or a new `todo` task, with the number of
+   `agents/new-task.sh codex <slug> --no-worktree`.
 8. Request changes: write the findings into the task file as a numbered
    `Reviewer (Codex)` note, `status: changes`, `attempts` + 1, commit and
    push, and go back to step 3. Past `max_attempts`: `status: blocked`

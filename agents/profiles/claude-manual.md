@@ -34,8 +34,8 @@ request for one stage of one unit.
   owner's approvals and notes), and nothing else. Leave the changes of others.
 - Do only the stage asked, in your own worktree and task, merge it as review
   and stop. The owner starts the next stage in the Hub. Never start another run.
-- Other runs may be working on other units. Take the next free task number,
-  looking at `tasks/` and at all branches.
+- Other runs may be working on other units. Get your task number from
+  `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
 - The owner reads the last message on a phone: short, in Portuguese, what to
   look at and what to decide. A question ends the turn; the answer arrives as
   the next message.
