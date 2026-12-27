@@ -183,8 +183,8 @@
       "title": "Conceito final: Madeira Quente e Funda Amarela"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -245,8 +245,8 @@
       "title": "Chassis"
     },
     "concept/arm": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -286,8 +286,8 @@
       "title": "Throwing arm"
     },
     "concept/weight": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -327,8 +327,8 @@
       "title": "Counterweight"
     },
     "concept/sling": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -368,8 +368,8 @@
       "title": "Sling"
     },
     "concept/ball": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -409,8 +409,8 @@
       "title": "Ball"
     },
     "concept/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -450,8 +450,8 @@
       "title": "Winch"
     },
     "concept/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -491,8 +491,8 @@
       "title": "Wheel"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -553,8 +553,8 @@
       "title": "Chassis"
     },
     "views/arm": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -615,8 +615,8 @@
       "title": "Throwing arm"
     },
     "views/weight": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -677,8 +677,8 @@
       "title": "Counterweight"
     },
     "views/sling": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -739,8 +739,8 @@
       "title": "Sling"
     },
     "views/ball": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -801,8 +801,8 @@
       "title": "Ball"
     },
     "views/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -863,8 +863,8 @@
       "title": "Winch"
     },
     "views/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -933,6 +933,16 @@
     },
     "concept": {
       "done": "2026-12-27T02:08:30.629Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T02:46:07.578Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T02:46:07.578Z",
       "by": "owner",
       "concept": "v001"
     }
