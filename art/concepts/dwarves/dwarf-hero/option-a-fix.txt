@@ -1,0 +1,2 @@
+in-game.png: the shaft of the hammer is far too long: the whole hammer is 1.1 m, about three quarters of the height of the man. He holds it at the lower third, and the head is a fifth larger.
+sheet.png and in-game.png: the golden collar plate is smooth metal with small shallow hammer marks, NO engraved scrolls or leaves.
