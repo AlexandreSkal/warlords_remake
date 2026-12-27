@@ -1,7 +1,7 @@
 ---
 id: T518
 title: Titan (Dwarf) pieces and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T518-titan-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the pieces and views of the Titan in the Hub, and choose its size (the bearers at 1.40 m or the group at 5.6 m).
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ body without gear, each piece alone and the four sides of each. Steps `gear` and
       `throne`, `standard` and `pole` alone; 2048 px, white.
 - [x] Four sides of each in `views/`; `check_views.py` passes.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-27); marked `gear` and `views`.
 
 ## Implementer report
 

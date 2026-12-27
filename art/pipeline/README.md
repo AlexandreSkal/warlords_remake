@@ -337,6 +337,10 @@ Codex is at its image limit. Each candidate in its own scratch folder:
 | Rig (optional) | Tripo rig, topology `biped`, spec `unreal`, on a clean T-pose body: pilot gave 87 bones with UE5 Mannequin names. Presets `walk`, `slash`, `idle`, `hurt` exist. Export **FBX** (keeps skeleton, weights and clips). |
 | Export | **FBX** for Blender/Unreal (keeps quads, opens directly). Tripo GLB uses meshopt compression that the distro Blender cannot read: decode with `npx @gltf-transform/cli copy in.glb out.glb` for the Hub preview. |
 
+Downloads: use `curl` with the signed URL. On 2026-12-27 it passed on this machine, over HTTP/1.1 and HTTP/2, also for an export of
+2026-12-25, while Python's `urllib` got 403 (T522). From T347 to T505 every download was refused, so those units and buildings have no
+Tripo model; why it passes now is not known. Try one old export before spending credits.
+
 Record for every run: task ID, model version, settings, credits, result
 notes. Put them in the version's notes.
 
