@@ -28,7 +28,7 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Griffon, 
 - [x] The blow lands on frame 17 of 32
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Trained by button and by key, at an Eyrie of level 2
-- [ ] Imported (assets copied from the worktree) and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [x] Pictures and a film of a match in the Hub, in review
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
@@ -44,6 +44,8 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Griffon, 
 The contact frame failed first and passes now. The new lines for training passed at once: the button and key existed.
 In the worktree: all `Warlords` tests in four engines but `Hud.Screen.Upgrade` (memory, T444). Four failed: three on a
 cache file that two engines wrote at a time, passed alone; `Base.Orders`, corrected as above.
+
+In the primary checkout after the merge: built, 170 of 170, the audit finds the same units, trained by a click on its card in a match.
 
 In matches: trained by G, selected, ordered by clicks to fly and to attack a Berserker; fought a red Griffon in the air and
 fell; both colours of side; shadow and life bar. Not looked at: Walk, a flock, `L_Westeros`.
