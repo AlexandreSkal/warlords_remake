@@ -137,6 +137,18 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -18000.f : -20000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for with its own card"), Test.Last(TEXT("place"), TEXT("brewery")));
 	}
+	for (UWarBody* Body : Test.Match->Bodies())
+	{
+		if (UWarBuilding* Base = Cast<UWarBuilding>(Body)) { Base->Level = 4; } // the College needs it
+	}
+	for (const bool bKeys : {true, false}) // O, because C is the Citadel
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::O) : Screen.Pick(TEXT("college"));
+		TestTrue(TEXT("a College is in hand"), Screen.Placing().Type == TEXT("college"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -18000.f : -20000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for beside the Citadel"), Test.Last(TEXT("place"), TEXT("college")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));

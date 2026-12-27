@@ -916,6 +916,16 @@ bool FWarBannersTest::RunTest(const FString&)
 	TestTrue(TEXT("no flags beside the Brewery"), Parts(*Brewery) == 1);
 	TestEqual(TEXT("and the work raises its walls"), Hall->Progress, Brewery->Built);
 	TestEqual(TEXT("the Brewery leaves its own rubble"), GetNameSafe(Hall->Rubble), FString(TEXT("SM_BreweryRubble")));
+	UWarBuilding* College = Test.Building(TEXT("college"), 27000.f, 0.f, 2, false);
+	const ARTSBuilding* Turrets = College ? Cast<ARTSBuilding>(College->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the College has its model"), Turrets))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the arch of the College shows its side"), Turrets->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("no flags beside the College"), Parts(*College) == 1);
+	TestEqual(TEXT("and the work raises its tower"), Turrets->Progress, College->Built);
+	TestEqual(TEXT("the College leaves its own rubble"), GetNameSafe(Turrets->Rubble), FString(TEXT("SM_CollegeRubble")));
 	return true;
 }
 
