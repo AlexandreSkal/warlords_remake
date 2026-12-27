@@ -39,7 +39,7 @@ the design `dwarves/hud-panels` `concept/character@v001` (VA02) in the chat of 2
 ## Acceptance checks
 
 - [x] A new test fails before the change and passes after it.
-- [ ] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
+- [x] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
 - [x] Pictures of a real match at both sizes were looked at.
 
 ## Implementer report
