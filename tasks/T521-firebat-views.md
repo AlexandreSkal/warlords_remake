@@ -1,7 +1,7 @@
 ---
 id: T521
 title: Firebat body, wing and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T521-firebat-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the body, the wing and their sides of the Firebat in the Hub, or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ without gear, each piece alone and the four sides of each. Steps `gear` and `vie
 - [x] `views/body` (four sides, top, bottom) and `views/wing` (four sides, leading edge), 2048 px, white.
 - [x] `check_views.py` passes: the sides match each other.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-27); `gear` and `views` marked.
 
 ## Implementer report
 
