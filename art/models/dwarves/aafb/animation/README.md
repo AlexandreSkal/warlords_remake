@@ -1,6 +1,6 @@
 # Firebat, clips (T541)
 
-Art step 8. Files are in the Hub under `animation/*`. In place, 24 fps. It never stands:
+Art step 8. Files are in the Hub under `animation/*`. The editable `firebat-clips.blend`, with all six clips, is a file of `animation/idle` v001. In place, 24 fps. It never stands:
 **the height is in the clips** (`pelvis` 2 m above its rest place, as the Eagle and the Dragon).
 
 ```
