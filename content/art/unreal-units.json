@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-27T23:18:33Z",
+  "audited": "2026-12-27T23:35:28Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -377,6 +377,33 @@
         {
           "clip": "Run",
           "speed": 570
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Harpy/BP_HarpyUnit",
+      "name": "BP_HarpyUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 31,
+      "topBone": "root",
+      "triangles": 5972,
+      "vertices": 5607,
+      "farVertices": 399,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 444,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 300
+        },
+        {
+          "clip": "Run",
+          "speed": 450
         }
       ],
       "movingClips": []
