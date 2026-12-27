@@ -1,7 +1,7 @@
 ---
 id: T483
 title: Construction animation of the Dwarf Mortar, from empty ground to the finished machine
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T483-mortar-going-up
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch both films in the Hub; go on to the game step there, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ run backwards. Style Original (WBC2). Method of the Workshop (T449).
 - [x] `verify_going_up.py` passes: empty ground at 0; at 0.30, 0.56 and 1 the approved stages and light model; no jumps.
 - [x] The film shows it in the game camera, with only Dwarven Smiths, each with a job.
 - [x] A second film stops the work and runs it backwards.
-- [ ] The owner accepts it; then mark `animation`.
+- [x] The owner accepted it and the Hub marked `animation` (2026-12-26).
 
 ## Implementer report
 
