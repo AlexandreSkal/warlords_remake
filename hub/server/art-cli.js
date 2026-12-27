@@ -26,7 +26,7 @@ import { loadRaceStyle } from './race-style.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
-const media = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+const media = resolve(process.env.HUB_ART_MEDIA_DIR || join(content, '../../warlords-media'));
 
 function parse(argv) {
   const positional = [];

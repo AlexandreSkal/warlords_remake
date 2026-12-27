@@ -54,7 +54,7 @@ const uiNotes = join(hub, '../reverse-engineering/notes/wbc2-ui.json');
 const aoe2UiNotes = join(hub, '../reverse-engineering/notes/aoe2-ui.json');
 const backups = resolve(process.env.HUB_BACKUP_DIR || join(hub, 'backups'));
 // Art videos and models stay outside git (owner, 2026-12-22).
-const artMedia = resolve(process.env.HUB_ART_MEDIA_DIR || join(hub, '../../warlords-media'));
+const artMedia = resolve(process.env.HUB_ART_MEDIA_DIR || join(content, '../../warlords-media'));
 const matches = resolve(process.env.HUB_MATCHES_DIR || join(artMedia, 'matches'));
 const artMaxUpload = Number(process.env.HUB_ART_MAX_UPLOAD_MB || 1024) * 1024 * 1024;
 const modelTypes = {

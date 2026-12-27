@@ -407,7 +407,7 @@ shown. Unit pages link to it from the Art pipeline panel.
   Versions never overwrite older ones; approving moves a pointer.
 - Images are stored next to the manifest, in git. Videos, GLB, FBX, blend
   and other files go to `HUB_ART_MEDIA_DIR` (default `../../warlords-media`
-  from `hub/`, that is `~/Projects/warlords-media/art/...`), outside git.
+  from the content folder, that is `~/Projects/warlords-media/art/...`), outside git.
 - Uploads are raw POST bodies limited by `HUB_ART_MAX_UPLOAD_MB` (default
   1024). `/art-media/...` serves the files with Range support.
 - The 3D view decodes Tripo's meshopt GLBs; the page CSP allows
