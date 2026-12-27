@@ -44,6 +44,45 @@ against the manual.
    (`FUN_00488bd0`), −20 % for each of three flags at unit+0xa6
    (probably weather/visibility). Final 1..99 %.
 
+## Towers and their garrison (T475)
+
+From the program (1.04). Marked (seen): also read on the panel of a tower in a
+match on 2026-12-27, Humans against the computer.
+
+- **Who may go in** (`0x513170`): small and medium units on the ground. Not:
+  builders without being heroes (`0x51a590`), animals (`0x51dfe0`), the Eye of
+  Oros, and units with bit 21 of `+0x1a8` (not identified). Infantry may.
+- **Four fit** (`0x523140`), the tower must be finished (`0x523100`). Ten more
+  sent to a full one stayed outside (seen).
+- **What each adds**, all together (seen for Squire, Pikeman and Hero):
+
+  | Inside | Speed | Combat | Damage | Range |
+  |---|---|---|---|---|
+  | infantry (all who do not shoot) | 1 | 3 | | |
+  | advanced infantry (`A` in STATUS of Army.cfg) | 2 | 6 | | |
+  | missile (`M`) | | | 10 | 1 |
+  | advanced missile, casters | | | 20 | 1 |
+  | hero | 2 | 6 | 20 | 2 |
+
+  Combat `0x520520`, Speed `0x520800`, the rest `0x523d50`. With a set of
+  Dwarven Treasure a hero gives three times as much. On the side of a computer each
+  infantry adds 1 Combat more. We have neither.
+- **Type of the damage** (`0x523d50`): of the unit inside with the highest own
+  Combat, infantry and hero included; on a tie, of who came first. Not the
+  first and not the most: with 2 Squires, a Pikeman and a Hero the text of the tower
+  showed the crushing damage of the Hero (seen). All Human mages have Combat 10,
+  so among them the first decides until one gains a level.
+- **Look of the missile** (`0x5228e0`): of the shooter with the highest Combat.
+- **Range** (`0x5226c0`): a square of Range cells around the *middle* cell of
+  the tower. A unit instead strikes at Range + 1 cells from the *nearest* cell of
+  its target. So a tower of 12 reaches as far from its wall as a Crossbow of 10. A
+  target it has is kept to Range + 2 (`0x5287c0`).
+  In play only bounds were seen: a Ballista (range 14) shot at a tower with range 14
+  and 16 and was not shot at. No target was seen crossing the edge.
+- **Inside** they get hits back twice as fast (`0x512360`).
+- **Out**: Unload Troops (O) lets all out, a click on a picture that one (seen,
+  `0x523230`). When the tower falls each loses 30 hits (`0x520b10`).
+
 ## Open
 
 - Identify the ÷4 condition, the missile 1/6 term and the +0xa6 flags.
