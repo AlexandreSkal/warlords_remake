@@ -1602,6 +1602,84 @@
         }
       ],
       "title": "Nível 3 no jogo"
+    },
+    "upgrade/to-level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:35.587Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152934,
+              "sha256": "5aa29eb65a12aa685243d7b5f9b86b6ce034cc160bd5dcf7fd6b99cfa58ca718"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 146892,
+              "sha256": "d54a15aaa65148a3e5154a26aa165222bba828f9142bc033cc115a9154c84278"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "eyrie-level-2",
+              "code": "BAE1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Eyrie Level 2"
+    },
+    "upgrade/to-level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:35.654Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 153049,
+              "sha256": "72d68afabad96362d4886f02f9f46f5c0d9bef1824547c9c6d77683683e59bb7"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 146892,
+              "sha256": "d54a15aaa65148a3e5154a26aa165222bba828f9142bc033cc115a9154c84278"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "eyrie-level-3",
+              "code": "BAE2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Eyrie Level 3"
     }
   },
   "steps": {

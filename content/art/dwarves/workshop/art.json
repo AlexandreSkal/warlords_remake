@@ -844,6 +844,84 @@
         }
       ],
       "title": "No jogo"
+    },
+    "upgrade/fletcher": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:32.739Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 180696,
+              "sha256": "323487fd77e4c261e932575223635965919038911f3efaab11a07abb122fc1ac"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 182890,
+              "sha256": "a8b651217e7e0f181859933338788fbec08960c51aa593fcab1621df55c46bb3"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "fletcher",
+              "code": "PFLE"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fletcher"
+    },
+    "upgrade/bowyer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:32.989Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 167331,
+              "sha256": "277012f34f5d9a4910ed8de5b146206e69d4939a5dbdd71c1acf91731d1d5773"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 213760,
+              "sha256": "c2143bb1d7e0dc8c723ddbbc146f32508633fd563702d8bab4a7055abeef22a9"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "bowyer",
+              "code": "PBOW"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Bowyer"
     }
   },
   "steps": {

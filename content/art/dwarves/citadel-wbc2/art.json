@@ -2418,6 +2418,240 @@
         }
       ],
       "title": "Nível 5 no jogo"
+    },
+    "upgrade/to-level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:30.716Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157444,
+              "sha256": "2c88664c5aa57fb6e10d63cf913f7f12747cb08792a15495b0157e0c1c4bbb5d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 207064,
+              "sha256": "922665715eac464ed9762b9013339aaaea39c3bf9d446f1b34e9fe4a34fbddcf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-2",
+              "code": "BKD1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Citadel Level 2"
+    },
+    "upgrade/to-level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:30.791Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157483,
+              "sha256": "9c6732384ac6e7ef7d4033809cb2569591a0e03bc5f3339930360c8d177fdade"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 207064,
+              "sha256": "922665715eac464ed9762b9013339aaaea39c3bf9d446f1b34e9fe4a34fbddcf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-3",
+              "code": "BKD2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Citadel Level 3"
+    },
+    "upgrade/to-level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:30.859Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157251,
+              "sha256": "b9f52b4383c9e10af53153b1c298bb5390eb271a54227acacbf809cdbf56a2e6"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 207064,
+              "sha256": "922665715eac464ed9762b9013339aaaea39c3bf9d446f1b34e9fe4a34fbddcf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-4",
+              "code": "BKD3"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Citadel Level 4"
+    },
+    "upgrade/to-level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:30.920Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157440,
+              "sha256": "134c2b1006157717e327884341aeee084c72fe16a63e1cc8bfd3e75bccca8cb3"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 207064,
+              "sha256": "922665715eac464ed9762b9013339aaaea39c3bf9d446f1b34e9fe4a34fbddcf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-5",
+              "code": "BKD4"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Citadel Level 5"
+    },
+    "upgrade/palace-messenger": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:31.236Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 174861,
+              "sha256": "48e2889296bd54aa829f53b1a605c0e0a55f844da86793e48f5655c9a7d5858b"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 369876,
+              "sha256": "141c60a7c688726665f1106e64ce3dfb196a4c1af65e3a7226996a578dbe87aa"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "palace-messenger",
+              "code": "PMSG"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Messenger"
+    },
+    "upgrade/royal-messenger": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:31.306Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 174843,
+              "sha256": "37ea7b2ee62ab52b2609c046392e0d80fefa2b0e8aa94bad0a091999fae58ada"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 369876,
+              "sha256": "141c60a7c688726665f1106e64ce3dfb196a4c1af65e3a7226996a578dbe87aa"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "royal-messenger",
+              "code": "PMSR"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Royal Messenger"
     }
   },
   "steps": {
