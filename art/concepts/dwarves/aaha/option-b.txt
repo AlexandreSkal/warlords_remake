@@ -1,0 +1,23 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race. Take from images 6 and 7 the materials, palette, wear and hard tired face, never shapes, beard or clothes: soot, undyed wool, cracked leather, muted earth colours, one worn blue.
+PARTS:
+1. Crown - KEEP: two small dark tufts on top of the head; ADAPT: thicker.
+2. Hair - KEEP: a wild round mop to the jaw, wider than the face, dull straw blond; ADAPT: matted in heavy locks like raw wool, sooty.
+3. Face - KEEP: lean, bony, strong jaw; ADAPT: weathered and tired, broken nose, one old scar, dirt.
+4. Eyes - KEEP: dark under a heavy brow.
+5. Neck - KEEP; ADAPT: thicker, sinewy.
+6. Shoulders and arms - KEEP: bare, tan; ADAPT: broader and stronger, like a mason, dirty skin, forearms darkening to soot black towards the hands.
+7. Hands - KEEP: black, four long hooked dark crimson claws; ADAPT: a quarter larger and thicker, cracked horn.
+8. Straps - KEEP: two straps that widen over the chest and meet in a V; ADAPT: broad heavy straps, coarse seams.
+9. Garment - KEEP: one short blue piece from chest to hips; ADAPT: heavy worn blue wool, a tunic to the middle of the thighs, held by one plain cracked leather belt.
+10. Hem - KEEP: ragged; ADAPT: big torn points, frayed, muddy.
+11. Upper back - KEEP: bare between the straps.
+12. Back of the garment - KEEP: blue; ADAPT: the largest blue spot, a broad torn flap over the hips, easy to see from the game camera from behind and above.
+13. Wings - KEEP: two very large bird wings, bent at the height of the hair, one long curve down to a point beside the hips; ADAPT: heavier, few big clear feathers.
+14. Front half of each wing - KEEP: dark brown; ADAPT: overlapping broad feathers, like slates of a roof, sooty.
+15. Rear half of each wing - KEEP: one row of long parallel orange brown feathers with golden streaks; ADAPT: broader feathers, clear contrast with the front half.
+16. Rear edge - KEEP: saw teeth; ADAPT: larger, two or three broken feathers.
+17. Underside of the wings - KEEP: the same two bands, darker.
+18. Thighs - KEEP: strong, tan; ADAPT: heavier, half covered by the tunic.
+19. Lower legs - KEEP: of a bird, high sharp heel, thin shank turning black; ADAPT: a third thicker, with rough horn scales.
+20. Feet - KEEP: black, three toes in front and one behind, dark crimson claws; ADAPT: a quarter larger, blunt with use.
+OPTION: THIS OPTION is "Our style": the same harpy as a hard old fighter of the mountains of our dwarves: heavy, sooty, scarred, with few big clear shapes. No armour, no metal but one small belt buckle, no emblem.

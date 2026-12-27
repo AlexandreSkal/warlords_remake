@@ -125,6 +125,60 @@
         }
       ],
       "title": "Moderna: Brasa sob a Pele"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:37:45.520Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail, nothing added. The sheet shows it from above and from the side at one scale; in the battle the bats now have their right size, about a fifth smaller",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 446934,
+              "sha256": "834a85a06c64816eac731a9bd98447c6faf1468a9710a74499a6340976e47052"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2417547,
+              "sha256": "9a9a0f1544ecadc446fe3785645324eb1967a601637a14da174dde86a174f676"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1086781,
+              "sha256": "ac26502f0d2b7e4e87e24eed5b4c6daa8f69598ece546c77f160e65d220d6d13"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/aafb/character-*-prompt.txt, order in character.md",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Firebat portrait and game views (AAFB), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1672 to 2048 px. The ears are longer than on the sprite, as in VA01; from the side they are drawn shorter than in the front"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final"
     }
   },
   "steps": {

@@ -1,0 +1,130 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aaha",
+  "name": "Harpy",
+  "unitId": "aaha",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:42:23.393Z",
+          "author": "claude",
+          "note": "The WBC2 original as a real being: blond mop, two-tone brown wings, short ragged garment in our blue, bird shanks, crimson claws.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1628803,
+              "sha256": "b1a4df290eeb3062ea8c8120bc05abb0bfaf3a656cd5a5738dc800375ae05d54"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2488469,
+              "sha256": "062c7db3d78a931fe5de578f748eddd2fc82b8be6db7857a3a59a6ee6df10634"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aaha/option-prompt.txt + option-a.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The two straps read as one V neckline and not as separate panels; the sides of the chest are covered on purpose; the claws are a brighter red than the original; the two dark tufts are missing in the battle."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Asas Castanhas e Garras Rubras"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:42:23.875Z",
+          "author": "claude",
+          "note": "A hard old fighter: matted hair, scars, heavier feathers and claws, a longer torn wool tunic with a leather belt.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1890304,
+              "sha256": "cb5448727cdc1f7e12df8df56c8f13c0157a0f2cc06b6338c80c8496a0e70fc5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2264799,
+              "sha256": "4db472fd84cae7ef46a29fcc1e498d0a9ed7c927d5781f4cee89b0415e96c9c8"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aaha/option-prompt.txt + option-b.txt, corrected with fix_option.sh; blue of the straps calmed with calm_blue.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The two small dark tufts of the crown got lost, the tunic covers the upper back, the straps are a stronger blue than the tunic, and the shanks are black up to the heel and thick."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Harpia da Montanha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:42:24.231Z",
+          "author": "claude",
+          "note": "Bird and woman grow into each other: feathered shoulders and thighs, scaled forearms, owl tufts, wrapped blue cloth with two trailing ends.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2101574,
+              "sha256": "dfb4e7f91a2f235a75f43d8859caaccb93cd31e74d16a969925c55ffaebb2d96"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2450768,
+              "sha256": "2a0697b026043e359322e9d718149a2765ed0b8a8b2750b28e2ce528ea689510"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aaha/option-prompt.txt + option-c.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The hair became a mane about twice as wide as in the original and hides the wing roots from behind; the cloth ends are longer in the battle than in the sheet; the legs are straighter than the original."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Mulher e Ave"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+Master concept for a 3D game model of a grown-up, realistic war game: the FIREBAT, a big red and black bat, wing span 2.6 m.
+Image 1 is the APPROVED firebat from the strict front: redraw exactly this animal, same pose, same proportions, in full detail. Image 2 shows the same animal from the front and from behind, both from above: the build of its wings and stripes. Image 3 is the original of the old game (its red or bright green back stripe is BLUE here), only to check the design.
+
+STRICT FRONT VIEW, camera level with the body, muzzle straight to the camera, left and right mirror each other exactly in pose and height. Wings spread level to both sides, almost edge-on, the wrist a little higher than the shoulder, tips slightly lower. The wings fill 92 percent of the width of the picture.
+
+KEEP EVERY PART:
+- Muzzle: short blunt wedge, narrower than the skull, brightest red of the head, two nostrils. Mouth closed: a thin dark line below it.
+- Skull: small, wedge-shaped, widest at the ears, red mottled with black. Two small, almost black eyes at its sides.
+- Ears: two, large, narrow, pointed, spread outward and up like horns; red in front, black edge.
+- Neck: short, thick, dark red with black patches, black below.
+- Body: seen behind the head as the round front of a fat egg, as wide as 0.14 of the span: bright red above, darker red flanks, black belly. On its top, between the ears, the blue back stripe, a bright red band on each side of it, and then one black stripe on each side.
+- Wing arm: one thick straight black bone along the whole front edge, slightly bent at the wrist, running on past the skin as a long thin bare black point.
+- Finger: exactly ONE thick straight black bone in each wing, from the wrist half way along the arm to the longest point of the rear edge; from the front it is seen short, pointing a little down below the arm.
+- Skin: one sheet of bright red leather finely mottled with black, darker beside the bones and near the tip, seen as a narrow band below the arm; rear edge with deep hollows between three points, a small one near the body, the longest at the finger, a small one in the outer half; thin black rim.
+- Wrist claw: one short bent RED thumb with a dark root on each wing, at the wrist, pointing to the camera.
+
+THE ANIMAL, in full detail: a real animal, photographed for a natural history book. Very short dense fur on head, neck and body, so short that the shapes stay smooth and firm; thin wing leather with fine branching veins, small wrinkles and folds; the bones are dark hide over bone and tendon, slightly knobbly, not painted pipes; ears of thin skin with a dark inner hollow and fine ridges; moist nostrils; worn horn on the claws. Solid shapes that a modeller can follow. No plastic shine, no toy, no cartoon.
+Colours: saturated bright red and deep black. The only blue is the back stripe, worn medium blue #2F5FA8, dyed into the fur. No orange, no glow, no embers, no fire, no collar or ruff of long fur, no fangs, no spikes. Exactly one head, two ears, two wings, ONE finger bone in each wing. No legs seen, no tail, no arms, no rider, no saddle, no armour.
+Orthographic look, no perspective. Pure plain white background, no ground, no shadow, no text, soft neutral even light without hard highlights. One animal only, nothing cut, clear margin on every side.
