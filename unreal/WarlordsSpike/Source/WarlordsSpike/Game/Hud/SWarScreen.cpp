@@ -366,6 +366,20 @@ TSharedRef<SWidget> SWarScreen::Image(const FSlateBrush* Brush, float Size)
 	return SNew(SBox).WidthOverride(Size).HeightOverride(Size).Visibility(EVisibility::HitTestInvisible)[SNew(SImage).Image(Brush)];
 }
 
+TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float Size, float Letters, FColour Colour)
+{
+	const auto Now = [this, Type] { return Art->Face(Type()); };
+	return SNew(SBox).WidthOverride(Size).HeightOverride(Size).Visibility(EVisibility::HitTestInvisible)
+	[
+		SNew(SOverlay)
+		+ SOverlay::Slot()[ShownWhen([Now] { return Now() != nullptr; }, SNew(SImage).Image_Lambda(Now))]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			ShownWhen([Now] { return Now() == nullptr; }, Words([Name] { return WarHud::Initials(Name()); }, Letters, Colour))
+		]
+	];
+}
+
 TSharedRef<SWidget> SWarScreen::MessageBar()
 {
 	const auto Shown = [this] { return Screen->Messages().Shown(); };
@@ -461,7 +475,7 @@ TSharedRef<SWidget> SWarScreen::SelectionPicture()
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 					[
 						ShownWhen([Panel, IsMine] { return !Panel().bHero && !IsMine(); },
-							Words([Panel] { return WarHud::Initials(Panel().Title); }, 46.f, [Panel] { return Panel().bEnemy ? FArt::Red : FArt::OfType(Panel().Type); }))
+							Face([Panel] { return FName(Panel().Type); }, [Panel] { return Panel().Title; }, 104.f, 46.f, [Panel] { return Panel().bEnemy ? FArt::Red : FArt::OfType(Panel().Type); }))
 					]
 				]
 			]
@@ -493,7 +507,7 @@ TSharedRef<SWidget> SWarScreen::QueueRow()
 						.ContentPadding(0.f)
 						.OnClicked_Lambda([this, Index] { Screen->CancelQueued(Index); return FReply::Handled(); })
 						[
-							Words([Slot] { return Slot() ? WarHud::Initials(Slot()->Name) : FString(); }, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })
+							Face([Slot] { return Slot() ? Slot()->What : NAME_None; }, [Slot] { return Slot() ? Slot()->Name : FString(); }, 34.f, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })
 						]
 					]
 				])
@@ -524,7 +538,7 @@ TSharedRef<SWidget> SWarScreen::GroupTiles()
 					.OnClicked_Lambda([this, Tile] { if (Tile()) { Screen->NarrowTo(FName(Tile()->Type), ShiftDown()); } return FReply::Handled(); })
 					[
 						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().HAlign(HAlign_Center)[Words([Tile] { return Tile() ? WarHud::Initials(Tile()->Name) : FString(); }, 22.f, [Tile] { return Tile() ? FArt::OfType(Tile()->Type) : FArt::Pale; })]
+						+ SVerticalBox::Slot().HAlign(HAlign_Center)[Face([Tile] { return Tile() ? Tile()->Type : NAME_None; }, [Tile] { return Tile() ? Tile()->Name : FString(); }, 40.f, 22.f, [Tile] { return Tile() ? FArt::OfType(Tile()->Type) : FArt::Pale; })]
 						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words([Tile] { return Tile() ? FString::Printf(TEXT("x%d"), Tile()->Count) : FString(); }, 16.f, FArt::Pale)]
 						+ SVerticalBox::Slot().AutoHeight()[SNew(SWarBar).Height(6.f).Part([Tile] { return Tile() && Tile()->MaxHits > 0.f ? Tile()->Hits / Tile()->MaxHits : -1.f; }).Colour(OfHits)]
 					]
@@ -695,7 +709,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		.Padding(0.f)
 		.ColorAndOpacity_Lambda([Now] { return Now() && !Now()->Why.IsEmpty() ? FLinearColor(0.5f, 0.5f, 0.5f) : FLinearColor::White; })
 		[
-			SNew(SBox).WidthOverride(174.f).HeightOverride(78.f)
+			SNew(SBox).WidthOverride(204.f).HeightOverride(78.f)
 			[
 				SNew(SButton)
 				.ButtonStyle(&Art->Card)
@@ -707,12 +721,9 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 					[
-						SNew(SBox).WidthOverride(42.f).HeightOverride(56.f)
+						SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(4.f)
 						[
-							SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(2.f).HAlign(HAlign_Center).VAlign(VAlign_Center)
-							[
-								Words([Now] { return Now() ? WarHud::Initials(Now()->Name) : FString(); }, 20.f, [Now] { return Now() ? FArt::OfType(Now()->Id) : FArt::Pale; })
-							]
+							Face([Now] { return Now() ? Now()->Id : NAME_None; }, [Now] { return Now() ? Now()->Name : FString(); }, 56.f, 20.f, [Now] { return Now() ? FArt::OfType(Now()->Id) : FArt::Pale; })
 						]
 					]
 					+ SHorizontalBox::Slot().Padding(6.f, 0.f, 0.f, 0.f)

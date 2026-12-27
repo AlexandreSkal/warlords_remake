@@ -40,6 +40,9 @@ private:
 	TSharedRef<SWidget> ShownWhen(FShown Shown, const TSharedRef<SWidget>& Inside);
 	TSharedRef<SWidget> Image(const FSlateBrush* Brush, float Size);
 
+	/** What a unit or building looks like, in a square of Size; one without a picture shows the initials of its name. */
+	TSharedRef<SWidget> Face(TFunction<FName()> Type, FWords Name, float Size, float Letters, FColour Colour);
+
 	TSharedRef<SWidget> MessageBar();
 	TSharedRef<SWidget> Stocks();
 	TSharedRef<SWidget> Portrait();

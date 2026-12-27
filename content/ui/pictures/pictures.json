@@ -1,0 +1,170 @@
+{
+  "format": "warlords-pictures",
+  "version": 1,
+  "summary": "The picture of each unit and building on the cards of the game, made from its 3D model by art/pipeline/tools/unit_picture.py. Transparent: the game draws what is behind.",
+  "size": 256,
+  "pictures": {
+    "ballista": {
+      "art": "dwarves/ballista",
+      "clip": "idle",
+      "at": 0,
+      "turn": 300,
+      "up": 30
+    },
+    "battering-ram": {
+      "art": "dwarves/asba",
+      "clip": "idle",
+      "at": 0,
+      "turn": 212,
+      "up": 22
+    },
+    "catapult": {
+      "art": "dwarves/asca",
+      "clip": "idle",
+      "at": 0,
+      "turn": 220,
+      "up": 25
+    },
+    "daemon": {
+      "art": "daemons/aade",
+      "clip": "idle",
+      "at": 0,
+      "turn": 275,
+      "up": 5
+    },
+    "dragon": {
+      "art": "dwarves/aadr",
+      "clip": "walk",
+      "at": 0,
+      "turn": 200,
+      "up": 12
+    },
+    "dwarf-berserker": {
+      "art": "dwarves/dwarf-berserker",
+      "clip": "idle",
+      "at": 0,
+      "turn": 275,
+      "up": 8
+    },
+    "dwarf-crossbow": {
+      "art": "dwarves/dwarf-crossbow",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 8
+    },
+    "dwarf-infantry": {
+      "art": "dwarves/dwarf-infantry",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 8
+    },
+    "dwarf-lord": {
+      "art": "dwarves/dwarf-lord",
+      "clip": "idle",
+      "at": 0,
+      "turn": 268,
+      "up": 8
+    },
+    "dwarf-runner": {
+      "art": "dwarves/dwarf-runner",
+      "clip": "idle",
+      "at": 0,
+      "turn": 275,
+      "up": 8
+    },
+    "dwarven-smith": {
+      "art": "dwarves/dwarven-smith",
+      "clip": "idle",
+      "at": 0,
+      "turn": 278,
+      "up": 8
+    },
+    "eagle": {
+      "art": "dwarves/aaeg",
+      "clip": "walk",
+      "at": 0,
+      "turn": 215,
+      "up": 15
+    },
+    "griffon": {
+      "art": "dwarves/aari",
+      "clip": "walk",
+      "at": 0,
+      "turn": 217,
+      "up": 12
+    },
+    "minotaur": {
+      "art": "minotaurs/minotaur",
+      "clip": "idle",
+      "at": 0,
+      "turn": 280,
+      "up": 8
+    },
+    "peasant": {
+      "art": "humans/peasant",
+      "clip": "idle",
+      "at": 0,
+      "turn": 290,
+      "up": 8
+    },
+    "runelord": {
+      "art": "dwarves/runelord",
+      "clip": "idle",
+      "at": 0,
+      "turn": 305,
+      "up": 8
+    },
+    "citadel": {
+      "art": "dwarves/citadel-wbc2",
+      "turn": 270,
+      "up": 35
+    },
+    "armory": {
+      "art": "dwarves/armory",
+      "turn": 315,
+      "up": 32
+    },
+    "foundry": {
+      "art": "dwarves/foundry",
+      "turn": 290,
+      "up": 32
+    },
+    "workshop": {
+      "art": "dwarves/workshop",
+      "turn": 270,
+      "up": 32
+    },
+    "trading-post": {
+      "art": "dwarves/trading-post",
+      "turn": 270,
+      "up": 35
+    },
+    "mortar": {
+      "art": "dwarves/mortar",
+      "turn": 285,
+      "up": 30
+    },
+    "brewery": {
+      "art": "dwarves/brewery",
+      "turn": 270,
+      "up": 32
+    },
+    "eyrie": {
+      "art": "dwarves/eyrie",
+      "turn": 270,
+      "up": 32
+    },
+    "college": {
+      "art": "dwarves/college",
+      "turn": 270,
+      "up": 28
+    },
+    "tower": {
+      "art": "dwarves/tower-dwarf",
+      "turn": 270,
+      "up": 25
+    }
+  }
+}
