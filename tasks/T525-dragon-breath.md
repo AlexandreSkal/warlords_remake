@@ -29,7 +29,7 @@ cuspindo fogo de verdade" (corrected spelling). A cone of fire out of the mouth 
 - [x] The fire of others (RuneLord) stays as it was
 - [x] Audit without a warning
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Built and tested in the primary checkout
+- [x] Built and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v003; then mark `audit`
 
 ## Implementer report
@@ -46,6 +46,7 @@ cuspindo fogo de verdade" (corrected spelling). A cone of fire out of the mouth 
 ## Validation results
 
 The three new tests failed first (`Combat.Breath`, `Combat.Rules.Missile`, `Effects.Breath`) and pass now. 322 Hub tests.
+In the primary checkout after the merge: built, 161 of 161 `Warlords.Game` tests, seen in a match. In the worktree 174 of 174 `Warlords`.
 Seen in matches with `play_match.sh --steps`. Not looked at: against buildings and fliers, a flock of Dragons, the cost of many at once.
 
 ## Review
