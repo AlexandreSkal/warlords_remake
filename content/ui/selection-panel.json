@@ -1,9 +1,9 @@
 {
   "id": "selection-panel",
   "name": "Selection panel",
-  "area": "corner-bottom-left",
+  "area": "corner-bottom-right",
   "purpose": "Describes the selection: one unit, a group, a building or a mine.",
-  "notes": "Between the hero portrait and the gems. Units show Combat, Hits, Speed, Damage, Range and View; buildings show their queue with Continuous Production.",
+  "notes": "Left of the orders, as high as what it tells. A unit shows its values and what it does; a group one tile for each type; a building its level, queue and garrison.",
   "wbc2": "Selection panel",
   "draft": false
 }

@@ -39,6 +39,8 @@ expect selected 1 'Dwarven Smith'
 key B
 15
 expect dialog 1
+shot {OUT}/04-build.png
+5
 tap citadel
 10
 expect placing citadel
@@ -130,6 +132,14 @@ click 1157 445
 click 960 363
 10
 expect menu 0
+tap sheet
+10
+expect sheet 1
+shot {OUT}/09b-sheet.png
+10
+tap close-sheet
+5
+expect sheet 0
 key One
 5
 click 1700 900

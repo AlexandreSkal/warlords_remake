@@ -3,7 +3,7 @@
   "name": "Message bar",
   "area": "top",
   "purpose": "Shows the newest game message.",
-  "notes": "Top centre. Unit ready, under attack, building complete, level reached, research learned, mine taken or lost. Space or a click shows older messages (n of N) and centres on where they happened.",
+  "notes": "Top centre, a strip without a frame. Unit ready, under attack, building complete, level reached, research learned, mine taken or lost. It turns pale after 8 seconds. Space or a click shows older messages (n of N) and centres on where they happened.",
   "wbc2": "Message and information bar",
   "draft": false
 }

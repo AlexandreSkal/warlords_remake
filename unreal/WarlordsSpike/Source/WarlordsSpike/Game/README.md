@@ -52,6 +52,9 @@ The rules of a match. The server decides; clients see what is replicated.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
   keys and buttons into orders, `SWarScreen` draws. Look at it with
   `unreal/scripts/check_hud.sh <folder>`: true clicks and keys, and pictures.
+  In its steps `tap <id>` and `hover <id>` find a card, an order or a part of
+  the screen by name (`SWarScreen::Find`), so no step holds their places.
+  The pages over the orders (cards, trade) are in `SWarScreenPages.cpp`.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of

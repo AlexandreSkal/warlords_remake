@@ -3,7 +3,7 @@
   "name": "Hero portrait",
   "area": "corner-bottom-left",
   "purpose": "Shows the Hero at all times.",
-  "notes": "Leftmost in the bottom-left block: picture, name, health. Click or H selects the Hero; again centres the camera.",
+  "notes": "At the bottom left: picture with the level, name, class, combat values, hits and experience. Click or H selects the Hero, twice centres the camera; I or the button opens his sheet at any time.",
   "wbc2": "Hero portrait",
   "draft": false
 }

@@ -491,6 +491,143 @@
           "code": "VE03"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T19:39:30.501Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 674718,
+              "sha256": "e294ecd7f3e4eda4f43e162ea6753db6af8139e3b3808343a9752ebe64f2afbb"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T19:39:30.545Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 679857,
+              "sha256": "ec8060ca14605303bf3a6baa190e19c0a8af4d4c14bd6c81e50c1965efd1e3b4"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-27T19:39:30.589Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 691490,
+              "sha256": "83b1b01cd927ad9213e140ae4844719e3672fb14b5c60a16cb6a5a032071afd5"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-27T19:39:30.638Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 741401,
+              "sha256": "ecd36ffe74c619dce8766d96625d197b927a8abcc2d0f27dcd2e897e9c4584b2"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-27T19:39:30.685Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 686960,
+              "sha256": "ded32306a15935e099c5b4cd2803d775b315b71dd12452d9c8e7e1f593f62b1d"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-27T19:39:30.733Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 617405,
+              "sha256": "83e345cfb1235338c80aa0473d536288832d3e245730d126a936f249dafedc8b"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-27T19:39:30.781Z",
+          "author": "claude",
+          "note": "The match HUD of VE02 in the Unreal game, on Green Valley, with the values of the match. Left out, because the game does not have them: mana, spells and items of the hero, formation, attack mine. Plain panels: the stone of VE03 comes later.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 582630,
+              "sha256": "790bb6e75b16f3c9aafda63318e6bcc560b56e896fb8411876c334921359b2da"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        }
+      ]
     }
   },
   "steps": {

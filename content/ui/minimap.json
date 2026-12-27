@@ -3,7 +3,7 @@
   "name": "Minimap",
   "area": "corner-bottom-right",
   "purpose": "Shows the battlefield at a smaller scale.",
-  "notes": "Bottom-right frame, 300 x 300 at 1920x1080. Click moves the camera; right click orders units there.",
+  "notes": "Bottom right, 266 x 266 at 1920x1080. Click moves the camera; right click orders units there.",
   "wbc2": "Minimap",
   "draft": false
 }
