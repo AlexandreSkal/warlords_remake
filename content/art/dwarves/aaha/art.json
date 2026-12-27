@@ -707,6 +707,127 @@
         }
       ],
       "title": "Light model"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:18:08.235Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,972 triangles, every part where the light model has it. Hands turned palm down with the claws bent a little, as the shared skeleton needs (T561)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1866663,
+              "sha256": "f67d26203ffe4d2190ef5b3f1a06602a28b009b251629204fcabf2a74082cdc9"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3004349,
+              "sha256": "5a1ec6ad71e3a21964fc7c3614dd800d6286020f6a4514af2514932be62a879b"
+            },
+            {
+              "name": "aaha-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11021900,
+              "sha256": "17d5622152b63e21a316d54f9335671989e80606b66e12a627bf6c8826576669"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. Both wings share one part of the texture. 6,841 points in the GLB, more than other units: many sharp edges and texture seams"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body and wings joined"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:18:08.436Z",
+          "author": "claude",
+          "note": "The shared humanoid skeleton of 23 bones and four more in each wing, 31 in all. Rows: hover, glide, wings up, wings down, rearing, raking, fallen (T561)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6168361,
+              "sha256": "f3ce16766a7f90bb097dd5a612e5ae942054f6611e26a783a3208a1906e45837"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 598097,
+              "sha256": "34d74e5fc0753fc73b731ae6a2b77ccdbecbbe41ddaf070ddc33898c194863ea"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 235059,
+              "sha256": "5c9965761842513a41e18719eae67b0110a818879adf72f859727268942208be"
+            },
+            {
+              "name": "aaha.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11058428,
+              "sha256": "974b54df4e4a5867de3cd8b09204a71dd87a3a364345620c98040db62ca2c646"
+            },
+            {
+              "name": "SK_Harpy.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10301372,
+              "sha256": "1796c9aa99371a303d09cd25968e8ec41fb09229e35a06ed9ab4c27fae124270"
+            },
+            {
+              "name": "aaha.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10556657,
+              "sha256": "157e08cbe093278c7e26c86d5e2d2daff9028f5f0148d1504209e9322fe5eac8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/rig: harpy.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes in seven poses: no wing or hand cuts the body. The poses only test the bones, they are not the final animation; fingers do not move and the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Skeleton and test poses"
     }
   },
   "steps": {
