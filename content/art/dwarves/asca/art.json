@@ -1385,6 +1385,127 @@
         }
       ],
       "title": "Light model"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:31:26.146Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,956 triangles, every part where the light model has it (T502)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3695086,
+              "sha256": "cbc791afd37eeda66d414867d5e18485bb8d9072847c4688a06507bbf29f93bf"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3365273,
+              "sha256": "6666b9fd448b1b677ff526f929989316ebfbf1ecc0eaa0559398b542fa7c3fce"
+            },
+            {
+              "name": "asca-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11461544,
+              "sha256": "c6aa8c03df0d61aa84a177a1daa1c8188268744165c864ec5dc5300dd3c2c0e5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. The four wheels share one part of the texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Assembled"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:31:26.478Z",
+          "author": "claude",
+          "note": "Own skeleton of 16 bones, not the humanoid one: chassis, four wheels, two towers, winch, two levers, arm, counterweight, cord, sling, ball. Rows: rest, rolling, arm rising, release, end of the shot, winding back, wreck (T502)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8320082,
+              "sha256": "d2df641b090b4da56859bf44a870753a40976e7df0a6e2aa5d5c40920fef812e"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1181717,
+              "sha256": "a22e98f50b70655bc110ab3ca81520511e6302f8f9b4aab52aa3acbc7a11c57c"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 321711,
+              "sha256": "e13f48bc029d57864a93b4530cfc2a98a3085928b93f7a7242abe61ca39de614"
+            },
+            {
+              "name": "asca.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11498884,
+              "sha256": "b228cefd4616fe8c4d5e81d2d0314e90e8d3e35421d7f0ab358d2eca0da75137"
+            },
+            {
+              "name": "SK_Catapult.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9769468,
+              "sha256": "c3aa71db4f29db2e651a9bc434b96d3e91908c503d3af09bb94d251eab4d493c"
+            },
+            {
+              "name": "asca.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10816276,
+              "sha256": "112fab7ea028ac17fae684ece531bbca164b9ac940df2d688354127207177817"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/rig: machine.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; the whole shot, 150 degrees of the arm, cuts nothing. The poses only test the bones, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Skeleton"
     }
   },
   "steps": {
