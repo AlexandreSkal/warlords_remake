@@ -560,7 +560,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
-	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
+	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Id == TEXT("stop"))
@@ -806,6 +806,20 @@ void AWarScreen::CancelQueued(int32 Index)
 	if (Building && Building->Queue.IsValidIndex(Index))
 	{
 		Ask(TEXT("cancel"), Building, NAME_None, FVector::ZeroVector, Index);
+		Refresh();
+	}
+}
+
+void AWarScreen::LetOut(int32 Index)
+{
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	if (Building && Building->Crew.IsValidIndex(Index))
+	{
+		FWarCommand Command;
+		Command.Verb = TEXT("unload");
+		Command.Subject = Building;
+		Command.Units.Add(Building->Crew[Index]);
+		Player()->Command(Command);
 		Refresh();
 	}
 }

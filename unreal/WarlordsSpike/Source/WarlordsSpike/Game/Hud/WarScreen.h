@@ -89,6 +89,8 @@ public:
 	void CancelQueued(int32 Index);
 	/** All of it, and what repeats. */
 	void EmptyQueue();
+	/** Lets the one at this place of the tower out. */
+	void LetOut(int32 Index);
 	void Destroy();
 	/** Keeps only this type of the selected group, or drops it. */
 	void NarrowTo(FName Type, bool bDrop);

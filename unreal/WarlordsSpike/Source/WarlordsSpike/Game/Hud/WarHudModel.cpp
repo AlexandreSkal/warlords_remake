@@ -223,6 +223,28 @@ namespace
 			return;
 		}
 		Panel.bCanDestroy = true;
+		const FWarSheet* Sheet = Building.Sheet();
+		if (Building.IsFinished() && Sheet && Sheet->Damage > 0)
+		{
+			// Its own values, and beside them what those inside add.
+			const FWarFighter Now = Combat(Match).Fighter(Building), Own = WarRules::OnPaper(*Sheet, true);
+			const auto Add = [&](const TCHAR* Name, int32 Mine, int32 All, const TCHAR* Kind)
+			{
+				Panel.Lines.Add({Name, FString::FromInt(Mine) + (All > Mine ? FString::Printf(TEXT(" +%d"), All - Mine) : FString()) + Kind});
+			};
+			Add(TEXT("Combat"), Own.Combat, Now.Combat, TEXT(""));
+			Add(TEXT("Speed"), FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed), TEXT(""));
+			Add(TEXT("Damage"), Own.Damage, Now.Damage, *(TEXT(" ") + FString(War::Name(Now.DamageType))));
+			Add(TEXT("Range"), Own.Range, Now.Range, TEXT(""));
+		}
+		if (const int32 Places = Building.Plan().Garrison; Places && Building.IsFinished())
+		{
+			Panel.Lines.Add({TEXT("Inside"), FString::Printf(TEXT("%d of %d"), Building.Crew.Num(), Places)});
+			for (const UWarUnit* Unit : Building.Crew)
+			{
+				Panel.Crew.Add(IsValid(Unit) ? FWarSlot{Unit->Type, WarHud::NameOf(*Unit), Unit->Hits / Unit->MaxHits} : FWarSlot());
+			}
+		}
 		for (const FWarWork& Work : Building.Queue)
 		{
 			const bool bLevel = Work.What == Building.Type;
@@ -435,6 +457,10 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		if (!Plan.Trains.IsEmpty())
 		{
 			Add(TEXT("rally"), TEXT("Rally point"), EKeys::X, TEXT("guard"), TEXT("Click where new units go; a right click does the same"));
+		}
+		if (Plan.Garrison)
+		{
+			Add(TEXT("unload"), TEXT("Unload"), EKeys::O, TEXT("unload"), TEXT("All inside come out; a click on one lets out that one")).Why = Own1->Crew.IsEmpty() ? TEXT("Nobody is inside. Send units in with a right click on it") : TEXT("");
 		}
 		if (Own1->Hits < Own1->MaxHits)
 		{

@@ -397,7 +397,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Queue lost, builder unhurt, rubble blocks nothing. No garrison yet."
+        "note": "Queue lost, builder unhurt, a garrison comes out with 30 hits less, rubble blocks nothing."
       }
     },
     {
@@ -448,7 +448,7 @@
       "name": "Towers",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
         "rule": "Each race has one tower: the Dwarf Tower costs 300 gold and 300 stone, takes 90 s, covers 3x3 cells and shoots ground and air. Only builder units build it. There is no limit on towers except the match option No Towers. It adds 2 to the army limit.",
         "source": "Bwtd.bui; Building.cfg; Tips.txt; manual p. 11",
@@ -461,8 +461,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "partial",
-        "note": "Can be built, by builders only. It does not shoot."
+        "state": "done",
+        "note": "Built by builders only, shoots ground and air. Range counts from its middle, as in WBC2 (T475): about as far from its wall as a Crossbow."
       }
     },
     {
@@ -490,20 +490,21 @@
       "name": "Garrison",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
-        "rule": "A finished tower holds up to 4 small or medium land units, sent in with a right click and let out with Unload. They cannot be hurt inside and take 30 damage each if it falls. No other building holds fighting units.",
-        "source": "Building.cfg (G); program 0x520b10; manual",
+        "rule": "A finished tower holds up to 4 small or medium land units, sent in with a right click and let out with Unload (O) or by a click on the picture of one. Those who fight by hand may go in too. Builders except heroes, animals, machines, fliers and large units may not. Inside nobody hurts them, they get their hits back twice as fast, and take 30 damage each if the tower falls. No other building holds fighting units.",
+        "source": "program 0x513170, 0x523140, 0x512360, 0x520b10; seen in play on 2026-12-27",
         "certainty": "confirmed"
       },
+      "values": "mechanics/garrison",
       "links": [
         "construction/garrison-bonus",
         "construction/destruction"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Right click, up to 4; Unload is O or its button, and a click on one lets out that one (T475). The computer does not use it."
       }
     },
     {
@@ -511,18 +512,19 @@
       "name": "What a garrison adds",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
-        "rule": "Each unit inside adds to the tower. Basic infantry: speed 1, combat 3. Advanced infantry: speed 2, combat 6. Basic missile: damage 10, range 1. Advanced missile or spellcaster: damage 20, range 1. Hero: speed 2, combat 6, damage 20, range 2. The type of attack follows the units inside.",
-        "source": "manual; the combat numbers also in program 0x520520",
+        "rule": "Each unit inside adds to the tower. Basic infantry: speed 1, combat 3. Advanced infantry: speed 2, combat 6. Basic missile: damage 10, range 1. Advanced missile or spellcaster: damage 20, range 1. Hero: speed 2, combat 6, damage 20, range 2. The type of the damage is that of the unit inside with the highest Combat, infantry and hero included; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat.",
+        "source": "program 0x520520, 0x520800, 0x523d50, 0x5228e0; seen in play on 2026-12-27",
         "certainty": "confirmed"
       },
+      "values": "mechanics/garrison",
       "links": [
         "construction/garrison"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
+        "state": "done",
         "note": ""
       }
     },
@@ -531,7 +533,7 @@
       "name": "Mortar and special defences",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
         "rule": "Dwarves and Dark Dwarves build a Mortar (level 3, 125 gold and 125 stone, 60 s) that hits an area and only ground units. Orcs build Totems against fliers only, after the Shaman research; Daemons build Lightning Spires. None of these takes a garrison (seen in the texts for the Totem only).",
         "source": "Building.cfg; Help.cfg; Tips.txt",
@@ -544,7 +546,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Mortar can be built. It does not shoot."
+        "note": "The Mortar can be built and shoots; no Totems or Spires."
       }
     },
     {

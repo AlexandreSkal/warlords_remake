@@ -27,6 +27,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 TradeAmounts = 6;
 	constexpr int32 QueueShown = 6;
+	constexpr int32 CrewShown = 4;
 	constexpr int32 TilesShown = 12;
 	constexpr int32 LinesShown = 8;
 	constexpr double DotsEvery = 0.1; // seconds between two looks at where the bodies are on the map
@@ -520,6 +521,33 @@ TSharedRef<SWidget> SWarScreen::QueueRow()
 	return Row;
 }
 
+TSharedRef<SWidget> SWarScreen::CrewRow()
+{
+	const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+	for (int32 Index = 0; Index < CrewShown; ++Index)
+	{
+		const auto Slot = [this, Index]() -> const FWarSlot* { return Screen->Panel().Crew.IsValidIndex(Index) ? &Screen->Panel().Crew[Index] : nullptr; };
+		Row->AddSlot().AutoWidth().Padding(0.f, 0.f, 3.f, 0.f)
+		[
+			ShownWhen([Slot] { return Slot() != nullptr; },
+				SNew(SBox).WidthOverride(48.f).HeightOverride(56.f)
+				[
+					SNew(SButton)
+					.ButtonStyle(&Art->Card)
+					.IsFocusable(false)
+					.ContentPadding(FMargin(5.f, 6.f, 5.f, 5.f))
+					.OnClicked_Lambda([this, Index] { Screen->LetOut(Index); return FReply::Handled(); })
+					[
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[Face([Slot] { return Slot() ? Slot()->What : NAME_None; }, [Slot] { return Slot() ? Slot()->Name : FString(); }, 32.f, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })]
+						+ SVerticalBox::Slot().AutoHeight()[SNew(SWarBar).Height(5.f).Part([Slot] { return Slot() ? Slot()->Part : -1.f; }).Colour(OfHits)]
+					]
+				])
+		];
+	}
+	return Row;
+}
+
 TSharedRef<SWidget> SWarScreen::GroupTiles()
 {
 	const TSharedRef<SGridPanel> Grid = SNew(SGridPanel);
@@ -571,6 +599,7 @@ TSharedRef<SWidget> SWarScreen::Selection()
 		ShownWhen([Panel] { return Panel().Part >= 0.f; }, SNew(SWarBar).Part([Panel] { return Panel().Part; }).Colour([](float) { return FArt::Gold; }))
 	];
 	Lines->AddSlot().AutoHeight()[QueueRow()];
+	Lines->AddSlot().AutoHeight()[CrewRow()];
 
 	return Framed(TEXT("panel"), 14.f,
 		SNew(SVerticalBox)

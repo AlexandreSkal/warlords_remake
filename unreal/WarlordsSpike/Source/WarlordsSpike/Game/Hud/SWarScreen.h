@@ -49,6 +49,7 @@ private:
 	TSharedRef<SWidget> Selection();
 	TSharedRef<SWidget> SelectionPicture();
 	TSharedRef<SWidget> QueueRow();
+	TSharedRef<SWidget> CrewRow();
 	TSharedRef<SWidget> GroupTiles();
 	TSharedRef<SWidget> CommandGrid();
 	TSharedRef<SWidget> Gems();
