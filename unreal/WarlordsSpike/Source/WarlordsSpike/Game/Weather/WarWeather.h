@@ -1,0 +1,121 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarWeather.generated.h"
+
+class ADirectionalLight;
+class UDirectionalLightComponent;
+class UExponentialHeightFogComponent;
+class UInstancedStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UPostProcessComponent;
+class USkyLightComponent;
+class UWarBody;
+class UWarMatch;
+
+/** What the player chose: day and night by turns, or one of them for good. */
+enum class EWarTime : uint8 { Cycle, Day, Night, Count };
+
+/** Rainy: light rain or a storm by chance, and it changes again and again. */
+enum class EWarSky : uint8 { Fine, Rainy, Light, Storm, Count };
+
+/** What falls now. */
+enum class EWarRain : uint8 { None, Light, Storm };
+
+/** How the world looks at one moment; what content/effects/weather.json says of night, light rain and storm, mixed. */
+struct FWarSkyLook
+{
+	float Sun = 1.f, Sky = 1.f, UnitLight = 1.f, Saturation = 1.f, Fog = 1.f, Wet = 0.f, Drops = 0.f, Speed = 1200.f, Lean = 0.f;
+	FLinearColor SunColour = FLinearColor::White, Tint = FLinearColor::White;
+
+	static FWarSkyLook Mix(const FWarSkyLook& A, const FWarSkyLook& B, float Share);
+	/** One on top of the other, as rain at night. */
+	FWarSkyLook Over(const FWarSkyLook& Under) const;
+};
+
+/**
+ * Day, night and rain (T537). The match clock turns day into night and back
+ * (content/mechanics/weather-modifier.json); units gain or lose Combat with it
+ * by race. The rest is only for show: it dims the lights of the map, lets rain
+ * fall around the view and throws lightning in a storm. By day in fine weather
+ * it leaves the map as it was made. Its dice are not those of the match.
+ */
+UCLASS()
+class WARLORDSSPIKE_API UWarWeather : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	EWarTime Time() const { return Chosen; }
+	EWarSky Sky() const { return ChosenSky; }
+	void SetTime(EWarTime Wanted);
+	void SetSky(EWarSky Wanted);
+	static const TCHAR* Name(EWarTime Each);
+	static const TCHAR* Name(EWarSky Each);
+
+	bool IsNight() const;
+	EWarRain Rain() const { return Falls; }
+	/** What a race gains or loses now. */
+	int32 CombatOf(FName Race) const;
+	/** The same for a unit; a hero is of the race of his side. */
+	int32 CombatOf(const UWarBody& Body) const;
+
+	/** One flash now; a storm throws its own. */
+	void Strike();
+	int32 Strikes() const { return Struck; }
+	/** 0 to 1: how bright the flash is at this moment. */
+	float Flash() const;
+	const FWarSkyLook& Look() const { return Shown; }
+
+	/** Chance of the next rain, for tests. */
+	FRandomStream Dice;
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void OnWorldBeginPlay(UWorld& World) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+private:
+	void Roll();
+	void ReadLooks();
+	/** The lights as the map has them; false for a map without a sun. */
+	bool FindLights();
+	void ShowLights();
+	void ShowRain(float DeltaTime);
+
+	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
+	UPROPERTY(Transient) TObjectPtr<AActor> Host;
+	UPROPERTY(Transient) TObjectPtr<UDirectionalLightComponent> Bolt;
+	UPROPERTY(Transient) TObjectPtr<UPostProcessComponent> Grade;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Drops;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DropLook;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> GroundLook;
+	TWeakObjectPtr<UDirectionalLightComponent> Sun;
+	TWeakObjectPtr<USkyLightComponent> SkyLight;
+	TWeakObjectPtr<UExponentialHeightFogComponent> Fog;
+	float SunWas = 0.f, SkyWas = 0.f, FogWas = 0.f;
+	FLinearColor SunColourWas = FLinearColor::White;
+	FVector4 SaturationWas = FVector4(1, 1, 1, 1), GainWas = FVector4(1, 1, 1, 1);
+
+	EWarTime Chosen = EWarTime::Cycle;
+	EWarSky ChosenSky = EWarSky::Fine;
+	EWarRain Falls = EWarRain::None;
+	double RollAt = 0.0;         // seconds of the match
+	double StruckAt = -100.0, StrikeAt = 0.0; // seconds of the world
+	int32 Struck = 0;
+	float DaySeconds = 360.f, NightSeconds = 360.f, RollSeconds = 100.f, StormChance = 0.4f;
+
+	FWarSkyLook NightLook, LightLook, StormLook, Shown;
+	FLinearColor Dusk = FLinearColor::White, BoltColour = FLinearColor::White;
+	float TurnSeconds = 20.f, PickedSeconds = 2.5f, FirstBolt = 2.5f, LeastBolt = 5.f, MostBolt = 14.f, BoltIntensity = 9.f, BoltGain = 0.45f;
+	/** Shares on the way to what they shall be. */
+	float Dark = 0.f, LightShare = 0.f, StormShare = 0.f;
+	/** How far the drops have fallen, in cm: they fall on when the rain changes its speed. */
+	FVector Fallen = FVector::ZeroVector;
+	bool bPicked = false;        // the player changed it: it comes fast
+	bool bLooked = false;        // the lights were searched for
+	bool bTouched = false;       // they are not as the map has them
+	bool bFirst = true;
+};

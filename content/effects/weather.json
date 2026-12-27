@@ -1,0 +1,11 @@
+{
+  "format": "warlords-weather-look",
+  "version": 1,
+  "note": "How night, rain and storms look in Unreal (T537). Only looks: the rules are in mechanics/weather-modifier.json. Shares are of what the map has by day in fine weather; colours multiply.",
+  "fade": { "turn": 20, "picked": 2.5 },
+  "night": { "sun": 0.42, "sunColour": [0.56, 0.74, 1.0], "sky": 3.2, "unitLight": 0.5, "saturation": 0.70, "tint": [1.06, 1.14, 1.30], "fog": 1.0 },
+  "dusk": { "colour": [1.0, 0.56, 0.30] },
+  "light": { "strength": 0.4, "sun": 0.66, "sky": 1.1, "saturation": 0.86, "tint": [0.97, 1.0, 1.05], "fog": 1.5, "drops": 8000, "speed": 1150, "lean": 130 },
+  "storm": { "strength": 1.0, "sun": 0.52, "sky": 1.3, "saturation": 0.74, "tint": [0.94, 1.0, 1.09], "fog": 2.3, "drops": 16000, "speed": 1650, "lean": 420 },
+  "lightning": { "first": 2.5, "least": 5, "most": 14, "intensity": 9.0, "colour": [0.78, 0.87, 1.0], "gain": 0.45 }
+}

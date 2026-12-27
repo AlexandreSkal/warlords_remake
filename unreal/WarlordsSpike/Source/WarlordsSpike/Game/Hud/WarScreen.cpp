@@ -436,6 +436,8 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (bTry)
 	{
 		if (Key == EKeys::F7) { NextCamera(); return true; }
+		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
+		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
 		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
@@ -494,7 +496,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -1111,6 +1113,35 @@ void AWarScreen::SetBuildPercent(int32 Percent)
 		InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
 	}
 	Measured = FWarPlacing(); // the grid around it has other cells
+	Refresh();
+}
+
+UWarWeather& AWarScreen::Weather() const
+{
+	return *GetWorld()->GetSubsystem<UWarWeather>();
+}
+
+void AWarScreen::SetTime(EWarTime Wanted)
+{
+	if (GetWorld()->GetNetMode() != NM_Standalone)
+	{
+		Warn(TEXT("Day and weather can only be chosen in a match on this computer"));
+		return;
+	}
+	Weather().SetTime(Wanted);
+	Keep(TEXT("Time"), int32(Wanted));
+	Refresh();
+}
+
+void AWarScreen::SetSky(EWarSky Wanted)
+{
+	if (GetWorld()->GetNetMode() != NM_Standalone)
+	{
+		Warn(TEXT("Day and weather can only be chosen in a match on this computer"));
+		return;
+	}
+	Weather().SetSky(Wanted);
+	Keep(TEXT("Sky"), int32(Wanted));
 	Refresh();
 }
 

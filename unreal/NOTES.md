@@ -1217,3 +1217,12 @@ timed by itself.
   nothing. The check moves the stream to an output of its own.
 - A game without focus is silent (`UnfocusedVolumeMultiplier=0`), so also one
   played with `-RenderOffscreen`.
+
+## Day, night and rain (T537)
+
+- Materials: `scripts/headless.sh scripts/ue/make_weather.py`, once in each checkout and after a change of
+  `fx_rain_*.ush`. Without them it gets dark, but no drops fall.
+- The sun keeps its direction at night: turning it made all shadows crawl. Only its light and colour change.
+- The drops are 16,000 instances placed by their material around the view; the ground is a post process before the
+  average over frames. No cost could be measured: 7.4 to 7.6 ms a frame in a storm, 7.7 by day, on L_Match.
+- Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.

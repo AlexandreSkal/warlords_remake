@@ -42,6 +42,10 @@ The rules of a match. The server decides; clients see what is replicated.
   the level of the best hero of the players.
 - F10 opens a panel to try the camera and the size of buildings and mines (T530). `War::BuildCell` can change in play:
   never keep it, or a length worked out from it, in a static or a cache; `UWarBuildings::Resize` tells who must follow.
+- `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
+  `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
+  start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
+  nothing else may change them in play. Console: `warlords.Weather night storm`, `warlords.Lightning`.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
