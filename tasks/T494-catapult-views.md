@@ -1,7 +1,7 @@
 ---
 id: T494
 title: Catapult parts and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T494-catapult-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the parts of the Catapult and their views in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ like the Ballista (T305).
       `wheel`, 2048 px.
 - [x] Four sides of each in `views/`; `check_views.py` finds that they match.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; then mark `gear` and `views`.
 
 ## Implementer report
 
