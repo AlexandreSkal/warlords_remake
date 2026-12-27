@@ -417,12 +417,12 @@
       ],
       "interactions": [
         "Click selects the hero; click again centres",
-        "The button R shows or hides how far he converts, as a ring on the ground (T552)",
+        "The button R shows or hides how far he, the generals and the Citadel convert, as rings on the ground (T552)",
         "The button I opens the hero sheet"
       ],
       "keys": [
         "H: select the hero, again to centre",
-        "R: show or hide his conversion radius",
+        "R: show or hide the conversion radius",
         "I: the hero sheet"
       ],
       "wbc2": {
@@ -776,7 +776,7 @@
     },
     {
       "key": "R",
-      "action": "Show or hide how far the hero converts, unless a card has the letter",
+      "action": "Show or hide how far the hero, the generals and the Citadel convert, unless a card has the letter",
       "where": "Hero plate"
     },
     {

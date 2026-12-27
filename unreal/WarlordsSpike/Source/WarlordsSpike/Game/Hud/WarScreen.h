@@ -122,11 +122,11 @@ public:
 	/** All about the hero, at any time of the match. */
 	bool IsSheetOpen() const { return bSheet && !ShowsEnd(); }
 	void OpenSheet(bool bOpen);
-	/** The ring on the ground as far as the hero converts (T552); kept for the next match. */
+	/** The rings on the ground as far as the hero, the generals and the Citadel convert (T552); kept for the next match. */
 	bool IsRadiusOn() const { return bRadius; }
 	void ShowRadius(bool bShow);
-	/** Its cm; 0 while there is none to show. */
-	float ShownRadius() const;
+	/** The cm of the ring around a body; 0 while it has none. */
+	float ShownRadius(const UWarBody& Body) const;
 	void SelectIdleBuilder();
 	void SelectProducer();
 	/** The newest message and where it happened, then older ones. */
@@ -223,7 +223,7 @@ private:
 	void PaintRally(float Scale);
 	/** While Shift is held: the way of the selected units through all their orders. */
 	void PaintRoutes(float Scale);
-	/** How far the hero converts. */
+	/** How far each of the side converts. */
 	void PaintRadius(float Scale);
 	/** A ring that closes where an order was just given. */
 	void PaintMarks(float Scale);
@@ -298,11 +298,17 @@ private:
 	/** Ways between places, kept while Shift is held: a search for each is dear. */
 	TMap<TPair<FIntVector, FIntVector>, TArray<FVector>> Ways;
 
-	/** Heights of the ground under the ring of the hero, and where he stood. */
-	TArray<float> RingHeights;
-	FVector RingAt = FVector::ZeroVector;
-	float RingWide = 0.f;
-	double RingNext = 0.0;
+	/** Who of the side can convert now. */
+	TArray<TWeakObjectPtr<UWarBody>> Converters;
+	/** Heights of the ground under a ring, and where its body stood then. */
+	struct FRing
+	{
+		TArray<float> Heights;
+		FVector At = FVector::ZeroVector;
+		float Wide = 0.f;
+		double Next = 0.0;
+	};
+	TMap<TWeakObjectPtr<UWarBody>, FRing> Rings;
 
 	/** Heights of the ground under the corners of the grid around the building in hand. */
 	TArray<float> Heights;

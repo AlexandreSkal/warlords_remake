@@ -269,12 +269,18 @@ void AWarScreen::Refresh()
 		NowDialog = EWarDialog::None;
 	}
 	Idle = 0;
+	Converters.Reset();
+	const UWarEconomy& Rules = *GetWorld()->GetSubsystem<UWarEconomy>();
 	OwnHero.Reset();
 	for (UWarBody* Body : Now.Bodies())
 	{
 		if (IsValid(Body) && Body->IsAlive() && Body->GetSide() == Side())
 		{
 			Idle += WarHud::IsIdleBuilder(*Body);
+			if (Rules.CanConvert(*Body))
+			{
+				Converters.Add(Body);
+			}
 			if (!OwnHero.IsValid() && WarHud::IsHero(*Body))
 			{
 				OwnHero = Cast<UWarUnit>(Body);
@@ -981,10 +987,10 @@ void AWarScreen::ShowRadius(bool bShow)
 	Keep(TEXT("HeroRadius"), bRadius);
 }
 
-float AWarScreen::ShownRadius() const
+float AWarScreen::ShownRadius(const UWarBody& Body) const
 {
-	const UWarUnit* Shown = OwnHero.Get();
-	return bRadius && Shown && Shown->IsAlive() && Shown->IsOnMap() ? GetWorld()->GetSubsystem<UWarEconomy>()->Reach(*Shown) : 0.f;
+	const UWarEconomy& Rules = *GetWorld()->GetSubsystem<UWarEconomy>();
+	return bRadius && Body.GetSide() == Side() && Body.IsOnMap() && Rules.CanConvert(Body) ? Rules.Reach(Body) : 0.f;
 }
 
 void AWarScreen::RecallGroup(int32 Slot)

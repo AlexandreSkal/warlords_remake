@@ -31,7 +31,8 @@ converting (`UWarEconomy::Reach`). A mine or building counts as soon as its edge
 
 1. R shows and hides a ring on the ground, whatever is selected; a button on the hero plate does the same.
 2. The ring is as wide as the rule says and goes with the hero.
-3. R still turns a building in hand and still belongs to a card of an open page (Battering Ram).
+3. The generals and the Citadel have rings of their own, by the same key and button.
+4. R still turns a building in hand and still belongs to a card of an open page (Battering Ram).
 
 ## Acceptance checks
 
@@ -43,8 +44,11 @@ converting (`UWarEconomy::Reach`). A mine or building counts as soon as its edge
 `AWarScreen::ShowRadius`, `ShownRadius`, `PaintRadius`; button `radius` in `SWarScreen::Hero`; icon `icon_radius.png`
 from `make_ui_art.py`. Off at first, then kept for the next match (`HeroRadius` in the user settings).
 `Warlords.Game` passes, 180 tests. `check_hud.sh` with steps of its own: on, walking, off, on, all as expected;
-7.6 ms a frame with the ring, 8.0 without: no cost to be seen. Only the player's hero has a ring, not generals or
-the Citadel.
+7.6 ms a frame with the ring, 8.0 without: no cost to be seen. Only the player's hero had a ring in this round.
+
+Second round (owner, 2026-12-27: also the generals and the Citadel): R and the button show a ring for every own body
+that can convert now (`UWarEconomy::CanConvert`): hero, generals, finished Citadel. `Hud.Screen.Radius` extended,
+180 tests pass; a match with hero, Dwarf Lord and Citadel looked at, 7.7 ms a frame with the rings, 8.0 without.
 
 ## Review
 
