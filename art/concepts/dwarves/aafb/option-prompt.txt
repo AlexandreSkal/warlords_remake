@@ -1,0 +1,24 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape 4:3) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same animal. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the FIREBAT, a big red and black bat that spits fire and fights for the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game. It has no rider.
+
+REFERENCES
+Image 1 (original.png): the original firebat of the old game, enlarged, seen from its front and above while it dives to the lower left. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once.
+Image 2 (original-game.png): the same original seen in the game, enlarged: front, front corner, side, back corner, back, then wings up, wings down, and two pictures of its attack, where it spits a small ball of fire. Also the design to follow. The bright green stripe on its back is the team colour: BLUE here.
+Image 3 (original-body.png): the same original, head and body larger. Also the design to follow, for the ears, the egg-shaped body and its stripes.
+Image 4 (guide-sheet.png): the same animal as plain shapes in four views. Exact proportions, place of every colour, and layout of sheet.png. Its flat surfaces and round shapes mean nothing.
+Image 5 (guide-game.png): plain shapes seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 6 (eagle-game.png): an approved picture of our game: its dwarves, skeletons, ground, light and realism. The eagle in it is another unit: do not draw it.
+@STYLE@
+
+SCALE: wing span 2.6 m, muzzle to rear end 1 m, body 0.36 m wide; a dwarf is 1.40 m.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: a real animal, photographed: true skin, fine short fur, veins in the wing skin, real anatomy. Team colour one worn medium blue #2F5FA8, only on the back stripe; nothing else on the bat is blue. Exactly one head, two ears, two wings, ONE finger bone in each wing. No long tail, no hanging legs, no arms, no horns besides the ears, no rider, no saddle, no harness, no armour, no cartoon, no runes, no letters, no text. It is a bat, not a dragon.
+
+sheet.png: four views of the same animal, arranged two by two as in image 4, same scale, not touching, whole wings in frame with margin, plain pure white background, no shadow, no ground, flat even light, no text, no fire. It hovers with its wings spread out level to both sides: (1) top left: strict front at eye level; (2) top right: strict side at eye level, head to the left, the wings edge-on; (3) bottom left: from the front, game camera pitched 38 degrees down, upper side of wings and body seen, muzzle towards the viewer; (4) bottom right: from behind, the same game camera, rear end towards the viewer.
+in-game.png: a battle of the game seen by the camera of image 5, same framing: the firebat flies at the same place, turned the same way, as SMALL on the screen as there, with its shadow on the ground at the lower right as there. Open grass with trodden mud, overcast daylight. Six Dwarf Infantry as in image 6, as small as the dwarves of image 5 and at about the same places. At the lower left edge three skeleton warriors attack, and a second firebat of the same kind and size, wings high, head stretched forward and mouth open, spits ONE small ball of orange fire, no larger than its head, at one of them. No other animals, no building, no interface, no text, no health bars.

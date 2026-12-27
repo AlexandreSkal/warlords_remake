@@ -486,7 +486,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   height. `top` in its file covers the arm when it swings, or the shadow is dropped.
 - In a file of steps, `around DwarfLord` finds the hero, who has the same Blueprint: put a `dwarf-runner` in the middle.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
-- A flier (the Eagle, T378): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+- A flier (the Eagle, T378; the Griffon, T514): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)

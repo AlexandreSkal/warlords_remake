@@ -1,0 +1,130 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aafb",
+  "name": "Firebat",
+  "unitId": "aafb",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:04:44.925Z",
+          "author": "claude",
+          "note": "The WBC2 original as a real animal: bright red and black, egg body, blue stripe on the back.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 792647,
+              "sha256": "36c40eb707039d9ec0895b4d442ecfd0ab85e4db8580d80033e7c7d39b560f4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2316264,
+              "sha256": "a3f6eb5f97e1d1853228589005af0ca494807b356e3f10328731147788f5b7b7"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aafb/option-prompt.txt + option-a.txt; battle: option-a-battle.txt on the battle of option C"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The sheet has all 19 parts. In the battle the wrist claws are partly black hooks, the eyes glow a little, the neck is a dark ruff and the black stripes show a trace of orange; the sheet is right."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Vermelho Vivo e Listras Negras"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:04:45.043Z",
+          "author": "claude",
+          "note": "Heavy and sooty: matted brick red fur, black ruff, fangs, horn claws, torn wings, wider blue stripe.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929765,
+              "sha256": "0ffa5b7c5ab2ae27a574f5c4320889c5c4900105d69a4a3a2686d21022b15577"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2385537,
+              "sha256": "79de6a70867dca00f517257aab65cb4681f6ac4792038233e5275f752cfeeea3"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aafb/option-prompt.txt + option-b.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. In the battle the wings show thin extra creases and small claws on the rear points, and the bat is about a fifth too large; the tears of the wings differ between the views."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Fera das Forjas"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:04:45.156Z",
+          "author": "claude",
+          "note": "Anatomy of a real bat: long ribbed ears, black collar, hooks on the wrists, faint ember inside the black stripes.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 803709,
+              "sha256": "49704196fa1bf36ca1fcfe51b1d01701add866c7a95f2f5a311380c0962b3af8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2547743,
+              "sha256": "b2a7e68ef952c960ef4fc950f13f22332311d7a9fba9740da7af22c961530de4"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aafb/option-prompt.txt + option-c.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The black stripes are thin in the sheet and broad in the battle; the hooks are missing in the strict front view; a red knob stands at each wrist that was not ordered."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Brasa sob a Pele"
+    }
+  }
+}

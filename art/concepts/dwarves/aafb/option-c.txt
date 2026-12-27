@@ -1,0 +1,22 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race; it gives only realism and the worn blue, never shapes.
+PARTS:
+1. Muzzle - ADAPT: short blunt wedge with the folded leaf nose of a real bat.
+2. Mouth - ADAPT: wide gape with a row of fine sharp teeth, dark lips.
+3. Skull - KEEP: small, wedge-shaped, red into black at the back.
+4. Eyes - ADAPT: small, bright amber.
+5. Ears - KEEP: two large pointed ears spread like horns; ADAPT: longer, with the ribbed inner side of a real bat's ear, black edge.
+6. Neck - ADAPT: short, a collar of dense black fur that runs into the shoulders.
+7. Body - KEEP: egg behind the wings, round rear end; ADAPT: tighter, a deep chest and a full rear half, like a sac of fire; satin crimson skin.
+8. Back stripe - KEEP, in blue: one spindle pointed at both ends along the middle of the back; ADAPT: crisp, a half wider, a low ridge of short dense blue fur.
+9. Red bands of the back - KEEP: plain crimson, one each side.
+10. Black stripes - KEEP: two curved black lines along the egg; ADAPT: narrow folds of the skin, and deep inside them a faint dull ember orange, as of heat within.
+11. Flanks - ADAPT: darker crimson, three or four soft ribs that follow the curve.
+12. Belly - KEEP: black.
+13. Rear end - KEEP: rounded, tiny black point, no tail.
+14. Wing arm - KEEP: one strong black bone along the front edge; ADAPT: slimmer, with real joints at elbow and wrist.
+15. Wing skin - ADAPT: crimson near the body to almost black at tip and rear edge, thin, with fine branching veins, light shining through a little.
+16. Finger bone - KEEP: exactly ONE black bone in each wing, from the wrist to the longest point of the rear edge; ADAPT: slightly curved.
+17. Rear edge - KEEP: deep scallops between three points, the longest at the finger bone; ADAPT: deeper, sharper.
+18. Wrist claw - ADAPT: long curved black hook, same place.
+19. Wing tip - KEEP: bare black point; ADAPT: swept back.
+OPTION: THIS OPTION is "Modern": what this very firebat would be if it were designed today for a realistic strategy game: same role, outline, red and black and stripes, but a lean, fast hunter with the anatomy of a real bat and heat inside its body. No harness, no armour, no emblem.
