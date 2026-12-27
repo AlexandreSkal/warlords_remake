@@ -748,6 +748,13 @@ name is that of `content/balance/` without spaces, because the match looks for `
   Citadel of level 3: `BUILD="mortar W M" BUILD_NAME=Mortar BUILD_WIDE=28 BUILD_NEEDS="citadel 3" BUILD_HERO="560 620"
   BUILD_RUNNER="-12 12" BUILD_SPOT="1080 480" BUILD_OTHER="9 -6" BUILD_WIDE_BOTH=40 scripts/play_match.sh --build <out-dir>`.
 
+- The Dwarf Trading Post (T497): `export_trading_post.py -- <trading-post-light.glb> <trading-post-going-up.npz> <folder of
+  trading-post_*.png> .../SourceArt/TradingPost`, `make_rubble.py -- .../SourceArt/TradingPost --no-rods`, `import_building.py
+  TradingPost`. Its shader is that of the Workshop with other numbers: hoist, cart, door and slabs go in hops of copies. The whole
+  plot is closed to units, its yard too. It needs a Citadel of level 2, and its key is P: `BUILD="trading-post B P" BUILD_NAME="Trading Post"
+  BUILD_WIDE=46 BUILD_NEEDS="citadel 2" BUILD_HERO="560 620" BUILD_RUNNER="-12 12" BUILD_SPOT="1080 480" BUILD_OTHER="15 -13"
+  BUILD_WIDE_BOTH=62 scripts/play_match.sh --build <out-dir>`.
+
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
 `gameStyle` in `content/art/<race>/style.json` says which of the `buildingStyles` the match shows: `wbc2` (the original, the
