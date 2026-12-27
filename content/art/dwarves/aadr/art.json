@@ -872,6 +872,39 @@
             "animation/attack@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-27T17:59:22.596Z",
+          "author": "claude",
+          "note": "Fire made of simulated gas, darker, with smoke and embers; units burn in flames that climb the body (T536)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1733873,
+              "sha256": "5234968a88617b64509011f753b5a4ac2eb9483f69c00299fe3a46f7fa632982"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1799531,
+              "sha256": "e30ac47c57278dccc435ba4a069d8b3ca9f0c259acc8563e9a983e123418f739"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1782788,
+              "sha256": "1538bb33f0ae8e037bebd5ca7803212fed8f91cdd71dc9d32483cf2eab4198d4"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA04"
         }
       ],
       "title": "Assembled"
@@ -1230,6 +1263,38 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        }
+      ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:22.497Z",
+          "author": "claude",
+          "note": "Fire made of simulated gas, darker, with smoke and embers; units burn in flames that climb the body (T536)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1733873,
+              "sha256": "5234968a88617b64509011f753b5a4ac2eb9483f69c00299fe3a46f7fa632982"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1782788,
+              "sha256": "1538bb33f0ae8e037bebd5ca7803212fed8f91cdd71dc9d32483cf2eab4198d4"
+            }
+          ],
+          "tool": null,
+          "verdict": null
         }
       ]
     }

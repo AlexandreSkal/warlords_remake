@@ -4,7 +4,7 @@
   "note": "What the effects in Unreal read (T280, T290). Only looks: nothing here changes a match.",
   "stains": { "most": 400, "seconds": 90, "fade": 20 },
   "bodies": { "most": 200, "seconds": 30 },
-  "breath": { "seconds": 0.55, "width": 320, "rises": 40 },
+  "breath": { "seconds": 0.55, "width": 320, "rises": 40, "light": 9 },
   "blood": {
     "black": { "races": ["daemons"], "units": ["daemon"] },
     "green": { "units": ["spider", "queen-spider"] }

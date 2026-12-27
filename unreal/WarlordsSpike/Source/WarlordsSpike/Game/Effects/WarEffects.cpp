@@ -2,6 +2,7 @@
 
 #include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -130,6 +131,7 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	BreathSeconds = Mouth->GetNumberField(TEXT("seconds"));
 	BreathWidth = Mouth->GetNumberField(TEXT("width"));
 	MouthRises = Mouth->GetNumberField(TEXT("rises"));
+	BreathLight = Mouth->GetNumberField(TEXT("light"));
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
 	Missiles->OnStart.AddUObject(this, &UWarEffects::Started);
@@ -198,7 +200,7 @@ void UWarEffects::Puff(const FWarPuff& New)
 		float(New.Speed.X), float(New.Speed.Y), float(New.Speed.Z), New.Seconds,
 		New.Falls, New.Size, New.Grown, float(New.Kind), FMath::FRand(), New.Strength };
 	// The material moves it; the mesh only has to be about as large as its way, or it is culled.
-	const float Reach = New.Grown + New.Speed.Size() * New.Seconds * 0.6f;
+	const float Reach = New.Grown * 2.f + New.Speed.Size() * (New.Kind == EWarPuff::Jet ? 2.f : New.Seconds * 0.6f);
 	Puffs->SetCustomData(Index, Numbers, false);
 	Puffs->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, New.At, FVector(FMath::Max(Reach / 50.f, 1.f))), true, false, true);
 }
@@ -440,62 +442,74 @@ void UWarEffects::Pour(FBreath& Each, float DeltaTime)
 	const FVector From = Each.From + FVector(0.f, 0.f, Each.bOwned ? MouthRises * FMath::SmoothStep(0.4f, 1.f, Time / Each.Seconds) : 0.f);
 	const FVector Aim = FMath::Lerp(Each.To, Each.End, Time / Each.Seconds), Way = Aim - From;
 	const float Length = FMath::Max(Way.Size(), 100.f), Flight = FMath::Clamp(Length / 2600.f, 0.12f, 0.5f);
-	const FVector Along = Way / Length;
-	const FVector Side = FVector::CrossProduct(Along, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Side, Along);
-	// M_FxPuff brakes a puff: it covers its speed x (1 - e^-2t) / 2.
-	const auto Reaches = [](float Seconds) { return 2.f / (1.f - FMath::Exp(-2.f * Seconds)); };
+	const FVector Along = Way / Length, Side = FVector::CrossProduct(Along, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Side, Along);
 	const auto Across = [&](float Radius) { const FVector2D Off = FMath::RandPointInCircle(Radius); return Side * Off.X + Up * Off.Y; };
-	// The cone: narrow and white at the teeth, as wide as what it burns at its end.
-	for (int32 Count = DueNow(Each.Owed, 170.f, DeltaTime); Count > 0; --Count)
+	// The breath itself is a film of burning gas laid along its way: two together, so that it has depth, and more while it lasts.
+	const float Next = Each.Jets < 2 ? Each.Jets * 0.09f : (Each.Jets - 1) * 0.3f;
+	if (Time >= Next && (Each.Jets < 2 || Next + 0.2f < Each.Seconds))
 	{
 		FWarPuff New;
-		New.Kind = EWarPuff::Flame;
-		New.At = From + Across(5.f);
-		New.Seconds = Flight * FMath::FRandRange(1.05f, 1.6f);
-		New.Speed = (Way * FMath::FRandRange(0.92f, 1.12f) + Across(BreathWidth * 0.4f)) * Reaches(New.Seconds);
-		New.Falls = -60.f;
-		New.Size = 26.f;
-		New.Grown = BreathWidth * FMath::FRandRange(0.65f, 1.f);
-		New.Age = FMath::FRand() * FMath::Min(DeltaTime, 0.1f);
+		New.Kind = EWarPuff::Jet;
+		New.At = From - Along * Length * 0.1f; // the film is thin at its start
+		New.Speed = Way * (Each.Jets == 1 ? 1.12f : 1.26f);
+		New.Falls = Each.bOwned ? MouthRises : 0.f;
+		New.Seconds = Each.Jets == 0 ? 1.1f : 0.95f;
+		New.Strength = Each.Jets < 2 ? 1.f : 0.9f; // below 1 it goes on with a breath and has no front
+		New.Size = New.Grown = FMath::Max(Length * 0.52f, BreathWidth) * (Each.Jets == 1 ? 0.8f : 1.f);
 		Puff(New);
-		if (Count % 4 == 0)
-		{
-			New.Kind = EWarPuff::Spark;
-			New.Speed = Way * FMath::FRandRange(1.f, 2.2f) + Across(420.f);
-			New.Falls = 250.f;
-			New.Seconds = FMath::FRandRange(0.4f, 0.9f);
-			New.Size = FMath::FRandRange(3.f, 7.f);
-			New.Grown = 1.f;
-			Puff(New);
-		}
+		++Each.Jets;
+	}
+	Shine(FMath::Lerp(From, Aim, 0.65f) + FVector(0.f, 0.f, 60.f), FMath::SmoothStep(0.f, 0.15f, Time) * FMath::FRandRange(0.8f, 1.1f));
+	for (int32 Count = DueNow(Each.Owed, 45.f, DeltaTime); Count > 0; --Count)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Spark;
+		New.At = From;
+		New.Speed = Way * FMath::FRandRange(0.8f, 1.9f) + Across(380.f);
+		New.Falls = 160.f;
+		New.Seconds = FMath::FRandRange(0.5f, 1.1f);
+		New.Size = FMath::FRandRange(2.5f, 5.f);
+		New.Grown = 1.f;
+		Puff(New);
 	}
 	if (Time < Flight)
 	{
 		return;
 	}
-	// Where it strikes the ground it spreads out, on ahead most of all, and climbs.
-	const FVector Ahead = Way.GetSafeNormal2D();
-	for (int32 Count = DueNow(Each.Rolls, 60.f, DeltaTime); Count > 0; --Count)
+	// The smoke of the breath hangs over its way.
+	for (int32 Count = DueNow(Each.Smokes, 9.f, DeltaTime); Count > 0; --Count)
 	{
-		const FVector Out = Aside(1.f);
 		FWarPuff New;
-		New.Kind = EWarPuff::Flame;
-		New.At = Aim + Out * BreathWidth * 0.3f;
-		New.Speed = Out * BreathWidth * 1.3f + Ahead * 260.f + FVector(0.f, 0.f, FMath::FRandRange(30.f, 190.f));
-		New.Falls = -140.f;
-		New.Seconds = FMath::FRandRange(0.45f, 0.95f);
-		New.Size = BreathWidth * 0.3f;
-		New.Grown = BreathWidth * FMath::FRandRange(0.55f, 0.9f);
+		New.Kind = EWarPuff::Smoke;
+		New.At = From + Way * FMath::FRandRange(0.35f, 0.95f) + Across(50.f) + FVector(0.f, 0.f, 60.f);
+		New.Speed = Way * 0.25f + FVector(0.f, 0.f, FMath::FRandRange(120.f, 220.f));
+		New.Seconds = FMath::FRandRange(1.2f, 2.2f);
+		New.Size = 70.f;
+		New.Grown = FMath::FRandRange(180.f, 300.f);
+		New.Strength = 0.65f;
 		Puff(New);
-		if (Count % 5 == 0)
+	}
+	// Where it strikes, the ground burns on for a while and the smoke goes up.
+	const FVector Ahead = Way.GetSafeNormal2D();
+	for (int32 Count = DueNow(Each.Rolls, 34.f, DeltaTime); Count > 0; --Count)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Lick;
+		New.At = Aim + Aside(BreathWidth * 0.55f) + Ahead * BreathWidth * FMath::FRandRange(-0.15f, 0.35f);
+		New.At.Z = Aim.Z;
+		New.Speed = Ahead * FMath::FRandRange(0.f, 70.f);
+		New.Seconds = FMath::FRandRange(0.7f, 1.9f);
+		New.Size = New.Grown = FMath::Lerp(50.f, 170.f, FMath::Square(FMath::FRand()));
+		Puff(New);
+		if (Count % 3 == 0)
 		{
 			New.Kind = EWarPuff::Smoke;
-			New.At.Z += 70.f;
-			New.Speed = Aside(60.f, FMath::FRandRange(120.f, 230.f)) + Ahead * 80.f;
-			New.Seconds = FMath::FRandRange(1.2f, 2.2f);
-			New.Size = 90.f;
-			New.Grown = 280.f;
-			New.Strength = 0.4f;
+			New.At.Z += 110.f;
+			New.Speed = Aside(50.f, FMath::FRandRange(120.f, 230.f)) + Ahead * 60.f;
+			New.Seconds = FMath::FRandRange(1.4f, 2.6f);
+			New.Size = 80.f;
+			New.Grown = 300.f;
+			New.Strength = 0.45f;
 			Puff(New);
 		}
 	}
@@ -517,7 +531,31 @@ void UWarEffects::Burn(UWarBody& Body, float Seconds)
 		Same->Ends = Ends; // two fires on one body are one
 		return;
 	}
-	Fires.Add({&Body, Ends});
+	Fires.Add({&Body, Ends, 0.f, Body.Place()});
+}
+
+void UWarEffects::Shine(const FVector& At, float Strength)
+{
+	constexpr int32 MostLamps = 4; // a flock of Dragons shares them
+	if (LampsLit >= MostLamps || !Host)
+	{
+		return;
+	}
+	if (!Lamps.IsValidIndex(LampsLit))
+	{
+		UPointLightComponent* Lamp = NewObject<UPointLightComponent>(Host);
+		Lamp->SetMobility(EComponentMobility::Movable);
+		Lamp->SetCastShadows(false);
+		Lamp->SetIntensityUnits(ELightUnits::Candelas);
+		Lamp->SetLightColor(FLinearColor(1.f, 0.36f, 0.08f));
+		Lamp->SetAttenuationRadius(900.f);
+		Lamp->RegisterComponent();
+		Lamps.Add(Lamp);
+	}
+	UPointLightComponent* Lamp = Lamps[LampsLit++];
+	Lamp->SetWorldLocation(At);
+	Lamp->SetIntensity(BreathLight * Strength);
+	Lamp->SetVisibility(true);
 }
 
 void UWarEffects::Tick(float DeltaTime)
@@ -567,6 +605,7 @@ void UWarEffects::Tick(float DeltaTime)
 			}
 		}
 	}
+	LampsLit = 0;
 	for (int32 Index = Breaths.Num() - 1; Index >= 0; --Index)
 	{
 		FBreath& Each = Breaths[Index];
@@ -577,6 +616,10 @@ void UWarEffects::Tick(float DeltaTime)
 			continue;
 		}
 		Pour(Each, DeltaTime);
+	}
+	for (int32 Index = LampsLit; Index < Lamps.Num(); ++Index)
+	{
+		Lamps[Index]->SetVisibility(false);
 	}
 	for (int32 Index = Crumbles.Num() - 1; Index >= 0; --Index)
 	{
@@ -620,18 +663,38 @@ void UWarEffects::Tick(float DeltaTime)
 			continue;
 		}
 		const float Left = FMath::Min(float(Each.Ends - Now()), 1.f); // it dies down
-		for (int32 Count = Due(Each.Owed, 38.f); Count > 0; --Count)
+		// Flames that climb from the body and go along with it, some before and some behind it.
+		Each.Going = FMath::Lerp(Each.Going, (Body->Place() - Each.Was) / FMath::Max(DeltaTime, 0.001f), 0.25f);
+		Each.Was = Body->Place();
+		const bool bLies = !Body->IsAlive();
+		const FVector Foot = GroundUnder(*Body);
+		const float Half = FMath::Clamp(float(Body->Place().Z - Foot.Z), 50.f, 150.f);
+		for (int32 Count = Due(Each.Owed, 9.f); Count > 0; --Count)
 		{
 			FWarPuff New;
-			New.Kind = FMath::FRand() < 0.25f ? EWarPuff::Smoke : EWarPuff::Flame;
-			const bool bLies = !Body->IsAlive();
-			New.At = bLies ? GroundUnder(*Body) + Aside(55.f, 12.f) : Body->Place() + Aside(20.f, FMath::FRandRange(-50.f, 25.f));
-			New.Speed = Aside(12.f, FMath::FRandRange(50.f, bLies ? 90.f : 130.f));
-			New.Seconds = New.Kind == EWarPuff::Flame ? FMath::FRandRange(0.3f, 0.65f) : 1.4f;
-			New.Size = (New.Kind == EWarPuff::Flame ? 50.f : 40.f) * (0.4f + 0.6f * Left);
-			New.Grown = New.Kind == EWarPuff::Flame ? 85.f : 110.f;
-			New.Strength = New.Kind == EWarPuff::Flame ? 1.f : 0.35f;
+			New.Kind = EWarPuff::Lick;
+			New.At = Foot + (bLies ? Aside(Half * 0.8f, 0.f) : Aside(Half * 0.38f, Half * FMath::FRandRange(0.1f, 1.f)));
+			New.Speed = bLies ? FVector::ZeroVector : Each.Going.GetClampedToMaxSize(600.f);
+			New.Seconds = FMath::FRandRange(0.55f, 0.95f);
+			New.Size = New.Grown = Half * FMath::Lerp(0.55f, 1.5f, FMath::Square(FMath::FRand())) * (0.45f + 0.55f * Left);
 			Puff(New);
+			if (Count % 2 == 0 || FMath::FRand() < 0.35f)
+			{
+				New.Kind = EWarPuff::Smoke;
+				New.At = Foot + Aside(15.f, bLies ? 40.f : Half * 2.f);
+				New.Speed = Aside(25.f, FMath::FRandRange(130.f, 210.f));
+				New.Seconds = 1.6f;
+				New.Size = 30.f;
+				New.Grown = 120.f;
+				New.Strength = 0.35f;
+				Puff(New);
+				New.Kind = EWarPuff::Spark;
+				New.Speed = Aside(60.f, FMath::FRandRange(120.f, 260.f));
+				New.Falls = -60.f;
+				New.Size = 3.f;
+				New.Grown = 1.f;
+				Puff(New);
+			}
 		}
 	}
 	for (UInstancedStaticMeshComponent* Each : {Puffs.Get(), Marks.Get()})

@@ -289,6 +289,8 @@ to decide, our films and what the reference games do. All of it is
 `../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
 `effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
 at `/effects-media/`. A question with `decided` moves from "To decide" to "Decided".
+"Redo this effect" (or "Make this effect" for an idea) opens a Claude chat about that effect, one at a time, with the
+owner's note and the method of `../art/pipeline/vfx.md` (T536); `redoEffect` of `POST /api/runs`.
 Comments point at `effects.<id>` or `questions.<id>` of that file. `units` of an effect lists the art
 (`dwarves/aadr`) that uses it and lets other units take it (T531); without the list it belongs to no unit.
 
