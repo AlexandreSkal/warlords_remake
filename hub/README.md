@@ -306,6 +306,8 @@ The UI page (`/game/ui`) lists the screens of the game (T538): art of kind `scre
 steps of `content/art/screen-standard.json` and one picture for each state in a version. Their page is the one of units,
 plus "All options": every option side by side, "Start again from" another and "Draw another option" at any time. The
 lists of units leave them out; the Flow page has them. The orders are `screenGoals` in `server/art-flow.js`.
+"Panel backgrounds" on the same page has one set for each civilization (T551): art of kind `screen` in
+`content/art/<race>/hud-panels/`, with a start button for those that have none; the orders are `panelGoals`.
 
 Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) follows
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can

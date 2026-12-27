@@ -1,7 +1,7 @@
 ---
 id: T548
 title: The panels of the match HUD are carved gothic stone, not flat grey
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T548-hud-gothic-panels
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at VE03, the new version of the Match HUD design in the Hub (UI, Match HUD) and approve it or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -42,3 +42,5 @@ inventory of Path of Exile 2.
 - `render.mjs 4`: no text spills; covered 13.0% with nothing open, 26.2% with Build (25.4% before), sheet 58.2%.
 - Round 3 still draws the approved pictures, pixel for pixel (hero, armory).
 - No independent reviewer ran.
+
+The owner answered in the chat (2026-12-27): keep the sun and the gate, drop the rows of small figures, darker. Continues in T551; VE03 is now `dwarves/hud-panels`, option A.

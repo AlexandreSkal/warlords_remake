@@ -86,3 +86,13 @@ test('the CLI prints the style and the reference files', async t => {
   assert.match(stdout, /#2F5FA8/);
   assert.ok(stdout.includes(join(content, 'art/dwarves/dwarf-infantry/concept/character/v001/character-front.png')));
 });
+
+test('the panel backgrounds of a race are no unit to follow (T551)', async t => {
+  const { content, unit } = await setup(t);
+  await unit('dwarf-infantry', 'Dwarf Infantry', true);
+  const panels = { race: 'dwarves', unit: 'hud-panels', stage: 'concept', slot: 'character' };
+  await createArt(content, { ...panels, name: 'Panel backgrounds', kind: 'screen' });
+  await addFile({ content, media: join(content, '../media') }, { ...panels, name: 'hero.png', data: png });
+  await approveVersion(content, { ...panels, version: 'v001' });
+  assert.deepEqual((await loadRaceStyle(content, 'dwarves')).references.map(entry => entry.unit), ['dwarf-infantry']);
+});
