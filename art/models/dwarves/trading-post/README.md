@@ -46,3 +46,35 @@ python3 verify.py <light>
 - Known, only up close: the shingles have no thickness at the edge of the roof, and the layers of the clay are flatter than
   in the approved sides.
 - `run_light.sh` and `run_high.sh` at 4096 px need about 8 GB each: look at `free -g` first when other renders run.
+
+# The Trading Post going up (T490)
+
+Building step 7, `animation/construction`. One number, 0 to 1: 0 empty ground, .30 stage 1, .56 stage 2, 1 finished.
+Every picture depends on that number only, so the work can stop anywhere and run backwards. Made as `../workshop/`.
+
+| File | What it does |
+|---|---|
+| `mark_seen.py` | Moves the corners of a new `places` pickle onto the approved models, and marks the faces they hide. Run it once on every new pickle |
+| `going_up.py` | The plan, numpy only: when each piece comes, by which way, when it goes |
+| `verify_going_up.py` | Checks: empty at 0, approved models at .30, .56, 1, no jumps, clear ways, never over 15,000 triangles. A quarter of a minute |
+| `make_going_up.py`, `run_going_up.sh` | Shade, GLB, stills and both films, with the Smiths |
+| `empty_ground.py` | The meadow without a building: before, trodden, after |
+
+```
+blender -b --factory-startup --python-exit-code 1 -P make_light.py -- <light> places    writes the pickle, with the places of uv.npy
+python3 mark_seen.py <work>/places.pickle <light>
+python3 verify_going_up.py <work>/places.pickle <light> [<work>/trading-post-going-up.glb]
+./run_going_up.sh mesh <work>; ./run_going_up.sh glb <work> <light>
+SIZE=45 AT=".30,.56 .78,1" ./run_going_up.sh still <work> <light> <ground> <smith clips>
+JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `back` for the second film
+```
+
+- `uv.npy` holds the places on the picture of the approved models. Packing differs from run to run: without it the new
+  pieces do not fit the approved picture.
+- The crane stands too far to the left for the roof. A second hoist in the yard (`POST`, .574 to .793) lifts the dome and
+  both chimneys (`LIFTS`), which the Smiths push to it (`IRON`, `haul`). It is not in the approved stage 2, so it comes after .56.
+- The trestles behind the walls are pushed out by `OUT` at .582: the eaves need their place.
+- `HAULS` is the way of everything moved by hand; `men()` lets the Smiths follow it. A `Way` that ends straight down gives
+  a wrong place in its last hop when asked `at` (from `../foundry/going_up.py`); only the slabs end so, and nobody follows them.
+- UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load) as in the Workshop, with the turns of the crane
+  in the `.json`.

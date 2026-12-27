@@ -161,8 +161,8 @@ bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=3 / 4096, 
 bpy.ops.object.mode_set(mode="OBJECT")
 uv = np.empty(len(me.loops) * 2, np.float32)
 me.uv_layers[0].uv.foreach_get("vector", uv)
-if any(k in args for k in (*baking.KINDS, "keep")):  # packing may differ from run to run: all of them use the first one
-    uv = np.load(OUT / "uv.npy")
+if any(k in args for k in (*baking.KINDS, "keep", "places")):  # packing may differ from run to run: all of them use the first one
+    uv = np.load(OUT / "uv.npy" if (OUT / "uv.npy").exists() else HERE / "uv.npy")  # the second: that of the approved models
     assert len(uv) == len(me.loops) * 2, "the shapes have changed: run `shape` again"
     me.uv_layers[0].uv.foreach_set("vector", uv)
 else:
