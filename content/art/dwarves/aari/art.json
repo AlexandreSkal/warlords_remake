@@ -236,8 +236,8 @@
       "title": "Moderna: Caçador de Penas Azuis"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -295,6 +295,11 @@
       "done": "2026-12-27T02:08:22.442Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T02:45:02.299Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
