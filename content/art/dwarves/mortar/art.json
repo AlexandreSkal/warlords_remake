@@ -718,8 +718,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -813,6 +813,11 @@
     },
     "light": {
       "done": "2026-12-26T23:11:52.417Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T01:36:16.397Z",
       "by": "owner",
       "concept": "v001"
     }
