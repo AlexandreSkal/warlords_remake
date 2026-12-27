@@ -435,8 +435,8 @@
       "title": "Wing, sides"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -487,8 +487,8 @@
       "title": "Body, high detail"
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -532,7 +532,7 @@
       "title": "Wing, high detail"
     },
     "model/light": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -620,9 +620,344 @@
             "model/wing@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.169Z",
+          "author": "claude",
+          "note": "Owner: slimmer body, larger wings. Body 20% less wide and high, head the same; wings 15% larger, span 2.88 m. Picture: before on the left, now on the right (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "before-left-now-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1629013,
+              "sha256": "a414a40950f066a9617da1d735f0361bd4300d33879b75dee4ef3c7008963e2f"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1988206,
+              "sha256": "19c51ed9ae51ccc32ffe0ba0ccbcd9f24fb56ad9bb772363cf5f63fc03c9c892"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21254088,
+              "sha256": "8a5827eba43088e6e9a06a1bb73e8825b1509c1ae0a93e8984496a2544ac56c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/light/slim.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same mesh and pictures as VA01, only the proportions changed. Concept and views keep the old ones"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Light model"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:55:47.893Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 88236,
+              "sha256": "b9561edb7bd1461ba37354c83163179c1a0fb9dac71c319a265520714e16329a"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 44218,
+              "sha256": "ada65ef612565992cb3c0eb24b7c89f9bb477e911985f73f5efd5956f2415800"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34796,
+              "sha256": "12f4fdeb3e3f5880091328afe01647901c6fca39820fc078de9831d9839549b3"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 17498,
+              "sha256": "be241c1b5d888ecafacb23354133e66d8f1672e0668d5862ff9568f0f7e360b0"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 141992,
+              "sha256": "0362de2b2eef1d395ded5e121a970d09b025aeef997b63b44187fa1d8c6055fd"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 71096,
+              "sha256": "c4810a271d0ca5a17017ff4c034da3bf97869a1e9176ceb0fc7c40bdabbc01f4"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:00:37.755Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,026 triangles, every part where the light model has it. The mouth is parted along its painted line, for the fire, and the skin of the wings reaches the body (T527)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2018982,
+              "sha256": "785e94795d4bc6e4e363daf8396bb1e6326065130de364de84041fb41060eb82"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4723584,
+              "sha256": "a574f8b7d6a4a271321a6ecba45263ca0d62e2801beac111c4613bb891416eed"
+            },
+            {
+              "name": "aafb-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10290272,
+              "sha256": "75e5e7180af9be1fbd4df54f1a9c86344a9dacb61f627760a14bbb016ea5ec6e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light with the mouth shut. Both wings share one part of the texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.336Z",
+          "author": "claude",
+          "note": "Owner: slimmer body, larger wings. Body 20% less wide and high, head the same; wings 15% larger, span 2.88 m. One mesh, one material, 5,026 triangles, mouth that opens (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1988206,
+              "sha256": "19c51ed9ae51ccc32ffe0ba0ccbcd9f24fb56ad9bb772363cf5f63fc03c9c892"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4682182,
+              "sha256": "3c0ffb1795cc9705b0aa9e7709ca03afda203e39d994b1afc67dc44a64f3b6d7"
+            },
+            {
+              "name": "aafb-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9982444,
+              "sha256": "1951a805764d2185b23098c260bcb648e19e40c7a2d7e951d80f109cf2476b21"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light v002 with the mouth shut"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Assembled"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T15:00:37.968Z",
+          "author": "claude",
+          "note": "Own skeleton of 18 bones, not the humanoid one: five in each wing, neck, head, jaw, ears. Rows: glide, wings up, wings down, drawing breath, spitting fire, fallen (T527)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3848031,
+              "sha256": "b264d84ef6f4e2f478984fe2fed1469466856d7363ab0e802901f725723cf906"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 776334,
+              "sha256": "02f71ba4ff949b2a6473ecb821e3d89f26457a0df6437fa1741bd096a43c2d3e"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 115748,
+              "sha256": "edce4c31235b385367df6262f195f954695b0e2306f56d7e717f9363f2e51b22"
+            },
+            {
+              "name": "aafb.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10307808,
+              "sha256": "6247515395eb99e35eea5b0beaa864617f8f6737289305c42d1878064cc9bd0d"
+            },
+            {
+              "name": "SK_Firebat.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9538748,
+              "sha256": "1572081bdb4e8e77711b87f1fd48391bb51b41733573a397a75ecc482419a232"
+            },
+            {
+              "name": "aafb.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9840549,
+              "sha256": "349e4eddc9d9ef54137b742e17727c4c8482a6b5fc426a2bf643a54678c23e84"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig: firebat.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; no wing cuts the body in the six poses. The poses only test the bones, they are not the final animation; the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.488Z",
+          "author": "claude",
+          "note": "The same 18 bones on the slimmer body and larger wings. Rows: glide, wings up, wings down, drawing breath, spitting fire, fallen (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3780886,
+              "sha256": "f9b712446a692e953fc4d2dd1b17d9ca6b2247dba6313906e28902c0c385cd81"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 756291,
+              "sha256": "fbd031876e723bca45409c15780711acd5a51ac11106f16a0119750296c92f5f"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 118403,
+              "sha256": "e7593bdc8b77d34eaf7c51b50c8fe98a5120c1675721ed655abb4a785a1285b9"
+            },
+            {
+              "name": "aafb.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10000332,
+              "sha256": "f400cc6589308484887b649bff6c76180b4332d042226a4fa8eb0846448a873a"
+            },
+            {
+              "name": "SK_Firebat.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9218988,
+              "sha256": "de6de81be62ac9c10684f43ca455c52b66464f94c0475bf8b9efb98c03c05a92"
+            },
+            {
+              "name": "aafb.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9537274,
+              "sha256": "1ca54fa29349d72ba2991178799db224d3c859e0affcc4e100b91a78164bc662"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig: firebat.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; no wing cuts the body in the six poses. The poses only test the bones, they are not the final animation; the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Skeleton"
     }
   },
   "steps": {
@@ -643,6 +978,16 @@
     },
     "views": {
       "done": "2026-12-27T14:27:53.063Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T14:55:50.292Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T14:55:50.292Z",
       "by": "owner",
       "concept": "v001"
     }

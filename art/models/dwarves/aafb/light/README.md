@@ -26,6 +26,14 @@ Body and wing do not depend on each other: run them side by side, about a minute
 - Pieces are 1 long. Body: front +X, up +Z. Wing: upper side +X, tip +Y, leading edge +Z.
   `light-set.glb` is in metres, front +X: span 2.6, snout to tail 1.03, 0 at the middle of the body.
 
+**Present shape (T529):** the owner asked for a slimmer body and larger wings. `slim.py` makes that set (`model/light` v002) from
+the one above: body behind the neck 0.80 as wide and high, wings 1.15 from the shoulder, span 2.88 m. Only `light-set.glb`
+exists in this shape, not the loose pieces.
+
+```
+blender -b --factory-startup --python-exit-code 1 -P slim.py -- <light-set.glb v001> <light-set.glb v002>
+```
+
 For step 7:
 - The body is the same on both sides, corner by corner. The end of the right arm is inside the body at (0.115, -0.117, 0.008) m.
 - Only the arm enters the body. The inner edge of the skin ends beside it with a small gap, as in the approved views;

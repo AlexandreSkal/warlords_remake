@@ -21,7 +21,8 @@ AT, OUT = {'f': .67, 'r': -.93}, .915                                       # be
 POLE = dict(y=.65, z=1.420, r=.058)
 SEAT = dict(top=2.12, front=.275, back=-.534, side=.43, floor=1.717)       # purple cushions of the throne
 HAMMER = 1.10                                                              # owner, 2026-12-27: 10% larger
-GRIP, HAFT = V(.37, -.15, 2.575), unit((.10, .93, .25)); HELD = 2.60        # middle of the king's right fist, where the haft points, height of the fist on the hammer solid
+GRIP, HAFT = V(.40, -.245, 2.535), unit((-.05, .86, .46)); HELD = 2.60        # middle of the king's right fist, where the haft points, height of the fist on the hammer solid
+ELBOW = V(-.4, -.3, -1)                                                     # where his right elbow points: down, at his side (owner, T528)
 HIP = V(-.04, 0, 2.29); LEAN = 8                                           # his hips; torso leaning back, degrees
 HEAD = V(-.0863, 0, 3.2971)                                                 # top of his head, printed by apply(); his helmet goes there
 
@@ -60,16 +61,18 @@ def grip(p, h, r):
 
 
 def arm(p, j, hand, bar_at, bar_dir, palm, r, elbow, drop=V(0, 0, 0), stretch=1., cloak=None):
-    """Left arm: the hand holds a bar at bar_at along bar_dir (to the thumb) with the palm facing `palm`; the elbow points to `elbow`."""
+    """Left arm: the hand holds a bar at bar_at along bar_dir (to the thumb) with the palm facing `palm` (None: as the forearm brings it); the elbow points to `elbow`."""
     S, E, W = (V(*j[k]) for k in 'SEW'); q, bar = grip(p, hand, r); x, y, z = p.T
     q[:, 1] = np.where(y > S[1], S[1] + (np.minimum(y, W[1]) - S[1]) * stretch + (q[:, 1] - np.minimum(y, W[1])), q[:, 1]); far = lambda v: V(v[0], S[1] + (min(v[1], W[1]) - S[1]) * stretch + v[1] - min(v[1], W[1]), v[2])
     E, W, bar = far(E), far(W), far(bar)
-    # Hand: thumb along the bar, palm towards it
-    d = unit(bar_dir); n = np.asarray(palm, float); n = unit(n - d * n.dot(d)); Rh = np.stack([d, np.cross(-n, d), -n], 1); to = np.asarray(bar_at, float) - Rh @ (bar - W)
-    # Shoulder and two bones
-    S1 = S + drop; a, b = np.linalg.norm(E - S), np.linalg.norm(W - E); l = np.linalg.norm(to - S1); m = min(l, (a + b) * .999); v = unit(to - S1)
+    # Hand: thumb along the bar, palm towards it; then shoulder and two bones. Without `palm` the wrist is straight: the hand goes on where the forearm points
+    d = unit(bar_dir); S1 = S + drop; a, b = np.linalg.norm(E - S), np.linalg.norm(W - E); n = palm; E1 = S1 + V(0, 0, -a)
+    for _ in range(1 if palm is not None else 60):
+        if palm is None: n = np.cross(unit(np.asarray(bar_at, float) - E1), d)
+        n = np.asarray(n, float); n = unit(n - d * n.dot(d)); Rh = np.stack([d, np.cross(-n, d), -n], 1); to = np.asarray(bar_at, float) - Rh @ (bar - W)
+        l = np.linalg.norm(to - S1); m = min(l, (a + b) * .999); v = unit(to - S1)
+        c = (a * a + m * m - b * b) / (2 * a * m); e = np.asarray(elbow, float); e = unit(e - v * e.dot(v)); E1 = S1 + a * (c * v + math.sqrt(max(0, 1 - c * c)) * e)
     if l > m + 1e-3: print(f'  arm too short by {l - m:.3f}')
-    c = (a * a + m * m - b * b) / (2 * a * m); e = np.asarray(elbow, float); e = unit(e - v * e.dot(v)); E1 = S1 + a * (c * v + math.sqrt(max(0, 1 - c * c)) * e)
     u, f = unit(E1 - S1), unit(to - E1); bend = np.cross(u, f); print(f'  elbow {math.degrees(math.acos(u.dot(f))):.0f} degrees at', E1.round(3), 'wrist', math.degrees(math.acos(np.clip(f.dot(Rh[:, 1]), -1, 1))).__round__())
     Ru, Rf = frame(u, bend), frame(f, bend)
     # The hand turns the lower half of the forearm with it
@@ -145,7 +148,7 @@ def king(p, mantle):
     k, foot, hip = king_frame(p); into = lambda v: lean((V(*v)[None] - HIP) / k + hip, hip, True)[0]; way = lambda v: into(HIP + V(*v)) - into(HIP)
     x, y, z = p.T; rest = p.copy()
     one = p[:, 1] > 0
-    right = lambda q: arm(q, K_ARM, K_HAND, into(GRIP) * FLIP, way(HAFT) * FLIP, way((-.70, .41, -.59)) * FLIP, .052 * HAMMER / k, (-.4, .8, -.5), drop=V(.01, 0, -.012), stretch=1.14, cloak=mantle[~one])
+    right = lambda q: arm(q, K_ARM, K_HAND, into(GRIP) * FLIP, way(HAFT) * FLIP, None, .052 * HAMMER / k, way(ELBOW) * FLIP, drop=V(.01, 0, -.012), stretch=1.14, cloak=mantle[~one])
     left = lambda q: arm(q, K_ARM, fist(K_HAND), into((.24, .31, 2.47)), way((-.2, -1, .1)), way((.1, 0, -1)), .004, (-.4, .8, -.5), drop=V(.01, 0, -.012), stretch=1.14, cloak=mantle[one])
     q = sides(p, left, right)
     # Legs: thighs forward, shins down; thighs a little longer, so that the shins clear the cushion
