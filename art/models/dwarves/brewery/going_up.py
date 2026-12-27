@@ -47,6 +47,7 @@ def radius(z):
 
 # ---------------------------------------------------------------- the crane: that of the Tower in a mirror, 1.18 times as large
 CYCLE = .13
+r.TEAM = (*r.TEAM, "arch")                      # the stones of the door arch: the game dyes them (T496)
 r.Crane.AT = .625                                # it swings slowly, so it sets down a little earlier than in the other buildings
 FIRST = STAGES[1] - (1 + r.Crane.AT) * CYCLE
 BUNDLES = FIRST + 4 * CYCLE                      # the last load: shingles

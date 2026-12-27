@@ -755,6 +755,13 @@ name is that of `content/balance/` without spaces, because the match looks for `
   BUILD_WIDE=46 BUILD_NEEDS="citadel 2" BUILD_HERO="560 620" BUILD_RUNNER="-12 12" BUILD_SPOT="1080 480" BUILD_OTHER="15 -13"
   BUILD_WIDE_BOTH=62 scripts/play_match.sh --build <out-dir>`.
 
+- The Dwarf Brewery (T496): `export_brewery.py -- <brewery-light.glb> <brewery-going-up.npz> <folder of brewery_*.png>
+  .../SourceArt/Brewery`, `make_rubble.py -- .../SourceArt/Brewery --no-rods` (its rail turns into lumps), `import_building.py Brewery`.
+  Ring, ball and barrels go in hops of copies, so its shader is that of the Workshop with other numbers. What takes the colour of the side
+  during the work is `r.TEAM` in `going_up.py`: a material with another name, as its `arch`, has to be added there. Citadel of level 3:
+  `BUILD="brewery B B" BUILD_NAME=Brewery BUILD_WIDE=34 BUILD_NEEDS="citadel 3" BUILD_HERO="560 620" BUILD_RUNNER="-12 12"
+  BUILD_SPOT="1080 480" BUILD_OTHER="12 -7" BUILD_WIDE_BOTH=48 scripts/play_match.sh --build <out-dir>`.
+
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
 `gameStyle` in `content/art/<race>/style.json` says which of the `buildingStyles` the match shows: `wbc2` (the original, the
