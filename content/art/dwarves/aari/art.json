@@ -288,6 +288,207 @@
         }
       ],
       "title": "Conceito final"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:54:25.534Z",
+          "author": "claude",
+          "note": "Body without wings, standing on four straight legs: its T-pose. No gear: the ankle bands are cloth on the body. together.png only shows the parts at one scale, it is no source for 3D",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1112109,
+              "sha256": "150e73cb87a1c398f79a83a1929e1449aac77ccabe78ff4b15ef23976d031276"
+            },
+            {
+              "name": "together.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1193709,
+              "sha256": "9e4d46637c22d44bcf09707061b39e962a58e53c37158f6476c86b5d78408509"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Python",
+            "prompt": "art/concepts/dwarves/aari/views/: body-*-prompt.txt + body-common.txt, wing-*-prompt.txt, body_guides.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same animal and proportions as VA02, all four paws on one ground line"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:54:25.638Z",
+          "author": "claude",
+          "note": "The left wing alone, upper side; the right one is its mirror. A separate piece because it is edge-on in the four sides of the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wing.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2401168,
+              "sha256": "b5e89e72128d353c28feaa78bb8998f55c52c9614401312a010b9fe439ef23a9"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Python",
+            "prompt": "art/concepts/dwarves/aari/views/: body-*-prompt.txt + body-common.txt, wing-*-prompt.txt, body_guides.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Dark line with its hook, 8 golden brown ends and 6 tip feathers, as in the view from above of VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:54:25.692Z",
+          "author": "claude",
+          "note": "One scale and one ground line. Right is left mirrored, the animal is symmetrical",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1112109,
+              "sha256": "150e73cb87a1c398f79a83a1929e1449aac77ccabe78ff4b15ef23976d031276"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1757149,
+              "sha256": "12a2c509fb3a197bdee45017c677be0670bec5ff553b9e4fb700fde27a1b5365"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 914880,
+              "sha256": "d1f5bacb1ba29d595cecca509d9f766eb5e9cae3d203e41e2e97fa3f2a21208d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1778947,
+              "sha256": "824eed1968f3d2d83935b57413bfba17006f5aa8d13dee1687aff3ada2caba46"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Python",
+            "prompt": "art/concepts/dwarves/aari/views/: body-*-prompt.txt + body-common.txt, wing-*-prompt.txt, body_guides.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py passes: height, ground, bands, mane point and beak agree between the sides and with VA02"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:54:25.746Z",
+          "author": "claude",
+          "note": "Front: upper side. Back: underside. Left: from the root. Right: from the tip. The thickness is ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2401168,
+              "sha256": "b5e89e72128d353c28feaa78bb8998f55c52c9614401312a010b9fe439ef23a9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 182240,
+              "sha256": "dfdfde6e6a43db27d3a59cc628573ed3c6b450f8fa16f6176dd400b86c976cf2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2155807,
+              "sha256": "c8d7f34c1842582339e50c40ab4340906699d168f6e3a674c8fd2d6a8978a513"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 195022,
+              "sha256": "b2d8e1578f22dce71b26d994655be026fb87504816b14bd0290210a752bb0d20"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Python",
+            "prompt": "art/concepts/dwarves/aari/views/: body-*-prompt.txt + body-common.txt, wing-*-prompt.txt, body_guides.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Faces match (98 % same outline). Underside is our guess, WBC2 never shows it: it came out greyer, with whole brown feathers. Edges are computed, rough up close"
+          },
+          "sources": [
+            "concept/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
