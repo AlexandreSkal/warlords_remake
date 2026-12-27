@@ -28,7 +28,7 @@ Owner, from the Hub (2026-12-27), about VA03: "faca os morcegos menor".
 - [x] Inside the standard, audit without a warning
 - [x] Selected by a click and sent by a click to attack, in a match
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v004; then mark `audit`
 
 ## Implementer report
@@ -42,6 +42,8 @@ Owner, from the Hub (2026-12-27), about VA03: "faca os morcegos menor".
 
 Unreal mesh 187.5 cm wide (was 288.5), 5,026 triangles, 288 points far away, 18 bones. In the worktree: `Warlords.Game.Combat`
 passes, 344 of 344 Hub tests.
+
+In the primary checkout after the merge: built, 185 of 185 `Warlords.Game`, 344 of 344 Hub tests, a Firebat selected by a click in a match.
 
 ## Review
 
