@@ -35,7 +35,7 @@ Owner (2026-12-27, button in the Hub): put the approved College in the Unreal ga
 - [x] Built in a match by keys and a true click
 - [x] Tests
 - [x] `model/assembled` in the Hub for review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 
 ## Implementer report
 
@@ -58,7 +58,10 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 ## Validation results
 
 In the worktree: 158 of the 159 `Warlords.Game` tests pass, run in parts. Not run: `Hud.Screen.Upgrade` (the Citadel), which takes
-over 20 GB (T444). `play_match.sh --build` passes, and all Hub tests.
+over 20 GB (T444). `play_match.sh --build` passes.
+
+In the primary checkout, after the merge (assets copied from the worktree, built there): the same 158 of 159 pass, and `--build` too.
+All 322 Hub tests pass there.
 
 ## Review
 
