@@ -1,0 +1,22 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race; it gives only realism, palette and the worn blue, never shapes.
+PARTS:
+1. Head - KEEP: long narrow wedge, carried low; ADAPT: sharper, like an arrow, clean planes of large flat scales over brow and snout.
+2. Mouth and nostril - ADAPT: longer gape, a row of slim interlocking teeth, dark nostrils with a little soot.
+3. Eyes - ADAPT: narrow, bright amber, set in a black streak.
+4. Horns - KEEP: two, pale yellow, lyre-shaped from the brow; ADAPT: half as long again, sweeping back in one clean curve, dark tips.
+5. Cheek spikes - ADAPT: three slim dark red spikes on each side, fanned, the middle one longest.
+6. Neck - KEEP: long and thin; ADAPT: visible muscle, smooth throat.
+7. Body - ADAPT: same red, lean and athletic like a hunting cat: deep chest, thin waist; crimson with a dark, nearly black band along the back.
+8. Belly - ADAPT: broad, smooth cross plates in dark charcoal red.
+9. Wing outline - KEEP: wrist far forward, straight front edge, pointed tip, deep hollows; ADAPT: tips longer and more swept back.
+10. Upper arm - KEEP: red, with the front edge from the shoulder to the middle in team blue.
+11. Wrist claw - ADAPT: a longer black sickle.
+12. Finger bones - KEEP: four, like a fan from the wrist, red to the knee, team blue from the knee to the end.
+13. Finger ends - KEEP: slim hooks past the skin; ADAPT: black tips.
+14. Wing skin - KEEP: dark blood red leather with folds from the wrist; ADAPT: thinner, veins seen, and along the whole rear edge one band, a quarter of the wing deep, stained in team blue that fades softly into the red.
+15. Forelegs - ADAPT: two, slimmer, tucked under the chest.
+16. Hind legs - ADAPT: two, long, trailing back, streamlined.
+17. Feet and claws - ADAPT: 3 toes, long ivory sickle claws with black ends.
+18. Tail - KEEP: long, smooth, thin; ADAPT: a tenth longer, the dark band of the back runs on along it.
+19. Tail tip - ADAPT: the same leaf shape as a flat, thin, dark red blade.
+OPTION: THIS OPTION is "Modern": what this very dragon would be if it were designed today for a realistic strategy game: same role, same outline, same identifying parts and red, but a lean, fast hunter with strong contrast. No harness, no armour, no cloth, no emblem, no spikes on the back.
