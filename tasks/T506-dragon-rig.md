@@ -1,7 +1,7 @@
 ---
 id: T506
 title: Join the Dragon and give it a skeleton of its own
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T506-dragon-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve model/assembled and rig/body of the Dragon in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ mesh with one texture set, with bones.
 - [x] `verify.py` passes on the blend and on the exported FBX; no wing cuts body or legs in the test poses.
 - [x] Six poses looked at from the game camera, mouth and wing roots also close up.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepted them (2026-12-27); step `blender` marked by the Hub.
 
 ## Implementer report
 
