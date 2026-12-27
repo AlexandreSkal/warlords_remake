@@ -1361,7 +1361,7 @@
     },
     "model/light": {
       "approved": null,
-      "status": "review",
+      "status": "retake",
       "requests": [
         {
           "id": "r001",
@@ -1369,6 +1369,13 @@
           "note": "O braco dos servos que carregam o trono esta deformado e o rei nao esta com o martelo na mao corretamente e o corpo do rei esta meio enfiado no trono roxo.  E eu faria o martelo 10% maior",
           "from": "v001",
           "closedBy": "v002"
+        },
+        {
+          "id": "r002",
+          "created": "2026-12-27T14:57:42.602Z",
+          "note": "As correcoes ficaram boas mas agora o braco do martelo esta meio torto consegue achar uma posicao mais natural para ele?",
+          "from": "v002",
+          "closedBy": null
         }
       ],
       "versions": [
