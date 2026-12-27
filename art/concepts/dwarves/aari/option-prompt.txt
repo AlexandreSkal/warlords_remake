@@ -1,0 +1,23 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape 4:3) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same animal. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the GRIFFON, a flying beast of war with an eagle's head and wings and a lion's body, that fights for the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game. It has no rider.
+
+REFERENCES
+Image 1 (original.png): the original griffon of the old game, enlarged. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once. The green on its ankles, and its whole mane, are the team colour: BLUE here.
+Image 2 (original-game.png): the same original seen in the game, enlarged: five pictures in flight (front, front corner, side, back corner, back), then four of its attack. Also the design to follow, above all for the pattern of the wings, the mane and the tail. Bright green is the team colour: BLUE here.
+Image 3 (guide-sheet.png): the same animal as plain shapes in four views. Exact proportions, place of every colour, and layout of sheet.png. Its flat surfaces and round shapes mean nothing.
+Image 4 (guide-game.png): plain shapes seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 5 (eagle-game.png): an approved picture of our game: its dwarves, skeletons, ground, light and realism. The eagle in it is another unit: do not copy its colours or wings.
+@STYLE@
+
+SCALE: wing span 3.55 m, beak to rump 2 m, back 1 m above the paws; a dwarf is 1.40 m. The body is a lion's, slim, no horse.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: a real animal, photographed: true fur, true feather structure, real anatomy, some worn feathers. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. Exactly one head, two wings, four legs, one thin lion's tail. All four feet are LION PAWS, never bird feet. No ears, no feather fan at the tail, no rider, no saddle, no helmet, no cartoon, no glow, no magic, no runes, no letters, no text.
+
+sheet.png: four views of the same animal, arranged two by two as in image 3, same scale, not touching, whole wings in frame with margin, plain pure white background, no shadow, no ground, flat even light, no text. It stands on four straight legs with its wings spread out level to both sides: (1) top left: strict front at eye level; (2) top right: strict side at eye level, head to the left, the wings edge-on, so that mane, lion body, legs, four ankle bands and tail are seen; (3) bottom left: from the front, game camera pitched 38 degrees down, upper side of the wings seen, beak towards the viewer; (4) bottom right: from behind, the same game camera, rump and tail towards the viewer.
+in-game.png: a battle of the game seen by the camera of image 4, same framing: the griffon flies at the same place, turned the same way, as SMALL on the screen as there, front paws forward and hind legs trailing as in image 2, with its shadow on the ground at the lower right as there. Open grass with trodden mud, overcast daylight. Six Dwarf Infantry as in image 5, as small as the dwarves of image 4 and at about the same places. At the lower left edge three skeleton warriors attack, and a second griffon of the same kind and size strikes at one of them as in the attack of image 2: beak open, one front paw reaching forward, wings high. No other animals, no building, no interface, no text, no health bars.

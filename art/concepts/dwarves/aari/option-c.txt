@@ -1,0 +1,25 @@
+STYLE: Image 6 (runner.png): an approved dwarf of this race; it gives only realism, palette and the worn blue, never shapes.
+PARTS:
+1. Beak - KEEP the big orange hook; ADAPT: sharper and deeper, dark tip, long gape line.
+2. Head - KEEP: pale, flat, no ears; ADAPT: more like a hunting eagle's, short feathers swept back.
+3. Brow and eyes - ADAPT: bright amber eye in a dark stripe that runs from the beak through the eye to the mane.
+4. Cheeks and throat - KEEP: pale.
+5. Mane - ADAPT, blue: same collar in the same place, made of long layered lance-shaped feathers instead of hair, swept back, from deep blue at the root to worn medium blue at the tips.
+6. Shoulders and upper front legs - ADAPT: the mottled brown feather scales become clean overlapping rows that run down the front legs to the elbow.
+7. Back and body - KEEP: slim sandy lion; ADAPT: lean and muscular like a big hunting cat, darker line along the spine.
+8. Rump and thighs - ADAPT: strong leaping thighs, sandy.
+9. Wing outline - KEEP the long span and the wrist bulging forward; ADAPT: sharper bend at the wrist, broadest in the hand.
+10. Front half of the wing - KEEP: cream; ADAPT: clean fine overlapping rows.
+11. Dark line of the wing - KEEP: one dark brown band from root to wrist with the forward hook, crisp.
+12. Flight feathers - KEEP: one row, cream; ADAPT: long and crisp.
+13. Barred rear edge - KEEP: feather ends in turn golden brown and cream along the whole rear edge; ADAPT: pointed ends.
+14. Wing tips - KEEP: separate fingers in turn dark brown and cream; ADAPT: 7, longer, deeply split.
+15. Front edge seen from the front - KEEP: rounded, pale.
+16. Front legs - ADAPT: longer, muscular.
+17. Ankle bands - ADAPT, blue: on ALL FOUR legs, one fitted cuff of dark brown leather, covered by a broad band of blue cloth.
+18. Paws - KEEP: broad lion paws, 4 toes.
+19. Claws - ADAPT: long, curved, dark.
+20. Hind legs - KEEP: lion's, clear hock.
+21. Tail - KEEP: thin lion's tail, upper third blue, then dark brown; ADAPT: longer.
+22. Tail tuft - REPLACE by a small narrow spade of dark brown feathers, no longer than a paw.
+OPTION: THIS OPTION is "Modern": what this very griffon would be if it were designed today for a realistic strategy game: same role, outline and identifying colours, but a lean, fast hunter with strong contrast. No harness, no armour, no emblem.

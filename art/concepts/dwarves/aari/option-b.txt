@@ -1,0 +1,25 @@
+STYLE: Image 6 (runner.png): an approved dwarf of this race. Take from images 5 and 6 the materials, palette and wear, never shapes: dark rusty iron, aged brass, undyed wool, muted earth colours, one worn blue.
+PARTS:
+1. Beak - ADAPT: same hook, a fifth thicker, dull horn orange, scratched, dark chipped tip.
+2. Head - ADAPT: same smooth flat pale head, a little dirty, one old scar beside the beak.
+3. Brow and eyes - ADAPT: same dark patch and heavy brow, pale amber eye, hard and tired.
+4. Cheeks and throat - KEEP: pale tan-grey.
+5. Mane - ADAPT, blue: same place, size and clear rear edge, coarser and heavier, in few big matted locks like the ruff of a mountain beast; worn blue dye, grey-brown wool showing at the roots.
+6. Shoulders and upper front legs - ADAPT: the same mottled brown feather scales, fewer and larger, clearly seen.
+7. Back and body - ADAPT: the same lion, broader chest and heavier bones, thicker matted winter fur in the grey-brown of undyed wool #8B7D66, darker below.
+8. Rump and thighs - ADAPT: same, heavier, shaggy fur behind the thighs.
+9. Wing outline - KEEP: long, broad, wrist bulging forward; ADAPT: a tenth deeper.
+10. Front half of the wing - KEEP plain; ADAPT: dirty wool white.
+11. Dark line of the wing - KEEP: one dark brown band from root to wrist with its forward hook; ADAPT: a little wider.
+12. Flight feathers - ADAPT: fewer and broader feathers, wool white.
+13. Barred rear edge - KEEP: feather ends in turn brown and pale; ADAPT: broader bars, dark leather brown.
+14. Wing tips - KEEP: 6 separate fingers in turn dark brown and pale; ADAPT: broader, a few worn.
+15. Front edge seen from the front - KEEP: thick, rounded, pale.
+16. Front legs - ADAPT: thicker.
+17. Ankle bands - ADAPT, blue: worn blue wool wrapped in several turns on ALL FOUR legs, each closed below by one flat dull ring of aged brass with a rivet.
+18. Paws - ADAPT: a fifth larger lion paws.
+19. Claws - ADAPT: longer, dark horn.
+20. Hind legs - KEEP: lion's, clear hock.
+21. Tail - ADAPT: same thin lion's tail, a little thicker; the upper third wrapped in the same worn blue wool, then dark brown.
+22. Tail tuft - ADAPT: twice as large, almost black.
+OPTION: THIS OPTION is "Our style": the same griffon, as the dwarves of our game would raise it: a heavy, weathered mountain beast with few big clear shapes. Nothing is added but the four brass rings: no armour, no harness, no bags, no emblem.
