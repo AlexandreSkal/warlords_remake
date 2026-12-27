@@ -252,6 +252,7 @@ One painted on its points, like the mines of `character.py`, uses `art/models/co
 A living shape on a machine, like the beast head of the Battering Ram, is drawn from its sides
 and put on the rendered machine to see that it fits (T337, `art/concepts/dwarves/asba/`).
 Without Tripo, such a shape can be modelled on its drawings: the side view as relief, the front view for the widths (T404, `art/models/dwarves/asba/light/make_head.py`).
+A whole animal too, from its four sides and a view from above, coloured by the drawings (T504, `art/models/dwarves/aari/light/`).
 A bird is edge-on in the four sides: send body and wing apart, the wing with its upper side as the front (T345, `art/models/dwarves/aaeg/light/`).
 
 ### Image rules (all inputs)
