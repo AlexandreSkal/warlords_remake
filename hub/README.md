@@ -127,6 +127,14 @@ end with `vfx/attack`, the effect up close, and a new `model/assembled` with the
 approval in the game. The Unreal part needs a unit that is in Unreal and runs alone on it; the
 concept may go beside another run of the same unit. Code: `server/vfx.js`.
 
+**Upgrades** (T553) stands there for a building that sells some: the pictures on the cards of its researches
+and of its next level, painted again after WBC2. They are drawn along with the concept of a building, or by
+"Draw the missing pictures"; they need no approval and are in the game at once. "Request new version" on one
+draws it again. `/production/upgrades` shows those of a whole civilization, with the WBC2 one beside each, and what is
+missing. Code: `server/upgrades.js`, `server/upgrade-publish.js`; from the command line
+`node hub/server/upgrade-cli.js list <race>`. The list needs `extracted/upgrades.json` ("Rebuild" in
+`reverse-engineering/README.md`). How they are drawn: "The pictures of the upgrades" in `art/pipeline/README.md`.
+
 On the owner's PC the service sets `HUB_PAIRING=off` (owner, 2026-12-23): any
 device on the home network may press the buttons, with no code. Whoever can open
 the Hub there can have Claude run commands on the PC, so do not forward this

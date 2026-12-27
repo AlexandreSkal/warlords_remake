@@ -170,8 +170,17 @@ bool FWarHudCardsTest::RunTest(const FString&)
 	}
 	UWarBuilding* Base = Test.Building(TEXT("citadel"), 1, -20000.f, 0.f);
 	const TArray<FWarButton> Page = WarHud::Products(*Test.Match, *Base);
-	TestTrue(TEXT("the next level is the first card, with the picture of the building"), Page.Num() > 1 && Page[0].Id == TEXT("upgrade") && Page[0].Name == TEXT("Level 2") && Page[0].Key == EKeys::U
-		&& Page[0].Face() == TEXT("citadel") && Page[0].Price == FWarCost{300, 0, 0, 100} && Page[1].Face() == Page[1].Id);
+	TestTrue(TEXT("the next level is the first card, with a picture of its own"), Page.Num() > 1 && Page[0].Id == TEXT("upgrade") && Page[0].Name == TEXT("Level 2") && Page[0].Key == EKeys::U
+		&& Page[0].Face() == TEXT("dwarves/citadel-level-2") && Page[0].Price == FWarCost{300, 0, 0, 100} && Page[1].Face() == Page[1].Id);
+	const FWarButton* Messenger = Find(Page, TEXT("palace-messenger"));
+	TestTrue(TEXT("a research has the picture of its race"), Messenger && Messenger->Face() == TEXT("dwarves/palace-messenger"));
+	for (const FName Upgrade : {FName(TEXT("citadel")), FName(TEXT("palace-messenger"))})
+	{
+		Base->Queue.AddDefaulted_GetRef().What = Upgrade;
+	}
+	const TArray<FWarSlot> Waiting = WarHud::Panel(*Test.Match, 1, {Base}).Queue;
+	TestTrue(TEXT("and the same ones in the queue"), Waiting.Num() == 2 && Waiting[0].Face() == TEXT("dwarves/citadel-level-2") && Waiting[1].Face() == TEXT("dwarves/palace-messenger"));
+	Base->Queue.Reset();
 	Base->Level = Base->Plan().Levels.Num();
 	TestNull(TEXT("above the last there is none"), Find(WarHud::Products(*Test.Match, *Base), TEXT("upgrade")));
 	TestTrue(TEXT("short names for small places"), WarHud::ShortName(TEXT("Dwarven Smith")) == TEXT("Smith") && WarHud::ShortName(TEXT("Dwarf Infantry")) == TEXT("Infantry") && WarHud::ShortName(TEXT("Dwarf")) == TEXT("Dwarf"));

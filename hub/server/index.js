@@ -34,7 +34,7 @@ import { loadMechanicsMap } from './mechanics-map.js';
 import { matchesRoute } from './matches.js';
 import { modulePreloads } from './module-preloads.js';
 import { warmPreviews } from './previews.js';
-import { pictures } from './picture-setup.js';
+import { pictures, upgrades } from './picture-setup.js';
 import { voices } from './voice-setup.js';
 import { createRuns } from './runs.js';
 import { oneDay, sendBody, sendFile } from './send.js';
@@ -62,7 +62,7 @@ const modelTypes = {
   '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.webp': 'image/webp',
 };
 
-const runsRoute = createRuns({ content, voices, pictures, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
+const runsRoute = createRuns({ content, voices, pictures, upgrades, project: resolve(hub, '..'), directory: resolve(process.env.HUB_STATE_DIR || join(hub, 'state')) });
 
 function json(response, status, data) {
   sendBody(response, status, 'application/json; charset=utf-8', JSON.stringify(data)).catch(error => {
@@ -605,7 +605,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         if (!file.startsWith(sheetRoot + sep)) return json(response, 404, { error: 'Reference sheet not found' });
         return await serve(response, file, 'image/png');
       }
-      const card = /^\/ui-pictures\/([a-z0-9-]+\.png)$/.exec(pathname);
+      if (pathname === '/api/upgrades') return json(response, 200, await upgrades.overview());
+      const card = /^\/ui-pictures\/((?:[a-z0-9-]+\/)?[a-z0-9-]+\.png)$/.exec(pathname);
       if (card) return await serve(response, join(content, 'ui/pictures', card[1]), 'image/png');
       if (pathname.startsWith('/reference-assets/icons/')) {
         const relative = decodeURIComponent(pathname.slice('/reference-assets/'.length));

@@ -1,0 +1,7 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Make no other file and run nothing you do not need for that.
+
+original.png is a tiny picture, enlarged and blurred, from an old strategy game (Warlords Battlecry 2). It stands on the card of an improvement. Paint it again, very faithful to it: the same subject, composition and crop, the same pose, side, clothes, objects, colours and light. Add nothing, remove nothing, swap nothing. Only the quality changes: a rich, crisp, painted fantasy illustration with realistic materials, instead of pixels.
+
+It is seen as small as 60 pixels: a strong shape of the subject, clear contrast with the background, no tiny details that turn to noise. The picture fills the whole square to its edges.
+
+These are marks of the old interface, not of the picture. Leave them out and paint what would be behind them: the pink corners, the dark rounded edge, and the white circle with a number low on the right, when there is one. No frame, border, text, number, or signature. Everybody is decently dressed.

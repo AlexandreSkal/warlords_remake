@@ -549,6 +549,29 @@ approval puts it in the game. By hand, for many at once:
 
 The file is transparent: the black behind it and the golden border belong to the game. Make it again when the model changes.
 
+### The pictures of the upgrades (T553)
+
+Every upgrade a building sells, researches and the next level of the building itself, has a picture on its card: the WBC2 one
+painted again, very faithful to it. The owner does not approve them first (owner, 2026-12-27): they go straight into the game,
+and what is not liked is asked for again in the Hub.
+
+They are made along with the concept of a building ("Upgrades" in its Flow), or for a whole civilization on `/production/upgrades`.
+Only the building of the style the match shows (`gameStyle`) has them.
+
+1. `node hub/server/upgrade-cli.js list <race> [<building>]` names what is missing, with the WBC2 picture of each. Steps I, II, III
+   and the levels of a building share one drawing; the number is put on by the command of step 5.
+2. Look at each WBC2 picture enlarged and write what it shows, one line each, in `art/concepts/<race>/upgrades/drawings.tsv`:
+   building, slot, code, text, with tabs between them. This text keeps small and unclear parts right.
+3. `art/pipeline/tools/draw_upgrades.sh <race> <folder> [building]` draws those that are not in the folder yet, four at a time.
+   Exit code 75 is the image limit: run it again when it is over. One alone, with a note of the owner: `draw_upgrade.sh`.
+   In a worktree set `HUB_REFERENCE_DIR` to the `reverse-engineering/extracted` of the primary checkout.
+4. Look at each beside its original: same subject, pose, side and colours, nothing added, no frame, text or number, clear at 60 pixels.
+   Draw it again if not.
+5. `node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing>` puts it on every step that shares it, as `upgrade/<id>`
+   in the art of the building, and into `content/ui/pictures/<race>/<id>.png`. The game shows it from the next match on.
+
+A next level without a picture shows the building, a research its initials. Never add the WBC2 picture itself.
+
 ## 6. Checklist before submitting to Tripo
 
 - [ ] 2048 PNG, white background, 70–90 % fill, margin on every edge.

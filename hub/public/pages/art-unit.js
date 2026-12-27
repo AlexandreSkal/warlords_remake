@@ -56,7 +56,7 @@ const isBuilding = () => art.kind === 'building';
 // A building has no skeleton (T173); a rig someone uploaded still shows.
 // A screen has its options and design, and how it is in the game (T538).
 const shownStages = () => (isScreen(art) ? [['concept', 'Design'], ['model', 'In the game']]
-  : stages.filter(([stage]) => stage !== 'rig' || !isBuilding() || stageItems('rig').length));
+  : stages.filter(([stage]) => (stage === 'upgrade' ? isBuilding() : stage !== 'rig' || !isBuilding()) || stageItems(stage).length));
 
 const emptySlot = { approved: null, status: 'missing', requests: [], versions: [] };
 // Slots that are another tier (axe-t2) or a Tripo take (attack-tripo) of an

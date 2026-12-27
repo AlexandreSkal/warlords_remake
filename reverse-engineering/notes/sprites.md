@@ -70,7 +70,10 @@ AEIX 5). Milliseconds per frame: not found.
     and not mapped yet (needs a Ghidra session on the draw call for
     bitmap 183).
   - `GlobalPict/Powerups<Race>.bmp` (90x90 cells) are building improvement
-    pictures, a candidate icon source for buildings' `improvements`.
+    pictures. Cell n of a sheet belongs to entry n of the code table of that race in `Battlecry II.exe`
+    (tables in `FUN_004333c0`, sheets loaded by `FUN_004cf420`). `scripts/build_upgrades.py` cuts them into
+    `extracted/icons/upgrades/<race>/<CODE>.png` and writes `extracted/upgrades.json`: 372 upgrades of 12 races (T553).
+    Steps I, II, III and the levels of a building are one drawing with another number low on the right.
   - Web search found no published WBC2 item icon set.
 
 ## Reference sheets for concept art (T135)

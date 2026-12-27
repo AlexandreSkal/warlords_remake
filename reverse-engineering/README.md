@@ -58,6 +58,7 @@ python3 reverse-engineering/scripts/parse_spells.py game-files/wbc2 reverse-engi
 python3 reverse-engineering/scripts/parse_heroes.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/extract_combat.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/build_icons.py reverse-engineering/extracted   # after the parsers
+python3 reverse-engineering/scripts/build_upgrades.py game-files/wbc2 reverse-engineering/extracted   # pictures of the improvements, after the parsers
 python3 reverse-engineering/scripts/build_reference_sheets.py reverse-engineering/extracted content/balance/units   # about 30 s
 python3 reverse-engineering/scripts/build_sounds.py game-files/wbc2 reverse-engineering/extracted
 python3 reverse-engineering/scripts/test_combat.py

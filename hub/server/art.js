@@ -17,9 +17,10 @@ import { preview } from './previews.js';
 import { loadRaceStyle } from './race-style.js';
 import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
+import { publishUpgrade, upgradeStage } from './upgrade-publish.js';
 import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
-export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'picture', 'vfx', 'voice'];
+export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'picture', 'upgrade', 'vfx', 'voice'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
 export const artKinds = ['unit', 'building', 'screen']; // without a kind it is a unit (T173); a screen of the game (T538)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
@@ -469,6 +470,7 @@ export async function approveVersion(content, input) {
     if (target.verdict?.result === 'hard_fail') throw fail(409, 'A version with a hard failure cannot be approved.');
     // The cards of the game show what the owner approved (T534).
     if (input.stage + '/' + input.slot === pictureSlot) await publishPicture(content, directory, target);
+    if (input.stage === upgradeStage) await publishUpgrade(content, input.race, directory, input.stage + '/' + input.slot, target);
     slot.approved = target.id;
     slot.status = 'approved';
   });

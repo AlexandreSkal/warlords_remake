@@ -27,7 +27,7 @@ struct FWarScreenArt
 	const FSlateBrush* Picture(FName Name) const;
 	/** The same stretched around its middle. */
 	const FSlateBrush* Box(FName Name) const { return Picture(FName(Name.ToString() + TEXT("-box"))); }
-	/** The picture of a unit or a building (content/ui/pictures, from its 3D model); null when it has none: show its initials. */
+	/** The picture of a unit or a building (content/ui/pictures, from its 3D model), or race/upgrade (a drawing, T553); null when it has none: show its initials. */
 	const FSlateBrush* Face(FName Type) const;
 	FBox2D Region(FName Name) const { return Regions.FindRef(Name); }
 

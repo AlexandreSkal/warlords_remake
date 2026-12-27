@@ -1,5 +1,6 @@
 #include "Game/Hud/WarScreen.h"
 
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarVictory.h"
@@ -906,7 +907,23 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 		TestTrue(TEXT("with smaller versions, for the small places"), Texture && Texture->GetNumMips() > 3);
 		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
 	}
-	TestNull(TEXT("a research has none"), Art->Face(TEXT("mithril")));
+	// What is drawn for the upgrades of a race is found by the name its cards ask for (T553). The Hub says what is missing.
+	TSet<FName> Asked;
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
+		for (const FWarOffer& Offer : Plan.Researches) { Asked.Add(WarHud::LookOfUpgrade(TEXT("dwarves"), Offer.Id)); }
+		for (int32 Level = 2; Level <= Plan.Levels.Num(); ++Level) { Asked.Add(WarHud::LookOfLevel(TEXT("dwarves"), Each.Key, Level)); }
+	}
+	TestEqual(TEXT("the Dwarves have 26 upgrades"), Asked.Num(), 26);
+	TArray<FString> Drawn;
+	IFileManager::Get().FindFiles(Drawn, *(FWarCatalog::ContentFolder() / TEXT("ui/pictures/dwarves/*.png")), true, false);
+	for (const FString& File : Drawn)
+	{
+		const FName Look = WarHud::LookOfUpgrade(TEXT("dwarves"), FName(*FPaths::GetBaseFilename(File)));
+		TestTrue(FString::Printf(TEXT("%s is on a card"), *File), Asked.Contains(Look) && Art->Face(Look));
+	}
+	TestNull(TEXT("a drawing belongs to a race"), Art->Face(TEXT("mithril")));
 	TestNull(TEXT("nor has nothing"), Art->Face(NAME_None));
 	for (const TCHAR* Name : {TEXT("hero"), TEXT("body"), TEXT("card_back"), TEXT("fade"), TEXT("toast"), TEXT("level"), TEXT("tab_on"), TEXT("frame-box"), TEXT("tabs-box"), TEXT("panel-box"), TEXT("counter-box"),
 		TEXT("command-box"), TEXT("command_on-box"), TEXT("command_none-box"), TEXT("card-box"), TEXT("card_hover-box"), TEXT("icon_sheet"), TEXT("icon_day"), TEXT("icon_night"), TEXT("icon_army")})
