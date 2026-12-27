@@ -237,8 +237,8 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -295,6 +295,11 @@
       "done": "2026-12-27T02:07:59.313Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T02:45:17.894Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
