@@ -234,6 +234,60 @@
         }
       ],
       "title": "Moderna: Caçador de Penas Azuis"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:16:32.264Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail, nothing added. The sheet shows it from above and from the side at the same scale, because the front hides the lion body and the blue tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 965503,
+              "sha256": "b4f369a229842286a0c1fcfc4a78c426ca36d86a4e6daf83b40d030b27111e9f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2271048,
+              "sha256": "b9691d72cc84f5ae6f3f75692d3576fc0617fbbd8883d770793f1a9be06f2cfe"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1899044,
+              "sha256": "126054d94f4bbdc525a00c2d7ef9e1fe18427614bedc6c2ec2a40fea16601944"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/aari/: character-front-prompt.txt, character-front-fix-prompt.txt; sheet: character-sheet-prompt.txt, character-above-prompt.txt, character-side-prompt.txt; battle: character-battle-prompt.txt, -glide-, -strike-",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Griffon portrait and game views (AARI), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 22 parts of wbc2-details.md are there, over the front and the sheet; the hook of the dark wing line, lost in VA01 from behind, is back. Front enlarged from 1672 to 2048 px. In the battle, enlarged, the wings look a little furry and the flying one shows a bit of brown before the blue of its tail"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final"
     }
   },
   "steps": {
@@ -241,6 +295,11 @@
       "done": "2026-12-27T02:08:22.442Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T02:45:02.299Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

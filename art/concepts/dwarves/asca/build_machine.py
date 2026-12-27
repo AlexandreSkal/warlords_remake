@@ -1,9 +1,11 @@
-"""Final concept of the Dwarf Catapult, modelled and rendered in Blender (T486).
+"""Final concept of the Dwarf Catapult, modelled and rendered in Blender (T486),
+its parts and their four sides (T494, render_parts.sh).
 
     blender -b --factory-startup -P build_machine.py -- <textures> <out_dir> [pictures] [pixels] [samples]
 
 `pictures`: front, corner or rear of the whole machine, or a list like
-`wheel:front,arm:left,all:back`; the parts are in PARTS. Left is the machine's own
+`wheel:front,arm:left,all:back`; the parts are in PARTS, and `all:` shows the whole
+machine with one size for its four sides. Left is the machine's own
 left (its front points to the left of the picture). The front is the end of the
 counterweight.
 
@@ -441,7 +443,12 @@ for side in (-1, 1):
         inner, outer = side * 1.27, side * 1.80
         prof = [(-.0, .40), (0, .47), (.004, .486), (.014, .496), (.03, .5), (.27, .502), (.51, .5), (.526, .496), (.536, .486), (.54, .47),
                 (.54, .468), (.54, .412), (.54, .41), (.535, .402), (.525, .398), (.49, .398)]
-        tube("tread", [(inner + side * d, y, .5) for d, _ in prof], [r for _, r in prof], 128, (side, 0, 0), (0, .3, -1))
+        tread = tube("tread", [(inner + side * d, y, .5) for d, _ in prof], [r for _, r in prof], 128, (side, 0, 0), (0, .3, -1))
+        for p in tread.data.polygons:  # the inner face lies flat on the texture
+            if p.normal.x * side < -.7:
+                for i in p.loop_indices:
+                    q = tread.data.vertices[tread.data.loops[i].vertex_index].co
+                    tread.data.uv_layers[0].data[i].uv = (q.y, q.z + 3.1)
         tilt = .35 if y < 0 else -.5
         c, s = math.cos(tilt), math.sin(tilt)
         round_ = [(.394 * math.cos(2 * math.pi * k / 72), .394 * math.sin(2 * math.pi * k / 72)) for k in range(72)]
@@ -503,9 +510,11 @@ for side in (-1, 1):
     rod("bright", (side * 1.2, -.5, 2.95), (side * 1.32, -.5, 2.95), .13, .015)
 
     # 18 Ends of the winch: bearing, disc, wooden end, lever pin.
-    box("iron", X(.78, .96), (.52, .84), (.84, 1.06), (0, 1, 0), .02, .005)
-    rod("iron", (side * .77, .68, 1.07), (side * .97, .68, 1.07), .19, .025)
+    # The bearing is an open cradle: the disc turns in it with the levers.
+    hollow = [(.68 + .194 * math.sin(a), 1.07 - .194 * math.cos(a)) for a in [math.radians(d) for d in range(-54, 55, 6)]]
+    plate("iron", X(.78, .96), [(.52, .84)] + hollow + [(.84, .84)], (0, 1, 0), .006, 0)
     PART = "winch"
+    rod("iron", (side * .77, .68, 1.07), (side * .97, .68, 1.07), .19, .025)
     rod("iron", (side * 1.0, .68, 1.07), (side * 1.25, .68, 1.07), .225, .03)
     rod("bright", (side * 1.22, .68, 1.07), (side * 1.36, .68, 1.07), .115, .015)
     rod("iron", (side * .87, .68, 1.2), (side * .87, .68, 1.84), .034)
@@ -517,7 +526,7 @@ for side in (-1, 1):
     rod("iron", (side * .555, .68, 1.07), (side * .60, .68, 1.07), .182, .012)
 
 PART = "winch"
-rod("bright", (-.85, .68, 1.07), (.85, .68, 1.07), .11)
+rod("bright", (-1.3, .68, 1.07), (1.3, .68, 1.07), .11)  # one axle through roller, discs and ends
 PART = "body"
 # 8 Main axle with two iron collars.
 rod("bright", (-1.0, -.5, 2.95), (1.0, -.5, 2.95), .118)
@@ -600,17 +609,23 @@ PART = "weight"
 # 11-13 Counterweight: wooden box, triangle over a round belly, iron along every edge, stones in front.
 W, C = .56, Vector((-1.18, 2.52))
 belly = [(C.x + .655 * math.cos(a), C.y + .60 * math.sin(a)) for a in [math.pi + math.pi * i / 24 for i in range(25)]]
-apex = (-1.18, 2.96)
-outline = belly + [apex]
+outline = belly + [(-.53, 2.545), (-1.17, 2.965), (-1.18, 2.985), (-1.215, 2.985)]  # up into the boards of the slope: no gap
 for lo, hi in ((-1.84, -1.52), (-1.515, -1.185), (-1.18, -.85), (-.845, -.52)):
     side_board = cut(outline, lo, hi)
     for s in (-1, 1):
-        plate("bright", sorted((s * (W - .07), s * (W + random.uniform(-.004, .004)))), side_board, (0, 0, 1), .008, .006)
+        board = plate("bright", sorted((s * (W - .07), s * (W + random.uniform(-.004, .004)))), side_board, (0, 0, 1), .008, .006)
+        if s < 0:  # away from a square dark stain of the photograph
+            for q in board.data.uv_layers[0].data:
+                q.uv.x += 1.1
+state = random.getstate()  # the lining must not change the grain of later parts
+for s in (-1, 1):  # a dark lining behind the side boards: no light through their joints
+    plate("deep", sorted((s * (W - .10), s * (W - .068))), [(C.x + (y - C.x) * .97, C.y + (z - C.y) * .97) for y, z in belly] + outline[25:], (0, 0, 1), 0, 0)
+random.setstate(state)
 for i in range(0, 24, 3):  # boards across the belly
     pts = belly[i:i + 4]
     inside = [(C.x + (y - C.x) * .90, C.y + (z - C.y) * .90) for y, z in reversed(pts)]
     plate("bright", (-W + .012, W - .012), [(C.x + (y - C.x) * 1.002, C.y + (z - C.y) * 1.002) for y, z in pts] + inside, (1, 0, 0), .007, .006)
-plate("deep", (-W + .06, W - .06), [(C.x + (y - C.x) * .93, C.y + (z - C.y) * .93) for y, z in belly] + [(-1.18, 2.84)], (1, 0, 0), 0, 0)
+plate("deep", (-W + .06, W - .06), [(C.x + (y - C.x) * .93, C.y + (z - C.y) * .93) for y, z in belly] + [(-.56, 2.52), (-1.165, 2.935), (-1.20, 2.90)], (1, 0, 0), 0, 0)
 for o in [o for o in scene.objects if o["part"] == "weight"]:  # the belly narrows downwards
     bm = bmesh.new()
     bm.from_mesh(o.data)
@@ -648,10 +663,12 @@ for row, (d, n) in enumerate(((.215, 4), (.40, 3), (.58, 4))):
         x = (i - (n - 1) / 2) * .232 + random.uniform(-.014, .014)
         rock(low_ + up * (d + random.uniform(-.012, .012)) + out * random.uniform(-.05, -.015) + Vector((x, 0, 0)), random.uniform(.122, .138), .5)
 # Rear slope: boards with an iron edge.
-for lo, hi in ((0, .5), (.505, 1)):
+for lo, hi in ((0, .5), (.5, 1)):
     a, b = Vector((-.53, 2.53)).lerp(Vector((-1.16, 2.95)), lo), Vector((-.53, 2.53)).lerp(Vector((-1.16, 2.95)), hi)
     n = Vector((.55, .83)) * .035
     plate("bright", (-W + .01, W - .01), [tuple(a), tuple(b), tuple(b + n), tuple(a + n)], (1, 0, 0), .008, .005)
+# The hangers close round the cross pin of the arm, over its collars.
+hook = [(P.y + .176 * math.cos(a), P.z + .176 * math.sin(a)) for a in [math.radians(d) for d in range(200, -61, -10)]]
 for s in (-1, 1):
     X = sorted((s * (W - .03), s * (W + .045)))
     plate("iron", X, [(-1.88, 2.465), (-.49, 2.465), (-.49, 2.565), (-1.88, 2.565)], bevel=.01, uneven=.004)  # where triangle and belly meet
@@ -663,7 +680,7 @@ for s in (-1, 1):
         bolt((s * (W + .043), q.x - .02, q.y - .035), (s, 0, 0), .024)
     rod("iron", (s * (W - .02), -1.18, 2.80), (s * (W + .085), -1.18, 2.80), .125, .018)  # peg in its ring
     rod("bright", (s * W, -1.18, 2.80), (s * (W + .135), -1.18, 2.80), .078, .012)
-    band("iron", sorted((s * .165, s * .235)), [(-1.365, 2.955), (-1.45, 3.07), (P.y - .185, P.z - .04), (P.y - .12, P.z + .14), (P.y, P.z + .185)], .028, .007, 0)
+    band("iron", sorted((s * .165, s * .235)), [(-1.365, 2.955), (-1.45, 3.07)] + hook, .028, .007, 0)
     bolt((s * .20, -1.415, 3.035), out, .024)
 box("iron", (-F, F), (-.55, -.46), (2.465, 2.565), (1, 0, 0), .01, .004)
 
@@ -759,11 +776,11 @@ scene.camera = eye
 def aim(part, view):
     """Show one part and put camera and lights round it; one size for all its sides."""
     frame = Matrix.Identity(3)
-    shown = [o for o in scene.objects if o.type == "MESH" and (part == "all" or o["part"] == part)]
+    shown = [o for o in scene.objects if o.type == "MESH" and (part in ("", "all") or o["part"] == part)]
     for o in scene.objects:
         if o.type == "MESH":
             o.hide_render = o not in shown
-    if part == "all" and view in WHOLE:
+    if not part and view in WHOLE:
         middle, ortho = WHOLE[view]
         middle = Vector(middle)
     else:
@@ -781,7 +798,7 @@ def aim(part, view):
         look = (-spot).to_track_quat("-Z", "Y").to_matrix()
         o.matrix_world = Matrix.LocRotScale(middle + frame @ spot * dist, frame @ look, None)
 
-    flat = part != "all"  # even light on the parts: Tripo reads shadows as shape
+    flat = part not in ("", "all")  # even light on the parts: Tripo reads shadows as shape
     ramp.color_ramp.elements[0].color = (.62, .61, .60, 1) if flat else (.16, .155, .15, 1)
     for (o, angle, high), power in zip(lights, (430, 260, 200) if flat else (760, 300, 120)):
         o.data.energy = power
@@ -811,6 +828,6 @@ scene.render.resolution_x = scene.render.resolution_y = PIXELS
 scene.view_settings.view_transform = "Standard"
 for picture in VIEW.split(","):
     part, _, view = picture.rpartition(":")
-    aim(part or "all", view)
+    aim(part, view)
     scene.render.filepath = f"{OUT}/{part + '-' if part else ''}{view}.png"
     bpy.ops.render.render(write_still=True)

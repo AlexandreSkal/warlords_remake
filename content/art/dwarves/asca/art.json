@@ -181,6 +181,748 @@
         }
       ],
       "title": "Conceito final: Madeira Quente e Funda Amarela"
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.248Z",
+          "author": "claude",
+          "note": "The chassis without what moves: beams, armoured ends, half-moons, two towers with blue caps, main axle. The cradles of the winch and the axle stubs are ours, VA02 hides them",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 754471,
+              "sha256": "383e1e505d76a1504317ddd95191637594f4e7bc19e5a5595524ba0469f86843"
+            },
+            {
+              "name": "body-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1061140,
+              "sha256": "aadd8898614272087f1c9bd84c98427ad5f3f0d315b21e851126055f8d50e815"
+            },
+            {
+              "name": "body-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1100428,
+              "sha256": "41d7ec3f8df9cf2d59f424e8b27dee393f0a6272b73d03456260a35ed8fb7db3"
+            },
+            {
+              "name": "machine-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8477445,
+              "sha256": "6f4775fee93807191fd198d3762c5ccb01e934f54ccd2d261de4fb52db5353e7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A machine has no T-pose; same parts and places as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Chassis"
+    },
+    "concept/arm": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.577Z",
+          "author": "claude",
+          "note": "Seen from its left side: beam, iron plates, cross pin of the counterweight, shoe with hook and ring",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-arm.png",
+              "kind": "image",
+              "store": "content",
+              "size": 252422,
+              "sha256": "bbfd15aa96302bb64b54e66a453d8853765204764b08a3c9f225bd77fcf71b89"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Throwing arm"
+    },
+    "concept/weight": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.666Z",
+          "author": "claude",
+          "note": "Box of stones with its two hangers, which now close round the cross pin; it swings on it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-weight.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1629598,
+              "sha256": "b0747894ab6b638150033a66638e7ad12d1a211710de9e610c8e95558fbf7a00"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Counterweight"
+    },
+    "concept/sling": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.751Z",
+          "author": "claude",
+          "note": "Seen from behind, where it is open; the cord is part of it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sling.png",
+              "kind": "image",
+              "store": "content",
+              "size": 673474,
+              "sha256": "3def5f8c9b5bb346dc58b145d6c3e7f28c35d06fbf0e16071653171ba61f0509"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sling"
+    },
+    "concept/ball": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.843Z",
+          "author": "claude",
+          "note": "The shot, apart because it flies",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-ball.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1628212,
+              "sha256": "2e35a86cbe784e6dfe16744ac00dadd0769f82bc04f61ca66bf6a0a2707bbe2d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ball"
+    },
+    "concept/winch": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:24.931Z",
+          "author": "claude",
+          "note": "One axle with roller, discs and both levers; before, its pieces were loose behind the bearings",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-winch.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417574,
+              "sha256": "63aab056b5c232ee2c28344796a194e6dde6132fa93c5fd3ab98f6583b112b75"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Winch"
+    },
+    "concept/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:25.018Z",
+          "author": "claude",
+          "note": "The front left wheel, outer face; the other three are copies. The inner face is ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2279037,
+              "sha256": "768f9a456687a4f0730bab6f0b5b0052a23d0548210e65757a63b93c815c157b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same part and place as VA02"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wheel"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:25.111Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 754471,
+              "sha256": "383e1e505d76a1504317ddd95191637594f4e7bc19e5a5595524ba0469f86843"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 799360,
+              "sha256": "95cc25f1746309919eafeb9266d216aa902b5936ac4a479a8c96001d9f3fb063"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 754908,
+              "sha256": "770784b573c93945fb56e446767afd62740d1b5fd180b0630bf0a0915a8074d4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 795872,
+              "sha256": "5c6c8bb3f51018d38f53be88000a9b462fe165c6d873784950d68b6cb770b19d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Chassis"
+    },
+    "views/arm": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:25.440Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 98268,
+              "sha256": "48cdc77fb4fac5f7498ab960736c59e1e24baf023caf96e8dd34ac602d2788f9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 252422,
+              "sha256": "bbfd15aa96302bb64b54e66a453d8853765204764b08a3c9f225bd77fcf71b89"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 105357,
+              "sha256": "0115000534326adceb0c985754efa747fbaa6848c62b5afd426a36c17d384a1d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 250421,
+              "sha256": "2656bc5e0bde2d191fc767e4e2841d7450951a5898365ce6d50179a7f0d83e74"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/arm@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Throwing arm"
+    },
+    "views/weight": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:25.858Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1629598,
+              "sha256": "b0747894ab6b638150033a66638e7ad12d1a211710de9e610c8e95558fbf7a00"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1537537,
+              "sha256": "48b27189670d61bf5172470b6f83c5cdf29d3fd48edd29f6732ac9833a7af117"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1681485,
+              "sha256": "5e6cd00bf78eb92e8ff51fd71577aed0794b56fef679bdddafb645d72bd68312"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1515369,
+              "sha256": "90de0b6ae700333204744ff450626b8eca0b52f9953792d50a04f484feec7264"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/weight@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Counterweight"
+    },
+    "views/sling": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:26.208Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 724675,
+              "sha256": "9af21ba969cf0127bbdfc1c1f1a0956a37ad26c905943b0d370122fe885af247"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 630590,
+              "sha256": "6febad0279b4c1e86fa799ce95f5138cf5bf5c74a81d9ebf7c3a855a67a34e23"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 673474,
+              "sha256": "3def5f8c9b5bb346dc58b145d6c3e7f28c35d06fbf0e16071653171ba61f0509"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 626555,
+              "sha256": "2f3a527e3334cf3f2c4fe941c372c551c3a0b52be035193b490fe13a5c25132a"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/sling@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sling"
+    },
+    "views/ball": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:26.534Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1628212,
+              "sha256": "2e35a86cbe784e6dfe16744ac00dadd0769f82bc04f61ca66bf6a0a2707bbe2d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1632720,
+              "sha256": "93ab39af480386c42164db4fa737c20052db111c7247e6ffa1a1ac4ee8b7bf9e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1625409,
+              "sha256": "da7f630bafb67125b00080831c43e1a670c75bc4e52bec0bf4262b2da20a260a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640570,
+              "sha256": "bfb85c8e61477253516c06c2cb18973d225f45a46ddc2a1193938e986016b0fc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/ball@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ball"
+    },
+    "views/winch": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:26.872Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417574,
+              "sha256": "63aab056b5c232ee2c28344796a194e6dde6132fa93c5fd3ab98f6583b112b75"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 131053,
+              "sha256": "7bfc7d50d0611740cdea555cc3812922a9d3923b3fe14d0e6da2e8c2554791c3"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417788,
+              "sha256": "854cf4a5346eddd7515d185cbc7b004b46c267d3a0102296a08e465a0c059950"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 132437,
+              "sha256": "b71b9f79b02cf434252b0bb551ccb5dc209bb20286327e589fd9b4def127d75f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/winch@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Winch"
+    },
+    "views/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:41:27.207Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1298206,
+              "sha256": "aa2e8aa32dce816f56ad8e782e71248a22b5bee1f74f1a3c50029696712cff55"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2279037,
+              "sha256": "768f9a456687a4f0730bab6f0b5b0052a23d0548210e65757a63b93c815c157b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1317669,
+              "sha256": "f2ff019e5afdbfbd55e7a025127c5ca2dd72b09c18f9a42a32b54d9c42670304"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1772980,
+              "sha256": "a2cdb6d7030ef59399c3df9a9a323bd1f5aa22181acb6fe9bd1f75837c747647"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py, render_parts.sh",
+            "references": [
+              "concept/character v001",
+              "wbc2-details.md",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py: back is the front mirrored, right is the left mirrored, same height"
+          },
+          "sources": [
+            "concept/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wheel"
     }
   },
   "steps": {
@@ -191,6 +933,16 @@
     },
     "concept": {
       "done": "2026-12-27T02:08:30.629Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T02:46:07.578Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T02:46:07.578Z",
       "by": "owner",
       "concept": "v001"
     }
