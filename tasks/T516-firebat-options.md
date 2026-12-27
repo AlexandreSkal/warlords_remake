@@ -1,7 +1,7 @@
 ---
 id: T516
 title: Three options of the Firebat
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T516-firebat-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of VA01, VB01 or VC01 of the Firebat in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
