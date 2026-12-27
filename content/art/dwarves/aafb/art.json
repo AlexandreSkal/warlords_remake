@@ -435,8 +435,8 @@
       "title": "Wing, sides"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -487,8 +487,8 @@
       "title": "Body, high detail"
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -532,8 +532,8 @@
       "title": "Wing, high detail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -623,6 +623,73 @@
         }
       ],
       "title": "Light model"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:55:47.893Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 88236,
+              "sha256": "b9561edb7bd1461ba37354c83163179c1a0fb9dac71c319a265520714e16329a"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 44218,
+              "sha256": "ada65ef612565992cb3c0eb24b7c89f9bb477e911985f73f5efd5956f2415800"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34796,
+              "sha256": "12f4fdeb3e3f5880091328afe01647901c6fca39820fc078de9831d9839549b3"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 17498,
+              "sha256": "be241c1b5d888ecafacb23354133e66d8f1672e0668d5862ff9568f0f7e360b0"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 141992,
+              "sha256": "0362de2b2eef1d395ded5e121a970d09b025aeef997b63b44187fa1d8c6055fd"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 71096,
+              "sha256": "c4810a271d0ca5a17017ff4c034da3bf97869a1e9176ceb0fc7c40bdabbc01f4"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
@@ -643,6 +710,16 @@
     },
     "views": {
       "done": "2026-12-27T14:27:53.063Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T14:55:50.292Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T14:55:50.292Z",
       "by": "owner",
       "concept": "v001"
     }
