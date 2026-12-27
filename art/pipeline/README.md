@@ -95,9 +95,9 @@ Size and camera come from plain blocks before any picture is generated
 `construction.py` for the four sides, the stages and a draft film.
 Every option gets a name, given with `--title`.
 
-The art stays in metres of 2 m a cell, but the match draws buildings and mines 0.625 times as large
-(`cell-cm` in `content/mechanics/building-scale.json`, T420). So a dwarf of 1.40 m stands beside them as
-if he were 2.24 m in the art: make doors, steps and the dwarves of a new scale guide for that size.
+The art stays in metres of 2 m a cell, but the match draws buildings and mines half as large
+(`cell-cm` in `content/mechanics/building-scale.json`, T530; 0.625 before). So a dwarf of 1.40 m stands beside them as
+if he were 2.80 m in the art: make doors, steps and the dwarves of a new scale guide for that size.
 
 The Hub starts and follows them like a unit (T229): the page of a building, or
 Flow, has the button for the three concepts. Each stage of the Flow follows the
@@ -182,6 +182,11 @@ talking to the owner. A version that comes from no option has no code.
 | model | `body`, each gear piece | GLB preview, FBX/blend outside git |
 | rig | `body` | FBX outside git, GLB preview |
 | animation | `walk`, `attack`, `death`, `idle`, ... (several candidate takes per version round) | MP4 preview, FBX clip outside git |
+| vfx (T531) | `concept` (moments of the effect, `in-game.png`), `attack` (the effect in Unreal, up close) | PNG; `effect.mp4`, `effect.png` |
+
+The effects go beside the ten steps, at any time, and mark none. An effect in Unreal always comes with a new
+`model/assembled`: the pictures and the film of the unit made again with it. Who uses an effect: `units` in
+`content/effects/library.json`.
 
 Statuses: `wip`, `review`, `approved`, `retake`, `superseded`.
 

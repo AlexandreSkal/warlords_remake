@@ -10,9 +10,9 @@
     {
       "id": "cell-cm",
       "type": "number",
-      "default": 125,
+      "default": 100,
       "description": "Side of a cell of the footprint of buildings and mines, in cm. The models are made for 200 and are drawn larger or smaller by it."
     }
   ],
-  "notes": "Owner, 2026-12-25 (T420): bases were too large beside the units. Measured on the WBC2 sprites, a Dwarf Infantry (44 px) stands beside a Citadel 219 px wide; ours, 1.40 m beside 16 m, was as if he were 18 px, so our buildings were about 2.4 times too large. 125 makes them 0.62 times as large (a Citadel of 10 m on 39% of the ground), and the door of the Armory about a dwarf and a third high; the full 2.4 (83) would leave doors nobody fits through. At 125 a base of ten buildings and a full army of about 110 points fit in one view 60 m wide. Read by Unreal (War::BuildCell); a gap of one cell must still let a unit through, which a test checks."
+  "notes": "Owner, 2026-12-27 (T530): 100, after trying sizes in the match; 125 before. It makes buildings half as large as their models: a Citadel of 8 m, 5.7 dwarves wide. F10 in a match tries other sizes in percent of this one. Owner, 2026-12-25 (T420): bases were too large beside the units. Measured on the WBC2 sprites, a Dwarf Infantry (44 px) stands beside a Citadel 219 px wide; ours, 1.40 m beside 16 m, was as if he were 18 px, so our buildings were about 2.4 times too large. 125 makes them 0.62 times as large (a Citadel of 10 m on 39% of the ground), and the door of the Armory about a dwarf and a third high; the full 2.4 (83) would leave doors nobody fits through. At 125 a base of ten buildings and a full army of about 110 points fit in one view 60 m wide. Read by Unreal (War::BuildCell); a gap of one cell must still let a unit through, which a test checks."
 }

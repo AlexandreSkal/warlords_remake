@@ -34,7 +34,7 @@ namespace War
 
 	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420), times BuildPercent. */
 	WARLORDSSPIKE_API float BuildCell();
-	constexpr int32 LeastBuildPercent = 50, MostBuildPercent = 120;
+	constexpr int32 LeastBuildPercent = 50, MostBuildPercent = 130;
 	/** The size the player tries for all buildings and mines (T530); 100 is that of the file. */
 	WARLORDSSPIKE_API int32 BuildPercent();
 	/** Only the number: UWarBuildings::Resize changes what stands too. */

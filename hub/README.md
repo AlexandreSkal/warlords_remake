@@ -104,13 +104,21 @@ when the Unreal audit has no warning. Approving on a card marks a step too, once
 version of everything it needs is approved.
 
 Each press opens a Claude chat through Orca, which must be open on the PC. The
-same chat is in Orca on the phone. One run per unit, ten in total (owner,
+same chat is in Orca on the phone. One run per unit (and one for its effects), ten in total (owner,
 2026-12-24). Ten chats that draw or write are fine; several that render in
 Blender or Unreal at once fill the 32 GB of this PC.
 
 "Make the voice" (T267) stands beside the stages: the Hub makes the WBC2 lines of the unit
 itself in a few seconds, without a chat, and one approval covers all of them. See
 `art/pipeline/voice/README.md`.
+
+**VFX** (T531) stands there too, for every unit and building, in two stages. "Create a new effect"
+has pictures of it made (`vfx/concept`); once the owner approves them, a run makes it in Unreal.
+"Use this effect" links one of the library (those with a `units` list) without a concept. Both
+end with `vfx/attack`, the effect up close, and a new `model/assembled` with the film of the unit;
+"Approve the effect" approves both, or only the effect while the unit itself waits for its first
+approval in the game. The Unreal part needs a unit that is in Unreal and runs alone on it; the
+concept may go beside another run of the same unit. Code: `server/vfx.js`.
 
 On the owner's PC the service sets `HUB_PAIRING=off` (owner, 2026-12-23): any
 device on the home network may press the buttons, with no code. Whoever can open
@@ -273,7 +281,8 @@ to decide, our films and what the reference games do. All of it is
 `../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
 `effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
 at `/effects-media/`. A question with `decided` moves from "To decide" to "Decided".
-Comments point at `effects.<id>` or `questions.<id>` of that file.
+Comments point at `effects.<id>` or `questions.<id>` of that file. `units` of an effect lists the art
+(`dwarves/aadr`) that uses it and lets other units take it (T531); without the list it belongs to no unit.
 
 ## Art pipeline
 

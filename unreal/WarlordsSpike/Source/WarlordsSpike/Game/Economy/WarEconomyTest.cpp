@@ -235,7 +235,7 @@ bool FWarConvertTest::RunTest(const FString&)
 
 	for (int32 Index = 0; Index < 9; ++Index)
 	{
-		const FVector At = Lord->Place() + FRotator(0.f, Index * 40.f, 0.f).RotateVector(FVector(1100.f + Index, 0.f, 0.f));
+		const FVector At = Lord->Place() + FRotator(0.f, Index * 40.f, 0.f).RotateVector(FVector(780.f + 2.5f * War::BuildCell() + Index, 0.f, 0.f)); // their edges just inside his 800
 		Test.Mine(EWarResource::Gold, 1, War::Neutral, At.X, At.Y);
 	}
 	TestEqual(TEXT("eight at most"), Test.Economy->InReach(*Lord).Num(), 8);
@@ -512,8 +512,8 @@ bool FWarMineWayTest::RunTest(const FString&)
 		return Path && Path->IsValid() && !Path->IsPartial() ? Path->GetPathLength() : -1.0;
 	};
 	TestTrue(TEXT("a straight way over open ground"), Test.Until([&] { const double Now = Length(); return Now > 0.0 && Now < 4010.0; }, 20.f) >= 0.f);
-	Test.Mine(EWarResource::Gold, 3, 1);
-	TestTrue(TEXT("a mine put there is walked around"), Test.Until([&] { return Length() > 4100.0; }, 20.f) >= 0.f);
+	const double Round = 2.0 * FVector2D(To.X, Test.Mine(EWarResource::Gold, 3, 1)->Radius()).Size(); // no way past its edge is shorter
+	TestTrue(TEXT("a mine put there is walked around"), Test.Until([&] { return Length() > Round; }, 20.f) >= 0.f);
 	Test.Run(3.f); // the mesh is made again piece by piece
 	FNavLocation Found;
 	const bool bOnTop = Nav->ProjectPointToNavigation(FVector::ZeroVector, Found, FVector(100.f, 100.f, 1000.f));

@@ -44,6 +44,36 @@
       "ours": [],
       "clips": [],
       "games": {}
+    },
+    "stone": {
+      "name": "Thrown stone",
+      "state": "made",
+      "units": [
+        "rangers/scout"
+      ],
+      "tells": "A heavy hit.",
+      "ours": [],
+      "clips": [
+        {
+          "file": "blood",
+          "label": "A stone"
+        }
+      ],
+      "games": {}
+    },
+    "fireball": {
+      "name": "Fireball",
+      "state": "made",
+      "units": [],
+      "tells": "Where it lands.",
+      "ours": [],
+      "clips": [
+        {
+          "file": "blood",
+          "label": "A fireball"
+        }
+      ],
+      "games": {}
     }
   },
   "games": {
