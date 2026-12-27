@@ -127,8 +127,8 @@
       "title": "Moderna: Brasa sob a Pele"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -186,6 +186,11 @@
       "done": "2026-12-27T13:29:11.135Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T14:02:45.943Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
