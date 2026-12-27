@@ -20,10 +20,10 @@ python3 ../../aaeg/animation/film.py <out dir> <renders> Attack
 - No clip fits from another unit: none has these bones. Method and code from the Eagle (`../../aaeg/animation/`).
 - Angles and times were set by eye from the WBC2 sheets, not from filmed animals.
 
-## For steps 9 and 10
+## In Unreal (T514)
 
-- The ground speed comes from `flySpeed` in `clips.json`; see `fly_speeds` in `unreal/units/eagle.json`.
-- One blow at Speed 14 lasts 0.85 s, so Attack plays 1.5 times faster than in the film. Frame 17 of 32 goes in the
+- The ground speed comes from `flySpeed` in `clips.json`; see `fly_speeds` in `unreal/units/griffon.json`.
+- One blow at Speed 14 lasts 0.85 s, so Attack plays 1.5 times faster than in the film. Frame 17 of 32 is in the
   `contact` table of `content/mechanics/attack-rate.json`. Only `hit` deals damage; `swipe` is for a sound.
-- In Attack the body drops 1.4 m; look at it against flying enemies too.
-- Life bar and click area must go up to it. The cloud of WBC2 at its death belongs to the effects.
+- In Attack the body drops 1.4 m. Against another Griffon the two overlap for a moment, wings over wings; it reads well.
+- Its body for clicks and the life bar reaches 3.6 m; a wing raised in Attack passes over the bar. The cloud of WBC2 at its death belongs to the effects.

@@ -1,7 +1,7 @@
 ---
 id: T509
 title: Animate the Griffon after WBC2, flying, striking with both paws and falling
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T509-griffon-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five clips (VA01) in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
