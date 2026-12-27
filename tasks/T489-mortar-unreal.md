@@ -61,7 +61,9 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 
 ## Validation results
 
-TESTS
+In the worktree and, after the merge, in the primary checkout (assets copied from the worktree, built there): 158 of the 159
+`Warlords.Game` tests pass, run in parts. Not run: `Hud.Screen.Upgrade` (the Citadel), which takes over 20 GB of memory (T444).
+`play_match.sh --build` passes in both. All 322 Hub tests pass.
 
 ## Review
 
