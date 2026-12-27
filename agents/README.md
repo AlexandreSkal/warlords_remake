@@ -25,7 +25,7 @@ Never put secrets, tokens, passwords or one-time codes in them.
 
 ## Flow
 
-1. **Plan.** The coordinator writes the task file: goal, file scope,
+1. **Plan.** The coordinator reserves the number ("Task numbers") and writes the task file: goal, file scope,
    acceptance checks, dependencies. It commits it on `main`.
 2. **Dispatch.** The coordinator starts the implementer on branch
    `<implementer>/T<n>-<slug>` in its own worktree, with the task file as
@@ -76,6 +76,20 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
   file, the second one lists the first under `depends_on`.
 - Merges happen one at a time; the reviewer rebases the next branch if
   needed before merging.
+
+## Task numbers
+
+`agents/new-task.sh <claude|codex> <slug>` reserves the next number and creates the branch and the worktree
+`../warlords-T<n>`; it prints the three in one line (T549). Never pick a number by looking: on 2026-12-27 two sessions took
+the same one four times and mixed their files.
+
+- `--no-worktree` reserves only the number, for a task file whose work comes later. Whoever does that work creates branch
+  and worktree by hand, with the number of the file.
+- If the command fails, or `git worktree add` does, stop: never go on in a folder that exists. It belongs to another session.
+  Before the first commit, check that `git branch --show-current` is your branch.
+- A number is never used again; gaps are fine. The reservations are in `.git/warlords-tasks/reserved` of the primary checkout.
+- It works for the sessions of `pc-gamer`. Another clone sees only what was pushed.
+- Tests: `cd agents && python3 -m unittest test_new_task`.
 
 ## Scratch files
 
