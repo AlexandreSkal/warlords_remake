@@ -1,7 +1,7 @@
 ---
 id: T504
 title: Griffon in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T504-griffon-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the high detail and light models of the Griffon in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ then the light model inside the unit standard (art step 6).
 - [x] Light set of the same shape, at most 6,000 triangles with both wings.
 - [x] `verify.py` passes; the light set looks the same at game size.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepted them (2026-12-27); `tripo` and `light` marked.
 
 ## Implementer report
 

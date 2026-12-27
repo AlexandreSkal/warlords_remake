@@ -646,6 +646,125 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:02.329Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,988 triangles, every part where the light model has it. The beak is now cut along the mouth line and opens (T507)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1725006,
+              "sha256": "0442c5019095b5b223a647c521d5f5403a7b9908797f7a3c537ade090b1ebe19"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4217447,
+              "sha256": "84162f9abbf2b2c223567507bd90425cd5533b0590679136b7fc34ff623edeb0"
+            },
+            {
+              "name": "griffon-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11125216,
+              "sha256": "67f8d8486aa347dd0d9d7d7e773cb534dcef6bab9dcc90caacc5ea994db704df"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. Both wings share one part of the texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:02.490Z",
+          "author": "claude",
+          "note": "Own skeleton of 32 bones, not the humanoid one: four legs, wings in four parts, neck, jaw, tail. Rows: stand, glide, wings up, wings down, strike, fallen (T507)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4179824,
+              "sha256": "24834d068043cf32013695b8ae2f5bed4d49c6a388ceea5011a1162aee8425c4"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 618701,
+              "sha256": "93e94fbe73e8a3c8ba810fa0437bf5c5fd44d0e08e7dc38f7df6c9cfbb3c71fe"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 175540,
+              "sha256": "824dadc9cb623f792083db0721f5eae86d975e6645dfa387fc3e3cda7f2b92e2"
+            },
+            {
+              "name": "griffon.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11149832,
+              "sha256": "5dc39b41ac809302c961ea33b0b2819d5847392b500e06ee30e3651c21f9e9cd"
+            },
+            {
+              "name": "SK_Griffon.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 11200764,
+              "sha256": "0f7877aac6fa388af26a0e1111c3a5b302d4c3f381e629251d9fe504dffa658c"
+            },
+            {
+              "name": "griffon.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10856147,
+              "sha256": "9559c0d4d6724d4a64d565696f5c69650eaeacd71b192c24ac32466ca0b94e45"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/rig/rig.py, griffon.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on the blend and the FBX; six poses looked at. Poses are tests, the clips are step 8"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
