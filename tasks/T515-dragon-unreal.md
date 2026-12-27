@@ -27,7 +27,7 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Dragon, a
 - [x] The fire leaves on frame 18 of 44, from the mouth and not from the body
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Trained at the Eyrie by button and by key
-- [ ] Imported and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [x] Pictures and a film of a match in the Hub, in review
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
@@ -45,6 +45,9 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Dragon, a
 The contact frame and the mouth failed first and pass now. The new lines for training passed at once: button and key existed.
 In matches: trained by D and by a click on its card, selected, ordered by clicks to fly and to attack, burned a RuneLord and a Dwarf
 Lord, two Dragons fought until one fell. Not looked at: Walk, a flock, `L_Westeros`. 322 Hub tests.
+
+In the primary checkout after the merge with the Griffon (T514): built, 172 of 172 `Warlords` tests, the audit finds the same 16 units,
+trained by a click in a match.
 
 ## Review
 
