@@ -1,46 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><title>Warlords HUD mock-ups</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
-:root{--ink:#ece4d2;--soft:#a89f8c;--brass:#a8823a;--edge:#6d5630;--well:#0c0d0f;--iron:#1c1e21;--iron2:#292c30;--cloth:#2f5fa8;--hp:#7bb04a;--mana:#4a8fd6;--ember:#ff7a1a}
-body{width:1920px;height:1080px;overflow:hidden;position:relative;background:url(assets/field.jpg) center/cover;font:500 17px/1.2 'Alegreya Sans',sans-serif;color:var(--ink);font-variant-numeric:lining-nums}
-h2,h3,b.n{font-family:'Alegreya SC',serif;font-weight:700}
-.at{position:absolute}
-/* chamfered iron plate with a brass line */
-.plate{--c:12px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));background:linear-gradient(#b08a45,#5b4727 40%,#3b2f1c);padding:2px}
-.plate>.in{--c:11px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));background:linear-gradient(var(--iron2),var(--iron) 35%,#151619);width:100%;height:100%;padding:10px}
-.float .plate{background:#ffffff24}.float .plate>.in{background:#111316d9}
-.well{background:var(--well);box-shadow:inset 0 0 0 1px #000,inset 0 2px 6px #000}
-.row{display:flex;align-items:center}
-.top{height:42px}.top .in{display:flex;align-items:center;gap:22px;padding:0 18px}
-.stat{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}.stat img{height:24px}.stat small{color:var(--soft);font-weight:500;font-size:15px}
-.btn{position:relative;background:linear-gradient(#34383d,#202327);box-shadow:inset 0 0 0 1px #4d4537,inset 0 1px 0 1px #ffffff14;display:grid;place-items:center}
-.btn img,.btn svg{width:58%;height:58%;object-fit:contain}
-.btn kbd{position:absolute;left:5px;bottom:2px;font:700 14px 'Alegreya Sans';color:var(--ink);text-shadow:0 0 3px #000,0 0 3px #000}
-.btn.none{background:#0c0d0f80;box-shadow:inset 0 0 0 1px #2b2a27}
-.btn.on{box-shadow:inset 0 0 0 2px #e0b45c;background:linear-gradient(#5a4421,#33270f)}
-.btn.magic{background:radial-gradient(circle at 50% 35%,#3a2a20,#17120f)}
-.bar{height:9px;background:#000;box-shadow:0 0 0 1px #000;position:relative}.bar i{position:absolute;inset:1px auto 1px 1px;background:linear-gradient(#a3d470,var(--hp) 45%,#4f7a2b)}
-.bar.m i{background:linear-gradient(#8fc4f3,var(--mana) 45%,#285d97)}.bar.x i{background:linear-gradient(#f3cf80,var(--brass) 45%,#6d5320)}
-.face{background:radial-gradient(circle at 50% 30%,#56616d,#1b2026 75%);overflow:hidden;position:relative}.face>img{width:100%;height:100%;object-fit:cover;display:block}
-.lvl{position:absolute;left:6px;top:0;width:26px;height:32px;background:var(--cloth);clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);display:grid;place-items:center;font:700 17px 'Alegreya Sans';padding-bottom:5px}
-.stats{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:17px}.stats span{color:var(--soft)}.stats b{font-weight:700}
-.grid{display:grid;gap:5px}
-.group{height:32px;padding:0 10px;background:#17191ce8;box-shadow:inset 0 0 0 1px #5a4a2c;display:flex;align-items:center;gap:8px;font-weight:700}.group img{height:26px;width:26px;object-fit:cover}.group em{font-style:normal;color:#e0b45c}
-.toast{display:flex;align-items:center;gap:12px;font-size:20px;padding:7px 26px;background:linear-gradient(90deg,transparent,#0c0d0fd0 18%,#0c0d0fd0 82%,transparent);text-shadow:0 1px 2px #000}.toast small{color:var(--soft);font-size:15px}
-.card{position:relative;background:#0d0e10;box-shadow:inset 0 0 0 1px #57482c;overflow:hidden}
-.card>img.pic{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:cover}
-.card .t{position:absolute;inset:auto 1px 1px;padding:22px 7px 5px;background:linear-gradient(transparent,#08090be8 45%);font-size:15px;line-height:1.15}
-.card .t b{display:block;font-size:16px;white-space:nowrap}.card .t u{text-decoration-color:#e0b45c;text-underline-offset:2px}
-.cost{display:flex;gap:9px;font-weight:700}.cost span{display:flex;align-items:center;gap:3px}.cost img{height:15px}
-.card.off>img.pic{filter:grayscale(1) brightness(.5)}.card.off .t{color:#9b9486}.card.sel{box-shadow:0 0 0 2px #e0b45c}.card.sel .t b{color:#f3cf80}
-.need{color:#e08a5a}
-.close{position:absolute;right:14px;top:10px;font-size:15px;color:var(--soft)}
-svg.g{stroke:#f0a45c;fill:none;stroke-width:3.4;stroke-linejoin:miter}
-.thumb{position:relative}.thumb .bar{position:absolute;inset:auto 0 0;height:6px}.thumb b{position:absolute;right:4px;top:1px;font-size:17px;text-shadow:0 0 3px #000,0 0 3px #000}
-.round{border-radius:50%}
-</style>
+<link href="hud.css" rel="stylesheet">
 <body><script>
 const q=new URLSearchParams(location.search),P=q.get('p')||'a',S=q.get('s')||'hero'
 document.body.className=P=='c'?'float':''
@@ -111,9 +72,4 @@ if(P=='c'){
  H+=minimap(1676,836,228,1)
 }
 document.body.insertAdjacentHTML('beforeend',H)
-// part of the screen the UI covers, on a 5 px net
-window.covered=()=>{const boxes=[...document.querySelectorAll('.solid')].map(e=>[e.getBoundingClientRect(),e.classList.contains('oval')]);let n=0
- for(let y=2;y<1080;y+=5)for(let x=2;x<1920;x+=5)if(boxes.some(([r,o])=>o?((x-r.x-r.width/2)/(r.width/2))**2+((y-r.y-r.height/2)/(r.height/2))**2<1:x>=r.x&&x<r.right&&y>=r.y&&y<r.bottom))n++
- return n/(384*216)*100}
-window.spill=()=>[...document.querySelectorAll('.in,.well')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.slice(0,30)+` ${e.scrollWidth}x${e.scrollHeight} in ${e.clientWidth}x${e.clientHeight}`)
-</script></body></html>
+</script><script src="measure.js"></script></body></html>

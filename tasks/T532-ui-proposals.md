@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Pick HUD proposal A, B or C, or a mix
+owner_action: Pick HUD option D, E or F, and say if troops can be trained from anywhere
 ---
 
 ## Goal
@@ -39,6 +39,12 @@ Mock-ups only. The Classic UI (T120) stays in the game until the owner picks.
 Covered without a pop-up: A 14.2%, B 11.9-15.4%, C 6.4-6.5%; today about 22%.
 With a pop-up: A 25.3-27.7%, B 22.5-24.4%, C 16.7-18.6%. Recommended: B.
 See `art/concepts/ui/hud/README.md`.
+
+Round 2 (owner, 2026-12-27: hero fixed with HP, mana and some numbers; armies of Ctrl+1, 2 top
+left; the Citadel opens a pop-up like Build above the minimap; a hero sheet with armor slots
+laid out as in Path of Exile 2): options D 14.4%, E 13.6%, F 14.8% without a pop-up,
+25.1-27.1% with one. Recommended: E. Its Troops tab trains from every building, a new rule.
+The hero sheet has gloves, belt and rings, which WBC2 has not. Items are not in the game yet.
 
 ## Review
 

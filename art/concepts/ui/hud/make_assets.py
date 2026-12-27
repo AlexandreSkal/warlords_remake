@@ -10,10 +10,8 @@ UNITS = {
     'dwarf-lord': ('v002', .50, .035, .30), 'dwarf-infantry': ('v005', .50, .06, .30),
     'dwarf-crossbow': ('v003', .50, .06, .30), 'runelord': ('v003', .50, .06, .30),
     'dwarf-berserker': ('v002', .50, .03, .32), 'dwarven-smith': ('v003', .50, .06, .30),
-    'dwarf-runner': ('v002', .50, .06, .30), 'ballista': ('v001', .50, .03, .92),
+    'dwarf-runner': ('v002', .50, .06, .30),
 }
-# White inside an outline, on a 1024 px picture
-HOLES = {'ballista': ((420, 300), (600, 300), (440, 260), (585, 260))}
 # name: (centre x, centre y, size as part of the height)
 BUILDINGS = {
     'citadel-wbc2': (.50, .48, .9), 'armory': (.50, .42, .86), 'foundry': (.43, .52, .9), 'workshop': (.51, .42, .82),
@@ -22,10 +20,10 @@ BUILDINGS = {
 }
 
 
-def without_white(picture, inside=()):
+def without_white(picture):
     picture = picture.convert('RGB').resize((1024, 1024))
     marked = picture.copy()
-    for corner in ((0, 0), (1023, 0), (0, 1023), (1023, 1023), *inside):
+    for corner in ((0, 0), (1023, 0), (0, 1023), (1023, 1023)):
         ImageDraw.floodfill(marked, corner, (255, 0, 255), thresh=60)
     mask = Image.new('L', picture.size, 255)
     mask.putdata([0 if pixel == (255, 0, 255) else 255 for pixel in marked.getdata()])
@@ -36,7 +34,7 @@ def without_white(picture, inside=()):
 def main():
     for name, (version, x, y, size) in UNITS.items():
         folder = ART / name / 'concept/character' / version / 'character-front.png'
-        picture = without_white(Image.open(folder), HOLES.get(name, ()))
+        picture = without_white(Image.open(folder))
         side = int(size * 1024)
         left, top = int(x * 1024 - side / 2), int(y * 1024)
         picture.crop((left, top, left + side, top + side)).resize((320, 320), Image.LANCZOS).save(OUT / f'{name}.png')
