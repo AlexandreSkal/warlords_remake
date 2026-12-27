@@ -38,7 +38,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Dwarf Runner | bare arms, no armour, belt tool | stout messenger, wrapped fists, rolled sleeves, climbing rope |
 | Dwarven Smith | apron, hammer, cap | leather apron with brass tools, sledgehammer, goggles on the brow |
 | Titan (Dwarf) | winged helm, warhammer emblem, giant king | living stone king, molten seams, anvil-headed hammer |
-| Griffon | pale plumage, eagle head, lion body | heavier mountain griffon, thick neck ruff, brass leg rings |
+| Griffon | eagle head with orange hook, mane in the team colour, cream wings with one dark line and a barred edge, lion body and paws, four coloured ankle bands | three options wait for the owner (T492) |
 | Ballista | four-wheeled wooden bolt thrower | iron-bound low carriage, stepped side plates |
 | Battering Ram | horned beast head, bark log in two rope slings, ridge pole on three A frames, round half-and-half shields, row of spikes, six solid wheels; no roof, no crew | the original with real materials (option A, owner, T320): warm red-brown wood, blue-grey iron, goat-like head of worn copper-bronze, blue on the log band, the front half of the shields and the spike bands |
 | Catapult | long arm over two fan-shaped towers, round-bellied counterweight with stones, yellow teardrop sling with an iron ball, half-moon plates, riveted plough ends, four drum wheels; no crew | three options wait for the owner (T484) |
