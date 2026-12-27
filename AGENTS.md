@@ -104,7 +104,8 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/test-layouts.json`: what the start menu of the Unreal game offers (T330): maps and
   layouts with rules switched off for tests. Those the owner saves stay in `Saved/TestLayouts.json`.
 - `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
-  (films in `~/Projects/warlords-media/effects/`), `settings.json` is read by the game.
+  (films in `~/Projects/warlords-media/effects/`) and says who uses each one, `settings.json` is read by the game.
+  Effects of a unit are made or linked in its Flow, "VFX" (T531): art slots `vfx/concept` and `vfx/attack`.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

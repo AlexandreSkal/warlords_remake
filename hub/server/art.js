@@ -18,7 +18,7 @@ import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
 import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
-export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'voice'];
+export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'vfx', 'voice'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
 export const artKinds = ['unit', 'building']; // without a kind it is a unit (T173)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];

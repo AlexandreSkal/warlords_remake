@@ -409,3 +409,88 @@ test('one press takes the levels of a building along, and a level can go alone (
   const listed = (await call('/api/flow')).data.find(entry => entry.unit === 'eyrie');
   assert.equal(listed.levels.length, 3);
 });
+
+const library = { effects: {
+  breath: { name: 'Dragon breath', state: 'made', units: ['wood-elves/drake'], clips: [] },
+  arrows: { name: 'Arrow trails', state: 'made', units: [], clips: [] },
+  magic: { name: 'Spells', state: 'idea', units: [], clips: [] },
+  blood: { name: 'Blood', state: 'made', clips: [] },
+} };
+async function vfxSetup(t) {
+  const all = await setup(t);
+  await mkdir(join(all.content, 'effects'));
+  await writeFile(join(all.content, 'effects/library.json'), JSON.stringify(library));
+  await all.pair();
+  const later = async (...args) => { await new Promise(resolve => setTimeout(resolve, 5)); return all.add(...args); };
+  return { ...all, add: later, vfx: async () => (await all.call('/api/flow/wood-elves/archer')).data.vfx,
+    press: input => all.call('/api/runs', { ...archer, ...input }), last: async () => promptOf((await all.calls('launch')).at(-1)) };
+}
+
+test('a new effect goes from its concept to Unreal beside the other stages (T531)', async t => {
+  const { add, vfx, press, last, finish, call, art, content } = await vfxSetup(t);
+  assert.deepEqual(await vfx(), { stages: [{ id: 'concept', name: 'Concept', state: 'todo' }, { id: 'unreal', name: 'Unreal', state: 'todo' }],
+    used: [], inGame: false, action: { type: 'start' } });
+
+  // The concept goes beside a run of the unit, but only one of them.
+  assert.equal((await press({ stage: 'options' })).status, 201);
+  const made = await press({ vfx: 'concept', note: 'Green sparks' });
+  assert.equal(made.status, 201, made.data.error);
+  assert.deepEqual([made.data.track, made.data.stage], ['vfx', 'vfx-concept']);
+  assert.match(await last(), /`vfx\/concept`[\s\S]*Green sparks/);
+  assert.equal((await press({ vfx: 'concept' })).status, 409);
+  await finish();
+
+  await add('vfx/concept');
+  let now = await vfx();
+  assert.deepEqual([now.action.type, now.action.version, now.stages[0].state], ['approve', 'v001', 'now']);
+  assert.match(now.action.wait, /not in Unreal/);
+  assert.equal((await press({ vfx: 'unreal', version: 'v001' })).status, 409, 'nothing to put it on');
+  await add('model/assembled', 'in-game.png');
+  await approveVersion(content, { ...archer, stage: 'model', slot: 'assembled', version: 'v001' });
+  assert.equal((await press({ vfx: 'unreal', version: 'v002' })).status, 409, 'only what is on the screen is approved');
+  assert.equal((await press({ vfx: 'unreal', version: 'v001' })).status, 201);
+  assert.equal((await art()).slots['vfx/concept'].approved, 'v001');
+  assert.match(await last(), /`vfx\/attack`[\s\S]*`model\/assembled`/);
+  assert.equal((await press({ stage: 'options' })).status, 409, 'the Unreal part goes alone');
+  await finish();
+  assert.equal((await vfx()).action.type, 'launch', 'nothing was made: press again');
+
+  await add('vfx/attack', 'effect.mp4');
+  await add('model/assembled', 'in-game.mp4');
+  now = await vfx();
+  assert.deepEqual(now.action, { type: 'finish', key: 'vfx/attack', version: 'v001', assembled: 'v002', label: 'Approve the effect' });
+  const path = '/api/vfx/wood-elves/archer/finish';
+  assert.equal((await call(path, { version: 'v001', assembled: 'v001' })).status, 409);
+  const done = await call(path, { version: 'v001', assembled: 'v002' });
+  assert.equal(done.status, 200, done.data.error);
+  assert.deepEqual([done.data.vfx.action.type, done.data.vfx.stages.map(stage => stage.state)], ['end', ['done', 'done']]);
+  assert.equal((await art()).slots['model/assembled'].approved, 'v002');
+
+  await add('vfx/concept');
+  assert.equal((await vfx()).action.type, 'approve', 'a newer concept opens it again');
+});
+
+test('a unit takes an effect that exists (T531)', async t => {
+  const { add, vfx, press, last, finish, content } = await vfxSetup(t);
+  const link = effect => press({ vfx: 'unreal', effect });
+  assert.equal((await link('breath')).status, 409, 'not in Unreal yet');
+  await add('model/assembled', 'in-match.png');
+  for (const bad of ['magic', 'blood', 'none', 'constructor']) assert.equal((await link(bad)).status, 400, bad);
+  assert.equal((await press({ vfx: 'other' })).status, 400);
+  const run = await link('breath');
+  assert.equal(run.status, 201, run.data.error);
+  assert.match(await last(), /Dragon breath[\s\S]*`breath`[\s\S]*wood-elves\/drake/);
+  await finish();
+  await add('vfx/attack', 'effect.mp4');
+  assert.deepEqual((await vfx()).action, { type: 'finish', key: 'vfx/attack', version: 'v001', assembled: null, label: 'Approve the effect' }, 'the flow of the unit approves its model');
+
+  // A note on its card is about the effect too.
+  assert.equal((await press({ slot: 'vfx/attack', version: 'v001', note: 'Wider' })).data.track, 'vfx');
+  assert.match(await last(), /new version of vfx\/attack[\s\S]*Wider/);
+  assert.equal((await vfx()).stages[1].state, 'now');
+
+  await writeFile(join(content, 'effects/library.json'), JSON.stringify({ effects: { arrows: { ...library.effects.arrows, units: ['wood-elves/archer'] } } }));
+  assert.deepEqual((await vfx()).used, [{ id: 'arrows', name: 'Arrow trails' }]);
+  await writeFile(join(content, 'effects/library.json'), '{ nope');
+  assert.deepEqual((await vfx()).used, [], 'a broken library does not stop the flow');
+});

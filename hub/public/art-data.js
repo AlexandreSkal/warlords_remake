@@ -8,7 +8,7 @@ export { catalogUnit } from './art-compare.js';
 
 export const stages = [
   ['concept', 'Concept'], ['views', 'Views'], ['model', 'Model'], ['rig', 'Rig'], ['animation', 'Animation'],
-  ['voice', 'Voice'],
+  ['vfx', 'VFX'], ['voice', 'Voice'],
 ];
 
 export const artUrl = (race, unit, level = 1) => '/production/art/' + race + '/' + unit + (level > 1 ? '?level=' + level : '');
@@ -119,7 +119,7 @@ export const inGameFile = version => version.files.filter(file => /^in-game\b/.t
   .sort((a, b) => b.kind.localeCompare(a.kind))[0] ?? null;
 
 // Slots that show the whole unit, so they need that picture.
-export const hasInGame = key => /^(concept\/(character|option-[a-z0-9]+|level-\d+)|model\/(level-\d+-)?assembled(-t\d+)?)$/.test(key);
+export const hasInGame = key => /^(vfx\/concept|concept\/(character|option-[a-z0-9]+|level-\d+)|model\/(level-\d+-)?assembled(-t\d+)?)$/.test(key);
 
 // Each line of a voice, with the WBC2 one it comes from: ready.wav, ready-original.wav (T267).
 const originalOf = (version, file) => version.files.find(other => other.name === file.name.replace(/(\.[^.]+)$/, '-original$1'));
@@ -129,7 +129,7 @@ const voiceFiles = version => version.files.filter(file => file.kind === 'audio'
 // video leads and contact sheets become links (T136).
 export function primaryFile(version, stage) {
   if (stage === 'voice') return voiceFiles(version)[0] ?? version.files[0] ?? null;
-  const order = stage === 'animation' ? ['video', 'image', 'model', 'file'] : ['image', 'video', 'model', 'file'];
+  const order = ['animation', 'vfx'].includes(stage) ? ['video', 'image', 'model', 'file'] : ['image', 'video', 'model', 'file'];
   const own = version.files.filter(file => !/^in-game\b/.test(file.name));
   return (own.length ? own : [...version.files]).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))[0] ?? null;
 }
@@ -177,7 +177,7 @@ export function versionMedia(art, key, version, label) {
     picture = zoomable(url, el('img', { ...pictureAttrs(art, key, version.id, file.name), alt: name }));
   }
   return el('div', { class: 'art-pair' },
-    el('figure', {}, main, el('figcaption', {}, key.startsWith('concept/') ? 'Concept' : 'Model')),
+    el('figure', {}, main, el('figcaption', {}, /^(vfx\/)?concept/.test(key) ? 'Concept' : 'Model')),
     el('figure', { class: 'art-media' }, picture, el('figcaption', {}, 'In game')));
 }
 
