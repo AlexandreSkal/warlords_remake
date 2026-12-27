@@ -1,7 +1,7 @@
 ---
 id: T538
 title: The screens of the game have a flow in the Hub, first the match HUD
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T538-ui-flow
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the design of the Match HUD in the Hub (UI, Match HUD) and approve it or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -34,7 +34,7 @@ each other and approval, with one design chosen now and more options possible la
 - [x] A screen is art of kind `screen`, with four steps: options, design, Unreal, check in the game.
 - [x] Its page shows all options side by side; another can be asked for, or take the place of the design, at any time.
 - [x] The UI page lists the screens and creates one; the lists of units leave them out.
-- [ ] The owner approves the design.
+- [x] The owner approves the design.
 
 ## Implementer report
 
@@ -44,3 +44,5 @@ No code of the Unreal game changed. Items, gloves, belt and rings are only in th
 ## Review
 
 No independent critic ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

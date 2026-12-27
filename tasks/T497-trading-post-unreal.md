@@ -1,7 +1,7 @@
 ---
 id: T497
 title: The Dwarf Trading Post (Original, WBC2) into the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T497-trading-post-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Build a Trading Post in the game (B, then P, with a Citadel of level 2) and approve model/assembled (VA01) or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -67,3 +67,5 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

@@ -1,7 +1,7 @@
 ---
 id: T496
 title: The Dwarf Brewery (Original, WBC2) into the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T496-brewery-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Build a Brewery in the game (B, then B, with a Citadel of level 3) and approve model/assembled (VA01) or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -71,3 +71,5 @@ In the primary checkout, after the merge (assets copied from the worktree, built
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.
