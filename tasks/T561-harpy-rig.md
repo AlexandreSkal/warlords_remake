@@ -1,7 +1,7 @@
 ---
 id: T561
 title: Join the Harpy and put her on the shared skeleton, with wings
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T561-harpy-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body of the Harpy in the Hub (VA01 of each) and approve them, or ask for a new version.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ shared skeleton.
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Seven poses looked at from the game camera; face, hands, wing roots and legs also close up.
 - [x] `model/assembled` and `rig/body` in the Hub as review; `art-cli.js validate` reports no problems.
-- [ ] Owner accepted them.
+- [x] Owner accepted them (2026-12-27, in chat).
 
 ## Implementer report
 

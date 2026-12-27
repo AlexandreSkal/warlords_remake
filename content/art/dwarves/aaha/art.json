@@ -709,8 +709,8 @@
       "title": "Light model"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -759,8 +759,8 @@
       "title": "Body and wings joined"
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -858,6 +858,11 @@
     },
     "light": {
       "done": "2026-12-27T23:11:58.476Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-27T23:22:18.356Z",
       "by": "owner",
       "concept": "v001"
     }
