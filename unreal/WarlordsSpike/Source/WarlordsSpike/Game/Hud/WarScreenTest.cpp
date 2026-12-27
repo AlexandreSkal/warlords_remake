@@ -121,6 +121,14 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -18000.f : -20000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for beside the walls"), Test.Last(TEXT("place"), TEXT("mortar")));
 	}
+	for (const bool bKeys : {true, false}) // the Brewery needs level 3 too
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Pick(TEXT("brewery"));
+		TestTrue(TEXT("a Brewery is in hand"), Screen.Placing().Type == TEXT("brewery"));
+		Screen.Click(nullptr, FVector(5000.f, bKeys ? -18000.f : -20000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for with its own card"), Test.Last(TEXT("place"), TEXT("brewery")));
+	}
 
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));
