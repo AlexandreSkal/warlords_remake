@@ -1211,6 +1211,42 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:54:14.763Z",
+          "author": "hub",
+          "note": "From animation/attack v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 80606,
+              "sha256": "bfbc3f52711ce5e81f06f183462d916a0f30016bb5de951564967bdd58efe3a0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "harpy",
+              "art": "dwarves/aaha",
+              "clip": "attack",
+              "at": 0.7,
+              "turn": 255,
+              "up": 8
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
