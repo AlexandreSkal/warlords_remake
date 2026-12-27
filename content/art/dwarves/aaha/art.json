@@ -7,8 +7,8 @@
   "unitId": "aaha",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -125,6 +125,13 @@
         }
       ],
       "title": "Moderna: Mulher e Ave"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T14:01:34.173Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
