@@ -792,6 +792,64 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:30:12.807Z",
+          "author": "claude",
+          "note": "In the Unreal game (T497): the Trading Post in a real match, in the game camera, beside Dwarf units and the Towers. Three versions by distance (7,082 / 3,541 / 1,274 triangles, one material); the band of the ridge and the banner take the colour of the side, a red one is in the last picture of the stages; built by the keys B and P and a true click, the construction follows the progress of the building.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3851709,
+              "sha256": "0944a5c9e43bb8c2c9488eb3378d003d0b066e8d4c8edff1515db81776e37ce3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3127736,
+              "sha256": "94b5158916d3163a49098cbcb407b2a4d6cbe6b8453661f688b42c202a0f5878"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 16559443,
+              "sha256": "cde002f923ef918570c02bef3c2fbfbdfc1f2e49574529ba799180c84e712a66"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1185217,
+              "sha256": "b126408f06a1045314b2981fb9c0fb340c760c305f5278f4b426245db4e82660"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.14 mm), a unit walks round it, destroyed it leaves its own rubble."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
