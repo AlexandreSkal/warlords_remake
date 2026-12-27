@@ -1,0 +1,25 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape, about 16:9) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same group. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the TITAN of the Dwarves, the mightiest unit of a dark, realistic, grown-up fantasy real-time strategy game: a dwarf king who sits on a tall wooden throne, on a platform that four bare-chested dwarves carry on their shoulders with two long poles. King, throne and four bearers are ONE unit.
+
+REFERENCES
+Image 1 (original.png): the king of the old game, enlarged portrait. This is the DESIGN TO FOLLOW for the king.
+Image 2 (original-front.png): the same original in the game, enlarged: front, and front corner. The DESIGN TO FOLLOW for everything. Whoever knows the old game must recognise it at once. Bright green is the team colour: BLUE here.
+Image 3 (original-back.png): the same original from behind and from its right side. Also the design to follow.
+Image 4 (original-king.png): the king close, in four moments of his attack: shoulders, knees, feet and hammer. Also the design to follow.
+Image 5 (guide-sheet.png): the same group as plain shapes in four views. Exact proportions, places and layout of sheet.png. Its flat surfaces and round shapes mean nothing.
+Image 6 (guide-game.png): plain shapes seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 7 (catapult-game.png): an approved picture of our game: its dwarves, skeletons, ground, light and realism. There is no catapult in the new picture.
+@STYLE@
+
+SCALE: the bearers are dwarves of 1.40 m; the king would stand 1.9 m, a third larger than they are; the top of the standard is 5.6 m above the ground; the poles are 2.9 m long.
+
+PARTS of the original, from top to bottom, and what to do with each one ("his right" is the king's own right):
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: photographed reality: true wood grain, worn iron, real skin and cloth, natural human proportions. Team colour one worn medium blue #2F5FA8, only on the parts named above. Exactly one king and exactly FOUR bearers, two on each side, one behind the other; each pole lies on the inner shoulder of its two bearers and the inner hand holds it; each shield hangs on the OUTER arm. The platform rests on the poles and is level. No wheels, no fifth bearer, no crown, no skulls, no cartoon, no letters, no text.
+
+sheet.png: four views of the same group, side by side in one row as in image 5, same scale, not touching, whole group from the anvil block to the boots in frame with margin, plain pure white background, no shadow, no ground, flat even light, no text: (1) strict front at eye level; (2) strict side at eye level, the front to the left; (3) from the front, the game camera pitched 38 degrees down; (4) from behind, the same game camera: rear of the throne with its great disc, the bearers' backs.
+in-game.png: a battle of the game seen by the camera of image 6, same framing: the group at the same place, turned the same way, exactly as large on the screen as there, all four bearers in step (the fourth partly hidden behind the throne), the king leaning forward with his hammer raised before him in his right hand. The top of the standard is inside the picture. Open grass with trodden mud, overcast daylight. Six Dwarf Infantry as in image 7, as small as the dwarves of image 6 and at about the same places. At the lower left edge four skeleton warriors as in image 7, as small as they are there, shrink back from the group. No other unit, no building, no interface, no text, no health bars.
