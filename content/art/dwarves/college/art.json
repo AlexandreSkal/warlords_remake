@@ -718,6 +718,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:47:48.020Z",
+          "author": "claude",
+          "note": "The College going up, 61 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T498). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 16576571,
+              "sha256": "3b4a8d3378e5ab04957a28da694ee67983e39abdf277b526bf2f30d47503cbe5"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3617909,
+              "sha256": "9096b1a9f8ebea606bb8d33f7d507a3fa52e01d967a853724daf90cbd7b5109d"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4790076,
+              "sha256": "63867ee938ff1bac801f623292188f7e462fa3eb7bbfb0b53706ffcea95faf9a"
+            },
+            {
+              "name": "college-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 40253872,
+              "sha256": "bd7342f06d10f7d438da42f7334537ff9d476c1a4ea02b194c5cfb865e4ad9ef"
+            },
+            {
+              "name": "college-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 46222,
+              "sha256": "dd2bd5096d2efde32ad50ce33c6e1f683c51ff3d939a87e4dca8ec0ea5dd3ee0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/college/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The order after stage 2 is in no approved picture: the crane grows by 4.4 m, two decks more, the small domes go up in one pile and the great dome whole. Smiths may pass through things for a moment. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

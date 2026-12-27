@@ -3,7 +3,7 @@
     python3 mark_seen.py <places.pickle> <dir with college-{light,stage-1,stage-2}.glb>
 
 Run it once on every new pickle. Slabs, logs and ropes come out up to 4 cm different from run to run (their noise), so
-every corner is moved to that of the approved model with the same place on the picture. The faces not seen are hidden there, and going_up.py leaves some of them out. It also checks that
+every corner is moved to that of the approved model with the same place on the picture. The faces hidden there are marked (`seen`), for the day triangles have to be saved; going_up.py does not use the mark. It also checks that
 the places on the picture are those of the approved models: make_light.py takes them from uv.npy here.
 """
 import pickle
