@@ -79,8 +79,8 @@
       "title": "Sun in the gate"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -151,6 +151,81 @@
           "code": "VA02"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T21:00:10.042Z",
+          "author": "claude",
+          "note": "The approved backgrounds in the Unreal game (T554): the panels of a Dwarf player, in a real match on L_Match at 1920x1080.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 510420,
+              "sha256": "e2f1855eff129a4e5d6b9cdc7b2befb46f36d76ab4d6777abc3078d1a6506428"
+            },
+            {
+              "name": "in-match-army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 515513,
+              "sha256": "0721ecb64d4fbc90a8174295a7d00393cf1729e55dc56390a30213c627fd9f95"
+            },
+            {
+              "name": "in-match-citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 536009,
+              "sha256": "23a8c57be5c61320aac1e2966217618a0a4cc7a750d5ebf06fd5f8bfde4055e6"
+            },
+            {
+              "name": "in-match-armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 547492,
+              "sha256": "524c311ad7e85ef32d92829c674f8fc03726459bde560a12144274e174384416"
+            },
+            {
+              "name": "in-match-build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 503273,
+              "sha256": "fe9be093f1c4b05afc12b73d0834ce7835fc9aaf5cef35b490da581d555eb750"
+            },
+            {
+              "name": "in-match-spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 545770,
+              "sha256": "6c7534568ef1563c6a45aab904b6074489451a4b1d050bbaac5d5ee8a1a19b40"
+            },
+            {
+              "name": "in-match-trade.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 550861,
+              "sha256": "03c3acd7397ce80cf0ea59b5b122ca17e1d40c42baa03f77c2db2057aa921b5d"
+            },
+            {
+              "name": "in-match-hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 532731,
+              "sha256": "698d3ae4708e3b7109a4eb8de8e199824be75d4c2cc3304cea02c43be188f79e"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        }
+      ],
+      "title": "In the match"
     }
   },
   "steps": {
@@ -158,6 +233,16 @@
       "done": "2026-12-27T20:08:09.207Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T20:49:29.193Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T21:00:28.252Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

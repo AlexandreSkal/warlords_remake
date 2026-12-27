@@ -101,7 +101,7 @@ They are art of kind `screen` in `content/art/<race>/hud-panels/`, with the four
 `/game/ui`, "Panel backgrounds", where the first three options are started. Places, sizes and words come from the match
 HUD (`ui/match-hud`) and never change here. The motif comes from the civilization's own buildings and beliefs: for the
 Dwarves, a sun of worn gold in a stone gate. The picture is always darker than the words on it.
-How to draw them: "Panel backgrounds" in `art/concepts/ui/hud/README.md`.
+How to draw them, and how to put them in the game: "Panel backgrounds" in `art/concepts/ui/hud/README.md`.
 
 ### Buildings (T173)
 

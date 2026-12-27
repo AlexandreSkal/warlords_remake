@@ -1,7 +1,7 @@
 ---
 id: T551
 title: Every civilization has its own backgrounds of the match panels
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T551-race-panel-art
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the panel backgrounds of the Dwarves in the Hub (Game, UI, Panel backgrounds) and approve them or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal

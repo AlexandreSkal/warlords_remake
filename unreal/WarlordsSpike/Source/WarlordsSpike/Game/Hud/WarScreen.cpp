@@ -225,6 +225,10 @@ void AWarScreen::LookAtMatch()
 void AWarScreen::Refresh()
 {
 	const UWarMatch& Now = *Match();
+	if (Drawings && Now.Side(Side()))
+	{
+		Drawings->Wear(Now.Side(Side())->Race, Pictures);
+	}
 	const TArray<UWarBody*> Chosen = Selection();
 	NowPanel = WarHud::Panel(Now, Side(), Chosen);
 	NowButtons = WarHud::Grid(Now, Side(), Chosen);

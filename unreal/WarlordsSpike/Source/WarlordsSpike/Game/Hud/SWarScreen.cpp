@@ -2,6 +2,7 @@
 
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Hud/SWarBacking.h"
 #include "Game/Hud/SWarBar.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
@@ -244,7 +245,7 @@ void SWarScreen::Construct(const FArguments& Args)
 	Put(TEXT("hero-portrait"), Hero());
 	Put(TEXT("selection-panel"), Selection());
 	Put(TEXT("command-grid"), CommandGrid());
-	Put(TEXT("minimap"), Framed(TEXT("frame"), 9.f, SNew(SWarMap).Screen(Screen)));
+	Put(TEXT("minimap"), Framed(TEXT("slab"), 9.f, SNew(SWarMap).Screen(Screen)));
 	Put(TEXT("card-dialog"), CardPage());
 	Put(TEXT("card-dialog"), TradePage());
 	Put(TEXT("hero-sheet"), HeroSheet());
@@ -277,7 +278,7 @@ void SWarScreen::PutPlate(FName First, FName Last)
 	const FBox2D All(From.Min, Art->Region(Last).Max);
 	const double Side = FArt::Anchor(From);
 	Canvas->AddSlot().Anchors(FAnchors(Side, 0.0)).Offset(FMargin(All.Min.X - Side * 1920.0, All.Min.Y, All.GetSize().X, All.GetSize().Y)).Alignment(FVector2D::ZeroVector)
-		[Framed(TEXT("frame"), 0.f, SNullWidget::NullWidget)];
+		[Framed(TEXT("top"), 0.f, SNullWidget::NullWidget, TEXT("rim_top"))];
 }
 
 void SWarScreen::Put(FName Region, const TSharedRef<SWidget>& Widget)
@@ -291,15 +292,21 @@ void SWarScreen::Put(FName Region, const TSharedRef<SWidget>& Widget)
 		[Widget];
 }
 
-TSharedRef<SWidget> SWarScreen::Framed(FName Picture, float Padding, const TSharedRef<SWidget>& Inside)
+TSharedRef<SWidget> SWarScreen::Framed(FName Picture, float Padding, const TSharedRef<SWidget>& Inside, FName Rim, TFunction<void()> Do)
 {
-	const auto Stop = [](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); };
-	return SNew(SBorder)
-		.BorderImage(Art->Box(Picture))
-		.Padding(Padding)
-		.OnMouseButtonDown_Lambda(Stop)
-		.OnMouseDoubleClick_Lambda(Stop)
-		[Inside];
+	const auto Stop = [Do](const FGeometry&, const FPointerEvent&) { if (Do) { Do(); } return FReply::Handled(); };
+	return SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+		+ SOverlay::Slot()[SNew(SWarBacking).Brush(Art->Picture(Picture))]
+		+ SOverlay::Slot()
+		[
+			SNew(SBorder)
+			.BorderImage(FCoreStyle::Get().GetBrush(TEXT("NoBrush")))
+			.Padding(Padding)
+			.OnMouseButtonDown_Lambda(Stop)
+			.OnMouseDoubleClick_Lambda(Stop)
+			[Inside]
+		]
+		+ SOverlay::Slot().Padding(-3.f)[SNew(SWarBacking).Brush(Art->Picture(Rim))]; // it lies over the edge
 }
 
 TSharedRef<SWidget> SWarScreen::Words(FWords Text, float Pixels, FColour Colour, bool bWrap)
@@ -478,12 +485,12 @@ TSharedRef<SWidget> SWarScreen::Clock()
 		];
 }
 
-TSharedRef<SWidget> SWarScreen::Row(TFunction<const TPair<FString, FString>*()> Line, float Pixels, float Wide, bool bRight)
+TSharedRef<SWidget> SWarScreen::Row(TFunction<const TPair<FString, FString>*()> Line, float Pixels, float Wide, bool bRight, float Value)
 {
 	return ShownWhen([Line] { return Line() != nullptr; },
 		SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(Wide)[Words([Line] { return Line() ? Line()->Key : FString(); }, Pixels, FArt::Dim)]]
-		+ SHorizontalBox::Slot().HAlign(bRight ? HAlign_Right : HAlign_Fill)[Bold([Line] { return Line() ? Line()->Value : FString(); }, Pixels, [] { return FArt::Pale; })]);
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, Value > Pixels ? 3.f : 0.f, 0.f, 0.f)[SNew(SBox).WidthOverride(Wide)[Words([Line] { return Line() ? Line()->Key : FString(); }, Pixels, FArt::Dim)]]
+		+ SHorizontalBox::Slot().HAlign(bRight ? HAlign_Right : HAlign_Fill).VAlign(VAlign_Center)[Bold([Line] { return Line() ? Line()->Value : FString(); }, FMath::Max(Pixels, Value), [] { return FArt::Number; })]);
 }
 
 TSharedRef<SWidget> SWarScreen::Hero()
@@ -498,13 +505,11 @@ TSharedRef<SWidget> SWarScreen::Hero()
 	const TSharedRef<SVerticalBox> Lines = SNew(SVerticalBox);
 	for (int32 Index = 0; Index < 4; ++Index)
 	{
-		Lines->AddSlot().AutoHeight().Padding(0.f, 1.f)[Row([Now, Index] { return Now().Lines.IsValidIndex(Index) ? &Now().Lines[Index] : nullptr; }, 16.f, 88.f)];
+		Lines->AddSlot().AutoHeight()[SNew(SBox).HeightOverride(25.f)[Row([Now, Index] { return Now().Lines.IsValidIndex(Index) ? &Now().Lines[Index] : nullptr; }, 16.f, 88.f, false, 21.f)]];
 	}
 	return ShownWhen([Now] { return !Now().Name.IsEmpty(); },
-		SNew(SBorder).BorderImage(Art->Box(TEXT("frame"))).Padding(11.f)
+		Framed(TEXT("hero_plate"), 11.f, SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("NoBrush"))).Padding(0.f)
 		.ColorAndOpacity_Lambda([Now] { return Now().bFallen ? FLinearColor(0.45f, 0.45f, 0.45f) : FLinearColor::White; })
-		.OnMouseButtonDown_Lambda([this](const FGeometry&, const FPointerEvent&) { Screen->SelectHero(); return FReply::Handled(); })
-		.OnMouseDoubleClick_Lambda([this](const FGeometry&, const FPointerEvent&) { Screen->SelectHero(); return FReply::Handled(); })
 		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 15.f, 0.f)
@@ -587,7 +592,7 @@ TSharedRef<SWidget> SWarScreen::Hero()
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 2.f)[SNew(SWarBar).Height(9.f).Part([Now] { return Now().Part; }).Colour([](float) { return FArt::Brass; })]
 				+ SVerticalBox::Slot().AutoHeight()[Words([Now] { return Now().Experience; }, 15.f, FArt::Dim)]
 			]
-		]);
+		], TEXT("rim"), [this] { Screen->SelectHero(); }));
 }
 
 TSharedRef<SWidget> SWarScreen::HeroSheet()
@@ -604,7 +609,7 @@ TSharedRef<SWidget> SWarScreen::HeroSheet()
 	}
 	const auto Pale = [] { return FArt::Pale; };
 	return ShownWhen([this] { return Screen->IsSheetOpen(); },
-		Framed(TEXT("frame"), 28.f,
+		Framed(TEXT("sheet"), 28.f,
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
@@ -788,7 +793,7 @@ TSharedRef<SWidget> SWarScreen::Selection()
 			ShownWhen(IsShown,
 				SNew(SBox).MinDesiredHeight(200.f)
 				[
-					Framed(TEXT("frame"), 12.f,
+					Framed(TEXT("army"), 12.f,
 						SNew(SVerticalBox)
 						+ SVerticalBox::Slot().AutoHeight()[Title([Panel] { return Panel().Title; }, 22.f, [Panel] { return Panel().bEnemy ? FArt::Red : FArt::Pale; })]
 						+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 7.f)
@@ -861,7 +866,7 @@ TSharedRef<SWidget> SWarScreen::CommandGrid()
 	{
 		Grid->AddSlot(Index % 4, Index / 4).Padding(0.f, 0.f, 5.f, 5.f)[CommandButton(Index)];
 	}
-	return ShownWhen([this] { return !Screen->Buttons().IsEmpty(); }, Framed(TEXT("frame"), 11.f, Grid));
+	return ShownWhen([this] { return !Screen->Buttons().IsEmpty(); }, Framed(TEXT("slab"), 11.f, Grid));
 }
 
 TSharedRef<SWidget> SWarScreen::GroupColumn()
@@ -971,7 +976,7 @@ TSharedRef<SWidget> SWarScreen::Menu()
 		[
 			SNew(SBox).WidthOverride(560.f)
 			[
-				Framed(TEXT("frame"), 34.f,
+				Framed(TEXT("menu"), 34.f,
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 14.f)[Words(TEXT("Paused"), 34.f, FArt::Gold)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Go on (Esc)")); }, [this] { Screen->OpenMenu(false); })]
@@ -1031,7 +1036,7 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	return ShownWhen([this] { return Screen->IsTryOpen(); },
 		SNew(SBox).WidthOverride(400.f)
 		[
-			Framed(TEXT("frame"), 24.f,
+			Framed(TEXT("menu"), 24.f,
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Camera (F7)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Angles]
@@ -1078,7 +1083,7 @@ TSharedRef<SWidget> SWarScreen::LevelChoice()
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.55f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
-			SNew(SBox).WidthOverride(620.f)[Framed(TEXT("frame"), 34.f, All)]
+			SNew(SBox).WidthOverride(620.f)[Framed(TEXT("menu"), 34.f, All)]
 		]);
 }
 
@@ -1120,7 +1125,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 		[
 			SNew(SBox).WidthOverride(940.f)
 			[
-				Framed(TEXT("frame"), 40.f,
+				Framed(TEXT("menu"), 40.f,
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words([Won] { return FString(Won() ? TEXT("Victory") : TEXT("Defeat")); }, 60.f, [Won] { return Won() ? FArt::Gold : FArt::Red; })]
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 6.f, 0.f, 24.f)

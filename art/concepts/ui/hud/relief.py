@@ -1,7 +1,7 @@
 """Carved stone behind the panels (T548): our own dwarves as worn reliefs in a gothic wall.
 
 blender -b -P relief.py -- <scene> <out.png> <folder with the Poly Haven textures> [scale] [samples]
-Scenes: sheet, frieze, well, hero, army, slab, frame, plaque. One unit is 100 px of the 1920x1080 mock-up; y goes down as on screen.
+Scenes: sheet, game-sheet (as wide as in the match, without the bag; T554), frieze, well, hero, army, slab, frame, plaque. One unit is 100 px of the 1920x1080 mock-up; y goes down as on screen.
 """
 import bmesh, bpy, math, os, sys
 from mathutils import Matrix
@@ -11,7 +11,7 @@ SCALE = float(REST[0]) if REST else 2
 SAMPLES = int(REST[1]) if len(REST) > 1 else 64
 MEDIA = os.path.expanduser('~/Projects/warlords-media/art/dwarves/')
 CLIP = {'king': ('dwarf-lord/animation/idle-lean/v001/IdleLean.glb', .5)}
-SIZE = {'sheet': (1208, 772), 'frieze': (558, 74), 'well': (534, 150), 'hero': (430, 224), 'army': (370, 200), 'slab': (558, 640), 'frame': (160, 160), 'plaque': (300, 46)}
+SIZE = {'sheet': (1208, 772), 'game-sheet': (860, 772), 'frieze': (558, 74), 'well': (534, 150), 'hero': (430, 224), 'army': (370, 200), 'slab': (558, 640), 'frame': (160, 160), 'plaque': (300, 46)}
 w, h = SIZE[SCENE]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -171,15 +171,16 @@ def light(kind, energy, rotation, colour, angle=.2):
     o = bpy.data.objects.new(kind, d); o.rotation_euler = rotation; put(o)
 
 
-if SCENE == 'sheet':
+if SCENE in ('sheet', 'game-sheet'):
     stone, gold = CARVED(), GOLD()
-    # The hero stands in the tall niche (x 577); a king watches at each side, behind the numbers and the bag
-    holes = [arch(577, 16, 800, 330), arch(157, 60, 740, 236), arch(1022, 60, 740, 236)]
+    # The hero stands in the tall niche; a king watches at each side, behind the numbers and the bag
+    middle, kings = (577, ((157, True), (1022, False))) if SCENE == 'sheet' else (587, ((163, True),))
+    holes = [arch(middle, 16, 800, 330), *(arch(x, 60, 740, 236) for x, _ in kings)]
     wall(holes, .34)
     for o in holes:
         mould(o, stone, .06); mould([(x * 1, z) for x, z in o], stone, .025, -.2)
-    halo(577, 150, 104, .30, gold, 40)
-    for x, flip in ((157, True), (1022, False)):
+    halo(middle, 150, 104, .30, gold, 40)
+    for x, flip in kings:
         halo(x, 200, 78, .26, gold)
         figure('king', x + (10 if flip else -10), 735, 560, .22, .9, flip)
 elif SCENE == 'frieze':  # a row of empty arches; the sun comes up behind the title

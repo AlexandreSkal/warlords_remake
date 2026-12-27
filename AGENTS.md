@@ -90,6 +90,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   in `~/Games/Heroic/Warlords Battlecry 2`).
 - `content/ui/`: the only HUD, built from the design `ui/match-hud` (T543): places and keys in `layout.json`,
   pictures in `art/`, drawn by `make_ui_art.py`, letters in `fonts/`. The Unreal game reads them.
+  `art/panels/<race>/`: the panels of a player of that civilization, made by `make_panel_art.py <race>` from its approved `hud-panels` (T554).
   `pictures/`: units and buildings on the cards, from their 3D models (T533); "The picture on the cards" in `art/pipeline/README.md`.
   `pictures/<race>/`: the upgrades of a building, WBC2's painted again without an approval first (T553); "The pictures of the
   upgrades" in `art/pipeline/README.md`, page `/production/upgrades`, `node hub/server/upgrade-cli.js list <race>`.

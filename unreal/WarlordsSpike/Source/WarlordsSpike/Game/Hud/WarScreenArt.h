@@ -10,7 +10,8 @@ struct FWarMapView;
 
 /**
  * The look of the match (T543, the design ui/match-hud VE02): the pictures of content/ui/art (drawn by
- * content/ui/make_ui_art.py), its colours, and the places of content/ui/layout.json.
+ * content/ui/make_ui_art.py), its colours, and the places of content/ui/layout.json. The panels can wear the
+ * pictures of a civilization (T554): content/ui/art/panels/<race>, made by content/ui/make_panel_art.py.
  */
 struct FWarScreenArt
 {
@@ -22,6 +23,17 @@ struct FWarScreenArt
 	static double Anchor(const FBox2D& Region);
 	/** One picture of the ground from above, without the bodies; null when nothing can be drawn. */
 	static UTexture2D* TakeMap(UWorld& World, const FWarMapView& View);
+	/** The part of a picture that fills a room without being squeezed, in parts of its width and height; it holds on to its top right. */
+	static FBox2D Cover(const FVector2D& Picture, const FVector2D& Room);
+
+	/**
+	 * The panels look as those of a race, on the spot: every brush stays where it is and changes what it shows. What the
+	 * race has no picture for is plain. Pictures: as in Load.
+	 */
+	void Wear(FName Race, TArray<TObjectPtr<UTexture2D>>& Pictures);
+	FName Wears() const { return Worn; }
+	/** Its pages open under a frieze, with their tabs in the middle and the open one on a bright plate; without it, a strip. */
+	bool HasFrieze() const { return bFrieze; }
 
 	/** A picture as it is; an empty brush when it is missing, which the log tells. */
 	const FSlateBrush* Picture(FName Name) const;
@@ -44,15 +56,22 @@ struct FWarScreenArt
 	static FSlateFontInfo Font(float Pixels, bool bBold = false);
 	/** Small capitals, for names. */
 	static FSlateFontInfo Title(float Pixels);
+	/** Without the dark line around them, for words on a bright plate. */
+	static FSlateFontInfo Clean(FSlateFontInfo Letters);
 	/** A colour for the initials of a type, always the same one. */
 	static FLinearColor OfType(FName Type);
 
-	static const FLinearColor Gold, Pale, Dim, Red, Ember, Ink, Green, Blue, Brass;
+	static const FLinearColor Gold, Pale, Dim, Number, OnBrass, Red, Ember, Ink, Green, Blue, Brass;
 
 private:
 	void Add(FName Name, UTexture2D* Texture, float Margin);
+	/** The buttons, from the brushes of now. */
+	void Dress();
 
 	TMap<FName, TSharedPtr<FSlateBrush>> Brushes;
+	TMap<FName, FSlateBrush> Bald; // the brushes as they are without a race
+	FName Worn;
+	bool bFrieze = false;
 	TMap<FName, TSharedPtr<FSlateBrush>> Faces;
 	TMap<FName, FBox2D> Regions;
 };

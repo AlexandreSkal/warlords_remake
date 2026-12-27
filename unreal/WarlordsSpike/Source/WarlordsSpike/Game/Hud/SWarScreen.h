@@ -38,8 +38,8 @@ private:
 	void PutPlate(FName First, FName Last);
 	/** Gives a widget a name for Find. */
 	TSharedRef<SWidget> Named(FName Id, const TSharedRef<SWidget>& Inside);
-	/** A framed box; clicks on it do not reach the world. */
-	TSharedRef<SWidget> Framed(FName Picture, float Padding, const TSharedRef<SWidget>& Inside);
+	/** A panel with the picture and the rim of the race of the player; clicks on it do not reach the world. Do: what they do instead. */
+	TSharedRef<SWidget> Framed(FName Picture, float Padding, const TSharedRef<SWidget>& Inside, FName Rim = TEXT("rim"), TFunction<void()> Do = nullptr);
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, FColour Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, const FLinearColor& Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(const TCHAR* Text, float Pixels, const FLinearColor& Colour);
@@ -61,8 +61,8 @@ private:
 	TSharedRef<SWidget> Clock();
 	TSharedRef<SWidget> Hero();
 	TSharedRef<SWidget> HeroSheet();
-	/** A name at the left and its value; Wide: room of the name. */
-	TSharedRef<SWidget> Row(TFunction<const TPair<FString, FString>*()> Line, float Pixels, float Wide, bool bRight = false);
+	/** A name at the left and its value; Wide: room of the name; Value: size of the value when it is larger. */
+	TSharedRef<SWidget> Row(TFunction<const TPair<FString, FString>*()> Line, float Pixels, float Wide, bool bRight = false, float Value = 0.f);
 	TSharedRef<SWidget> Selection();
 	TSharedRef<SWidget> SelectionPicture();
 	/** Slots: empty ones are shown too. */
@@ -80,6 +80,7 @@ private:
 	TSharedRef<SWidget> Price(TFunction<const FWarButton*()> Now);
 	/** What the card under the mouse is, and the queue of a building. */
 	TSharedRef<SWidget> Well();
+	TSharedRef<SWidget> InWell(const FMargin& Padding, const TSharedRef<SWidget>& Inside);
 	/** The tabs of the pages, and Esc. */
 	TSharedRef<SWidget> TabStrip();
 	/** The cards of WarHud::Trade: a row for each question, and what comes out. */
