@@ -87,6 +87,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   in `~/Games/Heroic/Warlords Battlecry 2`).
 - `content/ui/`: the only HUD, the Classic UI (T120): places and keys in `layout.json`,
   pictures in `art/`, drawn by `make_ui_art.py`. The Unreal game reads them.
+  `pictures/`: units and buildings on the cards, from their 3D models (T533); "The picture on the cards" in `art/pipeline/README.md`.
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,
