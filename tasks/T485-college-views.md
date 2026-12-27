@@ -1,7 +1,7 @@
 ---
 id: T485
 title: Sides and stages of the Dwarf College
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T485-college-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the sides and the two stages in the Hub; going on to the 3D model accepts them
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -31,7 +31,7 @@ match. Style Original (WBC2). Steps `views` and `construction`.
 - [x] `stages/check_sides.py`: sides match; stages on the footprint and inside the outline of the finished building, same clay.
 - [x] One crane, stock in rows, every worker busy.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `views` and `construction`.
+- [x] Owner accepted them (2026-12-26, by going on to the 3D); mark `views` and `construction`.
 
 ## Implementer report
 
