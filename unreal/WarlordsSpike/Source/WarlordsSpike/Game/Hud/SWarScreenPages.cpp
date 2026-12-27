@@ -18,20 +18,14 @@
 
 namespace
 {
-	constexpr float PageWide = 534.f; // inside its plate
-	constexpr float CardGap = 5.f;
+	using WarHud::CardGap;
+	using WarHud::PageWide;
 	constexpr int32 TradeAmounts = 6;
 	constexpr int32 PageQueue = 6;
 
 	using FLook = FWarScreenArt;
 
 	FLinearColor PaleInk() { return FLook::Pale; }
-
-	float CardWide(int32 Cards)
-	{
-		const int32 Columns = WarHud::CardColumns(Cards);
-		return FMath::FloorToFloat((PageWide - (Columns - 1) * CardGap) / Columns);
-	}
 
 	/** Its reason is only that something is missing in the stock, which its price shows by itself. */
 	bool IsDear(const FWarButton& Card)
@@ -47,26 +41,32 @@ namespace
 
 TSharedRef<SWidget> SWarScreen::Price(TFunction<const FWarButton*()> Now)
 {
-	const TSharedRef<SHorizontalBox> All = SNew(SHorizontalBox);
-	for (const EWarResource Kind : {EWarResource::Gold, EWarResource::Metal, EWarResource::Stone, EWarResource::Crystal})
+	const TSharedRef<SVerticalBox> All = SNew(SVerticalBox);
+	for (const int32 Row : {0, 1})
 	{
-		const auto Amount = [Now, Kind] { return Now() ? Now()->Price[Kind] : 0; };
-		const auto Colour = [this, Amount, Kind]
+		const TSharedRef<SHorizontalBox> Line = SNew(SHorizontalBox);
+		for (const EWarResource Kind : WarHud::PriceOrder)
 		{
-			const AWarSide* Side = Screen->Match()->Side(Screen->Side());
-			return Side && Side->Stock[Kind] < Amount() ? FLook::Ember : FLook::Pale;
-		};
-		All->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 7.f, 0.f)
-		[
-			ShownWhen([Amount] { return Amount() > 0; },
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Image(Art->Picture(FName(FString(TEXT("icon_")) + War::Name(Kind))), 15.f)]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(3.f, 0.f, 0.f, 0.f)[Bold([Amount] { return FString::FromInt(Amount()); }, 15.f, Colour)])
-		];
+			const auto Amount = [Now, Kind] { return Now() ? Now()->Price[Kind] : 0; };
+			const auto Colour = [this, Amount, Kind]
+			{
+				const AWarSide* Side = Screen->Match()->Side(Screen->Side());
+				return Side && Side->Stock[Kind] < Amount() ? FLook::Ember : FLook::Pale;
+			};
+			Line->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 7.f, 0.f)
+			[
+				ShownWhen([this, Now, Kind, Row] { return Now() && WarHud::PriceRow(Now()->Price, Kind, Screen->Cards().Num()) == Row; },
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Image(Art->Picture(FName(FString(TEXT("icon_")) + War::Name(Kind))), 15.f)]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(3.f, 0.f, 0.f, 0.f)[Bold([Amount] { return FString::FromInt(Amount()); }, 15.f, Colour)])
+			];
+		}
+		All->AddSlot().AutoHeight()[Line];
 	}
-	All->AddSlot().VAlign(VAlign_Center)
+	All->AddSlot().AutoHeight()
 	[
-		Words([Now] { return Now() && Now()->Price == FWarCost() ? Now()->OtherPrice : FString(); }, 15.f, [Now] { return Now() && !Now()->Why.IsEmpty() ? FLook::Ember : FLook::Blue * 1.5f; })
+		ShownWhen([Now] { return Now() && Now()->Price == FWarCost(); },
+			Words([Now] { return Now() ? Now()->OtherPrice : FString(); }, 15.f, [Now] { return Now() && !Now()->Why.IsEmpty() ? FLook::Ember : FLook::Blue * 1.5f; }))
 	];
 	return All;
 }
@@ -77,6 +77,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 	const auto Lit = [this, Now, Index] { return Now() && (OverCard == Index || Now()->bOn); };
 	const auto Name = [Now] { return Now() ? WarHud::ShortName(Now()->Name) : FString(); };
 	const auto SaysWhy = [Now] { return Now() && !Now()->Why.IsEmpty() && !IsDear(*Now()); };
+	const auto TwoRows = [this, Now, SaysWhy] { return Now() && !SaysWhy() && WarHud::PriceWide(Now()->Price, 1, Screen->Cards().Num()) > 0.f; };
 	const TSharedRef<SWidget> Button = SNew(SButton)
 		.ButtonStyle(&Art->Card)
 		.IsFocusable(false)
@@ -100,7 +101,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 				.ColorAndOpacity_Lambda([Now] { return Now() && !Now()->Why.IsEmpty() ? FLinearColor(0.3f, 0.3f, 0.3f) : FLinearColor::White; })
 				[Face([Now] { return Now() ? Now()->Face() : FName(); }, [Now] { return Now() ? Now()->Name : FString(); }, 34.f)]
 			]
-			+ SOverlay::Slot().VAlign(VAlign_Bottom)[SNew(SBox).HeightOverride(62.f)[SNew(SImage).Image(Art->Picture(TEXT("fade")))]]
+			+ SOverlay::Slot().VAlign(VAlign_Bottom)[SNew(SBox).HeightOverride_Lambda([TwoRows] { return FOptionalSize(TwoRows() ? 90.f : 62.f); })[SNew(SImage).Image(Art->Picture(TEXT("fade")))]]
 			+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0.f, 3.f, 7.f, 0.f)[Bold([Now] { return CountText(Now()); }, 17.f, [] { return FLook::Gold; })]
 			+ SOverlay::Slot().VAlign(VAlign_Bottom).Padding(8.f, 0.f, 7.f, 4.f)
 			[
@@ -119,7 +120,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 	CardSpots.Add(Button);
 	return SNew(SBox)
 		.Visibility_Lambda([Now] { return Now() ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
-		.WidthOverride_Lambda([this] { return FOptionalSize(CardWide(Screen->Cards().Num())); })
+		.WidthOverride_Lambda([this] { return FOptionalSize(WarHud::CardWide(Screen->Cards().Num())); })
 		.HeightOverride_Lambda([this] { return FOptionalSize(WarHud::CardHeight(Screen->Cards().Num())); })
 		[Button];
 }

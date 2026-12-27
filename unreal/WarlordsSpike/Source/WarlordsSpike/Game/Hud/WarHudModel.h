@@ -207,6 +207,16 @@ namespace WarHud
 	/** How a page lays out so many cards. */
 	int32 CardColumns(int32 Cards);
 	float CardHeight(int32 Cards);
+	float CardWide(int32 Cards);
+	/** Room of a page inside its plate, between two cards, and at both sides of the words of a card. */
+	inline constexpr float PageWide = 534.f;
+	inline constexpr float CardGap = 5.f;
+	inline constexpr float CardEdge = 17.f;
+	/** Prices stand on a card in this order: in one row, or two and two when one is too long for a page of so many cards.
+	 *  The row of one of them, none for what it does not cost; and how wide a row is, about. */
+	inline constexpr EWarResource PriceOrder[] = {EWarResource::Gold, EWarResource::Metal, EWarResource::Stone, EWarResource::Crystal};
+	int32 PriceRow(const FWarCost& Price, EWarResource Kind, int32 Cards);
+	float PriceWide(const FWarCost& Price, int32 Row, int32 Cards);
 	FString Initials(const FString& Name);
 	/** The picture of an upgrade is of its race (content/ui/pictures/<race>): a research, or the next level of a building. */
 	FName LookOfUpgrade(FName Race, FName Research);

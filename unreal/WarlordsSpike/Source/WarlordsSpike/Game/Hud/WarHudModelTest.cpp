@@ -39,6 +39,17 @@ bool FWarHudWordsTest::RunTest(const FString&)
 	TestEqual(TEXT("with hours"), WarHud::Clock(3725.0), FString(TEXT("1:02:05")));
 	TestEqual(TEXT("a price"), WarHud::PriceText({100, 0, 0, 50}), FString(TEXT("100 gold + 50 stone")));
 	TestEqual(TEXT("no price"), WarHud::PriceText({}), FString(TEXT("Free")));
+	const auto Rows = [](const FWarCost& Price, int32 Cards)
+	{
+		FString All;
+		for (const EWarResource Kind : WarHud::PriceOrder) { const int32 Row = WarHud::PriceRow(Price, Kind, Cards); All += Row == INDEX_NONE ? TEXT("-") : FString::FromInt(Row); }
+		return All; // gold, metal, stone, crystal
+	};
+	TestEqual(TEXT("two prices stand in one row of a narrow card"), Rows({300, 0, 0, 100}, 4), FString(TEXT("0-0-")));
+	TestEqual(TEXT("three of a Siegecraft do not"), Rows({300, 200, 0, 200}, 4), FString(TEXT("001-")));
+	TestEqual(TEXT("but on a wide card"), Rows({300, 200, 0, 200}, 3), FString(TEXT("000-")));
+	TestEqual(TEXT("four of an Income are too many for a wide one"), Rows({120, 120, 120, 120}, 1), FString(TEXT("0011")));
+	TestEqual(TEXT("and those of a Titan for a narrow one"), Rows({1200, 1200, 1200, 1200}, 4), FString(TEXT("0011")));
 	TestEqual(TEXT("initials of two words"), WarHud::Initials(TEXT("Dwarf Infantry")), FString(TEXT("DI")));
 	TestEqual(TEXT("the race in brackets is none"), WarHud::Initials(TEXT("Titan (Dwarf)")) + WarHud::ShortName(TEXT("Titan (Dwarf)")), FString(TEXT("TiTitan")));
 	TestEqual(TEXT("a level that is missing, short enough for a card"), WarHud::ShortWhy(TEXT("Needs a level 2 Citadel")), FString(TEXT("Needs Citadel 2")));
@@ -166,6 +177,13 @@ bool FWarHudCardsTest::RunTest(const FString&)
 		for (const FWarButton& Card : Page) { Letters.Add(Card.KeyText()); }
 		TestTrue(FString::Printf(TEXT("%s: %d cards fit and no key is there twice"), *Each.Key.ToString(), Page.Num()), Page.Num() <= WarHud::MostCards && Letters.Num() == Page.Num());
 		TestTrue(TEXT("and they are no higher than the room over the map"), FMath::DivideAndRoundUp(Page.Num(), WarHud::CardColumns(Page.Num())) * (WarHud::CardHeight(Page.Num()) + 5.f) <= 390.f);
+		for (const FWarButton& Card : Page)
+		{
+			for (const int32 Row : {0, 1})
+			{
+				TestTrue(FString::Printf(TEXT("the price of %s fits its card"), *Card.Name), WarHud::PriceWide(Card.Price, Row, Page.Num()) <= WarHud::CardWide(Page.Num()) - WarHud::CardEdge);
+			}
+		}
 		House->GetOwner()->Destroy();
 	}
 	UWarBuilding* Base = Test.Building(TEXT("citadel"), 1, -20000.f, 0.f);
