@@ -1,7 +1,7 @@
 ---
 id: T498
 title: Construction animation of the Dwarf College, from empty ground to the finished building
-status: review
+status: complete
 implementer: claude
 reviewer: claude
 branch: claude/T498-college-going-up
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve animation/construction in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ and run backwards. Style Original (WBC2). Method of the Brewery (T488).
 - [x] `verify_going_up.py` passes: empty ground at 0; at 0.30, 0.56 and 1 the approved stages and light model; no jumps.
 - [x] The film shows it in the game camera, with only Dwarven Smiths, each with a job.
 - [x] A second film stops the work and runs it backwards.
-- [ ] The owner accepts it; then the Hub marks `animation`.
+- [x] The owner accepts it (2026-12-27, in the Hub).
 
 ## Implementer report
 
