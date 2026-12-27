@@ -5,7 +5,7 @@ blender -b --factory-startup -P make_high.py -- <textures> <out dir> [part,part]
 Runs the modelling half of art/concepts/dwarves/ballista/build_front.py, joins each part and
 bakes its procedural materials into one picture set. Places and size stay those of the machine
 (1 = a wheel diameter, 0.75 m; front -Y, ground 0). Writes <part>-high.glb.
-Another machine gives its own solid script, from the root of the repository (Battering Ram, T404).
+Another machine gives its own solid script, from the root of the repository (Battering Ram, T404; Titan, T522).
 """
 import math, os, sys
 import bpy
@@ -17,10 +17,11 @@ solid = args[4] if len(args) > 4 else 'art/concepts/dwarves/ballista/build_front
 root = os.path.dirname(os.path.abspath(__file__))
 while not os.path.exists(os.path.join(root, 'content/art/unit-standard.json')): root = os.path.dirname(root)
 code = open(os.path.join(root, solid)).read().split('# ---------------------------------------------------------------- picture')[0]
-sys.argv = ['x', '--', tex, out]; exec(compile(code, 'build_front.py', 'exec'), {'__name__': 'solid'})
+sys.argv = ['x', '--', tex, out, '']; exec(compile(code, 'build_front.py', 'exec'), {'__name__': 'solid', '__file__': os.path.join(root, solid)})
 s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 6; s.render.bake.margin = 6
 every = {}
 for o in list(s.objects):
+    if 'part' not in o: o['part'] = o.get('group', '')                       # solids made with art/concepts/common/solid.py
     if o['part'] not in parts: bpy.data.objects.remove(o); continue     # less memory
     if o.type == 'MESH': every.setdefault(o['part'], []).append(o); o.hide_render = True
 
