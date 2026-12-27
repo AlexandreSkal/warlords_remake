@@ -298,13 +298,13 @@
         "1920x1080": [
           8,
           196,
-          760,
+          880,
           504
         ],
         "1280x720": [
           5,
           131,
-          507,
+          587,
           336
         ]
       },
@@ -762,7 +762,7 @@
       "where": "Command grid"
     },
     {
-      "key": "X",
+      "key": "O",
       "action": "Unload a tower",
       "where": "Command grid"
     },

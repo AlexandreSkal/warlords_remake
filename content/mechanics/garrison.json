@@ -1,0 +1,292 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "garrison",
+  "name": "Units inside a tower",
+  "status": "implemented",
+  "category": "buildings",
+  "summary": "Units go into a tower, cannot be hurt there and make it stronger. The one with the highest Combat gives the damage its type.",
+  "parameters": [
+    {
+      "id": "fall-damage",
+      "type": "number",
+      "default": 30,
+      "description": "Hits each one loses when the tower falls around him."
+    },
+    {
+      "id": "healing",
+      "type": "number",
+      "default": 2,
+      "description": "Times as fast as outside at which those inside get their hits back."
+    }
+  ],
+  "tables": [
+    {
+      "id": "bonuses",
+      "name": "What each one inside adds to the tower",
+      "columns": [
+        "Kind",
+        "Speed",
+        "Combat",
+        "Damage",
+        "Range"
+      ],
+      "rows": [
+        [
+          "infantry",
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          "advanced-infantry",
+          2,
+          6,
+          0,
+          0
+        ],
+        [
+          "missile",
+          0,
+          0,
+          10,
+          1
+        ],
+        [
+          "advanced-missile",
+          0,
+          0,
+          20,
+          1
+        ],
+        [
+          "hero",
+          2,
+          6,
+          20,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "who",
+      "name": "Who may go in, and as what",
+      "columns": [
+        "Unit",
+        "Kind"
+      ],
+      "rows": [
+        [
+          "assassin",
+          "advanced-infantry"
+        ],
+        [
+          "barbarian",
+          "missile"
+        ],
+        [
+          "basilisk",
+          "missile"
+        ],
+        [
+          "black-mage",
+          "advanced-missile"
+        ],
+        [
+          "blackguard",
+          "advanced-infantry"
+        ],
+        [
+          "dark-archer",
+          "missile"
+        ],
+        [
+          "dark-elf-hero",
+          "hero"
+        ],
+        [
+          "dark-infantry",
+          "infantry"
+        ],
+        [
+          "druid",
+          "advanced-missile"
+        ],
+        [
+          "dryad",
+          "advanced-missile"
+        ],
+        [
+          "dwarf-berserker",
+          "advanced-infantry"
+        ],
+        [
+          "dwarf-crossbow",
+          "advanced-missile"
+        ],
+        [
+          "dwarf-hero",
+          "hero"
+        ],
+        [
+          "dwarf-infantry",
+          "infantry"
+        ],
+        [
+          "dwarf-lord",
+          "advanced-infantry"
+        ],
+        [
+          "dwarf-runner",
+          "infantry"
+        ],
+        [
+          "forestguard",
+          "infantry"
+        ],
+        [
+          "gladewarden",
+          "missile"
+        ],
+        [
+          "goblin-shaman",
+          "advanced-missile"
+        ],
+        [
+          "goblin",
+          "infantry"
+        ],
+        [
+          "high-elf-hero",
+          "hero"
+        ],
+        [
+          "human-hero",
+          "hero"
+        ],
+        [
+          "iceguard",
+          "infantry"
+        ],
+        [
+          "knight-ahjx",
+          "advanced-infantry"
+        ],
+        [
+          "koboldsniper",
+          "advanced-missile"
+        ],
+        [
+          "liche",
+          "advanced-missile"
+        ],
+        [
+          "longbow",
+          "missile"
+        ],
+        [
+          "minatour-hero",
+          "hero"
+        ],
+        [
+          "minotaur",
+          "infantry"
+        ],
+        [
+          "moonguard",
+          "advanced-missile"
+        ],
+        [
+          "mystic",
+          "advanced-missile"
+        ],
+        [
+          "orc-hero",
+          "hero"
+        ],
+        [
+          "orc",
+          "infantry"
+        ],
+        [
+          "pikeman",
+          "infantry"
+        ],
+        [
+          "pixie",
+          "missile"
+        ],
+        [
+          "queen-spider",
+          "infantry"
+        ],
+        [
+          "reaver",
+          "advanced-infantry"
+        ],
+        [
+          "red-mage",
+          "advanced-missile"
+        ],
+        [
+          "runelord",
+          "advanced-missile"
+        ],
+        [
+          "skeleton",
+          "infantry"
+        ],
+        [
+          "slayer-knight",
+          "advanced-infantry"
+        ],
+        [
+          "sorceror",
+          "advanced-missile"
+        ],
+        [
+          "spider",
+          "infantry"
+        ],
+        [
+          "spriggan",
+          "infantry"
+        ],
+        [
+          "squire",
+          "missile"
+        ],
+        [
+          "summoner",
+          "advanced-missile"
+        ],
+        [
+          "undead-hero",
+          "hero"
+        ],
+        [
+          "vampire",
+          "advanced-infantry"
+        ],
+        [
+          "war-dog",
+          "infantry"
+        ],
+        [
+          "white-mage",
+          "advanced-missile"
+        ],
+        [
+          "wight",
+          "infantry"
+        ],
+        [
+          "wood-elf-hero",
+          "hero"
+        ]
+      ]
+    }
+  ],
+  "notes": "WBC2 program (notes/combat.md, Towers and their garrison) and seen in play on 2026-12-27. How many fit is `garrison` of the building. `who` comes from STATUS of Army.cfg: small and medium units on the ground, without builders and animals. A caster counts as advanced missile; who fights by hand and is no foot soldier (a spider, a dog) counts as infantry, as in WBC2. The type of the damage is that of the unit with the highest Combat of all inside, also of one that fights by hand; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat."
+}

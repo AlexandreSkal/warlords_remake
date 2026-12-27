@@ -3,13 +3,15 @@
 import { button, el, empty } from '../dom.js';
 import { api } from '../api.js';
 import { approve, idName, versionMedia } from '../art-data.js';
-import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 
 // The stages in their order and, in a row below, what goes beside them at any
-// time: the voice (T267) and the effects (T531).
-export function stageTrack(stages, voice, vfx) {
+// time: the voice (T267), the picture on the cards (T534) and the effects (T531).
+const waiting = state => ({ review: 'now', retake: 'now' }[state] ?? state);
+export function stageTrack(stages, { voice, picture, vfx }) {
   const item = ({ name, state }) => el('li', { class: 'flow-' + state, ...(state === 'now' ? { 'aria-current': 'step' } : {}) }, name);
-  const beside = [...(voice ? [{ name: 'Voice', state: { review: 'now', retake: 'now' }[voice.state] ?? voice.state }] : []),
+  const beside = [...(voice ? [{ name: 'Voice', state: waiting(voice.state) }] : []),
+    ...(picture ? [{ name: 'Picture', state: waiting(picture.state) }] : []),
     ...(vfx?.stages.map(stage => ({ ...stage, name: 'VFX ' + stage.name })) ?? [])];
   return [el('ol', { class: 'flow-track', 'aria-label': 'Stages' }, stages.map(item)),
     beside.length ? el('div', { class: 'flow-beside' }, el('span', { class: 'muted' }, 'At any time'),
@@ -88,6 +90,50 @@ const voicePart = (art, voice, done, listen) => el('div', { class: 'flow-voice',
   el('p', {}, el('strong', {}, 'Voice. '), voiceTexts[voice.state](voice)),
   voice.state === 'todo' ? voiceButton(art, done) : button('Listen to the voice', listen, { class: 'quiet' }));
 
+const pictureTexts = {
+  todo: 'What the cards of the game show. They show the initials until there is one.',
+  review: 'Is this the picture for the cards? Once approved, the next match shows it.',
+  retake: 'You asked for another picture.',
+  done: 'The cards of the game show this one.',
+};
+// On black and with the border, as the game draws it; beside it the one of WBC2 (T534).
+const cardPicture = (src, label) => el('figure', {}, el('img', { src, alt: label }), el('figcaption', { class: 'muted' }, label));
+
+// The pose and the side, until it fits. Read at the press.
+function pictureView({ clips, view }) {
+  const range = (id, label, value, max, step, unit) => {
+    const shown = el('output', { for: id }, value + unit);
+    const input = el('input', { id, type: 'range', min: '0', max: String(max), step: String(step), value: String(value) });
+    input.addEventListener('input', () => { shown.textContent = input.value + unit; });
+    return { input, node: el('div', { class: 'edit-field' }, el('label', { for: id }, label, ' ', shown), input) };
+  };
+  const turn = range('picture-turn', 'Turn', view.turn, 360, 5, '°');
+  const up = range('picture-up', 'Seen from above', view.up, 90, 5, '°');
+  const pose = clips.length ? el('select', { id: 'picture-clip' }, clips.map(clip => el('option', { value: clip }, clip.replaceAll('-', ' ')))) : null;
+  if (pose) pose.value = view.clip;
+  const at = pose && range('picture-at', 'Moment of the animation', Math.round(view.at * 100), 100, 5, '%');
+  return {
+    node: el('div', { class: 'picture-view' }, turn.node, up.node,
+      pose ? [el('div', { class: 'edit-field' }, el('label', { for: 'picture-clip' }, 'Pose'), pose), at.node] : null),
+    read: () => ({ turn: Number(turn.input.value), up: Number(up.input.value), ...(pose ? { clip: pose.value, at: Number(at.input.value) / 100 } : {}) }),
+  };
+}
+
+function picturePart(art, picture, reload) {
+  const { state, version, image, original, shown, wait } = picture;
+  const now = state === 'done' ? shown ?? image : image ?? shown;
+  const pictures = [now && cardPicture(now, state === 'review' ? 'New picture' : 'Picture on the cards'),
+    state === 'review' && shown ? cardPicture(shown, 'In the game now') : null, original && cardPicture(original, 'WBC2 original')].filter(Boolean);
+  const view = wait ? null : pictureView(picture);
+  return el('div', { class: 'flow-voice', role: 'group', 'aria-label': 'Picture', id: 'picture', tabindex: '-1' },
+    el('p', {}, el('strong', {}, 'Picture. '), pictureTexts[state]),
+    pictures.length ? el('div', { class: 'card-pictures' }, pictures) : null,
+    state === 'review' ? pressOnce('Approve the picture', () => approve(art, 'picture/card', version), reload) : null,
+    wait ? el('p', {}, wait) : state === 'todo' ? pictureButton('Make the picture', art, null, reload)
+      : el('details', { class: 'run-redo', ...(state === 'retake' ? { open: '' } : {}) }, el('summary', {}, state === 'review' ? 'Not good? Turn it' : 'Make another one'),
+        view.node, pictureButton('Make it like this', art, view.read, reload)));
+}
+
 // A new effect, or one that exists, with a look at it before choosing (T531).
 function vfxForms(art, vfx, effects, busy, done) {
   const base = { race: art.race, unit: art.unit };
@@ -151,8 +197,8 @@ const shownIn = ({ action, vfx }) => [...(action.type === 'pick' ? action.option
   ...(vfx?.action.version ? [vfx.action] : []), ...(vfx?.action.assembled ? [{ key: 'model/assembled', version: vfx.action.assembled }] : [])];
 const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));
 
-export function showVfx(root) {
-  const target = root.querySelector('#vfx');
+export function showBeside(root, id) {
+  const target = root.querySelector('#' + id);
   target?.focus({ preventScroll: true });
   target?.scrollIntoView({ block: 'start' });
 }
@@ -169,7 +215,7 @@ export function flowPanel(art, reload, listen, level = 1) {
   async function draw() {
     const [all, runs] = await Promise.all([loadFlow(art), loadRuns().catch(() => null)]);
     // The levels are what this level shows; the voice and the effects are of the whole unit.
-    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, vfx: all.vfx };
+    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, picture: all.picture, vfx: all.vfx };
     if (!flow) {
       node.hidden = true;
       return;
@@ -196,14 +242,15 @@ export function flowPanel(art, reload, listen, level = 1) {
     if (now === shown) return;
     shown = now;
     body.replaceChildren(...[
-      ...stageTrack(flow.stages, flow.voice, flow.vfx),
+      ...stageTrack(flow.stages, flow),
       run ? el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)) : null,
       run ? runDetails(run, runs.paired) : null,
       ...(open ? (alone ? [el('p', {}, 'The stages wait while Claude puts the effect in Unreal.')] : []) : decision(art, flow, draw, reload)),
       flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
+      flow.picture ? picturePart(art, flow.picture, reload) : null,
       vfx ? vfxPart(art, vfx, { run: vfxRun, paired: runs?.paired, effects, busy: Boolean(run && isOpen(run)), done: draw, reload }) : null,
     ].filter(Boolean));
-    if (first && location.hash === '#vfx') showVfx(node);
+    if (first && ['#vfx', '#picture'].includes(location.hash)) showBeside(node, location.hash.slice(1));
     first = false;
   }
   void draw();

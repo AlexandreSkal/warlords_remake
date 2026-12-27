@@ -28,7 +28,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "none",
-        "note": "Range, sight and speed count cells of 2 m; buildings and mines cells of 1.25 m (mechanics/building-scale, T420)."
+        "note": "Range, sight and speed count cells of 2 m; buildings and mines cells of 1 m (mechanics/building-scale, T530)."
       }
     },
     {

@@ -147,6 +147,7 @@ namespace
 		}
 		Plan.bBase = Raw.TryGetNumberField(TEXT("armyLimitOther"), Plan.ArmyOther);
 		Raw.TryGetBoolField(TEXT("heroBuilds"), Plan.bHeroBuilds);
+		Raw.TryGetNumberField(TEXT("garrison"), Plan.Garrison);
 		ReadShape(Type, Plan);
 		return Plan;
 	}

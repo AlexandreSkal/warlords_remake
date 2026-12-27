@@ -203,6 +203,19 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestTrue(TEXT("a quarter done, 30 s to go"), Panel.Part == 0.25f && Panel.Doing == TEXT("Dwarven Smith, 0:30"));
 	TestTrue(TEXT("may be razed"), Panel.bCanDestroy);
 
+	UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 9000.f, 0.f);
+	Panel = WarHud::Panel(*Test.Match, 1, {Tower});
+	TestTrue(TEXT("a tower fights: its values"), Value(Panel, TEXT("Combat")) == TEXT("13") && Value(Panel, TEXT("Speed")) == TEXT("1")
+		&& Value(Panel, TEXT("Damage")) == TEXT("30 piercing") && Value(Panel, TEXT("Range")) == TEXT("12") && Panel.Crew.IsEmpty());
+	Tower->Crew = {A, Test.Unit(TEXT("runelord"), 1, 9000.f, 800.f)};
+	Panel = WarHud::Panel(*Test.Match, 1, {Tower});
+	TestTrue(TEXT("and what those inside add"), Value(Panel, TEXT("Combat")) == TEXT("13 +3") && Value(Panel, TEXT("Speed")) == TEXT("1 +1")
+		&& Value(Panel, TEXT("Damage")) == TEXT("30 +20 fire") && Value(Panel, TEXT("Range")) == TEXT("12 +1"));
+	TestTrue(TEXT("who they are, with their hits"), Panel.Crew.Num() == 2 && Panel.Crew[0].What == TEXT("dwarf-infantry") && Panel.Crew[0].Part == 50.f / 80.f && Panel.Crew[1].Part == 1.f);
+	const FWarPanel Theirs = WarHud::Panel(*Test.Match, 2, {Tower});
+	TestTrue(TEXT("the enemy does not learn who is inside"), Theirs.Crew.IsEmpty() && Value(Theirs, TEXT("Combat")) == TEXT("(no such line)"));
+	Tower->Crew.Reset();
+
 	UWarMine* Mine = Test.Mine(EWarResource::Metal, 2, War::Neutral, 6000.f, 0.f);
 	Mine->Stock = 7500;
 	Mine->Workers = 2;

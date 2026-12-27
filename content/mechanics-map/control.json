@@ -412,7 +412,7 @@
       "name": "Units inside a tower",
       "group": "Orders",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
         "rule": "A tower holds up to four small or medium ground units. They cannot be selected and add to the tower's speed, combat, damage or range by their kind. Unload brings them out.",
         "source": "manual pp. 19 and 20; 0x513170",
@@ -420,8 +420,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "See construction/garrison (T475)."
       }
     },
     {
