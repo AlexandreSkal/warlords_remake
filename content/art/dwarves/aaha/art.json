@@ -710,7 +710,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -754,6 +754,67 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T23:41:19.579Z",
+          "author": "claude",
+          "note": "In the Unreal game: in-game.png beside an Eagle, a Dwarf Lord and a Dwarf Infantry; in-match-hud.png: usual distance of the match; in-match.png: her feet strike a red Berserker; in-game-death.png: fallen; in-game.mp4 flies, attacks and dies (T566)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3995966,
+              "sha256": "827582ad592fe7c1627b700c07c74e11f5fbc8438184aaf87fc63dc09e0c0f68"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844136,
+              "sha256": "693218c8f5543bf610cc250391b685862ded0c5019e104fda9afc1e13e0febf1"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3815345,
+              "sha256": "8a76c5e999bc6b862c57afadb200cac15461c62723d61c682ac20c17300c37ab"
+            },
+            {
+              "name": "in-game-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1857610,
+              "sha256": "87243041d41a2a82675d9811eb1d81890ca8b9da479fcaa1680afc54c5391896"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3115440,
+              "sha256": "bb60274f6e0e55453def316e24f850f2073f1cf604f34fa83ffa7ee7b177dc58"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/harpy.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; selected and ordered by clicks to fly and to attack in a match"
+          },
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Body and wings joined"
@@ -1191,6 +1252,11 @@
     "animation": {
       "done": "2026-12-27T23:30:23.730Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T23:41:19.828Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

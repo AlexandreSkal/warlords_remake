@@ -26,6 +26,8 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 
 ## For steps 9 and 10
 
-- At the hit the feet are 1.1 m ahead and 1.15 m up. Check the distance at which she stops in front of an enemy.
+In Unreal since T566 (`unreal/units/harpy.json`).
+
+- At the hit the feet are 1.1 m ahead and 1.15 m up. A match keeps her up to 0.8 m from the edge of her enemy, so her body
+  there is narrow (radius 40): with 60 her feet stopped short of a Berserker, now they pass by his head.
 - Take the speeds from `flySpeed` in `clips.json` (`fly_speeds`, see `unreal/units/firebat.json`). Life bar and click area go up to her.
-- Not in Unreal yet.
