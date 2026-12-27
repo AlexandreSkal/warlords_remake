@@ -1,0 +1,22 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race. Take from images 6 and 7 the materials, palette and wear, never shapes: soot, dark iron, cracked leather, muted earth colours, one worn blue.
+PARTS:
+1. Muzzle - ADAPT: same blunt wedge, heavier, scarred, scorched dark at the lips.
+2. Mouth - ADAPT: wider dark line, two short thick yellowed fangs.
+3. Skull - KEEP: small red wedge mottled with black; ADAPT: broken old scars.
+4. Eyes - ADAPT: small, dull ember orange.
+5. Ears - KEEP: two pointed ears spread like horns, black edge; ADAPT: a quarter larger and thicker, with one nick.
+6. Neck - ADAPT: a thick short ruff of matted soot-black fur.
+7. Body - KEEP: fat egg, blunt round rear end; ADAPT: deep brick red, short coarse matted fur, heavier.
+8. Back stripe - KEEP, in blue: one spindle pointed at both ends along the middle of the back; ADAPT: twice as wide, worn dye rubbed into the fur, red showing through at its edges, easy to see from the game camera.
+9. Red bands of the back - KEEP: brick red, one each side.
+10. Black stripes - KEEP: two curved lines along the egg; ADAPT: broader, soot black fur.
+11. Flanks - ADAPT: darker brick red, few big shaggy locks at the lower edge.
+12. Belly - KEEP: black, sooty.
+13. Rear end - KEEP: rounded, tiny black point, no tail.
+14. Wing arm - KEEP: one thick black bone along the front edge; ADAPT: a fifth thicker, cracked like old charred leather.
+15. Wing skin - ADAPT: leathery dark brick red, mottled with soot, few creases, two small old tears near the rear edge.
+16. Finger bone - KEEP: exactly ONE thick straight black bone in each wing, from the wrist to the longest point of the rear edge.
+17. Rear edge - KEEP: deep scallops between three points, the longest at the finger bone; ADAPT: worn, black rim.
+18. Wrist claw - ADAPT: same place, a third larger, dark horn.
+19. Wing tip - KEEP: bare black point; ADAPT: thicker.
+OPTION: THIS OPTION is "Our style": the same firebat as a beast of the deep forges of our dwarves: heavy, sooty, scarred, with few big clear shapes. Nothing is added to it: no armour, no harness, no emblem, no glow.
