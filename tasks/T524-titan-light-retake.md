@@ -1,7 +1,7 @@
 ---
 id: T524
 title: Titan (Dwarf), second light model after the owner's note
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T524-titan-light-retake
@@ -12,9 +12,9 @@ validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 1
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the light model of the Titan (model/light VA02) in the Hub, and choose its size (the bearers at 1.40 m or the group at 5.6 m).
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ martelo 10% maior". Nothing else changes.
 - [x] The king's right fist closed round the haft, hammer 1.10 times as large.
 - [x] The king sits on the purple cushion, shins in front of it.
 - [x] At most 6,000 triangles; `verify.py` passes; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts it.
+- [x] Owner: the corrections are good; the hammer arm goes on in T528.
 
 ## Implementer report
 
