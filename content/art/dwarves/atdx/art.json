@@ -7,8 +7,8 @@
   "unitId": "atdx",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -125,6 +125,13 @@
         }
       ],
       "title": "Moderna: Lâminas de Ferro e Roxo"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T12:52:14.379Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
