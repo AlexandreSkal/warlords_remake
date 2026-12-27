@@ -414,8 +414,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Dragon burns only its target (T515); the 75% around it is not built, nor the Dragonliche."
       }
     },
     {

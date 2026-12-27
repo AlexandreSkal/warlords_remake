@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-27T12:01:15Z",
+  "audited": "2026-12-27T12:58:24Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -107,6 +107,33 @@
         {
           "clip": "Run",
           "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Dragon/BP_DragonUnit",
+      "name": "BP_DragonUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5992,
+      "vertices": 4434,
+      "farVertices": 338,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 400
+        },
+        {
+          "clip": "Run",
+          "speed": 580
         }
       ],
       "movingClips": []

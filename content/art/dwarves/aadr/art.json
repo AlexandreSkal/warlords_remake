@@ -775,6 +775,59 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T13:05:16.491Z",
+          "author": "claude",
+          "note": "In the Unreal game: in-game.png beside Dwarves; in-match.png the fire as it leaves the mouth; in-game-fall.png a red one fallen; in-game.mp4 flies, burns a RuneLord and a Dwarf Lord, and a red Dragon falls (T515)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3901028,
+              "sha256": "1c480f7e7712e2e00bc2b5ac6d89604da6c64daa466287b14294414a32f4c48c"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3408004,
+              "sha256": "6557cb13e4810733223cee246be1e9a0c6967385badc9d3ff978532e0eb1da57"
+            },
+            {
+              "name": "in-game-fall.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3637266,
+              "sha256": "d5c776853c376c615702a96055358f2939cb86c01caff2ad4cb1e134a6ce3b0a"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3022570,
+              "sha256": "3ed7c1a73d9016e677404213c899db7604d15cf6e47c97778f75ef50f294e13b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/dragon.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; trained by key and by card; looked at in a match"
+          },
+          "sources": [
+            "rig/body@v001",
+            "animation/idle@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Assembled"
@@ -1176,6 +1229,11 @@
     "animation": {
       "done": "2026-12-27T12:52:27.146Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T13:03:51.438Z",
+      "by": "claude",
       "concept": "v001"
     }
   }
