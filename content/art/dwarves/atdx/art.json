@@ -176,8 +176,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -215,8 +215,8 @@
       "title": "Rei em T-pose"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -275,8 +275,8 @@
       "title": "Rei em T-pose"
     },
     "concept/bearer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -314,8 +314,8 @@
       "title": "Carregador em T-pose"
     },
     "views/bearer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -374,8 +374,8 @@
       "title": "Carregador em T-pose"
     },
     "concept/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -413,8 +413,8 @@
       "title": "Elmo alado"
     },
     "views/helmet": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -473,8 +473,8 @@
       "title": "Elmo alado"
     },
     "concept/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -512,8 +512,8 @@
       "title": "Martelo de guerra"
     },
     "views/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -572,8 +572,8 @@
       "title": "Martelo de guerra"
     },
     "concept/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -611,8 +611,8 @@
       "title": "Escudo do carregador"
     },
     "views/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -671,8 +671,8 @@
       "title": "Escudo do carregador"
     },
     "concept/throne": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -731,8 +731,8 @@
       "title": "Trono e plataforma"
     },
     "views/throne": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -791,8 +791,8 @@
       "title": "Trono e plataforma"
     },
     "concept/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -830,8 +830,8 @@
       "title": "Estandarte"
     },
     "views/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -890,8 +890,8 @@
       "title": "Estandarte"
     },
     "concept/pole": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -929,8 +929,8 @@
       "title": "Vara de carregar"
     },
     "views/pole": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -997,6 +997,16 @@
     },
     "concept": {
       "done": "2026-12-27T13:29:37.135Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T14:03:23.533Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T14:03:23.533Z",
       "by": "owner",
       "concept": "v001"
     }
