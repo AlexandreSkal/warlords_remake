@@ -28,8 +28,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": "The stored values still say 8 and 4 minutes. For Dwarves, build the light change and the race table together."
+        "state": "done",
+        "note": "T537: six minutes each by the clock of the match; the light fades in 20 s. In the panel of F10 the player keeps it day or night."
       }
     },
     {
@@ -50,8 +50,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T537: units and heroes, a hero by the race of his side; buildings feel nothing. The 5 more of Shadows by night is not built: there are none yet."
       }
     },
     {
@@ -76,8 +76,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T537: light rain and storms with lightning, only when the player asks for them in the panel of F10. Lightning hurts nobody. No sound yet."
       }
     },
     {
@@ -98,8 +98,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T537: with Rainy chosen, light rain or a storm is drawn every 100 s. Rain does not begin or end by itself."
       }
     },
     {

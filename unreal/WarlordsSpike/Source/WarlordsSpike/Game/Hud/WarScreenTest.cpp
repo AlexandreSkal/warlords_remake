@@ -788,6 +788,12 @@ bool FWarScreenTryTest::RunTest(const FString&)
 		TestEqual(TEXT("one larger"), War::BuildPercent(), 95);
 		Do(EKeys::Zero, [&] { Screen.SetBuildPercent(100); });
 		TestTrue(TEXT("as it was"), War::BuildPercent() == 100 && FMath::IsNearlyEqual(Citadel->GetOwner()->GetActorScale3D().X, Wide, 0.001));
+		const auto Time = [&](EWarTime Next) { Do(EKeys::F6, [&] { Screen.SetTime(Next); }); return Screen.Weather().Time() == Next; };
+		TestTrue(TEXT("always day, always night, by turns again"), Time(EWarTime::Day) && Time(EWarTime::Night) && Screen.Weather().IsNight() && Time(EWarTime::Cycle));
+		const auto Sky = [&](EWarSky Next) { Do(EKeys::F5, [&] { Screen.SetSky(Next); }); return Screen.Weather().Sky() == Next; };
+		TestTrue(TEXT("rain by chance"), Sky(EWarSky::Rainy) && Screen.Weather().Rain() != EWarRain::None);
+		TestTrue(TEXT("light rain, a storm, fine again"), Sky(EWarSky::Light) && Screen.Weather().Rain() == EWarRain::Light && Sky(EWarSky::Storm)
+			&& Screen.Weather().Rain() == EWarRain::Storm && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
 		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
 		TestFalse(TEXT("it closes"), Screen.IsTryOpen());
 	}

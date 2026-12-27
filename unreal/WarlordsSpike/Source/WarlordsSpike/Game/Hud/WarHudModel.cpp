@@ -16,6 +16,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "Game/Weather/WarWeather.h"
 
 namespace
 {
@@ -145,8 +146,10 @@ namespace
 		const FWarUnitType& Type = Unit.UnitType();
 		Panel.Kind = FWarPanel::EKind::Unit;
 		Panel.bHero = Unit.Has(HudHeroTag);
+		const int32 Sky = Match.GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Unit);
+		const FString OnPaper = FString::FromInt(Type.Combat + Unit.MoreCombat);
 		Panel.Lines = {
-			{TEXT("Combat"), FString::FromInt(Type.Combat + Unit.MoreCombat)},
+			{TEXT("Combat"), Sky ? FString::Printf(TEXT("%s (%+d)"), *OnPaper, Sky) : OnPaper}, // what day, night and rain give or take
 			{TEXT("Hits"), HitsText(Unit)},
 			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},

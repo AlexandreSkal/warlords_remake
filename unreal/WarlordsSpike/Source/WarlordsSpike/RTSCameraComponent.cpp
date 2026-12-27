@@ -243,7 +243,7 @@ void URTSCameraComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	{
 		ShowSelection(*Player, Focus);
 	}
-	UnitLight->SetIntensity(UnitLightIntensity);
+	UnitLight->SetIntensity(UnitLightIntensity * UnitLightShare);
 	UnitLight->SetWorldRotation(RTSUnitLight::Direction(Yaw));
 
 	const float Distance = RTSCamera::DistanceForWidth(Width, Fov);

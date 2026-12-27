@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/WarPlayerController.h"
+#include "Game/Weather/WarWeather.h"
 #include "WarScreen.generated.h"
 
 class AWarCameraPawn;
@@ -137,6 +138,10 @@ public:
 	void SetCamera(int32 Index);
 	/** All buildings and mines in percent of their size. */
 	void SetBuildPercent(int32 Percent);
+	/** Day and night, and what falls from the sky (T537). */
+	UWarWeather& Weather() const;
+	void SetTime(EWarTime Wanted);
+	void SetSky(EWarSky Wanted);
 	FString BloodName() const;
 	void NextBlood();
 	void Restart();
