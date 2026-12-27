@@ -519,8 +519,8 @@
       "title": "Asa, quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -571,8 +571,8 @@
       "title": "Body, high detail"
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -616,8 +616,8 @@
       "title": "Wing, high detail"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -727,6 +727,16 @@
     },
     "views": {
       "done": "2026-12-27T18:36:16.167Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T23:11:58.476Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T23:11:58.476Z",
       "by": "owner",
       "concept": "v001"
     }
