@@ -7,8 +7,8 @@
   "unitId": "asca",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -125,6 +125,13 @@
         }
       ],
       "title": "Moderna: Proa de Ferro e Catraca"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T01:35:06.411Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
