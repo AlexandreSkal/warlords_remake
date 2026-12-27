@@ -33,7 +33,7 @@ struct FWarButton
 	bool bOn = false;
 	/** Said in place of a price of nothing. */
 	FString OtherPrice = TEXT("Free");
-	/** Whose picture a card shows, when it is not that of its Id. */
+	/** Whose picture a card shows, when it is not that of its Id: a building, or race/upgrade (T553). */
 	FName Look;
 
 	FName Face() const { return Look.IsNone() ? Id : Look; }
@@ -57,6 +57,10 @@ struct FWarSlot
 	FName What;
 	FString Name;
 	float Part = 0.f;
+	/** As in a card. */
+	FName Look;
+
+	FName Face() const { return Look.IsNone() ? What : Look; }
 };
 
 /** What the selection panel says. */
@@ -204,6 +208,9 @@ namespace WarHud
 	int32 CardColumns(int32 Cards);
 	float CardHeight(int32 Cards);
 	FString Initials(const FString& Name);
+	/** The picture of an upgrade is of its race (content/ui/pictures/<race>): a research, or the next level of a building. */
+	FName LookOfUpgrade(FName Race, FName Research);
+	FName LookOfLevel(FName Race, FName Building, int32 Level);
 	/** "100 gold + 50 stone"; "Free" for nothing. */
 	FString PriceText(const FWarCost& Price, const TCHAR* Between = TEXT(" + "));
 	FString Clock(double Seconds);

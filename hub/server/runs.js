@@ -16,6 +16,8 @@ import { deviceStore } from './devices.js';
 import { loadEffects } from './effects.js';
 import { writeJson } from './files.js';
 import { loadStandards } from './unit-standard.js';
+import { upgradeStage } from './upgrade-publish.js';
+import { buildUpgradesPrompt, upgradeRule, upgradesAlong } from './upgrades.js';
 import { attackSlot, buildEffectPrompt, buildVfxPrompt, conceptSlot, effectFor, isVfxSlot, vfxOf } from './vfx.js';
 
 const execute = promisify(execFile);
@@ -37,10 +39,11 @@ function coverOf(art) {
   }
   return null;
 }
+const isBuilding = art => art.kind === 'building';
 const slotParts = key => ({ stage: key.split('/')[0], slot: key.split('/')[1] });
 
 // Ten at once (owner, 2026-12-24).
-export function createRuns({ content, directory, project, voices, pictures, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
+export function createRuns({ content, directory, project, voices, pictures, upgrades, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
   const devices = deviceStore(directory);
   const orca = async (...args) => {
     const bin = process.env.ORCA_BIN || join(homedir(), '.orca/cli/bin/orca');
@@ -199,7 +202,8 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     return keep({ session, race: null, unit: null, name: 'Effect: ' + effect.name, track: 'effect', effect: id, stage: null, slot: null, redo: true, note });
   });
 
-  // input: { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
+  // input: { race, unit, upgrades: true, note? } draws the missing pictures of the upgrades (T553),
+  // { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
   // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
   // up to `to`; `versions` has the concept on the screen for each level after the first.
   const start = input => serialized(async () => {
@@ -210,7 +214,8 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     if (!art) throw fail(404, 'No art for this unit. Create it first.');
     known.at = 0; // What Orca says now, not a moment ago.
     const runs = await list();
-    const track = input.vfx || (slot && isVfxSlot(slot)) ? 'vfx' : 'art';
+    const isUpgrade = input.upgrades === true || Boolean(slot && String(slot).startsWith(upgradeStage + '/'));
+    const track = isUpgrade ? 'upgrades' : input.vfx || (slot && isVfxSlot(slot)) ? 'vfx' : 'art';
     const alone = track === 'vfx' && (slot ? slot !== conceptSlot : input.vfx !== 'concept');
     if (runs.some(run => clash(run, { race, unit, track, alone }))) throw fail(409, 'Claude is already working on ' + art.name + '.');
     if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
@@ -229,7 +234,12 @@ export function createRuns({ content, directory, project, voices, pictures, limi
       // A second try after Orca did not answer does not write the request twice.
       const written = art.slots[slot].requests.some(entry => !entry.closedBy && entry.note === note && entry.from === (version ?? null));
       if (!written) art = await requestVersion(content, { ...target, note, from: version });
-      order = { slot, version, note };
+      order = { slot, version, note, ...(isUpgrade ? { upgrades: upgradeRule(art) } : {}) };
+    } else if (isUpgrade) {
+      const state = await upgrades?.stateOf(art);
+      if (!state) throw fail(409, art.name + ' has no upgrades on the cards of the match.');
+      if (state.state === 'done') throw fail(409, 'All its pictures are made. Reload the page.');
+      order = { state, note };
     } else if (track === 'vfx') {
       if (input.effect !== undefined && runs.some(run => active(run) && run.effect === input.effect)) throw fail(409, 'Claude is working on this effect now.');
       ({ art, order } = await orderVfx(art, { ...input, note }));
@@ -282,10 +292,12 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     const levels = levelsOf(standardFor(await loadStandards(content), art), art);
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
-    const session = await launch(track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
-    return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
+    // The upgrades of a building are drawn along with its concept (T553).
+    if (track === 'art' && isBuilding(art) && order.stage === 'concept' && !order.redo && level === 1 && (await upgrades?.stateOf(art))?.state === 'todo') order.upgrades = upgradesAlong(art);
+    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
+    return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : track === 'upgrades' ? ' · Upgrades' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
-      ...(track === 'vfx' ? { track, alone } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });
+      ...(track === 'vfx' ? { track, alone } : track === 'upgrades' ? { track } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });
   });
 
   async function find(id) {
@@ -306,13 +318,19 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     return picture ? { picture } : {};
   };
 
+  // And the pictures of its upgrades (T553).
+  const upgradesOf = async (art, loaded) => {
+    const found = await upgrades?.stateOf(art, loaded);
+    return found ? { upgrades: found } : {};
+  };
+
   async function units() {
     const found = [];
-    const [loaded, drawn, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), loadStandards(content), effectsNow()]);
+    const [loaded, drawn, grown, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), upgrades?.load(), loadStandards(content), effectsNow()]);
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art, standards);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), ...(isScreen(art) ? {} : { vfx: vfxOf(art, effects) }) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), ...await upgradesOf(art, grown), ...(isScreen(art) ? {} : { vfx: vfxOf(art, effects) }) });
     }
     return found;
   }
@@ -344,7 +362,7 @@ export function createRuns({ content, directory, project, voices, pictures, limi
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), ...(isScreen(art) ? {} : { vfx: vfxOf(art, await effectsNow()) }) } : { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), ...await upgradesOf(art), ...(isScreen(art) ? {} : { vfx: vfxOf(art, await effectsNow()) }) } : { error: 'No art steps for this unit.' });
         }
         return true;
       }

@@ -362,6 +362,11 @@ TSharedRef<SWidget> SWarScreen::Image(const FSlateBrush* Brush, float Size)
 const FSlateBrush* SWarScreen::FaceOf(FName Type) const
 {
 	const FSlateBrush* Own = Art->Face(Type);
+	FString Race, Upgrade, Building, Level;
+	if (!Own && Type.ToString().Split(TEXT("/"), &Race, &Upgrade) && Upgrade.Split(TEXT("-level-"), &Building, &Level))
+	{
+		return Art->Face(FName(Building)); // a next level nobody drew shows the building
+	}
 	return Own || Type != TEXT("dwarf-hero") ? Own : Art->Picture(TEXT("hero")); // he has the body of the Dwarf Lord, and his face
 }
 
@@ -682,7 +687,7 @@ TSharedRef<SWidget> SWarScreen::QueueRow(const FString& Name, int32 Slots, float
 	for (int32 Index = 0; Index < Slots; ++Index)
 	{
 		const auto Slot = [this, Index]() -> const FWarSlot* { return Screen->Panel().Queue.IsValidIndex(Index) ? &Screen->Panel().Queue[Index] : nullptr; };
-		const auto Type = [this, Slot] { return Slot() ? Slot()->What : FName(); };
+		const auto Type = [this, Slot] { return Slot() ? Slot()->Face() : FName(); };
 		All->AddSlot().AutoWidth().Padding(0.f, 0.f, 5.f, 0.f)
 		[
 			Named(FName(FString::Printf(TEXT("%s-%d"), *Name, Index + 1)), SNew(SBox).WidthOverride(Size).HeightOverride(Size)

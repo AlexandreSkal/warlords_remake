@@ -110,16 +110,19 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 	}
 	const FString FacesFolder = Folder / TEXT("pictures");
 	Files.Reset();
-	IFileManager::Get().FindFiles(Files, *(FacesFolder / TEXT("*.png")), true, false);
+	IFileManager::Get().FindFilesRecursive(Files, *FacesFolder, TEXT("*.png"), true, false);
 	for (const FString& File : Files)
 	{
-		if (UTexture2D* Texture = ReadShrinking(FacesFolder / File))
+		if (UTexture2D* Texture = ReadShrinking(File))
 		{
 			Pictures.Add(Texture);
 			TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
 			Brush->SetResourceObject(Texture);
 			Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
-			Made->Faces.Add(FName(*FPaths::GetBaseFilename(File)), Brush);
+			// "citadel", and "dwarves/mithril" for the upgrade of a race (T553).
+			FString Name = FPaths::GetBaseFilename(File, false);
+			FPaths::MakePathRelativeTo(Name, *(FacesFolder / TEXT("")));
+			Made->Faces.Add(FName(*Name), Brush);
 		}
 	}
 	Made->Regions = ReadLayout(Folder / TEXT("layout.json"));

@@ -26,7 +26,7 @@ export function artPanel(race, unit, name = unit, building = null, style = null)
     const coverFile = coverVersion?.files.find(file => file.kind === 'image');
     return el('div', { class: 'art-summary' },
       coverFile ? el('img', { class: 'art-cover', ...pictureAttrs(art, cover[0], coverVersion.id, coverFile.name, '5rem'), alt: art.name + ' approved concept' }) : null,
-      el('ul', {}, stages.filter(([id]) => id !== 'rig' || art.kind !== 'building').map(([id]) => {
+      el('ul', {}, stages.filter(([id]) => id !== (art.kind === 'building' ? 'rig' : 'upgrade')).map(([id]) => {
         const group = slots.filter(([key]) => key.startsWith(id + '/'));
         return el('li', {}, id + ' ' + group.filter(([, slot]) => slot.approved).length + '/' + group.length);
       })),

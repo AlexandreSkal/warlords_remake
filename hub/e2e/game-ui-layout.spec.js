@@ -33,7 +33,7 @@ test('the layout of the match screen draws both resolutions, the key table and t
   await expect(page.locator('#region-open-ground')).toContainText('No WBC2 region');
 
   const keys = page.getByRole('table', { name: 'Keys' });
-  await expect(keys.getByRole('row')).toHaveCount(33);
+  await expect(keys.getByRole('row')).toHaveCount(34);
   await expect(keys.getByRole('row', { name: /^Ctrl\+D/ })).toContainText('Destroy');
   await expect(keys.getByRole('row', { name: /^Tab/ })).toContainText('Next production building');
   await expect(keys).not.toContainText('F1-F9');

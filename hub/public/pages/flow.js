@@ -17,7 +17,7 @@ const nextFlow = unit => (unit.action.type !== 'end' ? unit : unit.levels?.find(
 const vfxWaits = unit => ['approve', 'finish'].includes(unit.vfx?.action.type);
 const levelState = ({ action, level }) => (action.type === 'end' ? 'finished' : action.wait ? 'waits for level ' + (level - 1) : (decisions[action.type] ?? action.label).toLowerCase());
 
-function unitCard(unit, run, vfxRun, paired, done) {
+function unitCard(unit, run, vfxRun, upgradeRun, paired, done) {
   const title = unit.name + (unit.styleName ? ' · ' + unit.styleName : '');
   const open = run && isOpen(run);
   const line = entry => el('div', { class: 'flow-wide' }, entry.message ? el('p', { class: 'muted' }, entry.message) : null, runDetails(entry, paired));
@@ -34,6 +34,8 @@ function unitCard(unit, run, vfxRun, paired, done) {
       : unit.voice?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Listen to the voice', artUrl(unit.race, unit.unit) + '#voice')) : null,
     unit.picture?.state === 'todo' && !unit.picture.wait ? el('div', { class: 'flow-wide' }, pictureButton('Make the picture', unit, null, done))
       : unit.picture?.state === 'review' ? el('p', { class: 'flow-wide' }, link('Approve the picture', artUrl(unit.race, unit.unit) + '#picture')) : null,
+    unit.upgrades && upgradeRun && isOpen(upgradeRun) ? [el('p', { class: 'flow-wide' }, el('strong', {}, 'Upgrades '), stateBadge(upgradeRun)), line(upgradeRun)]
+      : unit.upgrades?.state === 'todo' ? el('div', { class: 'flow-wide' }, runButton('Draw the upgrades (' + (unit.upgrades.total - unit.upgrades.made) + ' missing)', { race: unit.race, unit: unit.unit, upgrades: true }, done, { class: 'quiet' })) : null,
     open ? line(run) : null,
     vfxRun && isOpen(vfxRun) ? [el('p', { class: 'flow-wide' }, el('strong', {}, 'VFX '), stateBadge(vfxRun)), line(vfxRun)]
       : vfxWaits(unit) ? el('p', { class: 'flow-wide' }, link(unit.vfx.action.type === 'approve' ? 'Approve the concept of the effect' : 'Approve the effect', artUrl(unit.race, unit.unit) + '#vfx')) : null);
@@ -91,7 +93,7 @@ export default async function render() {
     shown = now;
     const last = (unit, track = 'art') => runs.find(run => run.race === unit.race && run.unit === unit.unit && (run.track ?? 'art') === track);
     const place = unit => {
-      const open = [last(unit), last(unit, 'vfx')].filter(run => run && isOpen(run));
+      const open = [last(unit), last(unit, 'vfx'), last(unit, 'upgrades')].filter(run => run && isOpen(run));
       if (open.length) return open.some(run => run.state === 'needs-you') ? 'Needs you' : 'Claude is working';
       if (vfxWaits(unit)) return 'Needs you';
       return { pick: 'Needs you', approve: 'Needs you', finish: 'Needs you', end: 'Finished' }[nextFlow(unit).action.type] ?? 'Next step';
@@ -99,7 +101,7 @@ export default async function render() {
     board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Finished'].flatMap(name => {
       const group = units.filter(unit => place(unit) === name);
       return group.length ? [el('section', { 'aria-label': name }, el('h2', {}, name + ' (' + group.length + ')'),
-        el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), last(unit, 'vfx'), paired, () => draw(true)))))] : [];
+        el('div', { class: 'flow-cards' }, group.map(unit => unitCard(unit, last(unit), last(unit, 'vfx'), last(unit, 'upgrades'), paired, () => draw(true)))))] : [];
     }));
     return units;
   }

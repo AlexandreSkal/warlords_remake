@@ -267,10 +267,13 @@ namespace
 				Panel.Crew.Add(IsValid(Unit) ? FWarSlot{Unit->Type, WarHud::NameOf(*Unit), Unit->Hits / Unit->MaxHits} : FWarSlot());
 			}
 		}
+		const AWarSide* Owner = Match.Side(Building.GetSide());
+		const FName Race = Owner ? Owner->Race : FName();
 		for (const FWarWork& Work : Building.Queue)
 		{
 			const bool bLevel = Work.What == Building.Type;
-			Panel.Queue.Add({Work.What, bLevel ? FString::Printf(TEXT("Level %d"), Building.Level + 1) : WarHud::NameOf(Work.What), Work.Seconds > 0.f ? Work.Done / Work.Seconds : 0.f});
+			Panel.Queue.Add({Work.What, bLevel ? FString::Printf(TEXT("Level %d"), Building.Level + 1) : WarHud::NameOf(Work.What), Work.Seconds > 0.f ? Work.Done / Work.Seconds : 0.f,
+				bLevel ? WarHud::LookOfLevel(Race, Building.Type, Building.Level + 1) : Building.Plan().Research(Work.What) ? WarHud::LookOfUpgrade(Race, Work.What) : FName()});
 		}
 		if (!Building.Repeats.IsEmpty())
 		{
@@ -623,6 +626,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 			continue;
 		}
 		FWarButton& Card = Add(Offer);
+		Card.Look = LookOfUpgrade(Owner ? Owner->Race : FName(), Offer.Id);
 		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
 		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
 	}
@@ -631,7 +635,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 	{
 		FWarButton Level;
 		Level.Id = TEXT("upgrade");
-		Level.Look = Building.Type;
+		Level.Look = LookOfLevel(Owner ? Owner->Race : FName(), Building.Type, Building.Level + 1);
 		Level.Name = FString::Printf(TEXT("Level %d"), Building.Level + 1);
 		Level.Key = EKeys::U;
 		Level.Price = Works(Match).Price(Building.GetSide(), Building.Plan().At(Building.Level + 1).Cost);
@@ -838,6 +842,16 @@ TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names, const FString& Not)
 		}
 	}
 	return Taken;
+}
+
+FName WarHud::LookOfUpgrade(FName Race, FName Research)
+{
+	return FName(Race.ToString() / Research.ToString());
+}
+
+FName WarHud::LookOfLevel(FName Race, FName Building, int32 Level)
+{
+	return LookOfUpgrade(Race, FName(FString::Printf(TEXT("%s-level-%d"), *Building.ToString(), Level)));
 }
 
 FString WarHud::Initials(const FString& Name)

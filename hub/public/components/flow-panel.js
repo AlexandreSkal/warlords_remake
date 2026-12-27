@@ -4,14 +4,16 @@ import { button, el, empty } from '../dom.js';
 import { api } from '../api.js';
 import { approve, idName, isScreen, versionMedia } from '../art-data.js';
 import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { upgradesPart } from './upgrades.js';
 
 // The stages in their order and, in a row below, what goes beside them at any
-// time: the voice (T267), the picture on the cards (T534) and the effects (T531).
+// time: the voice (T267), the picture on the cards (T534), those of its upgrades (T553) and the effects (T531).
 const waiting = state => ({ review: 'now', retake: 'now' }[state] ?? state);
-export function stageTrack(stages, { voice, picture, vfx }) {
+export function stageTrack(stages, { voice, picture, upgrades, vfx }) {
   const item = ({ name, state }) => el('li', { class: 'flow-' + state, ...(state === 'now' ? { 'aria-current': 'step' } : {}) }, name);
   const beside = [...(voice ? [{ name: 'Voice', state: waiting(voice.state) }] : []),
     ...(picture ? [{ name: 'Picture', state: waiting(picture.state) }] : []),
+    ...(upgrades ? [{ name: 'Upgrades', state: waiting(upgrades.state) }] : []),
     ...(vfx?.stages.map(stage => ({ ...stage, name: 'VFX ' + stage.name })) ?? [])];
   return [el('ol', { class: 'flow-track', 'aria-label': 'Stages' }, stages.map(item)),
     beside.length ? el('div', { class: 'flow-beside' }, el('span', { class: 'muted' }, 'At any time'),
@@ -215,18 +217,19 @@ export function flowPanel(art, reload, listen, level = 1) {
   async function draw() {
     const [all, runs] = await Promise.all([loadFlow(art), loadRuns().catch(() => null)]);
     // The levels are what this level shows; the voice and the effects are of the whole unit.
-    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, picture: all.picture, vfx: all.vfx };
+    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, picture: all.picture, upgrades: all.upgrades, vfx: all.vfx };
     if (!flow) {
       node.hidden = true;
       return;
     }
     const mine = runs?.runs.filter(entry => entry.race === art.race && entry.unit === art.unit) ?? [];
-    const run = mine.find(entry => entry.track !== 'vfx');
+    const run = mine.find(entry => (entry.track ?? 'art') === 'art');
     const vfxRun = mine.find(entry => entry.track === 'vfx');
+    const upgradeRun = mine.find(entry => entry.track === 'upgrades');
     // The Unreal part of the effects writes the film of the unit, so the stages wait for it.
     const alone = Boolean(vfxRun?.alone && isOpen(vfxRun));
     const open = Boolean(run && isOpen(run)) || alone;
-    const nowOpen = [run, vfxRun].filter(entry => entry && isOpen(entry)).map(entry => entry.id);
+    const nowOpen = [run, vfxRun, upgradeRun].filter(entry => entry && isOpen(entry)).map(entry => entry.id);
     if (wereOpen.some(id => !nowOpen.includes(id)) || (!nowOpen.length && !hasAll(art, flow))) {
       wereOpen = [];
       await reload();
@@ -238,7 +241,7 @@ export function flowPanel(art, reload, listen, level = 1) {
     effects ??= Object.entries((await api('/api/effects').catch(() => null))?.effects ?? {})
       .filter(([, effect]) => effect.state === 'made' && effect.units).map(([id, effect]) => ({ id, ...effect }));
     // Drawn again only when something changed, so a note being typed stays.
-    const now = JSON.stringify([flow, [run, vfxRun].map(entry => [entry?.id, entry?.state, entry?.message]), runs?.paired]);
+    const now = JSON.stringify([flow, [run, vfxRun, upgradeRun].map(entry => [entry?.id, entry?.state, entry?.message]), runs?.paired]);
     if (now === shown) return;
     shown = now;
     body.replaceChildren(...[
@@ -248,9 +251,10 @@ export function flowPanel(art, reload, listen, level = 1) {
       ...(open ? (alone ? [el('p', {}, 'The stages wait while Claude puts the effect in Unreal.')] : []) : decision(art, flow, draw, reload)),
       flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
       flow.picture ? picturePart(art, flow.picture, reload) : null,
+      flow.upgrades ? upgradesPart(art, flow.upgrades, { run: upgradeRun, paired: runs?.paired, done: draw }) : null,
       vfx ? vfxPart(art, vfx, { run: vfxRun, paired: runs?.paired, effects, busy: Boolean(run && isOpen(run)), done: draw, reload }) : null,
     ].filter(Boolean));
-    if (first && ['#vfx', '#picture'].includes(location.hash)) showBeside(node, location.hash.slice(1));
+    if (first && ['#vfx', '#picture', '#upgrades'].includes(location.hash)) showBeside(node, location.hash.slice(1));
     first = false;
   }
   void draw();
