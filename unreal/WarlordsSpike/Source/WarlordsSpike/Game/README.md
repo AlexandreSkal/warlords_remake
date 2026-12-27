@@ -45,7 +45,8 @@ The rules of a match. The server decides; clients see what is replicated.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
   `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
-  nothing else may change them in play. Console: `warlords.Weather night storm`, `warlords.Lightning`.
+  nothing else may change them in play. Console: `warlords.Weather night storm`, `warlords.Lightning`,
+  `warlords.WeatherVolume 0.5`. It plays the rain too, and a thunder after each flash: near ones soon and loud (T547).
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

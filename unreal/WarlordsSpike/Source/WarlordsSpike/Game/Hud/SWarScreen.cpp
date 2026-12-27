@@ -1032,6 +1032,11 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	{
 		Skies->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetSky(Each.Key); }, [this, Each] { return Screen->Weather().Sky() == Each.Key; })];
 	}
+	const TSharedRef<SHorizontalBox> Sounds = SNew(SHorizontalBox);
+	for (const TPair<EWarWeatherSound, const TCHAR*>& Each : {TPair<EWarWeatherSound, const TCHAR*>(EWarWeatherSound::Ours, TEXT("Ours")), {EWarWeatherSound::Wbc2, TEXT("WBC2")}, {EWarWeatherSound::None, TEXT("Off")}})
+	{
+		Sounds->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetWeatherSound(Each.Key); }, [this, Each] { return Screen->Weather().Sound() == Each.Key; })];
+	}
 	const auto Weather = [this]
 	{
 		const UWarWeather& Now = Screen->Weather();
@@ -1059,6 +1064,8 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Weather (F5)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Skies]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 14.f)[Words(Weather, 17.f, FArt::Pale)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Sound of rain and thunder (F4)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Sounds]
 				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])
 		]);
 }

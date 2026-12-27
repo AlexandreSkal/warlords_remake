@@ -114,3 +114,30 @@ bool FWarWeatherLookTest::RunTest(const FString&)
 	TestTrue(TEXT("and the day comes back as it was"), FMath::IsNearlyEqual(Sun->Intensity, 6.f, 0.001f) && Sun->LightColor == Colour && Weather.Look().Wet == 0.f);
 	return true;
 }
+
+WAR_TEST(FWarWeatherSoundTest, "Weather.Sound")
+bool FWarWeatherSoundTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	UWarWeather& Weather = *Test.World->GetSubsystem<UWarWeather>();
+	Test.Run(1.f);
+	TestTrue(TEXT("a fine day is silent"), Weather.Loudness(EWarRain::Light) == 0.f && Weather.Loudness(EWarRain::Storm) == 0.f);
+	Weather.SetSky(EWarSky::Light);
+	Test.Run(4.f);
+	const float Light = Weather.Loudness(EWarRain::Light);
+	TestTrue(TEXT("light rain is heard alone"), Light > 0.f && Weather.Loudness(EWarRain::Storm) == 0.f);
+	Test.Run(20.f);
+	TestEqual(TEXT("and has no thunder"), Weather.Thunders(), 0);
+	Weather.SetSky(EWarSky::Storm);
+	Test.Run(1.f);
+	TestTrue(TEXT("one goes over into the other"), Weather.Loudness(EWarRain::Light) > 0.f && Weather.Loudness(EWarRain::Light) < Light && Weather.Loudness(EWarRain::Storm) > 0.f);
+	TestTrue(TEXT("the flash comes first"), Test.Until([&] { return Weather.Strikes() == 1; }, 10.f) >= 0.f && Weather.Thunders() == 0);
+	const float After = Test.Until([&] { return Weather.Thunders() == 1; }, 10.f);
+	TestTrue(TEXT("then the thunder"), After > 0.2f && After < 4.3f);
+	TestTrue(TEXT("the storm is louder than light rain"), Weather.Loudness(EWarRain::Storm) > Light);
+	Test.Run(60.f);
+	TestTrue(TEXT("each flash has one"), Weather.Strikes() >= 4 && Weather.Strikes() - Weather.Thunders() <= 1);
+	Weather.SetSound(EWarWeatherSound::None);
+	TestTrue(TEXT("silent when the player wants it"), Weather.Loudness(EWarRain::Storm) == 0.f && Weather.Rain() == EWarRain::Storm);
+	return true;
+}

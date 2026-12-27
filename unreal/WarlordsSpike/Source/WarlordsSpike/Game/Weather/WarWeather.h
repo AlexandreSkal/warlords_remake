@@ -5,6 +5,7 @@
 #include "WarWeather.generated.h"
 
 class ADirectionalLight;
+class UAudioComponent;
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
 class UInstancedStaticMeshComponent;
@@ -19,6 +20,9 @@ enum class EWarTime : uint8 { Cycle, Day, Night, Count };
 
 /** Rainy: light rain or a storm by chance, and it changes again and again. */
 enum class EWarSky : uint8 { Fine, Rainy, Light, Storm, Count };
+
+/** Whose rain and thunder are heard (T547): made for Warlords, those of WBC2 to compare, or none. */
+enum class EWarWeatherSound : uint8 { Ours, Wbc2, None, Count };
 
 /** What falls now. */
 enum class EWarRain : uint8 { None, Light, Storm };
@@ -54,6 +58,13 @@ public:
 	static const TCHAR* Name(EWarTime Each);
 	static const TCHAR* Name(EWarSky Each);
 
+	EWarWeatherSound Sound() const { return Heard; }
+	void SetSound(EWarWeatherSound Wanted);
+	/** How loud that rain is now, 0 to 1; it follows what is seen. */
+	float Loudness(EWarRain Kind) const;
+	/** Claps of thunder so far: one after each flash, sooner or later. */
+	int32 Thunders() const { return Thundered; }
+
 	bool IsNight() const;
 	EWarRain Rain() const { return Falls; }
 	/** What a race gains or loses now. */
@@ -84,6 +95,8 @@ private:
 	bool FindLights();
 	void ShowLights();
 	void ShowRain(float DeltaTime);
+	void PlayRain();
+	void Thunder(bool bNear);
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
@@ -92,6 +105,15 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Drops;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DropLook;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> GroundLook;
+	/** Light rain and storm, on and on. */
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Loops[2];
+	/** Thunder on its way here. */
+	struct FClap { double At = 0.0; bool bNear = false; };
+	TArray<FClap> Claps;
+	EWarWeatherSound Heard = EWarWeatherSound::Ours;
+	int32 Thundered = 0, LastClap = 0;
+	float LightLoud = 0.5f, StormLoud = 0.6f, NearLoud = 0.6f, FarLoud = 0.45f, NearShare = 0.4f;
+	FVector2D NearDelay = FVector2D(0.25, 0.9), FarDelay = FVector2D(1.6, 4.0);
 	TWeakObjectPtr<UDirectionalLightComponent> Sun;
 	TWeakObjectPtr<USkyLightComponent> SkyLight;
 	TWeakObjectPtr<UExponentialHeightFogComponent> Fog;

@@ -1225,4 +1225,8 @@ timed by itself.
 - The sun keeps its direction at night: turning it made all shadows crawl. Only its light and colour change.
 - The drops are 16,000 instances placed by their material around the view; the ground is a post process before the
   average over frames. No cost could be measured: 7.4 to 7.6 ms a frame in a storm, 7.7 by day, on L_Match.
+- Sounds of rain and thunder (T547), once in each checkout: `python3 scripts/make_weather_sounds.py`, then
+  `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py`. Without them the weather is silent.
+  To hear a match without a person, record it as `scripts/check_voices.sh` does. Unit voices are near -18 dB;
+  keep the storm near -26 and thunder below the voices' peaks (`sound` in `content/effects/weather.json`).
 - Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.
