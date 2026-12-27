@@ -28,8 +28,8 @@ def take(left, bone, share):
     W[bone] += left * share; return left * (1 - share)
 
 for name in ('throne', 'pole_l', 'pole_r'): W['body'][of(name)] = 1
-# Standard: the cloth swings from the cross bar, the rest is stiff
-cloth = of('standard') & (abs(co[:, 0]) > .10) & (abs(co[:, 0]) < .62) & (co[:, 2] < 5.27); W['banner'] += cloth; W['body'] += of('standard') & ~cloth
+# Standard: the two cloths swing from the cross bar; pole, iron cone and bar ends are stiff (T559: the cone and the ends used to swing too)
+cloth = of('standard') & (abs(co[:, 0]) > .145) & (abs(co[:, 0]) < .55) & (abs(co[:, 1] - .715) < .035) & (co[:, 2] < 5.25); W['banner'] += cloth; W['body'] += of('standard') & ~cloth
 for s in 'lr': W[f'clavicle_{s}'][of(f'pad_{s}')] = 1
 W['head'][of('helmet')] = 1; W['hand_r'][of('hammer')] = 1
 
