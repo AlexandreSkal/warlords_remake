@@ -195,6 +195,8 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		TestTrue(TEXT("a Ballista"), Test.Last(TEXT("train"), TEXT("ballista")) && Test.Asked.Last().Subject == Works);
 		bKeys ? (void)Screen.PressKey(EKeys::R) : Screen.Pick(TEXT("battering-ram"));
 		TestTrue(TEXT("a Battering Ram"), Test.Last(TEXT("train"), TEXT("battering-ram")) && Test.Asked.Last().Subject == Works);
+		bKeys ? (void)Screen.PressKey(EKeys::C) : Screen.Pick(TEXT("catapult"));
+		TestTrue(TEXT("a Catapult"), Test.Last(TEXT("train"), TEXT("catapult")) && Test.Asked.Last().Subject == Works);
 		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Pick(TEXT("weaponsmith-1"));
 		TestTrue(TEXT("a research"), Test.Last(TEXT("research"), TEXT("weaponsmith-1")));
 		Screen.PressKey(EKeys::Escape);

@@ -309,6 +309,13 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 		TestTrue(TEXT("a stone does 60, 45 beside and 33 beyond"), Amounts.Difference({60, 45, 33}).IsEmpty() && Amounts.Contains(60) && Amounts.Contains(45) && Amounts.Contains(33));
 		TestTrue(TEXT("to all enemies around"), Target->Hits < 100000.f && Beside->Hits < 100000.f && Beyond->Hits < 100000.f);
 		TestEqual(TEXT("not to its own"), Own->Hits, 100000.f);
+		Test.Until([&] { return Test.Missiles.InTheAir().IsEmpty(); }, 10.f);
+		if (TestTrue(TEXT("another stone is thrown"), Test.Until([&] { return !Test.Missiles.InTheAir().IsEmpty(); }, 20.f) > 0.f))
+		{
+			const FVector Off = Test.Missiles.InTheAir()[0].From - Catapult->Place();
+			TestTrue(FString::Printf(TEXT("out of its sling: %.0f cm in front, %.0f over the ground"), Off.X, Off.Z + Catapult->Place().Z - UWarCombat::GroundOf(*Catapult)),
+				FMath::IsNearlyEqual(Off.X, 75.0, 2.0) && FMath::IsNearlyEqual(Off.Z + Catapult->Place().Z - UWarCombat::GroundOf(*Catapult), 530.0, 2.0));
+		}
 
 		UWarUnit* Close = Test.Dummy(TEXT("dwarf-infantry"), 2, -900.f, 0.f);
 		Test.Order(*Catapult, EWarOrder::Attack, Close);

@@ -154,6 +154,22 @@
       ]
     },
     {
+      "id": "leaves",
+      "name": "Where the missile leaves a machine; without a row, from the body of the shooter",
+      "columns": [
+        "Shooter",
+        "Metres in front",
+        "Metres over the ground"
+      ],
+      "rows": [
+        [
+          "catapult",
+          0.75,
+          5.3
+        ]
+      ]
+    },
+    {
       "id": "least-range",
       "name": "Nearest target of siege weapons, by their range",
       "columns": [
@@ -190,5 +206,5 @@
       ]
     }
   ],
-  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss."
+  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss."
 }
