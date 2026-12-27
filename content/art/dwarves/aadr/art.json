@@ -728,6 +728,127 @@
         }
       ],
       "title": "Light model"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:19.860Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,992 triangles, every part where the light model has it. The mouth is parted along its painted line, for the fire (T506)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1313059,
+              "sha256": "8b92879cfd1af61467874be09ffcb9f42675e625f7cfdf6a02e1be85a1aa6216"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3769530,
+              "sha256": "2a489bb5079c43711573e763c16c897eb7075f4f15d15ca151b3d17907505911"
+            },
+            {
+              "name": "aadr-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6100044,
+              "sha256": "88a64fc6eec69eafae6d98910d90d5fdeae10bc30469c003d862acf597e7a42b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light with the mouth shut. Both wings share one part of the texture"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Assembled"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:20.005Z",
+          "author": "claude",
+          "note": "Own skeleton of 34 bones, not the humanoid one: six in each wing, neck, jaw, tail in three, four legs. Rows: glide, wings up, wings down, drawing breath, breathing fire, fallen (T506)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5444156,
+              "sha256": "1175d16860c50c1d0a00bbed2ea20a47cb1f6ae2e7bc127942170f4c4448c487"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527961,
+              "sha256": "14ae101205feb7f69ebd4b6fb742eba2fdec8dd7c13ee8898bcd757887f32443"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 625696,
+              "sha256": "3be9f69014a1cfe1cc27315f114b81c79282969614398f4c654cbb0d7ddc7341"
+            },
+            {
+              "name": "aadr.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6124348,
+              "sha256": "7876ef5cdc258d88862cb4a6b7d1f31ba9ed60aa428d647310ebe901fe930f7f"
+            },
+            {
+              "name": "SK_Dragon.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 6141916,
+              "sha256": "5665ed481d6e7b5a2370e42eab6fb8671e34da7e636099f5d295bd36842f055c"
+            },
+            {
+              "name": "aadr.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 5935040,
+              "sha256": "c1cf0a7fe4f54d5abfdf06c8a8262f3a5d82e31c05dbff11297017d2f5b4ff48"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/rig: dragon.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; no wing cuts body or legs in the six poses. The poses only test the bones, they are not the final animation; the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Skeleton"
     }
   },
   "steps": {
