@@ -1,0 +1,14 @@
+Use your image generation tool to EDIT image 1. Make exactly one landscape picture, 16:9, and save it in the current folder as in-game.png (copy the full size original from where the tool stores it). Do not draw it with code. Look at the result; if a part, count or size is wrong, do it once more. If the tool refuses, say so with its exact reason and stop.
+
+Image 1 (option-in-game.png) is the approved picture of our strategy game seen by its high camera. Image 2 (corner.png) is the final machine, seen from the same corner: the standard for its shape, parts, materials and colours. Image 3 (front.png) is the same machine from the strict front.
+
+KEEP from image 1: the camera (38 degrees down), the framing, the grass with trodden mud, wheel tracks and stones, the six Dwarf Infantry with tall blue shields and axes, the skeletons at the lower left edge, every place and every size. Overcast daylight, a little brighter than image 1 so that the machine reads well.
+
+REDRAW only the machine: same place, turned the same way, as SMALL as it is now, exactly the machine of image 2:
+- one long straight arm of orange-brown wood, dark riveted iron plates over its front half, an iron shoe with a raised hook at its rear tip; from it hangs, on a short dark twisted cord, one straw-yellow teardrop leather pouch with a dark seam;
+- TWO dark brown towers, each a post that opens downwards into four planks, with two iron bands; on each a BLUE angular cap with four large grey bolts on its outer side; under each cap a thick iron disc with a wooden end;
+- between the towers, at the front end of the arm, one wooden counterweight with a round belly, an iron frame with grey stones in its sloping front, hung on a thick iron cross pin with wooden ends;
+- low chassis open in the middle, the grass is seen between its beams; front and rear riveted iron plates whose lower edge bends outwards like a plough, a taller iron plate on every corner, one iron ring on the front corner at the right;
+- at each side a dark half-moon iron plate with a rivet edge and a boss in four curved bars; behind the towers a pale roller with an iron disc and an upright iron pin at each end;
+- FOUR very wide drum wheels: smooth grey steel tread, solid face of three orange-brown planks in an iron rim with studs, a pointed iron pin across the hub. No spokes.
+Mud on the wheels and the lower iron, soft contact shadow. The only blue on the machine is #2F5FA8 on the two caps. No crew on the machine, no flag, no building, no interface, no text, no health bars. Realistic and serious, not a toy.
