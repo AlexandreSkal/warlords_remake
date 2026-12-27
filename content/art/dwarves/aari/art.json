@@ -489,6 +489,163 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:40:17.879Z",
+          "author": "claude",
+          "note": "Griffon body with tail in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3409491,
+              "sha256": "f76e6939dda2125c1e7a2781455902fb75051af10aca156c8a27ada136624d01"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29450104,
+              "sha256": "7f7d18cb8c234de40b315f71113b40f19c5cbe0da865eac56cde4bb3adccf83e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender and Python, from the approved drawings (Tripo refuses the download, 403)",
+            "settings": "art/models/dwarves/aari/light/: shape_body.py, shape_wing.py, paint.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "885,900 triangles; matches the four views and the view from above of VA02. Modelled on the drawings, not in Tripo. Ankle bands a little soft at the corners, soles and inner legs stretched"
+          },
+          "sources": [
+            "views/body@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:40:18.081Z",
+          "author": "claude",
+          "note": "Left wing in high detail; the right one is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4046285,
+              "sha256": "e3848712aee274d22e86f6ca73ddd0f8c288be17933c7b3fe0d509bf485d3714"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30680440,
+              "sha256": "bf563aa8d91d926117f977bc3fba71d889a4e43aeaac3cf5fe101f065bd9e774"
+            }
+          ],
+          "tool": {
+            "provider": "Blender and Python, from the approved drawings (Tripo refuses the download, 403)",
+            "settings": "art/models/dwarves/aari/light/: shape_body.py, shape_wing.py, paint.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "934,764 triangles; both faces match the views, six split tip feathers. Not from Tripo"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:40:18.221Z",
+          "author": "claude",
+          "note": "Light Griffon: body with tail and two wings, 5,980 triangles; pieces placed, not joined yet. In light-game-size.png the upper row is the high model, the lower one the light model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6909890,
+              "sha256": "c6d07ed338effad7695a670cc2ed3485fdacda3f82cdd013bd56308a2f5f7af9"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8044059,
+              "sha256": "27ea7f3b5d4efafff16c20a1fc4818be1dd8bfd2d3949d5458a9f5d46fbd260f"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 128005,
+              "sha256": "24184e377249d603f49f72305c126a1d2a5e7fbfa8a7de6f425a906076340403"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 28662384,
+              "sha256": "78d117fa9cfa00e5cb23e5488f63653fac208ec2858cfe7117361a8a7c6b2d2e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14322908,
+              "sha256": "5fc9d3ba2afb47133fc041850ee5a14725dfd684613f4b43e5eed1977ca61474"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14290408,
+              "sha256": "6414ba17f0dfa76557d7fef3f5e1c5e771c5966d4cc9b71470b56926300a0ad8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "settings": "art/models/dwarves/aari/light/: make_light.py, make_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same as the high model at game size; verify.py passes. Slightly angular up close at beak tip, paws and tail"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
