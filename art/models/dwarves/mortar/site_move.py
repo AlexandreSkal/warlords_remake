@@ -1,7 +1,8 @@
 """The movement of going_up.py as shader code for Unreal (T489): export_mortar.py writes it into building.json and
 import_building.py puts it into the material of the building site. Checked by verify_site_move.py.
 
-As ../eyrie/site_move.py: the crane follows a list of places, here ROWS of going_up.py. Sled, lid and hoses go in hops of
+As ../eyrie/site_move.py: the crane follows a list of places, here ROWS of going_up.py. Its mast may grow for a while, as that
+of the College, which uses this file too. Sled, lid and hoses go in hops of
 copies with straight paths, so only wheel, jib and load have a movement of their own."""
 import importlib.util
 from pathlib import Path
@@ -20,6 +21,10 @@ def code():
     vec = lambda v: "float3(" + ", ".join(num(x) for x in v) + ")"  # noqa: E731
     wheel, jib, load = (up.KINDS[k] for k in ("wheel", "jib", "load"))
     n = len(C.t)
+    grown = "0.0"
+    if C.grow:
+        a, da, b, db = C.grow
+        grown = f"{num(C.raised)} * ({tower.ease('P', a, a + da)} - {tower.ease('P', b, b + db)})"
     keys = ", ".join(vec(row) for row in zip(C.t, C.a, C.h))
     return f"""
 #define EASE(x) (saturate(x) * saturate(x) * (3.0 - 2.0 * saturate(x)))
@@ -41,7 +46,7 @@ if (k >= {wheel} && k <= {load}) {{
     B = w + float3(d.x * cos(a) - d.z * sin(a), d.y, d.x * sin(a) + d.z * cos(a));
   }} else {{
     float3 m = {vec(C.BASE)}, d = B - m;
-    B = m + float3(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a), d.z + (k == {load} ? lift - {num(C.LOAD)} : 0.0));
+    B = m + float3(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a), d.z + (k == {load} ? lift - {num(C.LOAD)} : {grown}));
   }}
 }}"""
 
