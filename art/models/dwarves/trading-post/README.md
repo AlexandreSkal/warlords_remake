@@ -78,3 +78,6 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
   a wrong place in its last hop when asked `at` (from `../foundry/going_up.py`); only the slabs end so, and nobody follows them.
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load) as in the Workshop, with the turns of the crane
   in the `.json`.
+
+In Unreal since T497: `site_move.py` is the movement as shader code, `python3 verify_site_move.py <work>/trading-post-going-up.npz`
+checks it, `unreal/scripts/blender/export_trading_post.py` writes the files. See `unreal/NOTES.md`.

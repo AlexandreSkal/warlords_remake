@@ -896,7 +896,17 @@ bool FWarBannersTest::RunTest(const FString&)
 	TestTrue(TEXT("no flags beside it"), Parts(*Mortar) == 1);
 	TestEqual(TEXT("and the work puts it together"), Barrel->Progress, Mortar->Built);
 	TestEqual(TEXT("it leaves its own rubble"), GetNameSafe(Barrel->Rubble), FString(TEXT("SM_MortarRubble")));
-	UWarBuilding* Brewery = Test.Building(TEXT("brewery"), 21000.f, 0.f, 2, false);
+	UWarBuilding* Post = Test.Building(TEXT("trading-post"), 21000.f, 0.f, 2, false);
+	const ARTSBuilding* Ridge = Post ? Cast<ARTSBuilding>(Post->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Trading Post has its model"), Ridge))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the band of its ridge shows its side"), Ridge->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("no flags beside its own banner"), Parts(*Post) == 1);
+	TestEqual(TEXT("and the work raises it"), Ridge->Progress, Post->Built);
+	TestEqual(TEXT("it leaves its own rubble too"), GetNameSafe(Ridge->Rubble), FString(TEXT("SM_TradingPostRubble")));
+	UWarBuilding* Brewery = Test.Building(TEXT("brewery"), 24000.f, 0.f, 2, false);
 	const ARTSBuilding* Hall = Brewery ? Cast<ARTSBuilding>(Brewery->GetOwner()) : nullptr;
 	if (!TestNotNull(TEXT("the Brewery has its model"), Hall))
 	{

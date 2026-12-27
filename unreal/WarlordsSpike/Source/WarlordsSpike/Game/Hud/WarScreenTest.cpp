@@ -101,6 +101,14 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(5000.f, bKeys ? -10000.f : -12000.f, 0.f), false);
 		TestTrue(TEXT("and is asked for like the others"), Test.Last(TEXT("place"), TEXT("workshop")));
 	}
+	for (const bool bKeys : {true, false}) // the Trading Post needs level 2 as well
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::P) : Screen.Pick(TEXT("trading-post"));
+		TestTrue(TEXT("a Trading Post is in hand"), Screen.Placing().Type == TEXT("trading-post"));
+		Screen.Click(nullptr, FVector(-5000.f, bKeys ? -10000.f : -13000.f, 0.f), false);
+		TestTrue(TEXT("and is asked for with its yard"), Test.Last(TEXT("place"), TEXT("trading-post")));
+	}
 	for (UWarBody* Body : Test.Match->Bodies())
 	{
 		if (UWarBuilding* Base = Cast<UWarBuilding>(Body)) { Base->Level = 3; } // the Eyrie needs it
