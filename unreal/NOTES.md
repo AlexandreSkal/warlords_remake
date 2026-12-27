@@ -490,7 +490,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
-  is how high its clips reach, when its wings beat higher than the capsule.
+  is how high its clips reach, when its wings beat higher than the capsule; the export prints it.
+  `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - No building trains the Daemon, the Minotaur (T414), the Peasant (T459) or the Firebat (T546) yet. To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.

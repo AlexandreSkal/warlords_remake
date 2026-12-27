@@ -875,6 +875,67 @@
             "animation/death@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-27T23:22:11.229Z",
+          "author": "claude",
+          "note": "Smaller, 0.65 of VA03: span 1.87 m instead of 2.88 (the Eagle has 2.60). in-game.png beside an Eagle, a Dwarf Infantry and a Dwarf Lord; in-game-before-after.png: VA03 left, this one right; in-match-hud.png: usual distance of the match; in-match.png and in-game.mp4: attacks a red Berserker. No fire yet: that is the VFX track (T560)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3996593,
+              "sha256": "c5bbbdfce71997bcbd056c14b2b957c456734b32a3839ee5f23b0afa1db19f0e"
+            },
+            {
+              "name": "in-game-before-after.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2310492,
+              "sha256": "91358f6418fb3d1386cb62446da18cf6e2217bdd0697a294c254096e27a4d374"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3662007,
+              "sha256": "76f0db54a6535c37da65e5459595b07766c9374ff9f9675ee63233e41e259512"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3920172,
+              "sha256": "6b5aa407482ae28f49e981b3419e4e1744dc17267638c663291385deebcc13bf"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1519643,
+              "sha256": "f249ad856485f34fcce578d01c60cda04424cbab6c23fe74a677b4ce64fa53f7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/firebat.json, size 0.65; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Audit without warnings; selected and sent to attack by clicks in a match. Without the effects it attacks with no fire to be seen; the death was not filmed again"
+          },
+          "sources": [
+            "rig/body@v002",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v002"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Assembled"
