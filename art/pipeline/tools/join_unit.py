@@ -141,7 +141,7 @@ def folded(o, n=1024):
 
 
 def one_texture(o, name, size, small, face, gain=1.5, layout=None):
-    """One UV layout with the same density everywhere, more where face(centre, part), and the texture sets baked into it. layout: makes new UV pieces, as charts()."""
+    """One UV layout with the same density everywhere, more where face(centre, part) is true (`gain` times, or as many times as the number it gives), and the texture sets baked into it. layout: makes new UV pieces, as charts()."""
     me = o.data; me.uv_layers.new(name='UVMap'); me.uv_layers.active_index = 1; me.uv_layers['UVMap'].active_render = True
     def uv_edit(step):
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); step(); bpy.ops.object.mode_set(mode='OBJECT')
@@ -155,9 +155,10 @@ def one_texture(o, name, size, small, face, gain=1.5, layout=None):
                 for k in [x for x in l.edge.link_loops if x != l]:
                     if k.face in todo and (l[lay].uv - k.link_loop_next[lay].uv).length < 1e-5 and (l.link_loop_next[lay].uv - k[lay].uv).length < 1e-5:
                         todo.remove(k.face); st.append(k.face); isl.append(k.face)
-        if face(sum((f.calc_center_median() for f in isl), Vector()) / len(isl), isl[0].verts[0][part]):
+        k = face(sum((f.calc_center_median() for f in isl), Vector()) / len(isl), isl[0].verts[0][part])
+        if k:
             for f in isl:
-                for l in f.loops: l[lay].uv *= gain
+                for l in f.loops: l[lay].uv *= gain if isinstance(k, (bool, np.bool_)) else k
     bm.to_mesh(me); bm.free(); print('UV islands', islands)
     uv_edit(lambda: bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method='FRACTION', margin=.0025, shape_method='CONCAVE'))
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 4
