@@ -77,7 +77,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T537: light rain and storms with lightning, only when the player asks for them in the panel of F10. Lightning hurts nobody. T547: rain is heard, and thunder after each flash; sounds of our own, those of WBC2 to compare, or none, chosen in the same panel (F4)."
+        "note": "T537: light rain and storms with lightning, by chance or as chosen in the panel of F10. Lightning hurts nobody. T547: rain is heard, and thunder after each flash; sounds of our own, those of WBC2 to compare, or none, chosen in the same panel (F4)."
       }
     },
     {
@@ -99,7 +99,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T537: with Rainy chosen, light rain or a storm is drawn every 100 s. Rain does not begin or end by itself."
+        "note": "T555: drawn every 100 s of play: fine weather turns to rain 25% of the time, rain ends 50%; a storm is 40% of the rain. Night follows its clock and not these dice."
       }
     },
     {

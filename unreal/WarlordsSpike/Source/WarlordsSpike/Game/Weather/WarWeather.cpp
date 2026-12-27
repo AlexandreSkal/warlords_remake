@@ -37,7 +37,7 @@
 namespace
 {
 	const FName Rules(TEXT("weather-modifier"));
-	constexpr int32 MostDrops = 16000;
+	constexpr int32 MostDrops = 9000;
 	constexpr float FlashSeconds = 0.55f;
 	TAutoConsoleVariable<float> Volume(TEXT("warlords.WeatherVolume"), 1.f, TEXT("Loudness of rain and thunder, on top of content/effects/weather.json; 0: none"));
 	enum EColumn { ByDay = 1, ByNight, WhenFine, InRain }; // of the table combat-by-race
@@ -100,7 +100,7 @@ FWarSkyLook FWarSkyLook::Mix(const FWarSkyLook& A, const FWarSkyLook& B, float S
 {
 	FWarSkyLook Made;
 	for (float FWarSkyLook::* Each : {&FWarSkyLook::Sun, &FWarSkyLook::Sky, &FWarSkyLook::UnitLight, &FWarSkyLook::Saturation, &FWarSkyLook::Fog,
-		&FWarSkyLook::Wet, &FWarSkyLook::Drops, &FWarSkyLook::Speed, &FWarSkyLook::Lean})
+		&FWarSkyLook::Wet, &FWarSkyLook::Drops, &FWarSkyLook::Opacity, &FWarSkyLook::Rings, &FWarSkyLook::Speed, &FWarSkyLook::Lean})
 	{
 		Made.*Each = FMath::Lerp(A.*Each, B.*Each, Share);
 	}
@@ -131,14 +131,17 @@ void UWarWeather::Initialize(FSubsystemCollectionBase& Collection)
 	DaySeconds = Catalog.Number(Rules, TEXT("day-minutes")) * 60.f;
 	NightSeconds = Catalog.Number(Rules, TEXT("night-minutes")) * 60.f;
 	RollSeconds = FMath::Max(Catalog.Number(Rules, TEXT("rain-change-seconds")), 1.0);
+	BeginChance = Catalog.Number(Rules, TEXT("rain-begin-chance")) / 100.f;
+	EndChance = Catalog.Number(Rules, TEXT("rain-end-chance")) / 100.f;
 	StormChance = Catalog.Number(Rules, TEXT("storm-chance")) / 100.f;
-	Dice.GenerateNewSeed();
+	Dice.Initialize(Match ? Match->Dice.GetInitialSeed() + 537 : 537);
+	RollAt = RollSeconds;
 	ReadLooks();
 	if (Match)
 	{
 		Match->On(EWarPhase::World).AddWeakLambda(this, [this](float)
 		{
-			if (ChosenSky == EWarSky::Rainy && Match->Seconds() >= RollAt)
+			if (ChosenSky == EWarSky::Turns && Match->Seconds() >= RollAt)
 			{
 				Roll();
 			}
@@ -161,7 +164,7 @@ void UWarWeather::OnWorldBeginPlay(UWorld& World)
 		{
 			SetTime(EWarTime(FMath::Clamp(Kept, 0, int32(EWarTime::Count) - 1)));
 		}
-		if (GConfig->GetInt(TEXT("Warlords"), TEXT("Sky"), Kept, GGameUserSettingsIni))
+		if (GConfig->GetInt(TEXT("Warlords"), TEXT("Weather"), Kept, GGameUserSettingsIni))
 		{
 			SetSky(EWarSky(FMath::Clamp(Kept, 0, int32(EWarSky::Count) - 1)));
 		}
@@ -169,6 +172,12 @@ void UWarWeather::OnWorldBeginPlay(UWorld& World)
 		{
 			SetSound(EWarWeatherSound(FMath::Clamp(Kept, 0, int32(EWarWeatherSound::Count) - 1)));
 		}
+	}
+	FString Asked; // the scripts that check and photograph a match keep it fine
+	FParse::Value(FCommandLine::Get(), TEXT("WarSky="), Asked);
+	for (int32 Each = 0; Each < int32(EWarSky::Count); ++Each)
+	{
+		if (Asked == Name(EWarSky(Each))) { SetSky(EWarSky(Each)); }
 	}
 }
 
@@ -180,7 +189,7 @@ const TCHAR* UWarWeather::Name(EWarTime Each)
 
 const TCHAR* UWarWeather::Name(EWarSky Each)
 {
-	static const TCHAR* Names[] = {TEXT("fine"), TEXT("rainy"), TEXT("light"), TEXT("storm")};
+	static const TCHAR* Names[] = {TEXT("turns"), TEXT("fine"), TEXT("light"), TEXT("storm")};
 	return Names[int32(Each)];
 }
 
@@ -194,10 +203,13 @@ void UWarWeather::SetSky(EWarSky Wanted)
 {
 	bPicked = true;
 	ChosenSky = Wanted;
-	Falls = Wanted == EWarSky::Light ? EWarRain::Light : Wanted == EWarSky::Storm ? EWarRain::Storm : EWarRain::None;
-	if (Wanted == EWarSky::Rainy)
+	if (Wanted == EWarSky::Turns) // from the weather there is
 	{
-		Roll();
+		RollAt = (Match ? Match->Seconds() : 0.0) + RollSeconds;
+	}
+	else
+	{
+		Falls = Wanted == EWarSky::Light ? EWarRain::Light : Wanted == EWarSky::Storm ? EWarRain::Storm : EWarRain::None;
 	}
 	StrikeAt = GetWorld()->GetTimeSeconds() + FirstBolt;
 }
@@ -206,9 +218,11 @@ void UWarWeather::Roll()
 {
 	RollAt = (Match ? Match->Seconds() : 0.0) + RollSeconds;
 	const EWarRain Was = Falls;
-	Falls = Dice.FRand() < StormChance ? EWarRain::Storm : EWarRain::Light;
+	const bool bRains = Was == EWarRain::None ? Dice.FRand() < BeginChance : Dice.FRand() >= EndChance;
+	Falls = !bRains ? EWarRain::None : Dice.FRand() < StormChance ? EWarRain::Storm : EWarRain::Light;
 	if (Falls != Was)
 	{
+		UE_LOG(LogWar, Display, TEXT("Weather at %.0f s: %s"), Match ? Match->Seconds() : 0.0, bRains ? Name(Falls == EWarRain::Storm ? EWarSky::Storm : EWarSky::Light) : Name(EWarSky::Fine));
 		StrikeAt = GetWorld()->GetTimeSeconds() + FirstBolt;
 	}
 }
@@ -266,6 +280,8 @@ void UWarWeather::ReadLooks()
 		Number(TEXT("fog"), Made.Fog);
 		Number(TEXT("strength"), Made.Wet);
 		Number(TEXT("drops"), Made.Drops);
+		Number(TEXT("opacity"), Made.Opacity);
+		Number(TEXT("rings"), Made.Rings);
 		Number(TEXT("speed"), Made.Speed);
 		Number(TEXT("lean"), Made.Lean);
 		Made.SunColour = Colour(From, TEXT("sunColour"));
@@ -446,6 +462,7 @@ void UWarWeather::Tick(float DeltaTime)
 	FWarSkyLook None = Clear;
 	None.Speed = Kind.Speed;
 	None.Lean = Kind.Lean;
+	None.Opacity = Kind.Opacity;
 	FWarSkyLook Night = FWarSkyLook::Mix(Clear, NightLook, FMath::SmoothStep(0.f, 1.f, Dark));
 	Night.SunColour *= FMath::Lerp(FLinearColor::White, Dusk, FMath::Sin(Dark * UE_PI) * (1.f - 0.6f * FMath::Min(Rain, 1.f)));
 	Shown = FWarSkyLook::Mix(None, Kind, FMath::SmoothStep(0.f, 1.f, FMath::Min(Rain, 1.f))).Over(Night);
@@ -613,7 +630,9 @@ void UWarWeather::ShowRain(float DeltaTime)
 	DropLook->SetScalarParameterValue(TEXT("Wide"), Wide);
 	DropLook->SetScalarParameterValue(TEXT("Share"), Shown.Drops / MostDrops);
 	DropLook->SetScalarParameterValue(TEXT("Bright"), Bright);
+	DropLook->SetScalarParameterValue(TEXT("Strength"), Shown.Opacity);
 	GroundLook->SetScalarParameterValue(TEXT("Wet"), Shown.Wet);
+	GroundLook->SetScalarParameterValue(TEXT("Rings"), Shown.Rings);
 	GroundLook->SetScalarParameterValue(TEXT("Wide"), Wide);
 	GroundLook->SetScalarParameterValue(TEXT("Bright"), Bright);
 }

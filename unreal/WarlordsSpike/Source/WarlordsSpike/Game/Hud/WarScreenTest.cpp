@@ -1081,9 +1081,9 @@ bool FWarScreenTryTest::RunTest(const FString&)
 		const auto Time = [&](EWarTime Next) { Do(EKeys::F6, [&] { Screen.SetTime(Next); }); return Screen.Weather().Time() == Next; };
 		TestTrue(TEXT("always day, always night, by turns again"), Time(EWarTime::Day) && Time(EWarTime::Night) && Screen.Weather().IsNight() && Time(EWarTime::Cycle));
 		const auto Sky = [&](EWarSky Next) { Do(EKeys::F5, [&] { Screen.SetSky(Next); }); return Screen.Weather().Sky() == Next; };
-		TestTrue(TEXT("rain by chance"), Sky(EWarSky::Rainy) && Screen.Weather().Rain() != EWarRain::None);
-		TestTrue(TEXT("light rain, a storm, fine again"), Sky(EWarSky::Light) && Screen.Weather().Rain() == EWarRain::Light && Sky(EWarSky::Storm)
-			&& Screen.Weather().Rain() == EWarRain::Storm && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
+		TestTrue(TEXT("light rain, a storm"), Sky(EWarSky::Light) && Screen.Weather().Rain() == EWarRain::Light && Sky(EWarSky::Storm)
+			&& Screen.Weather().Rain() == EWarRain::Storm);
+		TestTrue(TEXT("by itself, always fine"), Sky(EWarSky::Turns) && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
 		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
 		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
 		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
