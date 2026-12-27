@@ -1,6 +1,7 @@
 """The three materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the line behind an arrow (T290). Their looks are the
+the line behind an arrow (T290). The breath and burning bodies play the
+fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
 import importlib
@@ -52,10 +53,14 @@ def begin(name, blend):
     return m, matgraph.Graph(m)
 
 
-def flames():
-    """The pictures of burning gas, from scripts/blender/make_flames.py (T525)."""
-    path = os.path.realpath(os.path.join(HERE, "../../../content/effects/flames.png"))
-    return matgraph.import_textures({"T_FxFlames": (path, "mask")}, FOLDER[:-1])["T_FxFlames"]
+def fire(g, name, file):
+    """A film of burning gas, from scripts/blender/make_fire.py (T536)."""
+    path = os.path.realpath(os.path.join(HERE, "../../../content/effects", file))
+    film = matgraph.import_textures({name: (path, "mask")}, FOLDER[:-1])[name]
+    film.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)  # soft light would show bands
+    film.set_editor_property("never_stream", True)  # the engine cannot tell how large a puff is, and would load a small one
+    unreal.EditorAssetLibrary.save_loaded_asset(film)
+    return (g.node(unreal.MaterialExpressionTextureObject, texture=film, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR), "")
 
 
 def puff():
@@ -79,7 +84,8 @@ def puff():
         "Look": (to_pixel(g, place, "Look"), ""),
         "Strength": (to_pixel(g, numbers(g, 13, 1)), ""),
         "Room": (room, ""),
-        "Sheet": (g.node(unreal.MaterialExpressionTextureObject, texture=flames(), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS), ""),
+        "Jets": fire(g, "T_FxFireJet", "fire-jet.png"),
+        "Licks": fire(g, "T_FxFireLick", "fire-lick.png"),
         "Glow": (g.scalar("Glow", 0.42), ""),
         "Blood": (g.vector("Blood", (0.06, 0.003, 0.003)), ""),
         "Smoke": (g.vector("Smoke", (0.018, 0.017, 0.016)), ""),

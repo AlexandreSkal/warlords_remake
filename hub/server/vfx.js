@@ -2,7 +2,7 @@
 // the voice is. `vfx/concept` is how the effect looks and `vfx/attack` is the effect
 // in Unreal, up close. `units` of an effect in content/effects/library.json says who
 // uses it; an effect without that list (blood, death) belongs to no unit.
-import { howToWork, shownInGame, usable } from './art-flow.js';
+import { howToWork, ownerNote, shownInGame, usable, workRules } from './art-flow.js';
 
 export const conceptSlot = 'vfx/concept';
 export const attackSlot = 'vfx/attack';
@@ -52,7 +52,10 @@ export function vfxOf(art, effects = {}) {
 
 const conceptGoal = '`vfx/concept`: how the effect looks, before anything is made in Unreal. `sheet.png` shows its moments in order from left to right (how it is born at the unit, how it travels, how it hits, what it leaves behind), at one scale and beside the unit. `in-game.png` shows it at its strongest in the game camera, in a battle. Use the approved pictures of the unit and link them with `--from`. It must read at once from the game camera, never look wider than what it really hits, and be possible with what `UWarEffects` draws (puffs, marks on the ground, trails, light) or with a small addition to it.';
 
+const methodRule = 'Follow the method of `art/pipeline/vfx.md`: see what is wrong in frames of a film, choose the technique, tune it by filming it in the game camera, and show the owner a film.';
+
 const unrealRules = [
+  methodRule,
   'How effects work here: read "Effects" in `unreal/NOTES.md` and `Game/Effects/WarEffects.h`. Effects only listen to the match. What a unit shoots comes from `content/mechanics/missile-flight.json`, and its kind also sets rules: speed, arc and who is hurt. Change no damage, speed, range or area to get a look. When the look must differ from the kind, let the effect be chosen by unit in `content/effects/settings.json`. Other units keep the effect they have.',
   'Test first, as AGENTS.md says, and leave the frame time of a battle as it was. The effect leaves from the right place of the unit (mouth, bow, barrel) on the right frame of its attack.',
   'Content and code of Unreal go into the primary checkout too: build and test there with `unreal/scripts/build_and_test.sh Warlords.Game`; first check that no Unreal is open there, and never close the owner\'s. If one is open, say in the summary what is left to do.',
@@ -81,8 +84,28 @@ export function buildVfxPrompt(art, { stage, effect, slot, version, note, again,
     ...(unreal ? [...unrealRules, resultRules + record] : []),
     used.length && !slot ? 'Now it uses ' + used.map(entry => '"' + entry.name + '" (`' + entry.id + '`)').join(', ') + '.' : '',
     again ? 'The owner did not accept the effect that is there. Look at it first and do not repeat the same idea.' : '',
-    note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
+    ownerNote(note),
     '',
     ...howToWork(art, { extra: 'The effects are a track beside the art flow: mark no art step.' + (unreal ? '' : ' Another run may be working on this unit now: touch only `' + conceptSlot + '` and do not commit the files of that run.') }),
+  ].filter((line, index, all) => line || all[index - 1]).join('\n');
+}
+
+// The prompt of a chat about one effect of the library, whoever uses it (T536).
+export function buildEffectPrompt({ id, name, state, units }, note) {
+  const made = state === 'made';
+  return [
+    'Effect ' + name + ': ' + (made ? 'make it again' : 'make it'),
+    '',
+    'The owner pressed a button on the Effects page of the Warlords Hub. This is an owner request.',
+    '',
+    'Goal: ' + (made ? 'make a better look for the effect' : 'make the effect') + ' "' + name + '" (`' + id + '` in `content/effects/library.json`) in Unreal, following the owner\'s note.'
+      + (units?.length ? ' It is used by ' + units.map(unit => '`' + unit + '`').join(', ') + ': all of them get the new look.' : ''),
+    ...unrealRules,
+    'Then show it: the film of its entry in `effects/` of the media folder and its still in `content/effects/stills/`, both made again from the game (keep the film that was there beside it as `<name>-before.mp4` until the owner accepts), and the text of the entry true.'
+      + (units?.length ? ' Each unit that uses it gets one new version of `vfx/attack` (`effect.mp4`, `effect.png`) too.' : ''),
+    'This chat goes on until the owner accepts the look: each answer is one more round of the same task. Do not ask before the first film.',
+    ownerNote(note),
+    '',
+    ...workRules('Follow AGENTS.md and agents/profiles/claude-manual.md (section "Runs from the Hub").', 'Stop when the film is in the Hub for review.'),
   ].filter((line, index, all) => line || all[index - 1]).join('\n');
 }

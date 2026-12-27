@@ -25,6 +25,30 @@ test('the Effects page shows our film beside what the other games do', async ({ 
   await expect(page.getByRole('link', { name: 'Interview' })).toHaveAttribute('href', 'https://example.com/aoe4');
 });
 
+test('the owner has an effect made again and answers Claude there (T536)', async ({ page, request, hub }) => {
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/game/effects');
+  await page.request.post('/api/devices/pair', { data: { code } });
+  await page.reload();
+  const blood = page.getByRole('region', { name: 'Blood', exact: true });
+  await blood.getByText('Redo this effect', { exact: true }).first().click();
+  await blood.getByLabel('What should change?').fill('Darker and thicker');
+  await blood.getByRole('button', { name: 'Start the chat' }).click();
+  await expect(blood.locator('.status-badge')).toBeVisible();
+  await expect(blood.getByRole('button', { name: 'Start the chat' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Fireball' }).getByText('Redo this effect')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Arrow trail' }).getByText('Make this effect')).toBeVisible();
+  const calls = async verb => (await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(args => args[1] === verb).map(args => args.join(' '));
+  expect((await calls('launch')).at(-1)).toContain('Darker and thicker');
+
+  await blood.locator('.run-details summary').click();
+  await blood.getByLabel('Answer Claude').fill('A little less');
+  await blood.getByRole('button', { name: 'Send' }).click();
+  await expect.poll(async () => (await calls('send').catch(() => [])).at(-1) ?? '').toContain('A little less');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('a decision takes a comment that leads back to the page', async ({ page }) => {
   await page.goto('/game/effects');
   const question = page.getByRole('region', { name: 'How much blood?' });

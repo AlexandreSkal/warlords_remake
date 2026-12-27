@@ -289,6 +289,8 @@ to decide, our films and what the reference games do. All of it is
 `../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
 `effects/` of the media folder and `blood.jpg` in `../content/effects/stills/`, both served
 at `/effects-media/`. A question with `decided` moves from "To decide" to "Decided".
+"Redo this effect" (or "Make this effect" for an idea) opens a Claude chat about that effect, one at a time, with the
+owner's note and the method of `../art/pipeline/vfx.md` (T536); `redoEffect` of `POST /api/runs`.
 Comments point at `effects.<id>` or `questions.<id>` of that file. `units` of an effect lists the art
 (`dwarves/aadr`) that uses it and lets other units take it (T531); without the list it belongs to no unit.
 
@@ -299,6 +301,11 @@ ten art steps every unit follows and what each unit in Unreal misses (`content/a
 `unreal-units.json`); Home and the art pages repeat the warning.
 "Check animations" on it compares the clips that move each unit with the speed the match
 gives its present balance speed: `content/mechanics/move-speed.json` (T189, T324; `movement` in the standard).
+
+The UI page (`/game/ui`) lists the screens of the game (T538): art of kind `screen` in `content/art/ui/`, with the four
+steps of `content/art/screen-standard.json` and one picture for each state in a version. Their page is the one of units,
+plus "All options": every option side by side, "Start again from" another and "Draw another option" at any time. The
+lists of units leave them out; the Flow page has them. The orders are `screenGoals` in `server/art-flow.js`.
 
 Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) follows
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can

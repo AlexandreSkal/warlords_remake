@@ -291,18 +291,26 @@ function styleNotes(style) {
 }
 
 // What every run is told, whatever it makes. `extra` is one more line for some.
+export const ownerNote = note => note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '';
+
+// The rules of every chat the Hub starts: `first` lines, then these.
+export const workRules = (first, stop, end = '') => [
+  'How to work:',
+  ...[first].flat().map(line => '- ' + line),
+  '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
+  '- Never approve for the owner. ' + stop,
+  '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
+  '- Finish with a short summary in Portuguese: what to look at and what to decide.' + end,
+];
+
 export function howToWork(art, { level = 1, extra = '' } = {}) {
   const where = art.race + '/' + art.unit;
-  return [
-    'How to work:',
-    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : isScreen(art) ? ', "Screens"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
-    ...(extra ? ['- ' + extra] : []),
-    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those.' + (extra ? '' : ' By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.'),
-    '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
-    '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
-    '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
-    '- Finish with a short summary in Portuguese: what to look at and what to decide. Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).',
-  ];
+  return workRules([
+    'Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : isScreen(art) ? ', "Screens"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
+    ...(extra ? [extra] : []),
+    'The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those.' + (extra ? '' : ' By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.'),
+  ], 'Stop when this stage is in the Hub for review; the owner starts the next one there.',
+  ' Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).');
 }
 
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
@@ -326,7 +334,7 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo, mor
     slot?.startsWith('picture/') ? 'This is the picture on the cards of the game, always our 3D model, whole and transparent, close to the pose and side of the WBC2 picture. Read "The picture on the cards" in art/pipeline/README.md and make it with `node hub/server/picture-cli.js ' + art.race + ' ' + art.unit + '` and its options; if the note asks for more than a pose, a side or a height, change `art/pipeline/tools/unit_picture.py` without changing the pictures of the others.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' && !isScreen(art) ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
-    note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
+    ownerNote(note),
     '',
     ...howToWork(art, { level }),
   ].filter((line, index, all) => line || all[index - 1]).join('\n');

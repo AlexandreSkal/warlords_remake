@@ -5,13 +5,14 @@
 #include "WarEffects.generated.h"
 
 class UInstancedStaticMeshComponent;
+class UPointLightComponent;
 class UWarBody;
 class UWarMatch;
 class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Flame };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
@@ -19,7 +20,8 @@ enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
 /** The colour of what a body bleeds; the materials know it by its number. */
 enum class EWarBlood : uint8 { Red, Black, Green };
 
-/** One puff as it is born. The graphics card does the rest until it is gone. */
+/** One puff as it is born. A Jet is a whole breath: Speed is its way in cm and Falls how far its mouth goes up.
+ * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed. The graphics card does the rest until it is gone. */
 struct FWarPuff
 {
 	EWarPuff Kind = EWarPuff::Smoke;
@@ -83,9 +85,11 @@ public:
 private:
 	struct FLine { FVector From, To; double Born = 0.0, Ends = 0.0; float Seconds = 0.f, Top = 0.f, Width = 0.f, Tail = 0.f; };
 	struct FLying { EWarStain Kind; double Ends = 0.0; };
-	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Owed = 0.f, Rolls = 0.f, Marked = 0.f; };
+	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Owed = 0.f, Rolls = 0.f, Smokes = 0.f, Marked = 0.f; int32 Jets = 0; };
 	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
-	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; };
+	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
+	/** A lamp that shines on what stands around a breath. */
+	void Shine(const FVector& At, float Strength);
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
@@ -107,6 +111,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Puffs;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Marks;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Lines;
+	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lamps;
+	int32 LampsLit = 0;
 	TArray<FLying> Lying;
 	TArray<FLine> Drawn;         // one for each instance of Lines
 	TMap<uint32, int32> Flying;  // the shots in the air, by the line of each
@@ -117,6 +123,6 @@ private:
 	TArray<FCrumbling> Crumbles;
 	TSet<FName> DryTags, DryRaces, DryUnits;
 	int32 NextPuff = 0, NextStain = 0, NextLine = 0, MostStains = 0, MostFallen = 0;
-	float BreathSeconds = 0.f, BreathWidth = 0.f, MouthRises = 0.f;
+	float BreathSeconds = 0.f, BreathWidth = 0.f, MouthRises = 0.f, BreathLight = 0.f;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;
 };
