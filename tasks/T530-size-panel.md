@@ -1,20 +1,20 @@
 ---
 id: T530
 title: A panel in the match to try the size of the bases and the camera angle
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T530-size-panel
 depends_on: [T420]
 area: [gameplay]
-scope: [unreal/WarlordsSpike/Source/**, tasks/T530-size-panel.md, PROGRESS.md]
+scope: [unreal/**, content/mechanics/building-scale.json, content/mechanics-map/**, art/pipeline/README.md, tasks/T530-size-panel.md, PROGRESS.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Press F10 in a match, find the size of the bases that fits and say the percentage
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -42,7 +42,7 @@ the right proportion.
 
 - `War::BuildPercent` multiplies `cell-cm`; `UWarBuildings::Resize` changes what stands: models, walls, nav mesh, mines,
   what the fog remembers. Units a wall closes in on step out of it. `FWarBuildingPlan` works its cells out again.
-- The panel is `SWarScreen::TryPanel`; choices are kept in GameUserSettings (`BuildPercent`, `Camera`), never by unattended runs.
+- The panel is `SWarScreen::TryPanel`; choices are kept in GameUserSettings (`BuildCell` in cm, `Camera`), never by unattended runs.
 - Red first, with `Resize` switched off: `Buildings.Resize`, `Buildings.Way` and `Hud.Screen.Try` failed. After: 163 tests of
   `Warlords.Game` and 13 of `Warlords.RTS*` pass.
 - True clicks and keys through `check_hud.sh`, and two runs one after the other to see that the choices are kept (the camera
@@ -50,6 +50,10 @@ the right proportion.
 - Known: each building shrinks around its own middle, so a base that stands gets wider gaps; one built at the new size is
   close as before. Made larger again, buildings placed at a smaller size may overlap. How far apart the computer builds is
   in metres and does not follow. Not for matches over a network.
+
+- The owner chose 80% (2026-12-27): `cell-cm` 125 -> 100, which is 100% from now on. The kept choice is in cm, so the 80%
+  the owner had saved does not count twice; the panel goes to 130% so that the old size can still be seen. `Economy.Convert`
+  and `Economy.Way` had lengths written for the old mines; they are worked out from the cell now.
 
 ## Review
 
