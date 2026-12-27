@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Approve picture/card v001 (VA01) of the Harpy in the Hub, or say what to change; the approval puts it in the game.
+owner_action: Approve picture/card v001 of the Harpy in the Hub, or say what to change; the approval puts it in the game.
 ---
 
 ## Goal
