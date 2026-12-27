@@ -2,6 +2,7 @@
 import { api } from '../api.js';
 import { el, link, list, main } from '../dom.js';
 import { commentButton } from '../components/comments.js';
+import { artUrl } from '../art-data.js';
 import { heading } from '../components/page.js';
 
 const path = 'effects/library.json';
@@ -19,11 +20,12 @@ const clip = ({ file, label }) => el('figure', {},
     muted: '', playsinline: '', preload: 'metadata', 'aria-label': label }),
   el('figcaption', { class: 'muted' }, label));
 
-function effect([id, { name, state, tells, ours, clips, games: theirs }], games) {
+function effect([id, { name, state, tells, ours, clips, units, games: theirs }], games) {
   return region(id, name, 'effects.' + id,
     el('p', {}, el('span', { class: 'badge ' + (state === 'made' ? 'badge-decided' : 'badge-open') }, states[state] ?? state), ' ', tells),
     clips.length ? el('div', { class: 'effect-clips' }, clips.map(clip)) : null,
     ours.length ? list(ours) : null,
+    units?.length ? el('p', {}, el('strong', {}, 'Used by: '), units.flatMap((unit, index) => [index ? ', ' : '', link(unit.split('/')[1].replaceAll('-', ' '), artUrl(...unit.split('/')) + '#vfx')])) : null,
     el('dl', { class: 'effect-games' }, Object.entries(theirs).flatMap(([game, text]) =>
       [el('dt', {}, games[game]?.name ?? game), el('dd', {}, text)])));
 }

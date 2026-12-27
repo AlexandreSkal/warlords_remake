@@ -1,14 +1,19 @@
 // The next decision about a unit, with everything needed to take it on a phone:
 // the pictures, one button to go on and one to ask for something else (T176).
 import { button, el, empty } from '../dom.js';
-import { idName, versionMedia } from '../art-data.js';
-import { finishButton, isOpen, loadFlow, loadRuns, redoForm, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { api } from '../api.js';
+import { approve, idName, versionMedia } from '../art-data.js';
+import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 
-// The voice stands apart at the end: it can be made at any time (T267).
-export function stageTrack(stages, voice) {
-  return el('ol', { class: 'flow-track', 'aria-label': 'Stages' }, [...stages.map(stage =>
-    el('li', { class: 'flow-' + stage.state, ...(stage.state === 'now' ? { 'aria-current': 'step' } : {}) }, stage.name)),
-  ...(voice ? [el('li', { class: 'flow-side flow-' + ({ review: 'now', retake: 'now' }[voice.state] ?? voice.state) }, 'Voice')] : [])]);
+// The stages in their order and, in a row below, what goes beside them at any
+// time: the voice (T267) and the effects (T531).
+export function stageTrack(stages, voice, vfx) {
+  const item = ({ name, state }) => el('li', { class: 'flow-' + state, ...(state === 'now' ? { 'aria-current': 'step' } : {}) }, name);
+  const beside = [...(voice ? [{ name: 'Voice', state: { review: 'now', retake: 'now' }[voice.state] ?? voice.state }] : []),
+    ...(vfx?.stages.map(stage => ({ ...stage, name: 'VFX ' + stage.name })) ?? [])];
+  return [el('ol', { class: 'flow-track', 'aria-label': 'Stages' }, stages.map(item)),
+    beside.length ? el('div', { class: 'flow-beside' }, el('span', { class: 'muted' }, 'At any time'),
+      el('ol', { class: 'flow-track', 'aria-label': 'At any time' }, beside.map(item))) : null];
 }
 
 // Which levels the run takes: this one alone or with those above it that stand at
@@ -83,10 +88,74 @@ const voicePart = (art, voice, done, listen) => el('div', { class: 'flow-voice',
   el('p', {}, el('strong', {}, 'Voice. '), voiceTexts[voice.state](voice)),
   voice.state === 'todo' ? voiceButton(art, done) : button('Listen to the voice', listen, { class: 'quiet' }));
 
+// A new effect, or one that exists, with a look at it before choosing (T531).
+function vfxForms(art, vfx, effects, busy, done) {
+  const base = { race: art.race, unit: art.unit };
+  const note = el('textarea', { id: 'vfx-note', rows: '3', maxlength: '4000', placeholder: 'How it should look: shape, colour, strength' });
+  const create = el('div', { class: 'vfx-form' }, el('h3', {}, 'Create a new effect'),
+    el('label', { for: 'vfx-note' }, 'What do you want? (optional)'), note,
+    runButton('Create a new effect', () => ({ ...base, vfx: 'concept', note: note.value }), done));
+  if (!effects.length) return el('div', { class: 'vfx-forms' }, create);
+  const select = el('select', { id: 'vfx-effect' }, effects.map(({ id, name }) => el('option', { value: id }, name)));
+  const look = el('div', { class: 'effect-clips' });
+  const show = () => {
+    const { tells, clips } = effects.find(effect => effect.id === select.value);
+    const video = clips.length ? el('video', { src: '/effects-media/' + clips[0].file + '.mp4', poster: '/effects-media/' + clips[0].file + '.jpg',
+      controls: '', loop: '', muted: '', playsinline: '', preload: 'none', 'aria-label': clips[0].label }) : null;
+    look.replaceChildren(el('figure', {}, video ?? '', el('figcaption', { class: 'muted' }, tells)));
+  };
+  select.value = vfx.used[0] && effects.some(({ id }) => id === vfx.used[0].id) ? vfx.used[0].id : effects[0].id;
+  select.addEventListener('change', show);
+  show();
+  const wish = el('input', { id: 'vfx-wish', maxlength: '400', autocomplete: 'off' });
+  const stop = !vfx.inGame ? 'It can be linked once ' + art.name + ' is in Unreal.' : busy ? 'Claude is working on the unit. The effect goes into Unreal after that.' : null;
+  return el('div', { class: 'vfx-forms' }, create, el('div', { class: 'vfx-form' }, el('h3', {}, 'Use one that exists'),
+    el('div', { class: 'edit-field' }, el('label', { for: 'vfx-effect' }, 'Effect'), select), look,
+    stop ? el('p', {}, stop) : [el('div', { class: 'edit-field' }, el('label', { for: 'vfx-wish' }, 'What should change on this unit? (optional)'), wish),
+      runButton('Use this effect', () => ({ ...base, vfx: 'unreal', effect: select.value, note: wish.value }), done),
+      el('small', { class: 'muted' }, 'Claude links it to the unit and makes its pictures and film in the game again.')]));
+}
+
+function vfxPart(art, vfx, { run, paired, effects, busy, done, reload }) {
+  const { action, used } = vfx;
+  const open = run && isOpen(run);
+  const media = (key, id, label) => versionMedia(art, key, art.slots[key].versions.find(version => version.id === id), label);
+  const orders = { race: art.race, unit: art.unit, vfx: 'unreal', version: action.version };
+  const parts = [el('p', {}, el('strong', {}, 'VFX. '), used.length ? 'In the game now: ' + used.map(({ name }) => name).join(', ') + '.' : 'The special effects of the attack.')];
+  if (run) parts.push(el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)), runDetails(run, paired));
+  if (!open) {
+    if (action.type === 'approve') {
+      parts.push(el('p', {}, 'Is this the effect you want?'), media(action.key, action.version, 'Effect concept'),
+        action.wait || busy ? pressOnce('Approve the concept', () => approve(art, action.key, action.version), reload) : runButton(action.label, orders, done));
+    } else if (action.type === 'launch') {
+      parts.push(el('p', {}, 'The concept is approved.'), action.wait || busy ? null : runButton(action.label, orders, done));
+    } else if (action.type === 'finish') {
+      parts.push(el('p', {}, 'The effect is in Unreal.' + (action.assembled ? ' Approving it also approves the new film of the unit.' : '')),
+        media(action.key, action.version, 'Effect in Unreal'),
+        action.assembled ? media('model/assembled', action.assembled, art.name + ' with the effect') : null,
+        busy ? null : finishVfxButton(art, action, reload));
+    }
+    if (['approve', 'launch', 'finish'].includes(action.type) && (action.wait || busy)) {
+      parts.push(el('p', {}, action.wait ? action.wait + ' The effect goes in after that.' : 'Claude is working on the unit. The effect goes on after that.'));
+    }
+    const forms = vfxForms(art, vfx, effects, busy, done);
+    parts.push(action.type === 'start' ? forms
+      : el('details', { class: 'run-redo' }, el('summary', {}, action.type === 'end' ? 'Create a new effect or use another' : 'Not good? Create a new effect or use another'), forms));
+  }
+  return el('div', { class: 'flow-voice', role: 'group', 'aria-label': 'VFX', id: 'vfx', tabindex: '-1' }, parts.filter(Boolean));
+}
+
 // The versions a decision shows. This page may have been opened before they came.
-const shownIn = ({ action }) => [...(action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
-  ...(action.along ?? []).filter(entry => entry.type === 'approve')];
+const shownIn = ({ action, vfx }) => [...(action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
+  ...(action.along ?? []).filter(entry => entry.type === 'approve'),
+  ...(vfx?.action.version ? [vfx.action] : []), ...(vfx?.action.assembled ? [{ key: 'model/assembled', version: vfx.action.assembled }] : [])];
 const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));
+
+export function showVfx(root) {
+  const target = root.querySelector('#vfx');
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: 'start' });
+}
 
 // `reload` brings the page up to date when a run ends or a new version came.
 // `level` is the level of the building on the page.
@@ -94,33 +163,48 @@ export function flowPanel(art, reload, listen, level = 1) {
   const body = el('div');
   const node = el('section', { class: 'panel flow-panel', 'aria-label': 'Flow' }, el('h2', {}, 'Flow'), body);
   let shown = '';
-  let wasOpen = false;
+  let first = true;
+  let wereOpen = [];
+  let effects = null; // those a unit can take
   async function draw() {
     const [all, runs] = await Promise.all([loadFlow(art), loadRuns().catch(() => null)]);
-    // The levels are what this level shows; the voice is of the whole unit.
-    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice };
+    // The levels are what this level shows; the voice and the effects are of the whole unit.
+    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, vfx: all.vfx };
     if (!flow) {
       node.hidden = true;
       return;
     }
-    const run = runs?.runs.find(entry => entry.race === art.race && entry.unit === art.unit);
-    const open = Boolean(run && isOpen(run));
-    if ((wasOpen && !open) || (!open && !hasAll(art, flow))) {
-      wasOpen = false;
+    const mine = runs?.runs.filter(entry => entry.race === art.race && entry.unit === art.unit) ?? [];
+    const run = mine.find(entry => entry.track !== 'vfx');
+    const vfxRun = mine.find(entry => entry.track === 'vfx');
+    // The Unreal part of the effects writes the film of the unit, so the stages wait for it.
+    const alone = Boolean(vfxRun?.alone && isOpen(vfxRun));
+    const open = Boolean(run && isOpen(run)) || alone;
+    const nowOpen = [run, vfxRun].filter(entry => entry && isOpen(entry)).map(entry => entry.id);
+    if (wereOpen.some(id => !nowOpen.includes(id)) || (!nowOpen.length && !hasAll(art, flow))) {
+      wereOpen = [];
       await reload();
       return;
     }
-    wasOpen = open;
+    wereOpen = nowOpen;
+    // Its files came while another run is open: the page shows them when that one ends.
+    const vfx = flow.vfx && (hasAll(art, { action: {}, vfx: flow.vfx }) ? flow.vfx : null);
+    effects ??= Object.entries((await api('/api/effects').catch(() => null))?.effects ?? {})
+      .filter(([, effect]) => effect.state === 'made' && effect.units).map(([id, effect]) => ({ id, ...effect }));
     // Drawn again only when something changed, so a note being typed stays.
-    const now = JSON.stringify([flow, run?.id, run?.state, run?.message, runs?.paired]);
+    const now = JSON.stringify([flow, [run, vfxRun].map(entry => [entry?.id, entry?.state, entry?.message]), runs?.paired]);
     if (now === shown) return;
     shown = now;
-    body.replaceChildren(stageTrack(flow.stages, flow.voice), ...[
+    body.replaceChildren(...[
+      ...stageTrack(flow.stages, flow.voice, flow.vfx),
       run ? el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)) : null,
       run ? runDetails(run, runs.paired) : null,
-      ...(open ? [] : decision(art, flow, draw, reload)),
+      ...(open ? (alone ? [el('p', {}, 'The stages wait while Claude puts the effect in Unreal.')] : []) : decision(art, flow, draw, reload)),
       flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
+      vfx ? vfxPart(art, vfx, { run: vfxRun, paired: runs?.paired, effects, busy: Boolean(run && isOpen(run)), done: draw, reload }) : null,
     ].filter(Boolean));
+    if (first && location.hash === '#vfx') showVfx(node);
+    first = false;
   }
   void draw();
   const stop = whileVisible(() => (node.isConnected ? draw() : stop()));
