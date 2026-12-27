@@ -1,6 +1,7 @@
 #include "Game/Hud/WarScreen.h"
 
 #include "Game/Effects/WarEffects.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
@@ -121,6 +122,10 @@ void AWarScreen::BeginPlay()
 				NowSpeed = AllSpeeds.Num() - 1;
 			}
 		}
+	}
+	if (!FApp::IsUnattended())
+	{
+		GConfig->GetBool(TEXT("Warlords"), TEXT("HeroRadius"), bRadius, GGameUserSettingsIni);
 	}
 	AWarPlayerController* Mine = Player();
 	if (!Mine)
@@ -558,6 +563,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (Key == EKeys::I && !bCtrl) { OpenSheet(!bSheet); return true; }
 	if (Key == EKeys::H && !bCtrl) { SelectHero(); return true; }
+	if (Key == EKeys::R && !bCtrl) { ShowRadius(!bRadius); return true; } // as in WBC2
 	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
 	if (Key == EKeys::Tab) { SelectProducer(); return true; }
 	if (Key == EKeys::SpaceBar) { LastMessage(); return true; }
@@ -958,6 +964,23 @@ void AWarScreen::OpenSheet(bool bOpen)
 	{
 		CloseDialog();
 	}
+}
+
+void AWarScreen::ShowRadius(bool bShow)
+{
+	if (bMenu || ShowsEnd())
+	{
+		return;
+	}
+	Refresh();
+	bRadius = bShow;
+	Keep(TEXT("HeroRadius"), bRadius);
+}
+
+float AWarScreen::ShownRadius() const
+{
+	const UWarUnit* Shown = OwnHero.Get();
+	return bRadius && Shown && Shown->IsAlive() && Shown->IsOnMap() ? GetWorld()->GetSubsystem<UWarEconomy>()->Reach(*Shown) : 0.f;
 }
 
 void AWarScreen::RecallGroup(int32 Slot)

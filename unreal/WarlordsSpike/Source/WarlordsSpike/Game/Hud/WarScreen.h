@@ -122,6 +122,11 @@ public:
 	/** All about the hero, at any time of the match. */
 	bool IsSheetOpen() const { return bSheet && !ShowsEnd(); }
 	void OpenSheet(bool bOpen);
+	/** The ring on the ground as far as the hero converts (T552); kept for the next match. */
+	bool IsRadiusOn() const { return bRadius; }
+	void ShowRadius(bool bShow);
+	/** Its cm; 0 while there is none to show. */
+	float ShownRadius() const;
 	void SelectIdleBuilder();
 	void SelectProducer();
 	/** The newest message and where it happened, then older ones. */
@@ -218,6 +223,8 @@ private:
 	void PaintRally(float Scale);
 	/** While Shift is held: the way of the selected units through all their orders. */
 	void PaintRoutes(float Scale);
+	/** How far the hero converts. */
+	void PaintRadius(float Scale);
 	/** A ring that closes where an order was just given. */
 	void PaintMarks(float Scale);
 	/** Points on the ground along the way from From to To as Unit would walk it. */
@@ -248,6 +255,7 @@ private:
 	FWarGroupTile NowGroups[FWarGroups::Slots + 1];
 	FWarHeroPanel NowHero;
 	bool bSheet = false;
+	bool bRadius = false;
 	double NewsAt = 0.0;
 	int32 LastSlot = 0;
 	double LastRecall = -100.0;
@@ -289,6 +297,12 @@ private:
 	double TrailsAt = 0.0;
 	/** Ways between places, kept while Shift is held: a search for each is dear. */
 	TMap<TPair<FIntVector, FIntVector>, TArray<FVector>> Ways;
+
+	/** Heights of the ground under the ring of the hero, and where he stood. */
+	TArray<float> RingHeights;
+	FVector RingAt = FVector::ZeroVector;
+	float RingWide = 0.f;
+	double RingNext = 0.0;
 
 	/** Heights of the ground under the corners of the grid around the building in hand. */
 	TArray<float> Heights;

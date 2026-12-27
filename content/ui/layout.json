@@ -413,14 +413,16 @@
         "Portrait with his level, hits; mana for who has it",
         "Name, class, Combat, Damage, Speed, Command",
         "Experience to the next level",
-        "Button of the hero sheet"
+        "Buttons of the conversion radius and of the hero sheet"
       ],
       "interactions": [
         "Click selects the hero; click again centres",
-        "The button opens the hero sheet"
+        "The button R shows or hides how far he converts, as a ring on the ground (T552)",
+        "The button I opens the hero sheet"
       ],
       "keys": [
         "H: select the hero, again to centre",
+        "R: show or hide his conversion radius",
         "I: the hero sheet"
       ],
       "wbc2": {
@@ -770,6 +772,11 @@
     {
       "key": "H",
       "action": "Select the hero; again centres",
+      "where": "Hero plate"
+    },
+    {
+      "key": "R",
+      "action": "Show or hide how far the hero converts, unless a card has the letter",
       "where": "Hero plate"
     },
     {
