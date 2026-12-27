@@ -491,8 +491,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -534,8 +534,8 @@
       ]
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -576,8 +576,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -666,6 +666,16 @@
     },
     "views": {
       "done": "2026-12-27T11:25:37.776Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T11:46:35.543Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T11:46:35.543Z",
       "by": "owner",
       "concept": "v001"
     }
