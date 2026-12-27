@@ -228,8 +228,8 @@
       "title": "Voice"
     },
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -343,6 +343,13 @@
         }
       ],
       "title": "Moderna: Colar de Três Placas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T23:31:28.955Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
