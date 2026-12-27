@@ -433,6 +433,196 @@
         }
       ],
       "title": "Wing, sides"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:38:09.518Z",
+          "author": "claude",
+          "note": "The body without wings in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1556614,
+              "sha256": "d1fd738d7d504f7d9680ac925f78527327bdf69f72b8d20c36b633a3a095c6d5"
+            },
+            {
+              "name": "views-above-model-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 836273,
+              "sha256": "1c7ddc3ba99871a944393956fc71d853e01095d947f8cb01b74c84a20866a923"
+            },
+            {
+              "name": "body-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30078640,
+              "sha256": "59edfc0060468a8df418206a9cf4229959fbf712efc84ff7bfa909c64e43bf25"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2b7e8-030b-74fb-b4d6-6804b69fd1cd",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, ears, stripes and dark rear point as in the four views, with a clearer face. Tripo turned the red a little pink and the blue a little violet; corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, high detail"
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:38:10.155Z",
+          "author": "claude",
+          "note": "The right wing in high detail; the left one is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-views-above-model-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 843294,
+              "sha256": "06173ffe93ccf29ec339b114d3d7a7996e40c1e32c860904a6dc62d3284b9037"
+            },
+            {
+              "name": "wing-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 24734812,
+              "sha256": "9dfac76d6998534d0e56448f787674e6cbcd768f2894757a2a19df083a9ccba7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2b7e8-0e26-7d49-b060-c8a277c60a1f",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, veins, one finger bone, claw and bare tip as in the views. The underside follows the accepted guess; the red is darker than drawn, corrected in the light model"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing, high detail"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:38:10.553Z",
+          "author": "claude",
+          "note": "Light Firebat, 4,996 triangles: body 2,996, two wings of 1,000; pieces still apart, each in its place, span 2.6 m",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1016096,
+              "sha256": "2aa09690acd36578d638e99c4ea3c659ac10d6c118f36c6ae62de720006a0d19"
+            },
+            {
+              "name": "high-above-light-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1136478,
+              "sha256": "1ded31d36f42696cc4b1390aeba06cd4d93378d18578643fc6ad9913ff33b372"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1248174,
+              "sha256": "73af70cd245d546290c8ff132e73db6d6f83a15715c023951accfe272258c979"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 91193,
+              "sha256": "b01e4969a5d255fcc65ff54c6720d1bb7ff2b69cc9e3926b75c60327e8165055"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21254088,
+              "sha256": "504cf3a38f5fd3e848a0f5b7744dac6827ae9a427a3a4b0939443d2c3596ae2e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13497008,
+              "sha256": "0a623b0c26f5a91f71594e4f3c2629c10cc248f1cf9167eafc2da6a45eebd407"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12973755,
+              "sha256": "5abef194e3c1640758967418d4a91de3fa53d450c6b343332dee14cddb95ddce"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7707000,
+              "sha256": "cf3d6f01b74e8a7b504a528b9ccd957bcb7cf243e7bf821fa40a82a197904a33"
+            },
+            {
+              "name": "wing-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7306365,
+              "sha256": "a610a483bb61e1c3e0c648607b6ce41424cc68fea0dc8ab8b74709bf0c19e00a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/light/make_light.py and make_set.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same as the high model at game size, colours back to those of the views. Up close the outline of the belly and the snout is slightly angular"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Light model"
     }
   },
   "steps": {

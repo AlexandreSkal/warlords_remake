@@ -289,6 +289,9 @@ Codex is at its image limit. Each candidate in its own scratch folder:
 - Plain blocks from the game camera as the first reference hold layout and scale
   very well (`art/concepts/dwarves/citadel/fortress/`).
 
+Without any generator, one good drawing can still be put right: `art/concepts/dwarves/aaha/build_front.py` lays wings of another span from
+the feathers of the drawing, and `resize_battle.py` changes the size of units in a battle picture (T520).
+
 ### Body pose
 
 - **T-pose** (arms horizontal, palms down) when rigging is the priority;

@@ -125,6 +125,53 @@
         }
       ],
       "title": "Moderna: Mulher e Ave"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:36:49.225Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail. Wings at their true span (1.6 heights; VA01 had 1.1), four claws and a thumb on each hand, darker claws. In the battle the harpies are about a fifth smaller, right beside the dwarves.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1798498,
+              "sha256": "ea6950db32cb53e03792df2ac0efc0ff67b5de79f45a3032243c548a70b7f4af"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2334414,
+              "sha256": "9b25619bc60ffc98bbb22a3bb593dbc81c61cd93d6ab01011403aaaea4e9b9ef"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex) for body, face and feathers; wings, hands and battle composed with Pillow",
+            "prompt": "art/concepts/dwarves/aaha/character-front-prompt.txt + character-common.txt; build_front.py, resize_battle.py, see character.md",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Harpy portrait (AAHA), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The front and the sheet of VA01 (back, side) together show all 20 parts of wbc2-details.md but the underside of the wings; no detail of VA01 is lost. Not drawn in one go: the image limit was reached, so the wings are laid from drawn feathers and mirrored, and the harpies of the battle are those of VA01, smaller, with darker claws. The sewn edge of the straps is faint, the crossing of the panels shows little, and the feathers are more regular than in a drawing."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final"
     }
   },
   "steps": {
