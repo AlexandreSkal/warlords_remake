@@ -1,0 +1,5 @@
+Use your image generation tool to EDIT two existing pictures, one after the other: image 1 (old-sheet.png), saved as sheet.png, then image 2 (old-in-game.png), saved as in-game.png, with the new sheet.png as a further reference. Same size, layout, camera, scale, man, pose and other units: change ONLY what is listed and keep everything else exactly. Look at each result; if a listed change is missing, regenerate that picture once. Copy the full size results into the current folder. Do nothing else.
+
+CHANGES
+sheet.png, all four views: the great collar plate with its shoulder wings and back plate, the forearm guards, the greaves, the skirt scales and the yoke of the standard are now so brown that they look like leather. They must be clearly METAL: old hammered yellow brass (#A8823A), as in image 3 (brass.png), a little less shiny than there, dark only in the hollows and at the rivets. Plain hammer marks and dents, NO engraved scrolls, leaves or knots. The banner, emblem, stars, iron, cloth, beard and face stay as in image 1.
+in-game.png: the same yellow brass on the same parts. The banner is a WIDE fan as in the sheet: as wide at the top as it is high.

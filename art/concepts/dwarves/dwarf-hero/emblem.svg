@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900"><rect width="800" height="900" fill="#2F5FA8"/>
+<!-- the hammer-axe and five stars of the WBC2 banner, redrawn from the enlarged portrait (T562) -->
+<g fill="#cfcabd"><path d="M376 350 L400 318 L424 350 L452 362 Q505 352 548 306 Q528 400 552 492 Q505 446 452 440 L426 444 L420 850 L380 850 L374 444 L348 440 Q295 446 248 492 Q272 400 252 306 Q295 352 348 362 Z"/>
+<g id="s"><path id="t" transform="translate(400 170)" d="M0 -52 L13 -17 L50 -16 L21 7 L31 42 L0 21 L-31 42 L-21 7 L-50 -16 L-13 -17 Z"/></g>
+<use href="#t" x="-155" y="22"/><use href="#t" x="155" y="22"/><use href="#t" x="-290" y="100"/><use href="#t" x="290" y="100"/></g></svg>

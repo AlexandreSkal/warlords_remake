@@ -35,6 +35,7 @@ as a reference image. Never use historical runes. The Runelord carries
 | Dwarf Berserker | sealed spiked armour, blades on both arms, no visible face | sealed round helmet with three thick spikes, dark plates under a long blue tabard, one curved spiked blade on each forearm |
 | Runelord | tall staff with a winged head, sash, bare-faced elder | staff topped by a floating rune-stone in a square brass frame, long braided grey beard, stone tablet on the chest |
 | Dwarf Lord | long two-handed poleaxe, tall plumed helm, big pauldrons | gilded iron, stepped crown helm, cape piece in team colour |
+| Dwarf Hero | bald, steel band round the face, great golden collar with wings, fan-shaped banner with hammer-axe and five stars, steel war hammer with a spike, three steel bands on each hip; no helmet, no cape | three options wait for the owner (T562); the emblem is drawn in `art/concepts/dwarves/dwarf-hero/emblem.svg` |
 | Dwarf Runner | bare arms, no armour, belt tool | stout messenger, wrapped fists, rolled sleeves, climbing rope |
 | Dwarven Smith | apron, hammer, cap | leather apron with brass tools, sledgehammer, goggles on the brow |
 | Titan (Dwarf) | dwarf king in a winged helmet with a square hammer, on a horned wooden throne under two banners, on two spiked poles carried by four bare-chested dwarves | option A, the original with real materials; final concept approved (T513), pieces and views wait for the owner (T518) |

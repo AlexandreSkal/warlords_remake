@@ -226,6 +226,123 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:28:58.368Z",
+          "author": "claude",
+          "note": "The WBC2 hero with real materials; all 28 parts of wbc2-details.md kept (T562)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1435250,
+              "sha256": "553407d8cfa199b5f6838a1872f99f75798206e1b426190a405fe80152a528e3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2851041,
+              "sha256": "e3420fc21a5dace599d3b01d92b19de1eec701faa64228c305a72dd1bfdd83a0"
+            }
+          ],
+          "tool": {
+            "provider": "codex-image"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The sheet has all 28 parts. In the battle the hammer shows a second orange stone, and the skirt panel reads as strips instead of lozenges."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Colar de Ouro e Cinco Estrelas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:28:58.487Z",
+          "author": "claude",
+          "note": "Same design in dull brass, dark iron, worn wool and oak (T562)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2150830,
+              "sha256": "a3519a814d51b8663f204f13bf778c11656629908f16b35d5229f1cae2bf74b7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2448565,
+              "sha256": "dca95b664bc5495b2993d11fe439470434459554ffae55258a708a3a0124d440"
+            }
+          ],
+          "tool": {
+            "provider": "codex-image"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. The breast plates under the collar are not seen; mail also shows below the hip plates; in the battle the iron ball of the yoke is missing."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Latão Velho e Ferro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:28:58.601Z",
+          "author": "claude",
+          "note": "Collar of three pointed plates, long sash end, knee plates, spear points on the bars (T562)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1898531,
+              "sha256": "36e375fad61d64984605b18d3cf97ee3471d8d71ef0fe7ebcb139e8509d9b137"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2595990,
+              "sha256": "a60778a6f77b24d048aed7daf295edbfe34cc5c37c5c30fc39935e369b1c64bd"
+            }
+          ],
+          "tool": {
+            "provider": "codex-image"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details are there. In the battle the banner is about a third too large and the hammer has a plain square face instead of the flared one of the sheet."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Colar de Três Placas"
     }
   }
 }
