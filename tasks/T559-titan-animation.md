@@ -1,7 +1,7 @@
 ---
 id: T559
 title: Animate the Titan (Dwarf) after WBC2, carried in step, with two deaths to choose from
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T559-titan-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the clips of the Titan and rig/body VA02 in the Hub; the death goes on in T565.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - [x] `animation/verify.py` passes on the blend and on the six exported FBX.
 - [x] Compared with the WBC2 sheets side by side.
 - [x] The clips are in the Hub as review, death in two versions.
-- [ ] Owner chooses the death and accepts the clips and `rig/body` v002; then mark `animation`.
+- [x] Owner accepted the clips and `rig/body` v002; the death is that of T565 (2026-12-27, in chat).
 
 ## Implementer report
 
