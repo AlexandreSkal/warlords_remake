@@ -1,0 +1,30 @@
+/* Round 4 (T548): the panels are old carved stone, from relief.py, in place of the flat grey. Only the look changes. */
+.gothic{--ink:#efe6d2;--soft:#b9ad95;--edge:#6b552f;--iron2:#2a2621}
+.gothic .plate{clip-path:none;background:none;padding:2px;filter:drop-shadow(0 3px 8px #000a)}
+.gothic .plate>.in{clip-path:none;position:relative;background:linear-gradient(#14111059,#14111026 30%,#14111073),url(assets/stone/slab.jpg) 50% 0/558px 640px}
+/* the iron frame lies over the edge of the stone */
+.gothic .plate::after{content:'';position:absolute;inset:-3px;pointer-events:none;border:30px solid transparent;border-image:url(assets/stone/frame.png) 80 stretch}
+.gothic .plate.top::after{border-width:18px}
+.gothic .top .in{background:linear-gradient(#1411108c,#141110b0),url(assets/stone/slab.jpg) 50% 20%/558px 640px}
+.gothic .heroplate>.in{background:linear-gradient(90deg,#14111099 40%,#1411101f 75%),url(assets/stone/hero.jpg) 0 0/100% 100%}
+.gothic .sheetplate>.in{background:linear-gradient(90deg,#120f0e8f 0 20%,#120f0e14 33% 63%,#120f0e66 74%),linear-gradient(#0000 60%,#0d0b0a80),url(assets/stone/sheet.jpg) 0 0/100% 100%}
+.gothic .tabs.frieze{position:relative;height:74px;margin:-10px -10px 0;padding:0 14px 8px;align-items:flex-end;justify-content:center;background:linear-gradient(#0000 55%,#0d0b0a99),url(assets/stone/frieze.jpg) 50% 0/558px 74px;border-bottom:2px solid #6b552f}
+.gothic .popup>.in>.tabs.frieze{margin-bottom:12px}
+.gothic .tabs span{padding:6px 22px 7px;background:#12100ecc;color:#d6caaf;text-shadow:0 1px 2px #000}
+.gothic .tabs span.on{color:#140d05;font-size:21px;text-shadow:0 1px 0 #f0d59a99;background:url(assets/stone/plaque.png) 0 0/100% 100%;box-shadow:none;padding:6px 44px 8px}
+.gothic .tabs span.on kbd{color:#3a2a10}.gothic .tabs span:last-child{position:absolute;right:14px;bottom:10px;padding:5px 10px}
+.gothic .well{background:#0d0b0ac7;box-shadow:inset 0 0 0 1px #6b552f,inset 0 0 14px #000}
+.gothic .popup .well{background:linear-gradient(90deg,#0f0d0cd1 40%,#0f0d0c40 75%),url(assets/stone/well.jpg) 100% 50%/534px 150px}
+.gothic .btn{background:radial-gradient(circle at 50% 40%,#2b2620e6,#0f0d0cf0);box-shadow:inset 0 0 0 1px #6b552f,inset 0 0 0 2px #000,inset 0 0 12px #000}
+.gothic .btn.none{background:#0d0b0a73;box-shadow:inset 0 0 0 1px #0008,inset 0 2px 8px #000}
+.gothic .btn.on{box-shadow:inset 0 0 0 2px #d9ab55,inset 0 0 14px #000;background:radial-gradient(circle at 50% 40%,#6b4f20,#2a1e0c)}
+.gothic .btn.magic{background:radial-gradient(circle at 50% 40%,#3d2a1b,#120e0b)}
+.gothic .card{box-shadow:0 0 0 1px #000,inset 0 0 0 1px #7a6236}.gothic .card.sel{box-shadow:0 0 0 2px #d9ab55}
+.gothic .card.unitcard,.gothic .face{background:radial-gradient(circle at 50% 30%,#6a6052,#1a1613 78%)}
+.gothic .card:not(.unitcard){background:radial-gradient(circle at 50% 35%,#33291f,#0f0d0b)}
+.gothic .slot{background:radial-gradient(circle at 50% 40%,#221e19f2,#0a0908f7);box-shadow:0 0 0 1px #000,inset 0 0 0 2px #7a6236,inset 0 0 18px #000}
+.gothic .slot.empty{background:#0d0b0a9e;box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #57482c,inset 0 0 14px #000}
+.gothic .slot.sel{box-shadow:inset 0 0 0 2px #f3cf80,0 0 0 1px #000}
+.gothic .sheet,.gothic .heroplate{text-shadow:0 1px 3px #000,0 0 2px #000}
+.gothic .slot small{color:#e4dac4;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 2px #000}
+.gothic .ctrl.empty{background:#0f0d0cb3}

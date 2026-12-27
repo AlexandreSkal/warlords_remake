@@ -2,6 +2,7 @@
 <html lang="en"><meta charset="utf-8"><title>Warlords HUD mock-ups, second round</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="hud.css" rel="stylesheet">
+<link href="gothic.css" rel="stylesheet">
 <style>
 .big{height:19px}.big b{position:absolute;inset:0;text-align:center;font-size:15px;line-height:19px;text-shadow:0 0 3px #000,0 1px 2px #000}
 .four{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.four span{color:var(--soft);font-size:15px;display:block}.four b{font-size:20px}
@@ -19,7 +20,8 @@
 .ctrl.small{width:52px;height:52px}.ctrl.small .bar{height:5px}.ctrl.small em{min-width:16px;height:18px;font-size:15px;line-height:18px}.ctrl.small b{right:3px;bottom:5px;font-size:17px;line-height:1}
 </style>
 <body><script>
-const q=new URLSearchParams(location.search),P=q.get('p')||'d',S=q.get('s')||'hero',R3=q.get('r')=='3' // r=3: E as the owner chose it, with what they asked for
+const q=new URLSearchParams(location.search),P=q.get('p')||'d',S=q.get('s')||'hero',R4=q.get('r')=='4',R3=R4||q.get('r')=='3' // r=3: E as the owner chose it, with what they asked for; r=4: the same on carved stone (gothic.css)
+if(R4)document.body.className='gothic'
 const img=(n,c='')=>`<img src="assets/${n}" class="${c}">`,ic=n=>img(`icon_${n}.png`)
 const at=(x,y,w,h,html,c='')=>`<div class="at solid ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</div>`
 const plate=(x,y,w,h,html,c='',pad='')=>at(x,y,w,h,`<div class="in" style="${pad}">${html}</div>`,'plate '+c)
@@ -63,8 +65,8 @@ const popup=(x,bottom,w)=>{let o=POP[S];if(!o)return'';const tabbed=P=='e'
  const own={armory:[['Armory','K','armory']],citadel:[['Citadel, level 3','K','citadel']]}[S]||[['Build','B','build'],['Magic','S','spells']]
  const tabs=tabbed?`<div class="tabs">${(R3?own:[['Build','B','build'],['Troops','K','armory'],['Citadel','U','citadel'],['Magic','S','spells']]).map(([n,k,s])=>`<span class="${s==S?'on':''}">${n}<kbd>${k}</kbd></span>`).join('')}<span style="margin-left:auto;font:500 15px 'Alegreya Sans'">Esc</span></div>`
   :`<h2 style="font-size:25px;margin:-2px 0 6px 2px">${o.t} <span style="font:500 17px 'Alegreya Sans';color:var(--soft);margin-left:8px">${o.sub||''}</span></h2><span class="close">Esc</span>`
- const h=(tabbed?64:58)+o.r*ch+(o.r-1)*5+12+(S=='armory'?152:S=='spells'?100:122)
- return plate(x,bottom-h,w,h,`${tabs}<div class="grid" style="grid-template-columns:repeat(${o.cols},1fr);grid-auto-rows:${ch}px">${o.cards.map(card).join('')}</div><div class="well" style="margin-top:12px;padding:8px 14px;height:${S=='armory'?142:S=='spells'?90:112}px">${o.d}</div>`)}
+ const h=(R4?92:tabbed?64:58)+o.r*ch+(o.r-1)*5+12+(S=='armory'?152:S=='spells'?100:122)
+ return plate(x,bottom-h,w,h,`${R4?tabs.replace('class="tabs"','class="tabs frieze"'):tabs}<div class="grid" style="grid-template-columns:repeat(${o.cols},1fr);grid-auto-rows:${ch}px">${o.cards.map(card).join('')}</div><div class="well" style="margin-top:12px;padding:8px 14px;height:${S=='armory'?142:S=='spells'?90:112}px">${o.d}</div>`,'popup')}
 const map=`<svg viewBox="0 0 200 200" width="100%" height="100%" style="display:block"><rect width="200" height="200" fill="#0a0b0b"/><path d="M8 196 0 90Q40 60 70 76T140 60L176 96 150 160 110 200H0z" fill="#38432b"/><path d="M0 90Q20 120 40 118T70 150 60 200H0z" fill="#232d1e"/><path d="M30 190Q70 130 100 124T160 84" stroke="#6d6250" stroke-width="7" fill="none"/><path fill="#e9d9a4" d="M58 98h7v7h-7zM120 82h7v7h-7zM112 158h7v7h-7zM40 160h7v7h-7z"/><path fill="#5a93ea" d="M66 128h11v11H66zM84 142h7v7h-7zM56 144h7v7h-7zM92 118h4v4h-4zM98 122h4v4h-4zM96 128h4v4h-4zM104 118h4v4h-4z"/><path fill="#e0503c" d="M140 88h4v4h-4zM146 92h4v4h-4zM142 97h4v4h-4z"/><path d="M52 112h72l-12 44H64z" fill="none" stroke="#fff" stroke-width="2"/></svg>`
 const res=RES.map((r,i)=>`<div class="stat">${ic(r)}${[1240,285,410,170][i]}</div>`).join('')
 let H=plate(12,10,250,42,`<div class="stat">${ic('army')}${R3?25:18}<small>/ 32</small></div><div class="stat">${img('dwarf-runner.png')}1<small>idle</small></div>`,'top','padding:0 18px')
@@ -85,9 +87,9 @@ if(P=='d'){ // round portrait, quick spells under the numbers
  H+=plate(100,866,474,202,`<div style="margin-left:142px;display:grid;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px;line-height:1">Dwarf Hero</h2><span style="color:var(--soft)">Runemaster</span></div>${hp}${mana}${four}${quick(54,4).replace('display:grid','')}</div>`)
  H+=at(12,846,222,222,`<div class="round" style="width:100%;height:100%;padding:10px;background:conic-gradient(from 210deg,#e0b45c 0 105deg,#2a2d2a 105deg 300deg,#3b2f1c 300deg)"><div class="face round" style="height:100%;box-shadow:0 0 0 4px #17191c,0 0 0 5px #a8823a">${img('dwarf-lord.png')}</div></div><div class="lvl" style="left:95px;top:-6px;width:32px;height:40px;font-size:21px">7</div>`,'oval')
 }else{ // square portrait with the list of A
- H+=plate(12,844,P=='e'?430:452,224,`<div style="display:flex;gap:16px"><div>${face(146,146)}<div style="display:grid;gap:5px;margin-top:8px;width:146px">${hp}${mana}</div></div><div style="flex:1"><h2 style="font-size:27px;line-height:1">Dwarf Hero</h2><p style="color:var(--soft);margin:2px 0 8px">Runemaster, level 7</p>${P=='e'?`<div style="font-size:19px">${list}</div><div style="margin-top:12px">${bar(35,'x')}<p style="color:var(--soft);font-size:15px;margin-top:4px">205 / 250 experience</p></div>`:`<div style="display:flex;gap:18px;justify-content:space-between">${list}</div><div style="margin-top:10px">${quick(54,4)}</div>`}</div></div>`)
+ H+=plate(12,844,P=='e'?430:452,224,`<div style="display:flex;gap:16px"><div>${face(146,146)}<div style="display:grid;gap:5px;margin-top:8px;width:146px">${hp}${mana}</div></div><div style="flex:1"><h2 style="font-size:27px;line-height:1">Dwarf Hero</h2><p style="color:var(--soft);margin:2px 0 8px">Runemaster, level 7</p>${P=='e'?`<div style="font-size:19px">${list}</div><div style="margin-top:12px">${bar(35,'x')}<p style="color:var(--soft);font-size:15px;margin-top:4px">205 / 250 experience</p></div>`:`<div style="display:flex;gap:18px;justify-content:space-between">${list}</div><div style="margin-top:10px">${quick(54,4)}</div>`}</div></div>`,'heroplate')
 }
-H+=plate(1642,802,266,266,map,'','padding:9px')
+H+=plate(1642,802,266,266,map,'mapplate',R4?'padding:11px':'padding:9px')
 if(P=='f')H+=plate(470,856,346,212,`<div class="grid" style="grid-template-columns:repeat(5,1fr);grid-auto-rows:60px">${commands(15)}</div>`)
 else H+=plate(1350,868,286,200,`<div class="grid" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:56px">${commands(12)}</div>`)
 if(S=='army')H+=plate(P=='f'?1266:974,868,370,200,`<h2 style="font-size:25px;line-height:1">18 units</h2><p style="color:var(--soft);margin:2px 0 10px">Click picks a type, Shift+click drops it</p><div class="row" style="gap:6px">${[['dwarf-infantry',8,90],['dwarf-crossbow',5,70],['dwarf-berserker',2,100],['runelord',1,55],['ballista',2,80]].map(([u,n,v])=>`<div class="thumb face" style="width:62px;height:62px;box-shadow:0 0 0 1px #57482c">${img(u+'.png')}<b>${n}</b>${bar(v)}</div>`).join('')}</div>`)
@@ -102,14 +104,14 @@ if(S=='sheet'){
  <div style="display:grid;grid-template-columns:1fr auto 32px;gap:6px 14px;font-size:19px;align-items:center">${[['Strength',A.str],['Dexterity',A.dex],['Intelligence',A.int],['Charisma',A.cha]].map(([n,v])=>`<span style="color:#cfc6b3">${n}</span><b style="font-size:22px">${v}</b><div class="btn" style="height:30px;font:700 22px 'Alegreya Sans';color:#f3cf80">+</div>`).join('')}</div>
  <h3 style="margin-top:22px">Skills</h3><div class="sk">${Object.entries(names).map(([k,n])=>`<span>${n}</span><b>${skill(k)}</b><i>${PLUS[k]?'+'+PLUS[k]:''}</i>`).join('')}</div>
  <p style="color:var(--soft);margin-top:12px;font-size:16px">Green: what his items give.</p></div>
- <div style="position:relative;background:radial-gradient(ellipse at 50% 42%,#4a5563,#1a1d21 62%,transparent 78%)">
- <img src="assets/body.png" style="position:absolute;left:50%;top:14px;height:650px;transform:translateX(-50%);filter:drop-shadow(0 14px 14px #000)">
+ <div style="position:relative;${R4?'':'background:radial-gradient(ellipse at 50% 42%,#4a5563,#1a1d21 62%,transparent 78%)'}">
+ <img src="assets/body.png" style="position:absolute;left:50%;top:${R4?52:14}px;height:${R4?606:650}px;transform:translateX(-50%);filter:drop-shadow(0 14px 14px #000)">
  ${slot(6,8,104,104,'Helm','helm')}${slot(6,146,104,212,'Weapon','staff',R3?'':'sel')}${slot(6,392,104,104,'Gloves','gloves')}${slot(6,530,104,104,'Banner','banner')}
  ${slot(412,8,104,104,'Necklace','amulet')}${slot(412,146,104,212,'Shield','shield')}${slot(412,392,104,104,'Boots','boots')}${slot(412,530,104,104,'Armor','armor')}
  ${slot(118,668,64,48,'Ring','')}${slot(198,664,124,54,'Belt','belt')}${slot(338,668,64,48,'Ring','')}</div>
  <div><div style="display:flex;justify-content:space-between"><h3>Bag</h3><span style="color:var(--soft)">I or Esc closes</span></div><div class="grid" style="grid-template-columns:repeat(4,1fr)">${cells}</div>
  ${R3?`<div class="well" style="margin-top:14px;padding:12px 16px"><h3 style="font-size:24px;color:#f3cf80;margin:0">The Flamecrown</h3><p style="color:var(--soft)">Crown, in the bag. Goes on the head</p><p style="font-size:20px;color:#9fd06c;font-weight:700;margin:6px 0 2px">Merchant +6</p><p>Merchant 12 to 18<br>Morale 23 to 17, without the helm</p><div class="btn on" style="margin-top:10px;height:40px;font:700 20px 'Alegreya SC';color:#f3cf80">Wear it now</div></div>`:`<div class="well" style="margin-top:18px;padding:14px 16px"><h3 style="font-size:24px;color:#f3cf80;margin:0">The Flamestaff</h3><p style="color:var(--soft)">Staff, in his hands</p><p style="font-size:20px;color:#9fd06c;font-weight:700;margin:8px 0">Combat +6</p><p>Combat 18 to 24<br>Damage 32 to 38</p></div>`}
- <div style="margin-top:18px">${quick(62,4)}<p style="color:var(--soft);margin-top:6px">Quick spells</p></div></div></div>`,'','padding:22px 26px')
+ <div style="margin-top:18px">${quick(62,4)}<p style="color:var(--soft);margin-top:6px">Quick spells</p></div></div></div>`,'sheetplate','padding:22px 26px')
 }
 document.body.insertAdjacentHTML('beforeend',H)
 </script><script src="measure.js"></script></body></html>
