@@ -987,6 +987,504 @@
         }
       ],
       "title": "Vara de carregar"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:02.749Z",
+          "author": "claude",
+          "note": "The king in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1050268,
+              "sha256": "ccf1b6a5dff883d5463e7c195547fb24bfe1741399f1cb393305c77139139072"
+            },
+            {
+              "name": "body-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1970934,
+              "sha256": "7feec5d2c311ed04e9474b4f001eaf0b8d46b527eb74ccaef510118d23022a43"
+            },
+            {
+              "name": "body-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32734784,
+              "sha256": "66ed217f9e98f3e08e66a7177bfcf6caea01b099d9049a2f4e06fcb2fc811d14"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2b7d2-0ed7-7e5b-a0f2-0a45e02bfbe9",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "998k triangles; face, mantle, mail, straps and open toes as in the four views. The sash hangs in two ends at his left hip, because the views disagree there; the skin is a little wet, corrected in the light model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Rei em T-pose"
+    },
+    "model/bearer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.011Z",
+          "author": "claude",
+          "note": "One bearer for the four of the group, in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bearer-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 821899,
+              "sha256": "fea8201b2bb2c2f733f66b230cc438536f502923886fde12ae5d9c1b937d5e6f"
+            },
+            {
+              "name": "bearer-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1316979,
+              "sha256": "9e37efe8646122c0f653499df8a16b0796cb4dbbc07e176e55db0db6dab4c46a"
+            },
+            {
+              "name": "bearer-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30378928,
+              "sha256": "08df88451ca00300c2aeac1c62dc269651ed00f78ec268823a5d1a46d0993c6d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2b7d2-1b46-7a65-9c19-6a1307fa5dcd",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "979k triangles; beard, braid, headband, arm rings and belt as in the four views. Skin pinker and wetter than the views, corrected in the light model"
+          },
+          "sources": [
+            "views/bearer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Carregador em T-pose"
+    },
+    "model/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.192Z",
+          "author": "claude",
+          "note": "The winged helmet in high detail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-hd-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1077086,
+              "sha256": "6fcca3e0d606ad05480cf2add326b96c93a6501d8450996dcca0935ab284296c"
+            },
+            {
+              "name": "helmet-hd-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1202090,
+              "sha256": "f6f01c7e45520bf019349ec7e9780152e68936d5e9bec4672c0f4307c8ea8762"
+            },
+            {
+              "name": "helmet-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19353284,
+              "sha256": "174dd6a8b4293846ada14c966384b2774a5a86850922b980c1c3acd65a172779"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2b7d2-2700-7f14-bacb-d8e05fda7b74",
+            "model": "v3.1-20260211",
+            "settings": "multiview, PBR 2K, delight, face limit 500000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "499k triangles; hollow, both wings with their feathers, gold band and ear bosses as in the four views"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Elmo alado"
+    },
+    "model/throne": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.363Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "throne-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1046477,
+              "sha256": "ed77b1c3799d3df8b2fd25ec10f0ba60fc1d3bf852aa5e0d4e61b2a6017a6707"
+            },
+            {
+              "name": "throne-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21976120,
+              "sha256": "2b5c5708b4d4051279cd2b93857a3b3e7cb9487afd5044daddeeb09088284bab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/atdx/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "127k triangles; the same shape as the views by construction, so no Tripo run was spent on it"
+          },
+          "sources": [
+            "views/throne@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Trono e plataforma"
+    },
+    "model/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.484Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 738423,
+              "sha256": "7e41317cbca29660b4fcdddcca963f295c79e8e67a2eef27449427dcc439c3d1"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11939856,
+              "sha256": "f81837f2a7ead9c1ae083738019c27dc3db6b2b599cff66dec1900bc7f788001"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/atdx/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "44k triangles; the same shape as the views by construction, so no Tripo run was spent on it"
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "model/pole": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.598Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pole-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 194147,
+              "sha256": "d94537519828359537ef408d3565efe52a2c84ca30ee71e2919cd317eca6c04c"
+            },
+            {
+              "name": "pole-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4001236,
+              "sha256": "8500614c9272bcee20b6c1dd535f9ff46119c31a3d0fd1c81f61e33f7b93b16c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/atdx/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "8.5k triangles; the same shape as the views by construction, so no Tripo run was spent on it"
+          },
+          "sources": [
+            "views/pole@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Vara de carregar"
+    },
+    "model/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.698Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hammer-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 466294,
+              "sha256": "40ab70e744be1aa1617f0eab7de3c3b633a70233dbc429b386220aebaf909322"
+            },
+            {
+              "name": "hammer-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11467768,
+              "sha256": "8e9dc1b88ca166b172448ecd3b6d229ab11848571526652725ac91427a374cc1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/atdx/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "14k triangles; the same shape as the views by construction, so no Tripo run was spent on it"
+          },
+          "sources": [
+            "views/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Martelo de guerra"
+    },
+    "model/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.855Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1108824,
+              "sha256": "1577fa1413c106a3cbf996539fd8e72e86f271866ab4b30f6ecf6f3b590868bd"
+            },
+            {
+              "name": "shield-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12157712,
+              "sha256": "c346620e071763b2deb90a2c7f1edd9bbfb6d960cee71d4bc56d883406f54c62"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/atdx/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "24k triangles; the same shape as the views by construction, so no Tripo run was spent on it"
+          },
+          "sources": [
+            "views/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Escudo do carregador"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:15:03.980Z",
+          "author": "claude",
+          "note": "Light Titan, 5,993 triangles with four bearers, four shields and two poles (T522); pieces still apart, posed only to be seen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3435723,
+              "sha256": "2e18f4c75766b0f33f3f040b19394e28086c7ba06dbafeec00e5f9cd755b73c3"
+            },
+            {
+              "name": "high-above-light-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2965196,
+              "sha256": "d4cd2843d592c505899a0f73de3b592981c892f7a5272701aa8f6db5ff8863fb"
+            },
+            {
+              "name": "light-pieces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2388620,
+              "sha256": "77f643b38c5607d15ead1a79f4743e7d869d4e3bf755f74a8249938e8b4c3045"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 41906,
+              "sha256": "129757ff979cfd435ea4c07685f35a845195bc8c22b31f4883eee91a2b0027d7"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 58706980,
+              "sha256": "2267a3020e1dc3895e24c8a7ba883b45e9a1252fd8169d0633d44058ad5e236e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16944304,
+              "sha256": "0ea6bdec7e171160848adb0012f6aa7ca06107c3623166bb8f28df9d8949c83e"
+            },
+            {
+              "name": "bearer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13730808,
+              "sha256": "9c94b0de7f955f5520a4f76731822d83630196f9fb4d53a99eebd98c28dc20ec"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4687340,
+              "sha256": "9cb7c11fd19a60d297f488748dde240e1084d8c1e86c17771e38da0ad2564fea"
+            },
+            {
+              "name": "throne-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13016152,
+              "sha256": "538883e642ae620ab0e046392ad37389730f3bd949db77e9034e114dd88d7c73"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3664960,
+              "sha256": "49af7a9823dad9d9dc7ece942a74f5b357aabcac24686ff5077c849109c45f1e"
+            },
+            {
+              "name": "pole-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1359784,
+              "sha256": "6ef3294b13b6fad8e5c53e449644849ba85bfea29c6cf2fd5160e43e5d1fe18e"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2668696,
+              "sha256": "a5e27f664301b0949a0abfcdc64ba8d570e88faeaae05a6d7992641a198ec47b"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2579996,
+              "sha256": "e63671227ae642136631b551900493523ebdbab5e12185ee86a9ce47be230a14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/atdx/light: make_light_body.py, make_light.py, make_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Inside the limit of 6,000; looks the same as the high detail at game size. Up close, hands, mantle and horns are angular; fists still open, the skeleton closes them"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/bearer@v001",
+            "model/helmet@v001",
+            "model/throne@v001",
+            "model/standard@v001",
+            "model/pole@v001",
+            "model/hammer@v001",
+            "model/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Modelo leve: o grupo inteiro"
     }
   },
   "steps": {
