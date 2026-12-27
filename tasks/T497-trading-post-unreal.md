@@ -33,7 +33,7 @@ Owner (2026-12-26, button in the Hub): put the approved Trading Post in the Unre
 - [x] The shader moves every piece as `going_up.py` does
 - [x] Limits of `content/art/building-standard.json`
 - [x] Built in a match by keys and a true click
-- [ ] Tests, also in the primary checkout
+- [x] Tests, also in the primary checkout
 - [x] `model/assembled` in the Hub for review
 
 ## Implementer report
@@ -58,8 +58,11 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 
 ## Validation results
 
-In the worktree: the `Warlords.Game` tests in four parts, but not `Hud.Screen.Upgrade` (the Citadel), which takes over 20 GB of memory
-(T444). `play_match.sh --build` passes. All 322 Hub tests pass. The primary checkout: see below.
+- Primary checkout, after the merge (assets copied from the worktree, built there): 158 of the 159 `Warlords.Game` tests pass, run in
+  parts. Not run: `Hud.Screen.Upgrade` (the Citadel), which takes over 20 GB of memory (T444). `play_match.sh --build` passes.
+- Worktree: 157 pass and `play_match.sh --build` too. `Hud.Screen.EyrieUpgrade` was stopped there by a limit of 8 GB of memory; with
+  12 GB it passes in the primary checkout.
+- All 322 Hub tests pass.
 
 ## Review
 
