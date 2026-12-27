@@ -359,7 +359,7 @@
     },
     "concept/character": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -425,6 +425,70 @@
             "concept/option-e@v001"
           ],
           "code": "VE02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T19:26:22.499Z",
+          "author": "claude",
+          "note": "The approved design on carved gothic stone instead of the flat grey, as the owner asked (2026-12-27): our own dwarves in faded relief with worn gold, behind the hero sheet, the pop-ups, the hero and the orders. Layout and keys are the same. Covers 13.0% with nothing open, 26.2% with Build.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 516581,
+              "sha256": "75ed621ae8b672e134b56a8653b8677730dc75c686d693b5e556b099a17a230a"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 505309,
+              "sha256": "67668d7dcbf7b5ee030e7457a5d414227bc9a257078ec706e7ce87b521fe55ab"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 507740,
+              "sha256": "8e5a3752468b319e689b24c2ef8099cd9f8558be4737c52f4fd8a653ced8fcff"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 501503,
+              "sha256": "05c0ed02c948f2bda64b8ada91d468b5af8a7921ed0eb922d0f1fd0007148313"
+            },
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 483766,
+              "sha256": "baef2070c87d6f11beb88708b97be53a00f8f6f2095fdf0bf99cb6b03210dcb4"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 485728,
+              "sha256": "6dc93602a82950ab8404cf29dd6beb5026396ef0007302eff23a371668aef291"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 490614,
+              "sha256": "5500b91fd64121343c6d662aa3f9a4aa9fc0a025471c8d57412bb9043f02e640"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/concepts/ui/hud/relief.py"
+          },
+          "verdict": null,
+          "code": "VE03"
         }
       ]
     }
