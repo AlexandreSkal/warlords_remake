@@ -9,7 +9,7 @@ import {
   upload, versionMedia,
 } from '../art-data.js';
 import { stylePicker, stylesOf } from '../components/style-picker.js';
-import { flowPanel, showVfx } from '../components/flow-panel.js';
+import { flowPanel, showBeside } from '../components/flow-panel.js';
 import { loadFlow, loadRuns, runButton, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
@@ -432,7 +432,7 @@ function stageSection([stage, label]) {
       { expanded, toggle: () => toggleFromTitle(stage), controls: id }),
     // Closed sections are not built, so their pictures and videos do not load.
     el('div', { id, ...(expanded ? {} : { hidden: '' }) }, expanded ? [
-      stage === 'vfx' ? el('p', { class: 'actions' }, button('Create or choose an effect', () => showVfx(main), { class: 'quiet' })) : null,
+      stage === 'vfx' ? el('p', { class: 'actions' }, button('Create or choose an effect', () => showBeside(main, 'vfx'), { class: 'quiet' })) : null,
       keys.length ? el('div', { class: 'art-slots' }, keys.map(itemCard))
         : empty('No ' + label.toLowerCase() + ' slots yet.'),
       el('details', { class: 'art-add-wrap', ...(keys.length ? {} : { open: '' }) },

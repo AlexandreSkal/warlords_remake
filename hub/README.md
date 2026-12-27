@@ -112,6 +112,13 @@ Blender or Unreal at once fill the 32 GB of this PC.
 itself in a few seconds, without a chat, and one approval covers all of them. See
 `art/pipeline/voice/README.md`.
 
+**Picture** (T534) as well: what the cards of the game show, made from the 3D model by Blender in
+about 3 seconds, without a chat. The owner sees it on black beside the WBC2 one, turns it (side,
+height, pose, moment) and approves; only then the Hub writes `content/ui/pictures/<id>.png` and its
+line in `pictures.json`, which the next match shows. "Request new version" on `picture/card` starts
+Claude, for what the sliders cannot do. Code: `server/pictures.js`, `server/card-picture.js`; the
+same from the command line: `node hub/server/picture-cli.js <race> <unit> --turn 300`.
+
 **VFX** (T531) stands there too, for every unit and building, in two stages. "Create a new effect"
 has pictures of it made (`vfx/concept`); once the owner approves them, a run makes it in Unreal.
 "Use this effect" links one of the library (those with a `units` list) without a concept. Both
@@ -134,6 +141,7 @@ browser and the address used.
 |---|---|---|
 | `HUB_PAIRING` | on | `off`: the home network needs no code |
 | `HUB_VOICE_PYTHON` | `~/.local/opt/warlords/voice/.venv/bin/python` | Python of the voice step |
+| `HUB_BLENDER` | `blender` | Blender of the pictures |
 | `HUB_MAX_RUNS` | 10 | Runs open at the same time |
 | `HUB_STATE_DIR` | `state/` | Paired devices and list of runs |
 | `ORCA_BIN` | `~/.orca/cli/bin/orca` | Orca command |

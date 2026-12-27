@@ -8,7 +8,7 @@ export { catalogUnit } from './art-compare.js';
 
 export const stages = [
   ['concept', 'Concept'], ['views', 'Views'], ['model', 'Model'], ['rig', 'Rig'], ['animation', 'Animation'],
-  ['vfx', 'VFX'], ['voice', 'Voice'],
+  ['picture', 'Picture'], ['vfx', 'VFX'], ['voice', 'Voice'],
 ];
 
 export const artUrl = (race, unit, level = 1) => '/production/art/' + race + '/' + unit + (level > 1 ? '?level=' + level : '');
