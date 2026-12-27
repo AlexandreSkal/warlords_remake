@@ -32,8 +32,13 @@ namespace War
 	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
 	constexpr int32 Neutral = 0;           // the side of nobody
 
-	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420). */
+	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420), times BuildPercent. */
 	WARLORDSSPIKE_API float BuildCell();
+	constexpr int32 LeastBuildPercent = 50, MostBuildPercent = 120;
+	/** The size the player tries for all buildings and mines (T530); 100 is that of the file. */
+	WARLORDSSPIKE_API int32 BuildPercent();
+	/** Only the number: UWarBuildings::Resize changes what stands too. */
+	WARLORDSSPIKE_API void SetBuildPercent(int32 Percent);
 	/** Their models are made for cells of War::Cell; in the match they are this many times as large. */
 	WARLORDSSPIKE_API float ModelScale();
 

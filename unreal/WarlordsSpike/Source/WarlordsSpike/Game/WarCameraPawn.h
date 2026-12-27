@@ -28,6 +28,7 @@ public:
 	void Zoom(float Steps);
 	float Width() const;
 
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;
 
 private:

@@ -3,6 +3,8 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
+#include "Misc/App.h"
+#include "Misc/ConfigCacheIni.h"
 #include "RTSCameraComponent.h"
 
 namespace
@@ -22,6 +24,16 @@ AWarCameraPawn::AWarCameraPawn()
 	Camera->SetupAttachment(GetRootComponent());
 	Camera->OrthoWidth = 3500.f; // URTSCameraComponent reads the zoom here
 	View = CreateDefaultSubobject<URTSCameraComponent>(TEXT("View"));
+}
+
+void AWarCameraPawn::BeginPlay()
+{
+	if (!FApp::IsUnattended())
+	{
+		GConfig->GetInt(TEXT("Warlords"), TEXT("Camera"), View->StartPreset, GGameUserSettingsIni); // as the player left it (AWarScreen)
+		View->StartPreset = FMath::Clamp(View->StartPreset, 0, View->Presets.Num() - 1);
+	}
+	Super::BeginPlay(); // the view begins with it
 }
 
 float AWarCameraPawn::Width() const

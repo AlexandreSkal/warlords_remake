@@ -1,13 +1,43 @@
 #include "Game/WarTypes.h"
 
 #include "Game/WarCatalog.h"
+#include "Misc/App.h"
+#include "Misc/ConfigCacheIni.h"
 
 DEFINE_LOG_CATEGORY(LogWar);
+
+namespace
+{
+	/** What the player chose last (AWarScreen keeps it); checks and tests always begin at 100. */
+	int32& Percent()
+	{
+		static int32 Now = []
+		{
+			int32 Kept = 100;
+			if (!FApp::IsUnattended())
+			{
+				GConfig->GetInt(TEXT("Warlords"), TEXT("BuildPercent"), Kept, GGameUserSettingsIni);
+			}
+			return FMath::Clamp(Kept, War::LeastBuildPercent, War::MostBuildPercent);
+		}();
+		return Now;
+	}
+}
+
+int32 War::BuildPercent()
+{
+	return Percent();
+}
+
+void War::SetBuildPercent(int32 Wanted)
+{
+	Percent() = FMath::Clamp(Wanted, LeastBuildPercent, MostBuildPercent);
+}
 
 float War::BuildCell()
 {
 	static const float Side = FMath::Max(float(FWarCatalog::Get().Number(TEXT("building-scale"), TEXT("cell-cm"))), 10.f);
-	return Side;
+	return Side * Percent() / 100.f;
 }
 
 float War::ModelScale()

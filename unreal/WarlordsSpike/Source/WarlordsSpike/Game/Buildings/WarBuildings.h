@@ -65,6 +65,9 @@ public:
 	/** Army points one unit takes; heroes take none. */
 	static double ArmyPoints(FName Unit);
 
+	/** All buildings and mines, also those that stand, in this percentage of their size (T530). What it closes in on steps out. */
+	void Resize(int32 Percent);
+
 	/** Things a player should hear that no command answered: a spot was taken, no room for a new unit. Server only. */
 	FWarOnTold OnTold;
 

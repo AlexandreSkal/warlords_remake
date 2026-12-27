@@ -9,6 +9,7 @@
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
+#include "Misc/ScopeExit.h"
 #include "Game/WarPlayerController.h"
 #include "RTSBuilding.h"
 #include "Misc/ConfigCacheIni.h"
@@ -757,6 +758,51 @@ bool FWarScreenStartTest::RunTest(const FString&)
 		TestFalse(TEXT("and on again"), Screen.HasCheat(EWarCheat::Instant));
 		Screen.PressKey(EKeys::Escape);
 	}
+	return true;
+}
+
+WAR_TEST(FWarScreenTryTest, "Hud.Screen.Try")
+bool FWarScreenTryTest::RunTest(const FString&)
+{
+	ON_SCOPE_EXIT { War::SetBuildPercent(100); };
+	War::SetBuildPercent(100);
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	const double Wide = Citadel->GetOwner()->GetActorScale3D().X;
+	TestTrue(TEXT("two cameras, 32 and 38 degrees"), Screen.Cameras() == TArray<int32>({32, 38}) && Screen.Camera() == 1);
+	TestFalse(TEXT("closed, its keys rest"), Screen.PressKey(EKeys::Hyphen) || Screen.PressKey(EKeys::F7));
+	for (const bool bKeys : {true, false})
+	{
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click) { bKeys ? (void)Screen.PressKey(Key) : Click(); };
+		Do(EKeys::F10, [&] { Screen.OpenMenu(true); Screen.OpenTry(true); });
+		TestTrue(TEXT("it opens, and the match goes on"), Screen.IsTryOpen() && !Screen.IsMenuOpen() && !Test.World->IsPaused());
+		Do(EKeys::F7, [&] { Screen.SetCamera(0); });
+		TestEqual(TEXT("the lower camera"), Screen.Camera(), 0);
+		Do(EKeys::F7, [&] { Screen.SetCamera(1); });
+		TestEqual(TEXT("and the higher"), Screen.Camera(), 1);
+		Do(EKeys::Hyphen, [&] { Screen.SetBuildPercent(War::BuildPercent() - 5); });
+		Do(EKeys::Hyphen, [&] { Screen.SetBuildPercent(War::BuildPercent() - 5); });
+		TestTrue(TEXT("two steps smaller, and the Citadel with it"), War::BuildPercent() == 90 && FMath::IsNearlyEqual(Citadel->GetOwner()->GetActorScale3D().X, Wide * 0.9, 0.001));
+		Do(EKeys::Equals, [&] { Screen.SetBuildPercent(War::BuildPercent() + 5); });
+		TestEqual(TEXT("one larger"), War::BuildPercent(), 95);
+		Do(EKeys::Zero, [&] { Screen.SetBuildPercent(100); });
+		TestTrue(TEXT("as it was"), War::BuildPercent() == 100 && FMath::IsNearlyEqual(Citadel->GetOwner()->GetActorScale3D().X, Wide, 0.001));
+		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
+		TestFalse(TEXT("it closes"), Screen.IsTryOpen());
+	}
+	Screen.PressKey(EKeys::F10);
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("Esc closes it before it opens the menu"), !Screen.IsTryOpen() && !Screen.IsMenuOpen());
+
+	// A building in the hand keeps to the grid of the new size.
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+	Test.Player->Select({Smith});
+	Screen.PressKey(EKeys::F10);
+	Screen.PressKey(EKeys::B);
+	TestTrue(TEXT("the other keys work beside it"), Screen.Dialog() == EWarDialog::Buildings);
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("Esc closes the cards first"), Screen.Dialog() == EWarDialog::None && Screen.IsTryOpen());
 	return true;
 }
 
