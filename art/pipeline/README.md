@@ -94,6 +94,15 @@ Each version has one picture for each state, `hero.jpg` (nothing open) first, wi
 Another option can be added at any time (next free letter), and the design can start again from any option.
 How to draw one: `art/concepts/ui/hud/README.md`.
 
+### Panel backgrounds (T551)
+
+Every civilization has its own pictures behind the panels of the match (owner, 2026-12-27; later the player may choose).
+They are art of kind `screen` in `content/art/<race>/hud-panels/`, with the four steps of a screen, listed in the Hub at
+`/game/ui`, "Panel backgrounds", where the first three options are started. Places, sizes and words come from the match
+HUD (`ui/match-hud`) and never change here. The motif comes from the civilization's own buildings and beliefs: for the
+Dwarves, a sun of worn gold in a stone gate. The picture is always darker than the words on it.
+How to draw them: "Panel backgrounds" in `art/concepts/ui/hud/README.md`.
+
 ### Buildings (T173)
 
 Buildings have their own eight steps in `content/art/building-standard.json`:

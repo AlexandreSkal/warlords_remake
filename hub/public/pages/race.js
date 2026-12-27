@@ -9,6 +9,7 @@ import { raceStyleLink, raceStylePanel } from '../components/race-style.js';
 import { allStyles, stylePicker } from '../components/style-picker.js';
 import { chosenStyle, inStyle } from '../building-styles.js';
 import { artUrl, lightPicture } from '../art-data.js';
+import { panelsLink } from '../components/screen-options.js';
 import { catalogUnit } from '../art-compare.js';
 import { referencePanel } from '../components/reference-panel.js';
 
@@ -37,6 +38,7 @@ async function styledGrid(catalog) {
 
 export default async function render({ race: id, category }) {
   const data = await api('/api/content');
+  const panels = category ? null : panelsLink(await api('/api/art').catch(() => []), id);
   const race = data.races.find(record => record.id === id);
   if (category || !race) {
     const { races } = await api('/api/navigation');
@@ -49,6 +51,7 @@ export default async function render({ race: id, category }) {
     const style = await raceStylePanel(id);
     if (style && category === 'units') main.querySelector('h1').after(el('p', {}, raceStyleLink(id)));
     else if (style && !category) main.append(style);
+    if (!category) main.append(panels ?? '');
     return;
   }
   heading(race.name, race.path, race.draft);
@@ -74,7 +77,7 @@ export default async function render({ race: id, category }) {
         list(race.heroClasses.map(hero => link(hero, '/heroes/classes/' + hero)))) : null,
       race.schools?.length ? el('div', {}, el('h3', {}, 'Magic schools'),
         list(race.schools.map(school => link(school, '/magic/' + school)))) : null)),
-    style,
+    style, panels,
     entitySection(race, 'Economy', 'resources', race.resources ? display(race.resources) : null),
     entitySection(race, 'Roster', 'units', roster.length ? el('div', {}, roster) : null),
     entitySection(race, 'Buildings', null, buildingsList.length ? list(buildingsList) : null),

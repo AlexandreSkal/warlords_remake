@@ -1,7 +1,7 @@
 """Carved stone behind the panels (T548): our own dwarves as worn reliefs in a gothic wall.
 
 blender -b -P relief.py -- <scene> <out.png> <folder with the Poly Haven textures> [scale] [samples]
-Scenes: sheet, frieze, well, hero, slab, frame, plaque. One unit is 100 px of the 1920x1080 mock-up; y goes down as on screen.
+Scenes: sheet, frieze, well, hero, army, slab, frame, plaque. One unit is 100 px of the 1920x1080 mock-up; y goes down as on screen.
 """
 import bmesh, bpy, math, os, sys
 from mathutils import Matrix
@@ -10,10 +10,8 @@ SCENE, OUT, TEX, *REST = sys.argv[sys.argv.index('--') + 1:]
 SCALE = float(REST[0]) if REST else 2
 SAMPLES = int(REST[1]) if len(REST) > 1 else 64
 MEDIA = os.path.expanduser('~/Projects/warlords-media/art/dwarves/')
-CLIP = {'king': ('dwarf-lord/animation/idle-lean/v001/IdleLean.glb', .5), 'lord': ('dwarf-lord/animation/idle/v001/Idle.glb', .1),
-        'rune': ('runelord/animation/idle/v002/Idle.glb', .1), 'mourner': ('runelord/animation/idle-rune/v002/IdleRune.glb', .5),
-        'smith': ('dwarven-smith/animation/attack/v001/Attack.glb', .3)}
-SIZE = {'sheet': (1208, 772), 'frieze': (558, 74), 'well': (534, 150), 'hero': (430, 224), 'slab': (558, 640), 'frame': (160, 160), 'plaque': (300, 46)}
+CLIP = {'king': ('dwarf-lord/animation/idle-lean/v001/IdleLean.glb', .5)}
+SIZE = {'sheet': (1208, 772), 'frieze': (558, 74), 'well': (534, 150), 'hero': (430, 224), 'army': (370, 200), 'slab': (558, 640), 'frame': (160, 160), 'plaque': (300, 46)}
 w, h = SIZE[SCENE]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -158,6 +156,16 @@ def halo(x, y, r, depth, mat, rays=28):
     curve('rays', beams, mat, depth=.012, y=depth, fill=True)
 
 
+def portal(x, top, bottom, wide, sun):
+    """A gate cut deeper in three steps, with the sun of worn gold at its end."""
+    stone, gold = CARVED(), GOLD()
+    steps = [arch(x, top + 13 * i, bottom, wide - 26 * i, 12) for i in range(3)]
+    for i, o in enumerate(steps):
+        wall([o], .3 + .14 * i if i == 2 else 9, .14 * i)
+        mould(o, stone, .03, .14 * i - .13)
+    halo(x, sun, wide * .2, .5, gold, 28)
+
+
 def light(kind, energy, rotation, colour, angle=.2):
     d = bpy.data.lights.new(kind, 'SUN'); d.energy, d.angle, d.color = energy, angle, colour
     o = bpy.data.objects.new(kind, d); o.rotation_euler = rotation; put(o)
@@ -174,33 +182,17 @@ if SCENE == 'sheet':
     for x, flip in ((157, True), (1022, False)):
         halo(x, 200, 78, .26, gold)
         figure('king', x + (10 if flip else -10), 735, 560, .22, .9, flip)
-elif SCENE == 'frieze':
-    stone, gold = CARVED(1.5), GOLD()
+elif SCENE == 'frieze':  # a row of empty arches; the sun comes up behind the title
+    stone, gold = CARVED(), GOLD()
     step = 558 / 9
-    holes = [arch(step * (i + .5), 5, 90, step * .82, 8) for i in range(9)]
-    wall(holes, .2)
-    for i, o in enumerate(holes):
-        mould(o, gold if i == 4 else stone, .018)
-        if i != 4:
-            figure(['lord', 'king', 'rune', 'smith'][i if i < 4 else 8 - i], step * (i + .5), 76, 52, .12, 1.7, i < 4)
-elif SCENE == 'well':
-    stone, gold = CARVED(), GOLD()
-    holes = [arch(x, 8, 170, 92, 10) for x in (300, 392, 484)]
-    wall(holes, .24)
+    holes = [arch(step * (i + .5), 5, 90, step * .82, 8) for i in range(9) if abs(i - 4) > 1] + [arch(279, -34, 90, step * 2.7, 16)]
+    wall(holes, .3)
     for o in holes:
-        mould(o, stone, .025)
-    halo(392, 46, 20, .2, gold, 20)
-    for who, x, flip in (('smith', 300, True), ('king', 386, False), ('rune', 484, False)):
-        figure(who, x, 152, 108, .14, 1, flip)
-elif SCENE == 'hero':
-    stone, gold = CARVED(), GOLD()
-    holes = [arch(352, 8, 260, 128, 12), arch(232, 30, 260, 96, 10)]
-    wall(holes, .26)
-    for o in holes:
-        mould(o, stone, .032)
-    halo(352, 74, 32, .22, gold, 24)
-    figure('rune', 352, 226, 172, .16, 1, True)
-    figure('mourner', 238, 226, 132, .16)
+        mould(o, stone, .018)
+    halo(279, 66, 46, .2, gold, 36)
+elif SCENE in ('well', 'hero', 'army'):  # the portal with the sun, at the right, away from the words
+    x, top, wide, sun = {'well': (440, 6, 150, 60), 'hero': (346, 8, 150, 78), 'army': (292, 8, 136, 74)}[SCENE]
+    portal(x, top, h + 40, wide, sun)
 elif SCENE == 'slab':
     wall([], .3)
 elif SCENE == 'frame':

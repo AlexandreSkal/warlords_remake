@@ -2,7 +2,6 @@
 <html lang="en"><meta charset="utf-8"><title>Warlords HUD mock-ups, second round</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="hud.css" rel="stylesheet">
-<link href="gothic.css" rel="stylesheet">
 <style>
 .big{height:19px}.big b{position:absolute;inset:0;text-align:center;font-size:15px;line-height:19px;text-shadow:0 0 3px #000,0 1px 2px #000}
 .four{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.four span{color:var(--soft);font-size:15px;display:block}.four b{font-size:20px}
@@ -20,8 +19,8 @@
 .ctrl.small{width:52px;height:52px}.ctrl.small .bar{height:5px}.ctrl.small em{min-width:16px;height:18px;font-size:15px;line-height:18px}.ctrl.small b{right:3px;bottom:5px;font-size:17px;line-height:1}
 </style>
 <body><script>
-const q=new URLSearchParams(location.search),P=q.get('p')||'d',S=q.get('s')||'hero',R4=q.get('r')=='4',R3=R4||q.get('r')=='3' // r=3: E as the owner chose it, with what they asked for; r=4: the same on carved stone (gothic.css)
-if(R4)document.body.className='gothic'
+const q=new URLSearchParams(location.search),P=q.get('p')||'d',S=q.get('s')||'hero',R4=q.get('r')=='4',R3=R4||q.get('r')=='3' // r=3: E as the owner chose it, with what they asked for; r=4: the same with the panel backgrounds of a civilization, &race=dwarves (panels-<race>.css)
+if(R4){document.body.className='gothic';document.head.insertAdjacentHTML('beforeend',`<link href="panels-${q.get('race')||'dwarves'}.css" rel="stylesheet">`)}
 const img=(n,c='')=>`<img src="assets/${n}" class="${c}">`,ic=n=>img(`icon_${n}.png`)
 const at=(x,y,w,h,html,c='')=>`<div class="at solid ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</div>`
 const plate=(x,y,w,h,html,c='',pad='')=>at(x,y,w,h,`<div class="in" style="${pad}">${html}</div>`,'plate '+c)
@@ -92,7 +91,7 @@ if(P=='d'){ // round portrait, quick spells under the numbers
 H+=plate(1642,802,266,266,map,'mapplate',R4?'padding:11px':'padding:9px')
 if(P=='f')H+=plate(470,856,346,212,`<div class="grid" style="grid-template-columns:repeat(5,1fr);grid-auto-rows:60px">${commands(15)}</div>`)
 else H+=plate(1350,868,286,200,`<div class="grid" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:56px">${commands(12)}</div>`)
-if(S=='army')H+=plate(P=='f'?1266:974,868,370,200,`<h2 style="font-size:25px;line-height:1">18 units</h2><p style="color:var(--soft);margin:2px 0 10px">Click picks a type, Shift+click drops it</p><div class="row" style="gap:6px">${[['dwarf-infantry',8,90],['dwarf-crossbow',5,70],['dwarf-berserker',2,100],['runelord',1,55],['ballista',2,80]].map(([u,n,v])=>`<div class="thumb face" style="width:62px;height:62px;box-shadow:0 0 0 1px #57482c">${img(u+'.png')}<b>${n}</b>${bar(v)}</div>`).join('')}</div>`)
+if(S=='army')H+=plate(P=='f'?1266:974,868,370,200,`<h2 style="font-size:25px;line-height:1">18 units</h2><p style="color:var(--soft);margin:2px 0 10px">Click picks a type, Shift+click drops it</p><div class="row" style="gap:6px">${[['dwarf-infantry',8,90],['dwarf-crossbow',5,70],['dwarf-berserker',2,100],['runelord',1,55],['ballista',2,80]].map(([u,n,v])=>`<div class="thumb face" style="width:62px;height:62px;box-shadow:0 0 0 1px #57482c">${img(u+'.png')}<b>${n}</b>${bar(v)}</div>`).join('')}</div>`,'armyplate')
 H+=popup(1350,794,558)
 if(S=='sheet'){
  const slot=(x,y,w,h,name,pic,c='')=>`<div class="slot ${pic?'':'empty'} ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${pic?img(`gear-${pic}.png`):''}<small>${name}</small></div>`

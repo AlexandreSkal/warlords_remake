@@ -1,8 +1,9 @@
 import { api } from '../api.js';
 import { el, link, main, empty } from '../dom.js';
 import { heading } from '../components/page.js';
+import { artUrl } from '../art-data.js';
 import { commentButton } from '../components/comments.js';
-import { screensPanel } from '../components/screen-options.js';
+import { panelsPanel, screensPanel } from '../components/screen-options.js';
 
 const positions = {
   'corner-top-left': [12,12,220,142], top: [244,12,472,64], 'corner-top-right': [728,12,220,142],
@@ -41,7 +42,9 @@ function wireframe(records) {
 export default async function render() {
   heading('UI');
   main.append(el('p', {}, link('Layout of the match screen', '/game/ui/layout'), ' · where each part sits at 1920x1080 and 1280x720, and the keys (T543).'));
-  main.append(screensPanel(await api('/api/art').catch(() => [])));
+  const [arts, { races }] = await Promise.all([api('/api/art').catch(() => []), api('/api/catalog').catch(() => ({ races: [] }))]);
+  main.append(screensPanel(arts));
+  if (races.length) main.append(panelsPanel(arts, races, run => location.assign(artUrl(run.race, run.unit))));
   const { ui = [] } = await api('/api/content');
   if (!ui.length) return main.append(empty('No interface designs yet.'));
   main.append(el('p', {}, 'HUD components · 16:9 schematic. Select an area to inspect its record.'),

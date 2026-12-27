@@ -585,3 +585,31 @@ test('a screen of the game goes through options, design and Unreal, and takes mo
   // Only screens take these.
   assert.equal((await call('/api/runs', { ...archer, more: true, note: 'x' })).status, 409);
 });
+
+test('each civilization has the backgrounds of its panels, with the flow of a screen and orders of its own (T551)', async t => {
+  const { call, pair, content, root, calls, finish } = await setup(t);
+  await pair();
+  await cp(join(hub, '../content/art/screen-standard.json'), join(content, 'art/screen-standard.json'));
+  const panels = { race: 'wood-elves', unit: 'hud-panels' };
+  assert.equal((await call('/api/art', { ...panels, name: 'Panel backgrounds', kind: 'screen' })).status, 201);
+  const add = key => addFile({ content, media: join(root, 'media') }, { ...panels,
+    stage: key.split('/')[0], slot: key.split('/')[1], name: 'hero.png', data: Buffer.from(key) });
+  const press = async input => {
+    const answer = await call('/api/runs', { ...panels, ...input });
+    assert.equal(answer.status, 201, answer.data.error);
+    await finish();
+    await new Promise(resolve => setTimeout(resolve, 5));
+    const prompt = promptOf((await calls('launch')).at(-1));
+    assert.match(prompt, /\(the panel backgrounds of a civilization\)/);
+    assert.match(prompt, /"Panel backgrounds"/);
+    assert.match(prompt, /style wood-elves/);
+    assert.doesNotMatch(prompt, /three different layouts|content\/ui\/layout\.json/);
+    return prompt;
+  };
+  assert.match(await press({ stage: 'options' }), /three/i);
+  for (const letter of 'abc') await add('concept/option-' + letter);
+  assert.match(await press({ stage: 'concept', option: 'concept/option-b' }), /darker than the words/);
+  await add('concept/character');
+  assert.match(await press({ more: true, note: 'More roots' }), /beside those[^]*More roots/);
+  assert.match(await press({ stage: 'game', version: 'v001' }), /civilization of the player/);
+});

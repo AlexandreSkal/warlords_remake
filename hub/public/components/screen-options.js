@@ -31,8 +31,35 @@ export function screenOptions(art, done) {
 
 const stateOf = ({ steps }) => (steps ? steps.done + ' of ' + steps.total + ' steps' + (steps.next ? ' · Next: ' + steps.next : ' · All done') : '');
 
+// What is behind the panels of the match, one set for each civilization (T551): art of kind screen that belongs to a race.
+const panelsUnit = 'hud-panels';
+const panelsName = 'Panel backgrounds';
+const panelsOf = (arts, race) => arts.find(art => art.race === race && art.unit === panelsUnit);
+
+async function firstPanels({ id: race, name }) {
+  await createArt({ race, unit: panelsUnit, name: name + ': panel backgrounds', kind: 'screen' }).catch(failure => { if (!failure.existing) throw failure; });
+  return { race, unit: panelsUnit, stage: 'options' };
+}
+
+export function panelsPanel(arts, races, done) {
+  return el('section', { class: 'panel', 'aria-label': panelsName }, el('h2', {}, panelsName),
+    el('p', { class: 'muted' }, 'What is behind the panels of the match, one set for each civilization. The places and the words are those of the Match HUD.'),
+    el('ul', { class: 'screen-list' }, races.filter(race => race.id !== 'common').map(race => {
+      const art = panelsOf(arts, race.id);
+      return el('li', {}, art?.cover ? el('img', { src: art.cover, ...lightPicture(art.cover, art.coverHash, '20rem'), alt: '', loading: 'lazy' }) : null,
+        art ? el('div', {}, el('strong', {}, link(race.name, artUrl(race.id, panelsUnit))), el('br'), el('small', { class: 'muted' }, stateOf(art)))
+          : el('div', {}, el('strong', {}, race.name), runButton('Draw three options', () => firstPanels(race), done, { class: 'quiet' })));
+    })));
+}
+
+// On the page of a race: its own, once it has them.
+export function panelsLink(arts, race) {
+  const art = panelsOf(arts, race);
+  return art ? el('p', {}, link(panelsName, artUrl(race, panelsUnit)), ' ', el('small', { class: 'muted' }, stateOf(art))) : null;
+}
+
 export function screensPanel(arts) {
-  const screens = arts.filter(art => art.kind === 'screen');
+  const screens = arts.filter(art => art.kind === 'screen' && art.race === 'ui');
   const error = el('p', { class: 'field-error', role: 'alert' });
   const name = el('input', { id: 'new-screen', required: '', maxlength: '80', autocomplete: 'off', placeholder: 'Main menu' });
   const form = el('form', { class: 'edit-form' }, el('div', { class: 'edit-field' }, el('label', { for: 'new-screen' }, 'Name'), name),

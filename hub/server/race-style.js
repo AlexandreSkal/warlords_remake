@@ -38,6 +38,7 @@ export async function loadRaceStyle(content, race) {
   const errors = validateRaceStyle(style, race);
   if (errors.length) throw Object.assign(new Error('Invalid race style: ' + errors.join('; ')), { status: 500 });
   const references = (await raceArt(content, race)).flatMap(art => {
+    if (art.kind === 'screen') return []; // the backgrounds of its panels (T551)
     const slot = art.slots['concept/character'];
     const version = slot?.versions.find(entry => entry.id === slot.approved);
     if (!version) return [];
