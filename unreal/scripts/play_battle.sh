@@ -22,7 +22,7 @@ if [ "${3:-}" != "--run" ]; then
 fi
 out="${MATCHES_DIR:-$here/../../../warlords-media/matches}"
 mkdir -p "$out/logs"; out="$(realpath "$out")"; log="$out/logs/$name.log"
-timeout "${MATCH_TIMEOUT:-1800}" "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" "$map" -game -nullrhi -unattended -nosplash -nosound \
+timeout "${MATCH_TIMEOUT:-1800}" "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" "$map" -game -nullrhi -unattended -WarSky=fine -nosplash -nosound \
   -benchmark -fps=20 -stdout -WarRecord="$out" -WarBatch="$name" -WarBuild="$build" -WarLongest="${LONGEST:-900}" -WarQuit > "$log" 2>&1 || true
 grep -aq 'The record of this match: /' "$log" || { echo "BROKEN, see $log"; exit 1; }
 grep -aoE 'The match is over: .*' "$log" || echo "no winner in time"

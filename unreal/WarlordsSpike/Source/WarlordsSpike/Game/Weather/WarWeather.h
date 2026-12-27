@@ -18,8 +18,8 @@ class UWarMatch;
 /** What the player chose: day and night by turns, or one of them for good. */
 enum class EWarTime : uint8 { Cycle, Day, Night, Count };
 
-/** Rainy: light rain or a storm by chance, and it changes again and again. */
-enum class EWarSky : uint8 { Fine, Rainy, Light, Storm, Count };
+/** Turns: rain, light or a storm, comes and goes by chance; or one weather for good. */
+enum class EWarSky : uint8 { Turns, Fine, Light, Storm, Count };
 
 /** Whose rain and thunder are heard (T547): made for Warlords, those of WBC2 to compare, or none. */
 enum class EWarWeatherSound : uint8 { Ours, Wbc2, None, Count };
@@ -30,7 +30,7 @@ enum class EWarRain : uint8 { None, Light, Storm };
 /** How the world looks at one moment; what content/effects/weather.json says of night, light rain and storm, mixed. */
 struct FWarSkyLook
 {
-	float Sun = 1.f, Sky = 1.f, UnitLight = 1.f, Saturation = 1.f, Fog = 1.f, Wet = 0.f, Drops = 0.f, Speed = 1200.f, Lean = 0.f;
+	float Sun = 1.f, Sky = 1.f, UnitLight = 1.f, Saturation = 1.f, Fog = 1.f, Wet = 0.f, Drops = 0.f, Opacity = 0.f, Rings = 0.f, Speed = 1200.f, Lean = 0.f;
 	FLinearColor SunColour = FLinearColor::White, Tint = FLinearColor::White;
 
 	static FWarSkyLook Mix(const FWarSkyLook& A, const FWarSkyLook& B, float Share);
@@ -43,7 +43,8 @@ struct FWarSkyLook
  * (content/mechanics/weather-modifier.json); units gain or lose Combat with it
  * by race. The rest is only for show: it dims the lights of the map, lets rain
  * fall around the view and throws lightning in a storm. By day in fine weather
- * it leaves the map as it was made. Its dice are not those of the match.
+ * it leaves the map as it was made. Its dice are not those of the match, but
+ * -WarSeed brings the same weather again; -WarSky=fine keeps it fine.
  */
 UCLASS()
 class WARLORDSSPIKE_API UWarWeather : public UTickableWorldSubsystem
@@ -89,6 +90,7 @@ public:
 	virtual TStatId GetStatId() const override;
 
 private:
+	/** Rain may begin, change or end. */
 	void Roll();
 	void ReadLooks();
 	/** The lights as the map has them; false for a map without a sun. */
@@ -122,12 +124,12 @@ private:
 	FVector4 SaturationWas = FVector4(1, 1, 1, 1), GainWas = FVector4(1, 1, 1, 1);
 
 	EWarTime Chosen = EWarTime::Cycle;
-	EWarSky ChosenSky = EWarSky::Fine;
+	EWarSky ChosenSky = EWarSky::Turns;
 	EWarRain Falls = EWarRain::None;
 	double RollAt = 0.0;         // seconds of the match
 	double StruckAt = -100.0, StrikeAt = 0.0; // seconds of the world
 	int32 Struck = 0;
-	float DaySeconds = 360.f, NightSeconds = 360.f, RollSeconds = 100.f, StormChance = 0.4f;
+	float DaySeconds = 360.f, NightSeconds = 360.f, RollSeconds = 100.f, BeginChance = 0.25f, EndChance = 0.5f, StormChance = 0.4f;
 
 	FWarSkyLook NightLook, LightLook, StormLook, Shown;
 	FLinearColor Dusk = FLinearColor::White, BoltColour = FLinearColor::White;

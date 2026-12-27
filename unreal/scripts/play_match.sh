@@ -65,9 +65,10 @@ if [ "$1" = "--hands" ]; then
   computers='?Computers=3?Hero=WarlordsHeroCheck'
   rm -f "$here/../WarlordsSpike/Saved/SaveGames/WarlordsHeroCheck.sav"
   check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
+sky=-WarSky=fine; [ "$1" = "--watch" ] && sky="" # no rain by chance in the pictures
 export MATCH_LOG="$log" # the script reads there that the match is over
 timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
-  -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
+  $sky -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
   -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
 grep -aE 'LogPython: (MATCH|HUD|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
 grep -aqE '(MATCH|HUD) DONE' "$log" && ! grep -aqE '(MATCH|HUD) FAIL' "$log"

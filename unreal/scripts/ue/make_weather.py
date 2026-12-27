@@ -63,7 +63,7 @@ return Pale * Bright;""", {
         "UV": (uv, ""),
         "Fade": (fade, ""),
         "Strength": (g.scalar("Strength", 0.5), ""),
-        "Pale": rgb(g, "Pale", (0.62, 0.70, 0.80)),
+        "Pale": rgb(g, "Pale", (0.52, 0.59, 0.68)),
         "Bright": (g.scalar("Bright", 1.0), ""),
     }, {"return": 3, "Opacity": 1})
     g.out(look, MP.MP_EMISSIVE_COLOR)
@@ -85,6 +85,7 @@ def ground():
         "N": (rgb3(g, normal), ""),
         "Time": (g.node(unreal.MaterialExpressionTime), ""),
         "Wet": (g.scalar("Wet", 1.0), ""),
+        "Rings": (g.scalar("Rings", 0.1), ""),
         "Wide": (g.scalar("Wide", 3500.0), ""),
         "Bright": (g.scalar("Bright", 1.0), ""),
         "Shine": rgb(g, "Shine", (0.62, 0.72, 0.85)),
