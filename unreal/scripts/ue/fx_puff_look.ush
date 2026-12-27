@@ -36,9 +36,12 @@ if (kind >= 5)
 	float fade;
 	if (kind == 5)
 	{
-		float at = min(age * 31.0, 30.99), n = floor(at), first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
+		// Strength below 1: it only keeps a breath going, so it comes in open, without the round front of a new one.
+		bool more = Strength < 0.99;
+		float at = min(more ? lerp(10.0, 31.0, age) : age * 31.0, 30.99), n = floor(at), first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
 		gas = fx.Film(Jets, JetsSampler, float2(UV.x, 1.0 - UV.y), first + n, first + n + 1.0, at - n);
-		fade = saturate(age * 6.0) * saturate((1.0 - age) * 4.0) * smoothstep(0.0, 0.1, UV.x); // no ball at the lips when it is born
+		gas.r *= lerp(0.5, 1.0, saturate(at / 14.0)); // the round front of a young jet would be a pale disc
+		fade = saturate(age * (more ? 3.0 : 6.0)) * saturate((1.0 - age) * 4.0) * smoothstep(0.0, 0.1, UV.x); // no ball at the lips when it is born
 	}
 	else
 	{

@@ -453,7 +453,8 @@ void UWarEffects::Pour(FBreath& Each, float DeltaTime)
 		New.At = From - Along * Length * 0.1f; // the film is thin at its start
 		New.Speed = Way * (Each.Jets == 1 ? 1.12f : 1.26f);
 		New.Falls = Each.bOwned ? MouthRises : 0.f;
-		New.Seconds = Each.Jets == 1 ? 0.95f : 1.1f;
+		New.Seconds = Each.Jets == 0 ? 1.1f : 0.95f;
+		New.Strength = Each.Jets < 2 ? 1.f : 0.9f; // below 1 it goes on with a breath and has no front
 		New.Size = New.Grown = FMath::Max(Length * 0.52f, BreathWidth) * (Each.Jets == 1 ? 0.8f : 1.f);
 		Puff(New);
 		++Each.Jets;
