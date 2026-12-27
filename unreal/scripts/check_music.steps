@@ -1,0 +1,25 @@
+move 640 360
+scene 990 -7210
+300
+key H
+150
+click 640 420 right
+200
+key F10
+20
+shot {OUT}/panel-ours.png
+40
+key F3
+20
+shot {OUT}/panel-wbc2.png
+200
+key F2
+240
+key F3
+20
+shot {OUT}/panel-off.png
+150
+key F3
+240
+key F10
+60

@@ -163,7 +163,7 @@ void UWarMusic::Play(FName Piece)
 			Component->Play();
 		}
 	}
-	UE_LOG(LogWar, Display, TEXT("Music: %s, %s"), *Piece.ToString(), *Now.ToString());
+	UE_LOG(LogWar, Display, TEXT("Music: %s/%s, %s"), Chosen == EWarMusic::Wbc2 ? TEXT("wbc2") : TEXT("ours"), *Piece.ToString(), *Now.ToString());
 }
 
 void UWarMusic::Stop()

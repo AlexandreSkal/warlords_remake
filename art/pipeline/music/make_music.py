@@ -99,6 +99,7 @@ def finish(piece, seed):
 
 def theirs():
     import soundfile as sf
+    MEDIA.mkdir(parents=True, exist_ok=True)
     for piece, wanted in PIECES["pieces"].items():
         y, rate = sf.read(WBC2 / wanted["like"])
         keep(f"{piece}-wbc2", level(y, rate), rate)
