@@ -27,6 +27,8 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 
 ## For steps 9 and 10
 
+In Unreal since T546 (`unreal/units/firebat.json`), without the fire of the attack and of the burst.
+
 - `fire` frame 12: the ball leaves the mouth, 0.6 m in front and 1.3 m up. `hit` frame 15 is the damage.
 - After `burst` the clip holds the body 4 m under the ground, so it is gone even if the game does not hide it. Start the
   ball of fire on that frame, at the body, about 2.2 m up; 2.7 m wide in the film.

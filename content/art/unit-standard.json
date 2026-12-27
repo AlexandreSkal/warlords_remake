@@ -46,6 +46,7 @@
     "/Game/Warlords/BatteringRam/BP_BatteringRamUnit": "dwarves/asba",
     "/Game/Warlords/Catapult/BP_CatapultUnit": "dwarves/asca",
     "/Game/Warlords/Griffon/BP_GriffonUnit": "dwarves/aari",
+    "/Game/Warlords/Firebat/BP_FirebatUnit": "dwarves/aafb",
     "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
     "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit": "dwarves/dwarf-berserker",
     "/Game/Warlords/Minotaur/BP_MinotaurUnit": "minotaurs/minotaur",
