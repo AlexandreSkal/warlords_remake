@@ -1,7 +1,7 @@
 ---
 id: T547
 title: The sound of rain and thunder
-status: review
+status: retired
 implementer: claude
 reviewer: claude
 branch: claude/T547-rain-thunder-sounds
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: In a match press F10, choose Storm, and compare Ours with WBC2 (F4). Say which sounds better and whether the loudness is right.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -48,3 +48,5 @@ The owner (2026-12-27): make the sounds of rain and thunder.
 ## Review
 
 Own review only; no independent critic ran. Nobody has listened to the sounds yet.
+
+The owner refused these sounds (2026-12-27); replaced by T558.
