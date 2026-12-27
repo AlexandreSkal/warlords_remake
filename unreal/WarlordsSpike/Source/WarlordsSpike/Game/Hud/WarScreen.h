@@ -174,9 +174,9 @@ public:
 	void SetTime(EWarTime Wanted);
 	void SetSky(EWarSky Wanted);
 	void SetWeatherSound(EWarWeatherSound Wanted);
-	/** Whose music, or none (T556). */
+	/** Music, or none (T557). */
 	UWarMusic& Music() const;
-	void SetMusic(EWarMusic Wanted);
+	void SetMusic(bool bOn);
 	FString BloodName() const;
 	void NextBlood();
 	void Restart();

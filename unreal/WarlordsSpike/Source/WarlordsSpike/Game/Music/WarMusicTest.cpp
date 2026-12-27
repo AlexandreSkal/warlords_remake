@@ -102,8 +102,7 @@ bool FWarMusicChoiceTest::RunTest(const FString&)
 	Test.Music.Listen(*Test.Player);
 	Test.Run(1.f);
 	const FName First = Test.Music.Playing();
-	Test.Music.Choose(EWarMusic::Wbc2);
-	TestEqual(TEXT("the same piece in the other version"), Test.Music.Playing(), First);
+	TestTrue(TEXT("on from the start"), Test.Music.IsOn() && !First.IsNone());
 	Test.Music.Next();
 	const FName Second = Test.Music.Playing();
 	TestTrue(TEXT("another one at once"), !Second.IsNone() && Second != First);
@@ -115,11 +114,11 @@ bool FWarMusicChoiceTest::RunTest(const FString&)
 	Test.Run(3.f);
 	TestEqual(TEXT("and back"), Test.Music.Loudness(), Full);
 
-	Test.Music.Choose(EWarMusic::None);
+	Test.Music.SetOn(false);
 	Test.Run(8.f);
 	Test.Music.Next();
 	TestTrue(TEXT("silent when the player wants it"), Test.Music.Playing().IsNone());
-	Test.Music.Choose(EWarMusic::Ours);
+	Test.Music.SetOn(true);
 	Test.Run(4.f);
 	TestFalse(TEXT("and heard again"), Test.Music.Playing().IsNone());
 	return true;
