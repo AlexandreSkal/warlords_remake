@@ -7,8 +7,8 @@
   "unitId": "aadr",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -140,6 +140,108 @@
         }
       ],
       "title": "Moderna: Asas de Borda Azul"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:07:32.992Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 149800,
+              "sha256": "dcd4ef4dc772cfbc536602be93d0ed0421fda63e679af8c975ee0fa29b1a8d17"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 75000,
+              "sha256": "7e9fa8d895dcc254305ef5b26f48fa93900ad0218deb6346457c9c1b37a771b3"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 213800,
+              "sha256": "5bff4130291d5089fb70d758ba99cf47ba7ff5f1bfff0036275234d19ac5091e"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 107000,
+              "sha256": "a71454be7d49b214eaa73217755ecd425fe9b6ccc9b540d370c185bb0503e670"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 257064,
+              "sha256": "74effd372821b37365f9bd821446b4c466868a7fc82c0e4d700c4cadd3ea46c6"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 128632,
+              "sha256": "c2eab7eb1363c3cc043f287cbf740b8044237454fbd8db8d3561aebccadd472b"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 245800,
+              "sha256": "a290ba8c20e9f28b202d0498ec68ac379d928ba10a69fcfe625d7f4e7f5002dd"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 123000,
+              "sha256": "82fba2eeaa463e75c07b621e3c32179c3e6d54ebf75d7dc02dd1b2d99f8ca746"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 371672,
+              "sha256": "4ac714511703477338341e68905c94f49b6da898e9911ca4fe6c01b75d53464e"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 186360,
+              "sha256": "5ec8f26e0e72bb5f071d89f9f27f5e483497cefccfb3bc45a225fb768e552c34"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T02:07:59.313Z",
+      "by": "owner",
+      "concept": null
     }
   }
 }
