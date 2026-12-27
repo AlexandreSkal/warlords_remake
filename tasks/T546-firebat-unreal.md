@@ -30,7 +30,7 @@ Owner, in chat (2026-12-27): take the Firebat to Unreal. Art step `unreal`, and 
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Selected by a click and ordered by clicks to fly and to attack, in a match
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported (assets copied from the worktree) and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v003; then mark `audit`
 
 ## Implementer report
@@ -47,6 +47,8 @@ Owner, in chat (2026-12-27): take the Firebat to Unreal. Art step `unreal`, and 
 The contact frame failed first and passes now; 23 of 23 `Warlords.Game.Combat` in the worktree. Hub tests: 325 pass, 1 cannot
 start there (`send.test.js`, the package `sharp` is not installed in the worktree); it passes in the primary checkout.
 The editor crashed while closing after the import; all steps were done and the assets load. Not looked at: Walk, a flock, `L_Westeros`.
+
+In the primary checkout after the merge: built, 175 of 175 `Warlords.Game`, 333 of 333 Hub tests, a Firebat selected by a click in a match.
 
 ## Review
 
