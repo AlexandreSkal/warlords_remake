@@ -636,6 +636,11 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 		Mine.StruckAt = Aim;
 	}
 	Shot.To = Mine.StruckAt;
+	if (const FVector2f& Leaves = Shot.By.Arms->Leaves; !Leaves.IsZero())
+	{
+		Shot.From += (Shot.To - Shot.From).GetSafeNormal2D() * Leaves.X;
+		Shot.From.Z = GroundOf(Body) + Leaves.Y;
+	}
 	if (Mine.MissedBy > 0)
 	{
 		static const float Most = Number(TEXT("missile-flight"), TEXT("stray-cells")), Steady = Number(TEXT("missile-flight"), TEXT("steady-cells")),
