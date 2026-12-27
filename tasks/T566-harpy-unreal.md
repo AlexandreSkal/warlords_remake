@@ -31,7 +31,7 @@ Owner, in chat (2026-12-27): the clips are approved, the fall stays as her death
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Selected by a click and ordered by clicks to fly and to attack, in a match
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported (assets copied from the worktree) and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
 ## Implementer report
@@ -40,12 +40,15 @@ Owner, in chat (2026-12-27): the clips are approved, the fall stays as her death
 - No building trains her: in WBC2 she belongs to the Undead, Orcs, Dark Elves and Daemons. So there is no button or key to
   test; the match puts her there with `War.Hud bring harpy 1 X Y`. Whether the Dwarves get her is for the owner.
 - As the Eagle: flying is only a look. She goes round what a walker does.
+- Her card in the match has no picture yet, only the letters "Ha".
 - Not looked at: the slow Walk in a match, a flock, `L_Westeros`.
 
 ## Validation results
 
 The contact frame failed first and passes now; 23 of 23 `Warlords.Game.Combat` in the worktree. One run beside the audit
 failed `Breath` on `Error moving file` (`unreal/NOTES.md`, two engines at once); alone it passed twice.
+
+In the primary checkout after the merge: built, 185 of 185 `Warlords.Game`, 344 of 344 Hub tests, a Harpy selected by a click in a match.
 
 ## Review
 
