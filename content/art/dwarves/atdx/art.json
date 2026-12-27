@@ -2036,6 +2036,127 @@
         }
       ],
       "title": "Voice"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:38:50.846Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,938 triangles. The king's arms are cut free from his lap and belly, where the light model had grown together, so that he can lift the hammer (T540)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2302555,
+              "sha256": "121805f5dc1c9dddcbb70f35d9a70f6a086a686ff2ecade3646fc945091d7b9c"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4993148,
+              "sha256": "6def2b4317f6a2f561ed17e2afbb6943e99ee9ee969bb30fcbbf45ff3ba3aa35"
+            },
+            {
+              "name": "atdx-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9972544,
+              "sha256": "3b7df05255f365b475fcd7e307924f055c46fab0982722364b068d876cbad0af"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/atdx/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; every point where model/light has it. Copies (bearers, shields, poles, shoulder pads) share their part of the texture. Up close a plain dark patch shows on his left thigh beside the forearm"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Assembled"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:38:51.039Z",
+          "author": "claude",
+          "note": "Own skeleton of 34 bones, limit 35, not the humanoid one: throne, banners, the king's back, head and arms, and one set of legs for each pair of bearers, who walk in step as in WBC2; each bearer turns his own head. Rows: step, passing step, looking round, raising the hammer, striking, fallen (T540)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4492532,
+              "sha256": "5a0dc9f51f5fe511008a1366e1310f53a26ce7b0cb534824a096f4c53a2b9b0e"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1181802,
+              "sha256": "53bb8460ff9c687850869c4e819f2639083c85caa0b080e697832fc16907e442"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 412773,
+              "sha256": "9deef877d61176059997bc06a8fcf23fe38251957716e1fe9e3e493617e5c51b"
+            },
+            {
+              "name": "atdx.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9996156,
+              "sha256": "243de57c1eed60be8abf21338ced6bed47b02d5ad6dea6192958c4935b9f9138"
+            },
+            {
+              "name": "SK_Titan.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8953868,
+              "sha256": "89e409c51be7c34b499eee0b4075b842b5fe31072e92e35465f12bd94fdea4f1"
+            },
+            {
+              "name": "atdx.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9600022,
+              "sha256": "6559c4d8aa1fa0066fec4777efbcda8536fb51bf378935cccee59d17afe9c6dd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/atdx/rig: titan.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes in seven poses. The poses only test the bones, they are not the final animation; the two men of a pair always step alike"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Skeleton"
     }
   },
   "steps": {
