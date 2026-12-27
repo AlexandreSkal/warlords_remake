@@ -470,6 +470,34 @@ test('a new effect goes from its concept to Unreal beside the other stages (T531
   assert.equal((await vfx()).action.type, 'approve', 'a newer concept opens it again');
 });
 
+test('an effect of the library is made again in a chat of its own (T536)', async t => {
+  const { add, press, last, finish, call } = await vfxSetup(t);
+  const redo = (redoEffect, note) => call('/api/runs', { redoEffect, note });
+  for (const bad of ['none', 'constructor', 7]) assert.equal((await redo(bad, 'Hotter')).status, 404, String(bad));
+  assert.equal((await redo('breath', ' ')).status, 400, 'a note says what is wrong');
+  const run = await redo('breath', 'Looks like a cloud');
+  assert.equal(run.status, 201, run.data.error);
+  assert.deepEqual([run.data.track, run.data.effect, run.data.name], ['effect', 'breath', 'Effect: Dragon breath']);
+  const prompt = await last();
+  assert.match(prompt, /art\/pipeline\/vfx\.md/);
+  assert.match(prompt, /`breath`[\s\S]*wood-elves\/drake[\s\S]*Looks like a cloud/);
+  assert.equal((await redo('breath', 'Again')).status, 409, 'one chat for each effect');
+  assert.equal((await redo('blood', 'Less')).status, 201, 'an effect of no unit too');
+  assert.match(await last(), /Blood/);
+  assert.equal((await redo('magic', 'Blue')).status, 201);
+  assert.match(await last(), /make the effect "Spells"/, 'an idea is made for the first time');
+  assert.equal((await press({ stage: 'options' })).status, 201, 'the units go on');
+
+  // The Unreal part of the effects of a unit waits for the effect it would take.
+  await finish();
+  await redo('arrows', 'Thinner');
+  await add('model/assembled', 'in-game.png');
+  assert.equal((await press({ vfx: 'unreal', effect: 'arrows' })).status, 409);
+  await finish();
+  assert.equal((await press({ vfx: 'unreal', effect: 'arrows' })).status, 201);
+  assert.equal((await redo('arrows', 'Thinner still')).status, 409, 'and the other way round');
+});
+
 test('a unit takes an effect that exists (T531)', async t => {
   const { add, vfx, press, last, finish, content } = await vfxSetup(t);
   const link = effect => press({ vfx: 'unreal', effect });

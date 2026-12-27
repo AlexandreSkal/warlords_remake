@@ -107,6 +107,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
   (films in `~/Projects/warlords-media/effects/`) and says who uses each one, `settings.json` is read by the game.
   Effects of a unit are made or linked in its Flow, "VFX" (T531): art slots `vfx/concept` and `vfx/attack`.
+  How to make or redo one: `art/pipeline/vfx.md` (T536), followed by the chats that "Redo this effect" opens.
 - `hub/`: web app (Node, port 5173) to browse design content, the WBC2
   reference and leave feedback. Runs as systemd user service
   `warlords-hub`. See `hub/README.md`.

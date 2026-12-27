@@ -138,7 +138,11 @@
       "clips": [
         {
           "file": "breath",
-          "label": "The Dragon against a group of dwarves"
+          "label": "New fire (T536): the Dragon against a group of dwarves"
+        },
+        {
+          "file": "breath-before",
+          "label": "Before"
         }
       ],
       "games": {

@@ -16,7 +16,7 @@ import { deviceStore } from './devices.js';
 import { loadEffects } from './effects.js';
 import { writeJson } from './files.js';
 import { loadStandards } from './unit-standard.js';
-import { attackSlot, buildVfxPrompt, conceptSlot, effectFor, isVfxSlot, vfxOf } from './vfx.js';
+import { attackSlot, buildEffectPrompt, buildVfxPrompt, conceptSlot, effectFor, isVfxSlot, vfxOf } from './vfx.js';
 
 const execute = promisify(execFile);
 const fileName = 'runs.json';
@@ -169,6 +169,36 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     return { vfx: vfxOf(art, await effectsNow()) };
   });
 
+  async function launch(prompt) {
+    const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat', '--prompt', prompt);
+    known.at = 0;
+    const session = result.outcome?.sessionId;
+    if (!session) throw fail(503, 'Orca did not open a chat.');
+    return session;
+  }
+
+  async function keep(fields) {
+    const run = { id: randomUUID(), ...fields, started: new Date().toISOString() };
+    await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
+    return { ...run, state: 'starting', message: '' };
+  }
+
+  // A chat about one effect of the library, from the Effects page (T536).
+  const startEffect = ({ redoEffect: id, note: text }) => serialized(async () => {
+    const note = typeof text === 'string' ? text.trim() : '';
+    const effects = await effectsNow();
+    const effect = typeof id === 'string' && Object.hasOwn(effects, id) ? effects[id] : null;
+    if (!effect) throw fail(404, 'There is no such effect.');
+    if (!note) throw fail(400, 'Say what should change.');
+    if (note.length > noteLimit) throw fail(400, 'The note is too long.');
+    known.at = 0;
+    const runs = await list();
+    if (runs.some(run => active(run) && run.effect === id)) throw fail(409, 'Claude is already working on ' + effect.name + '.');
+    if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
+    const session = await launch(buildEffectPrompt({ ...effect, id }, note));
+    return keep({ session, race: null, unit: null, name: 'Effect: ' + effect.name, track: 'effect', effect: id, stage: null, slot: null, redo: true, note });
+  });
+
   // input: { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
   // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
   // up to `to`; `versions` has the concept on the screen for each level after the first.
@@ -201,6 +231,7 @@ export function createRuns({ content, directory, project, voices, pictures, limi
       if (!written) art = await requestVersion(content, { ...target, note, from: version });
       order = { slot, version, note };
     } else if (track === 'vfx') {
+      if (input.effect !== undefined && runs.some(run => active(run) && run.effect === input.effect)) throw fail(409, 'Claude is working on this effect now.');
       ({ art, order } = await orderVfx(art, { ...input, note }));
     } else if (input.redo) {
       if (input.stage !== action.redo?.stage) throw fail(409, 'The unit moved on. Reload the page.');
@@ -238,16 +269,10 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     const levels = levelsOf(standardFor(await loadStandards(content), art), art);
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
-    const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat',
-      '--prompt', track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
-    known.at = 0;
-    const session = result.outcome?.sessionId;
-    if (!session) throw fail(503, 'Orca did not open a chat.');
-    const run = { id: randomUUID(), session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
+    const session = await launch(track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
+    return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
-      ...(track === 'vfx' ? { track, alone } : {}), redo: Boolean(order.redo), note, started: new Date().toISOString() };
-    await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
-    return { ...run, state: 'starting', message: '' };
+      ...(track === 'vfx' ? { track, alone } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });
   });
 
   async function find(id) {
@@ -335,7 +360,10 @@ export function createRuns({ content, directory, project, voices, pictures, limi
       } else if (picturePath && method === 'POST') {
         const { view } = await body(request) ?? {};
         json(response, 201, await pictures.make({ race: picturePath[1], unit: picturePath[2], view }));
-      } else if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
+      } else if (pathname === '/api/runs' && method === 'POST') {
+        const input = await body(request) ?? {};
+        json(response, 201, await ('redoEffect' in input ? startEffect : start)(input));
+      }
       else if (reply?.[2] && method === 'POST') {
         const text = String((await body(request))?.text ?? '').trim();
         if (!text || text.length > noteLimit) throw fail(400, 'Write a message.');

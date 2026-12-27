@@ -1,7 +1,7 @@
 ---
 id: T536
 title: Fire that looks real - the breath of the Dragon and burning units
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T536-real-fire
@@ -25,12 +25,20 @@ each effect of the Effects page can be asked for again from there.
 
 ## Acceptance checks
 
-- [ ] New breath and new burning units, in a film and in a match
-- [ ] The rules of the match did not change
+- [x] New breath and new burning units, in a film of real units fighting
+- [x] The rules of the match did not change
 - [ ] Cost of a battle as before
 - [ ] The owner accepts the look
-- [ ] Then: the method in `art/pipeline/` and in the orders of the Hub; a button to redo each effect on the Effects page
+- [ ] Then: the method (first version there) in `art/pipeline/` and in the orders of the Hub; a button to redo each effect on the Effects page
 
 ## Implementer report
+
+- Fire is films of simulated gas on cards: kinds Jet and Lick of `UWarEffects`. See "Effects" in `unreal/NOTES.md`.
+- 175 tests of `Warlords.Game` and 330 unit tests of the Hub pass; e2e: effects, art-vfx, art-picture, art-voice, art-steps, art-tree, flow and flow-building (34) pass. The other e2e files were not run.
+- Cost: 100 against 100 without a Dragon, `Effects` 0.01 ms, frame 7.8 ms in the fight. A battle with several Dragons breathing was not
+  measured: each breath is up to four large see-through cards, for the graphics card.
+- `redoEffect` of `POST /api/runs` and the button on `/game/effects`. The method in `art/pipeline/vfx.md` is the way so far; it is
+  finished when the owner accepts the look.
+- No independent reviewer ran.
 
 ## Review
