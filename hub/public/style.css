@@ -567,7 +567,15 @@ main:has(.map-wrap) h1 { font-size: 1.8rem; }
 .voice-says button { min-height: 0; padding: 0 .5rem; }
 .voice-text { display: none; position: absolute; z-index: 2; bottom: calc(100% + .3rem); left: 0; width: max-content; max-width: min(18rem, 60vw); padding: .4rem .6rem; border: 1px solid var(--border); border-radius: .35rem; background: var(--backdrop); }
 .voice-says:hover .voice-text, .voice-says.open .voice-text { display: block; }
-.flow-track .flow-side { flex: 0 1 4rem; margin-left: .6rem; }
+.flow-beside { grid-column: 1 / -1; display: flex; gap: .6rem; align-items: center; font-size: .7rem; }
+.flow-beside .flow-track { flex: 1; max-width: 22rem; margin: 0; }
+.card-pictures { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: .6rem; }
+.card-pictures figure { margin: 0; width: 9rem; }
+.card-pictures img { display: block; width: 9rem; height: 9rem; box-sizing: border-box; padding: .4rem; object-fit: contain; background: #000; border: 3px solid #8a5a1c; border-radius: .35rem; }
+.picture-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 1.5rem; margin-block: .6rem; }
+.picture-view input { width: 100%; }
+.vfx-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 1.5rem; }
+.vfx-form h3 { font-size: 1rem; margin-block: .6rem .3rem; }
 .flow-voice { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid var(--border); }
 @media (max-width: 800px) { .art-voice-line { grid-template-columns: 1fr; } }
 

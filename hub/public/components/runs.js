@@ -59,6 +59,15 @@ async function makeVoice({ race, unit }) {
 }
 export const voiceButton = (art, done) => pressOnce('Make the voice', () => makeVoice(art), done, { class: 'quiet' });
 
+// The Hub makes the picture on the cards itself too (T534). `view` is asked for at the press.
+export const pictureButton = (label, art, view, done, attrs = { class: 'quiet' }) => pressOnce(label, async () => {
+  if (!await isPaired()) return null;
+  announce('Making the picture…');
+  const made = await api('/api/picture/' + art.race + '/' + art.unit, { view: view?.() ?? {} });
+  announce('The picture of ' + made.name + ' is ready.');
+  return made;
+}, done, attrs);
+
 // The owner saw it in the game: the last steps are done, and no chat starts (T371).
 async function finishArt({ race, unit }, version, level) {
   if (!await isPaired()) return null;
@@ -68,10 +77,18 @@ async function finishArt({ race, unit }, version, level) {
 }
 export const finishButton = (art, action, done, level = 1) => pressOnce(action.label, () => finishArt(art, action.version, level), done);
 
+// The owner likes the effect, and with it the new film of the unit (T531).
+export const finishVfxButton = (art, { label, version, assembled }, done) => pressOnce(label, async () => {
+  if (!await isPaired()) return null;
+  const now = await api('/api/vfx/' + art.race + '/' + art.unit + '/finish', { version, assembled });
+  announce('The effect is approved.');
+  return now;
+}, done);
+
 // A button that starts a run, once, and says what went wrong next to it.
 export const runButton = (label, input, done, attrs) => pressOnce(label, () => startRun(input), done, attrs);
 
-function pressOnce(label, task, done, attrs = {}) {
+export function pressOnce(label, task, done, attrs = {}) {
   const error = el('p', { class: 'field-error', role: 'alert' });
   const control = button(label, async () => {
     control.disabled = true;

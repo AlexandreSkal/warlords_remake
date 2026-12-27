@@ -13,8 +13,10 @@ import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersi
 import { standardFor } from './art-steps.js';
 import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
+import { loadEffects } from './effects.js';
 import { writeJson } from './files.js';
 import { loadStandards } from './unit-standard.js';
+import { attackSlot, buildVfxPrompt, conceptSlot, effectFor, isVfxSlot, vfxOf } from './vfx.js';
 
 const execute = promisify(execFile);
 const fileName = 'runs.json';
@@ -22,6 +24,10 @@ const kept = 200;
 const noteLimit = 4000;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const active = run => ['starting', 'working', 'needs-you', 'unknown'].includes(run.state);
+// Two tracks of one unit go side by side (T531), except the Unreal part of its effects:
+// that one writes the film of the unit too, so it goes `alone`.
+const clash = (run, other) => active(run) && run.race === other.race && run.unit === other.unit
+  && ((run.track ?? 'art') === other.track || Boolean(run.alone) || other.alone);
 // The newest whole-unit concept, approved or not: the owner is choosing here.
 function coverOf(art) {
   for (const key of ['concept/character', ...Object.keys(art.slots).filter(isOption)]) {
@@ -34,7 +40,7 @@ function coverOf(art) {
 const slotParts = key => ({ stage: key.split('/')[0], slot: key.split('/')[1] });
 
 // Ten at once (owner, 2026-12-24).
-export function createRuns({ content, directory, project, voices, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
+export function createRuns({ content, directory, project, voices, pictures, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
   const devices = deviceStore(directory);
   const orca = async (...args) => {
     const bin = process.env.ORCA_BIN || join(homedir(), '.orca/cli/bin/orca');
@@ -112,7 +118,7 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const now = levelFlow(flows, level);
     if (!now) throw fail(404, 'This building has no level ' + level + '.');
     known.at = 0;
-    if ((await list()).some(run => active(run) && run.race === race && run.unit === unit)) throw fail(409, 'Claude is already working on ' + art.name + '.');
+    if ((await list()).some(run => clash(run, { race, unit, track: 'art', alone: false }))) throw fail(409, 'Claude is already working on ' + art.name + '.');
     const { action } = now;
     if (action.type !== 'finish') throw fail(409, 'The unit moved on. Reload the page.');
     if (action.wait) throw fail(409, action.wait);
@@ -123,7 +129,47 @@ export function createRuns({ content, directory, project, voices, limit = Number
     return flow(level > 1 ? approved : await completeSteps(content, { race, unit, through: steps }));
   });
 
-  // input: { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
+  // A broken or missing library only leaves the effects without names.
+  const effectsNow = async () => (await loadEffects(content).catch(() => null))?.effects ?? {};
+
+  // What one press on the effects orders, after approving the concept it is made from (T531).
+  async function orderVfx(art, { race, unit, vfx, effect: id, version, note }) {
+    const effects = await effectsNow();
+    const { action, inGame, used } = vfxOf(art, effects);
+    if (vfx === 'concept') {
+      const again = ['approve', 'launch', 'finish'].includes(action.type);
+      if (note && art.slots[conceptSlot]?.versions.length) art = await requestVersion(content, { race, unit, ...slotParts(conceptSlot), note });
+      return { art, order: { stage: 'vfx-concept', note, again, used } };
+    }
+    if (vfx !== 'unreal') throw fail(400, 'Unknown work on the effects.');
+    if (id !== undefined) {
+      const effect = effectFor(effects, String(id));
+      if (!effect) throw fail(400, 'Pick one of the effects that are made.');
+      if (!inGame) throw fail(409, art.name + ' is not in Unreal yet.');
+      return { art, order: { stage: 'vfx-unreal', effect: { ...effect, id }, note, used } };
+    }
+    if (!['approve', 'launch'].includes(action.type)) throw fail(409, 'The effect moved on. Reload the page.');
+    if (action.wait) throw fail(409, action.wait);
+    if (version !== action.version) throw fail(409, 'There is a newer concept. Reload the page.');
+    if (action.type === 'approve') art = await approveVersion(content, { race, unit, ...slotParts(conceptSlot), version });
+    return { art, order: { stage: 'vfx-unreal', version, note, used } };
+  }
+
+  // The owner likes the effect and the new film of the unit. Starts no run (T531).
+  const finishVfx = ({ race, unit, version, assembled }) => serialized(async () => {
+    let art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    known.at = 0;
+    if ((await list()).some(run => clash(run, { race, unit, track: 'vfx', alone: true }))) throw fail(409, 'Claude is already working on ' + art.name + '.');
+    const { action } = vfxOf(art);
+    if (action.type !== 'finish') throw fail(409, 'The effect moved on. Reload the page.');
+    if (version !== action.version || (assembled ?? null) !== action.assembled) throw fail(409, 'There is a newer version. Reload the page.');
+    art = await approveVersion(content, { race, unit, ...slotParts(attackSlot), version });
+    if (action.assembled) art = await approveVersion(content, { race, unit, ...slotParts('model/assembled'), version: action.assembled });
+    return { vfx: vfxOf(art, await effectsNow()) };
+  });
+
+  // input: { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
   // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
   // up to `to`; `versions` has the concept on the screen for each level after the first.
   const start = input => serialized(async () => {
@@ -134,8 +180,9 @@ export function createRuns({ content, directory, project, voices, limit = Number
     if (!art) throw fail(404, 'No art for this unit. Create it first.');
     known.at = 0; // What Orca says now, not a moment ago.
     const runs = await list();
-    const same = runs.find(run => active(run) && run.race === race && run.unit === unit);
-    if (same) throw fail(409, 'Claude is already working on ' + art.name + '.');
+    const track = input.vfx || (slot && isVfxSlot(slot)) ? 'vfx' : 'art';
+    const alone = track === 'vfx' && (slot ? slot !== conceptSlot : input.vfx !== 'concept');
+    if (runs.some(run => clash(run, { race, unit, track, alone }))) throw fail(409, 'Claude is already working on ' + art.name + '.');
     if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
     const flows = await flow(art);
     if (!flows) throw fail(409, 'No art steps for this unit.');
@@ -153,6 +200,8 @@ export function createRuns({ content, directory, project, voices, limit = Number
       const written = art.slots[slot].requests.some(entry => !entry.closedBy && entry.note === note && entry.from === (version ?? null));
       if (!written) art = await requestVersion(content, { ...target, note, from: version });
       order = { slot, version, note };
+    } else if (track === 'vfx') {
+      ({ art, order } = await orderVfx(art, { ...input, note }));
     } else if (input.redo) {
       if (input.stage !== action.redo?.stage) throw fail(409, 'The unit moved on. Reload the page.');
       if (!note) throw fail(400, 'Say what should change.');
@@ -190,13 +239,13 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
     const result = await orca('agent', 'launch', '--agent', 'claude', '--worktree', 'path:' + project, '--surface', 'chat',
-      '--prompt', buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
+      '--prompt', track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
     known.at = 0;
     const session = result.outcome?.sessionId;
     if (!session) throw fail(503, 'Orca did not open a chat.');
-    const run = { id: randomUUID(), session, race, unit, name: art.name + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
+    const run = { id: randomUUID(), session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
-      redo: Boolean(order.redo), note, started: new Date().toISOString() };
+      ...(track === 'vfx' ? { track, alone } : {}), redo: Boolean(order.redo), note, started: new Date().toISOString() };
     await writeJson(directory, fileName, [run, ...await load()].slice(0, kept));
     return { ...run, state: 'starting', message: '' };
   });
@@ -213,13 +262,19 @@ export function createRuns({ content, directory, project, voices, limit = Number
     return voice ? { voice } : {};
   };
 
+  // So does the picture on the cards of the game (T534).
+  const pictureOf = async (art, loaded) => {
+    const picture = await pictures?.stateOf(art, loaded);
+    return picture ? { picture } : {};
+  };
+
   async function units() {
     const found = [];
-    const [loaded, standards] = await Promise.all([voices?.load(), loadStandards(content)]);
+    const [loaded, drawn, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), loadStandards(content), effectsNow()]);
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art, standards);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), vfx: vfxOf(art, effects) });
     }
     return found;
   }
@@ -230,8 +285,10 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const reply = /^\/api\/runs\/([0-9a-f-]{36})(\/reply)?$/.exec(pathname);
     const flowPath = /^\/api\/flow(?:\/([a-z0-9-]+)\/([a-z0-9-]+))?$/.exec(pathname);
     const voicePath = /^\/api\/voice\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
+    const picturePath = /^\/api\/picture\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
     const finishPath = /^\/api\/flow\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
-    if (!reply && !flowPath && !finishPath && !voicePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    const vfxPath = /^\/api\/vfx\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
+    if (!reply && !flowPath && !finishPath && !vfxPath && !voicePath && !picturePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
     try {
       if (pathname === '/api/devices/code' && method === 'POST') {
         await body(request);
@@ -249,7 +306,7 @@ export function createRuns({ content, directory, project, voices, limit = Number
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art) } : { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), vfx: vfxOf(art, await effectsNow()) } : { error: 'No art steps for this unit.' });
         }
         return true;
       }
@@ -269,9 +326,15 @@ export function createRuns({ content, directory, project, voices, limit = Number
       if (finishPath && method === 'POST') {
         const { version, level } = await body(request) ?? {};
         json(response, 200, await finish({ race: finishPath[1], unit: finishPath[2], version, level }));
+      } else if (vfxPath && method === 'POST') {
+        const { version, assembled } = await body(request) ?? {};
+        json(response, 200, await finishVfx({ race: vfxPath[1], unit: vfxPath[2], version, assembled }));
       } else if (voicePath && method === 'POST') {
         await body(request);
         json(response, 201, await voices.make({ race: voicePath[1], unit: voicePath[2] }));
+      } else if (picturePath && method === 'POST') {
+        const { view } = await body(request) ?? {};
+        json(response, 201, await pictures.make({ race: picturePath[1], unit: picturePath[2], view }));
       } else if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
       else if (reply?.[2] && method === 'POST') {
         const text = String((await body(request))?.text ?? '').trim();

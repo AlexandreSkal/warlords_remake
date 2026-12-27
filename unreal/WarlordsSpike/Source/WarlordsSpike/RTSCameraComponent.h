@@ -53,6 +53,8 @@ public:
 
 	/** Light on the side of the units that faces the player; 0 turns it off. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Camera") float UnitLightIntensity = 3.f;
+	/** How much of it is left, as at night. */
+	float UnitLightShare = 1.f;
 
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void SetPreset(int32 Index);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void Turn(int32 Direction);

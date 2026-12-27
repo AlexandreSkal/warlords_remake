@@ -16,6 +16,7 @@
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SConstraintCanvas.h"
 #include "Widgets/Layout/SGridPanel.h"
+#include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SLeafWidget.h"
 #include "Widgets/SOverlay.h"
@@ -27,6 +28,7 @@ namespace
 	constexpr int32 MostCards = 12;
 	constexpr int32 TradeAmounts = 6;
 	constexpr int32 QueueShown = 6;
+	constexpr int32 CrewShown = 4;
 	constexpr int32 TilesShown = 12;
 	constexpr int32 LinesShown = 8;
 	constexpr double DotsEvery = 0.1; // seconds between two looks at where the bodies are on the map
@@ -275,12 +277,15 @@ void SWarScreen::Construct(const FArguments& Args)
 	Put(TEXT("message-bar"), MessageBar());
 	Put(TEXT("day-night"), Framed(TEXT("counter"), 8.f, SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
+			SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+			[
 			Words([this]
 			{
-				const FString Time = WarHud::Clock(Screen->Match()->Seconds());
+				const FString Time = WarHud::Clock(Screen->Match()->Seconds()) + (Screen->Weather().IsNight() ? TEXT("  Night") : TEXT("  Day"));
 				return Screen->Speeds().IsValidIndex(Screen->Speed()) && Screen->Speeds()[Screen->Speed()].Factor != 1.f
 					? FString::Printf(TEXT("%s  x%s"), *Time, *FString::SanitizeFloat(Screen->Speeds()[Screen->Speed()].Factor, 0)) : Time;
 			}, 21.f, FArt::Pale)
+			]
 		]));
 	Put(TEXT("resource-bar"), Stocks());
 	Put(TEXT("card-dialog"), CardDialog());
@@ -364,6 +369,20 @@ TSharedRef<SWidget> SWarScreen::ShownWhen(FShown Shown, const TSharedRef<SWidget
 TSharedRef<SWidget> SWarScreen::Image(const FSlateBrush* Brush, float Size)
 {
 	return SNew(SBox).WidthOverride(Size).HeightOverride(Size).Visibility(EVisibility::HitTestInvisible)[SNew(SImage).Image(Brush)];
+}
+
+TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float Size, float Letters, FColour Colour)
+{
+	const auto Now = [this, Type] { return Art->Face(Type()); };
+	return SNew(SBox).WidthOverride(Size).HeightOverride(Size).Visibility(EVisibility::HitTestInvisible)
+	[
+		SNew(SOverlay)
+		+ SOverlay::Slot()[ShownWhen([Now] { return Now() != nullptr; }, SNew(SImage).Image_Lambda(Now))]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			ShownWhen([Now] { return Now() == nullptr; }, Words([Name] { return WarHud::Initials(Name()); }, Letters, Colour))
+		]
+	];
 }
 
 TSharedRef<SWidget> SWarScreen::MessageBar()
@@ -461,7 +480,7 @@ TSharedRef<SWidget> SWarScreen::SelectionPicture()
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 					[
 						ShownWhen([Panel, IsMine] { return !Panel().bHero && !IsMine(); },
-							Words([Panel] { return WarHud::Initials(Panel().Title); }, 46.f, [Panel] { return Panel().bEnemy ? FArt::Red : FArt::OfType(Panel().Type); }))
+							Face([Panel] { return FName(Panel().Type); }, [Panel] { return Panel().Title; }, 104.f, 46.f, [Panel] { return Panel().bEnemy ? FArt::Red : FArt::OfType(Panel().Type); }))
 					]
 				]
 			]
@@ -493,7 +512,7 @@ TSharedRef<SWidget> SWarScreen::QueueRow()
 						.ContentPadding(0.f)
 						.OnClicked_Lambda([this, Index] { Screen->CancelQueued(Index); return FReply::Handled(); })
 						[
-							Words([Slot] { return Slot() ? WarHud::Initials(Slot()->Name) : FString(); }, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })
+							Face([Slot] { return Slot() ? Slot()->What : NAME_None; }, [Slot] { return Slot() ? Slot()->Name : FString(); }, 34.f, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })
 						]
 					]
 				])
@@ -503,6 +522,33 @@ TSharedRef<SWidget> SWarScreen::QueueRow()
 	[
 		Words([this] { const int32 More = Screen->Panel().Queue.Num() - QueueShown; return More > 0 ? FString::Printf(TEXT("+%d"), More) : FString(); }, 16.f, FArt::Pale)
 	];
+	return Row;
+}
+
+TSharedRef<SWidget> SWarScreen::CrewRow()
+{
+	const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+	for (int32 Index = 0; Index < CrewShown; ++Index)
+	{
+		const auto Slot = [this, Index]() -> const FWarSlot* { return Screen->Panel().Crew.IsValidIndex(Index) ? &Screen->Panel().Crew[Index] : nullptr; };
+		Row->AddSlot().AutoWidth().Padding(0.f, 0.f, 3.f, 0.f)
+		[
+			ShownWhen([Slot] { return Slot() != nullptr; },
+				SNew(SBox).WidthOverride(48.f).HeightOverride(56.f)
+				[
+					SNew(SButton)
+					.ButtonStyle(&Art->Card)
+					.IsFocusable(false)
+					.ContentPadding(FMargin(5.f, 6.f, 5.f, 5.f))
+					.OnClicked_Lambda([this, Index] { Screen->LetOut(Index); return FReply::Handled(); })
+					[
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[Face([Slot] { return Slot() ? Slot()->What : NAME_None; }, [Slot] { return Slot() ? Slot()->Name : FString(); }, 32.f, 15.f, [Slot] { return Slot() ? FArt::OfType(Slot()->What) : FArt::Pale; })]
+						+ SVerticalBox::Slot().AutoHeight()[SNew(SWarBar).Height(5.f).Part([Slot] { return Slot() ? Slot()->Part : -1.f; }).Colour(OfHits)]
+					]
+				])
+		];
+	}
 	return Row;
 }
 
@@ -524,7 +570,7 @@ TSharedRef<SWidget> SWarScreen::GroupTiles()
 					.OnClicked_Lambda([this, Tile] { if (Tile()) { Screen->NarrowTo(FName(Tile()->Type), ShiftDown()); } return FReply::Handled(); })
 					[
 						SNew(SVerticalBox)
-						+ SVerticalBox::Slot().HAlign(HAlign_Center)[Words([Tile] { return Tile() ? WarHud::Initials(Tile()->Name) : FString(); }, 22.f, [Tile] { return Tile() ? FArt::OfType(Tile()->Type) : FArt::Pale; })]
+						+ SVerticalBox::Slot().HAlign(HAlign_Center)[Face([Tile] { return Tile() ? Tile()->Type : NAME_None; }, [Tile] { return Tile() ? Tile()->Name : FString(); }, 40.f, 22.f, [Tile] { return Tile() ? FArt::OfType(Tile()->Type) : FArt::Pale; })]
 						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words([Tile] { return Tile() ? FString::Printf(TEXT("x%d"), Tile()->Count) : FString(); }, 16.f, FArt::Pale)]
 						+ SVerticalBox::Slot().AutoHeight()[SNew(SWarBar).Height(6.f).Part([Tile] { return Tile() && Tile()->MaxHits > 0.f ? Tile()->Hits / Tile()->MaxHits : -1.f; }).Colour(OfHits)]
 					]
@@ -557,6 +603,7 @@ TSharedRef<SWidget> SWarScreen::Selection()
 		ShownWhen([Panel] { return Panel().Part >= 0.f; }, SNew(SWarBar).Part([Panel] { return Panel().Part; }).Colour([](float) { return FArt::Gold; }))
 	];
 	Lines->AddSlot().AutoHeight()[QueueRow()];
+	Lines->AddSlot().AutoHeight()[CrewRow()];
 
 	return Framed(TEXT("panel"), 14.f,
 		SNew(SVerticalBox)
@@ -695,7 +742,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		.Padding(0.f)
 		.ColorAndOpacity_Lambda([Now] { return Now() && !Now()->Why.IsEmpty() ? FLinearColor(0.5f, 0.5f, 0.5f) : FLinearColor::White; })
 		[
-			SNew(SBox).WidthOverride(174.f).HeightOverride(78.f)
+			SNew(SBox).WidthOverride(204.f).HeightOverride(78.f)
 			[
 				SNew(SButton)
 				.ButtonStyle(&Art->Card)
@@ -707,12 +754,9 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 					[
-						SNew(SBox).WidthOverride(42.f).HeightOverride(56.f)
+						SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(4.f)
 						[
-							SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(2.f).HAlign(HAlign_Center).VAlign(VAlign_Center)
-							[
-								Words([Now] { return Now() ? WarHud::Initials(Now()->Name) : FString(); }, 20.f, [Now] { return Now() ? FArt::OfType(Now()->Id) : FArt::Pale; })
-							]
+							Face([Now] { return Now() ? Now()->Id : NAME_None; }, [Now] { return Now() ? Now()->Name : FString(); }, 56.f, 20.f, [Now] { return Now() ? FArt::OfType(Now()->Id) : FArt::Pale; })
 						]
 					]
 					+ SHorizontalBox::Slot().Padding(6.f, 0.f, 0.f, 0.f)
@@ -950,7 +994,7 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera and size of the bases (F10)")); }, [this] { Screen->OpenTry(true); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, bases, day and weather (F10)")); }, [this] { Screen->OpenTry(true); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
@@ -979,6 +1023,21 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 			SNew(SBox).HeightOverride(36.f)[PlainButton([Percent] { return FString::FromInt(Percent); }, 16.f, [this, Percent] { Screen->SetBuildPercent(Percent); }, [Percent] { return War::BuildPercent() == Percent; })]
 		];
 	}
+	const TSharedRef<SHorizontalBox> Times = SNew(SHorizontalBox), Skies = SNew(SHorizontalBox);
+	for (const TPair<EWarTime, const TCHAR*>& Each : {TPair<EWarTime, const TCHAR*>(EWarTime::Cycle, TEXT("By turns")), {EWarTime::Day, TEXT("Day")}, {EWarTime::Night, TEXT("Night")}})
+	{
+		Times->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetTime(Each.Key); }, [this, Each] { return Screen->Weather().Time() == Each.Key; })];
+	}
+	for (const TPair<EWarSky, const TCHAR*>& Each : {TPair<EWarSky, const TCHAR*>(EWarSky::Fine, TEXT("Fine")), {EWarSky::Rainy, TEXT("Rainy")}, {EWarSky::Light, TEXT("Light")}, {EWarSky::Storm, TEXT("Storm")}})
+	{
+		Skies->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetSky(Each.Key); }, [this, Each] { return Screen->Weather().Sky() == Each.Key; })];
+	}
+	const auto Weather = [this]
+	{
+		const UWarWeather& Now = Screen->Weather();
+		const TCHAR* Rain = Now.Rain() == EWarRain::Storm ? TEXT("storm") : Now.Rain() == EWarRain::Light ? TEXT("light rain") : TEXT("fine weather");
+		return FString::Printf(TEXT("Now: %s, %s"), Now.IsNight() ? TEXT("night") : TEXT("day"), Rain);
+	};
 	return ShownWhen([this] { return Screen->IsTryOpen(); },
 		SNew(SBox).WidthOverride(400.f)
 		[
@@ -995,6 +1054,11 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 					+ SHorizontalBox::Slot().Padding(2.f, 0.f)[Button([] { return FString(TEXT("+")); }, [this] { Screen->SetBuildPercent(War::BuildPercent() + 5); })]
 				]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)[Sizes]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Day and night (F6)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Times]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Weather (F5)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Skies]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 14.f)[Words(Weather, 17.f, FArt::Pale)]
 				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])
 		]);
 }

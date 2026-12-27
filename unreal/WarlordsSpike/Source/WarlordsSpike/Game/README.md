@@ -42,6 +42,10 @@ The rules of a match. The server decides; clients see what is replicated.
   the level of the best hero of the players.
 - F10 opens a panel to try the camera and the size of buildings and mines (T530). `War::BuildCell` can change in play:
   never keep it, or a length worked out from it, in a static or a cache; `UWarBuildings::Resize` tells who must follow.
+- `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
+  `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
+  start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
+  nothing else may change them in play. Console: `warlords.Weather night storm`, `warlords.Lightning`.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
@@ -75,6 +79,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | `cancel` | Subject, Number (place in the queue; -1: all) | takes it out, pays back |
 | `repair` | Subject, Number (1: fast) | pays for the missing hits, which come back in time |
 | `leave` | Subject (a site) | puts the builder out; the site waits |
+| `unload` | Subject (a tower), Units (one, or none for all) | lets out who is inside |
 | `rally` | Subject, Place | where new units go |
 | `stop` | Units | forget their orders and stand |
 | `raze` | Subject | destroys an own building or mine |
@@ -95,7 +100,12 @@ which counts the Merchant skill of its hero.
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
 Combat. Priorities of a right click: attack an enemy 100, work in an own mine
-90, help build or repair 80, convert 70, move 0.
+90, help build or repair 80, go into a tower 75, convert 70, move 0.
+
+`UWarGarrison` (in `Buildings/`) has the units inside a tower (T475), kept in `UWarBuilding::Crew`:
+who may go in, what each gives, how they come out. `UWarCombat::Fighter` of a tower counts
+them already. `FWarFighter::DamageType` and `Missile` are those of the tower with its
+crew, so do not read them from its sheet. Values: `content/mechanics/garrison.json`.
 
 `Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
 answers who fights whom, fear, mana and expected damage; `WarRules` has the

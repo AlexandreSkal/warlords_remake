@@ -436,6 +436,8 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (bTry)
 	{
 		if (Key == EKeys::F7) { NextCamera(); return true; }
+		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
+		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
 		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
@@ -494,7 +496,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -560,7 +562,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
-	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave"))) { Ask(Id, Building); }
+	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Id == TEXT("stop"))
@@ -806,6 +808,20 @@ void AWarScreen::CancelQueued(int32 Index)
 	if (Building && Building->Queue.IsValidIndex(Index))
 	{
 		Ask(TEXT("cancel"), Building, NAME_None, FVector::ZeroVector, Index);
+		Refresh();
+	}
+}
+
+void AWarScreen::LetOut(int32 Index)
+{
+	UWarBuilding* Building = WarHud::Building(Side(), Selection());
+	if (Building && Building->Crew.IsValidIndex(Index))
+	{
+		FWarCommand Command;
+		Command.Verb = TEXT("unload");
+		Command.Subject = Building;
+		Command.Units.Add(Building->Crew[Index]);
+		Player()->Command(Command);
 		Refresh();
 	}
 }
@@ -1091,12 +1107,41 @@ void AWarScreen::SetBuildPercent(int32 Percent)
 		return;
 	}
 	GetWorld()->GetSubsystem<UWarBuildings>()->Resize(Percent);
-	Keep(TEXT("BuildPercent"), War::BuildPercent());
+	Keep(TEXT("BuildCell"), FMath::RoundToInt32(War::BuildCell()));
 	if (InHand.bThere)
 	{
 		InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
 	}
 	Measured = FWarPlacing(); // the grid around it has other cells
+	Refresh();
+}
+
+UWarWeather& AWarScreen::Weather() const
+{
+	return *GetWorld()->GetSubsystem<UWarWeather>();
+}
+
+void AWarScreen::SetTime(EWarTime Wanted)
+{
+	if (GetWorld()->GetNetMode() != NM_Standalone)
+	{
+		Warn(TEXT("Day and weather can only be chosen in a match on this computer"));
+		return;
+	}
+	Weather().SetTime(Wanted);
+	Keep(TEXT("Time"), int32(Wanted));
+	Refresh();
+}
+
+void AWarScreen::SetSky(EWarSky Wanted)
+{
+	if (GetWorld()->GetNetMode() != NM_Standalone)
+	{
+		Warn(TEXT("Day and weather can only be chosen in a match on this computer"));
+		return;
+	}
+	Weather().SetSky(Wanted);
+	Keep(TEXT("Sky"), int32(Wanted));
 	Refresh();
 }
 

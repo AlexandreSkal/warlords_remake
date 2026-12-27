@@ -8,17 +8,24 @@ DEFINE_LOG_CATEGORY(LogWar);
 
 namespace
 {
-	/** What the player chose last (AWarScreen keeps it); checks and tests always begin at 100. */
+	/** Of the file, in cm. */
+	float WholeCell()
+	{
+		static const float Side = FMath::Max(float(FWarCatalog::Get().Number(TEXT("building-scale"), TEXT("cell-cm"))), 10.f);
+		return Side;
+	}
+
+	/** What the player chose last (AWarScreen keeps it, in cm, so that it stays when the file changes); checks and tests always begin at 100. */
 	int32& Percent()
 	{
 		static int32 Now = []
 		{
-			int32 Kept = 100;
-			if (!FApp::IsUnattended())
+			int32 Kept = 0;
+			if (FApp::IsUnattended() || !GConfig->GetInt(TEXT("Warlords"), TEXT("BuildCell"), Kept, GGameUserSettingsIni))
 			{
-				GConfig->GetInt(TEXT("Warlords"), TEXT("BuildPercent"), Kept, GGameUserSettingsIni);
+				return 100;
 			}
-			return FMath::Clamp(Kept, War::LeastBuildPercent, War::MostBuildPercent);
+			return FMath::Clamp(FMath::RoundToInt32(Kept * 100.f / WholeCell()), War::LeastBuildPercent, War::MostBuildPercent);
 		}();
 		return Now;
 	}
@@ -36,8 +43,7 @@ void War::SetBuildPercent(int32 Wanted)
 
 float War::BuildCell()
 {
-	static const float Side = FMath::Max(float(FWarCatalog::Get().Number(TEXT("building-scale"), TEXT("cell-cm"))), 10.f);
-	return Side * Percent() / 100.f;
+	return WholeCell() * Percent() / 100.f;
 }
 
 float War::ModelScale()

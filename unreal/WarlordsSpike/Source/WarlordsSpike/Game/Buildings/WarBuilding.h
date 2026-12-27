@@ -50,6 +50,8 @@ public:
 	UPROPERTY(Replicated) TArray<FName> Repeats;
 	/** The one who works inside the site, or null. */
 	UPROPERTY(Replicated) TObjectPtr<UWarUnit> Builder;
+	/** Those inside a tower, who came first in front; UWarGarrison moves them. */
+	UPROPERTY(Replicated) TArray<TObjectPtr<UWarUnit>> Crew;
 	/** Hits a paid repair still brings back, and how many each second. */
 	UPROPERTY(Replicated) float RepairLeft = 0.f;
 	UPROPERTY(Replicated) float RepairRate = 0.f;

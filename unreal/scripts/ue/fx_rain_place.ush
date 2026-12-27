@@ -1,0 +1,20 @@
+// Where a corner of a drop is now (T537). The drops fill a box around the
+// middle of the view; each falls through it and comes in again on the other
+// side, so the box follows the view and the drops stay in the world.
+// Inputs: UV, P, Eye, Seed (place 0-1, order 0-1), Centre, Fall (cm/s), Fallen (cm so far),
+// Across (side of the box), Wide (cm of ground across the view), Share.
+// Outputs: offset, Fade.
+Fade = 0;
+if (Seed.w >= Share) return Centre - P; // no size: nothing is drawn
+float quick = 0.85 + 0.3 * frac(Seed.w * 977.0);
+float3 at = frac(Seed.xyz + (Fallen * quick - Centre) / Across) * Across + Centre - Across * 0.5;
+float3 way = normalize(Fall);
+float3 side = normalize(cross(way, Eye - at));
+float far = length(Eye - at);
+float pixel = far / 1900.0; // about one pixel at that place
+float wide = max(1.6, pixel * 2.3);
+float lengthOf = max(length(Fall) * 0.045, pixel * 22.0) * (0.7 + 0.6 * frac(Seed.w * 531.0));
+// Drops near the edge of the box fade, so nothing appears at once.
+float3 edge = abs(at - Centre) / (Across * 0.5);
+Fade = saturate((1.0 - max(edge.x, max(edge.y, edge.z))) * 6.0) * saturate(far / 900.0 - 0.8);
+return at + side * (UV.x - 0.5) * wide + way * (UV.y - 0.5) * lengthOf - P;

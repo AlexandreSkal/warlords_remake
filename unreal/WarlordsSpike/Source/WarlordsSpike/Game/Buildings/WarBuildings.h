@@ -68,6 +68,9 @@ public:
 	/** All buildings and mines, also those that stand, in this percentage of their size (T530). What it closes in on steps out. */
 	void Resize(int32 Percent);
 
+	/** Free ground beside a building, toward To. */
+	FVector Exit(const UWarBuilding& Building, const FVector& To) const;
+
 	/** Things a player should hear that no command answered: a spot was taken, no room for a new unit. Server only. */
 	FWarOnTold OnTold;
 
@@ -104,9 +107,6 @@ private:
 	void Refit(UWarBuilding& Building) const;
 	void SetPace(UWarUnit& Unit) const;
 	bool Ground(const FVector& At, double& Height) const;
-	/** Free ground beside a building, toward To. */
-	FVector Exit(const UWarBuilding& Building, const FVector& To) const;
-
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	/** What each side got of things that have a Most. */
 	TMap<TPair<int32, FName>, int32> Given;

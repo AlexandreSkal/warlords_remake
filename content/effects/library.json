@@ -91,6 +91,7 @@
     "fireball": {
       "name": "Fireball",
       "state": "made",
+      "units": ["dwarves/runelord"],
       "tells": "Who threw it, where it lands and how wide it burns.",
       "ours": [
         "A ball of flame with a trail of sparks and smoke, a burst, light on the ground and a burnt mark.",
@@ -110,6 +111,7 @@
     "stone": {
       "name": "Thrown stone",
       "state": "made",
+      "units": ["dwarves/asca", "dwarves/mortar"],
       "tells": "A heavy hit, and where.",
       "ours": [
         "A burst of dust and a dent in the ground. No flash: nothing burns."
@@ -127,6 +129,7 @@
     "breath": {
       "name": "Dragon breath",
       "state": "made",
+      "units": ["dwarves/aadr"],
       "tells": "The danger is a line, not a point.",
       "ours": [
         "A jet out of the mouth of the Dragon, white at the teeth, that opens into a cone of flames as wide as what it burns, rolls on over the ground and leaves black earth. Who is hit goes on burning.",
@@ -145,6 +148,7 @@
     "arrows": {
       "name": "Arrow trails",
       "state": "made",
+      "units": ["dwarves/ballista", "dwarves/dwarf-crossbow", "dwarves/tower-dwarf"],
       "tells": "Where the shots come from and how many.",
       "ours": [
         "A thin pale line behind each arrow and bolt, some ten metres long, gone a moment after it lands.",

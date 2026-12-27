@@ -7,11 +7,13 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarGarrison.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "Game/Weather/WarWeather.h"
 #include "GameFramework/Actor.h"
 #include "RTSUnitClips.h"
 #include "RTSUnitOrders.h"
@@ -420,6 +422,10 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	if (!Unit || !Sheet)
 	{
 		Made.Damage += Made.Damage > 0 ? FWarComputerLevel::Of(Match->Side(Body.GetSide())).Damage : 0;
+		if (const UWarBuilding* Building = Cast<UWarBuilding>(&Body); Building && !Building->Crew.IsEmpty())
+		{
+			UWarGarrison::Strengthen(*Building, Made);
+		}
 		return Made;
 	}
 	const FState* Mine = Known(Body);
@@ -431,7 +437,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		FMemory::Memzero(Made.Armor);
 		return Made;
 	}
-	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X, 1);
+	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X + GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Body), 1);
 	static const int32 MostArmor = Number(TEXT("research"), TEXT("armor-most"));
 	const FLearned& Has = LearnedBy(*Unit);
 	Made.Damage += Made.Damage > 0 ? Has.Damage : 0;
@@ -617,7 +623,7 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	}
 	Shot.Shooter = &Body;
 	Shot.Side = Body.GetSide();
-	Shot.Kind = Shot.By.Arms->Missile;
+	Shot.Kind = Shot.By.Missile;
 	const bool bUnit = Body.IsA<UWarUnit>();
 	Shot.From = Body.Place();
 	Shot.From.Z = bUnit ? FMath::Lerp(GroundOf(Body), TopOf(Body), 0.7f) : TopOf(Body);
@@ -687,7 +693,7 @@ int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWa
 	const UWarBody* Theirs = Victim(Target);
 	Points += Theirs && Theirs->GetSide() == Body.GetSide() ? Choice.Attacker : 0.f;
 	const FWarSheet* Sheet = Target.Sheet();
-	Points += Mine.Sheet && Sheet && Sheet->Armor[int32(Mine.Sheet->DamageType)] >= 9 ? Choice.Harmless : 0.f;
+	Points += Mine.Sheet && Sheet && Sheet->Armor[int32(Mine.DamageType)] >= 9 ? Choice.Harmless : 0.f;
 	return Points;
 }
 
@@ -1212,9 +1218,10 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		Unit.SetPace(TEXT("group"), Group);
 	}
 
-	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds"));
+	static const float Plain = Number(TEXT("regeneration"), TEXT("seconds")), InTower = Number(TEXT("garrison"), TEXT("healing"));
 	const FLead* Lead = Leads.Find(Unit.GetSide());
-	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Seconds / (Lead && Lead->IsThere() && Lead->RestSeconds > 0.f ? Lead->RestSeconds : Plain) : 0.f;
+	const float Rests = Unit.IsOnMap() ? Seconds : Seconds * InTower;
+	Mine.Rest = Unit.Hits < Unit.MaxHits ? Mine.Rest + Rests / (Lead && Lead->IsThere() && Lead->RestSeconds > 0.f ? Lead->RestSeconds : Plain) : 0.f;
 	if (Mine.Rest >= 1.f)
 	{
 		Mine.Rest -= 1.f;

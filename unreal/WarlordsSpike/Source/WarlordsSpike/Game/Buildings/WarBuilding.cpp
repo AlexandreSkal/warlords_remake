@@ -24,6 +24,7 @@ void UWarBuilding::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 	DOREPLIFETIME(UWarBuilding, Rally);
 	DOREPLIFETIME(UWarBuilding, Repeats);
 	DOREPLIFETIME(UWarBuilding, Builder);
+	DOREPLIFETIME(UWarBuilding, Crew);
 	DOREPLIFETIME(UWarBuilding, RepairLeft);
 	DOREPLIFETIME(UWarBuilding, RepairRate);
 }

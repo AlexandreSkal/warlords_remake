@@ -11,6 +11,7 @@ import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { approvedStep, artSteps, standardFor, stepProgress } from './art-steps.js';
 import { allBuildingStyles, loadBuildingStyles, sameBuilding, sameName, styleOf } from './building-styles.js';
+import { pictureSlot, publishPicture } from './card-picture.js';
 import { writeJson } from './files.js';
 import { preview } from './previews.js';
 import { loadRaceStyle } from './race-style.js';
@@ -18,7 +19,7 @@ import { forever, notModified, revalidate, statTag } from './send.js';
 import { loadStandards } from './unit-standard.js';
 import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
-export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'voice'];
+export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'picture', 'vfx', 'voice'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
 export const artKinds = ['unit', 'building']; // without a kind it is a unit (T173)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
@@ -462,10 +463,12 @@ export async function titleSlot(content, input) {
 
 export async function approveVersion(content, input) {
   if (!versionPattern.test(input.version ?? '')) throw fail(400, 'Invalid version.');
-  return updateSlot(content, input, async slot => {
+  return updateSlot(content, input, async (slot, { directory }) => {
     const target = slot.versions.find(entry => entry.id === input.version);
     if (!target) throw fail(404, 'Version not found.');
     if (target.verdict?.result === 'hard_fail') throw fail(409, 'A version with a hard failure cannot be approved.');
+    // The cards of the game show what the owner approved (T534).
+    if (input.stage + '/' + input.slot === pictureSlot) await publishPicture(content, directory, target);
     slot.approved = target.id;
     slot.status = 'approved';
   });

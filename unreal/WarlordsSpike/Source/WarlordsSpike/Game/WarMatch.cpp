@@ -184,7 +184,8 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	float Slowest = MAX_flt;
 	for (UWarUnit* Unit : Units)
 	{
-		if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Number)
+		// Who sits in a tower hears nothing; a builder in his site has an order in hand.
+		if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Number && (Unit->IsOnMap() || Unit->Now()))
 		{
 			Group.AddUnique(Unit);
 			Middle += Unit->Place();

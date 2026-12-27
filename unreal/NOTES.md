@@ -618,8 +618,8 @@ with its three versions by distance. Rebuild:
 - The front of a building is +X in the rules; the art looks to -Y. `faced()` in the export turns it. The
   first clay Citadel did not, so its gate stood on a side of its footprint (T356).
 - Exports are made for cells of 2 m (`War::Cell`): 16 m wide, the 8 x 8 cells of the balance; the art is 25 m.
-  In a match buildings and mines are smaller (T420): `cell-cm` in `content/mechanics/building-scale.json`, 125, is the
-  side of a cell of a footprint (`War::BuildCell`), and `War::ModelScale` (0.625) scales the actors at run time, with
+  In a match buildings and mines are smaller (T420): `cell-cm` in `content/mechanics/building-scale.json`, 100 (T530), is the
+  side of a cell of a footprint (`War::BuildCell`), and `War::ModelScale` (0.5) scales the actors at run time, with
   what blocks, flags and lamps. So change that one number, not the exports. Range, sight and speed keep the 2 m.
 - The first clay Citadel (not that of T419) is kept in `~/Projects/warlords-media/unreal-retired/*/Citadel-clay`.
 - Fire, the flicker of the windows and the chimney smoke are in the materials.
@@ -1215,3 +1215,12 @@ timed by itself.
   nothing. The check moves the stream to an output of its own.
 - A game without focus is silent (`UnfocusedVolumeMultiplier=0`), so also one
   played with `-RenderOffscreen`.
+
+## Day, night and rain (T537)
+
+- Materials: `scripts/headless.sh scripts/ue/make_weather.py`, once in each checkout and after a change of
+  `fx_rain_*.ush`. Without them it gets dark, but no drops fall.
+- The sun keeps its direction at night: turning it made all shadows crawl. Only its light and colour change.
+- The drops are 16,000 instances placed by their material around the view; the ground is a post process before the
+  average over frames. No cost could be measured: 7.4 to 7.6 ms a frame in a storm, 7.7 by day, on L_Match.
+- Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.

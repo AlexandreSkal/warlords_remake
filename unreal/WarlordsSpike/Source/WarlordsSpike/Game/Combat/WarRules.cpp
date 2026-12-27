@@ -168,7 +168,6 @@ namespace
 		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
 	}
 
-	EWarDamage DamageOf(const FWarFighter& By) { return By.Sheet ? By.Sheet->DamageType : EWarDamage::Crushing; }
 }
 
 const FWarArms& FWarArms::Of(const FWarSheet& Sheet)
@@ -196,6 +195,8 @@ FWarFighter WarRules::OnPaper(const FWarSheet& Sheet, bool bBuilding)
 	Made.Combat = Sheet.Combat;
 	Made.Damage = Sheet.Damage;
 	Made.Range = Sheet.Range;
+	Made.DamageType = Sheet.DamageType;
+	Made.Missile = Made.Arms->Missile;
 	Made.bBuilding = bBuilding;
 	FMemory::Memcpy(Made.Armor, Sheet.Armor);
 	const TSharedPtr<FJsonObject>* Stats = nullptr;
@@ -236,7 +237,7 @@ EWarBlow WarRules::Blow(const FWarFighter& By, const FWarFighter& Against, int32
 int32 WarRules::BlowDamage(const FWarFighter& By, const FWarFighter& Against, EWarBlow How)
 {
 	const int32 Damage = How == EWarBlow::Miss ? 1 : Raised(By, Against) * int32(How) / 2;
-	return By.Arms->bIgnoresArmor ? Damage : Through(Damage, Against.Armor[int32(DamageOf(By))]);
+	return By.Arms->bIgnoresArmor ? Damage : Through(Damage, Against.Armor[int32(By.DamageType)]);
 }
 
 int32 WarRules::ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo)
@@ -248,7 +249,7 @@ int32 WarRules::ShotChance(const FWarFighter& By, const FWarFighter& Against, bo
 int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
 {
 	const FTables& Tables = FTables::Get();
-	const FWarMissileKind& Kind = *By.Arms->Missile;
+	const FWarMissileKind& Kind = *By.Missile;
 	int32 Damage = Raised(By, Against);
 	if (Kind.bHeightDamage)
 	{
@@ -259,8 +260,8 @@ int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
 	{
 		return Damage;
 	}
-	Damage = Through(Damage, Against.Armor[int32(DamageOf(By))]);
-	const bool bWeapon = DamageOf(By) != EWarDamage::Fire && DamageOf(By) != EWarDamage::Magic;
+	Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
+	const bool bWeapon = By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
 	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.Arms && Against.Arms->bResistsMissiles ? Tables.Resist : 1.f);
 	return Damage > 0 ? FMath::Max(FMath::FloorToInt32(Damage * Share), 1) : 0;
 }
@@ -279,8 +280,9 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 		return FTables::Get().MeleeReach;
 	}
 	// The higher place of a tower is in its range already.
-	const int32 High = By.Arms->Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
-	return FMath::Max(By.Range + 1 + High * FTables::Get().RangeCells, 1.f) * War::Cell;
+	const int32 High = By.Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
+	// A building looks from its middle and not from its edge, so it has not the cell more of a unit (0x5226c0 in WBC2).
+	return FMath::Max(By.Range + !By.bBuilding + High * FTables::Get().RangeCells, 1.f) * War::Cell;
 }
 
 float WarRules::LeastReach(const FWarFighter& By)
