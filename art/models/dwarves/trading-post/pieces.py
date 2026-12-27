@@ -33,7 +33,7 @@ Piece, ROOT, UPWARD, alive, put_away, Grid = armory.Piece, armory.ROOT, armory.U
 UP = Vector((0, 0, 1))
 CONCEPT = ROOT / "art/concepts/dwarves/trading-post"
 TEAM = ("paint", "flag")  # blue as approved: the game dyes it
-# The relief is deeper than a normal picture can shade: measured on the approved front.
+# A baked picture of these comes out lighter than the approved sides: measured on their front.
 CLAYS = {"house": (.76, .74, .72), "pillar": (.53, .52, .50), "gable": (.64, .63, .62), "shingle": (.92, .90, .86), "old shingle": (.88, .86, .84)}
 SILL, SPRING, TOP = 1.26, 1.35, 3.62  # rows of a wall: sill and side of the windows, its hidden upper edge
 HIGH = 2.4  # above it stage 2 has a picture of its own: without eaves there are no dark streaks yet
@@ -55,7 +55,11 @@ def points(o):
 
 def look_out(o):
     kind = o.name.split(".")[0]
-    if kind in ("roof", "outer-roof", "dome", "edge"):  # each shingle alone, both faces of a gable board
+    if kind in ("roof", "outer-roof", "dome"):  # all shingles are wound the same way; guessing it for each fails for some
+        middle = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices) - UP * (0 if kind == "dome" else 50)
+        if sum(p.normal.dot(p.center - middle) * p.area for p in o.data.polygons) < 0:
+            o.data.flip_normals()
+    elif kind == "edge":  # both faces of a gable board
         b = bmesh.new()
         b.from_mesh(o.data)
         bmesh.ops.recalc_face_normals(b, faces=b.faces)
@@ -509,20 +513,22 @@ def load(site=True):
     C, T, scene = ST.C, ST.T, bpy.context.scene
     m = Maker(ST)
     C.build()
-    if site:  # the high detail model has its relief
-        own = T.M["pillar"].copy()  # the foot of the turret has no deep pattern
-        deep = bpy.data.materials.new("deep")  # seen between shingles, and where the last one of a row is left out
+    own = T.M["pillar"].copy()  # the foot of the turret has no deep pattern
+    ST.Y.over(own, "MULTIPLY", (.83, .82, .81))
+    for o in scene.objects:
+        if o.name.startswith("foot"):
+            o.data.materials[0] = own
+    for name, tint in CLAYS.items():
+        if site or "shingle" not in name:  # the high detail model has its shingles
+            ST.Y.over(T.M[name], "MULTIPLY", tint)
+    if site:
+        deep = bpy.data.materials.new("deep")  # seen between shingles and where the last one of a row is left out
         deep.use_nodes = True
         shader = next(n for n in deep.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         shader.inputs["Base Color"].default_value, shader.inputs["Roughness"].default_value = (.105, .055, .024, 1), .8
         for o in scene.objects:
-            if o.name.startswith("foot"):
-                o.data.materials[0] = own
-            elif o.name.startswith(("ball", "boards")):
+            if o.name.startswith(("ball", "boards")):
                 o.data.materials[0] = deep
-        for name, tint in CLAYS.items():
-            ST.Y.over(T.M[name], "MULTIPLY", tint)
-        ST.Y.over(own, "MULTIPLY", (.83, .82, .81))
         # Inside the walls there are few pixels a metre: fine relief would turn into spots there.
         m.calm = T.M["house"].copy()
         ST.Y.over(m.calm, "MULTIPLY", (.86, .86, .86))

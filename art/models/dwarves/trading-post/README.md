@@ -21,10 +21,10 @@ python3 verify.py <light>
 
 | Model | Triangles (limit 15,000) |
 |---|---|
-| Finished, with the wares of the yard | @L@ |
-| Stage 1, foundation, with crane and stock | @1@ |
-| Stage 2, half built, with scaffolding, crane and stock | @2@ |
-| High detail, source only | @H@ |
+| Finished, with the wares of the yard | 7,082 |
+| Stage 1, foundation, with crane and stock | 6,331 |
+| Stage 2, half built, with scaffolding, crane and stock | 10,164 |
+| High detail, source only | 504,545 |
 
 - The high detail model is the solid the approved sides were rendered from, not Tripo's: its file server still refuses
   downloads from this machine (403, tried again on 2026-12-26 with an old export), as for the other clay buildings, so
@@ -32,7 +32,8 @@ python3 verify.py <light>
 - Walls (`Surface`): every stage takes its corners from the light surface of the finished wall, so they line up, and shows
   the same place of the picture (`verify.py` measures both). In stage 2 the strip above `HIGH` has a picture of its own:
   the dark streaks under the eaves come with the eaves.
-- Roofs are one strip for each row of shingles, nearly level: the round ends are on the picture, darkened by `shade`.
+- Roofs are one smooth sheet: the round ends of the shingles are on the picture, darkened by `shade`. A step for each row
+  drew straight lines there.
 - Objects: `wall` (the building), `yard` (cart, awning, fence, jars, slabs: loose wares that can be left out), `works`
   (scaffolding, centring), `crane`, `stock`.
 - Two materials, one picture set: `trading-post`, and `team` for the band of the ridge and the banner. They are blue on the
@@ -40,4 +41,8 @@ python3 verify.py <light>
 - `run_light.sh` keeps the places on the picture in `uv.npy`: packing differs from run to run, and colour, roughness and
   relief are baked by separate runs.
 - The shade of pieces on each other is the vertex colour (`Tone`), made for each stage.
-- `CLAYS` in `pieces.py` darkens the clays whose relief is deeper than a picture can shade.
+- `CLAYS` in `pieces.py` darkens the materials whose baked picture comes out lighter than the approved sides; the high detail
+  model takes those of the clays too.
+- Known, only up close: the shingles have no thickness at the edge of the roof, and the layers of the clay are flatter than
+  in the approved sides.
+- `run_light.sh` and `run_high.sh` at 4096 px need about 8 GB each: look at `free -g` first when other renders run.
