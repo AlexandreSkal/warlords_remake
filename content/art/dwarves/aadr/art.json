@@ -1,0 +1,247 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aadr",
+  "name": "Dragon",
+  "unitId": "aadr",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:13.544Z",
+          "author": "claude",
+          "note": "The WBC2 dragon itself as a real animal: all red, wedge head on a thin neck, yellow lyre horns, bat wings with blue finger bones. No gear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 881939,
+              "sha256": "647c5d31456d4b8b3577c353f2c843eaeb08eca6e624c64837e4b47ccdb58024"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2507159,
+              "sha256": "093386ccb204ddd138ae0697f138c3aa806aadc75e7b35d517f7d6daaa40caf3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts are there, at their places and in their colours. Horns a little thicker than on the sprite; in the battle the neck is thicker than in the sheet."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Vermelho com Pontas Azuis"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:14.183Z",
+          "author": "claude",
+          "note": "The same dragon, older and heavier: brick red cracked hide, thicker neck and horns, wing bones wrapped in blue wool, a blue cloth on the back held by a leather strap",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1933176,
+              "sha256": "bf95caa091227c83a5eb8ef9aa2da537c67de5a6ca4a4890a62eb4056cd835a3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2239939,
+              "sha256": "d3a3646124c26b0cb3ab2471cd814e6f007025afb8b731d3166c14a8751c228a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying part is there. In the battle the wool on the wing bones looks like smooth sleeves and the ankle rings do not show."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Lã e Couro Velho"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:14.887Z",
+          "author": "claude",
+          "note": "The same dragon as a lean hunter: long swept horns, three cheek spikes, dark band along the back, and a blue stain along the rear edge of the wings",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1610266,
+              "sha256": "59f06ae06a2496df38cb71258726d285993326a48c8c3f7c2f4bf249b913057d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2291161,
+              "sha256": "854123509ece58532bd92d1d52ff066b71852df0fb1b583b23ccf537b2ef386c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The views differ: from the front at eye level only one finger end shows under each wing, and in the battle the blue rear band is weaker than in the sheet."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Asas de Borda Azul"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:07:32.992Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 149800,
+              "sha256": "dcd4ef4dc772cfbc536602be93d0ed0421fda63e679af8c975ee0fa29b1a8d17"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 75000,
+              "sha256": "7e9fa8d895dcc254305ef5b26f48fa93900ad0218deb6346457c9c1b37a771b3"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 213800,
+              "sha256": "5bff4130291d5089fb70d758ba99cf47ba7ff5f1bfff0036275234d19ac5091e"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 107000,
+              "sha256": "a71454be7d49b214eaa73217755ecd425fe9b6ccc9b540d370c185bb0503e670"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 257064,
+              "sha256": "74effd372821b37365f9bd821446b4c466868a7fc82c0e4d700c4cadd3ea46c6"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 128632,
+              "sha256": "c2eab7eb1363c3cc043f287cbf740b8044237454fbd8db8d3561aebccadd472b"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 245800,
+              "sha256": "a290ba8c20e9f28b202d0498ec68ac379d928ba10a69fcfe625d7f4e7f5002dd"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 123000,
+              "sha256": "82fba2eeaa463e75c07b621e3c32179c3e6d54ebf75d7dc02dd1b2d99f8ca746"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 371672,
+              "sha256": "4ac714511703477338341e68905c94f49b6da898e9911ca4fe6c01b75d53464e"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 186360,
+              "sha256": "5ec8f26e0e72bb5f071d89f9f27f5e483497cefccfb3bc45a225fb768e552c34"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T02:07:59.313Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
+}

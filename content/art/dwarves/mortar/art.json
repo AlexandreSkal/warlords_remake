@@ -718,8 +718,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -783,6 +783,64 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:49:09.599Z",
+          "author": "claude",
+          "note": "In the Unreal game (T489): the Mortar in a real match, in the game camera, beside Dwarf units and the Towers. Three versions by distance (7,369 / 3,684 / 1,327 triangles, one material); the zigzag band takes the colour of the side, a red one is in the last picture of the stages; the grate glows; built by the keys W and M and a true click, the construction follows the progress of the building.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3763983,
+              "sha256": "1f70f1a011dd5543878a7ad47108cdecab7f00b5f57bbd95ccc6df1750dfdffa"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3315582,
+              "sha256": "c786be5e36cbaed74b8dc802808194183020ebc8cfd1047375d3c8f6ce1a5749"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5149895,
+              "sha256": "82322f8233f57f20c40748f0148f4d3d4f63ba62ebd8dee2121b548e572d123d"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1880675,
+              "sha256": "15bc62ed4bfe0f9ae94bd627f5ac044d91cb550793a5c1d761e8117fc30395f4"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.01 mm), units walk round it, destroyed it leaves its own rubble. It does not shoot yet: no building does."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
@@ -813,6 +871,11 @@
     },
     "light": {
       "done": "2026-12-26T23:11:52.417Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T01:36:16.397Z",
       "by": "owner",
       "concept": "v001"
     }

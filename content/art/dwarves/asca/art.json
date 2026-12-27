@@ -125,6 +125,62 @@
         }
       ],
       "title": "Moderna: Proa de Ferro e Catraca"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:46:49.784Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in full detail, nothing removed. The sheet shows the same machine from both corners, because the front hides the arm, wheel faces, half-moons and ball",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1674713,
+              "sha256": "ec7d76e34823414edfd684e0ed5215e81d020019c93e448e7449433ed1ec07d3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2905143,
+              "sha256": "453d2c76ff810c63974b4c68805ec2c6ea6956d0547773b4dd70fc988edfb2a2"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203776,
+              "sha256": "afe2ffed6cd482131c37bed6c1cfec9c0068a0535a4fba7147bddc3a050e573e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles (front, sheet); OpenAI ImageGen via Codex (in-game)",
+            "prompt": "art/concepts/dwarves/asca/build_machine.py; character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001",
+              "wbc2-details.md",
+              "scale guide, art/concepts/dwarves/asca/scale",
+              "Poly Haven textures, CC0"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 27 parts of wbc2-details.md are there, over the front and the sheet. In the in-game picture the relief of the half-moon is a little simpler; the front and the sheet rule"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Conceito final: Madeira Quente e Funda Amarela"
     }
   },
   "steps": {
@@ -132,6 +188,11 @@
       "done": "2026-12-27T01:35:06.411Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T02:08:30.629Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

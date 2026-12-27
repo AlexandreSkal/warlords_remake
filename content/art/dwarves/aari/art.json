@@ -1,0 +1,246 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "aari",
+  "name": "Griffon",
+  "unitId": "aari",
+  "slots": {
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:38:44.711Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 95084,
+              "sha256": "ee294bef0e3a20980b91d7c2648d51cdb7e0a401a0e32f2dbdf74d0a58155f54"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 47564,
+              "sha256": "fc0164b8fc4671fb7909b9fc311e0b79f65d211e2312399b35a9f1c7add34e5a"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 48044,
+              "sha256": "1c54332d62ab2e6bb37281ae89d008def6340c221212bc2cbb51e6e4ddddad73"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 24122,
+              "sha256": "6bad202175db9757ab5f55d8c5a1ed223d0d28b3d69794178823e6d6c2e2d0f0"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 99500,
+              "sha256": "84309562a8639d15e3662c22b841cfa17072b0b932720d3ecde44bccf368f6ec"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 49850,
+              "sha256": "f9cea5b23b6d6aae50dc9a243adbd68be2efd5a229f11df6750383080380c7ef"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 98220,
+              "sha256": "2bc6c4c8a0f1e5bbbc7bf5304ada08170cc652e32795e91bf7ea1f42356e4e08"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 49210,
+              "sha256": "078da1aef57676c30af43f45ded925c82ffde75e06af316f4dfd9acf7ef2f963"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 221996,
+              "sha256": "27f6f96d3ca154df8eb6df71b87ced26784a69d2ee2329ba5e974dd263502540"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 111098,
+              "sha256": "d6547a653d7fbc1d04e7af1b1422fecfd870d075a9150121de5ee541c66e3fa0"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 105516,
+              "sha256": "8289677e89c8c73b319b0d1ab8dbca065e42e5a9622258d3605452a2fb8dd2f9"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 52858,
+              "sha256": "73d1a08a8cb613d0ba0e82cf09bb7ed78092439b336964fa90da632e9c13a6d2"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:56:47.362Z",
+          "author": "claude",
+          "note": "The WBC2 original with real fur and feathers; blue on the mane, the four ankle bands and the root of the tail.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1042118,
+              "sha256": "2958dff5dc7b4bec0a1db67f26e99b1a0d16f52bed2211d4181371589ccb633d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2335167,
+              "sha256": "c8a2cfe169b4b394ec5a693b25169816e6a9ef6374afb956da443f1667f202c4"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aari/option-prompt.txt + option-a.txt, corrected with fix_option.sh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All 22 parts are there. The forward hook of the dark wing line is missing in the rear view, and the feather rows of the front half of the wing are clearer than in the original."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Juba Azul e Asas Creme"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:56:47.735Z",
+          "author": "claude",
+          "note": "Heavier, grey-brown winter fur, broad dark bars on the wings, a large tail tuft and a brass ring under each blue band.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1757757,
+              "sha256": "eab45dca92df5ab93e46c6b94825b0c2b022e16a45093ab596feab94f50a5e5f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2514109,
+              "sha256": "f26c3feefb7fddcbbb09d1b48f9655d8577be958d59e10eea1f9a912145a3f1b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aari/option-prompt.txt + option-b.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 22 parts, adapted as ordered, except the mane: it came out as broad feathers, not matted hair."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Fera da Montanha e Latão"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:56:48.086Z",
+          "author": "claude",
+          "note": "A lean hunter: mane of long blue feathers, dark eye stripe, seven deep wing fingers, spade of feathers on the tail.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1151868,
+              "sha256": "b9251a91c7ecf273149d230e8014f49efec8c073c7be3a792cd294b11b6ff45a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2747187,
+              "sha256": "38f2ce83dd6e564a3c9fa533e47adf6e9ef8beac738f9a89ce3e36e6f2543ab6"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/aari/option-prompt.txt + option-c.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All identifying details. The leather of the ankle cuffs is hardly seen under the blue cloth."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Caçador de Penas Azuis"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T02:08:22.442Z",
+      "by": "owner",
+      "concept": null
+    }
+  }
+}
