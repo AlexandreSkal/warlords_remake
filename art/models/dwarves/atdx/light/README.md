@@ -1,4 +1,4 @@
-# Titan (Dwarf), high detail and light model (T522)
+# Titan (Dwarf), high detail and light model (T522, second light version T524)
 
 Art steps 5 and 6. Files are in the Hub as `model/<piece>` and `model/light`; nothing heavy is in git.
 `make_high.py` comes from the Ballista (`../../ballista/light/`), `bake.py` and `verify.py` from the Dwarf Infantry.
@@ -31,13 +31,18 @@ blender -b -P ../../dwarf-infantry/light/verify.py -- <light dir> body bearer he
 - Wood and iron were not sent to Tripo: the solid is exact and its sides match.
 - Axes: king, bearer and helmet front +X, widest side 1. The others front -Y, in metres, where they stand in the group.
   `light-set.glb` is in metres, front +X.
-- The pose in `make_set.py` is only for looking. For step 7: heights king 1.90, bearer 1.83, helmet 0.80 m across; the
-  approved bearer carries on his right shoulder with rings and shield on the left arm, the men on the other side are
-  him mirrored; bearers at x 0.67 and -0.93, 0.915 from the middle; the king's hips 0.14 behind the middle.
+- Since v002 (T524) the men are made in the pose of the game: `pose.py` poses the high model (carrying, seated with the
+  hammer), then `make_light_body.py` reduces and bakes it. Bending the few faces of the light T-pose arms broke them (v001).
+  There is no light T-pose: in step 7 the bones are placed in this pose, joints from `pose.py` (its log prints elbow and wrist).
+- `bearer-light.glb` is in metres with his soles at 0; `body-light.glb` is in metres where the king sits in the group.
+- The hammer is 1.10 times its piece (owner, T524): `HAMMER` in `pose.py`, applied in `make_set.py`; `hammer-light.glb` keeps the old size.
+- Places for step 7 are in `pose.py`: bearers `AT`, `OUT`; pole `POLE`; the king's hips `HIP`, his fist `GRIP`, the haft `HAFT`.
+  The approved bearer carries on his right shoulder with rings and shield on the left arm; the men on the other side are him mirrored.
+- The king's arms are 14% longer than in Tripo's model and his thighs 13 cm longer, so that he reaches the haft and his shins clear the cushion.
 - Size is still open (T518): all this is at 5.6 m. For bearers of 1.40 m scale everything by 0.765 (4.3 m high).
 - For step 7: 7 triangles to spare. Faces that can go: the king's back and seat, his crown under the helmet, the wood
-  under him. The helmet is open below. Fists are still open. The mantle domes must follow the upper arms.
+  under him. The helmet is open below. The mantle domes must follow the upper arms.
 - For step 7: at most 35 bones for five men. The four bearers walk in step, so men can share leg bones only when the
   bones sit where both turn; plan this before rigging.
 - Known: the king's sash hangs in two ends at his left hip; the end of the bearer's braid is a flat flap; horns, mantle
-  and hands are angular up close; the strap behind the shield is only painted.
+  and fists are angular up close; the silver cuff behind the king's right elbow is stretched; the bearers' fingers touch the platform; the strap behind the shield is only painted.

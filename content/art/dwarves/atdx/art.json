@@ -1361,14 +1361,14 @@
     },
     "model/light": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-27T14:29:09.516Z",
           "note": "O braco dos servos que carregam o trono esta deformado e o rei nao esta com o martelo na mao corretamente e o corpo do rei esta meio enfiado no trono roxo.  E eu faria o martelo 10% maior",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -1490,6 +1490,132 @@
             "model/shield@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T14:44:14.545Z",
+          "author": "claude",
+          "note": "Owner's note on v001 (T524): bearers' arms remade, king's fist closed round the haft, king seated on the cushion, hammer 10% larger; 5,993 triangles",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3501282,
+              "sha256": "3f39a342c8eafdf24796887540411c9fd212b2752c12d9257b1edf7658f036f9"
+            },
+            {
+              "name": "v001-above-v002-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4101788,
+              "sha256": "332c38de944f6ef0136843ad3be8d9afb0482a09a1b37f576869fe6262cdcaa1"
+            },
+            {
+              "name": "high-above-light-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3097380,
+              "sha256": "a39578c2ddd1d863040bf0b1135527729b82a4ba76f7e41af13c65956669793e"
+            },
+            {
+              "name": "light-men.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1876668,
+              "sha256": "048da40de48fb05286b91a7a30a3e128ab0ae8c225b1590262a3d51d6ed6e15a"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 39140,
+              "sha256": "e32537bc34ff896a089baf2d905d99f25aa49daa2065ce00c886393c64c847b2"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 58049864,
+              "sha256": "25f6776ba56635ef145f090a36f2d5ed5582f280d6f4a6391da2785cbdc863f2"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16872616,
+              "sha256": "105dc9599977dd704710f3d1798a6e48847ea0b26828cd8b3ec17120c8f0425e"
+            },
+            {
+              "name": "bearer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13145764,
+              "sha256": "c3e127501c26a2e41c6ca1597548314ca00bc546138c421e7232e4239c0efcbd"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4687340,
+              "sha256": "9cb7c11fd19a60d297f488748dde240e1084d8c1e86c17771e38da0ad2564fea"
+            },
+            {
+              "name": "throne-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13016152,
+              "sha256": "538883e642ae620ab0e046392ad37389730f3bd949db77e9034e114dd88d7c73"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3664960,
+              "sha256": "49af7a9823dad9d9dc7ece942a74f5b357aabcac24686ff5077c849109c45f1e"
+            },
+            {
+              "name": "pole-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1359784,
+              "sha256": "6ef3294b13b6fad8e5c53e449644849ba85bfea29c6cf2fd5160e43e5d1fe18e"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2668696,
+              "sha256": "a5e27f664301b0949a0abfcdc64ba8d570e88faeaae05a6d7992641a198ec47b"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2579996,
+              "sha256": "e63671227ae642136631b551900493523ebdbab5e12185ee86a9ce47be230a14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/atdx/light: pose.py, make_light_body.py, make_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The four points of the note are solved from front, side, back and game view; inside the limit of 6,000. Up close: the fists are blocky, the silver cuff behind the king's right elbow is stretched, and the bearers' fingertips touch the edge of the platform"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/bearer@v001",
+            "model/helmet@v001",
+            "model/throne@v001",
+            "model/standard@v001",
+            "model/pole@v001",
+            "model/hammer@v001",
+            "model/shield@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Modelo leve: o grupo inteiro"
