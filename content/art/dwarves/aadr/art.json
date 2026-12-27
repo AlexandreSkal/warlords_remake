@@ -235,6 +235,59 @@
         }
       ],
       "title": "Voice"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:14:45.318Z",
+          "author": "claude",
+          "note": "Final concept from VA01: strict front in a glide, full detail, nothing added. The sheet shows it from above and from the side, because the front hides the wings, the neck and the tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 317366,
+              "sha256": "8382b9bfbe39f23a5970ca7ea44e64801b0ff0736415e2b84849f4f0d35d3806"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2430839,
+              "sha256": "c0b8099d2534209027e9e9b56dc04eb9bc93593b2fa970e83b5bea027cdf956c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1319522,
+              "sha256": "4347b5d4db0e0536fbb2f69a73df3bbdcf881cd09094aa61a7d46a2a9c08a715"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex), finished with Pillow",
+            "prompt": "art/concepts/dwarves/aadr/character-front-prompt.txt, character-front-fix-prompt.txt, character-front-cheek-prompt.txt; sheet: character-top-prompt.txt, character-side-prompt.txt, fix_side_spike.py, make_sheet.py; battle: character-battle-prompt.txt",
+            "references": [
+              "concept/option-a v001 sheet and in-game",
+              "WBC2 Dragon portrait, game views and head (AADR), enlarged"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts of wbc2-details.md are there, over the front and the sheet. Front enlarged from 1672 to 2048 px. From above the neck is a little thicker than on the sprite; fine red lines cross the blue seen close; the body looks heavier in the strict front than from the side"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
