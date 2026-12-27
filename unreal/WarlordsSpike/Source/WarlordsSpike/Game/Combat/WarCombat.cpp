@@ -13,6 +13,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "Game/Weather/WarWeather.h"
 #include "GameFramework/Actor.h"
 #include "RTSUnitClips.h"
 #include "RTSUnitOrders.h"
@@ -436,7 +437,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		FMemory::Memzero(Made.Armor);
 		return Made;
 	}
-	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X, 1);
+	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X + GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Body), 1);
 	static const int32 MostArmor = Number(TEXT("research"), TEXT("armor-most"));
 	const FLearned& Has = LearnedBy(*Unit);
 	Made.Damage += Made.Damage > 0 ? Has.Damage : 0;
