@@ -288,6 +288,253 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:57:53.527Z",
+          "author": "claude",
+          "note": "The dragon has no gear. Neutral pose: legs hanging, wings a piece of their own. with-wings-*: only to see size and place together",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1841608,
+              "sha256": "bebb9753c705e7c36ef7bbbe3b02466cbc54ac55c21c1f82582e2d82ebfaa6b2"
+            },
+            {
+              "name": "with-wings-top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1155293,
+              "sha256": "171cc3ff55c22b039bff82f9d901ab37f5909d246547b9077f3b8145c88056df"
+            },
+            {
+              "name": "with-wings-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 356687,
+              "sha256": "95f38c2a3faccb24c6c1436c59497ac586040fec4e585dddd8f113bee32d3119"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/dwarves/aadr/views/body-front-prompt.txt, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four feet (the front of VA02 shows six), horns, cheek spikes, face and hide of VA02; legs hang straight, for the skeleton"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, without wings"
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:57:53.666Z",
+          "author": "claude",
+          "note": "One wing from above, the right one; the left is its mirror. The blue without red lines",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wing.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1603488,
+              "sha256": "e0ee11c404120fc52368e47b44a056ce993073e15ab67d237fd0fe108b950835"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow",
+            "prompt": "art/concepts/dwarves/aadr/views/wing-front-prompt.txt, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, hook, four fingers and blue of the approved top view"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:57:53.712Z",
+          "author": "claude",
+          "note": "One scale for all; front-large and back-large are the same pictures enlarged",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 227267,
+              "sha256": "db97eac02911cdf3fce7956f5f7409002221ddac2fd674931fb38faf4c6c151d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 445912,
+              "sha256": "66e7dd418377d637af13e64415d80558b31ee31ae5c1f493a20a012a2d4046d2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 241170,
+              "sha256": "4613b050c1aeab7816c71503d350d8565b9c25a70739d01d4e9575bac70ef879"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 445601,
+              "sha256": "99ff3af292c53e65228ebd8aca6419cdf1f5c0a25a9ace71d0c535ff925df065"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 534181,
+              "sha256": "dd7d114970267f66a992ac5539ab5993c214ae978dbe3359cf208bfbd6dade93"
+            },
+            {
+              "name": "bottom.png",
+              "kind": "image",
+              "store": "content",
+              "size": 540278,
+              "sha256": "4e4acd60e11da836eaf774f8dae07589e576d11c185a1932340f12ce357982dc"
+            },
+            {
+              "name": "front-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1841608,
+              "sha256": "bebb9753c705e7c36ef7bbbe3b02466cbc54ac55c21c1f82582e2d82ebfaa6b2"
+            },
+            {
+              "name": "back-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2073030,
+              "sha256": "581be5aeb22a4ccf5e31cec0e8411022facb8074ad19b56d95da473ae47959a8"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, finished with Pillow; right mirrored from left",
+            "prompt": "art/concepts/dwarves/aadr/views/body-*-prompt.txt, guide.py, leg_guide.py, keep_hide.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py passes. Seen from behind the hind legs are a little stronger than in the front"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, sides"
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:57:54.051Z",
+          "author": "claude",
+          "note": "Front: upper side. Back: underside. Left: from the tip. Right: from the root. Leading: the front edge from ahead",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1603488,
+              "sha256": "e0ee11c404120fc52368e47b44a056ce993073e15ab67d237fd0fe108b950835"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 172182,
+              "sha256": "c0a6993b96cacf36788b96db190ce76e005e659bc7cc30f5c0e46b507144223c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1474298,
+              "sha256": "d588d9e5e32f448631b8721ca1465203fdc028e22e6d92ea2f1e3f0a4510f751"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 176012,
+              "sha256": "06d4c77066e9221e23fc71127aefc41c9e442df55b1a8b3d81a71f247b38ed07"
+            },
+            {
+              "name": "leading.png",
+              "kind": "image",
+              "store": "content",
+              "size": 483731,
+              "sha256": "082396258f4e0c810d3d054dbfb4bff4f2cf40e01143d9d1bdb86923510c90ef"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen, the edges drawn over a Blender solid",
+            "prompt": "art/concepts/dwarves/aadr/views/wing-*-prompt.txt, wing_solid.py, finish_views.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_views.py passes. The underside is a guess: no picture of the original shows it"
+          },
+          "sources": [
+            "concept/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing, sides"
     }
   },
   "steps": {
