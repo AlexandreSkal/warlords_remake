@@ -384,7 +384,7 @@ notes. Put them in the version's notes.
    animations are shared). Humanoids: `skeletons/humanoid.json`, built by
    `tools/humanoid_rig.py`, which also copies old clips to it (T168). A machine has its own bones, `root`, `body` and
    `wheel_*` first (T314, `art/models/dwarves/ballista/rig/`; what hangs and swings: T426, `asba/rig/`; an arm that throws: T502, `asca/rig/`). A bird has the bones of
-   `art/models/dwarves/aaeg/rig/bird.py` (T351). Four legs and wings, with a beak that opens: `aari/rig/griffon.py` (T507); with wings of skin and a mouth: `aadr/rig/dragon.py` (T506). A bat, no legs: `aafb/rig/firebat.py` (T527). Gear as separate objects parented to bones.
+   `art/models/dwarves/aaeg/rig/bird.py` (T351). Four legs and wings, with a beak that opens: `aari/rig/griffon.py` (T507); with wings of skin and a mouth: `aadr/rig/dragon.py` (T506). A bat, no legs: `aafb/rig/firebat.py` (T527); a death that bursts, and stand-in fire in the films: `aafb/animation/` (T541). Five men and a throne, men side by side on the same leg bones: `atdx/rig/titan.py` (T540). Gear as separate objects parented to bones.
    A weapon that slides in the hands or flies off gets one extra bone, `weapon_r` under `hand_r`,
    origin at the grip, +Y to its head (T218, T219; example `art/models/dwarves/dwarf-lord/rig/free_axe.py`).
    Not tested in Unreal yet.

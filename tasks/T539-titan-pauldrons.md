@@ -1,7 +1,7 @@
 ---
 id: T539
 title: Titan (Dwarf), fourth light model with detailed shoulder pads and a wider throne
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T539-titan-pauldrons
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the light model of the Titan (model/light VA04) in the Hub, and choose its size (the bearers at 1.40 m or the group at 5.6 m).
 ---
 
 ## Goal
@@ -28,7 +26,7 @@ precisar aumentar a largura do trono pode para os bracos terem especo melhor". N
 - [x] The arms and pads have room between the arms of the throne; discs, rivets and horns keep their shape.
 - [x] Pose of the arms and the hammer as in v003; the hammer cuts neither throne nor helmet.
 - [x] At most 6,000 triangles; `verify.py` passes; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts it.
+- [x] Owner accepts it (went on to step 7, 2026-12-27).
 
 ## Implementer report
 

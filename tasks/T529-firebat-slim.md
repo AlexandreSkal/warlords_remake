@@ -1,7 +1,7 @@
 ---
 id: T529
 title: Firebat with a slimmer body and larger wings, joined and rigged again
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T529-firebat-slim
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the new shape and rig of the Firebat (VA02 of model/light, model/assembled and rig/body) in the Hub, or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -26,7 +26,7 @@ Owner, in chat (2026-12-27), about the versions of T527: before the rig, make th
 - [x] Body slimmer, wings larger, compared side by side with the version before.
 - [x] Joined and rigged again on that shape; `verify.py` passes on the blend and the FBX.
 - [x] New versions of `model/light`, `model/assembled` and `rig/body` in the Hub as review; the old ones stay.
-- [ ] Owner accepts them; then mark `blender`.
+- [x] Owner accepts them; then mark `blender`. (2026-12-27, from the Hub)
 
 ## Implementer report
 
