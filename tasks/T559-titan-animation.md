@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the clips of the Titan in the Hub, choose the death (VA01 falls, VA02 bursts) and accept rig/body VA02.
+owner_action: Accept the clips of the Titan and rig/body VA02 in the Hub; the death goes on in T565.
 ---
 
 ## Goal

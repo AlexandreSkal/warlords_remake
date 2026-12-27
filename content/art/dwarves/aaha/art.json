@@ -828,6 +828,328 @@
         }
       ],
       "title": "Skeleton and test poses"
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:26:40.203Z",
+          "author": "claude",
+          "note": "Lies on the air with shallow beats and looks round, 2.5 s loop. Second film: beside WBC2 (T563)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 236239,
+              "sha256": "2bfd4ae611d8d7d197ec77a942e82eaaa7a9fb94cf16c730d78ff2f862abdbb4"
+            },
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 491079,
+              "sha256": "b5feace5eb8389548af75b03030f8f682a74ebe4c5868a480dd57563b4a79c2c"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 356282,
+              "sha256": "7389ff66321cf05e5124fd2e1c4ac2ec740d285cd8deb3beff28ab807bdc7820"
+            },
+            {
+              "name": "Idle-vs-wbc2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 199073,
+              "sha256": "c113d8ce28c9731a219b5d3db240b834bde0c78956155ee1e450fe4f91a70751"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1081076,
+              "sha256": "6ee2918de506d3d5226f18a17bac7b1817c8c2543d715932b6596dced16bbf57"
+            },
+            {
+              "name": "A_Harpy_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 357788,
+              "sha256": "d8ea5e0a273cd2cf90444c630b733e84f21c22cf588899b600fbe0977becf2c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; as WBC2 but a little more upright, because she is on the spot"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:26:40.611Z",
+          "author": "claude",
+          "note": "Easy flight, 300 cm/s, 1.8 s loop (T563)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 306904,
+              "sha256": "c7beb2fd3267233b1acf83e179a557fb2649b85e84ed380dd92b41a010d33d7c"
+            },
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 504593,
+              "sha256": "dd3dbebf5051565d6d06fa0b61089f1d5ebd2a7db769826b4bae64c36891f7dc"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1073488,
+              "sha256": "3dfd2c265debc3110eca90a0165abb2c764e0612aca6f094a8ad44df09da004b"
+            },
+            {
+              "name": "A_Harpy_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315388,
+              "sha256": "0c50a2f9ccbb6908e3bd547d1900c459df1fdfd8874a7bc9c8fc42fb85eecd7c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; ours, WBC2 has only one flight"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:26:40.862Z",
+          "author": "claude",
+          "note": "Deep beats, 450 cm/s, 1.4 s loop; her balance speed is 444. Second film: beside WBC2 (T563)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 409628,
+              "sha256": "b5fc40fade3e48104defa4daf1a1d6129c027b64274bdfe7e6dedf28accd8c48"
+            },
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 530715,
+              "sha256": "c0f2be17a21de7228264fbd2c2a6e0a336792d674e6a73b207f53fd987db80e0"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 378304,
+              "sha256": "7b9e27595d0c5076130942deedefd518aff2da4fe680c7739e8d4dda1f7e76ee"
+            },
+            {
+              "name": "Run-vs-wbc2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 210620,
+              "sha256": "4d482b1bcd4ee5b9d4f7ba1f05e695fd0b3312d0870a81ca108c2cc34057d300"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1069012,
+              "sha256": "cb94b2a0dd3c396aac95c1771ce6445402bd3d84de93ffc4cd700759140c2220"
+            },
+            {
+              "name": "A_Harpy_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 287676,
+              "sha256": "1e3a61d4da5ac8a933c8bb72140af8fc350c6dbb8c9cee001688a872f23206a4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; the beat of WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:26:41.180Z",
+          "author": "claude",
+          "note": "Rears with the wings high, throws both feet forward, then the claws follow; 1.4 s, hit at frame 16. Second film: beside WBC2 (T563)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 372164,
+              "sha256": "c87259dae19d8b4deacf752c6918360e0989c5f768518368a38b2bc9a127751c"
+            },
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 510898,
+              "sha256": "34bdfbd5819ebce0110dcf2c3215dcf751a4950062c7563c46bf4fad5b2a77d0"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 339203,
+              "sha256": "ce02909690b80b79d94695938f95f657d66a95d500e79614560c22cbd935bd0b"
+            },
+            {
+              "name": "Attack-vs-wbc2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 221538,
+              "sha256": "59886bfedd31d2c229f75f03d9f60f1568460ee6bd6f1cb6b9a94136c11914a7"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1068548,
+              "sha256": "e252872c12648e279afa4bcaac999c0dd5f48fdcbc6965c7c3b1cb5adfa47dd3"
+            },
+            {
+              "name": "A_Harpy_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 286764,
+              "sha256": "5bc2f53bc97ef056b1cb3ce4ed7b1d126a15719d72ebb994cb3315f691a28be8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; the kick of WBC2, a little lower, to hit enemies on the ground"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:26:41.493Z",
+          "author": "claude",
+          "note": "Struck, falls on her front with the wings streaming up; they come down last (T563)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 436013,
+              "sha256": "39af0e3701fb4f31ee085d9065f0cb7d4c7779e6566cddbf9f95852b0a3903df"
+            },
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 413892,
+              "sha256": "0a5caa1e24e897ab155f74363535d132305bb5b6f8e1d19ce00ecd46a6d5f766"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1078772,
+              "sha256": "8b2066f69b7c87dba5bc01849aedc1c925b37f3d065ee3c422302448032eadd8"
+            },
+            {
+              "name": "A_Harpy_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 328796,
+              "sha256": "1b862f23619280bb255a7a465799b2cce34ede1d41a537d5b0872a63ae8b42ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aaha/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "verify.py passes. Not as WBC2, where she only bursts in a cloud and leaves no body; the owner chooses"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -863,6 +1185,11 @@
     },
     "blender": {
       "done": "2026-12-27T23:22:18.356Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T23:30:23.730Z",
       "by": "owner",
       "concept": "v001"
     }

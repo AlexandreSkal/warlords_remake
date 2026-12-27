@@ -1,0 +1,2 @@
+in-game.png: the shaft of the hammer is too long: the whole hammer is 1.1 m, about three quarters of the height of the man. He holds it at the lower third.
+sheet.png and in-game.png: the brass of collar, forearms and shins is duller and browner, old and dark in the hollows, not shiny gold.

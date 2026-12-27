@@ -50,12 +50,13 @@
  "Burst": {
   "frames": [
    1,
-   28
+   58
   ],
   "fps": 24,
   "loop": false,
   "events": {
-   "burst": 20
+   "orb": 7,
+   "burst": 28
   }
  }
 }

@@ -5,7 +5,7 @@ Art step 8. Files are in the Hub under `animation/*`. The editable `titan-clips.
 
 ```
 ./build.sh <dir of rig/body v002> <out dir>       # clips, export, checks; seconds
-./films.sh <out dir> <renders>                    # films, sheets and the films beside WBC2; half a minute
+./films.sh <out dir> <renders>                    # films, sheets and the films beside WBC2; about a minute
 blender -b <out dir>/titan-clips.blend -P render.py -- <renders> Attack -50,30 frames=1,9,13 near=0,-.1,2.85,1.9      # a closer look
 ```
 
@@ -16,21 +16,27 @@ blender -b <out dir>/titan-clips.blend -P render.py -- <renders> Attack -50,30 f
 | Run | 14, loop | The same at a run, banners streaming; 450 cm/s. Balance speed 11 is 488: plays at 1.08 | the same sheet |
 | Attack | 26 | The king lifts the hammer before his face, leans forward with it, lowers it; the men brace. `release`: frame 13 | `ATDXf.RLE`; the bracing is ours |
 | Death | 58 | Front men fall on their faces, the throne crashes and stays, rear men on their backs, the king slumps. `land`: frame 22 | none, ours |
-| Burst | 28 | The throne shakes more and more, the king holds his hammer up, all is heaved off the shoulders. `burst`: frame 20 | `ATDXd.RLE`: a cloud of brown dust and splinters, no body |
+| Burst | 58 | Struck, the king lifts the hammer; an orb of lightning (`orb`: frame 7) grows round him, lifts the throne off the shoulders and shakes it, the men go down; it draws in for two frames and bursts. `burst`: frame 28, the group is hidden from 29 | `ATDXd.RLE` bursts in brown dust; the lightning is ours |
 
-- **The death is still to be chosen**: Death is `animation/death` v001 (VA01), Burst is v002 (VA02).
+- **The death in the game is Burst**, `animation/death` v003 (VA03): it bursts, in an orb of lightning, because the magic of its attack will be
+  lightning too (owner, 2026-12-27; T565). Death (VA01, falls) and the first burst (VA02, dust) are not used.
 - No clip was reused: no other unit has this skeleton. The scripts come from the Firebat (`../../aafb/animation/`).
 - **Needs `rig/body` v002**: in v001 the iron cone and the bar ends of the standard were weighted to the banners and stretched.
   Same mesh and bones, only weights. A small blue fleck on each side of that cone comes from the bake of step 7.
 - Feet: `planted` rolls the boot over the outline of its sole, so nothing slides. The balance of speed also holds at 4.3 m high
   (Run 344 cm/s, plays at 1.42), if the owner chooses that size: scale the clips and `walkSpeed` by 0.765.
-- `verify.py` allows more stretch than `rig/verify.py` (16 cm): 18 in Walk and Run, 22 in Death, at knees and trousers. No tear was seen.
+- `verify.py` allows more stretch than `rig/verify.py` (16 cm): 18 in Walk, Run and Burst, 22 in Death, at knees and trousers. No tear was seen.
 - Leaning back is not possible: the wings of the helmet meet the throne. So the blow throws the king forward.
 - In Death the poles pass through the shoulders of the men as the throne falls.
 
 ## For steps 9 and 10
 
 - `release` is frame 13 of 26 (`contact` of `content/mechanics/attack-rate.json`); the middle of the hammer is then 0.56 m in front and 2.72 m up. 1.04 s, the game's blow at Speed 11 is 1.0 s.
-- The magic of the attack, the dust and splinters of Burst and the blasts of a dying titan (`combat/titans` in the mechanics map) are effects, not made yet. The cloud in the film is painted by `film.py`.
+- The lightning is only in the film: `orb.py` draws it in Blender and `orb_film.py` adds the glow. It is the look to reach in Unreal:
+  - Orb: a ball whose light is a moving web of veins (thin places of a noise, `plasma`), brighter at its edge, over a hot core; radius 0.25 to 1.85 m, 0.75 m
+    just before the burst, then out to 4.3 m. Arcs crawl on it and jump to the standard, the horns, the pole spikes and the ground, new ones every 2 frames.
+  - Burst: one white frame, a flash on each bearer, 13 bolts and a ring over the ground, sparks, burnt pieces of throne, poles and standard, a burnt mark, lightning that creeps for 0.7 s, thin smoke.
+  - No man comes apart (owner, 2026-12-24): only wood and iron fly.
+- The magic of the attack (lightning) and the blasts of a dying titan (`combat/titans` in the mechanics map) are not made yet.
 - After `burst` everything waits 8 m under the ground, so it is gone even if the game does not hide it.
 - `ball_l` and `ball_r` do not exist here: give the speeds from `walkSpeed` (see `fly_speeds` in `unreal/units/griffon.json`).

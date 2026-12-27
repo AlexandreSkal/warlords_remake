@@ -1,0 +1,26 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape, about 3:1 or as wide as the tool allows) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same man. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the DWARF HERO, the leader of the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game: a bald, broad dwarf in a great golden collar who carries the banner of his people in his left hand and a war hammer in his right hand.
+
+REFERENCES
+Image 1 (original.png): the hero of the old game, enlarged portrait. This is the DESIGN TO FOLLOW: every part, its shape, its place. Its olive cloth is the team colour: BLUE here.
+Image 2 (original-front.png): the same original in the game, enlarged: front and both front corners. Also the DESIGN TO FOLLOW. Bright green is the team colour: BLUE here.
+Image 3 (original-back.png): the same original from behind, back corner and side. The design to follow for his back.
+Image 4 (original-weapon.png): four moments of his attack: the shape of the WAR HAMMER, its spike and its long shaft. Also the design to follow.
+Whoever knows the old game must recognise him at once.
+Image 5 (guide-sheet.png): the same hero as plain shapes in four views. Exact proportions, pose, places and layout of sheet.png. Its flat surfaces and round shapes mean nothing.
+Image 6 (guide-game.png): plain shapes seen by the real game camera. Exact camera, framing and SCALE of in-game.png.
+Image 7 (battle.png): an approved picture of our game: its dwarves, skeletons, ground, light and realism. The plumed dwarves with poleaxes in it are another unit and are not in the new picture.
+@STYLE@
+
+SCALE: he is 1.50 m tall, about 5.2 heads, a little taller and broader than the common dwarves (1.40 m). The standard is 2.3 m long, the banner 1.0 m wide, the hammer 1.1 m long.
+
+PARTS of the original, from top to bottom, and what to do with each one ("left" and "right" are the hero's own):
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: photographed reality: real metal, wood, skin and cloth, natural human proportions, natural size of head and hands. Team colour one worn medium blue #2F5FA8, only on the banner with its knot and tail and on the sash. He has NO helmet, NO crown, NO cape, NO shield and NO hair on the top of his head. Exactly one standard, in the LEFT hand; exactly one hammer, in the RIGHT hand. No skulls, no cartoon, no letters, no text.
+
+sheet.png: four views of the same man side by side in one row as in image 5, same pose, same scale, not touching, whole figure and whole banner in frame with margin, plain pure white background, no shadow, no ground, flat even light, no text: (1) strict front at eye level; (2) strict back at eye level; (3) from the front, the game camera pitched 38 degrees down; (4) from behind, the same game camera. In the back views the pole runs in front of the banner, the back plate covers the whole back down to the sash, and the shaft of the hammer points towards us.
+in-game.png: a battle of the game seen by the camera of image 6, same framing: the hero at the same place, turned the same way, exactly as large on the screen as there, his banner raised in his left hand with the emblem towards us, the hammer lifted in his right hand to strike. Trodden mud and grass as in image 7, overcast daylight. At the left the five Dwarf Infantry (long brown hair, no hat, axe, tall blue shield) of image 7 follow him, at about the places and the size of the dwarves in image 6; at the right five skeleton warriors as in image 7 instead of the pale columns, same size, facing him. No other unit, no building, no interface, no text, no health bars.
