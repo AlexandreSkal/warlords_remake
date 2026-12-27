@@ -1,7 +1,7 @@
 ---
 id: T500
 title: Dragon body, wing and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T500-dragon-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: look at views/body and views/wing in the Hub, then start the 3D stage there, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ body without gear, each piece alone and the four sides of each. Steps `gear` and
 - [x] `views/body` (four sides, top, bottom) and `views/wing` (four sides, leading edge), 2048 px, white.
 - [x] `check_views.py` passes: the sides match each other.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `gear` and `views`.
+- [x] Owner accepts them; then mark `gear` and `views`. (Hub, 2026-12-27)
 
 ## Implementer report
 
