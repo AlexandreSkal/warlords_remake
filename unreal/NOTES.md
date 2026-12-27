@@ -741,6 +741,13 @@ name is that of `content/balance/` without spaces, because the match looks for `
   `RAISE_TYPE=eyrie RAISE_NAME=Eyrie BUILD_WIDE=28 scripts/play_match.sh --raise <out-dir>`.
   `Hud.Screen.EyrieUpgrade` tests the upgrade of a building with little memory; that of the Citadel takes over 20 GB.
 
+- The Dwarf Mortar (T489): `export_mortar.py -- <mortar-light.glb> <mortar-going-up.npz> <folder of mortar_*.png>
+  .../SourceArt/Mortar`, `make_rubble.py`, `import_building.py Mortar`. Its crane follows the table `ROWS` of `going_up.py`. The blue
+  sheets in its slings are a load and of the side at once: kind 8 (`hung` in `building_fbx.site`, `also` in `building.json`). The four
+  pictures can be taken out of the approved `mortar-light.glb`, so nothing is baked again. It is among the walls and needs a
+  Citadel of level 3: `BUILD="mortar W M" BUILD_NAME=Mortar BUILD_WIDE=28 BUILD_NEEDS="citadel 3" BUILD_HERO="560 620"
+  BUILD_RUNNER="-12 12" BUILD_SPOT="1080 480" BUILD_OTHER="9 -6" BUILD_WIDE_BOTH=40 scripts/play_match.sh --build <out-dir>`.
+
 ### The base in two styles: the clay Citadel (T419, 2026-12-25)
 
 `gameStyle` in `content/art/<race>/style.json` says which of the `buildingStyles` the match shows: `wbc2` (the original, the

@@ -1,7 +1,7 @@
 ---
 id: T489
 title: The Dwarf Mortar (Original, WBC2) into the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T489-mortar-unreal
@@ -30,8 +30,39 @@ Owner (2026-12-26, button in the Hub): put the approved Mortar in the Unreal gam
 
 ## Acceptance checks
 
-- [ ] The shader moves every piece as `going_up.py` does
-- [ ] Limits of `content/art/building-standard.json`
-- [ ] Built in a match by keys and a true click
-- [ ] Tests, also in the primary checkout
-- [ ] `model/assembled` in the Hub for review
+- [x] The shader moves every piece as `going_up.py` does
+- [x] Limits of `content/art/building-standard.json`
+- [x] Built in a match by keys and a true click
+- [x] Tests, also in the primary checkout
+- [x] `model/assembled` in the Hub for review
+
+## Implementer report
+
+- `verify_site_move.py`: at most 0.01 mm off over 300 moments. The crane follows the table of `going_up.py`.
+- 7,369 / 3,684 / 1,327 triangles, one material; the building site has 78,094 and shows only while it is built. Rubble: 7,000.
+- New in the shared scripts, used only by this building: a load in the crane that also takes the colour of the side
+  (`hung`, `also`). For the others the shader text stays the same; the Citadel was not exported or imported again.
+- The match found `BP_Mortar` by its name (`WarBuildingLook::ClassOf`): no game code changed.
+- `Buildings.Banners` failed without the model and passes with it. `Hud.Screen.Build` takes the Mortar in hand by W, M and by
+  the buttons; it passed at once, because the card was there already.
+- In a match: built by its keys and a true click, blue and red side, two units sent across went round it, razed by its key: dust,
+  then its own rubble.
+- The pictures come out of the approved `mortar-light.glb` (JPEG, quality 90), since the files of the bake were gone.
+
+Seen, not changed:
+
+- It does not shoot: no building does yet (`construction/splash-tower` in the mechanics map, decision `later`).
+- In the match the machine stands level on the screen, and the approved picture shows it askew: the start view of the match is
+  turned 45 degrees against that of the concepts, for every building.
+- The spikes and beams pass the plot by 0.2 m of the art, as approved. During the work crane and stock stand beside the plot and
+  stop nobody. No Smiths are seen at the work.
+
+Not measured: frame time with many of them. Not tried on `L_Westeros`.
+
+## Validation results
+
+TESTS
+
+## Review
+
+No independent reviewer ran.
