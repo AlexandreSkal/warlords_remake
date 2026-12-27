@@ -1361,7 +1361,7 @@
     },
     "model/light": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
@@ -1382,7 +1382,7 @@
           "created": "2026-12-27T18:00:27.318Z",
           "note": "Faca as ombreiras do titan mais detalhadas. Se precisar aumentar a largura do trono pode para os bracos terem especo melhor",
           "from": "v003",
-          "closedBy": null
+          "closedBy": "v004"
         }
       ],
       "versions": [
@@ -1756,6 +1756,132 @@
             "model/shield@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-27T18:10:37.565Z",
+          "author": "claude",
+          "note": "Owner's note on v003 (T539): shoulder pads in two layers of leather with sewn panels, gold rivets, worked border and steel edges; throne 34 cm wider so that the arms have room, poles and bearers moved out with it; pose as in v003; 5,989 triangles",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "v003-above-v004-below.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4919227,
+              "sha256": "80714d8590e5b63bcb2adb7f8435b4fa659ba62bde829f84ced6fb16cde4efc5"
+            },
+            {
+              "name": "light-pads-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2659713,
+              "sha256": "5e39d6045984b6590b39f4bfbd2dcd858d2b940ff1ec4cbb22ac45ad8179f53c"
+            },
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1312048,
+              "sha256": "544c00a563ee9d3ae6d0b6ff3ccac736c4b185dcad48ba0dac6fcef1a4a7e6a3"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 201075,
+              "sha256": "af40a6405a038726b7501d38d49144c84c0a3150a05604d04a7e57172b6a6165"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 65680876,
+              "sha256": "7d8dddd64bc9cf81687db6e6078149648fdeca33dc815fa9a4a6b348c4dc84be"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16360568,
+              "sha256": "c0aaed62d855477bdb32316b481420a7ffaaa300c933eace302a66f57b42d233"
+            },
+            {
+              "name": "pads-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8035916,
+              "sha256": "cd0a09a806e9f470e8f010662137676be02873a1e8e1d90507b3a6f135b6f634"
+            },
+            {
+              "name": "bearer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13145764,
+              "sha256": "c3e127501c26a2e41c6ca1597548314ca00bc546138c421e7232e4239c0efcbd"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4687340,
+              "sha256": "9cb7c11fd19a60d297f488748dde240e1084d8c1e86c17771e38da0ad2564fea"
+            },
+            {
+              "name": "throne-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13114304,
+              "sha256": "c30e488d4fac69edf9d8cf9e628f52f9d7a459305ce823109e89255216f22077"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3664960,
+              "sha256": "49af7a9823dad9d9dc7ece942a74f5b357aabcac24686ff5077c849109c45f1e"
+            },
+            {
+              "name": "pole-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1359784,
+              "sha256": "6ef3294b13b6fad8e5c53e449644849ba85bfea29c6cf2fd5160e43e5d1fe18e"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2668696,
+              "sha256": "a5e27f664301b0949a0abfcdc64ba8d570e88faeaae05a6d7992641a198ec47b"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2579996,
+              "sha256": "e63671227ae642136631b551900493523ebdbab5e12185ee86a9ce47be230a14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/atdx/light: pose.py, make_pads.py, make_light_body.py, make_light.py, make_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The pads read as armour, not skin, close up and in the game view; arms and pads stand free between the arms of the throne; inside the limit of 6,000. The pads have more detail than the approved concept, as asked; up close their outline is a little angular"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/bearer@v001",
+            "model/helmet@v001",
+            "model/throne@v001",
+            "model/standard@v001",
+            "model/pole@v001",
+            "model/hammer@v001",
+            "model/shield@v001"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Modelo leve: o grupo inteiro"

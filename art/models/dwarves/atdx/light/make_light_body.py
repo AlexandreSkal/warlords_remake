@@ -17,11 +17,15 @@ import pose
 
 args = sys.argv[sys.argv.index('--') + 1:]; piece, src, out = args[:3]
 # triangles, voxel, picture size, how far out a ray starts and goes (metres); then parts to enlarge: middle, radius, how much
-SET = {'body': (1200, .010, 2048, .026, .11, [((-.10, 0, 3.22), .22, 1.5), (pose.GRIP, .15, 1.3), ((.24, .31, 2.47), .13, 1.0)]),
+SET = {'body': (900, .010, 2048, .026, .11, [((-.10, 0, 3.22), .22, 1.5), (pose.GRIP, .15, 1.3), ((.24, .31, 2.47), .13, 1.0), ((.10, .163, 2.85), .08, 1.5), ((.10, -.163, 2.85), .08, 1.4)]),
        'bearer': (830, .010, 2048, .038, .12, [((0, 0, 1.67), .26, 1.5), ((.24, -.27, 1.42), .16, 1.35), ((.02, .47, .75), .13, 1.1)])}[piece]
 target = int(args[3]) if len(args) > 3 else SET[0]
 
 high = load_high(src); pose.apply(high, piece)
+if piece == 'body':                                                        # what is left of the domes beside the pads is dark leather: as pale as it was it read as skin
+    nt = high.data.materials[0].node_tree; to = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color']; was = to.links[0].from_socket
+    at, mix = nt.nodes.new('ShaderNodeVertexColor'), nt.nodes.new('ShaderNodeMix'); at.layer_name = 'mantle'; mix.data_type, mix.blend_type = 'RGBA', 'MULTIPLY'
+    nt.links.new(at.outputs[0], mix.inputs[0]); nt.links.new(was, mix.inputs[6]); mix.inputs[7].default_value = (.42, .30, .24, 1); nt.links.new(mix.outputs[2], to)
 low = high.copy(); low.data = high.data.copy(); low.name = low.data.name = piece + '_light'; bpy.context.scene.collection.objects.link(low)
 low.data.materials.clear()
 while low.data.uv_layers: low.data.uv_layers.remove(low.data.uv_layers[0])
@@ -57,6 +61,9 @@ low.data.remesh_voxel_size = SET[1]; low.data.remesh_voxel_adaptivity = 0; bpy.o
 bm = bmesh.new(); bm.from_mesh(low.data); biggest(bm)
 for _ in range(4): bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)      # rings and locks are for the pictures
 bm.to_mesh(low.data); bm.free()
+if piece == 'body':                                                        # what the shoulder pads and the helmet hide (T539)
+    p = np.array([v.co for v in low.data.vertices]); r, h, y = pose.in_pads(p); gone = (r < .935) & (h > .02) & (y > .235) | (p[:, 2] > pose.HEAD[2] - .045)
+    bm = bmesh.new(); bm.from_mesh(low.data); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(gone)], context='VERTS'); biggest(bm); bm.to_mesh(low.data); bm.free()
 warps = [Enlarge(*q) for q in SET[5]]
 for q in warps: move(q.go)
 m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)

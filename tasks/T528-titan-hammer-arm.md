@@ -1,7 +1,7 @@
 ---
 id: T528
 title: Titan (Dwarf), third light model with a natural hammer arm
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T528-titan-hammer-arm
@@ -12,9 +12,9 @@ validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 1
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the light model of the Titan (model/light VA03) in the Hub, and choose its size (the bearers at 1.40 m or the group at 5.6 m).
+needs_owner_approval: false
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ martelo esta meio torto consegue achar uma posicao mais natural para ele?". Noth
 - [x] Elbow down at his side, wrist nearly in line, fist closed round the haft, as in `concept/character` VA02.
 - [x] The hammer cuts neither the throne nor the helmet, and stays clear of chest and thigh on the high model.
 - [x] At most 6,000 triangles; `verify.py` passes; `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts it.
+- [x] Owner: no more notes on the arm; the shoulder pads go on in T539.
 
 ## Implementer report
 

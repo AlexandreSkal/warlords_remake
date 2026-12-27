@@ -21,6 +21,7 @@ def load(name):
     old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(src, f'{name}-{kind}.glb')); bpy.context.view_layer.update()
     o = next(x for x in bpy.data.objects if x not in old and x.type == 'MESH'); o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix(); o.name = name
     if kind == 'high' and name in ('body', 'bearer'): pose.apply(o, name)
+    if kind == 'high' and name == 'throne': pose.widen_mesh(o.data)
     if share < 1 and len(o.data.polygons) > 50000: bpy.context.view_layer.objects.active = o; d = o.modifiers.new('d', 'DECIMATE'); d.ratio = share; bpy.ops.object.modifier_apply(modifier='d')
     return o
 
@@ -33,7 +34,7 @@ def put(o, m, name, first):
 
 # ---------------------------------------------------------------- throne, standard, poles
 for name in ('throne', 'standard'): put(load(name), FACE, name, True)
-o = load('pole'); put(o, FACE, 'pole_r', True); put(o, FACE @ T((1.30, 0, 0)), 'pole_l', False)
+o = load('pole'); put(o, FACE @ T((-pose.WIDE, 0, 0)), 'pole_r', True); put(o, FACE @ T((1.30 + pose.WIDE, 0, 0)), 'pole_l', False)
 
 # ---------------------------------------------------------------- bearers: as drawn on the right of the group, mirrored on the left
 def mirrored(o):
@@ -45,7 +46,7 @@ for n, a in pose.AT.items():
         put(shield, T((a + .02, s * (pose.OUT + .55), .92)) @ turned(0 if s < 0 else 180) @ T((0, 0, -3)), f'shield_{n}{k}', first); first = False
 
 # ---------------------------------------------------------------- king, his helmet, and the hammer in his fist
-put(load('body'), Matrix(), 'king', True)
+put(load('body'), Matrix(), 'king', True); put(load('pads'), Matrix(), 'pads', True)
 put(load('helmet'), T(Vector(pose.HEAD) + Vector((.01 - .096 * HELM, 0, .070 - .054 * HELM))) @ Matrix.Scale(HELM, 4), 'helmet', True)
 z = Vector(pose.HAFT); f = Vector((1, 0, .35)); y = -(f - z * f.dot(z)).normalized()                                  # the badge looks forward and up
 put(load('hammer'), T(Vector(pose.GRIP)) @ Matrix((y.cross(z), y, z)).transposed().to_4x4() @ Matrix.Scale(pose.HAMMER, 4) @ T((0, 0, -pose.HELD)), 'hammer', True)

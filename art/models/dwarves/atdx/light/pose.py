@@ -17,14 +17,70 @@ unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 FLIP = V(1, -1, 1)
 
 # ---------------------------------------------------------------- places in the group, metres, front +X
-AT, OUT = {'f': .67, 'r': -.93}, .915                                       # bearers along the pole, and from the middle
-POLE = dict(y=.65, z=1.420, r=.058)
+WIDE = .17                                                                 # how much farther out the arms of the throne, the poles and the bearers stand (owner, T539)
+AT, OUT = {'f': .67, 'r': -.93}, .915 + WIDE                                       # bearers along the pole, and from the middle
+POLE = dict(y=.65 + WIDE, z=1.420, r=.058)
 SEAT = dict(top=2.12, front=.275, back=-.534, side=.43, floor=1.717)       # purple cushions of the throne
 HAMMER = 1.10                                                              # owner, 2026-12-27: 10% larger
 GRIP, HAFT = V(.40, -.245, 2.535), unit((-.05, .86, .46)); HELD = 2.60        # middle of the king's right fist, where the haft points, height of the fist on the hammer solid
 ELBOW = V(-.4, -.3, -1)                                                     # where his right elbow points: down, at his side (owner, T528)
 HIP = V(-.04, 0, 2.29); LEAN = 8                                           # his hips; torso leaning back, degrees
 HEAD = V(-.0863, 0, 3.2971)                                                 # top of his head, printed by apply(); his helmet goes there
+
+
+def widen(p, edges):
+    """The throne WIDE metres wider on each side, light or high (solid axes: width x, front -Y). Points in, points out.
+    The arms move out whole, the seat and the lower back stretch, the peak stays; rivets, horns and discs keep their shape."""
+    at = np.arange(len(p)); e = np.asarray(edges)                           # loose parts: every point takes the lowest number it is joined to
+    while True:
+        new = at.copy(); np.minimum.at(new, e[:, 0], at[e[:, 1]]); np.minimum.at(new, e[:, 1], at[e[:, 0]]); new = new[new]
+        if (new == at).all(): break
+        at = new
+    _, part = np.unique(at, return_inverse=True); n = part.max() + 1; lo, hi = np.full((n, 3), 9.), np.full((n, 3), -9.); np.minimum.at(lo, part, p); np.maximum.at(hi, part, p)
+    mid, size = (lo + hi) / 2, hi - lo; whole = (size[:, 2] < .8) & (size[:, 1] < .3) & (abs(mid[:, 0]) > .07)
+    rear = (lo[:, 1] > .829) & (np.hypot(mid[:, 0], mid[:, 2] - 2.635) < .42)   # the great disc behind
+    push = lambda x, z: np.sign(x) * WIDE * np.clip((abs(x) - .07) / .355, 0, 1) * (1 - np.clip((z - 2.95) / 1.08, 0, 1))
+    q = p.copy(); q[:, 0] += np.where(rear[part], 0, np.where(whole[part], push(mid[:, 0], lo[:, 2])[part], push(p[:, 0], p[:, 2]))); return q
+
+
+def widen_mesh(me):
+    p = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', p); e = np.empty(len(me.edges) * 2, int); me.edges.foreach_get('vertices', e)
+    # a glTF file splits points at seams: join them by place
+    p = p.reshape(-1, 3); _, same = np.unique(p.round(5), axis=0, return_inverse=True); same = same.ravel(); first = np.full(same.max() + 1, len(p)); np.minimum.at(first, same, np.arange(len(p)))
+    me.vertices.foreach_set('co', widen(p, np.concatenate([e.reshape(-1, 2), np.stack([np.arange(len(p)), first[same]], 1)])).ravel()); me.update()
+
+
+# ---------------------------------------------------------------- shoulder pads (T539): two layers over the leather domes, the left one; the right one is its mirror
+PAD = dict(at=V(-.140, .375, 2.800), tilt=16, x=.268, out=.245, into=.190, high=.280)
+
+
+def pad_points(rho, h, th):
+    """rho, h: shares of radius and height; th: angle round the pad, 0 to the front, 90 degrees outwards. Metres in the group."""
+    y = np.sin(th); q = np.stack([rho * PAD['x'] * np.cos(th), rho * np.where(y > 0, PAD['out'], PAD['into']) * y, h * PAD['high']], -1)
+    a = math.radians(PAD['tilt']); return PAD['at'] + q @ np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+
+
+def pad_cap(t):
+    """Upper layer from its top (0) to its edge (1)."""
+    a = np.asarray(t) * math.radians(83); return np.sin(a) ** .93, np.cos(a) ** .93
+
+
+def pad_skirt(t):
+    """Lower layer: comes out under the cap and hangs over the upper arm."""
+    t = np.asarray(t); return .955 + .115 * t ** .8, .22 - .62 * t
+
+
+def in_pads(p):
+    """The king's points as a pad sees them (both sides): distance from its middle, 1 on the pad; height as a share; how far out he is."""
+    q = p * np.where(p[:, 1:2] < 0, FLIP, 1.) - PAD['at']; a = math.radians(PAD['tilt']); q = q @ np.array([[1, 0, 0], [0, math.cos(a), math.sin(a)], [0, -math.sin(a), math.cos(a)]]).T
+    h = q[:, 2] / PAD['high']; return np.hypot(np.hypot(q[:, 0] / PAD['x'], q[:, 1] / np.where(q[:, 1] > 0, PAD['out'], PAD['into'])), np.maximum(h, 0)), h, abs(p[:, 1])
+
+
+def under_pads(p):
+    """Press the shoulders and sleeves in where they would come through the pads."""
+    r, h, y = in_pads(p); w = ramp(y, .215, .27) * ramp(h, -.45, -.33); to = np.where(r < 1.30, np.minimum(r, np.interp(r, [0, .92, 1.0, 1.30], [0, .92, .925, 1.30])), r)
+    k = (1 + (to / np.maximum(r, 1e-6) - 1) * w)[:, None]; side = np.where(p[:, 1:2] < 0, FLIP, 1.); c = PAD['at'] * side; low = np.where(h < 0, 1., k[:, 0]); d = p - c
+    return c + d * np.c_[k, k, low]
 
 
 def soft(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
@@ -165,7 +221,7 @@ def king(p, mantle):
     # He sits on the cushion, not in it, and leans on the back
     seat = (m[:, 0] < SEAT['front'] + .02) & (abs(m[:, 1]) < SEAT['side'] + .02) & (m[:, 2] > SEAT['top'] - .45) & (z < hip[2] + .06)
     top = SEAT['top'] + .004; m[:, 2] = np.where(seat & (m[:, 2] < top + .05), top + .05 * np.exp((np.minimum(m[:, 2], top + .05) - top - .05) / .05), m[:, 2])
-    m[:, 0] = np.maximum(m[:, 0], SEAT['back'] + .004); t = p[p[:, 2] > foot + .90 * KING / k]; return m, (V((t[:, 0].min() + t[:, 0].max()) / 2, 0, p[:, 2].max()) + neck1 - neck - hip) * k + HIP
+    m[:, 0] = np.maximum(m[:, 0], SEAT['back'] + .004); m = under_pads(m); t = p[p[:, 2] > foot + .90 * KING / k]; return m, (V((t[:, 0].min() + t[:, 0].max()) / 2, 0, p[:, 2].max()) + neck1 - neck - hip) * k + HIP
 
 
 def apply(o, piece):
@@ -174,6 +230,7 @@ def apply(o, piece):
     me = o.data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bm.to_mesh(me); bm.free()
     for a in [a.name for a in me.attributes if a.name in ('custom_normal', 'sharp_edge', 'sharp_face')]: me.attributes.remove(me.attributes[a])
     p = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', p); p = p.reshape(-1, 3)
-    if piece == 'body': q, head = king(p, mantle_of(o)); print('HEAD', head.round(4))
+    if piece == 'body':
+        mantle = mantle_of(o); me.color_attributes.new('mantle', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.repeat(mantle, 4).astype(np.float32)); q, head = king(p, mantle); print('HEAD', head.round(4))
     else: q = (bearer(p) - V(0, 0, p[:, 2].min())) * BEARER / np.ptp(p[:, 2])
     me.vertices.foreach_set('co', q.ravel()); me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), bool)); me.update(); return q
