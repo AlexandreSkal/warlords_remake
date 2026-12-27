@@ -40,7 +40,7 @@ function coverOf(art) {
 const slotParts = key => ({ stage: key.split('/')[0], slot: key.split('/')[1] });
 
 // Ten at once (owner, 2026-12-24).
-export function createRuns({ content, directory, project, voices, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
+export function createRuns({ content, directory, project, voices, pictures, limit = Number(process.env.HUB_MAX_RUNS || 10) }) {
   const devices = deviceStore(directory);
   const orca = async (...args) => {
     const bin = process.env.ORCA_BIN || join(homedir(), '.orca/cli/bin/orca');
@@ -262,13 +262,19 @@ export function createRuns({ content, directory, project, voices, limit = Number
     return voice ? { voice } : {};
   };
 
+  // So does the picture on the cards of the game (T534).
+  const pictureOf = async (art, loaded) => {
+    const picture = await pictures?.stateOf(art, loaded);
+    return picture ? { picture } : {};
+  };
+
   async function units() {
     const found = [];
-    const [loaded, standards, effects] = await Promise.all([voices?.load(), loadStandards(content), effectsNow()]);
+    const [loaded, drawn, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), loadStandards(content), effectsNow()]);
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art, standards);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), vfx: vfxOf(art, effects) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), vfx: vfxOf(art, effects) });
     }
     return found;
   }
@@ -279,9 +285,10 @@ export function createRuns({ content, directory, project, voices, limit = Number
     const reply = /^\/api\/runs\/([0-9a-f-]{36})(\/reply)?$/.exec(pathname);
     const flowPath = /^\/api\/flow(?:\/([a-z0-9-]+)\/([a-z0-9-]+))?$/.exec(pathname);
     const voicePath = /^\/api\/voice\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
+    const picturePath = /^\/api\/picture\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
     const finishPath = /^\/api\/flow\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
     const vfxPath = /^\/api\/vfx\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
-    if (!reply && !flowPath && !finishPath && !vfxPath && !voicePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    if (!reply && !flowPath && !finishPath && !vfxPath && !voicePath && !picturePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
     try {
       if (pathname === '/api/devices/code' && method === 'POST') {
         await body(request);
@@ -299,7 +306,7 @@ export function createRuns({ content, directory, project, voices, limit = Number
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), vfx: vfxOf(art, await effectsNow()) } : { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), vfx: vfxOf(art, await effectsNow()) } : { error: 'No art steps for this unit.' });
         }
         return true;
       }
@@ -325,6 +332,9 @@ export function createRuns({ content, directory, project, voices, limit = Number
       } else if (voicePath && method === 'POST') {
         await body(request);
         json(response, 201, await voices.make({ race: voicePath[1], unit: voicePath[2] }));
+      } else if (picturePath && method === 'POST') {
+        const { view } = await body(request) ?? {};
+        json(response, 201, await pictures.make({ race: picturePath[1], unit: picturePath[2], view }));
       } else if (pathname === '/api/runs' && method === 'POST') json(response, 201, await start(await body(request) ?? {}));
       else if (reply?.[2] && method === 'POST') {
         const text = String((await body(request))?.text ?? '').trim();

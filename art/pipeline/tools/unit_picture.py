@@ -3,6 +3,7 @@
     blender -b --factory-startup -P unit_picture.py -- [id ...]        all without ids
     blender -b --factory-startup -P unit_picture.py -- --try DIR id    eight turns, to choose one
     blender -b --factory-startup -P unit_picture.py -- --model FILE id  from this model, when it is not in its place
+    blender -b --factory-startup -P unit_picture.py -- --job FILE       what the Hub asks (hub/server/pictures.js)
 
 What each one is, its pose and its side are in content/ui/pictures/pictures.json; the picture goes beside it as
 <id>.png, transparent: the game draws the black and the border. `art` is the folder of the art, whose newest model in
@@ -36,13 +37,12 @@ def toward(turn, up):
 def load(recipe, model=None):
     """The meshes to draw, at the wanted frame. A clip of the media folder carries the finished model with it."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    art = MEDIA / recipe['art']
     if model:
         source = model
     elif 'clip' in recipe:
-        source = newest(art / 'animation' / recipe['clip'], '*.glb')
+        source = newest(MEDIA / recipe['art'] / 'animation' / recipe['clip'], '*.glb')
     else:
-        source = newest(art / 'model' / recipe.get('model', 'light'), '*.glb')
+        source = newest(MEDIA / recipe['art'] / 'model' / recipe.get('model', 'light'), '*.glb')
     bpy.ops.import_scene.gltf(filepath=str(source))
     if bpy.data.actions:
         first, last = bpy.data.actions[0].frame_range
@@ -123,6 +123,9 @@ def draw(recipe, size, targets, model=None):
 def main():
     asked = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     recipes = json.loads((FOLDER / 'pictures.json').read_text())
+    if asked[:1] == ['--job']:  # one picture for the Hub (T534)
+        job = json.loads(Path(asked[1]).read_text())
+        return draw(job, job['size'], [(job['out'], job['turn'])], Path(job['source']))
     trying = None
     if asked[:1] == ['--try']:
         trying, asked = Path(asked[1]), asked[2:]
