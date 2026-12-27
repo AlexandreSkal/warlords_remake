@@ -1,0 +1,61 @@
+{
+ "Idle": {
+  "frames": [
+   1,
+   73
+  ],
+  "fps": 24,
+  "loop": true
+ },
+ "Walk": {
+  "frames": [
+   1,
+   25
+  ],
+  "fps": 24,
+  "loop": true,
+  "walkSpeed": 145
+ },
+ "Run": {
+  "frames": [
+   1,
+   15
+  ],
+  "fps": 24,
+  "loop": true,
+  "walkSpeed": 450
+ },
+ "Attack": {
+  "frames": [
+   1,
+   26
+  ],
+  "fps": 24,
+  "loop": false,
+  "events": {
+   "release": 13
+  }
+ },
+ "Death": {
+  "frames": [
+   1,
+   58
+  ],
+  "fps": 24,
+  "loop": false,
+  "events": {
+   "land": 22
+  }
+ },
+ "Burst": {
+  "frames": [
+   1,
+   28
+  ],
+  "fps": 24,
+  "loop": false,
+  "events": {
+   "burst": 20
+  }
+ }
+}

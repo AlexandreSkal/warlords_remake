@@ -490,7 +490,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
-  is how high its clips reach, when its wings beat higher than the capsule.
+  is how high its clips reach, when its wings beat higher than the capsule; the export prints it.
+  `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - No building trains the Daemon, the Minotaur (T414), the Peasant (T459) or the Firebat (T546) yet. To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
@@ -1235,7 +1236,7 @@ timed by itself.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
-- Music (T556), once in each checkout and after a piece changes: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
-  Without it the game has no music. Making the pieces: `art/pipeline/music/README.md`. F2 and F3 no longer change the
-  view mode of the engine: in the panel of F10 they are the next piece and whose music it is.
+- Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
+  Without it the game has no music. F2 and F3 no longer change the
+  view mode of the engine: in the panel of F10 they are the next piece, and music on or off.
 - Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.

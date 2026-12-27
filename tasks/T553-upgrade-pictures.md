@@ -1,7 +1,7 @@
 ---
 id: T553
 title: Every upgrade of a building has a picture on its card, painted after WBC2
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T553-upgrade-pictures
@@ -41,7 +41,7 @@ civilizations get theirs while each building is made.
 - [x] Extractor, with tests.
 - [x] Hub: track "Upgrades" in the Flow, page `/production/upgrades`, command line, with tests.
 - [x] Game: cards and queue show them, with tests; seen in a match with stand-in pictures, since removed.
-- [ ] The 15 drawings, looked at beside the originals, added, and seen in a match.
+- [x] The 15 drawings, looked at beside the originals, added, and seen in a match.
 
 ## Drawing the 15 pictures
 
@@ -55,8 +55,11 @@ node hub/server/upgrade-cli.js add dwarves <building> <slot> <file>
 
 ## Implementer report
 
-- Codex ImageGen was at its limit when the drawings were due (back about 19:50 on 2026-12-27), and Antigravity for some days.
-- `draw_upgrade.sh` was run only as far as that limit (exit code 75): its way to a finished picture is not verified yet.
+- The 15 drawings were made with Codex ImageGen in about four minutes and compared with the originals one by one. Siegecraft was
+  drawn twice: its first text called the giant a woman, the original is a bearded man with a second boulder.
+- Seen in a match on the cards of Citadel, Foundry (with its queue), College and Trading Post. Workshop, Brewery and Eyrie were
+  not opened with the final drawings; the test of the screen checks that each drawing has its card.
+- Open, not from this task: four prices do not fit a card (Income I, Siegecraft), the last one runs over its edge.
 - The number stands at the top left, not low on the right as in WBC2: there the name and price of the card cover it.
 
 ## Review

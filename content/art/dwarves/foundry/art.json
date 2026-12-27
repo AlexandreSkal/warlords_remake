@@ -837,6 +837,201 @@
         }
       ],
       "title": "No jogo"
+    },
+    "upgrade/weaponsmith-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:31.584Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 169316,
+              "sha256": "d2dcc03e41aaaaa6e576fa024550b2c71ef0563de7f6c6a6fce3fbb31ca0fc49"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 172314,
+              "sha256": "ccfca3cfa3ac2f08e36799ed81db22218e73fd47445823196d76f4227e2e01bf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "weaponsmith-1",
+              "code": "PWE0"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Weaponsmith (I)"
+    },
+    "upgrade/weaponsmith-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:31.652Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 169483,
+              "sha256": "b9fa51a2ec146ecc3e43cdf83f5b0668322317a04c2628e05421f40c85f242a1"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 172314,
+              "sha256": "ccfca3cfa3ac2f08e36799ed81db22218e73fd47445823196d76f4227e2e01bf"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "weaponsmith-2",
+              "code": "PWE1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Weaponsmith (II)"
+    },
+    "upgrade/armorer-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:32.097Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164336,
+              "sha256": "b06ec886dfb70c5a2d7c2e1973bf9b634e1f26fdfa8ed6326a634c9697868325"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 235168,
+              "sha256": "37961f9b216503a9a3bef45ebfc1016a2dd1b7c026b6815256bd2240b37fe89a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "armorer-1",
+              "code": "PAR0"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Armorer (I)"
+    },
+    "upgrade/armorer-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:32.192Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164232,
+              "sha256": "00725de063ff2e2ada265c09daecd0cfc2d6f549924252b497ad5c96d8d28bb4"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 235168,
+              "sha256": "37961f9b216503a9a3bef45ebfc1016a2dd1b7c026b6815256bd2240b37fe89a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "armorer-2",
+              "code": "PAR1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Armorer (II)"
+    },
+    "upgrade/mithril": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:32.484Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 155982,
+              "sha256": "2337c79e15e21171d7c1ed70763ca7d47c7e3d4e4fd4a143dff308e27e23ba6d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 243984,
+              "sha256": "a9822ee9d620e63aad61b402438f49f0d5d77b8d6f9eeebb0aad600dca35b826"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "mithril",
+              "code": "PMIT"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Mithril"
     }
   },
   "steps": {

@@ -843,6 +843,162 @@
         }
       ],
       "title": "No jogo"
+    },
+    "upgrade/dwarven-brew": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:34.225Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 142932,
+              "sha256": "785850328bfc1778f8463a49c837832a36dcd99a6fbb1c7cf72788fdd8aaced5"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 145752,
+              "sha256": "9396df896b36115bfa31158b6d0483ad458d69ecfbc42701f33754da0bd66264"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "dwarven-brew",
+              "code": "PDRU"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Dwarven Brew"
+    },
+    "upgrade/morale-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:34.658Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157628,
+              "sha256": "14fdfaef4696b7c248f4685796dd72067b36cb0a2fa46b89810164282bfa11f2"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 182846,
+              "sha256": "166b7b76fd4321c4a0abb9e326ecda08b5e595b6ba9eb969b0b54b1784647e54"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "morale-1",
+              "code": "PMO0"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Morale (I)"
+    },
+    "upgrade/morale-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:34.739Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157719,
+              "sha256": "260348908b6ca0198ac3d99e72ddb973177d13020168617c344b504b923237a6"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 182846,
+              "sha256": "166b7b76fd4321c4a0abb9e326ecda08b5e595b6ba9eb969b0b54b1784647e54"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "morale-2",
+              "code": "PMO1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Morale (II)"
+    },
+    "upgrade/morale-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:34.808Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157739,
+              "sha256": "ff63a3334f5bc1f8d87d3a18bc7c1f03666cbc731181f315e57c3ba08f87ce89"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 182846,
+              "sha256": "166b7b76fd4321c4a0abb9e326ecda08b5e595b6ba9eb969b0b54b1784647e54"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "morale-3",
+              "code": "PMO2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Morale (III)"
     }
   },
   "steps": {

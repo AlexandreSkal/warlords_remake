@@ -1,7 +1,7 @@
 ---
 id: T556
 title: Music in the match, and the hero's own voice
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T556-match-music
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Listen at /game/music in the Hub, ours beside WBC2's, and say which pieces to compose again. Then play a match; F10 has the music (F3, F2).
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -48,3 +48,4 @@ WBC2. Add the lines of the dwarf hero too.
 - Tests: 185 `Warlords.Game`, 344 Hub unit, 228 Hub e2e, all passed. The music code was not written test-first.
 - **Nobody has listened**: every check is a measurement. No independent critic.
 - The hero's lines for spells and mana are imported but wait for his spells; WBC2 gives him no Ready line.
+- The owner refused the five composed pieces (2026-12-27); T557 plays the originals. The rest of this task stays.
