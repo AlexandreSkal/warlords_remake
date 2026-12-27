@@ -725,6 +725,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:04:06.419Z",
+          "author": "claude",
+          "note": "The Trading Post going up, 59 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T490). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 19264925,
+              "sha256": "32cdcaae5a5ca6186931e67c493cd0461e41f452d2c765e7e4e1547fde4ca8a3"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4760321,
+              "sha256": "9d9330b8e3239fc430bd28f16ae555a77cf4f5d8009d8d2f5b6ab873a644500b"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5259213,
+              "sha256": "3a1f495ee696ab0592509a97f51622a36b5313abefd37b136ba9a36dd1121457"
+            },
+            {
+              "name": "trading-post-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32793680,
+              "sha256": "37950f2b48c79db1b437c12def393653e31c7838d055c83f2a26b30728c11c34"
+            },
+            {
+              "name": "trading-post-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 45053,
+              "sha256": "83c0ac7a606a20e4665c8919f73e9449f68f3a235e326b1ff2f3be84ad47f03d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/trading-post/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The hoist in the yard, for the dome and the chimneys, and the order between the stages are in no approved picture. Smiths may pass through each other or a thing for a moment, and the slabs of the path move by themselves. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
