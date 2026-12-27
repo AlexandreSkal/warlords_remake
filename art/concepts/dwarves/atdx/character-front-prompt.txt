@@ -1,0 +1,31 @@
+Master concept for a 3D game model of a grown-up, realistic war game: the TITAN of the Dwarves. A dwarf king on a tall wooden throne, on a platform that four bare-chested dwarves carry on their shoulders with two long poles. All of it is ONE unit, 5.6 m high; the bearers are 1.40 m, the king would stand 1.9 m.
+Image 1 is the APPROVED group from the strict front: redraw exactly this group, same pose, same proportions, same places, same colours, in full detail. Image 2 shows it from four sides, for shapes that the front hides. Images 3 and 4 are the original of the old game (its bright green is BLUE here), to check the design.
+
+KEEP EVERY PART, from top to bottom ("his right" is the king's own right, at the LEFT of the picture):
+1. Dark iron anvil block on the very top, an upside-down trapezoid with small notches; the red-brown tip of the pole comes out above it.
+2. Straight round red-brown wooden pole and one cross bar. 3. A barbed dark iron spearhead on each end of the bar, pointing outwards, with two thin rings.
+4. Two long narrow swallow-tailed banners in team blue, one on each side of the pole: pale T-shaped hammer below an arc of five pale dots.
+5. Tall narrow stepped dark iron cone that holds the pole on the peak of the throne.
+6. Throne back: tall middle board that narrows to a peak between two lower side boards cut to slanting points; warm orange-brown planks, one row of round iron rivets along each edge.
+7. Large horns: exactly THREE on each side. CHANGE against image 1, as in image 4: they are LONG, SLIM, dark polished iron claws, thin at the end. They leave the outer edge of the side boards close together, go out only a little and then sweep steeply UP, their long needle tips almost upright; the tips of the topmost pair reach the height of the foot of the iron cone. They are no wide bull horns.
+8. Small thorns: exactly THREE short curved iron thorns on each slope of the peak.
+9. Purple cloth: tall pointed cushion on the back, and on the seat and inside the arms.
+10. Solid plank armrests, riveted. 11. On the outside of each armrest the edge of a round blue disc.
+13. Thick square platform with a raised rim, lighter orange-brown.
+14. King's helmet: smooth round polished steel cap, gold brow band, round steel boss over each ear, two dark brown FEATHERED wings spread out and up.
+15. King's face: tanned, hard, heavy brow, broad nose, big drooping brown moustache, BARE CHIN, no beard.
+16. Two huge smooth domes of hide on his shoulders, past his arms: light tan on top, dark brown towards the lower edge, thin black hem. Matt real leather, not varnish.
+17. Two flat pale grey straps from the neck down to 18. two large dark slate-grey oval buttons.
+19. Plain mustard yellow tunic. 20. Broad dark grey sash from his right shoulder to his left hip.
+21. Short dark mail sleeves ending in a smooth pale steel ring; forearms and hands bare. 22. Heavy dark grey mail skirt to the knees. 23. Round gold knee caps.
+24. Shins wrapped in brown leather with small gold studs. 25. Rounded pale steel plates over the feet, BARE TOES in front.
+26. War hammer: big square block head, bevelled steel rim, blue-black face with a gold crossed hammer and axe. 27. Short dark shaft, square gold collar at the head, gold knob at the end. His right hand holds the shaft across the lap, the head lies over his left thigh.
+28. Two round dark red-brown carrying poles under the platform, front to back. 29. Each front end is an iron ball with a long thin iron spike that points straight at the camera: seen from the front, in the middle of each ball a slim round cone with its sharp tip.
+30. The two front bearers hide the two rear ones: strong, natural dwarves, bare chest, one left and one right, the pole on the INNER shoulder, held by the inner hand. 31. Short brown hair, dark headband. 32. Long straight narrow brown beard to the chest.
+33. Broad black leather belt, square steel buckle. 34. Loose mustard yellow trousers tucked into 35. heavy nearly black boots.
+36. Two pale steel rings on the outer forearm. 37. Round dark red-brown wooden shield with a lighter rim on the OUTER arm, seen edge-on from the front.
+Team blue #2F5FA8, worn, only on banners and discs. Add nothing, remove nothing.
+
+FULL DETAIL: every thing real and photographed: true wood grain, saw marks and wear on the planks, forged and scratched iron, woven cloth with sewn hems, single mail rings, leather grain, single feathers, skin with pores, veins and old scars, strands of hair. Solid clear shapes that a modeller can follow. No plastic shine, no painted look, no cartoon.
+
+STRICT FRONT VIEW: orthographic look, no perspective, never from above or below; poles and platform seen exactly end-on; throne, standard and the two sides mirror each other. The whole group from the anvil block to the boots fills 92 percent of the picture height, clear margin on every side, nothing cut. Pure white background, no ground, no shadow, no text; soft neutral even light, no hard highlights.
