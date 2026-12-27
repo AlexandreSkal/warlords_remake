@@ -127,8 +127,8 @@
       "title": "Moderna: Proa de Ferro e Catraca"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -188,6 +188,11 @@
       "done": "2026-12-27T01:35:06.411Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T02:08:30.629Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
