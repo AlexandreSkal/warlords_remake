@@ -13,6 +13,7 @@ import numpy as np
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '../../dwarf-infantry/light')]
 from bake import _pixels, bake_from_high, export, load_high
+sys.path.insert(0, HERE); import pose
 
 args = sys.argv[sys.argv.index('--') + 1:]; src, out = args[:2]; os.makedirs(out, exist_ok=True)
 parts = args[2].split(',') if len(args) > 2 else ['throne', 'standard', 'pole', 'hammer', 'shield', 'helmet']
@@ -136,14 +137,38 @@ def feathers(low):
     img.pixels.foreach_set(a.ravel()); img.update(); img.pack()
 
 
+def back_shadow(low):
+    """The shadow round the great disc was stretched with the boards: planks from lower down in its place, and a round one."""
+    img = next(i for i in bpy.data.images if i.name == low.name + '_color'); a = _pixels(img); n = a.shape[0]; uv = low.data.uv_layers[0].data; low.data.calc_loop_triangles(); was = a.copy(); tris = []
+    for t in low.data.loop_triangles:
+        q = np.array([low.data.vertices[i].co for i in t.vertices])
+        if t.normal.y > .9 and .80 < q[:, 1].mean() < .845: tris.append((np.array([uv[i].uv for i in t.loops]) * n - .5, q[:, [0, 2]]))
+    def texel(x, z):
+        out = np.full((len(x), 2), -1.); p = np.stack([x, z, np.ones(len(x))])
+        for u, q in tris: w = np.linalg.solve(np.c_[q, np.ones(3)].T, p); on = (w > -1e-4).all(0); out[on] = (w.T @ u)[on]
+        return out
+    for u, q in tris:
+        lo, hi = np.maximum(np.floor(u.min(0)).astype(int) - 2, 0), np.minimum(np.ceil(u.max(0)).astype(int) + 3, n); y, x = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]]
+        w = np.linalg.solve(np.c_[u, np.ones(3)].T, np.stack([x.ravel(), y.ravel(), np.ones(x.size)])); on = (w > -.02).all(0); p = w.T @ q; r = np.hypot(p[:, 0], p[:, 1] - 2.635); on &= np.hypot(p[:, 0] / 1.5, p[:, 1] - 2.635) < .53
+        top = 2.10; z = top - abs((top - p[on, 1]) % .60 - .30); s = texel(p[on, 0], z); ok = s[:, 0] >= 0; s = s[ok].round().astype(int); i = np.flatnonzero(on)[ok]; Y, X = y.ravel()[i], x.ravel()[i]
+        k = pose.ramp(-np.hypot(p[i, 0] / 1.5, p[i, 1] - 2.635), -.53, -.49)[:, None]; shade = (.45 + .55 * pose.ramp(r[i], .385, .455))[:, None]
+        a[Y, X, :3] = (was[Y, X, :3] * (1 - k) + was[s[:, 1], s[:, 0], :3] * k) * shade; print('back texels', len(i), 'missed', int((~ok).sum()))
+    img.pixels.foreach_set(a.ravel()); img.update(); img.pack()
+
+
 for part in parts:
     plan = args[3:] == ['plan']
     if plan: bpy.ops.wm.read_factory_settings(use_empty=True)
-    else: high = load_high(os.path.join(src, part + '-high.glb'))
+    else:
+        high = load_high(os.path.join(src, part + '-high.glb'))
+        if part == 'throne': pose.widen_mesh(high.data)
     bm = bmesh.new(); globals()[part](); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
-    me = bpy.data.meshes.new(part + '_light'); bm.to_mesh(me); bm.free(); low = bpy.data.objects.new(part + '_light', me); bpy.context.scene.collection.objects.link(low)
+    me = bpy.data.meshes.new(part + '_light'); bm.to_mesh(me); bm.free()
+    if part == 'throne': pose.widen_mesh(me)                                # wider since T539; the approved views and the high model keep their width
+    low = bpy.data.objects.new(part + '_light', me); bpy.context.scene.collection.objects.link(low)
     print('PLAN', part, sum(len(p.vertices) - 2 for p in me.polygons), flush=True)
     if plan: continue
     bake_from_high(high, low, out, 2048 if part == 'throne' else 1024, .035, .13 if part == 'shield' else .085, angle=46)
     if part == 'helmet': feathers(low)
+    if part == 'throne': back_shadow(low)
     export(low, high, out, part + '-light')
