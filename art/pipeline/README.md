@@ -182,6 +182,11 @@ talking to the owner. A version that comes from no option has no code.
 | model | `body`, each gear piece | GLB preview, FBX/blend outside git |
 | rig | `body` | FBX outside git, GLB preview |
 | animation | `walk`, `attack`, `death`, `idle`, ... (several candidate takes per version round) | MP4 preview, FBX clip outside git |
+| vfx (T531) | `concept` (moments of the effect, `in-game.png`), `attack` (the effect in Unreal, up close) | PNG; `effect.mp4`, `effect.png` |
+
+The effects go beside the ten steps, at any time, and mark none. An effect in Unreal always comes with a new
+`model/assembled`: the pictures and the film of the unit made again with it. Who uses an effect: `units` in
+`content/effects/library.json`.
 
 Statuses: `wip`, `review`, `approved`, `retake`, `superseded`.
 

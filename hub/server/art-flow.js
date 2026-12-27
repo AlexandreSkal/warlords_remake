@@ -32,6 +32,8 @@ const stagesOf = art => (isBuilding(art) ? stages.map(stage => ({ ...stage, ...b
 
 const joined = text => 'Approve and ' + text[0].toLowerCase() + text.slice(1);
 export const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
+// Pictures from Blender have other names (T371).
+export const shownInGame = version => version.files.some(file => /^in-(game|match)/.test(file.name));
 export const isOption = key => /^concept\/option-[a-z0-9]+$/.test(key);
 
 const wholeConcept = key => key === conceptOf(levelOf(key));
@@ -58,7 +60,7 @@ function finishable(stage, art, assembledKey) {
   const latest = usable(slot).at(-1);
   const missing = stage.steps.flatMap(step => step.missing);
   if (!missing.length) return usable(slot).find(version => version.id === slot.approved) ?? null;
-  const shown = latest?.files.some(file => /^in-(game|match)/.test(file.name));
+  const shown = latest && shownInGame(latest);
   return shown && slot.status !== 'retake' && missing.every(text => text === assembledKey + ': not approved') ? latest : null;
 }
 
@@ -269,6 +271,21 @@ function styleNotes(style) {
   ].filter(Boolean).join(' ');
 }
 
+// What every run is told, whatever it makes. `extra` is one more line for some.
+export function howToWork(art, { level = 1, extra = '' } = {}) {
+  const where = art.race + '/' + art.unit;
+  return [
+    'How to work:',
+    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
+    ...(extra ? ['- ' + extra] : []),
+    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those.' + (extra ? '' : ' By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.'),
+    '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
+    '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
+    '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
+    '- Finish with a short summary in Portuguese: what to look at and what to decide. Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).',
+  ];
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
 export function buildPrompt(art, { stage, option, slot, version, note, redo, level = 1, along = [], levels = null, style }) {
   const name = (levels && level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
@@ -290,12 +307,6 @@ export function buildPrompt(art, { stage, option, slot, version, note, redo, lev
     redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '',
     '',
-    'How to work:',
-    '- Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
-    '- The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those. By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.',
-    '- Then work in your own worktree and task (the next free T number, looking at tasks/ and at the existing branches), and merge into main as review.',
-    '- Never approve for the owner. Stop when this stage is in the Hub for review; the owner starts the next one there.',
-    '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
-    '- Finish with a short summary in Portuguese: what to look at and what to decide. Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).',
+    ...howToWork(art, { level }),
   ].filter((line, index, all) => line || all[index - 1]).join('\n');
 }
