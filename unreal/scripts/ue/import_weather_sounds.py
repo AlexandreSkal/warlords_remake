@@ -1,9 +1,9 @@
-"""Bring the sounds of rain and thunder into the game, for UWarWeather (T547).
+"""Bring the sounds of rain and thunder into the game, for UWarWeather (T547, T558).
 
   python3 scripts/make_weather_sounds.py
   UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py
 
-/Game/Warlords/Weather/ours has those of make_weather_sounds.py, and .../wbc2
+/Game/Warlords/Weather/ours has those of make_weather_sounds.py, free recordings, and .../wbc2
 those of WBC2 to compare, when they were extracted on this computer: they stay out
 of git and out of any release. Theirs are made as loud as ours, or the louder one
 would seem the better one. Once in each checkout; safe to run again."""
@@ -18,8 +18,8 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0]
 MEDIA = os.environ.get("WARLORDS_MEDIA", os.path.expanduser("~/Projects/warlords-media"))
 OURS = os.path.join(MEDIA, "sounds", "weather")
 WBC2 = next((p for p in (os.path.join(r, "reverse-engineering/extracted/sounds/sfx") for r in (REPO, os.path.expanduser("~/Projects/warlords"))) if os.path.isdir(p)), None)
-NAMES = ["light", "storm"] + [f"{far}-{n}" for far in ("near", "far") for n in (1, 2, 3)]
-THEIRS = dict(zip(NAMES, ["Rain", "Rain", "LightningH1", "LightningH2", "LightningM1", "LightningL1", "LightningL2", "LightningM2"]))
+NAMES = ["light", "storm"] + [f"{far}-{n}" for far in ("near", "far") for n in (1, 2, 3, 4)]
+THEIRS = dict(zip(NAMES, ["Rain", "Rain", "LightningH1", "LightningH2", "LightningM1", "LightningH2", "LightningL1", "LightningL2", "LightningM2", "LightningL2"]))
 eal = unreal.EditorAssetLibrary
 
 

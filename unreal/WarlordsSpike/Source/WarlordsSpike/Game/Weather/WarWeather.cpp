@@ -381,7 +381,7 @@ void UWarWeather::PlayRain()
 			Loop->SetVolumeMultiplier(Loud);
 			if (!Loop->IsPlaying())
 			{
-				Loop->Play();
+				Loop->Play(Loop->Sound ? FMath::FRand() * Loop->Sound->GetDuration() : 0.f); // each rain from another place in minutes of it
 			}
 		}
 	}
@@ -395,7 +395,7 @@ void UWarWeather::Thunder(bool bNear)
 	{
 		return;
 	}
-	LastClap = (LastClap + Dice.RandRange(0, 1)) % 3 + 1; // never the same twice
+	LastClap = (LastClap + Dice.RandRange(0, 2)) % 4 + 1; // never the same twice
 	const FString Name = FString::Printf(TEXT("%s-%d"), bNear ? TEXT("near") : TEXT("far"), LastClap);
 	UE_LOG(LogWar, Verbose, TEXT("Thunder: %s"), *Name);
 	if (USoundBase* Sound = GetWorld()->GetAudioDeviceRaw() ? SoundOf(Heard, Name) : nullptr)
