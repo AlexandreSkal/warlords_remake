@@ -849,6 +849,292 @@
         }
       ],
       "title": "Skeleton"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:07.904Z",
+          "author": "claude",
+          "note": "Rides the air with slow shallow beats as in WBC2, banks a little and looks round; 4 s loop (T510)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 504632,
+              "sha256": "6ff92d3f6468305b5d068951df3b9478e5159ceeec47a23327a008631197a869"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 372738,
+              "sha256": "98f36dc79986efb5281da2f633522a01c372821bf714ac7a4eefde60314cbe74"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 640896,
+              "sha256": "c2c8c0f8398fb78a2ef158d70df11b8c917e34a2d5589741b019c2b210a01b75"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 724808,
+              "sha256": "86d6ed371e30951f232cc5e8b3a1c5da210a8d42273c97d37109c3c26777e5de"
+            },
+            {
+              "name": "A_Dragon_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 491420,
+              "sha256": "f094c2d76995346f674dfdc18b296d3c3b7d8f10fc6ec19fd023190191afea74"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:08.158Z",
+          "author": "claude",
+          "note": "Easy flight at 400 cm/s, between the glide and the deep beats; WBC2 has no such clip (T510)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 534668,
+              "sha256": "f27d4c5f5ad1b7af4d84d184142f701ef887bdd319dccdb6f3d4862715872333"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 404274,
+              "sha256": "03adff21ddf0317c51069c012e3d71989bd24e94f04b5baffe05c8f74efba271"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 712272,
+              "sha256": "014a29b51872096463d0743c1057407f6b17654aeb3b8553cc11ad35c56d4374"
+            },
+            {
+              "name": "A_Dragon_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 422236,
+              "sha256": "cc968c9f4fa14a7bc57a92692099326213d926633271b0093a417ef6adca0573"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:08.365Z",
+          "author": "claude",
+          "note": "The deep beats of WBC2: a high V, then hanging tips; 580 cm/s, its balance speed needs 571 (T510)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 572130,
+              "sha256": "af8476cd04ff04e71af513af7a1818997edbc7287fc6ad6ba9f81f20a781e605"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 592852,
+              "sha256": "03539327ebd33aa086f205e1b295567a8c53326a6c09c43d4ebfa9529750994e"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 724781,
+              "sha256": "c5d761df839143bc39222325d79dab466af6b866585bc29cc2b9396a08b0fc6a"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 701276,
+              "sha256": "3deb4bc6e2b6ff4f5ab99f34a241cee47bb910031e72de7043cabced576a657e"
+            },
+            {
+              "name": "A_Dragon_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 364476,
+              "sha256": "e2fbd1c377c680e5d2012a25774e40e1e408750ece1250f6851757ea87f47ec5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:08.610Z",
+          "author": "claude",
+          "note": "Draws breath with wings back and high, throws them ahead and lowers the neck with the mouth open; fire from frame 18 to 32, hit on 21 of 44. The fire itself is an effect for Unreal (T510)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 535576,
+              "sha256": "a11676463506d2e1a6738fadaa99198aaecba24e2f65f8ffd6e6aad9b90d77a4"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 321248,
+              "sha256": "e18070131ae6792bf87326cdf4de94bbcaf7e46d2179658610c922eb29c8fbb3"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 539540,
+              "sha256": "b37957ba6eb15ec9fcfbc9d1124c15b1d0aacdd7eaac70af6d5e32eab111fe63"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 697468,
+              "sha256": "eb067ea9e93106cb94e322c9c043ff775315af0f77864eac0194db1d98faea9a"
+            },
+            {
+              "name": "A_Dragon_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 334604,
+              "sha256": "1e3018273b5dae8bf52d42574acbe133192ec360e3c7118205792d9106e217d8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:08.859Z",
+          "author": "claude",
+          "note": "Struck, rears up, falls to its right with the wings streaming up, bounces once, the wings come down last. The fall is ours: WBC2 shows only a cloud of pieces (T510)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 503312,
+              "sha256": "47fae434db4f4486bf7ed0bc713029b1e6c18b6436d34539454a45894f19b940"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 358380,
+              "sha256": "bc41bbfd70b72aa5649d0917a768ba2f04ebe6c833ae44a17ba8dfd96cc8230f"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 711764,
+              "sha256": "782c837843e12b973d5c8f44c24dc61591578f3f675474399569976aeb1595dc"
+            },
+            {
+              "name": "A_Dragon_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 393228,
+              "sha256": "a415550835c03cc61f84ec5d46831ec1b7f67485ba29d5a439e3ecbc3f14ba77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
