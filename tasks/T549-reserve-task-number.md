@@ -1,17 +1,17 @@
 ---
-id: T548
+id: T549
 title: A command that reserves the next task number, never the same one twice
-status: todo
-implementer: codex
-reviewer: codex
-branch: codex/T548-reserve-task-number
+status: in-progress
+implementer: claude
+reviewer: claude
+branch: claude/T549-reserve-task-number
 depends_on: []
 area: [infra, hub]
-scope: [agents/new-task.sh, agents/test_new_task.py, agents/README.md, agents/profiles/claude-manual.md, agents/runner/coordinator-prompt.md, hub/server/art-flow.js, hub/test/runs.test.js, tasks/T548-reserve-task-number.md, PROGRESS.md]
+scope: [agents/new-task.sh, agents/test_new_task.py, agents/README.md, agents/profiles/claude-manual.md, agents/runner/coordinator-prompt.md, hub/server/art-flow.js, hub/test/runs.test.js, tasks/T549-reserve-task-number.md, PROGRESS.md]
 validation: [unit]
 critics: [critic-architecture]
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: false
 waiting_on:
 owner_action:
