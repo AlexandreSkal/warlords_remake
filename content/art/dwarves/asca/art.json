@@ -925,8 +925,8 @@
       "title": "Wheel"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -968,8 +968,8 @@
       "title": "Chassis"
     },
     "model/arm": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1011,8 +1011,8 @@
       "title": "Throwing arm"
     },
     "model/weight": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1054,8 +1054,8 @@
       "title": "Counterweight"
     },
     "model/sling": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1097,8 +1097,8 @@
       "title": "Sling"
     },
     "model/ball": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1140,8 +1140,8 @@
       "title": "Ball"
     },
     "model/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1183,8 +1183,8 @@
       "title": "Winch"
     },
     "model/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1226,8 +1226,8 @@
       "title": "Wheel"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1405,6 +1405,16 @@
     },
     "views": {
       "done": "2026-12-27T02:46:07.578Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T11:25:43.285Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T11:25:43.285Z",
       "by": "owner",
       "concept": "v001"
     }
