@@ -1362,6 +1362,42 @@
           "code": "VA02"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:11:26.915Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 45354,
+              "sha256": "af50c8c07551e5c7b569caee41e2a9b515b69a4ec466cefc6b3fd1183a5a0d48"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "firebat",
+              "art": "dwarves/aafb",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
