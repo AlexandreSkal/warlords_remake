@@ -830,8 +830,8 @@
       "title": "Skeleton and test poses"
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -900,8 +900,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -956,8 +956,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1026,8 +1026,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1096,8 +1096,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1185,6 +1185,11 @@
     },
     "blender": {
       "done": "2026-12-27T23:22:18.356Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T23:30:23.730Z",
       "by": "owner",
       "concept": "v001"
     }

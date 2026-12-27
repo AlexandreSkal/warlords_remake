@@ -1,7 +1,7 @@
 ---
 id: T563
 title: Animate the Harpy after WBC2, with a fall for her death
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T563-harpy-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five clips of the Harpy in the Hub (VA01 of each) and choose her death, the fall (VA01) or a burst as in WBC2.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ Owner request in chat (2026-12-27), after approving the rig: art step 8, with th
 - [x] `animation/verify.py` passes on the blend and on the five exported FBX: no wing or hand cuts the body on any frame.
 - [x] Idle, Run and Attack compared with the WBC2 sheets side by side.
 - [x] The clips are in the Hub as review.
-- [ ] Owner accepts the clips and chooses the death; then mark `animation`.
+- [x] Owner accepted the clips and keeps the fall as her death (2026-12-27, in chat); `animation` is marked.
 
 ## Implementer report
 
