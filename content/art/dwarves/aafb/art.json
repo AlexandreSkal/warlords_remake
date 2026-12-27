@@ -179,6 +179,260 @@
         }
       ],
       "title": "Conceito final"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:17:13.678Z",
+          "author": "claude",
+          "note": "The bat has no gear and no legs. Wings are a piece of their own. with-wings-*: only to see size and place together",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4825570,
+              "sha256": "5d44e18520e3e1071b07e5885d80683dc60a75f946a2f16f1f2256d5a3644586"
+            },
+            {
+              "name": "with-wings-top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1397957,
+              "sha256": "d4857ccf8f6a6343099a6a1b6b3651a5cea8389fba8a40cebf8be0e6cc001de4"
+            },
+            {
+              "name": "with-wings-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 760809,
+              "sha256": "29461c0373cf4887c4dab6e2622b422794ba6070cbd3ae4ad64ae5e524c4a664"
+            },
+            {
+              "name": "with-wings-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 494418,
+              "sha256": "c08790171e0ec453b6830e25d38412dc2b361718f87af596981d9e7cbea525b9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender solid painted with the approved drawings",
+            "prompt": "art/concepts/dwarves/aafb/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Shape, stripes, ears and fur of VA02. The face is softer than drawn when enlarged, eyes a little more to the sides; from the front the ears hide the black stripes"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, without wings"
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:17:13.858Z",
+          "author": "claude",
+          "note": "One wing from above, the right one; the left is its mirror",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wing.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1830318,
+              "sha256": "335a2dc258f4589f8509f289ba6738eee0ffae380f6e8da0bcc7c9ffbbc9e0c4"
+            }
+          ],
+          "tool": {
+            "provider": "Blender solid painted with the approved drawings",
+            "prompt": "art/concepts/dwarves/aafb/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline, black arm, one finger bone, claw and scallops of the approved view from above"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:17:13.904Z",
+          "author": "claude",
+          "note": "One scale for all; front-large and back-large are the same views enlarged. Back and belly were never drawn before",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1137146,
+              "sha256": "cf8b6c1610e0253234084c7467aa34f966bdc50f8c81acc1bc91651a1f95ea00"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1987834,
+              "sha256": "69f493a789dfcc60c1fc353875d9c44658401329c4747268607b9290d9d569ac"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1089412,
+              "sha256": "255110381b3121ca671adb4b76b7456b8db3199d526d4042df149a5f587d18d8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1982403,
+              "sha256": "b0001d8000b992d4f66262ff63b1860c7b7599ccc1d659350af9a17813d7517b"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373729,
+              "sha256": "75e260ffdd0c18f22da3b7fd2d926b5020d86f6ff32e9ddca50f685bb7711ffe"
+            },
+            {
+              "name": "bottom.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889535,
+              "sha256": "21fca2292cd6bc317900f44ad1f67a7dcf8faa513f1bb309ac255f0427f3e9ef"
+            },
+            {
+              "name": "front-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4825570,
+              "sha256": "5d44e18520e3e1071b07e5885d80683dc60a75f946a2f16f1f2256d5a3644586"
+            },
+            {
+              "name": "back-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4627131,
+              "sha256": "092e05f576f8d1ea29b352518cc0ebdbe4ba506da553561b7fe6d6d7a4498a79"
+            }
+          ],
+          "tool": {
+            "provider": "Blender solid painted with the approved drawings",
+            "prompt": "art/concepts/dwarves/aafb/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All sides are of one solid and match (check_views.py). Shape, stripes, ears and fur of VA02. The face is softer than drawn when enlarged, eyes a little more to the sides; from the front the ears hide the black stripes"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Body, sides"
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T14:17:14.268Z",
+          "author": "claude",
+          "note": "Front: upper side. Back: underside. Left: from the tip. Right: from the root. Leading: the front edge from ahead",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1830318,
+              "sha256": "335a2dc258f4589f8509f289ba6738eee0ffae380f6e8da0bcc7c9ffbbc9e0c4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 319653,
+              "sha256": "ad5852b4d0bc743df6e26df74dc4187b1f9d79355dd6a87b99ff340b81fc2b45"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640669,
+              "sha256": "d1a08747e304dc5f4fef4ef3ee34d7070c23dd07af9475ddb419e798aa75a6d6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 320408,
+              "sha256": "01081609c059805ef2b24dddefcfb32faec7f0d94ec384bdcdd2e3a3c498f5e0"
+            },
+            {
+              "name": "leading.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1070090,
+              "sha256": "cf44f518549d057eb5fdd9393f7cbc3144173a542420e1750d734800146a2016"
+            }
+          ],
+          "tool": {
+            "provider": "Blender solid painted with the approved drawings",
+            "prompt": "art/concepts/dwarves/aafb/views/README.md",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All sides are of one solid and match (check_views.py). The underside is a guess"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wing, sides"
     }
   },
   "steps": {
