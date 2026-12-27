@@ -1506,6 +1506,306 @@
         }
       ],
       "title": "Skeleton"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:42.927Z",
+          "author": "claude",
+          "note": "Stands still as in WBC2; only the loaded sling and the counterweight hardly sway (T508)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 444300,
+              "sha256": "6396cc6ff3b061a96717ac4d099800b2a3dfb61431afd6b5587733bdf8b37f0a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 163580,
+              "sha256": "743135929bbafdcc9c6f385f8cd1c39ab7f18b01d80ccf93d92c6c1bba970517"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 212031,
+              "sha256": "a8dee2053aecaee682753cc185b5aa5fd13aeadf45acc4ca992a019b8633c181"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1224528,
+              "sha256": "1879eb8cef9cf20d4296e0b77dfdd7fcbf507443b47d8bcd8d14e64d59061783"
+            },
+            {
+              "name": "A_Catapult_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214156,
+              "sha256": "bcb1ca10965b457c8e5750b09a578250e2dc191f85773aee913861319316ccda"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:52.552Z",
+          "author": "claude",
+          "note": "Wheels turn at 147 cm/s, for when it is slowed; counterweight and sling sway once in the loop, as in WBC2 (T508)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 862988,
+              "sha256": "6230b09098c9bc85dc872d058e17bc0433d378390c72235b2fbd76994bd52967"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 313921,
+              "sha256": "4db6645dca183589c3056143ae15a209da13dd0a31169f5453dc5775974b60a3"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 640155,
+              "sha256": "171378ef5f955bebb865b0e313e740edb53ff112ba0ddae8116afdfecbec9c30"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1222584,
+              "sha256": "659d5e08a9785d12b0afb477324a85585c46d63d01137cd823e5bf9b67897d5f"
+            },
+            {
+              "name": "A_Catapult_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 156716,
+              "sha256": "a9eaf45d0469150a0e8ea4b408891e050ec0ef4d95e81175f2a12a606c678359"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:52.771Z",
+          "author": "claude",
+          "note": "Wheels turn at 293 cm/s, its speed in the match (286); counterweight and sling sway, the chassis rattles (T508)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 894360,
+              "sha256": "c206229f9b0f397fac310c431003f97f1cb674fbfe704a8322e8310703a961b1"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 388807,
+              "sha256": "f78f4cec8d7e60c0b99c2040e2b344ad85376665a0d9a34d9157bb2ae1784c61"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 712437,
+              "sha256": "ac2a732e353c87b6777fdea3bebc9c6794eb746460b88ba3bf77bc338f167592"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1222856,
+              "sha256": "ead4b93b0005cf5240ffa9d03b599b3c502dfa91f7b767f55754c3dd604515d8"
+            },
+            {
+              "name": "A_Catapult_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 154540,
+              "sha256": "d5379cf9315f6c592a09065826616303f7ba18f8329e7f5da77c16420ddd3563"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:52.981Z",
+          "author": "claude",
+          "note": "After the 16 pictures of WBC2: the arm dips, the counterweight falls and throws, the sling goes on to the front, all swings back; the ball leaves on frame 21 of 51. Winch, levers and recoil are ours (T508)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 756656,
+              "sha256": "d5ee91466a603e79690102b0a3ec3139cb6fcf3d732b619dd471613d7d2b5c4a"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 590892,
+              "sha256": "3b7fcf67bf50a593039ce37522ea45d8734fed8efafb6403c81bdf11c9f6fbd2"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1481728,
+              "sha256": "37dc974c692a941956f40370ef0c526519a7096996500bfe9f809277dc96b5d4"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1228816,
+              "sha256": "810bd437c0f2c1328299d762bf0482d9418a723d8edb0aaa3b08dbd80731ad15"
+            },
+            {
+              "name": "A_Catapult_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 171196,
+              "sha256": "e92451655e291b55c0b117e25ab9743d8743c59ca78bc3d370af65a58d5f6a16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T11:54:53.198Z",
+          "author": "claude",
+          "note": "A front wheel breaks, the counterweight tears off to the front, the towers give way, the arm drops and the ball rolls out; WBC2 shows only dust and splinters, an effect for Unreal (T508)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 511812,
+              "sha256": "b5570ad9c0a795a1780a1cb05d6f5d6d207881db3908dcb3c203ea6536220d7e"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 588722,
+              "sha256": "c7ca4bcfe13bad4986e1cabacaa8c2ea74e00c01b0972326d47fd9cb1b2dc37e"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1647598,
+              "sha256": "d8bf588ee98e58574c85225d7399e76e1f9def2e139aa89e4385881d5cb52dd4"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1243520,
+              "sha256": "0d0c5442bdc77fd57a83429cd3355365b9f575cb32a4ab36647392703e52a124"
+            },
+            {
+              "name": "A_Catapult_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 190092,
+              "sha256": "9558621ce4962d1cda18f76872796acfdcf4c897420b84220111c85f20907808"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
