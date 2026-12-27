@@ -77,6 +77,8 @@ struct FWarPanel
 	float Part = -1.f;
 	TArray<FWarTile> Tiles;
 	TArray<FWarSlot> Queue;
+	/** Who is inside an own tower; Part is his hits. */
+	TArray<FWarSlot> Crew;
 	bool bCanDestroy = false;
 	/** Whether its attitude can be set, and which it is when all selected have the same. */
 	bool bHasStance = false;

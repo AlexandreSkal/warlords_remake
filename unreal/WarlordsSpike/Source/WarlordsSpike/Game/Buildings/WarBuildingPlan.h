@@ -50,6 +50,8 @@ struct WARLORDSSPIKE_API FWarBuildingPlan
 	/** What a Citadel adds to the army limit when the side has a higher one. */
 	int32 ArmyOther = 0;
 	bool bHeroBuilds = true;
+	/** Units that fit inside: only in a tower. */
+	int32 Garrison = 0;
 
 	/** Of a building of the catalog; an empty one for an unknown type. */
 	static const FWarBuildingPlan& Of(FName Type);

@@ -50,6 +50,8 @@ struct FWarFighter
 	int32 Combat = 0;
 	int32 Damage = 0;
 	int32 Range = 0;                   // cells; 0 is by hand
+	EWarDamage DamageType = EWarDamage::Crushing;
+	const FWarMissileKind* Missile = nullptr; // what it throws; null: it strikes by hand
 	float Speed = 0.f;                 // points
 	int32 Armor[War::DamageTypes] = {2, 2, 2, 2, 2}; // 2 lets all through
 	float Height = 0.f;                // cm of the ground it stands on
@@ -80,7 +82,7 @@ namespace WarRules
 
 	/** -1 below, 0 level, 1 above: By's ground as seen from Against. */
 	WARLORDSSPIKE_API int32 Above(const FWarFighter& By, const FWarFighter& Against);
-	/** From edge to edge, in cm. */
+	/** From edge to edge, in cm; of a building that shoots, from its middle to the edge of the other. */
 	WARLORDSSPIKE_API float Reach(const FWarFighter& By, const FWarFighter& Against);
 	/** Nearer than this a siege weapon cannot shoot. */
 	WARLORDSSPIKE_API float LeastReach(const FWarFighter& By);
