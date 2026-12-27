@@ -53,6 +53,8 @@ for each in NAMES:
         ours, theirs = os.path.join(OURS, each + ".wav"), os.path.join(WBC2, THEIRS[each] + ".wav")
         (mean, _), (their_mean, their_peak) = loudness(ours), loudness(theirs)
         volume = min(mean / their_mean, 1.5 / their_peak)  # played at 0.6 at most: the peak stays below 1
+        if each in ("light", "storm"):
+            volume *= 2  # one channel comes out 6 dB lower than our two, measured in a recording of the game; thunder came out even
         bring(theirs, "/Game/Warlords/Weather/wbc2", each, volume)
         print(f"wbc2 {each}: x {volume:.2f}")
 print("weather sounds: ours" + (" and wbc2" if WBC2 else "; no extracted WBC2 here"))
