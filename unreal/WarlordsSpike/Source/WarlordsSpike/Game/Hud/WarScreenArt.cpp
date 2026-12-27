@@ -63,7 +63,9 @@ namespace
 
 const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f3cf80"));
 const FLinearColor FWarScreenArt::Pale = Hex(TEXT("ece4d2"));
-const FLinearColor FWarScreenArt::Dim = Hex(TEXT("a89f8c"));
+const FLinearColor FWarScreenArt::Dim = Hex(TEXT("b9ad95"));
+const FLinearColor FWarScreenArt::Number = Hex(TEXT("fff3d6"));
+const FLinearColor FWarScreenArt::OnBrass = Hex(TEXT("140d05"));
 const FLinearColor FWarScreenArt::Red = Hex(TEXT("ff8c78"));
 const FLinearColor FWarScreenArt::Ember = Hex(TEXT("e08a5a"));
 const FLinearColor FWarScreenArt::Ink = Hex(TEXT("0a0a0b"));
@@ -93,7 +95,7 @@ void FWarScreenArt::Add(FName Name, UTexture2D* Texture, float Margin)
 
 TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pictures)
 {
-	const TMap<FName, float> Margins = {{TEXT("frame"), 16.f}, {TEXT("tabs"), 14.f}, {TEXT("panel"), 6.f}, {TEXT("counter"), 6.f}, {TEXT("command"), 6.f}, {TEXT("command_hover"), 6.f},
+	const TMap<FName, float> Margins = {{TEXT("frame"), 16.f}, {TEXT("tabs"), 14.f}, {TEXT("tab_on"), 3.f}, {TEXT("panel"), 6.f}, {TEXT("counter"), 6.f}, {TEXT("command"), 6.f}, {TEXT("command_hover"), 6.f},
 		{TEXT("command_pressed"), 6.f}, {TEXT("command_on"), 6.f}, {TEXT("command_none"), 6.f}, {TEXT("card"), 6.f}, {TEXT("card_hover"), 6.f}};
 	TSharedRef<FWarScreenArt> Made = MakeShared<FWarScreenArt>();
 	const FString Folder = FWarCatalog::ContentFolder() / TEXT("ui");
@@ -127,23 +129,107 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 	}
 	Made->Regions = ReadLayout(Folder / TEXT("layout.json"));
 
+	// What a race can have a picture for (T554). Without one a panel is the iron plate, its wells and its strip.
+	const auto As = [&](const TCHAR* Name, const TCHAR* Of) { Made->Brushes.Add(Name, MakeShared<FSlateBrush>(*Made->Box(Of))); };
+	for (const TCHAR* Panel : {TEXT("top"), TEXT("hero_plate"), TEXT("sheet"), TEXT("army"), TEXT("slab"), TEXT("menu")})
+	{
+		As(Panel, TEXT("frame"));
+	}
+	As(TEXT("well"), TEXT("panel"));
+	As(TEXT("frieze"), TEXT("tabs"));
+	for (const TCHAR* Rim : {TEXT("rim"), TEXT("rim_top")})
+	{
+		Made->Brushes.Add(Rim, MakeShared<FSlateNoResource>());
+	}
+	for (const TPair<FName, TSharedPtr<FSlateBrush>>& Each : Made->Brushes)
+	{
+		Made->Bald.Add(Each.Key, *Each.Value);
+	}
+	Made->Dress();
+	return Made;
+}
+
+void FWarScreenArt::Dress()
+{
 	const auto Tinted = [](const FSlateBrush* From, const FLinearColor& Tint)
 	{
 		FSlateBrush Brush = *From;
 		Brush.TintColor = Tint;
 		return Brush;
 	};
-	const FSlateBrush* Counter = Made->Box(TEXT("counter"));
+	const FSlateBrush* Counter = Box(TEXT("counter"));
 	const FMargin None(0.f);
 	const auto Style = [&](FButtonStyle& To, const FSlateBrush& Normal, const FSlateBrush& Hovered, const FSlateBrush& Pressed)
 	{
 		To.SetNormal(Normal).SetHovered(Hovered).SetPressed(Pressed).SetDisabled(Normal).SetNormalPadding(None).SetPressedPadding(FMargin(0.f, 1.f, 0.f, -1.f));
 	};
-	Style(Made->Command, *Made->Box(TEXT("command")), *Made->Box(TEXT("command_hover")), *Made->Box(TEXT("command_pressed")));
-	Style(Made->Plain, *Counter, Tinted(Counter, FLinearColor(1.5f, 1.35f, 1.f)), Tinted(Counter, FLinearColor(2.f, 1.6f, 0.8f)));
-	Style(Made->Card, *Made->Box(TEXT("card")), *Made->Box(TEXT("card_hover")), *Made->Box(TEXT("card_hover")));
-	Style(Made->Bare, FSlateNoResource(), FSlateNoResource(), FSlateNoResource());
-	return Made;
+	Style(Command, *Box(TEXT("command")), *Box(TEXT("command_hover")), *Box(TEXT("command_pressed")));
+	Style(Plain, *Counter, Tinted(Counter, FLinearColor(1.5f, 1.35f, 1.f)), Tinted(Counter, FLinearColor(2.f, 1.6f, 0.8f)));
+	Style(Card, *Box(TEXT("card")), *Box(TEXT("card_hover")), *Box(TEXT("card_hover")));
+	Style(Bare, FSlateNoResource(), FSlateNoResource(), FSlateNoResource());
+}
+
+void FWarScreenArt::Wear(FName Race, TArray<TObjectPtr<UTexture2D>>& Pictures)
+{
+	if (Race == Worn)
+	{
+		return;
+	}
+	Worn = Race;
+	for (const TPair<FName, FSlateBrush>& Each : Bald)
+	{
+		*Brushes[Each.Key] = Each.Value;
+	}
+	const FString Folder = FWarCatalog::ContentFolder() / TEXT("ui/art/panels") / Race.ToString();
+	TArray<FString> Files;
+	if (!Race.IsNone())
+	{
+		IFileManager::Get().FindFiles(Files, *(Folder / TEXT("*")), true, false);
+	}
+	// Those that are stretched around their middle, with the width of their edge on the screen; the plate of a tab only to its sides.
+	const TMap<FName, FMargin> Edges = {{TEXT("rim"), FMargin(30.f)}, {TEXT("rim_top"), FMargin(18.f)}, {TEXT("tab_on"), FMargin(26.f, 0.f)}};
+	for (const FString& File : Files)
+	{
+		const FName Name(*FPaths::GetBaseFilename(File));
+		UTexture2D* Texture = Brushes.Contains(Name) ? ReadShrinking(Folder / File) : nullptr;
+		if (!Texture)
+		{
+			UE_LOG(LogWar, Error, TEXT("%s is no picture of a panel"), *(Folder / File));
+			continue;
+		}
+		Pictures.Add(Texture);
+		// The panels and their rims are drawn at twice their size; the buttons and what else has a box at their own.
+		const TSharedPtr<FSlateBrush>* Stretched = Brushes.Find(FName(Name.ToString() + TEXT("-box")));
+		const FVector2D Size = FVector2D(Texture->GetSizeX(), Texture->GetSizeY()) * (Stretched ? 1.0 : 0.5);
+		const auto Show = [&](FSlateBrush& Brush, const FMargin* Edge)
+		{
+			Brush = FSlateBrush();
+			Brush.SetResourceObject(Texture);
+			Brush.SetImageSize(Size);
+			Brush.DrawAs = Edge ? ESlateBrushDrawType::Box : ESlateBrushDrawType::Image;
+			Brush.Margin = Edge ? FMargin(Edge->Left / Size.X, Edge->Top / Size.Y) : FMargin();
+		};
+		const FMargin* Edge = Edges.Find(Name);
+		Show(*Brushes[Name], Stretched ? nullptr : Edge);
+		if (Stretched)
+		{
+			const FMargin Corner(6.f);
+			Show(**Stretched, Edge ? Edge : &Corner);
+		}
+	}
+	bFrieze = Brushes[TEXT("frieze")]->DrawAs == ESlateBrushDrawType::Image;
+	Dress();
+}
+
+FBox2D FWarScreenArt::Cover(const FVector2D& Picture, const FVector2D& Room)
+{
+	if (Picture.GetMin() <= 0.0 || Room.GetMin() <= 0.0)
+	{
+		return FBox2D(FVector2D::ZeroVector, FVector2D::UnitVector);
+	}
+	const double Larger = FMath::Max3(1.0, Room.X / Picture.X, Room.Y / Picture.Y);
+	const FVector2D Part = Room / (Picture * Larger);
+	return FBox2D(FVector2D(1.0 - Part.X, 0.0), FVector2D(1.0, Part.Y));
 }
 
 TMap<FName, FBox2D> FWarScreenArt::ReadLayout(const FString& File)
@@ -215,6 +301,12 @@ FSlateFontInfo FWarScreenArt::Font(float Pixels, bool bBold)
 FSlateFontInfo FWarScreenArt::Title(float Pixels)
 {
 	return Letters(TEXT("WarlordsSC-Bold.ttf"), Pixels);
+}
+
+FSlateFontInfo FWarScreenArt::Clean(FSlateFontInfo Letters)
+{
+	Letters.OutlineSettings.OutlineSize = 0;
+	return Letters;
 }
 
 FLinearColor FWarScreenArt::OfType(FName Type)

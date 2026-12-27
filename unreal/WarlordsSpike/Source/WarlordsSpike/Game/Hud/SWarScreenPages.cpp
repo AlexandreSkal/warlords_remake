@@ -1,5 +1,6 @@
 // The pop-up over the map with the pages of what can be built, made, cast and traded.
 #include "Framework/Application/SlateApplication.h"
+#include "Game/Hud/SWarBacking.h"
 #include "Game/Hud/SWarBar.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreen.h"
@@ -13,6 +14,7 @@
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
 
 namespace
 {
@@ -124,6 +126,8 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 
 TSharedRef<SWidget> SWarScreen::TabStrip()
 {
+	// Under a frieze the tabs stand in the middle, each on a plate of its own.
+	const auto Frieze = [this] { return Art->HasFrieze(); };
 	const TSharedRef<SHorizontalBox> All = SNew(SHorizontalBox);
 	for (int32 Index = 0; Index < 3; ++Index)
 	{
@@ -132,30 +136,57 @@ TSharedRef<SWidget> SWarScreen::TabStrip()
 			const TArray<FWarTab> Tabs = Screen->Tabs();
 			return Tabs.IsValidIndex(Index) ? Tabs[Index] : FWarTab();
 		};
-		All->AddSlot().AutoWidth()
+		const auto OnPlate = [Now, Frieze] { return Now().bOpen && Frieze(); };
+		All->AddSlot().AutoWidth().Padding(TAttribute<FMargin>::CreateLambda([Frieze] { return Frieze() ? FMargin(3.f, 0.f) : FMargin(0.f); }))
 		[
 			ShownWhen([Now] { return !Now().Button.IsNone(); },
 				Named(FName(FString::Printf(TEXT("tab-%d"), Index)), SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).ContentPadding(0.f).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
 				.OnClicked_Lambda([this, Now] { if (!Now().bOpen) { Screen->Press(Now().Button); } return FReply::Handled(); })
 				[
 					SNew(SOverlay)
-					+ SOverlay::Slot()[ShownWhen([Now] { return Now().bOpen; }, SNew(SImage).Image(Art->Picture(TEXT("tab_on"))).Visibility(EVisibility::HitTestInvisible))]
-					+ SOverlay::Slot().VAlign(VAlign_Center).Padding(15.f, 0.f)
+					+ SOverlay::Slot()[ShownWhen([Now] { return Now().bOpen; }, SNew(SWarBacking).Brush(Art->Box(TEXT("tab_on"))))]
+					+ SOverlay::Slot()[ShownWhen([Now, Frieze] { return !Now().bOpen && Frieze(); }, SNew(SWarBacking).Brush(Art->Box(TEXT("panel"))))]
+					+ SOverlay::Slot().VAlign(VAlign_Center).Padding(TAttribute<FMargin>::CreateLambda([OnPlate] { return OnPlate() ? FMargin(34.f, 0.f) : FMargin(15.f, 0.f); }))
 					[
 						SNew(SHorizontalBox)
-						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Title([Now] { return Now().Name; }, 19.f, [Now] { return Now().bOpen ? FLook::Gold : FLook::Dim; })]
-						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(7.f, 0.f, 0.f, 0.f)[Bold([Now] { return Now().Key; }, 15.f, [] { return FLook::Dim; })]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(STextBlock).Visibility(EVisibility::HitTestInvisible)
+							.Font_Lambda([OnPlate] { return OnPlate() ? FLook::Clean(FLook::Title(21.f)) : FLook::Title(19.f); })
+							.ColorAndOpacity_Lambda([Now, OnPlate] { return FSlateColor(OnPlate() ? FLook::OnBrass : Now().bOpen ? FLook::Gold : FLook::Dim); })
+							.Text_Lambda([Now] { return FText::FromString(Now().Name); })
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(7.f, 0.f, 0.f, 0.f)
+						[
+							SNew(STextBlock).Visibility(EVisibility::HitTestInvisible)
+							.Font_Lambda([OnPlate] { return OnPlate() ? FLook::Clean(FLook::Font(15.f, true)) : FLook::Font(15.f, true); })
+							.ColorAndOpacity_Lambda([OnPlate] { return FSlateColor(OnPlate() ? FLook::OnBrass : FLook::Dim); })
+							.Text_Lambda([Now] { return FText::FromString(Now().Key); })
+						]
 					]
 				]))
 		];
 	}
-	All->AddSlot();
-	All->AddSlot().AutoWidth()
+	return SNew(SBox).HeightOverride_Lambda([Frieze] { return FOptionalSize(Frieze() ? 74.f : 42.f); })
 	[
-		Named(TEXT("close"), SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).VAlign(VAlign_Center).ContentPadding(FMargin(14.f, 0.f))
-		.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })[Words(TEXT("Esc"), 15.f, FLook::Dim)])
+		SNew(SOverlay)
+		+ SOverlay::Slot()[SNew(SWarBacking).Brush(Art->Picture(TEXT("frieze")))]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
+		[
+			// As wide as the strip under a frieze, so that the tabs can stand in its middle.
+			SNew(SBox).WidthOverride_Lambda([Frieze] { return Frieze() ? FOptionalSize(PageWide + 20.f) : FOptionalSize(); }).HAlign(HAlign_Center)
+			.HeightOverride_Lambda([Frieze] { return FOptionalSize(Frieze() ? 44.f : 42.f); })
+			.Padding(TAttribute<FMargin>::CreateLambda([Frieze] { return Frieze() ? FMargin(0.f, 0.f, 0.f, 8.f) : FMargin(0.f); }))[All]
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom)
+		[
+			SNew(SBox).HeightOverride(42.f)
+			[
+				Named(TEXT("close"), SNew(SButton).ButtonStyle(&Art->Bare).IsFocusable(false).VAlign(VAlign_Center).ContentPadding(FMargin(14.f, 0.f))
+				.OnClicked_Lambda([this] { Screen->CloseDialog(); return FReply::Handled(); })[Words(TEXT("Esc"), 15.f, FLook::Pale)])
+			]
+		]
 	];
-	return SNew(SBox).HeightOverride(42.f)[SNew(SBorder).BorderImage(Art->Box(TEXT("tabs"))).Padding(0.f)[All]];
 }
 
 TSharedRef<SWidget> SWarScreen::Well()
@@ -169,8 +200,7 @@ TSharedRef<SWidget> SWarScreen::Well()
 	const auto Line = [this](FWords Text, const FLinearColor& Colour) { return ShownWhen([Text] { return !Text().IsEmpty(); }, Words(Text, 16.f, Colour, true)); };
 	return SNew(SBox).MinDesiredHeight_Lambda([IsMaking] { return FOptionalSize(IsMaking() ? 142.f : 112.f); })
 	[
-		SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(FMargin(14.f, 8.f))
-		[
+		InWell(FMargin(14.f, 8.f),
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight()[Title([Over] { return Over() ? Over()->Name : FString(); }, 20.f, PaleInk)]
 			+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() ? Over()->Text : FString(); }, FLook::Pale)]
@@ -187,9 +217,15 @@ TSharedRef<SWidget> SWarScreen::Well()
 						+ SVerticalBox::Slot().AutoHeight()[ShownWhen([this] { return !Screen->Panel().Queue.IsEmpty(); }, Words([this] { return WarHud::ShortName(Screen->Panel().Doing); }, 15.f, FLook::Gold, true))]
 						+ SVerticalBox::Slot().AutoHeight()[Words([this] { return FString(Screen->Panel().Queue.IsEmpty() ? TEXT("Ctrl+click makes a unit again and again") : TEXT("A click takes one out")); }, 15.f, FLook::Dim, true)]
 					])
-			]
-		]
+			])
 	];
+}
+
+TSharedRef<SWidget> SWarScreen::InWell(const FMargin& Padding, const TSharedRef<SWidget>& Inside)
+{
+	return SNew(SOverlay)
+		+ SOverlay::Slot()[SNew(SWarBacking).Brush(Art->Picture(TEXT("well")))]
+		+ SOverlay::Slot().Padding(Padding)[Inside];
 }
 
 TSharedRef<SWidget> SWarScreen::CardPage()
@@ -202,9 +238,9 @@ TSharedRef<SWidget> SWarScreen::CardPage()
 	return SNew(SBox).VAlign(VAlign_Bottom)
 	[
 		ShownWhen([this] { return Screen->Dialog() != EWarDialog::None && Screen->Dialog() != EWarDialog::Trade; },
-			Framed(TEXT("frame"), 12.f,
+			Framed(TEXT("slab"), 12.f,
 				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight().Padding(-1.f, -1.f, -1.f, 9.f)[TabStrip()]
+				+ SVerticalBox::Slot().AutoHeight().Padding(TAttribute<FMargin>::CreateLambda([this] { return Art->HasFrieze() ? FMargin(-10.f, -10.f, -10.f, 9.f) : FMargin(-1.f, -1.f, -1.f, 9.f); }))[TabStrip()]
 				+ SVerticalBox::Slot().AutoHeight()[Cards]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 9.f, 0.f, 0.f)[Well()]))
 	];
@@ -265,14 +301,13 @@ TSharedRef<SWidget> SWarScreen::TradePage()
 	return SNew(SBox).VAlign(VAlign_Bottom)
 	[
 		ShownWhen([this] { return Screen->Dialog() == EWarDialog::Trade; },
-			Framed(TEXT("frame"), 12.f,
+			Framed(TEXT("slab"), 12.f,
 				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight().Padding(-1.f, -1.f, -1.f, 9.f)[TabStrip()]
+				+ SVerticalBox::Slot().AutoHeight().Padding(TAttribute<FMargin>::CreateLambda([this] { return Art->HasFrieze() ? FMargin(-10.f, -10.f, -10.f, 9.f) : FMargin(-1.f, -1.f, -1.f, 9.f); }))[TabStrip()]
 				+ SVerticalBox::Slot().AutoHeight()[Rows]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)
 				[
-					SNew(SBorder).BorderImage(Art->Box(TEXT("panel"))).Padding(FMargin(14.f, 12.f))
-					[
+					InWell(FMargin(14.f, 12.f),
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot().VAlign(VAlign_Center)
 						[
@@ -281,8 +316,7 @@ TSharedRef<SWidget> SWarScreen::TradePage()
 						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 						[
 							SNew(SBox).WidthOverride(130.f).HeightOverride(44.f)[Named(TEXT("do-trade"), PlainButton([] { return FString(TEXT("Trade  T")); }, 18.f, [this] { Screen->Pick(TEXT("trade")); }))]
-						]
-					]
+						])
 				]))
 	];
 }

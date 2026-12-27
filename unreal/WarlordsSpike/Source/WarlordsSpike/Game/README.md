@@ -55,6 +55,8 @@ The rules of a match. The server decides; clients see what is replicated.
   In its steps `tap <id>` and `hover <id>` find a card, an order or a part of
   the screen by name (`SWarScreen::Find`), so no step holds their places.
   The pages over the orders (cards, trade) are in `SWarScreenPages.cpp`.
+  The panels look as those of the civilization of the player (T554): `FWarScreenArt::Wear` changes what the brushes show,
+  from `content/ui/art/panels/<race>/`; `Framed` and `SWarBacking` draw them. Without a set they are plain.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of

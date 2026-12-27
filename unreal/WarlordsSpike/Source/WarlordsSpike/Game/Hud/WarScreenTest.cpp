@@ -984,6 +984,67 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenPanelsTest, "Hud.Screen.Panels")
+bool FWarScreenPanelsTest::RunTest(const FString&)
+{
+	TArray<TObjectPtr<UTexture2D>> Kept;
+	const TSharedRef<FWarScreenArt> Art = FWarScreenArt::Load(Kept);
+	const TCHAR* const Panels[] = {TEXT("top"), TEXT("hero_plate"), TEXT("sheet"), TEXT("army"), TEXT("slab"), TEXT("menu"), TEXT("well"), TEXT("frieze")};
+	const FSlateBrush* Rim = Art->Picture(TEXT("rim"));
+	const FSlateBrush* Order = &Art->Command.Normal;
+	UObject* PlainOrder = Order->GetResourceObject();
+	TMap<FString, const FSlateBrush*> Brushes;
+	for (const TCHAR* Name : Panels)
+	{
+		const FSlateBrush* Brush = Brushes.Add(Name, Art->Picture(Name));
+		TestTrue(FString::Printf(TEXT("%s is plain at first"), Name), Brush->GetResourceObject() && Brush->GetDrawType() == ESlateBrushDrawType::Box);
+	}
+	TestTrue(TEXT("with no rim over it"), Rim->GetDrawType() == ESlateBrushDrawType::NoDrawType && !Art->HasFrieze());
+
+	Art->Wear(TEXT("dwarves"), Kept);
+	TestEqual(TEXT("the Dwarves"), Art->Wears(), FName(TEXT("dwarves")));
+	TSet<UObject*> Shown;
+	for (const TCHAR* Name : Panels)
+	{
+		const FSlateBrush* Brush = Brushes[Name];
+		const UTexture2D* Texture = Cast<UTexture2D>(Brush->GetResourceObject());
+		TestTrue(FString::Printf(TEXT("%s has their picture, in the brush the widgets hold"), Name), Brush->GetDrawType() == ESlateBrushDrawType::Image && Art->Picture(Name) == Brush);
+		TestTrue(TEXT("that nobody throws away, with smaller versions"), Texture && Kept.Contains(Texture) && Texture->GetNumMips() > 3);
+		Shown.Add(Brush->GetResourceObject());
+	}
+	TestEqual(TEXT("each panel its own"), Shown.Num(), int32(UE_ARRAY_COUNT(Panels)));
+	for (const TPair<const TCHAR*, const TCHAR*>& Each : {TPair<const TCHAR*, const TCHAR*>(TEXT("hero_plate"), TEXT("hero-portrait")), {TEXT("sheet"), TEXT("hero-sheet")}, {TEXT("army"), TEXT("selection-panel")}})
+	{
+		TestTrue(FString::Printf(TEXT("%s is as large as its place"), Each.Key), Brushes[Each.Key]->GetImageSize().Equals(FVector2f(Art->Region(Each.Value).GetSize()), 1.f));
+	}
+	TestTrue(TEXT("a rim over the edge, and a frieze over the pages"), Rim->GetDrawType() == ESlateBrushDrawType::Box && Rim->GetResourceObject() && Art->HasFrieze());
+	TestTrue(TEXT("its corners are 30 wide"), FMath::IsNearlyEqual(Rim->GetMargin().Left * Rim->GetImageSize().X, 30.f, 0.5f));
+	TestTrue(TEXT("the orders are of the same iron"), Order->GetResourceObject() && Order->GetResourceObject() != PlainOrder && Order->GetResourceObject() == Art->Box(TEXT("command"))->GetResourceObject());
+	TestTrue(TEXT("the signs stay"), Art->Picture(TEXT("icon_gold"))->GetResourceObject() != nullptr);
+	const int32 Read = Kept.Num();
+	Art->Wear(TEXT("dwarves"), Kept);
+	TestEqual(TEXT("nothing is read twice"), Kept.Num(), Read);
+
+	Art->Wear(TEXT("minotaurs"), Kept); // none yet
+	for (const TCHAR* Name : Panels)
+	{
+		TestTrue(FString::Printf(TEXT("%s is plain again for a race without pictures"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Box && !Shown.Contains(Brushes[Name]->GetResourceObject()));
+	}
+	TestTrue(TEXT("and all else with it"), Rim->GetDrawType() == ESlateBrushDrawType::NoDrawType && !Art->HasFrieze() && Order->GetResourceObject() == PlainOrder);
+
+	// A panel that grows shows more of the wall, or a larger one; it is never squeezed.
+	const auto IsCut = [&](const TCHAR* What, FVector2D Room, FBox2D Wanted)
+	{
+		const FBox2D Cut = FWarScreenArt::Cover(FVector2D(400.0, 200.0), Room);
+		TestTrue(What, Cut.Min.Equals(Wanted.Min, 0.001) && Cut.Max.Equals(Wanted.Max, 0.001));
+	};
+	IsCut(TEXT("as large as the picture"), FVector2D(400.0, 200.0), FBox2D(FVector2D(0.0, 0.0), FVector2D(1.0, 1.0)));
+	IsCut(TEXT("smaller: its top right"), FVector2D(200.0, 100.0), FBox2D(FVector2D(0.5, 0.0), FVector2D(1.0, 0.5)));
+	IsCut(TEXT("higher: larger, and cut at the left"), FVector2D(400.0, 400.0), FBox2D(FVector2D(0.5, 0.0), FVector2D(1.0, 1.0)));
+	IsCut(TEXT("wider: larger, and cut below"), FVector2D(800.0, 200.0), FBox2D(FVector2D(0.0, 0.0), FVector2D(1.0, 0.5)));
+	return true;
+}
+
 WAR_TEST(FWarScreenTryTest, "Hud.Screen.Try")
 bool FWarScreenTryTest::RunTest(const FString&)
 {

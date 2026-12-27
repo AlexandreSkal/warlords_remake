@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Makes the panels of a civilization (T554) from its approved design (content/art/<race>/hud-panels):
+the pictures of art/concepts/ui/hud/assets/panels/<race>/ with the shades of panels-<race>.css already on them.
+
+Run from anywhere: python3 content/ui/make_panel_art.py dwarves
+Writes content/ui/art/panels/<race>/: the panels and rims at twice the size they have on a screen of 1920x1080, the
+buttons and other boxes at that size. Each takes the place of the
+plain picture of the same name while a player of that race plays; what is missing stays plain. The output is deterministic.
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+X, Y = 0, 1
+
+# A shade: where it runs, and its stops (part of the way, colour, opacity)
+SHADES = {
+    "slab": [(Y, [(0, "141110", .55), (.3, "141110", .45), (1, "141110", .65)])],
+    "menu": [(Y, [(0, "141110", .74), (1, "141110", .80)])],  # words lie right on it, not in a well
+    "top": [(Y, [(0, "141110", .55), (1, "141110", .69)])],
+    "hero_plate": [(X, [(.42, "0f0d0c", .86), (.72, "0f0d0c", .50)])],
+    "army": [(X, [(.45, "0f0d0c", .85), (.78, "0f0d0c", .55)])],
+    "well": [(X, [(.45, "0f0d0c", .88), (.75, "0f0d0c", .50)])],
+    "frieze": [(Y, [(.5, "0d0b0a", .25), (1, "0d0b0a", .70)])],
+    "sheet": [(Y, [(.6, "0d0b0a", 0), (1, "0d0b0a", .50)]), (X, [(.30, "120f0e", .76), (.46, "120f0e", .35), (.90, "120f0e", .35), (1, "120f0e", .50)])],
+}
+# The colours of its metal and leather: line, bright line, buttons (middle, edge), chosen (middle, edge), behind a face (middle, edge)
+METAL = {"dwarves": dict(line="6b552f", card="7a6236", bright="d9ab55", button=("2b2620", "0f0d0c"), hover=("453b2c", "1a1613"),
+                         on=("6b4f20", "2a1e0c"), face=("6a6052", "1a1613"))}
+
+
+def rgb(code):
+    return tuple(int(code[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def shaded(image, shades):
+    """The picture with its shades, as the browser lays them on."""
+    image = image.convert("RGBA")
+    for way, stops in shades:
+        long = image.size[way]
+        line = Image.new("RGBA", (long, 1) if way == X else (1, long))
+        pixels = []
+        for i in range(long):
+            t = (i + .5) / long
+            before = max([s for s in stops if s[0] <= t], default=stops[0], key=lambda s: s[0])
+            after = min([s for s in stops if s[0] >= t], default=stops[-1], key=lambda s: s[0])
+            part = 0 if after[0] <= before[0] else (t - before[0]) / (after[0] - before[0])
+            pixels.append(rgb(before[1]) + (round(255 * (before[2] + (after[2] - before[2]) * part)),))
+        line.putdata(pixels)
+        image.alpha_composite(line.resize(image.size, Image.NEAREST))
+    return image.convert("RGB")
+
+
+def radial(w, h, inner, outer, centre=(.5, .4), reach=.62):
+    a, b = rgb(inner), rgb(outer)
+    image = Image.new("RGBA", (w, h))
+    image.putdata([tuple(round(p + (q - p) * min(1, (((x + .5) / w - centre[0]) ** 2 + ((y + .5) / h - centre[1]) ** 2) ** .5 / reach)) for p, q in zip(a, b)) + (255,)
+                   for y in range(h) for x in range(w)])
+    return image
+
+
+def lined(image, *lines):
+    """Lines around a box, from its edge inwards: (colour or None, pixels)."""
+    draw, at = ImageDraw.Draw(image), 0
+    for colour, wide in lines:
+        if colour:
+            draw.rectangle((at, at, image.width - 1 - at, image.height - 1 - at), outline=rgb(colour) + (255,), width=wide)
+        at += wide
+    return image
+
+
+def main(race):
+    cut = ROOT / "art/concepts/ui/hud/assets/panels" / race
+    out = Path(__file__).resolve().parent / "art/panels" / race
+    out.mkdir(parents=True, exist_ok=True)
+    metal = METAL[race]
+    source = lambda name: Image.open(cut / name)  # noqa: E731
+    jpg = lambda image, name: image.save(out / f"{name}.jpg", quality=93, subsampling=0, optimize=True)  # noqa: E731
+    png = lambda image, name: image.save(out / f"{name}.png", optimize=True)  # noqa: E731
+
+    slab = source("slab.jpg")
+    jpg(shaded(slab, SHADES["slab"]), "slab")
+    jpg(shaded(slab, SHADES["menu"]), "menu")
+    jpg(shaded(slab.crop((0, 240, slab.width, 324)), SHADES["top"]), "top")  # 42 high
+    jpg(shaded(source("hero.jpg"), SHADES["hero_plate"]), "hero_plate")
+    jpg(shaded(source("army.jpg"), SHADES["army"]), "army")
+    well = shaded(source("well.jpg"), SHADES["well"]).convert("RGBA")
+    jpg(lined(well, (metal["line"], 2)).convert("RGB"), "well")
+    frieze = shaded(source("frieze.jpg"), SHADES["frieze"])
+    ImageDraw.Draw(frieze).rectangle((0, frieze.height - 4, frieze.width, frieze.height), fill=rgb(metal["line"]))
+    jpg(frieze, "frieze")
+    jpg(shaded(source("game-sheet.jpg"), SHADES["sheet"]), "sheet")  # narrower than in the design, for the game has no bag (T543)
+
+    frame = source("frame.png").convert("RGBA")
+    png(frame.resize((240, 240), Image.LANCZOS), "rim")  # its corners are 30 on the screen
+    png(frame.resize((144, 144), Image.LANCZOS), "rim_top")  # and 18 around the bars at the top
+    png(source("plaque.png").convert("RGBA").resize((300, 46), Image.LANCZOS), "tab_on")
+
+    w, h = 62, 56  # an order
+    png(lined(Image.new("RGBA", (48, 48), (13, 11, 10, 199)), (metal["line"], 1)), "panel")
+    png(lined(radial(w, h, *metal["button"]), ("000000", 1), (metal["line"], 1), ("000000", 1)), "command")
+    png(lined(radial(w, h, *metal["hover"]), ("000000", 1), (metal["bright"], 1), ("000000", 1)), "command_hover")
+    png(lined(radial(w, h, *reversed(metal["button"])), ("000000", 1), (metal["bright"], 1), ("000000", 1)), "command_pressed")
+    png(lined(radial(w, h, *metal["on"]), (metal["bright"], 2)), "command_on")
+    png(lined(Image.new("RGBA", (w, h), (13, 11, 10, 115)), ("000000", 1)), "command_none")
+    png(lined(radial(w, h, *metal["button"]), (metal["line"], 1)), "counter")
+    png(lined(Image.new("RGBA", (48, 48)), ("000000", 1), (metal["card"], 1)), "card")
+    png(lined(Image.new("RGBA", (48, 48)), (metal["bright"], 2)), "card_hover")
+    behind = radial(256, 256, *metal["face"], centre=(.5, .3), reach=.62)
+    png(behind, "card_back")
+    behind.alpha_composite(Image.open(ROOT / "art/concepts/ui/hud/assets/dwarf-lord.png").convert("RGBA").resize((256, 256), Image.LANCZOS))
+    png(behind, "hero")  # the hero is a Dwarf whoever plays him (T543)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "dwarves")

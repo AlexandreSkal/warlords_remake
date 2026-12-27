@@ -34,3 +34,9 @@ What is behind the panels, one set for each civilization, in the Hub as `content
 - Dwarves: `relief.py` renders them in Blender, the two kings from our Dwarf Lord; its first lines say how. Stone textures:
   `large_sandstone_blocks_01` and `cracked_concrete_wall` of Poly Haven (CC0), 2k, saved as `<name>-<map>.jpg`
   (Diffuse and Displacement).
+
+In the game (T554): copy the shades of `panels-<race>.css` to `content/ui/make_panel_art.py` (its metal colours go to `METAL`,
+its shades to `SHADES`), render `game-sheet` 860x772, for the hero sheet of the match has no bag, and run
+`python3 content/ui/make_panel_art.py <race>`. The match then shows them to a player of that race, with no change in the
+code: each file of `content/ui/art/panels/<race>/` replaces the plain picture of its name, and what is missing stays plain.
+The dialogs (pause, victory, F10) have words right on the wall, so they use the darker `menu`.

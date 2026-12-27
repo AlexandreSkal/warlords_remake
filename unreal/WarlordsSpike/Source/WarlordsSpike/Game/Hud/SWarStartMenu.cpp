@@ -81,7 +81,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 		[
 			SNew(SBox).WidthOverride(1120.f).HeightOverride(800.f)
 			[
-				Framed(TEXT("frame"), 36.f,
+				Framed(TEXT("menu"), 36.f,
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 16.f)[Words(TEXT("What do you want to play?"), 34.f, FLook::Gold)]
 					+ SVerticalBox::Slot()
