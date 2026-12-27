@@ -1,7 +1,7 @@
 ---
 id: T522
 title: Titan (Dwarf) in 3D, high detail and light models
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T522-titan-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept the 3D models of the Titan in the Hub, and choose its size (the bearers at 1.40 m or the group at 5.6 m).
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ then the light model inside the unit standard (art step 6).
 - [x] Light group of the same shape, at most 6,000 triangles with four bearers.
 - [x] `verify.py` passes; the light group looks the same at game size.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo` and `light`.
+- [x] Owner accepts them; then mark `tripo` and `light`.
 
 ## Implementer report
 
@@ -44,3 +44,5 @@ then the light model inside the unit standard (art step 6).
 ## Review
 
 Self-review by Claude, by eye against views and concept and with `verify.py`; no independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

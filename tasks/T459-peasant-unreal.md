@@ -1,7 +1,7 @@
 ---
 id: T459
 title: The Peasant in the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T459-peasant-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Peasant in the Hub and press "Approve it in the game", or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ Owner request from the Hub Flow (2026-12-26): art step `unreal` of the Peasant, 
 - [x] Selected with a click and ordered with a click in a match; the blow lands on frame 16 of 35
 - [x] Pictures and a film of a match in the Hub, in review
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
-- [ ] Owner approves `model/assembled` v002
+- [x] Owner approves `model/assembled` v002
 
 ## Notes
 
@@ -54,3 +54,5 @@ Not looked at: Walk, IdleWipe, building, work in a mine, `L_Westeros`, a large a
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

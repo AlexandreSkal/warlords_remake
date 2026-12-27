@@ -1,7 +1,7 @@
 ---
 id: T467
 title: The Dwarf Eyrie (Original, WBC2) into the Unreal game, levels 1 to 3
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T467-eyrie-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled, model/level-2-assembled and model/level-3-assembled of the Eyrie in the Hub (VA01 of each) and approve or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -69,3 +69,5 @@ units sent through the Eyrie of level 3 went round behind it and arrived, and it
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

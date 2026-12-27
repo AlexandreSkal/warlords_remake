@@ -1,7 +1,7 @@
 ---
 id: T503
 title: The Dwarf College (Original, WBC2) into the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T503-college-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Build a College in the game (B, then O, with a Citadel of level 4) and approve model/assembled (VA01) or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -66,3 +66,5 @@ All 322 Hub tests pass there.
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

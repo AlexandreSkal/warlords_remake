@@ -1,7 +1,7 @@
 ---
 id: T457
 title: The Dwarf Workshop (Original, WBC2) into the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T457-workshop-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Build a Workshop in the game (Citadel of level 2, then B and W) and approve model/assembled or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -64,3 +64,5 @@ Not measured: frame time with many of them. Not tried on `L_Westeros`.
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

@@ -1,7 +1,7 @@
 ---
 id: T514
 title: The Griffon in the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T514-griffon-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Griffon in the Hub and approve it in the game, or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Griffon, 
 - [x] Trained by button and by key, at an Eyrie of level 2
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Owner approves `model/assembled` v002; then mark `audit`
+- [x] Owner approves `model/assembled` v002; then mark `audit`
 
 ## Implementer report
 
@@ -53,3 +53,5 @@ fell; both colours of side; shadow and life bar. Not looked at: Walk, a flock, `
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

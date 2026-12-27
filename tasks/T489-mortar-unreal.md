@@ -1,7 +1,7 @@
 ---
 id: T489
 title: The Dwarf Mortar (Original, WBC2) into the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T489-mortar-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Build a Mortar in the game (W, then M, with a Citadel of level 3) and approve model/assembled (VA01) or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -68,3 +68,5 @@ In the worktree and, after the merge, in the primary checkout (assets copied fro
 ## Review
 
 No independent reviewer ran.
+
+Closed on 2026-12-27: the owner approved it in the Hub.

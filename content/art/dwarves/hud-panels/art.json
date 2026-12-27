@@ -153,8 +153,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -242,6 +242,11 @@
     "unreal": {
       "done": "2026-12-27T21:00:28.252Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-27T21:34:57.061Z",
+      "by": "owner",
       "concept": "v001"
     }
   }
