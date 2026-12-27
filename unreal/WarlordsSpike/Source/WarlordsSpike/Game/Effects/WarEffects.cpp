@@ -8,6 +8,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarRuins.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Combat/WarRules.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -37,6 +38,22 @@ namespace
 	FVector Aside(float Radius, float Up = 0.f)
 	{
 		return FVector(FMath::RandPointInCircle(Radius), Up);
+	}
+
+	/** How many of a thing that comes Rate times a second are due now. */
+	int32 DueNow(float& Owed, float Rate, float DeltaTime)
+	{
+		Owed += Rate * FMath::Min(DeltaTime, 0.1f);
+		const int32 Count = FMath::FloorToInt32(Owed);
+		Owed -= Count;
+		return Count;
+	}
+
+	bool Breathes(const UWarBody* By)
+	{
+		const FWarSheet* Sheet = By ? By->Sheet() : nullptr;
+		const FWarMissileKind* Kind = Sheet ? FWarArms::Of(*Sheet).Missile : nullptr;
+		return Kind && Kind->Id == TEXT("breath");
 	}
 
 	bool ByFire(const UWarBody* By)
@@ -109,8 +126,13 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		CVarBlood->Set(FMath::Clamp(Chosen, 0, 2), ECVF_SetByGameSetting);
 	}
+	const TSharedPtr<FJsonObject> Mouth = Json->GetObjectField(TEXT("breath"));
+	BreathSeconds = Mouth->GetNumberField(TEXT("seconds"));
+	BreathWidth = Mouth->GetNumberField(TEXT("width"));
+	MouthRises = Mouth->GetNumberField(TEXT("rises"));
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
+	Missiles->OnStart.AddUObject(this, &UWarEffects::Started);
 	Missiles->OnEnd.AddUObject(this, &UWarEffects::Ended);
 }
 
@@ -246,6 +268,10 @@ void UWarEffects::Bleed(const FVector& At, const FVector& Way, float Strength, E
 
 void UWarEffects::Hurt(UWarBody& Body, float Amount, UWarBody* By)
 {
+	if (Breathes(By) && Body.IsA<UWarUnit>())
+	{
+		Burn(Body, 1.6f); // he goes on burning for a moment when the jet has passed
+	}
 	if (!Bleeds(Body) || ByFire(By))
 	{
 		return;
@@ -386,15 +412,101 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 	}
 }
 
-void UWarEffects::Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds)
+void UWarEffects::Started(const FWarShot& Shot)
+{
+	if (Shot.Kind->Id == TEXT("breath"))
+	{
+		Breathe(Shot.From, Shot.To, Shot.To, BreathSeconds, Shot.Shooter.Get());
+	}
+}
+
+void UWarEffects::Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds, UWarBody* By)
 {
 	FBreath New;
 	New.From = From;
 	New.To = To;
 	New.End = End;
+	New.By = By;
+	New.bOwned = By != nullptr;
 	New.Began = Now();
 	New.Seconds = FMath::Max(Seconds, 0.1f);
 	Breaths.Add(New);
+}
+
+void UWarEffects::Pour(FBreath& Each, float DeltaTime)
+{
+	const float Time = float(Now() - Each.Began);
+	// The figures move on the graphics card, so nobody here knows where the mouth is: it goes up as the head comes back.
+	const FVector From = Each.From + FVector(0.f, 0.f, Each.bOwned ? MouthRises * FMath::SmoothStep(0.4f, 1.f, Time / Each.Seconds) : 0.f);
+	const FVector Aim = FMath::Lerp(Each.To, Each.End, Time / Each.Seconds), Way = Aim - From;
+	const float Length = FMath::Max(Way.Size(), 100.f), Flight = FMath::Clamp(Length / 2600.f, 0.12f, 0.5f);
+	const FVector Along = Way / Length;
+	const FVector Side = FVector::CrossProduct(Along, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Side, Along);
+	// M_FxPuff brakes a puff: it covers its speed x (1 - e^-2t) / 2.
+	const auto Reaches = [](float Seconds) { return 2.f / (1.f - FMath::Exp(-2.f * Seconds)); };
+	const auto Across = [&](float Radius) { const FVector2D Off = FMath::RandPointInCircle(Radius); return Side * Off.X + Up * Off.Y; };
+	// The cone: narrow and white at the teeth, as wide as what it burns at its end.
+	for (int32 Count = DueNow(Each.Owed, 170.f, DeltaTime); Count > 0; --Count)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Flame;
+		New.At = From + Across(5.f);
+		New.Seconds = Flight * FMath::FRandRange(1.05f, 1.6f);
+		New.Speed = (Way * FMath::FRandRange(0.92f, 1.12f) + Across(BreathWidth * 0.4f)) * Reaches(New.Seconds);
+		New.Falls = -60.f;
+		New.Size = 26.f;
+		New.Grown = BreathWidth * FMath::FRandRange(0.65f, 1.f);
+		New.Age = FMath::FRand() * FMath::Min(DeltaTime, 0.1f);
+		Puff(New);
+		if (Count % 4 == 0)
+		{
+			New.Kind = EWarPuff::Spark;
+			New.Speed = Way * FMath::FRandRange(1.f, 2.2f) + Across(420.f);
+			New.Falls = 250.f;
+			New.Seconds = FMath::FRandRange(0.4f, 0.9f);
+			New.Size = FMath::FRandRange(3.f, 7.f);
+			New.Grown = 1.f;
+			Puff(New);
+		}
+	}
+	if (Time < Flight)
+	{
+		return;
+	}
+	// Where it strikes the ground it spreads out, on ahead most of all, and climbs.
+	const FVector Ahead = Way.GetSafeNormal2D();
+	for (int32 Count = DueNow(Each.Rolls, 60.f, DeltaTime); Count > 0; --Count)
+	{
+		const FVector Out = Aside(1.f);
+		FWarPuff New;
+		New.Kind = EWarPuff::Flame;
+		New.At = Aim + Out * BreathWidth * 0.3f;
+		New.Speed = Out * BreathWidth * 1.3f + Ahead * 260.f + FVector(0.f, 0.f, FMath::FRandRange(30.f, 190.f));
+		New.Falls = -140.f;
+		New.Seconds = FMath::FRandRange(0.45f, 0.95f);
+		New.Size = BreathWidth * 0.3f;
+		New.Grown = BreathWidth * FMath::FRandRange(0.55f, 0.9f);
+		Puff(New);
+		if (Count % 5 == 0)
+		{
+			New.Kind = EWarPuff::Smoke;
+			New.At.Z += 70.f;
+			New.Speed = Aside(60.f, FMath::FRandRange(120.f, 230.f)) + Ahead * 80.f;
+			New.Seconds = FMath::FRandRange(1.2f, 2.2f);
+			New.Size = 90.f;
+			New.Grown = 280.f;
+			New.Strength = 0.4f;
+			Puff(New);
+		}
+	}
+	// Behind it the ground stays black, a mark for every metre.
+	const float Gone = FVector::Dist(Each.To, Aim);
+	if (Gone >= Each.Marked)
+	{
+		Each.Marked = Gone + 100.f;
+		Stain(EWarStain::Scorch, Aim, BreathWidth * FMath::FRandRange(0.55f, 0.75f), 0.8f, 0.6f, 30.f);
+		Stain(EWarStain::Light, Aim, BreathWidth * 2.f, 0.9f, 0.f, 0.9f);
+	}
 }
 
 void UWarEffects::Burn(UWarBody& Body, float Seconds)
@@ -416,14 +528,7 @@ void UWarEffects::Tick(float DeltaTime)
 	{
 		return;
 	}
-	// How many of a thing that comes Rate times a second are due now.
-	const auto Due = [DeltaTime](float& Owed, float Rate)
-	{
-		Owed += Rate * FMath::Min(DeltaTime, 0.1f);
-		const int32 Count = FMath::FloorToInt32(Owed);
-		Owed -= Count;
-		return Count;
-	};
+	const auto Due = [DeltaTime](float& Owed, float Rate) { return DueNow(Owed, Rate, DeltaTime); };
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{
 		const bool bFire = Shot.Kind->Id == TEXT("fire"), bStone = Shot.Kind->Id == TEXT("stone");
@@ -466,57 +571,12 @@ void UWarEffects::Tick(float DeltaTime)
 	{
 		FBreath& Each = Breaths[Index];
 		const float Part = float(Now() - Each.Began) / Each.Seconds;
-		if (Part >= 1.f)
+		if (Part >= 1.f || (Each.bOwned && !(Each.By.IsValid() && Each.By->IsAlive())))
 		{
 			Breaths.RemoveAtSwap(Index);
 			continue;
 		}
-		// A thin jet at the mouth that swells and rolls out over the ground.
-		const FVector Aim = FMath::Lerp(Each.To, Each.End, Part), Way = Aim - Each.From;
-		const float Flight = FMath::Max(Way.Size() / 2200.f, 0.15f);
-		for (int32 Count = Due(Each.Owed, 230.f); Count > 0; --Count)
-		{
-			FWarPuff New;
-			New.Kind = EWarPuff::Fire;
-			New.At = Each.From + Aside(8.f);
-			// M_FxPuff brakes a puff: it covers its speed x (1 - e^-2t) / 2.
-			New.Speed = (Way + Aside(55.f)) * 2.f / (1.f - FMath::Exp(-2.f * Flight));
-			New.Seconds = Flight * FMath::FRandRange(0.95f, 1.1f);
-			New.Size = 22.f;
-			New.Grown = FMath::FRandRange(150.f, 210.f);
-			New.Age = FMath::FRand() * FMath::Min(DeltaTime, 0.1f);
-			Puff(New);
-			if (Count % 3 == 0)
-			{
-				const FVector Out = Aside(1.f);
-				New.At = Aim + Out * 90.f + FVector(0.f, 0.f, 40.f);
-				New.Speed = Out * 260.f + Way.GetSafeNormal2D() * 220.f + FVector(0.f, 0.f, FMath::FRandRange(40.f, 200.f));
-				New.Falls = -120.f;
-				New.Seconds = FMath::FRandRange(0.5f, 1.1f);
-				New.Size = 110.f;
-				New.Grown = FMath::FRandRange(190.f, 290.f);
-				Puff(New);
-			}
-			if (Count % 10 == 1)
-			{
-				New.Kind = EWarPuff::Smoke;
-				New.At.Z += 60.f;
-				New.Speed = Aside(60.f, FMath::FRandRange(120.f, 220.f));
-				New.Seconds = FMath::FRandRange(1.5f, 2.6f);
-				New.Size = 120.f;
-				New.Grown = 330.f;
-				New.Strength = 0.45f;
-				Puff(New);
-			}
-		}
-		// Behind it the ground stays black, a mark for every metre.
-		const float Gone = FVector::Dist(Each.To, Aim);
-		if (Gone >= Each.Marked)
-		{
-			Each.Marked = Gone + 100.f;
-			Stain(EWarStain::Scorch, Aim, FMath::FRandRange(150.f, 200.f), 0.9f, 0.6f);
-			Stain(EWarStain::Light, Aim, 480.f, 0.8f, 0.f, 0.9f);
-		}
+		Pour(Each, DeltaTime);
 	}
 	for (int32 Index = Crumbles.Num() - 1; Index >= 0; --Index)
 	{
@@ -563,14 +623,14 @@ void UWarEffects::Tick(float DeltaTime)
 		for (int32 Count = Due(Each.Owed, 38.f); Count > 0; --Count)
 		{
 			FWarPuff New;
-			New.Kind = FMath::FRand() < 0.25f ? EWarPuff::Smoke : EWarPuff::Fire;
+			New.Kind = FMath::FRand() < 0.25f ? EWarPuff::Smoke : EWarPuff::Flame;
 			const bool bLies = !Body->IsAlive();
 			New.At = bLies ? GroundUnder(*Body) + Aside(55.f, 12.f) : Body->Place() + Aside(20.f, FMath::FRandRange(-50.f, 25.f));
 			New.Speed = Aside(12.f, FMath::FRandRange(50.f, bLies ? 90.f : 130.f));
-			New.Seconds = New.Kind == EWarPuff::Fire ? FMath::FRandRange(0.3f, 0.65f) : 1.4f;
-			New.Size = (New.Kind == EWarPuff::Fire ? 58.f : 40.f) * (0.4f + 0.6f * Left);
-			New.Grown = New.Kind == EWarPuff::Fire ? 26.f : 110.f;
-			New.Strength = New.Kind == EWarPuff::Fire ? 1.f : 0.35f;
+			New.Seconds = New.Kind == EWarPuff::Flame ? FMath::FRandRange(0.3f, 0.65f) : 1.4f;
+			New.Size = (New.Kind == EWarPuff::Flame ? 50.f : 40.f) * (0.4f + 0.6f * Left);
+			New.Grown = New.Kind == EWarPuff::Flame ? 85.f : 110.f;
+			New.Strength = New.Kind == EWarPuff::Flame ? 1.f : 0.35f;
 			Puff(New);
 		}
 	}

@@ -4,14 +4,28 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float3(age, Shape.w, Seed.x);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
-bool thrown = Shape.w > 2.5 || Seed.y > 1.0; // drops, sparks and clods are not braked by the air
+bool flame = Shape.w > 4.5;
+bool thrown = (Shape.w > 2.5 && !flame) || Seed.y > 1.0; // drops, sparks and clods are not braked by the air
 float3 way = thrown ? Speed.xyz * t : Speed.xyz * (1.0 - exp(-2.0 * t)) * 0.5;
 float3 at = Birth.xyz + way - float3(0, 0, 0.5 * Shape.x * t * t);
 float grow = Speed.w > 0.0 ? 1.0 - (1.0 - age) * (1.0 - age) : 1.0;
 float size = lerp(Shape.y, Shape.z, grow);
 float3 right = View.ViewToTranslatedWorld[0].xyz, up = View.ViewToTranslatedWorld[1].xyz;
 float2 corner = UV - 0.5;
-if (Shape.w > 2.5)
+if (flame)
+{
+	// Long as it is fast: a tongue of the jet at the mouth, a round cloud at its end.
+	float3 now = Speed.xyz * exp(-2.0 * t) - float3(0, 0, Shape.x * t);
+	float2 on = float2(dot(now, right), dot(now, up));
+	float fast = length(on);
+	float2 d = fast > 1.0 ? on / fast : float2(0, 1);
+	float turn = (Seed.x - 0.5) * 6.283 * saturate(1.0 - fast / 600.0), s, c;
+	sincos(turn, s, c);
+	d = float2(d.x * c - d.y * s, d.x * s + d.y * c);
+	float mirror = frac(Seed.x * 7.0) > 0.5 ? 1.0 : -1.0;
+	corner = d * corner.x * (1.0 + min(fast * 0.0007, 1.4)) + float2(-d.y, d.x) * corner.y * mirror;
+}
+else if (Shape.w > 2.5)
 {
 	// A drop is as long as it is fast.
 	float3 now = Speed.xyz - float3(0, 0, Shape.x * t);

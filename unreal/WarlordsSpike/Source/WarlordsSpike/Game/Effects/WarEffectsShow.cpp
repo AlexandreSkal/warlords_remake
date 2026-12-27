@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarMissiles.h"
@@ -72,7 +72,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -189,6 +189,24 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			const float Part = Index / 12.f;
 			Scene.Later(0.8f + 0.55f + Part * 2.4f, [=] { Scene.Scorch(FMath::Lerp(To, End, Part), 170.f, 1); });
 		}
+	}
+	else if (Args[0] == TEXT("dragon"))
+	{
+		// A real fight by the rules: what stands there takes the fire and does not run.
+		Match->Teach(EWarOrder::Garrison, [](UWarUnit&, FWarOrder&, float) { return EWarStep::Going; });
+		UWarUnit* Beast = Scene.Unit(TEXT("dragon"), 1, -420.f, -420.f, 45.f);
+		Scene.Group(Infantry, 2, 200.f, 250.f, 225.f, 4, 3);
+		for (UWarBody* Body : Match->Bodies())
+		{
+			if (UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit != Beast)
+			{
+				Unit->Hits = Unit->MaxHits = 160.f;
+				FWarOrder Wait;
+				Wait.Kind = EWarOrder::Garrison;
+				Unit->Give(Wait);
+			}
+		}
+		Match->Begin();
 	}
 }));
 

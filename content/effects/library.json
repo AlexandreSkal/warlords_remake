@@ -129,13 +129,13 @@
       "state": "made",
       "tells": "The danger is a line, not a point.",
       "ours": [
-        "A thin jet that swells into rolling fire on the ground, sweeps for a moment and leaves fire and burnt ground.",
-        "We have no dragon yet: the fire comes from a point in the air. The dragon will only have to open its mouth there. The film is staged: no unit has this attack yet."
+        "A jet out of the mouth of the Dragon, white at the teeth, that opens into a cone of flames as wide as what it burns, rolls on over the ground and leaves black earth. Who is hit goes on burning.",
+        "The flames are pictures of burning gas simulated in Blender. In a match every breath of the Dragon looks like this (T525); in the film the dwarves only stand there."
       ],
       "clips": [
         {
           "file": "breath",
-          "label": "Fire from above on a group of dwarves"
+          "label": "The Dragon against a group of dwarves"
         }
       ],
       "games": {

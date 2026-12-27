@@ -52,6 +52,12 @@ def begin(name, blend):
     return m, matgraph.Graph(m)
 
 
+def flames():
+    """The pictures of burning gas, from scripts/blender/make_flames.py (T525)."""
+    path = os.path.realpath(os.path.join(HERE, "../../../content/effects/flames.png"))
+    return matgraph.import_textures({"T_FxFlames": (path, "mask")}, FOLDER[:-1])["T_FxFlames"]
+
+
 def puff():
     m, g = begin("M_FxPuff", unreal.BlendMode.BLEND_ALPHA_COMPOSITE)
     m.set_editor_property("two_sided", True)
@@ -73,6 +79,7 @@ def puff():
         "Look": (to_pixel(g, place, "Look"), ""),
         "Strength": (to_pixel(g, numbers(g, 13, 1)), ""),
         "Room": (room, ""),
+        "Sheet": (g.node(unreal.MaterialExpressionTextureObject, texture=flames(), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS), ""),
         "Glow": (g.scalar("Glow", 0.42), ""),
         "Blood": (g.vector("Blood", (0.06, 0.003, 0.003)), ""),
         "Smoke": (g.vector("Smoke", (0.018, 0.017, 0.016)), ""),

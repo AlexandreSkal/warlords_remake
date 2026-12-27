@@ -50,6 +50,7 @@ void UWarMissiles::Launch(FWarShot Shot)
 {
 	Shot.Seconds = FVector::Dist2D(Shot.From, Shot.To) / FMath::Max(Shot.Kind->Speed, 1.f);
 	Shot.Id = ++LastId;
+	OnStart.Broadcast(Shot);
 	Shots.Add(MoveTemp(Shot));
 }
 
@@ -73,7 +74,13 @@ void UWarMissiles::Strike(FWarShot& Shot, UWarBody& Body, float Share)
 void UWarMissiles::Burst(FWarShot& Shot, const FVector& At)
 {
 	TArray<UWarBody*> Around;
-	Combat->Near(At, Far, [&](UWarBody& Body) { if (MayHit(Shot, Body)) { Around.Add(&Body); } });
+	const bool bBreath = Shot.Kind->Around > 0;
+	Combat->Near(At, bBreath ? Near : Far, [&](UWarBody& Body) { if (MayHit(Shot, Body)) { Around.Add(&Body); } });
+	if (bBreath)
+	{
+		Around.StableSort([&](const UWarBody& A, const UWarBody& B) { return A.DistanceTo(At) < B.DistanceTo(At); });
+		Around.SetNum(FMath::Min(Around.Num(), Shot.Kind->Around));
+	}
 	for (UWarBody* Body : Around)
 	{
 		Strike(Shot, *Body, Body->DistanceTo(At) <= Near ? NearShare : FarShare);
@@ -102,7 +109,7 @@ bool UWarMissiles::Fly(FWarShot& Shot, const FVector& Start, const FVector& End)
 		Strike(Shot, *Each.Value);
 		if (!Shot.Kind->bPierces)
 		{
-			if (Shot.Kind->bBursts)
+			if (Shot.Kind->bBursts || Shot.Kind->Around > 0)
 			{
 				Burst(Shot, Start + Way * Each.Key);
 			}
@@ -132,7 +139,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 	{
 		Strike(Shot, *Hit);
 	}
-	if (Shot.Kind->bBursts)
+	if (Shot.Kind->bBursts || Shot.Kind->Around > 0)
 	{
 		Burst(Shot, Shot.To);
 	}
@@ -207,7 +214,7 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue;
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
-		if (Shot.Kind->Id == TEXT("fire"))
+		if (Shot.Kind->Id == TEXT("fire") || Shot.Kind->Id == TEXT("breath"))
 		{
 			continue; // UWarEffects draws it as flames
 		}
