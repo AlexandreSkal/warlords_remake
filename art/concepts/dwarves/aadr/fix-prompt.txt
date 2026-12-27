@@ -1,0 +1,4 @@
+Use your image generation tool to EDIT two existing pictures, one after the other: image 1 (old-sheet.png), saved as sheet.png, then image 2 (old-in-game.png), saved as in-game.png, with the new sheet.png as a further reference. Same size, same layout, same camera, same dragon: change ONLY what is listed and keep everything else exactly. Images 3, 4 and 5 are the original dragon of the old game, enlarged (bright green there is BLUE here). Image 6 (guide-sheet.png) shows the three views as plain shapes, image 7 (guide-game.png) the battle: the place of the colours and how wings and body lie. Look at each result; if a listed change is missing, regenerate that picture once. Copy the results into the current folder. Do nothing else.
+
+CHANGES:
+Both pictures: where the front edge of the wing bends, between the wrist and the tip, there is an extra small claw that points forward. Remove it on both wings: the only forward claw of each wing is the one on the wrist.

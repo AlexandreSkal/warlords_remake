@@ -1,0 +1,23 @@
+STYLE: Image 7 (runner.png): an approved dwarf of this race. Take from images 6 and 7 the materials, palette and wear, never shapes: cracked brown leather, dark rusty iron, muted earth colours, one worn blue.
+PARTS:
+1. Head - ADAPT: same long wedge, carried low, a little deeper and heavier in the jaw, dull brick red, scarred.
+2. Mouth and nostril - ADAPT: same long mouth line, a few short, worn, yellowed teeth.
+3. Eyes - ADAPT: small, dull amber under a heavy brow, tired and hard.
+4. Horns - ADAPT: the same two lyre-shaped horns from the brow, a third thicker, aged pale yellow horn with growth rings, chipped tips; still the lightest thing on it.
+5. Cheek spikes - KEEP, thicker.
+6. Neck - ADAPT: same length, a third thicker, loose folds of hide; no spikes.
+7. Body - ADAPT: same egg shape, broad and heavy, thick cracked hide in dull brick red, darker and nearly brown on the back.
+8. Belly - ADAPT: darker, large plain folds.
+9. Wing outline - KEEP exactly: wrist far forward, straight front edge, pointed curved tip, deep hollows at the rear.
+10. Upper arm - ADAPT: red-brown and thicker; the front edge from the shoulder to the middle is team blue: worn blue wool strips wound tightly round it.
+11. Wrist claw - ADAPT: thicker, dark horn.
+12. Finger bones - KEEP four, like a fan from the wrist, red-brown to the knee; ADAPT: thicker, and from the knee to the end tightly wound with worn blue wool strips, clearly blue, on all four of both wings.
+13. Finger ends - ADAPT: each one goes on past the skin as a dark horn hook, thicker.
+14. Wing skin - ADAPT: like old thick leather, dark oxblood going to brown #5A3A26, few large folds from the wrist, small tears at the rear edge.
+15. Forelegs - ADAPT: two, same place, thicker.
+16. Hind legs - ADAPT: two, same place, thicker.
+17. Feet and claws - ADAPT: 3 broad toes, thick aged ivory claws, a third larger. One plain dark iron ring with a rivet round each ankle of the forelegs.
+18. Tail - ADAPT: same length, thicker at the root, no spikes.
+19. Tail tip - ADAPT: the same leaf-shaped spade, half as large again.
+ADDED for the race, small: one cracked brown leather strap round the chest behind the forelegs. It holds one plain worn blue wool cloth lying flat on the back between the wings, from the shoulders to the hips, no wider than the body, frayed edge: with the wing bones it is the blue seen from above and behind.
+OPTION: THIS OPTION is "Our style": the same dragon, as the dwarves of our game would keep it: an old, heavy, weathered mountain beast. Few big clear shapes. Nothing else is added: no armour, no bags, no emblem, no saddle.
