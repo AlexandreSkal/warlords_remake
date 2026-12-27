@@ -38,7 +38,7 @@ with the values of the match. The owner asked for it with the Hub button of the 
 ## Acceptance checks
 
 - [ ] New tests fail before the change and pass after it. (Partly: see the report.)
-- [ ] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
+- [x] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
 - [x] Hub unit tests and the e2e of the layout page pass.
 - [x] Pictures of a real match at both sizes were looked at.
 
@@ -57,7 +57,7 @@ Differences to know: attitudes are three orders (V, D, J) when there is room; Ct
 nothing while a page is open. The hero sheet is narrower than drawn, since it has no bag. A smaller reason stands on the
 card ("Needs Citadel 2"), all of it in the text under the cards. Panels are plain; the stone of VE03 (T548) is a later step.
 
-Checked: `Warlords.Game` in the worktree; Hub `npm test` (334) and the e2e of the layout page; `check_hud.sh` at 1920x1080
+Checked: `Warlords.Game` in the worktree and, after the merge, in the primary checkout; Hub `npm test` (334) and the e2e of the layout page; `check_hud.sh` at 1920x1080
 and 1280x720; `play_match.sh` --hands, --menu, --level, --fog and --raise (Citadel to level 3). The pictures were looked at.
 Red run: with the old code only Faces and Layout were seen failing before the engine stopped at Orders, so the other new
 tests were not seen failing first. No independent reviewer or critic ran.
