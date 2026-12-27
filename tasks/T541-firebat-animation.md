@@ -1,7 +1,7 @@
 ---
 id: T541
 title: Animate the Firebat after WBC2, fluttering, spitting fire and dying in two ways
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T541-firebat-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept idle, walk, run and attack of the Firebat in the Hub (each VA01). The death is chosen, VA02.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - [x] Idle, Run and Attack compared with the WBC2 sheets side by side.
 - [x] The clips are in the Hub as review, death in two versions.
 - [x] Owner chooses the death: VA02, bursts in fire (2026-12-27, in chat).
-- [ ] Owner accepts the other four clips; then mark `animation`.
+- [x] Owner accepts the other four clips; then mark `animation`. (2026-12-27, in chat)
 
 ## Implementer report
 
@@ -42,7 +42,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - Ours, not in WBC2: Walk, the dive of the attack and the fall.
 - In Burst a wing joint may turn up to 45 degrees in a frame (35 in the others): it is thrown open.
 - The fire in the films is a stand-in; the real effect is not made.
-- Seen as still frames and sheets, not in Unreal. Step `animation` is left unmarked.
+- Seen as still frames and sheets, not in Unreal. Step `animation` was marked after the owner accepted the clips.
 
 ## Review
 
