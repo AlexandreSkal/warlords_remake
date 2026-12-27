@@ -128,6 +128,15 @@ public:
 	void SetSpeed(int32 Index);
 	FString CameraName() const;
 	void NextCamera();
+	/** The panel to try sizes (T530): it lies beside the view, and the match goes on. */
+	bool IsTryOpen() const { return bTry && !bMenu && !ShowsEnd(); }
+	void OpenTry(bool bOpen);
+	/** Degrees the cameras look down, in the order of SetCamera. */
+	TArray<int32> Cameras() const;
+	int32 Camera() const;
+	void SetCamera(int32 Index);
+	/** All buildings and mines in percent of their size. */
+	void SetBuildPercent(int32 Percent);
 	FString BloodName() const;
 	void NextBlood();
 	void Restart();
@@ -217,6 +226,7 @@ private:
 	TArray<FWarButton> AllLevels;
 	int32 NowSpeed = 0;
 	bool bMenu = false;
+	bool bTry = false;
 	FString SaveNews;
 	bool bHadMode = false; // at the end of the last frame
 	bool bShowFull = false;

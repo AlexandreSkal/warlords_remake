@@ -325,6 +325,45 @@ void UWarSight::Work()
 	ShowAll();
 }
 
+TArray<int32> UWarSight::Under(const UWarBody& Body) const
+{
+	TArray<int32> Cells;
+	const FVector At = Body.Place();
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	const float Reach = Building ? Building->Plan().Size.GetMax() * War::BuildCell() * 0.5f : Body.Radius();
+	for (float X = At.X - Reach + War::Cell * 0.5f; X < At.X + Reach; X += War::Cell)
+	{
+		for (float Y = At.Y - Reach + War::Cell * 0.5f; Y < At.Y + Reach; Y += War::Cell)
+		{
+			if (Body.DistanceTo(FVector(X, Y, At.Z)) <= War::Cell * 0.5f)
+			{
+				Cells.AddUnique(CellAt(FVector(X, Y, At.Z)));
+			}
+		}
+	}
+	Cells.AddUnique(CellAt(At));
+	return Cells;
+}
+
+void UWarSight::Resize(float Times)
+{
+	for (TPair<int32, FEyes>& Side : Sides)
+	{
+		for (TPair<TObjectKey<UWarBody>, FWarMemory>& Each : Side.Value.Memory)
+		{
+			if (AActor* Ghost = Each.Value.Ghost.Get())
+			{
+				Ghost->SetActorScale3D(Ghost->GetActorScale3D() * Times);
+			}
+			const UWarBody* Body = Each.Key.ResolveObjectPtr();
+			if (Body && !Each.Value.bGone)
+			{
+				Each.Value.Cells = Under(*Body);
+			}
+		}
+	}
+}
+
 void UWarSight::Remember(FEyes& Eyes, const UWarBody& Body)
 {
 	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
@@ -340,19 +379,7 @@ void UWarSight::Remember(FEyes& Eyes, const UWarBody& Body)
 	}
 	else
 	{
-		const FVector At = Body.Place();
-		const float Reach = Building ? Building->Plan().Size.GetMax() * War::BuildCell() * 0.5f : Body.Radius();
-		for (float X = At.X - Reach + War::Cell * 0.5f; X < At.X + Reach; X += War::Cell)
-		{
-			for (float Y = At.Y - Reach + War::Cell * 0.5f; Y < At.Y + Reach; Y += War::Cell)
-			{
-				if (Body.DistanceTo(FVector(X, Y, At.Z)) <= War::Cell * 0.5f)
-				{
-					Now.Cells.AddUnique(CellAt(FVector(X, Y, At.Z)));
-				}
-			}
-		}
-		Now.Cells.AddUnique(CellAt(At));
+		Now.Cells = Under(Body);
 	}
 	Now.bNow = Now.Cells.ContainsByPredicate([&](int32 Cell) { return Has(Eyes.Seen, Cell); });
 	if (!Now.bNow)

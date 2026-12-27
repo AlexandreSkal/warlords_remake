@@ -6,7 +6,10 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarRuins.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Economy/WarEconomy.h"
+#include "Game/Economy/WarMine.h"
 #include "Game/Tests/WarTestWorld.h"
+#include "Misc/ScopeExit.h"
 #include "GameFramework/Character.h"
 #include "RTSUnitMovement.h"
 #include "Engine/StaticMesh.h"
@@ -750,6 +753,14 @@ bool FWarBuildingWayTest::RunTest(const FString&)
 	Town.Until([&] { return !Smith->Now(); }, 30.f);
 	TestTrue(TEXT("a builder reaches its wall from a corner"), Citadel->RepairLeft > 0.f);
 
+	const float Edge = Citadel->Plan().Size.X * War::BuildCell() * 0.5f;
+	Town.Buildings->Resize(60);
+	Settle();
+	TestTrue(TEXT("smaller, it leaves ground free where it stood"), OnMesh(Edge - 40.f, 0.f) && !OnMesh(0.f, 0.f));
+	Town.Buildings->Resize(100);
+	Settle();
+	TestFalse(TEXT("and takes it back"), OnMesh(Edge - 90.f, 0.f));
+
 	Citadel->Hurt(10000.f, nullptr);
 	Settle();
 	TestTrue(TEXT("fallen, its ground is free again"), OnMesh(0.f, 0.f));
@@ -790,6 +801,55 @@ bool FWarBuildingSizeTest::RunTest(const FString&)
 	Town.Building(TEXT("citadel"), 0.f, 6000.f);
 	TestEqual(TEXT("wall to wall in the new cells"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(7.f * Cell, 6000.f, 0.f), 0), FString());
 	TestFalse(TEXT("one cell nearer is too near"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(6.f * Cell, 6000.f, 0.f), 0).IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarBuildingResizeTest, "Buildings.Resize")
+bool FWarBuildingResizeTest::RunTest(const FString&)
+{
+	// T530: the player tries another size for the bases while the match runs.
+	ON_SCOPE_EXIT { War::SetBuildPercent(100); };
+	War::SetBuildPercent(100);
+	FTown Town;
+	const float Whole = War::BuildCell();
+	const auto Walls = [](const UWarBuilding& Of)
+	{
+		FBox Box(ForceInit);
+		Of.GetOwner()->ForEachComponent<UBoxComponent>(false, [&](UBoxComponent* Each) { Box += Each->Bounds.GetBox(); });
+		return FVector2D(Box.GetSize());
+	};
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	UWarBuilding* Rampart = Town.Building(TEXT("rampart"), 3000.f, 0.f);
+	UWarMine* Mine = Town.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 2, FVector(0.f, 4000.f, 0.f));
+	const float Round = Mine->Radius();
+	const double Pit = Mine->GetOwner()->GetActorScale3D().X;
+	const FVector Seen = Citadel->GetOwner()->GetRootComponent()->Bounds.BoxExtent;
+	const FVector2D Size = FVector2D(Citadel->Plan().Size) * Whole;
+
+	Town.Buildings->Resize(80);
+	TestEqual(TEXT("a cell is a fifth smaller"), War::BuildCell(), Whole * 0.8f);
+	TestTrue(FString::Printf(TEXT("a Citadel that stands blocks 80%%: %s"), *Walls(*Citadel).ToString()), Walls(*Citadel).Equals(Size * 0.8, 1.0));
+	const FVector Less = Citadel->GetOwner()->GetRootComponent()->Bounds.BoxExtent;
+	TestTrue(TEXT("and is seen at 80%, in every way"), Less.Equals(Seen * 0.8, 1.0));
+	TestTrue(TEXT("the rules measure to its new wall"), FMath::IsNearlyEqual(Citadel->DistanceTo(FVector(2000.f, 0.f, 0.f)), 2000.0 - Size.X * 0.4, 1.0));
+	TestTrue(TEXT("it stays where it is"), Citadel->Place().Equals(FVector::ZeroVector, 0.1));
+	TestTrue(TEXT("a building without a model too"), Walls(*Rampart).Equals(FVector2D(Rampart->Plan().Size) * War::BuildCell(), 1.0));
+	TestTrue(TEXT("and a mine"), FMath::IsNearlyEqual(Mine->Radius(), Round * 0.8f, 0.1f) && FMath::IsNearlyEqual(Mine->GetOwner()->GetActorScale3D().X, Pit * 0.8, 0.001));
+	Mine->SetSide(1);
+	Mine->Show();
+	TestTrue(TEXT("which keeps its size when it is taken"), FMath::IsNearlyEqual(Mine->GetOwner()->GetActorScale3D().X, Pit * 0.8, 0.001));
+	UWarBuilding* Later = Town.Building(TEXT("citadel"), 0.f, -4000.f);
+	TestTrue(TEXT("one built now is as large as the first"), Walls(*Later).Equals(Walls(*Citadel), 1.0) && Later->GetOwner()->GetRootComponent()->Bounds.BoxExtent.Equals(Less, 1.0));
+	TestEqual(TEXT("wall to wall in the new cells"), Town.Buildings->WhyNotPlace(1, TEXT("armory"), FVector(7.f * War::BuildCell(), 0.f, 0.f), 0), FString());
+
+	UWarUnit* Near = Town.Unit(TEXT("dwarf-infantry"), 1, Size.X * 0.4f + 40.f, 0.f);
+	UWarUnit* Miner = Town.Unit(TEXT("dwarf-infantry"), 1, Round * 0.8f + 40.f, 4000.f);
+	Town.Buildings->Resize(100);
+	TestTrue(TEXT("back at 100% all is as it was"), Walls(*Citadel).Equals(Size, 1.0) && Citadel->GetOwner()->GetRootComponent()->Bounds.BoxExtent.Equals(Seen, 1.0) && FMath::IsNearlyEqual(Mine->Radius(), Round, 0.1f));
+	TestTrue(FString::Printf(TEXT("nobody is left inside a wall: %.0f"), Citadel->DistanceTo(Near->Place())), Citadel->DistanceTo(Near->Place()) > 20.f);
+	TestTrue(FString::Printf(TEXT("or inside a mine: %.0f"), Mine->DistanceTo(Miner->Place())), Mine->DistanceTo(Miner->Place()) > 20.f);
+	Town.Buildings->Resize(1);
+	TestEqual(TEXT("there is a least size"), War::BuildPercent(), War::LeastBuildPercent);
 	return true;
 }
 

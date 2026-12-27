@@ -247,6 +247,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		SNew(SOverlay)
 		.Visibility(EVisibility::SelfHitTestInvisible)
 		+ SOverlay::Slot()[SAssignNew(Canvas, SConstraintCanvas).Visibility(EVisibility::SelfHitTestInvisible)]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0.f, 110.f, 16.f, 0.f)[TryPanel()]
 		+ SOverlay::Slot()[StartMenu()]
 		+ SOverlay::Slot()[LevelChoice()]
 		+ SOverlay::Slot()[Menu()]
@@ -949,11 +950,52 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera and size of the bases (F10)")); }, [this] { Screen->OpenTry(true); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Quit")); }, [this] { Screen->Quit(); })])
 			]
+		]);
+}
+
+TSharedRef<SWidget> SWarScreen::TryPanel()
+{
+	const auto Button = [this](FWords Text, TFunction<void()> Do, FShown Lit = nullptr) { return SNew(SBox).HeightOverride(42.f)[PlainButton(MoveTemp(Text), 19.f, MoveTemp(Do), MoveTemp(Lit))]; };
+	const TSharedRef<SHorizontalBox> Angles = SNew(SHorizontalBox);
+	for (int32 Index = 0; Index < Screen->Cameras().Num(); ++Index)
+	{
+		Angles->AddSlot().Padding(2.f, 0.f)
+		[
+			Button([this, Index] { const TArray<int32> All = Screen->Cameras(); return All.IsValidIndex(Index) ? FString::Printf(TEXT("%d\u00B0"), All[Index]) : FString(); },
+				[this, Index] { Screen->SetCamera(Index); }, [this, Index] { return Screen->Camera() == Index; })
+		];
+	}
+	const TSharedRef<SHorizontalBox> Sizes = SNew(SHorizontalBox);
+	for (const int32 Percent : {60, 70, 80, 90, 100})
+	{
+		Sizes->AddSlot().Padding(2.f, 0.f)
+		[
+			SNew(SBox).HeightOverride(36.f)[PlainButton([Percent] { return FString::FromInt(Percent); }, 16.f, [this, Percent] { Screen->SetBuildPercent(Percent); }, [Percent] { return War::BuildPercent() == Percent; })]
+		];
+	}
+	return ShownWhen([this] { return Screen->IsTryOpen(); },
+		SNew(SBox).WidthOverride(400.f)
+		[
+			Framed(TEXT("frame"), 24.f,
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Camera (F7)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Angles]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Size of buildings and mines (-  =)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().Padding(2.f, 0.f)[Button([] { return FString(TEXT("-")); }, [this] { Screen->SetBuildPercent(War::BuildPercent() - 5); })]
+					+ SHorizontalBox::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[Words([] { return FString::Printf(TEXT("%d%%"), War::BuildPercent()); }, 26.f, FArt::Gold)]
+					+ SHorizontalBox::Slot().Padding(2.f, 0.f)[Button([] { return FString(TEXT("+")); }, [this] { Screen->SetBuildPercent(War::BuildPercent() + 5); })]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)[Sizes]
+				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])
 		]);
 }
 

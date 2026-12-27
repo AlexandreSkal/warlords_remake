@@ -236,10 +236,7 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 		return nullptr;
 	}
 	Made->SetReplicates(false);
-	if (Made->IsA<ARTSBuilding>())
-	{
-		Made->SetActorScale3D(FVector(War::ModelScale()));
-	}
+	Made->SetActorScale3D(FVector(Made->IsA<ARTSBuilding>() ? War::ModelScale() : 1.f)); // plain shapes are made as large as they are
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
 	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Made))
 	{

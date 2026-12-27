@@ -69,6 +69,8 @@ namespace
 		const int32 Deep = Type.Footprint.Y;
 		const int32 Wide = Type.Footprint.X;
 		Plan.Size = FIntPoint(Deep, Wide);
+		Plan.Cells.Reset();
+		Plan.Blocks.Reset();
 		const auto Corner = [&](int32 Row, int32 Column) { return FVector2D(Row - Deep * 0.5, Column - Wide * 0.5) * War::BuildCell(); };
 		for (int32 Row = 0; Row < Deep; ++Row)
 		{
@@ -152,7 +154,8 @@ namespace
 
 const FWarBuildingPlan& FWarBuildingPlan::Of(FName Type)
 {
-	static const TMap<FName, FWarBuildingPlan> Plans = []
+	static float MadeFor = War::BuildCell();
+	static TMap<FName, FWarBuildingPlan> Plans = []
 	{
 		TMap<FName, FWarBuildingPlan> Made;
 		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
@@ -162,6 +165,14 @@ const FWarBuildingPlan& FWarBuildingPlan::Of(FName Type)
 		return Made;
 	}();
 	static const FWarBuildingPlan None = [] { FWarBuildingPlan Made; Made.Levels.AddDefaulted(); return Made; }();
+	if (MadeFor != War::BuildCell())
+	{
+		MadeFor = War::BuildCell(); // the player tries another size (T530)
+		for (TPair<FName, FWarBuildingPlan>& Each : Plans)
+		{
+			ReadShape(FWarCatalog::Get().Buildings.FindChecked(Each.Key), Each.Value);
+		}
+	}
 	const FWarBuildingPlan* Found = Plans.Find(Type);
 	return Found ? *Found : None;
 }

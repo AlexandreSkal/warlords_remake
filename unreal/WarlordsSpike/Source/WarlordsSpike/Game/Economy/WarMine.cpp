@@ -155,6 +155,17 @@ bool AWarMineSite::Model(const UWarMine& From)
 	return true;
 }
 
+void AWarMineSite::Resize(float Times)
+{
+	if (Finished)
+	{
+		SetActorScale3D(GetActorScale3D() * Times); // its round plot hangs on it
+		return;
+	}
+	Shown.Reset(); // the plain shapes are made as large as they are
+	Dress(*Mine);
+}
+
 void AWarMineSite::Rise()
 {
 	if (Mine->IsAlive())
