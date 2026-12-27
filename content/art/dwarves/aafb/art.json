@@ -821,6 +821,60 @@
             "model/light@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-27T19:26:57.794Z",
+          "author": "claude",
+          "note": "In the Unreal game: in-game.png beside an Eagle, a Dwarf Infantry and a Dwarf Lord; in-match.png diving at a red Berserker; in-game-fall.png shut in its wings just before it bursts; in-game.mp4 flies, attacks and dies. No fire yet: that is the VFX track (T546)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4104348,
+              "sha256": "8905a2f7a834588d0ddb311182d5f536453d3bee10fe7bf6e39b29e55d40039e"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1803742,
+              "sha256": "9f3100f399e0410ee36d240943b767cd14f944fd62cab3c5d512dfc235e91337"
+            },
+            {
+              "name": "in-game-fall.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1810674,
+              "sha256": "198cc2501d7c3671ee3cbc11ecd7765d25e997896505a448232f4d28fe664947"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2475845,
+              "sha256": "e47710a80411fe96069513cfbcd9f5f3779e3f8ab3528c8b164674a85a1825bd"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/firebat.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Audit without warnings; selected and ordered by clicks in a match. Without the effects it attacks and vanishes with no fire to be seen"
+          },
+          "sources": [
+            "rig/body@v002",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Assembled"
@@ -1349,6 +1403,11 @@
     "animation": {
       "done": "2026-12-27T19:11:01.209Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T19:30:19.496Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

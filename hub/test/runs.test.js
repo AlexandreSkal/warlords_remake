@@ -333,7 +333,7 @@ test('with pairing off, the home network starts runs without a code', async t =>
   assert.equal((await calls('launch')).length, 1);
 });
 
-test('every chat deletes its own scratch files after the merge, and only its own (T545)', () => {
+test('every chat reserves its task number with the command, and deletes only its own scratch files (T545, T549)', () => {
   const unit = { race: 'dwarves', unit: 'dwarf-lord', name: 'Dwarf Lord' };
   const chats = { stage: buildPrompt(unit, { stage: 'options' }), version: buildPrompt(unit, { slot: 'model/light', version: 'v001', note: 'Slimmer' }),
     building: buildPrompt({ ...unit, kind: 'building' }, { stage: 'views' }), vfx: buildVfxPrompt(unit, { stage: 'concept', note: '' }),
@@ -342,6 +342,8 @@ test('every chat deletes its own scratch files after the merge, and only its own
     assert.match(orders, /After the merge and the push, delete the scratch files this session made, and only those/, name);
     assert.ok(orders.indexOf('delete the scratch files') < orders.indexOf('Finish with a short summary'), name + ': before the summary');
     assert.match(orders, /"Scratch files" in agents\/README\.md/, name);
+    assert.match(orders, /agents\/new-task\.sh claude <slug>/, name + ': the number comes from the command (T549)');
+    assert.doesNotMatch(orders, /next free T number/, name);
   }
 });
 

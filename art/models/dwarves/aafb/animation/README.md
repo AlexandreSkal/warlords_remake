@@ -1,6 +1,6 @@
 # Firebat, clips (T541)
 
-Art step 8. Files are in the Hub under `animation/*`. In place, 24 fps. It never stands:
+Art step 8. Files are in the Hub under `animation/*`. The editable `firebat-clips.blend`, with all six clips, is in `~/Projects/warlords-media/backups/clips-blend-2026-12-27/`. In place, 24 fps. It never stands:
 **the height is in the clips** (`pelvis` 2 m above its rest place, as the Eagle and the Dragon).
 
 ```
@@ -26,6 +26,8 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 - Angles and times were set by eye from the WBC2 sheets.
 
 ## For steps 9 and 10
+
+In Unreal since T546 (`unreal/units/firebat.json`), without the fire of the attack and of the burst.
 
 - `fire` frame 12: the ball leaves the mouth, 0.6 m in front and 1.3 m up. `hit` frame 15 is the damage.
 - After `burst` the clip holds the body 4 m under the ground, so it is gone even if the game does not hide it. Start the

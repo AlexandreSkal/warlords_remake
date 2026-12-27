@@ -167,6 +167,7 @@ public:
 	UWarWeather& Weather() const;
 	void SetTime(EWarTime Wanted);
 	void SetSky(EWarSky Wanted);
+	void SetWeatherSound(EWarWeatherSound Wanted);
 	FString BloodName() const;
 	void NextBlood();
 	void Restart();

@@ -960,6 +960,8 @@ bool FWarScreenTryTest::RunTest(const FString&)
 		TestTrue(TEXT("rain by chance"), Sky(EWarSky::Rainy) && Screen.Weather().Rain() != EWarRain::None);
 		TestTrue(TEXT("light rain, a storm, fine again"), Sky(EWarSky::Light) && Screen.Weather().Rain() == EWarRain::Light && Sky(EWarSky::Storm)
 			&& Screen.Weather().Rain() == EWarRain::Storm && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
+		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
+		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
 		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
 		TestFalse(TEXT("it closes"), Screen.IsTryOpen());
 	}

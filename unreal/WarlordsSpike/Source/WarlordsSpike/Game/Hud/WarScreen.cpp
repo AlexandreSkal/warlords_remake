@@ -502,6 +502,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (Key == EKeys::F7) { NextCamera(); return true; }
 		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
 		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
+		if (Key == EKeys::F4) { SetWeatherSound(EWarWeatherSound((int32(Weather().Sound()) + 1) % int32(EWarWeatherSound::Count))); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
 		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
@@ -569,7 +570,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -1242,6 +1243,12 @@ void AWarScreen::SetSky(EWarSky Wanted)
 	Weather().SetSky(Wanted);
 	Keep(TEXT("Sky"), int32(Wanted));
 	Refresh();
+}
+
+void AWarScreen::SetWeatherSound(EWarWeatherSound Wanted)
+{
+	Weather().SetSound(Wanted);
+	Keep(TEXT("WeatherSound"), int32(Wanted));
 }
 
 FString AWarScreen::BloodName() const

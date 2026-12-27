@@ -24,7 +24,8 @@ exception is the owner pressing a Flow button in the Hub (owner, 2026-12-23;
 "Runs from the Hub" in `claude-manual.md`). The runner is
 `agents/runner/codex-coordinator.sh`, started on pc-gamer by the systemd user
 timer `warlords-codex` (units in `agents/runner/systemd/`).
-Every owner request becomes a task file in `tasks/` before work starts.
+Every owner request becomes a task file in `tasks/` before work starts. Its number,
+branch and worktree come from `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.

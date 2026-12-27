@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-27T14:52:17Z",
+  "audited": "2026-12-27T19:19:00Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -323,6 +323,33 @@
         {
           "clip": "Run",
           "speed": 520
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Firebat/BP_FirebatUnit",
+      "name": "BP_FirebatUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 18,
+      "topBone": "root",
+      "triangles": 5026,
+      "vertices": 3506,
+      "farVertices": 292,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 400
+        },
+        {
+          "clip": "Run",
+          "speed": 580
         }
       ],
       "movingClips": []
