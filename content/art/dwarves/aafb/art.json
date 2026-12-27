@@ -958,6 +958,356 @@
         }
       ],
       "title": "Skeleton"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:41:03.016Z",
+          "author": "claude",
+          "note": "Flutters on the spot with quick shallow beats as in WBC2, sways a little and looks round; 2.25 s loop (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 377914,
+              "sha256": "088fc51b9557d04cef5dcbea414d0d8af7cb3ab1a55d00121193a6bdf969f43e"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 293607,
+              "sha256": "bf387a975220041763316282863a7b12bb3bb30eb123bcaefca7b169f0702236"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 420585,
+              "sha256": "cc064bc066991f0be03d26069bb485ae3588e16b5357c2fa01da0e0f72da86aa"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 707860,
+              "sha256": "74e467e494dbde5cc4c59b1b2c0853756338f5c43cda87bbe12b70132facc75b"
+            },
+            {
+              "name": "A_Firebat_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 206380,
+              "sha256": "0496b0b0578873cbb966135bcf86221a5e9c79c532974d6cf4edfe571ba691f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:41:03.523Z",
+          "author": "claude",
+          "note": "Easy flight at 400 cm/s, between the flutter and the deep beats; WBC2 has no such clip (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 392566,
+              "sha256": "6da58fb0afe228d7f1758f5d061db6c3bc82a56e07bb9488c12faf306279c91d"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 271187,
+              "sha256": "5002fd16e35c914612327931bcfcd67fda2ac9a2fd05864f02197e1d6617faf3"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 704652,
+              "sha256": "83f564ddae90b569b4d62f34086e60898dd57b9c0095d854b8eb98c60df489d3"
+            },
+            {
+              "name": "A_Firebat_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187356,
+              "sha256": "e959637a08c05bfe2d28def2d3719ad3ddd210afb823dd257b6e0cd332c7dd87"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:41:03.986Z",
+          "author": "claude",
+          "note": "The deep beats of WBC2: tips close over the back, then under the belly; 580 cm/s, its balance speed needs 571 (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415581,
+              "sha256": "b4d2699f2e1462d593a279add9d48bac0a2c8378157a8fcece25c65532e1078f"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 377047,
+              "sha256": "a3b51d6f8f11000ca610d685f806194ce68008634d500b329e0cf9a29a1d084c"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 414548,
+              "sha256": "e56b91d93a68e06a8d153d95ff0a0714dbc2073e7140574ee123b2487b0ad7b5"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 703740,
+              "sha256": "3a2c4871eb947f5ea3f18573f7a8f5248e1723a97736b0ef4ac979b638cc47cc"
+            },
+            {
+              "name": "A_Firebat_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 180844,
+              "sha256": "bcfad4eaf0fbc1c94a7a8fcd5dc720339172ef81e76b2471dfc47bae3da33f0b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:41:04.425Z",
+          "author": "claude",
+          "note": "Wings high, dives to 1.4 m with the head down and spits a small ball of fire, then one deep beat lifts it back; fire on 12, hit on 15 of 34. The dive is ours, for enemies on the ground. The fire in the film is a stand-in (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 422986,
+              "sha256": "61f7b875a8614d18687a6bb434e691f8342cf6a279cd9ed975aba1b284401666"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 316133,
+              "sha256": "46e377a5b1c946b2bd8e661de9a2b41ff8eddd55191a62565c14a6aa7c396215"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 328653,
+              "sha256": "98f0415294ba31f2e293c3f24f202935c5be4302b6ace775f21b6045c1b84d06"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 703000,
+              "sha256": "c4b7f4d94bf0d1a2d0346126ccc0fafa4dbf4fae16e630ab6740ab1d889a7734"
+            },
+            {
+              "name": "A_Firebat_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 173516,
+              "sha256": "c0d357e4bf5baf36b4414483f4009d291e439af2434347d9acc7f15791e2ad05"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T18:41:04.731Z",
+          "author": "claude",
+          "note": "Option 1, falls: struck, drops with the wings streaming up, one small bounce, the wings come down last and the body stays. Not in WBC2 (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 339226,
+              "sha256": "76ce32272b0d75fea133ca02f272df7a0495fe99c7febb06031f857930b017b9"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 273310,
+              "sha256": "673e7ad07c0822bd86102a0a4576e99cd3366c767fea74419ed15dbea64b8379"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 708304,
+              "sha256": "45cd771524ed31728d311d44de4588078b2e5fae78f8118796497298a8d50b7e"
+            },
+            {
+              "name": "A_Firebat_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193596,
+              "sha256": "b41ca96516080337d23863d6435d8da648de4c3c91554a05e7e28c6bc0b6145b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T18:41:05.270Z",
+          "author": "claude",
+          "note": "Option 2, bursts as in WBC2: struck, shuts itself in its wings, shakes, is thrown open and bursts in a ball of fire on frame 20; no body stays. The fire in the film is a stand-in (T541)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 488722,
+              "sha256": "9db1218a0df5649209cc6e6131af0ab696bea5f5863808749987e2f1f55b7fda"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 384100,
+              "sha256": "a52f5625c7b19b357bfc1f18a43612bbef525329cb029299d7de91e801ed603b"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 701476,
+              "sha256": "484c1048e66f4aacf2ded845a84957bae2b4c4633a7809f247f3b1c9455a9a99"
+            },
+            {
+              "name": "A_Firebat_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 168636,
+              "sha256": "345e13ff34db0f9aef14150405b3361f9c4d0bea730917b98f5ad3cf36b0371f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; seen in renders, not in Unreal"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
