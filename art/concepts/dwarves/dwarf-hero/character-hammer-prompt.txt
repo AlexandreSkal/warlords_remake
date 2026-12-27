@@ -1,0 +1,11 @@
+Use your image generation tool. Make exactly one image, landscape 3:2, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the list; if something is wrong, regenerate once. Do nothing else.
+
+SUBJECT: the WAR HAMMER of the Dwarf Hero alone, a master concept for a 3D game model: flat strict SIDE view, lying horizontally, the head at the left, the shaft to the right.
+
+REFERENCES
+Image 1: the approved design, front end and stone of the head seen from the front: materials, colours, the flaring block.
+Image 2: the approved hammer seen from its side in a battle: the flaring block with its flat face on one side, one long spike on the other, the stone on the cheek.
+Image 3: the original of the old game, enlarged: decides the shape where the others are not clear.
+
+DESIGN: a polished grey steel block, scratched with use, with bevelled edges, that flares downwards to one wide flat striking face; on the opposite side, upwards, ONE long narrow straight four-sided spike; exactly ONE round orange stone in a plain steel ring in the middle of the cheek we see, no other stone; the head is 32 cm from striking face to the tip of the spike and stands at a right angle to the shaft. A straight round red-brown wooden shaft, thick, plain, with a short steel sleeve below the head and a plain round iron cap on the end. Whole length 1.1 m. No engraving, no runes, no leather, no gold.
+FRAME: the whole hammer, 90 % of the width, plain pure white background, no shadow, flat even light, orthographic look, no text.

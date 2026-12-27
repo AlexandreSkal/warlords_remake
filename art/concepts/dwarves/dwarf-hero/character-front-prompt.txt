@@ -1,0 +1,16 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the list; if a part is missing or wrong, regenerate once. Do nothing else.
+
+SUBJECT: the master concept, for a 3D game model, of the DWARF HERO of a dark, realistic, grown-up fantasy strategy game, in full detail, WITHOUT what he carries: both hands EMPTY.
+
+REFERENCES
+Image 1: the design the owner approved, front. Redraw EXACTLY this man: same face, same armour, same shapes, same places, same proportions, same colours. Only sharper, with more real detail.
+Image 2: the original of the old game, enlarged: it decides where image 1 is not clear. Its olive cloth is BLUE here.
+Image 3: an approved unit of the same people: standard for framing, stance with arms slightly away from the body, relaxed half open empty hands, and photographed realism of the materials. Do not copy its helmet, plume, armour, belt, beard or dark iron.
+
+PARTS of the design; all of them stay, except 1 to 8, 27 and 28 (standard and hammer), which are NOT in this picture:
+@PARTS@
+
+POSE: strict front at eye level, standing straight and symmetrical, looking at the camera, feet shoulder width apart, a clear gap between the legs, arms hanging about 25 degrees away from the body so that white shows between arm and trunk. Natural size of head and hands, about 5.2 heads tall, broad.
+MATERIALS: photographed film costume: worn gold with small shallow hammer marks and fine scratches, NO engraved scrolls; polished grey steel with light scratches; fine dark mail of real rings; real skin, real short beard hair; worn blue wool #2F5FA8 for the sash.
+MIND: exactly THREE horizontal steel bands on each hip; three steel rings on each upper arm; the small upright golden point on each shoulder; the edges of the two rounded breast plates under the point of the collar; the pale cloth band at each knee; forearm guards in two parts; no belt, no buckle, no gloves, no cape, no helmet, no hair on the head.
+FRAME: one figure only, whole, 88 % of the height of the frame, plain pure white background, no ground, no shadow, flat even light, no rim light, orthographic look, no text.
