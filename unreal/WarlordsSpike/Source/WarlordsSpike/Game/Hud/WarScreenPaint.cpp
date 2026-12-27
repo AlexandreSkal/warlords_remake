@@ -17,7 +17,7 @@
 #include "GameFramework/Character.h"
 
 // What AWarScreen draws over the world: hits, the building in hand, the
-// rally point, and where orders lead.
+// rally point, how far the hero converts, and where orders lead.
 
 namespace
 {
@@ -32,6 +32,7 @@ namespace
 	constexpr double TrailEvery = 0.1;       // seconds between two looks at the orders
 	constexpr float TrailStep = 250.f;       // cm between two points on the ground
 	constexpr int32 MostTrails = 12;         // more would only cover the ground
+	constexpr int32 RingSides = 96;
 	constexpr float TrailShows = 0.5f;       // opacity: light
 
 	FLinearColor ColourOf(EWarOrder Kind)
@@ -96,6 +97,7 @@ void AWarScreen::DrawHUD()
 		return;
 	}
 	const float Scale = Canvas->SizeY / 1080.f;
+	PaintRadius(Scale);
 	PaintRoutes(Scale);
 	PaintMarks(Scale);
 	PaintRally(Scale);
@@ -336,6 +338,57 @@ void AWarScreen::PaintRoutes(float Scale)
 		}
 	}
 	Shapes.Draw(*Canvas);
+}
+
+void AWarScreen::PaintRadius(float Scale)
+{
+	const float Wide = ShownRadius();
+	if (Wide <= 0.f)
+	{
+		RingHeights.Reset();
+		return;
+	}
+	const FVector Middle = OwnHero->Place();
+	const auto At = [&](int32 Side)
+	{
+		const double Turn = 2.0 * UE_DOUBLE_PI * Side / RingSides;
+		return FVector(Middle.X + Wide * FMath::Cos(Turn), Middle.Y + Wide * FMath::Sin(Turn), Middle.Z);
+	};
+	// The ring goes with him every frame; the ground under it is looked at less often, for that is dear.
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	if (RingHeights.IsEmpty() || Wide != RingWide || (Now >= RingNext && !Middle.Equals(RingAt, 1.0)))
+	{
+		RingNext = Now + TrailEvery;
+		RingAt = Middle;
+		RingWide = Wide;
+		RingHeights.Reset();
+		for (int32 Side = 0; Side < RingSides; ++Side)
+		{
+			RingHeights.Add(Ground(At(Side)).Z + Lift);
+		}
+	}
+	const auto Seen = [&](int32 Side, FVector2D& Out)
+	{
+		const FVector Place = At(Side);
+		return OnCanvas(FVector(Place.X, Place.Y, RingHeights[Side % RingSides]), Out);
+	};
+	// Dark under gold, to be seen on snow and on grass.
+	FShapes Dark, Gold;
+	FVector2D Last, Next;
+	bool bLast = Seen(0, Last);
+	for (int32 Side = 1; Side <= RingSides; ++Side)
+	{
+		const bool bNext = Seen(Side, Next);
+		if (bLast && bNext)
+		{
+			Dark.Line(Last, Next, 5.0 * Scale, FLinearColor(0.f, 0.f, 0.f, 0.35f));
+			Gold.Line(Last, Next, 2.5 * Scale, ColourOf(EWarOrder::Convert).CopyWithNewOpacity(0.85f));
+		}
+		Last = Next;
+		bLast = bNext;
+	}
+	Dark.Draw(*Canvas);
+	Gold.Draw(*Canvas);
 }
 
 void AWarScreen::PaintMarks(float Scale)

@@ -322,6 +322,13 @@ def person(d, S):
     d.pieslice((8 * S, 24 * S, 40 * S, 58 * S), 180, 360, fill=PALE)
 
 
+def ring(d, S):
+    """How far the hero converts: him in the middle of it."""
+    d.ellipse((4 * S, 10 * S, 44 * S, 42 * S), outline=GOLD_LIGHT, width=3 * S)
+    d.ellipse((20 * S, 11 * S, 28 * S, 19 * S), fill=PALE)
+    d.pieslice((15 * S, 20 * S, 33 * S, 42 * S), 180, 360, fill=PALE)
+
+
 def sun(d, S):
     d.ellipse((15 * S, 15 * S, 33 * S, 33 * S), fill=GOLD_LIGHT)
     for i in range(8):
@@ -355,7 +362,7 @@ def main():
                           ("spells", star), ("produce", helmet), ("upgrade", arrow_up), ("lock", lock),
                           ("unload", door), ("mine", pick), ("destroy", skull), ("trade", scales), ("turn", turn),
                           ("cancel", cross), ("pair", coins_cycle), ("aggressive", aggressive), ("defensive", defensive),
-                          ("attitudes", attitudes), ("sheet", person), ("day", sun), ("night", moon)]:
+                          ("attitudes", attitudes), ("sheet", person), ("radius", ring), ("day", sun), ("night", moon)]:
         icon(name, painter)
 
 

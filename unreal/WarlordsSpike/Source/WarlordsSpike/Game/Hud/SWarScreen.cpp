@@ -553,6 +553,20 @@ TSharedRef<SWidget> SWarScreen::Hero()
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Title([Now] { return Now().Name; }, 25.f, [] { return FArt::Pale; })]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 4.f, 0.f)
+					[
+						// How far he converts, on the ground; lit while it is shown.
+						SNew(SBox).WidthOverride(48.f).HeightOverride(34.f)
+						[
+							Named(TEXT("radius"), SNew(SButton).ButtonStyle(&Art->Command).IsFocusable(false).ContentPadding(FMargin(4.f, 0.f)).VAlign(VAlign_Center)
+							.OnClicked_Lambda([this] { Screen->ShowRadius(!Screen->IsRadiusOn()); return FReply::Handled(); })
+							[
+								SNew(SHorizontalBox)
+								+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Bold([] { return FString(TEXT("R")); }, 15.f, [this] { return Screen->IsRadiusOn() ? FArt::Gold : FArt::Pale; })]
+								+ SHorizontalBox::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center)[Image(Art->Picture(TEXT("icon_radius")), 22.f)]
+							])
+						]
+					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
 						// All about him.

@@ -4,6 +4,7 @@
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarVictory.h"
+#include "Game/Economy/WarEconomy.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
@@ -779,6 +780,45 @@ bool FWarScreenSheetTest::RunTest(const FString&)
 	Test.Screen->PressKey(EKeys::K);
 	Test.Screen->PressKey(EKeys::I);
 	TestTrue(TEXT("in the Armory I is the Infantry"), Test.Last(TEXT("train"), TEXT("dwarf-infantry")) && !Test.Screen->IsSheetOpen());
+	return true;
+}
+
+WAR_TEST(FWarScreenRadiusTest, "Hud.Screen.Radius")
+bool FWarScreenRadiusTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Turn = [&] { bKeys ? (void)Screen.PressKey(EKeys::R) : Screen.ShowRadius(!Screen.IsRadiusOn()); };
+		TestTrue(TEXT("it is off at first"), !Screen.IsRadiusOn() && Screen.ShownRadius() == 0.f);
+		UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 500.f, 0.f);
+		Test.Unit(TEXT("dwarf-hero"), 2, 9000.f, 0.f);
+		Test.Player->Select({Smith});
+		Turn();
+		const UWarEconomy& Rules = *Test.World->GetSubsystem<UWarEconomy>();
+		TestTrue(TEXT("shown whatever is selected, as far as he converts"), Screen.IsRadiusOn() && Screen.ShownRadius() > 0.f && Screen.ShownRadius() == Rules.Reach(*Hero));
+		// The ring tells the truth: a mine is taken as soon as its edge is inside.
+		UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, War::Neutral, 4000.f, 0.f);
+		Mine->GetOwner()->SetActorLocation(FVector(Screen.ShownRadius() + Mine->Radius() - 10.f, 0.f, 0.f));
+		TestTrue(TEXT("what its edge touches can be taken"), Rules.InReach(*Hero).Contains(Mine));
+		Mine->GetOwner()->SetActorLocation(FVector(Screen.ShownRadius() + Mine->Radius() + 10.f, 0.f, 0.f));
+		TestFalse(TEXT("what lies outside cannot"), Rules.InReach(*Hero).Contains(Mine));
+		Turn();
+		TestTrue(TEXT("the same again hides it"), !Screen.IsRadiusOn() && Screen.ShownRadius() == 0.f);
+		Turn();
+		Hero->Hurt(100000.f, nullptr);
+		Screen.Refresh();
+		TestTrue(TEXT("a fallen hero has none"), Screen.ShownRadius() == 0.f);
+	}
+	FScreenWorld Test;
+	Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	Test.Player->Select({Test.Unit(TEXT("dwarven-smith"), 1, 500.f, 0.f)});
+	Test.Screen->PressKey(EKeys::B);
+	Test.Screen->PressKey(EKeys::C);
+	Test.Screen->PressKey(EKeys::R);
+	TestTrue(TEXT("with a building in hand R turns it"), Test.Screen->Placing().Turns == 1 && !Test.Screen->IsRadiusOn());
 	return true;
 }
 
