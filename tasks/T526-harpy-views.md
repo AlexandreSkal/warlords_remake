@@ -1,7 +1,7 @@
 ---
 id: T526
 title: Harpy body, wing and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T526-harpy-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the body, the wing and their views of the Harpy in the Hub, or ask for a new version.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ body without gear, each piece alone and the four sides of each. Steps `gear` and
 - [x] `views/body` and `views/wing`: four sides each, 2048 px, white.
 - [x] `check_views.py` passes: the sides match each other, and the legs those of VA02.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-27); steps `gear` and `views` marked by the Hub.
 
 ## Implementer report
 
