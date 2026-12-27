@@ -1,7 +1,7 @@
 ---
 id: T513
 title: Final concept of the Titan (Dwarf) from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T513-titan-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve VA02 (concept/character) of the Titan in the Hub, or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ refine it into `concept/character`, strict front in full detail, with its in-gam
 - [x] Checked against the 37 parts of `wbc2-details.md`; no detail of VA01 is lost from the design
       (in the battle one pair of thorns is hidden, see below).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`; then mark step `concept`.
+- [x] Owner approved `concept/character`; step `concept` marked. (Hub, 2026-12-27)
 
 ## Implementer report
 

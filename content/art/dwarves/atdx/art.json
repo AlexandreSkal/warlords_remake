@@ -174,6 +174,819 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:25.960Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1740052,
+              "sha256": "40ff80509ebab385874ce15f12233e7c4afbab7deb74aed4a41588af25ed3758"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/king-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The hanging end of the sash is longer from the side and behind than from the front. Hair, back of the mantle and heels are ours."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Rei em T-pose"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.010Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1740052,
+              "sha256": "40ff80509ebab385874ce15f12233e7c4afbab7deb74aed4a41588af25ed3758"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 997205,
+              "sha256": "2bc072241d834923bea049c898b1005899c2350a7352f0b9aa605d14b8afafc7"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1664783,
+              "sha256": "eaae5f217f19c7ef6a07d75f22beaf3a022ede048bb96852dfd0633396b2f59c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1019548,
+              "sha256": "6a95f6d5fd92e16c97401406d54457c8d8e1679751d9c59260b1eb21eee9cd21"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/king-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The hanging end of the sash is longer from the side and behind than from the front. Hair, back of the mantle and heels are ours."
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Rei em T-pose"
+    },
+    "concept/bearer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.199Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bearer-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1285357,
+              "sha256": "fa67f53e18b1b7ab92341224061222025711126282b7e250b676603ee31e3f27"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/bearer-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the arm rings are on his left arm, mirror him for the other side."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Carregador em T-pose"
+    },
+    "views/bearer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.241Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1285357,
+              "sha256": "fa67f53e18b1b7ab92341224061222025711126282b7e250b676603ee31e3f27"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 840339,
+              "sha256": "8d0c350c7e1a318a477afe0a2a0a144d74772b88b6fe5d9acc8c6307c417c5de"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1247257,
+              "sha256": "78299a9598d63d95c9d04036a65795b0bc5dd81fe3a1b49910149c5a689a8f2d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 799861,
+              "sha256": "b2696ff63950c8175dcb2f26b569aaab25d5958321924ceee5a8a5f665e7a000"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/bearer-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the arm rings are on his left arm, mirror him for the other side."
+          },
+          "sources": [
+            "concept/bearer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Carregador em T-pose"
+    },
+    "concept/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.425Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1883750,
+              "sha256": "6659ccaa5b84c3baf651c79a2da98373bb7106c5e005ee677708992c08895299"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/helmet-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the right side is the left one mirrored."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Elmo alado"
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.471Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1883750,
+              "sha256": "6659ccaa5b84c3baf651c79a2da98373bb7106c5e005ee677708992c08895299"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1080403,
+              "sha256": "1508f5acf05b43f762043b8d1ee18c2fb3784bec504a4de97e7c59411f3f6499"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1697550,
+              "sha256": "7918c287173a7a90f195e8401823eb17c9bf6bbd16126805821ebafede0145f8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1061019,
+              "sha256": "633bca368f04e6df2078c9c5959dd18826fdeae9e773efdb651ad7136b507805"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/atdx/views/helmet-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the right side is the left one mirrored."
+          },
+          "sources": [
+            "concept/helmet@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Elmo alado"
+    },
+    "concept/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.657Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 555904,
+              "sha256": "6fb69606309ad5c1972e9dfc0fb4e3b421dba27d02c95dde6a2d4599791062ba"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; emblem on both faces."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Martelo de guerra"
+    },
+    "views/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.699Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 555904,
+              "sha256": "6fb69606309ad5c1972e9dfc0fb4e3b421dba27d02c95dde6a2d4599791062ba"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 485736,
+              "sha256": "f2fff641cd9dc676636db4d84cb93884fb235aeae99b3e32a48a758d00db253c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558178,
+              "sha256": "017fe16527a83178ed9ccc30fd32250f3ed9910b511481c31b483701f59a109e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 478544,
+              "sha256": "1f2e98f26b3772443b990507c20d2a756db6a15f5220681594dec0671e33802e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; emblem on both faces."
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Martelo de guerra"
+    },
+    "concept/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.878Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2472013,
+              "sha256": "d09aac2029989b4a882ed34896df20a31a49efe4de3ab2a16ff5d44fe2ceb161"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the inside is ours."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Escudo do carregador"
+    },
+    "views/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:26.927Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2472013,
+              "sha256": "d09aac2029989b4a882ed34896df20a31a49efe4de3ab2a16ff5d44fe2ceb161"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 411329,
+              "sha256": "398abc2cdfab314019bd33053b18c6278c64c5e93ab4c623db98d32927ee4ca9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2365593,
+              "sha256": "9f787f23d580ed53c33dfd2946a5ceb0bac35e6e9873c1665dd1f5f10c79e77d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 420172,
+              "sha256": "db2c7787b0fc0f4bd6558ec3bee32f6ea59109d4e56c8ebbef57516b7883f415"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; the inside is ours."
+          },
+          "sources": [
+            "concept/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Escudo do carregador"
+    },
+    "concept/throne": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.114Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-throne.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1708843,
+              "sha256": "ad32263f228c01a85403cac61103ef1b91ccc4f27e2f6153d9e807eba17d1d9d"
+            },
+            {
+              "name": "throne-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1570340,
+              "sha256": "9e7671c6e7eb322ccc3192456f7b928d8392d59dfe417cf26aedb55cad4d4d4c"
+            },
+            {
+              "name": "throne-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1174288,
+              "sha256": "6f1985bf97ed446a2b5612c9c2f6e0cf127bf4ef346818cac941b0145d64d353"
+            },
+            {
+              "name": "throne-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3269174,
+              "sha256": "7ec0c7a1ff78452ac08d8b70d6a7384768b72e06a2736dd2c805b4b4d0678171"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All parts are there at the sizes of the front of VA02; the wood is plainer than in the drawing."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Trono e plataforma"
+    },
+    "views/throne": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.302Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1708843,
+              "sha256": "ad32263f228c01a85403cac61103ef1b91ccc4f27e2f6153d9e807eba17d1d9d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1153703,
+              "sha256": "dba88ffe11c2c590c99d3b4130ea11487746de3c2179a0ea3db1f8f249f6cef5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1777406,
+              "sha256": "ccf880080c459bd8ca0271e4df831b151a26e412d322e6e83ecc2836af20a0a8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1153362,
+              "sha256": "98d859802f86eb23e5e37fe3db429892182413931973cc9b232e039c1b8d7d2e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All parts are there at the sizes of the front of VA02; the wood is plainer than in the drawing."
+          },
+          "sources": [
+            "concept/throne@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Trono e plataforma"
+    },
+    "concept/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.481Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-standard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1453916,
+              "sha256": "dfd8210c4a1d21d84a8e246e0765068b1daceada25858dcea936bfc5e0ddb742"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "views/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.530Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1453916,
+              "sha256": "dfd8210c4a1d21d84a8e246e0765068b1daceada25858dcea936bfc5e0ddb742"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 342244,
+              "sha256": "9def32aa58ec3460de1a4f1354fe13c5527af5f08c7e82fcdbc5c099c5d3f18e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1437886,
+              "sha256": "84fbd5fbe5ed99eb83e2f3766e7e36296e5d3bdca855ebe40cfdba6eb6a115c1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 345748,
+              "sha256": "4ee029b61353f4d2177d7ab23f62d936de286698fc179d344470d6eff0304971"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02."
+          },
+          "sources": [
+            "concept/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "concept/pole": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.714Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-pole.png",
+              "kind": "image",
+              "store": "content",
+              "size": 32384,
+              "sha256": "dc0909f5cab34324a2f4c5d013257d281e77a3952deb5b3fc8a4a186848707e3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; used twice."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Vara de carregar"
+    },
+    "views/pole": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T13:48:27.760Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 32384,
+              "sha256": "dc0909f5cab34324a2f4c5d013257d281e77a3952deb5b3fc8a4a186848707e3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 137631,
+              "sha256": "1770afa32c83b0bb80682539f5ca4c65999c163e1fe02c806615fe045c80ccf0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 30676,
+              "sha256": "064d443d4964da77ffa6529462d1e2dfa19be27e1cb667e6e4c7f7b35ccd291f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 144999,
+              "sha256": "f838579f6eb0c5444bbfac0143c2e7b65511e1a144c24b478db1ac061865b09e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/atdx/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; used twice."
+          },
+          "sources": [
+            "concept/pole@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Vara de carregar"
     }
   },
   "steps": {
