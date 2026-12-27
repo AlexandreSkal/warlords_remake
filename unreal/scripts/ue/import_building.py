@@ -10,7 +10,7 @@ BP_<Name>, a thin Blueprint of RTSBuilding (C++). The match finds it by that nam
 the one in content/balance without spaces. Safe to run again.
 What a building has is in its building.json: `move` is the shader code of its
 work (without it, the rules of the Citadel, `SITE`), `side` how it takes the
-colour of its side (without it, `banner`), `smoke`, `lights`, and `flags`, false
+colour of its side (`also`: more kinds that do, as sheets in the crane; without it, `banner`), `smoke`, `lights`, and `flags`, false
 when it needs no stand-in flags to tell whose it is. `site` is false for a higher
 level that only has its finished look, as Citadel3Wbc2 (T419). `raise` is the work
 that turns the level below into this one (T436): SM_<Name>Raise, whose materials are
@@ -113,7 +113,7 @@ def dye():
     cloth of the banners by its place in the picture, or, with `side`, the pieces marked with its kind."""
     if "side" in INFO:
         side = INFO["side"]
-        where, worn, share = f"if (abs(Mark.x - {side['kind']}) > 0.5) return Paint;", side["worn"], side["share"]
+        where, worn, share = f"if ({' && '.join(f'abs(Mark.x - {k}) > 0.5' for k in (side['kind'], *side.get('also', ())))}) return Paint;", side["worn"], side["share"]
         pure = side["pure"]
     else:
         (u0, v0), (u1, v1) = INFO["banner"]

@@ -129,9 +129,9 @@ def finished(light, side):
     return np.concatenate(rows), np.concatenate(marks)
 
 
-def site(work, side, sets=False):
+def site(work, side, sets=False, hung=None):
     """Every piece of a going_up.py at its place, from the .npz of its make_going_up.py: triangles, and the four pairs of the work.
-    sets: also which picture set (`pic`) each triangle uses."""
+    sets: also which picture set (`pic`) each triangle uses. hung: the kind of what is of the side and hangs in the crane, if anything does."""
     d = dict(np.load(work))
     size = d["size"]
     first = np.cumsum(size) - size
@@ -139,12 +139,15 @@ def site(work, side, sets=False):
     k = np.arange(len(face)) - np.repeat(np.cumsum(size - 2) - (size - 2), size - 2)
     corner = np.stack([first[face], first[face] + k + 1, first[face] + k + 2], 1)
     t = np.concatenate([d["co"], d["no"], d["uv"]], 1)[corner]
-    assert not d["kind"][corner][d["team"][face]].any()
+    kind, team = d["kind"][corner], d["team"][face].astype(bool)
+    assert not kind[team].any() or hung and set(np.unique(kind[team])) <= {0, 3}  # 3: the load of a crane
+    own = np.where(kind[team] == 3, hung or side, side)
+    kind[team] = own
     hours = np.stack([d["start"], np.minimum(d["end"], 2)], 1)[face]
     stay = np.where(d["leaves"], d["dur"], -d["dur"])[face]
     path = d["path"][corner]
     more = np.stack([path[..., 2], np.repeat(stay[:, None], 3, 1)], -1)
-    mark = np.stack([np.where(d["team"][face][:, None], side, d["kind"][corner]), d["tone"][corner]], -1)
+    mark = np.stack([kind, d["tone"][corner]], -1)
     big = np.linalg.norm(np.cross(t[:, 1, :3] - t[:, 0, :3], t[:, 2, :3] - t[:, 0, :3]), axis=1) > 1e-7
     out = t[big], [x[big] for x in (hours, path[..., :2], more, mark)]
     return (*out, d["pic"][face][big]) if sets else out

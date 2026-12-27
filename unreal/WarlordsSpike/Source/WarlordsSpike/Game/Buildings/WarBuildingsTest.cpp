@@ -886,6 +886,16 @@ bool FWarBannersTest::RunTest(const FString&)
 		TestEqual(FString::Printf(TEXT("the Eyrie of level %d has its own look"), Level), GetNameSafe(Nest->Finished), Level == 1 ? FString(TEXT("SM_Eyrie")) : FString::Printf(TEXT("SM_Eyrie%d"), Level));
 		TestEqual(FString::Printf(TEXT("and its own rubble, level %d"), Level), GetNameSafe(Nest->Rubble), Level == 1 ? FString(TEXT("SM_EyrieRubble")) : FString::Printf(TEXT("SM_Eyrie%dRubble"), Level));
 	}
+	UWarBuilding* Mortar = Test.Building(TEXT("mortar"), 18000.f, 0.f, 2, false);
+	const ARTSBuilding* Barrel = Mortar ? Cast<ARTSBuilding>(Mortar->GetOwner()) : nullptr;
+	if (!TestNotNull(TEXT("the Mortar has its model"), Barrel))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the band of its barrel shows its side"), Barrel->GetBanners().Equals(Test.Match->Side(2)->Colour));
+	TestTrue(TEXT("no flags beside it"), Parts(*Mortar) == 1);
+	TestEqual(TEXT("and the work puts it together"), Barrel->Progress, Mortar->Built);
+	TestEqual(TEXT("it leaves its own rubble"), GetNameSafe(Barrel->Rubble), FString(TEXT("SM_MortarRubble")));
 	return true;
 }
 
