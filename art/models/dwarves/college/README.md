@@ -71,3 +71,8 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
 - Triangles are tight: 14,932 at once about .74. What saved them: the inside of the shaft goes once the wall is 2.3 m over it
   (`under`), and in the pile only the rims of the lower domes are there (`rim_of`).
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
+
+In Unreal since T503: `site_move.py` is the movement as shader code, `python3 verify_site_move.py <work>/college-going-up.npz`
+checks it, `unreal/scripts/blender/export_college.py` writes the files. See `unreal/NOTES.md`. The `.npz` is that of T498
+(`~/.cache/warlords-T498/`). Keep it: a new `places` run on 2026-12-27 gave a pickle that `mesh` cannot read (the top of the
+wall of stage 1 had no `spot`); the cause was not looked for.
