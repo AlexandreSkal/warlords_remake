@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-27T12:01:15Z",
+  "audited": "2026-12-27T12:56:47Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -296,6 +296,33 @@
         {
           "clip": "Run",
           "speed": 520
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Griffon/BP_GriffonUnit",
+      "name": "BP_GriffonUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 32,
+      "topBone": "root",
+      "triangles": 5988,
+      "vertices": 4563,
+      "farVertices": 403,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 380
+        },
+        {
+          "clip": "Run",
+          "speed": 570
         }
       ],
       "movingClips": []
