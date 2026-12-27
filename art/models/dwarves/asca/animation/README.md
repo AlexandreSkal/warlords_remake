@@ -24,7 +24,8 @@ python3 film.py <out dir> <renders> [<clip> ...]
 - In WBC2 counterweight and sling sway once while it rolls, and the whole way back of the arm belongs to the shot;
   both are kept. Ours: the rattle, the recoil of 5 cm, the winch turning while the arm comes down and the levers.
 - The shot lasts 2.08 s, the game's 2.1 s for Speed 3; the game waits its extra 1.5 s in Idle before the next one.
-  For Unreal: frame 21 of 51 goes in the `contact` table of `content/mechanics/attack-rate.json`.
+  In Unreal (T511): frame 21 of 51 is in the `contact` table of `content/mechanics/attack-rate.json`, the place of the ball
+  on that frame in the table `leaves` of `content/mechanics/missile-flight.json`.
 - The ball has size 0 from `release` until frame 46: the game flies its own. It leaves from 5.3 m up, 0.5 m in front
   of the middle of the machine, about 20 degrees upwards.
 - WBC2 lets the empty sling fold over the tip of the arm on the way back; ours goes on in line with the arm, or the

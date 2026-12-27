@@ -1,7 +1,7 @@
 ---
 id: T508
 title: Animate the Catapult after WBC2, rolling, throwing and falling apart
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T508-catapult-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five clips (VA01) in the Hub; start the next stage or ask for a new version
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ WBC2 movement and clips of units with the same skeleton reused when they fit.
 - [x] `animation/verify.py` passes on the blend and on the five exported FBX.
 - [x] Compared with the WBC2 sheets side by side.
 - [x] Five clips in the Hub as review.
-- [ ] Owner accepts them; then mark `animation`.
+- [x] Owner accepts them; then mark `animation`. (2026-12-27, from the Hub)
 
 ## Implementer report
 
