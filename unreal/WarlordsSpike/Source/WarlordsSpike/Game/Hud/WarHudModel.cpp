@@ -791,6 +791,45 @@ float WarHud::CardHeight(int32 Cards)
 	return Rows <= 1 ? 170.f : Rows == 2 ? 128.f : Rows == 3 ? 110.f : 92.f;
 }
 
+float WarHud::CardWide(int32 Cards)
+{
+	const int32 Columns = CardColumns(Cards);
+	return FMath::FloorToFloat((PageWide - (Columns - 1) * CardGap) / Columns);
+}
+
+namespace
+{
+	/** An icon, its gap, the digits, and the gap to the next one: SWarScreen::Price. */
+	float AmountWide(int32 Amount)
+	{
+		return Amount > 0 ? 15.f + 3.f + 8.f * FString::FromInt(Amount).Len() + 7.f : 0.f;
+	}
+}
+
+int32 WarHud::PriceRow(const FWarCost& Price, EWarResource Kind, int32 Cards)
+{
+	float Wide = -7.f; // none after the last
+	int32 Before = 0;
+	bool bPassed = false;
+	for (const EWarResource Each : PriceOrder)
+	{
+		bPassed |= Each == Kind;
+		Before += !bPassed && Price[Each] > 0 ? 1 : 0;
+		Wide += AmountWide(Price[Each]);
+	}
+	return Price[Kind] <= 0 ? INDEX_NONE : Wide > CardWide(Cards) - CardEdge ? Before / 2 : 0;
+}
+
+float WarHud::PriceWide(const FWarCost& Price, int32 Row, int32 Cards)
+{
+	float Wide = 0.f;
+	for (const EWarResource Each : PriceOrder)
+	{
+		Wide += PriceRow(Price, Each, Cards) == Row ? AmountWide(Price[Each]) : 0.f;
+	}
+	return FMath::Max(0.f, Wide - 7.f);
+}
+
 FString WarHud::ShortName(const FString& Name)
 {
 	for (const TCHAR* Race : {TEXT("Dwarf "), TEXT("Dwarven ")})
