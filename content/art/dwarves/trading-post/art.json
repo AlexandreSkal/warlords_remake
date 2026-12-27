@@ -483,6 +483,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T00:08:21.670Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 504,545 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1595614,
+              "sha256": "9b0e81a313ca261a36319ccb616e3d481be5480626ce97e012ebe29a875ca4a6"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1338300,
+              "sha256": "ab1b62c41b1b4b418cb77b03d889a01e083f8ff2637acdef3f1b1874ca80b028"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5077212,
+              "sha256": "64f2361e364edcf302299bfea7a1b3fb52fc64061c4b97cbc85dccab40ad8979"
+            },
+            {
+              "name": "trading-post-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 59904696,
+              "sha256": "6570a81dd7b8c0b4b23d9ee41e37c003b9baf9bfb5fecb9fff2e1080b3e0539f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/trading-post/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.8% the same or more, colour within 5%, clay up to 8% lighter"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Trading Post pronto, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T00:08:21.915Z",
+          "author": "claude",
+          "note": "7,082 triangles with the wares of the yard (2,545, loose object), two materials (trading-post, and team for the blue band of the ridge and the banner), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4046372,
+              "sha256": "3c84a5f29529bc90ce8def73ae3ec4e4ce8d013e7167afb3b409e10c8a1226c5"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1567047,
+              "sha256": "73916439e47d462058d4730811b5af68747110008ca658dd05532793ebc9486d"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1289163,
+              "sha256": "27004f2955345e7e99fff8073f6cff50d817255f36ab7666cc73118c82cb5e37"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4989566,
+              "sha256": "ebfe40ac5a891bef134e0d4189dc6312593bcdd9882d510b22bbd0c25ce86700"
+            },
+            {
+              "name": "trading-post-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13077060,
+              "sha256": "ec6b299b658b558ce6d0f80ae4e30bbcf354101d54022f58285651a1dc672470"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/trading-post/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.6% the same or more, colour within 9% of the approved sides. Up close the shingles have no thickness at the edge of the roof and the layers of the clay are flatter. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Trading Post pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T00:08:22.163Z",
+          "author": "claude",
+          "note": "6,331 triangles with crane and stock: walls, pillars and foot of the turret of the light model cut, same surface and same picture. Objects wall, yard, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3922626,
+              "sha256": "2683c68154d2e90ccfce33ce34881c7066e85704dbb0500b1d1ef054f8860a6c"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1427803,
+              "sha256": "0a77b010d6253bfdfdce75b92e95da25c869008567bc7e0c3db9daf8fb9a38d5"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 662745,
+              "sha256": "0c95fa906fa431292b42a49dc0a3321efa411cb9a67e9af6c154f6f8db5a0368"
+            },
+            {
+              "name": "trading-post-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13113672,
+              "sha256": "65cca83b081d631a0b3e84279e25d05508f996ed43ee2d01be2f1b2d30250899"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/trading-post/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.1% the same or more, colour within 4% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T00:08:22.356Z",
+          "author": "claude",
+          "note": "10,164 triangles with scaffolding, crane and stock: walls, pillars and turret of the light model, same surface and same picture; dome, tusks, chimneys and door wait on the ground. Objects wall, yard, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3934633,
+              "sha256": "552dc712fbd8d7a1ceaada7d9d032adf145fbbec87894104e6ae382087cde1f4"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2139353,
+              "sha256": "90880ce85ebbb47866ba877b88f7843a165fb7f80de526aa229e92450e83af03"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 838174,
+              "sha256": "76f094fe2932465c3d4d0ec386d64e0ca4bf51a3d5690f8845c3716be74dfa77"
+            },
+            {
+              "name": "trading-post-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13583664,
+              "sha256": "8c902fa96b2694ac664998514ed0f322adad8b69751f1f40a6582835888396b5"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/trading-post/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.2% the same or more, colour within 4% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {
