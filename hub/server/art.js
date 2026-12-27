@@ -21,7 +21,7 @@ import { assignCodes, codeGroup, codePattern } from './version-codes.js';
 
 export const stages = ['concept', 'views', 'model', 'rig', 'animation', 'picture', 'vfx', 'voice'];
 export const statuses = ['wip', 'review', 'approved', 'retake'];
-export const artKinds = ['unit', 'building']; // without a kind it is a unit (T173)
+export const artKinds = ['unit', 'building', 'screen']; // without a kind it is a unit (T173); a screen of the game (T538)
 export const verdicts = ['pass', 'soft_fail', 'hard_fail'];
 const kinds = {
   image: ['png', 'jpg', 'jpeg', 'webp'],
@@ -653,9 +653,10 @@ export async function listArt(content) {
         summary[stage].slots += 1;
         if (slot.approved) summary[stage].approved += 1;
         openRequests += slot.requests.filter(request => !request.closedBy).length;
-        const version = slot.versions.find(entry => entry.id === slot.approved);
+        // A screen shows what is being chosen; a unit only what was approved.
+        const version = slot.versions.find(entry => entry.id === slot.approved) ?? (art.kind === 'screen' ? slot.versions.at(-1) : undefined);
         const image = version?.files.find(file => file.kind === 'image');
-        const rank = name === 'character' || name.startsWith('option-') ? 0 : name === 'body' ? 1 : 2;
+        const rank = name === 'character' && art.kind === 'screen' ? -1 : name === 'character' || name.startsWith('option-') ? 0 : name === 'body' ? 1 : 2;
         if (stage === 'concept' && image && (!cover || rank < cover.rank)) {
           cover = { rank, url: mediaUrl(art, stage, name, version.id, image.name), sha: image.sha256 };
         }

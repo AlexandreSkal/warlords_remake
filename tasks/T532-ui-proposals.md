@@ -1,7 +1,7 @@
 ---
 id: T532
 title: Proposals for a new match UI, and later a UI flow in the Hub
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T532-ui-proposals
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick HUD option D, E or F, and say if troops can be trained from anywhere
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,8 +31,8 @@ Mock-ups only. The Classic UI (T120) stays in the game until the owner picks.
 
 - [x] Three layouts, each with hero, army, citadel, build and spells.
 - [x] No cut text (`render.mjs`), and the covered part of the screen measured.
-- [ ] The owner picks one.
-- [ ] Next task: UI flow in the Hub with versions and options, as for units.
+- [x] The owner picks one: E (2026-12-27).
+- [x] Next task: UI flow in the Hub with versions and options, as for units (T538).
 
 ## Implementer report
 

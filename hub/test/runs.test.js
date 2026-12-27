@@ -494,3 +494,51 @@ test('a unit takes an effect that exists (T531)', async t => {
   await writeFile(join(content, 'effects/library.json'), '{ nope');
   assert.deepEqual((await vfx()).used, [], 'a broken library does not stop the flow');
 });
+
+test('a screen of the game goes through options, design and Unreal, and takes more options at any time (T538)', async t => {
+  const { call, pair, content, root, calls, finish } = await setup(t);
+  await pair();
+  await cp(join(hub, '../content/art/screen-standard.json'), join(content, 'art/screen-standard.json'));
+  const hud = { race: 'ui', unit: 'match-hud' };
+  assert.equal((await call('/api/art', { ...hud, name: 'Match HUD', kind: 'screen' })).status, 201);
+  const add = (key, name = 'hero.png', extra = {}) => addFile({ content, media: join(root, 'media') }, { ...hud,
+    stage: key.split('/')[0], slot: key.split('/')[1], name, data: Buffer.from(key + name), ...extra });
+  const flow = async () => (await call('/api/flow/ui/match-hud')).data;
+  const press = async input => {
+    const answer = await call('/api/runs', { ...hud, ...input });
+    assert.equal(answer.status, 201, answer.data.error);
+    await finish();
+    await new Promise(resolve => setTimeout(resolve, 5));
+    const prompt = promptOf((await calls('launch')).at(-1));
+    assert.match(prompt, /\(a screen of the game\)/);
+    assert.match(prompt, /"Screens"/);
+    assert.doesNotMatch(prompt, /T-pose|skeleton|gear|Tripo|WBC2 original/);
+    return prompt;
+  };
+  const first = await flow();
+  assert.deepEqual(first.stages.map(stage => stage.name), ['Options', 'Design', 'Unreal']);
+  assert.equal(first.vfx, undefined);
+  assert.equal(first.voice, undefined);
+  assert.match(await press({ stage: 'options' }), /three/i);
+  for (const letter of 'abc') await add('concept/option-' + letter);
+  assert.equal((await flow()).action.type, 'pick');
+  assert.equal((await call('/api/runs', { ...hud, more: true, note: ' ' })).status, 400);
+  assert.match(await press({ more: true, note: 'Round minimap' }), /beside those[^]*Round minimap/);
+  await add('concept/option-d');
+  assert.match(await press({ stage: 'concept', option: 'concept/option-d' }), /concept\/option-d@v001/);
+  await add('concept/character');
+  assert.equal((await flow()).action.type, 'approve');
+
+  // Another option can take its place later, and more can still be asked for.
+  assert.equal((await call('/api/runs', { ...hud, stage: 'concept', option: 'concept/option-z' })).status, 400);
+  assert.match(await press({ stage: 'concept', option: 'concept/option-a' }), /concept\/option-a@v001/);
+  assert.equal((await readArt(content, hud)).slots['concept/character'].status, 'retake');
+  await add('concept/character');
+  await press({ more: true, note: 'One more' });
+  assert.match(await press({ stage: 'game', version: 'v002' }), /by click and by its key/);
+  await add('model/assembled', 'in-match.png');
+  assert.equal((await flow()).action.type, 'finish');
+  assert.equal((await call('/api/flow/ui/match-hud/finish', { version: 'v001' })).data.action.type, 'end');
+  // Only screens take these.
+  assert.equal((await call('/api/runs', { ...archer, more: true, note: 'x' })).status, 409);
+});

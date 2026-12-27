@@ -147,7 +147,8 @@ export async function loadBuildingStandard(content) {
   return { summary, steps, levels, limits, limitsNote };
 }
 
+// `screen`: the steps of a screen of the game (T538).
 export async function loadStandards(content) {
-  const [unit, building] = await Promise.all([loadUnitStandard(content), loadBuildingStandard(content)]);
-  return { unit, building };
+  const [unit, building, screen] = await Promise.all([loadUnitStandard(content), loadBuildingStandard(content), readJson(join(content, 'art/screen-standard.json'))]);
+  return { unit, building, screen };
 }

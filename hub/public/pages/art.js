@@ -3,6 +3,7 @@ import { heading } from '../components/page.js';
 import { standardUrl, standardWarning } from '../components/unit-standard.js';
 import { allStyles, stylePicker } from '../components/style-picker.js';
 import { chosenStyle, inStyle, missingIn } from '../building-styles.js';
+import { isUnitArt } from '../art-compare.js';
 import { artUrl, createArt, lightPicture, stages } from '../art-data.js';
 
 function field(label, name, value = '', attrs = {}) {
@@ -48,6 +49,7 @@ export default async function render() {
   if (warning) main.append(warning);
   const response = await fetch('/api/art');
   const units = await response.json();
+  if (response.ok) units.splice(0, units.length, ...units.filter(isUnitArt));
   if (!response.ok) {
     main.append(el('p', { role: 'alert' }, units?.error ?? 'Could not load art.'), createForm());
     return;

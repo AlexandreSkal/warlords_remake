@@ -4,7 +4,7 @@ import { el, empty, link, main } from '../dom.js';
 import { api } from '../api.js';
 import { heading } from '../components/page.js';
 import { artUrl, firstRun, lightPicture } from '../art-data.js';
-import { artName, entriesOf, kinds, racesOf } from '../art-compare.js';
+import { artName, entriesOf, isUnitArt, kinds, racesOf } from '../art-compare.js';
 import { levelPictures } from '../components/building-levels.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, pictureButton, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
@@ -25,7 +25,7 @@ function unitCard(unit, run, vfxRun, paired, done) {
     unit.cover ? el('img', { class: 'flow-cover', src: unit.cover, ...lightPicture(unit.cover, unit.coverHash, '6rem'), alt: '', loading: 'lazy' })
       : el('span', { class: 'flow-cover', 'aria-hidden': 'true' }),
     el('div', {}, el('h3', {}, link(title, artUrl(unit.race, unit.unit))),
-      el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (unit.kind === 'building' ? ' · building' : '')), ' ',
+      el('small', { class: 'muted' }, unit.race.replaceAll('-', ' ') + (['building', 'screen'].includes(unit.kind) ? ' · ' + unit.kind : '')), ' ',
       open ? stateBadge(run) : el('p', {}, el('strong', {}, (nextFlow(unit).level > 1 ? 'Level ' + nextFlow(unit).level + ': ' : '') + (decisions[nextFlow(unit).action.type] ?? nextFlow(unit).action.label)))),
     stageTrack(unit.stages, unit),
     unit.levels ? el('ul', { class: 'flow-wide flow-card-levels', 'aria-label': 'Levels' }, unit.levels.slice(1).map(entry =>
@@ -39,7 +39,8 @@ function unitCard(unit, run, vfxRun, paired, done) {
       : vfxWaits(unit) ? el('p', { class: 'flow-wide' }, link(unit.vfx.action.type === 'approve' ? 'Approve the concept of the effect' : 'Approve the effect', artUrl(unit.race, unit.unit) + '#vfx')) : null);
 }
 
-function startForm(catalog, units, done) {
+function startForm(catalog, all, done) {
+  const units = all.filter(isUnitArt);
   const pick = { race: racesOf(catalog, units)[0]?.id, kind: 'units', id: null };
   const box = el('div');
   const picture = el('img', { class: 'flow-original', alt: 'WBC2 original' });
