@@ -99,14 +99,22 @@ namespace
 		return Whole(Body.Hits) + TEXT(" / ") + Whole(Body.MaxHits);
 	}
 
-	void GiveKeys(TArray<FWarButton>& Cards)
+	/** 0 for a type without any. */
+	float MostMana(FName Type)
+	{
+		const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana"));
+		const TArray<FString>* Row = Mana ? Mana->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Type; }) : nullptr;
+		return Row ? FCString::Atof(*(*Row)[1]) : 0.f;
+	}
+
+	void GiveKeys(TArray<FWarButton>& Cards, const FString& Not = FString())
 	{
 		TArray<FString> Names;
 		for (const FWarButton& Card : Cards)
 		{
 			Names.Add(Card.Name);
 		}
-		const TArray<TCHAR> Keys = WarHud::Letters(Names);
+		const TArray<TCHAR> Keys = WarHud::Letters(Names, Not);
 		for (int32 Index = 0; Index < Cards.Num(); ++Index)
 		{
 			Cards[Index].Key = FKey(FName(1, &Keys[Index]));
@@ -141,15 +149,29 @@ namespace
 		return More > 0 ? FString::Printf(TEXT("%s, then %d more"), *Text, More) : Text;
 	}
 
+	/** As DoingText, with the fights and fears that come without an order. */
+	FString NowText(const UWarMatch& Match, const UWarUnit& Unit)
+	{
+		const FName Dread = Combat(Match).Dread(Unit);
+		const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
+		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
+	}
+
+	/** What day, night and rain give or take stands beside it. */
+	FString CombatText(const UWarMatch& Match, const UWarUnit& Unit)
+	{
+		const int32 Sky = Match.GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Unit);
+		const FString OnPaper = FString::FromInt(Unit.UnitType().Combat + Unit.MoreCombat);
+		return Sky ? FString::Printf(TEXT("%s (%+d)"), *OnPaper, Sky) : OnPaper;
+	}
+
 	void DescribeUnit(const UWarMatch& Match, const UWarUnit& Unit, FWarPanel& Panel)
 	{
 		const FWarUnitType& Type = Unit.UnitType();
 		Panel.Kind = FWarPanel::EKind::Unit;
 		Panel.bHero = Unit.Has(HudHeroTag);
-		const int32 Sky = Match.GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Unit);
-		const FString OnPaper = FString::FromInt(Type.Combat + Unit.MoreCombat);
 		Panel.Lines = {
-			{TEXT("Combat"), Sky ? FString::Printf(TEXT("%s (%+d)"), *OnPaper, Sky) : OnPaper}, // what day, night and rain give or take
+			{TEXT("Combat"), CombatText(Match, Unit)},
 			{TEXT("Hits"), HitsText(Unit)},
 			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
 			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
@@ -171,14 +193,11 @@ namespace
 		if (Panel.bOwn)
 		{
 			Panel.Lines.Add({TEXT("Attitude"), StanceName(Unit.Stance)});
-			const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana"));
-			if (const TArray<FString>* Row = Mana ? Mana->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit.Type; }) : nullptr)
+			if (const float Most = MostMana(Unit.Type); Most > 0.f)
 			{
-				Panel.Lines.Add({TEXT("Mana"), FString::Printf(TEXT("%d / %s"), FMath::FloorToInt32(Combat(Match).Mana(Unit)), *(*Row)[1])});
+				Panel.Lines.Add({TEXT("Mana"), FString::Printf(TEXT("%d / %.0f"), FMath::FloorToInt32(Combat(Match).Mana(Unit)), Most)});
 			}
-			const FName Dread = Combat(Match).Dread(Unit);
-			const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
-			Panel.Doing = !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
+			Panel.Doing = NowText(Match, Unit);
 			Panel.Part = Unit.Converting;
 		}
 	}
@@ -291,6 +310,28 @@ namespace
 		}
 		Panel.bCanDestroy = Panel.bOwn && Mine.Ruined <= 0.f;
 	}
+}
+
+FString FWarPanel::Subtitle() const
+{
+	TArray<FString> Parts;
+	for (const TPair<FString, FString>& Each : Lines)
+	{
+		if (Each.Key == TEXT("Owner") || Each.Key == TEXT("Attitude"))
+		{
+			Parts.Add(Each.Value);
+		}
+		else if (Each.Key == TEXT("Level"))
+		{
+			Parts.Add(TEXT("Level ") + Each.Value);
+		}
+	}
+	return FString::Join(Parts, TEXT(", "));
+}
+
+TArray<TPair<FString, FString>> FWarPanel::Rows() const
+{
+	return Lines.FilterByPredicate([](const TPair<FString, FString>& Each) { return Each.Key != TEXT("Owner") && Each.Key != TEXT("Attitude") && Each.Key != TEXT("Level") && Each.Key != TEXT("Hits"); });
 }
 
 FString FWarButton::KeyText() const
@@ -407,6 +448,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		Made.Why = Rules.InReach(By).IsEmpty() ? TEXT("There is nothing here to convert") : TEXT("");
 		return Made;
 	};
+	const auto AddDestroy = [&] { Add(TEXT("destroy"), TEXT("Destroy"), EKeys::D, TEXT("destroy"), TEXT("Tear it down. It does not come back")).bCtrl = true; };
 	const TArray<UWarUnit*> Own = Units(Side, Selection);
 	if (!Own.IsEmpty())
 	{
@@ -437,6 +479,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("leave"), TEXT("Send the builder out"), EKeys::X, TEXT("cancel"), TEXT("The site waits for another"));
 		}
+		AddDestroy();
 	}
 	else if (Own1)
 	{
@@ -483,6 +526,25 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			FWarButton& Convert = AddConvert(*Own1, TEXT(". It makes nothing meanwhile"));
 			Convert.Why = Own1->Queue.IsEmpty() ? Convert.Why : TEXT("It is busy");
+		}
+		AddDestroy();
+	}
+	else if (const UWarMine* Mine = Selection.IsEmpty() ? nullptr : Cast<UWarMine>(Selection[0]); Mine && Mine->GetSide() == Side && Mine->Ruined <= 0.f)
+	{
+		AddDestroy();
+	}
+	if (const TArray<UWarBody*> Willing = WithStance(Side, Selection); !Willing.IsEmpty())
+	{
+		// Aggressive and Defensive keep their keys when there is no room for their buttons.
+		const auto All = [&](EWarStance Stance) { return !Willing.ContainsByPredicate([&](const UWarBody* Each) { return Each->Stance != Stance; }); };
+		if (Buttons.Num() + 3 <= GridButtons)
+		{
+			Add(TEXT("aggressive"), TEXT("Aggressive"), EKeys::V, TEXT("aggressive"), StanceTexts[int32(EWarStance::Aggressive)]).bOn = All(EWarStance::Aggressive);
+			Add(TEXT("defensive"), TEXT("Defensive"), EKeys::D, TEXT("defensive"), StanceTexts[int32(EWarStance::Defensive)]).bOn = All(EWarStance::Defensive);
+		}
+		if (Buttons.Num() < GridButtons)
+		{
+			Add(TEXT("attitudes"), TEXT("Attitude"), EKeys::J, TEXT("attitudes"), TEXT("Choose what to do without an order"));
 		}
 	}
 	return Buttons;
@@ -564,7 +626,20 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
 		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
 	}
-	GiveKeys(Cards);
+	GiveKeys(Cards, TEXT("U"));
+	if (Building.Level < Building.Plan().Levels.Num())
+	{
+		FWarButton Level;
+		Level.Id = TEXT("upgrade");
+		Level.Look = Building.Type;
+		Level.Name = FString::Printf(TEXT("Level %d"), Building.Level + 1);
+		Level.Key = EKeys::U;
+		Level.Price = Works(Match).Price(Building.GetSide(), Building.Plan().At(Building.Level + 1).Cost);
+		Level.Text = FString::Printf(TEXT("Raises the %s. Takes %s"), *NameOf(Building), *Clock(Building.Plan().At(Building.Level + 1).Seconds));
+		Level.Why = Works(Match).WhyNotUpgrade(Building);
+		Level.Count = Building.Queue.FilterByPredicate([&](const FWarWork& Work) { return Work.What == Building.Type; }).Num();
+		Cards.Insert(Level, 0);
+	}
 	return Cards;
 }
 
@@ -701,7 +776,30 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
 	return Cards;
 }
 
-TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names)
+int32 WarHud::CardColumns(int32 Cards)
+{
+	return Cards <= 3 || Cards == 5 || Cards == 6 ? 3 : 4;
+}
+
+float WarHud::CardHeight(int32 Cards)
+{
+	const int32 Rows = FMath::DivideAndRoundUp(Cards, CardColumns(Cards));
+	return Rows <= 1 ? 170.f : Rows == 2 ? 128.f : Rows == 3 ? 110.f : 92.f;
+}
+
+FString WarHud::ShortName(const FString& Name)
+{
+	for (const TCHAR* Race : {TEXT("Dwarf "), TEXT("Dwarven ")})
+	{
+		if (Name.StartsWith(Race))
+		{
+			return Name.RightChop(FCString::Strlen(Race));
+		}
+	}
+	return Name;
+}
+
+TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names, const FString& Not)
 {
 	TArray<TCHAR> Taken;
 	for (const FString& Name : Names)
@@ -720,7 +818,7 @@ TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names)
 		Wanted += Upper + TEXT("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 		for (const TCHAR Letter : Wanted)
 		{
-			if (Letter >= 'A' && Letter <= 'Z' && !Taken.Contains(Letter))
+			if (Letter >= 'A' && Letter <= 'Z' && !Taken.Contains(Letter) && !Not.Contains(FString::Chr(Letter)))
 			{
 				Taken.Add(Letter);
 				break;
@@ -944,6 +1042,45 @@ namespace
 	}
 }
 
+FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
+{
+	const FWarHero& Learned = Hero.Learned();
+	const FWarUnitType& Sheet = Hero.UnitType();
+	FWarHeroPanel Made;
+	Made.Name = NameOf(Hero);
+	Made.Type = Hero.Type;
+	Made.Level = Learned.Level;
+	const FName Calling = !Learned.Class.IsNone() ? Learned.Class : Learned.Profession;
+	Made.Title = Calling.IsNone() ? FString::Printf(TEXT("Level %d"), Learned.Level) : FString::Printf(TEXT("%s, level %d"), *Capital(Calling), Learned.Level);
+	Made.Doing = NowText(Match, Hero);
+	Made.Hits = Hero.Hits;
+	Made.MaxHits = Hero.MaxHits;
+	Made.MaxMana = MostMana(Hero.Type);
+	Made.Mana = Made.MaxMana > 0.f ? Combat(Match).Mana(Hero) : 0.f;
+	const int32 Next = Learned.Next();
+	FWarHero Before;
+	Before.Level = Learned.Level - 1;
+	const int32 From = Before.Level > 0 ? Before.Next() : 0;
+	Made.Part = Next > From ? FMath::Clamp(float(Learned.Experience - From) / (Next - From), 0.f, 1.f) : 1.f;
+	Made.Experience = Next ? FString::Printf(TEXT("%d / %d experience"), Learned.Experience, Next) : FString::Printf(TEXT("%d experience, the last level"), Learned.Experience);
+	Made.Points = Learned.Points;
+	Made.Lines = {
+		{TEXT("Combat"), CombatText(Match, Hero)},
+		{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Sheet.Damage, War::Name(Sheet.DamageType))},
+		{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Hero.SpeedPoints()))},
+		{TEXT("Command"), FString::FromInt(Sheet.Skill(EWarSkill::Command))},
+	};
+	for (int32 Index = 0; Index < War::Attributes; ++Index)
+	{
+		Made.Attributes.Add({AttributeNames[Index], FString::FromInt(Sheet.Attributes[Index])});
+	}
+	for (int32 Index = 0; Index < War::Skills; ++Index)
+	{
+		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), FString::FromInt(Sheet.Skills[Index])});
+	}
+	return Made;
+}
+
 TArray<FWarButton> WarHud::Levels()
 {
 	TArray<FWarButton> Made;
@@ -1105,6 +1242,27 @@ TArray<UWarBody*> FWarGroups::Living(int32 Slot) const
 		}
 	}
 	return Found;
+}
+
+FWarGroupTile FWarGroups::Tile(int32 Slot, WarHud::FBodies Selection) const
+{
+	FWarGroupTile Made;
+	const TArray<UWarBody*> Bodies = Living(Slot);
+	TMap<FName, int32> Kinds;
+	float Hits = 0.f, MaxHits = 0.f;
+	Made.Count = Bodies.Num();
+	Made.bChosen = !Bodies.IsEmpty() && Bodies.Num() == Selection.Num();
+	for (UWarBody* Body : Bodies)
+	{
+		int32& Kind = Kinds.FindOrAdd(Body->Type);
+		++Kind;
+		Made.Type = Made.Type.IsNone() || Kind > Kinds.FindRef(Made.Type) ? Body->Type : Made.Type;
+		Hits += Body->Hits;
+		MaxHits += Body->MaxHits;
+		Made.bChosen = Made.bChosen && Selection.Contains(Body);
+	}
+	Made.Part = MaxHits > 0.f ? Hits / MaxHits : 0.f;
+	return Made;
 }
 
 void FWarMessages::Post(const FEntry& Entry)

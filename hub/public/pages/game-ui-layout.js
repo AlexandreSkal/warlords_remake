@@ -16,6 +16,8 @@ const focusRegion = id => () => document.getElementById('region-' + id)?.focus()
 // A screen-sized SVG; each region is a link to its description below.
 function wireframe(screen, regions, { label, linked = true }) {
   const font = Math.round(screen.height / 40);
+  // What opens over the others is drawn first, so that the links of the others stay on top.
+  regions = [...regions].sort((a, b) => Boolean(b.over) - Boolean(a.over));
   const drawing = svg('svg', {
     // A drawing with links is a group, so screen readers keep the links; a plain drawing is an image.
     viewBox: `0 0 ${screen.width} ${screen.height}`, role: linked ? 'group' : 'img', 'aria-label': label,
@@ -28,7 +30,7 @@ function wireframe(screen, regions, { label, linked = true }) {
     const name = region.short ?? region.name;
     const size = Math.max(10, Math.min(font, height * 0.45, (width / name.length) * 1.7));
     const shape = [
-      svg('rect', { x, y, width, height, rx: 4, class: 'layout-region' }),
+      svg('rect', { x, y, width, height, rx: 4, class: region.over ? 'layout-region layout-over' : 'layout-region' }),
       svg('text', { x: x + width / 2, y: y + height / 2, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
         'font-size': size, class: 'layout-label' }, name),
     ];
@@ -73,10 +75,10 @@ function regionArticle(region, resolutions) {
 
 function compareTable(layout, approved) {
   const [first] = layout.resolutions;
-  const [before, after] = approved ? ['Before ' + layout.task, 'Classic UI'] : ['Current Warlords', 'proposal'];
+  const [before, after] = approved ? ['Before ' + layout.task, 'Now'] : ['Current Warlords', 'proposal'];
   return el('div', { class: 'ui-table-wrap' }, el('table', { class: 'layout-compare' },
     el('caption', {}, `${before}, ${after}, WBC2 and AoE2`),
-    el('thead', {}, el('tr', {}, ['Region', before, (approved ? 'Classic UI' : 'Proposal') + ' (' + first.id + ')', 'WBC2', 'AoE2', 'Why']
+    el('thead', {}, el('tr', {}, ['Region', before, (approved ? 'Now' : 'Proposal') + ' (' + first.id + ')', 'WBC2', 'AoE2', 'Why']
       .map(text => el('th', { scope: 'col' }, text)))),
     el('tbody', {}, layout.regions.map(region => el('tr', {},
       el('th', { scope: 'row' }, link(region.name, '#region-' + region.id)),
@@ -119,7 +121,7 @@ export default async function gameUiLayout() {
   main.append(link('UI', '/game/ui'));
   const { layout, errors } = await api('/api/ui/layout');
   const approved = layout?.status === 'approved';
-  heading(!layout || approved ? 'Classic UI layout' : 'UI layout proposal');
+  heading(!layout || approved ? 'Layout of the match screen' : 'UI layout proposal');
   if (!layout) return main.append(empty('No layout yet. Add content/ui/layout.json.'));
   main.append(el('p', { role: 'status', class: approved ? '' : 'draft' }, approved
     ? 'Approved by the owner (' + layout.task + ').'

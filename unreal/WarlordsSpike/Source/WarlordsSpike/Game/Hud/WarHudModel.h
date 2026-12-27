@@ -33,7 +33,10 @@ struct FWarButton
 	bool bOn = false;
 	/** Said in place of a price of nothing. */
 	FString OtherPrice = TEXT("Free");
+	/** Whose picture a card shows, when it is not that of its Id. */
+	FName Look;
 
+	FName Face() const { return Look.IsNone() ? Id : Look; }
 	FString KeyText() const;
 	FString PriceText(const TCHAR* Between = TEXT(" + ")) const;
 };
@@ -83,6 +86,48 @@ struct FWarPanel
 	/** Whether its attitude can be set, and which it is when all selected have the same. */
 	bool bHasStance = false;
 	TOptional<EWarStance> Stance;
+
+	/** Under the title: owner, level and attitude, of those it has. */
+	FString Subtitle() const;
+	/** The lines that Subtitle and the bar of its hits do not say. */
+	TArray<TPair<FString, FString>> Rows() const;
+};
+
+/** The hero of the player, for his plate and his sheet. */
+struct FWarHeroPanel
+{
+	/** Empty when he never had one. */
+	FString Name;
+	FName Type;
+	bool bFallen = false;
+	int32 Level = 1;
+	/** "Runemaster, level 7". */
+	FString Title;
+	FString Doing;
+	float Hits = 0.f;
+	float MaxHits = 0.f;
+	/** MaxMana is 0 for who has none. */
+	float Mana = 0.f;
+	float MaxMana = 0.f;
+	/** From his level to the next, 0 to 1; "205 / 250 experience". */
+	float Part = 0.f;
+	FString Experience;
+	/** Ability points he has not spent. */
+	int32 Points = 0;
+	TArray<TPair<FString, FString>> Lines;
+	TArray<TPair<FString, FString>> Attributes;
+	TArray<TPair<FString, FString>> Skills;
+};
+
+/** A saved group, for its picture at the left. */
+struct FWarGroupTile
+{
+	/** What there is most of. */
+	FName Type;
+	int32 Count = 0;
+	float Part = 0.f; // of its hits
+	/** It is what is selected now. */
+	bool bChosen = false;
 };
 
 /** An order as it is shown on the ground. */
@@ -114,7 +159,8 @@ struct FWarTrading
 /** What the screen shows, worked out from the match without any widget. */
 namespace WarHud
 {
-	constexpr int32 GridButtons = 9;
+	constexpr int32 GridButtons = 12;
+	constexpr int32 MostCards = 16; // on one page
 
 	using FBodies = TConstArrayView<UWarBody*>;
 
@@ -124,7 +170,8 @@ namespace WarHud
 	UWarBuilding* Building(int32 Side, FBodies Selection);
 
 	FWarPanel Panel(const UWarMatch& Match, int32 Side, FBodies Selection);
-	/** The round buttons for the selection, at most GridButtons. */
+	FWarHeroPanel Hero(const UWarMatch& Match, const UWarUnit& Hero);
+	/** The buttons for the selection, at most GridButtons. */
 	TArray<FWarButton> Grid(const UWarMatch& Match, int32 Side, FBodies Selection);
 	/** Cards of what a builder can build: the working buildings, or walls and towers. */
 	TArray<FWarButton> Buildings(const UWarMatch& Match, int32 Side, bool bWalls);
@@ -136,7 +183,7 @@ namespace WarHud
 	UWarUnit* Caster(const UWarMatch& Match, FBodies Selection, FName Spell);
 	/** Those whose attitude the player sets: his units, else his building. */
 	TArray<UWarBody*> WithStance(int32 Side, FBodies Selection);
-	/** Cards of the units and researches of a building. */
+	/** Cards of the next level, the units and the researches of a building. */
 	TArray<FWarButton> Products(const UWarMatch& Match, const UWarBuilding& Building);
 
 	/**
@@ -147,8 +194,13 @@ namespace WarHud
 	/** What the side has most of for what it has least of. */
 	FWarTrading UsualTrade(const AWarSide& Side);
 
-	/** A letter for each name: the start of its last word, of another word, else any of its letters; none twice. */
-	TArray<TCHAR> Letters(const TArray<FString>& Names);
+	/** A letter for each name: the start of its last word, of another word, else any of its letters; none twice, and none of Not. */
+	TArray<TCHAR> Letters(const TArray<FString>& Names, const FString& Not = FString());
+	/** Without the name of its race, for small places. */
+	FString ShortName(const FString& Name);
+	/** How a page lays out so many cards. */
+	int32 CardColumns(int32 Cards);
+	float CardHeight(int32 Cards);
 	FString Initials(const FString& Name);
 	/** "100 gold + 50 stone"; "Free" for nothing. */
 	FString PriceText(const FWarCost& Price, const TCHAR* Between = TEXT(" + "));
@@ -223,6 +275,8 @@ public:
 	void Save(int32 Slot, WarHud::FBodies Bodies, bool bAdd = false);
 	/** Its living bodies. */
 	TArray<UWarBody*> Living(int32 Slot) const;
+	/** Count 0 for a slot without anyone. */
+	FWarGroupTile Tile(int32 Slot, WarHud::FBodies Selection) const;
 
 private:
 	TArray<TWeakObjectPtr<UWarBody>> Members[Slots + 1];

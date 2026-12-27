@@ -1,9 +1,9 @@
 {
   "format": "warlords-ui-layout",
-  "version": 2,
+  "version": 3,
   "status": "approved",
-  "task": "T120",
-  "summary": "Classic UI: WBC2's layout adapted to 1920x1080. A top bar with the army size, the message bar and the resources; a bottom-left block with the hero portrait, the selection panel, two stance gems and a 3x3 command grid; the minimap bottom right; the middle of the bottom edge stays open. Below 1080p the whole UI scales by height/1080 (2/3 at 1280x720).",
+  "task": "T543",
+  "summary": "The screen of the match, built from the design the owner approved (ui/match-hud, VE02). Top left the army and idle builders, top right the resources and the clock, saved armies down the left edge, the hero at the bottom left; selection, orders and map at the bottom right, with the pages of buildings, units and magic opening over them. Below 1080p everything scales by height/1080 (2/3 at 1280x720).",
   "resolutions": [
     {
       "id": "1920x1080",
@@ -23,21 +23,21 @@
       "short": "Army",
       "boxes": {
         "1920x1080": [
-          0,
-          0,
-          200,
-          44
+          12,
+          10,
+          112,
+          42
         ],
         "1280x720": [
-          0,
-          0,
-          133,
-          29
+          8,
+          7,
+          75,
+          28
         ]
       },
       "contents": [
         "Shield icon",
-        "Number of units in the army"
+        "Army used and its limit; red when full"
       ],
       "interactions": [
         "Read only"
@@ -55,35 +55,35 @@
         "current": "No army count.",
         "wbc2": "Army size top left.",
         "aoe2": "Population beside the resources.",
-        "why": "As in WBC2: the first thing at the top left."
+        "why": "One plate at the top left with the idle builders and Tab."
       }
     },
     {
       "id": "idle-peasant",
-      "name": "Idle peasant button",
+      "name": "Idle builders",
       "short": "Idle",
       "boxes": {
         "1920x1080": [
-          204,
-          0,
-          130,
-          44
+          124,
+          10,
+          90,
+          42
         ],
         "1280x720": [
-          136,
-          0,
-          87,
-          29
+          83,
+          7,
+          60,
+          28
         ]
       },
       "contents": [
-        "Number of idle Peasants"
+        "Number of builders without work"
       ],
       "interactions": [
-        "Click selects and centres the next idle Peasant"
+        "Click selects and centres the next idle builder"
       ],
       "keys": [
-        ".: select the next idle Peasant"
+        ".: select the next idle builder"
       ],
       "wbc2": null,
       "aoe2": {
@@ -103,16 +103,16 @@
       "short": "Tab",
       "boxes": {
         "1920x1080": [
-          338,
-          0,
-          90,
-          44
+          214,
+          10,
+          62,
+          42
         ],
         "1280x720": [
-          225,
-          0,
-          60,
-          29
+          143,
+          7,
+          41,
+          28
         ]
       },
       "contents": [
@@ -140,20 +140,21 @@
       "boxes": {
         "1920x1080": [
           590,
-          0,
+          58,
           740,
-          84
+          42
         ],
         "1280x720": [
           393,
-          0,
+          39,
           494,
-          56
+          28
         ]
       },
       "contents": [
         "Newest message (unit ready, under attack, building complete, level reached, research learned, mine taken or lost)",
-        "Older messages on Space with '(n of N)'"
+        "\"n of N\" for older ones",
+        "Pale after 8 seconds"
       ],
       "interactions": [
         "Click shows the previous message and centres the camera on where it happened"
@@ -173,44 +174,7 @@
         "current": "One status line in the dock, overwritten by every action.",
         "wbc2": "Message and information bar top centre.",
         "aoe2": "Event messages top left.",
-        "why": "WBC2's top-centre bar with a 30-message history."
-      }
-    },
-    {
-      "id": "day-night",
-      "name": "Day/night",
-      "short": "Day",
-      "boxes": {
-        "1920x1080": [
-          1334,
-          0,
-          162,
-          44
-        ],
-        "1280x720": [
-          889,
-          0,
-          108,
-          29
-        ]
-      },
-      "contents": [
-        "Day or night and time to the next change"
-      ],
-      "interactions": [
-        "Read only"
-      ],
-      "keys": [],
-      "wbc2": null,
-      "aoe2": {
-        "screen": "hud",
-        "region": "age"
-      },
-      "compare": {
-        "current": "Label top right over the minimap.",
-        "wbc2": "No day/night clock.",
-        "aoe2": "Age badge.",
-        "why": "Beside the resources so all top-right numbers read together."
+        "why": "A strip without a frame, under the top edge: the news matter for some seconds only."
       }
     },
     {
@@ -219,20 +183,20 @@
       "short": "Resources",
       "boxes": {
         "1920x1080": [
-          1500,
-          0,
-          420,
-          44
+          1370,
+          10,
+          418,
+          42
         ],
         "1280x720": [
-          1000,
-          0,
-          280,
-          29
+          913,
+          7,
+          279,
+          28
         ]
       },
       "contents": [
-        "Gold, metal, stone and crystal counters"
+        "Gold, metal, stone and crystal; another colour when the store is full"
       ],
       "interactions": [
         "Read only"
@@ -254,25 +218,26 @@
       }
     },
     {
-      "id": "match-notice",
-      "name": "Match notice",
-      "short": "Notice",
+      "id": "day-night",
+      "name": "Day/night",
+      "short": "Day",
       "boxes": {
         "1920x1080": [
-          1334,
-          48,
-          586,
-          32
+          1788,
+          10,
+          120,
+          42
         ],
         "1280x720": [
-          889,
-          32,
-          391,
-          21
+          1192,
+          7,
+          80,
+          28
         ]
       },
       "contents": [
-        "Enemy attack timer and match notices"
+        "Clock of the match with a sun or a moon",
+        "Speed of the match when it is not normal"
       ],
       "interactions": [
         "Read only"
@@ -281,86 +246,40 @@
       "wbc2": null,
       "aoe2": {
         "screen": "hud",
-        "region": "game-notification"
+        "region": "age"
       },
       "compare": {
-        "current": "Top right label.",
-        "wbc2": "None.",
-        "aoe2": "Notification banner.",
-        "why": "Under the resources, right-aligned, only when there is a notice."
-      }
-    },
-    {
-      "id": "card-dialog",
-      "name": "Build and recruit dialog",
-      "short": "Dialog",
-      "boxes": {
-        "1920x1080": [
-          8,
-          196,
-          880,
-          504
-        ],
-        "1280x720": [
-          5,
-          131,
-          587,
-          336
-        ]
-      },
-      "contents": [
-        "Cards: picture, name with its letter, cost, ×N queued or ∞ repeating",
-        "Description: what it is, Requires, Cost",
-        "Close button"
-      ],
-      "interactions": [
-        "Click a card picks it; Ctrl+click repeats a unit type",
-        "Esc or Close shuts it"
-      ],
-      "keys": [
-        "B: buildings",
-        "W: walls, towers and gates",
-        "K: produce (units and research)",
-        "S: spells",
-        "Letter: pick that card",
-        "Ctrl+letter: repeat that unit type",
-        "Esc: close"
-      ],
-      "wbc2": {
-        "screen": "build-dialog",
-        "region": "frame"
-      },
-      "aoe2": null,
-      "compare": {
-        "current": "F1-F9 pages in the command grid.",
-        "wbc2": "Build and production dialogs open over the map.",
-        "aoe2": "Build pages inside the command grid.",
-        "why": "WBC2's card dialog, opened just above the left block so the map stays visible."
+        "current": "Label top right over the minimap.",
+        "wbc2": "No day/night clock.",
+        "aoe2": "Age badge.",
+        "why": "At the end of the plate of the resources."
       }
     },
     {
       "id": "control-groups",
-      "name": "Control groups",
+      "name": "Saved armies",
       "short": "Groups",
       "boxes": {
         "1920x1080": [
-          8,
-          704,
-          992,
-          34
+          14,
+          66,
+          60,
+          600
         ],
         "1280x720": [
-          5,
-          469,
-          662,
-          23
+          9,
+          44,
+          40,
+          400
         ]
       },
       "contents": [
-        "One button per saved group with its number and size"
+        "A small picture for each saved group: number, how many, hits; a gold line when it is what is selected",
+        "The next free number"
       ],
       "interactions": [
-        "Click selects; double click centres"
+        "Click selects; twice centres",
+        "Click on the free number saves the selection there"
       ],
       "keys": [
         "1-9: select",
@@ -377,7 +296,143 @@
         "current": "Above the dock, moved by hand.",
         "wbc2": "No group bar.",
         "aoe2": "Group buttons.",
-        "why": "Just above the block, where WBC2 has nothing."
+        "why": "A column at the left edge, with smaller pictures than drawn first (owner, T538)."
+      }
+    },
+    {
+      "id": "card-dialog",
+      "name": "Pop-up pages",
+      "short": "Pages",
+      "boxes": {
+        "1920x1080": [
+          1350,
+          64,
+          558,
+          730
+        ],
+        "1280x720": [
+          900,
+          43,
+          372,
+          486
+        ]
+      },
+      "contents": [
+        "Tabs of the pages of the selection, with their keys",
+        "Cards: picture, name, key, price, how many wait, or why not",
+        "The card under the mouse in words; for a building its queue of 6 places"
+      ],
+      "interactions": [
+        "Click picks a card; Ctrl+click repeats a unit type",
+        "Click a tab opens that page",
+        "Click or right click takes one out of the queue",
+        "Esc closes"
+      ],
+      "keys": [
+        "B: build",
+        "W: walls, towers and mortar",
+        "K: the page of the building: its next level, units and research",
+        "S: magic",
+        "T: trade",
+        "J: attitudes",
+        "Letter: pick that card",
+        "Ctrl+letter: repeat that unit type",
+        "Esc: close"
+      ],
+      "wbc2": {
+        "screen": "build-dialog",
+        "region": "frame"
+      },
+      "aoe2": null,
+      "compare": {
+        "current": "F1-F9 pages in the command grid.",
+        "wbc2": "Build and production dialogs open over the map.",
+        "aoe2": "Build pages inside the command grid.",
+        "why": "Over the orders and the map, where the hand already is; it is as high as its cards need."
+      }
+    },
+    {
+      "id": "hero-sheet",
+      "name": "Hero sheet",
+      "short": "Hero sheet",
+      "boxes": {
+        "1920x1080": [
+          530,
+          62,
+          860,
+          772
+        ],
+        "1280x720": [
+          353,
+          41,
+          574,
+          515
+        ]
+      },
+      "contents": [
+        "Name, class, level, experience",
+        "Attributes, ability points, the ten skills",
+        "His figure; places for items come with the items"
+      ],
+      "interactions": [
+        "Click on its button opens and closes it"
+      ],
+      "keys": [
+        "I: open or close",
+        "Esc: close"
+      ],
+      "wbc2": null,
+      "aoe2": null,
+      "compare": {
+        "current": "None: his values were only in the selection panel.",
+        "wbc2": "None.",
+        "aoe2": "No heroes.",
+        "why": "The owner wants it at any time of the match (T538)."
+      },
+      "over": true
+    },
+    {
+      "id": "hero-portrait",
+      "name": "Hero plate",
+      "short": "Hero",
+      "boxes": {
+        "1920x1080": [
+          12,
+          844,
+          430,
+          224
+        ],
+        "1280x720": [
+          8,
+          563,
+          287,
+          149
+        ]
+      },
+      "contents": [
+        "Portrait with his level, hits; mana for who has it",
+        "Name, class, Combat, Damage, Speed, Command",
+        "Experience to the next level",
+        "Button of the hero sheet"
+      ],
+      "interactions": [
+        "Click selects the hero; click again centres",
+        "The button opens the hero sheet"
+      ],
+      "keys": [
+        "H: select the hero, again to centre",
+        "I: the hero sheet"
+      ],
+      "wbc2": {
+        "screen": "hud-hero",
+        "region": "portrait"
+      },
+      "aoe2": null,
+      "compare": {
+        "current": "None.",
+        "wbc2": "Large portrait, always shown.",
+        "aoe2": "No heroes.",
+        "why": "WBC2 shows the hero at all times; here with his values too, so that he needs no selection panel."
       }
     },
     {
@@ -386,20 +441,20 @@
       "short": "Status",
       "boxes": {
         "1920x1080": [
-          8,
-          742,
-          992,
-          34
+          450,
+          1000,
+          516,
+          68
         ],
         "1280x720": [
-          5,
-          495,
-          662,
-          22
+          300,
+          667,
+          344,
+          45
         ]
       },
       "contents": [
-        "Hint for the current mode or selection, and errors"
+        "Hint of the order being aimed or under the mouse, and errors"
       ],
       "interactions": [
         "Read only"
@@ -414,210 +469,7 @@
         "current": "Last line of the dock.",
         "wbc2": "Message bar detail lines.",
         "aoe2": "None.",
-        "why": "Above the block, next to the groups."
-      }
-    },
-    {
-      "id": "hero-portrait",
-      "name": "Hero portrait",
-      "short": "Hero",
-      "boxes": {
-        "1920x1080": [
-          14,
-          794,
-          190,
-          272
-        ],
-        "1280x720": [
-          9,
-          529,
-          127,
-          182
-        ]
-      },
-      "contents": [
-        "Hero picture, name, health and health bar"
-      ],
-      "interactions": [
-        "Click selects the Hero; click again centres"
-      ],
-      "keys": [
-        "H: select the Hero, again to centre"
-      ],
-      "wbc2": {
-        "screen": "hud-hero",
-        "region": "portrait"
-      },
-      "aoe2": null,
-      "compare": {
-        "current": "None.",
-        "wbc2": "Large portrait, always shown.",
-        "aoe2": "No heroes.",
-        "why": "Exactly as WBC2: always visible at the bottom left."
-      }
-    },
-    {
-      "id": "selection-panel",
-      "name": "Selection panel",
-      "short": "Selection",
-      "boxes": {
-        "1920x1080": [
-          212,
-          790,
-          452,
-          282
-        ],
-        "1280x720": [
-          141,
-          527,
-          302,
-          188
-        ]
-      },
-      "contents": [
-        "See the states below"
-      ],
-      "interactions": [
-        "Click a group portrait selects that unit",
-        "Right click a queue slot removes it with a refund",
-        "Skull button destroys the selection"
-      ],
-      "keys": [
-        "Ctrl+D: destroy",
-        "O: Continuous Production",
-        "Backspace: remove the last queued item"
-      ],
-      "states": [
-        {
-          "id": "single",
-          "name": "Single unit",
-          "contents": [
-            "Picture, name, health bar",
-            "Combat, Hits, Speed, Damage, Range, View",
-            "Destroy button"
-          ]
-        },
-        {
-          "id": "group",
-          "name": "Group",
-          "contents": [
-            "Up to 18 portraits with health bars",
-            "Count"
-          ]
-        },
-        {
-          "id": "building",
-          "name": "Building",
-          "contents": [
-            "Picture, name, level, health",
-            "Queue: progress, Continuous Production, 6 slots, +N and the repeat cycle",
-            "Tower seats with Unload"
-          ]
-        },
-        {
-          "id": "mine",
-          "name": "Mine",
-          "contents": [
-            "Resource, owner, workers, income"
-          ]
-        }
-      ],
-      "wbc2": {
-        "screen": "hud-hero",
-        "region": "info"
-      },
-      "aoe2": {
-        "screen": "hud",
-        "region": "selection"
-      },
-      "compare": {
-        "current": "Heading and one detail line in the dock.",
-        "wbc2": "Selection panel beside the portrait.",
-        "aoe2": "Selection panel centre bottom.",
-        "why": "WBC2's panel and stats (Combat, Hits, Speed, Damage, Range, View)."
-      }
-    },
-    {
-      "id": "stance-gems",
-      "name": "Stance gems",
-      "short": "Gems",
-      "boxes": {
-        "1920x1080": [
-          672,
-          830,
-          48,
-          200
-        ],
-        "1280x720": [
-          448,
-          553,
-          32,
-          134
-        ]
-      },
-      "contents": [
-        "Red gem: Aggressive",
-        "Blue gem: Defensive"
-      ],
-      "interactions": [
-        "Click sets the stance of the selection"
-      ],
-      "keys": [
-        "V: Aggressive",
-        "D: Defensive"
-      ],
-      "wbc2": {
-        "screen": "hud-hero",
-        "region": "gems"
-      },
-      "aoe2": null,
-      "compare": {
-        "current": "Tactics row in the dock (G, F).",
-        "wbc2": "Two gems beside the commands.",
-        "aoe2": "None.",
-        "why": "WBC2's gems; letters V and D because G and F are now Guard and Formation."
-      }
-    },
-    {
-      "id": "command-grid",
-      "name": "Command grid",
-      "short": "Commands",
-      "boxes": {
-        "1920x1080": [
-          728,
-          804,
-          258,
-          258
-        ],
-        "1280x720": [
-          485,
-          536,
-          172,
-          172
-        ]
-      },
-      "contents": [
-        "3x3 round buttons, each with its letter"
-      ],
-      "interactions": [
-        "Click runs the command; Shift queues; right click on the map cancels a target"
-      ],
-      "keys": [
-        "See the key table"
-      ],
-      "wbc2": {
-        "screen": "hud-hero",
-        "region": "commands"
-      },
-      "aoe2": {
-        "screen": "hud",
-        "region": "commands"
-      },
-      "compare": {
-        "current": "Five columns with F1-F9 and Tab pages.",
-        "wbc2": "3x3 command buttons.",
-        "aoe2": "5x3 grid.",
-        "why": "WBC2's 3x3 with letter hotkeys; builds moved to the card dialog."
+        "why": "Between the hero and the selection, only when there is something to say."
       }
     },
     {
@@ -626,16 +478,16 @@
       "short": "Open",
       "boxes": {
         "1920x1080": [
-          1000,
-          780,
-          620,
-          300
+          450,
+          700,
+          890,
+          160
         ],
         "1280x720": [
-          667,
-          520,
-          413,
-          200
+          300,
+          467,
+          593,
+          106
         ]
       },
       "contents": [
@@ -655,21 +507,145 @@
       }
     },
     {
+      "id": "selection-panel",
+      "name": "Selection panel",
+      "short": "Selection",
+      "boxes": {
+        "1920x1080": [
+          974,
+          868,
+          370,
+          200
+        ],
+        "1280x720": [
+          649,
+          579,
+          247,
+          133
+        ]
+      },
+      "contents": [
+        "See the states below"
+      ],
+      "interactions": [
+        "Click a type keeps it, Shift+click drops it",
+        "Click someone in a tower lets him out",
+        "Click or right click a place of the queue takes it out"
+      ],
+      "keys": [
+        "Ctrl+D: destroy",
+        "Delete: remove the last of the queue, with Ctrl all of it"
+      ],
+      "states": [
+        {
+          "id": "single",
+          "name": "Single unit",
+          "contents": [
+            "Picture and hits",
+            "Level and attitude",
+            "Combat, Speed, Damage, Range, Mana, and what it does"
+          ]
+        },
+        {
+          "id": "group",
+          "name": "Group",
+          "contents": [
+            "One picture for each type, with how many and their hits",
+            "Up to 12 types"
+          ]
+        },
+        {
+          "id": "building",
+          "name": "Building",
+          "contents": [
+            "Picture, level, hits, attitude",
+            "What it does and its queue; hidden while its page is open",
+            "Who is inside a tower"
+          ]
+        },
+        {
+          "id": "mine",
+          "name": "Mine",
+          "contents": [
+            "Owner, level, hits",
+            "What is left, workers, income"
+          ]
+        }
+      ],
+      "wbc2": {
+        "screen": "hud-hero",
+        "region": "info"
+      },
+      "aoe2": {
+        "screen": "hud",
+        "region": "selection"
+      },
+      "compare": {
+        "current": "Heading and one detail line in the dock.",
+        "wbc2": "Selection panel beside the portrait.",
+        "aoe2": "Selection panel centre bottom.",
+        "why": "Beside the orders. Hidden when nothing or only the hero is selected; it grows upwards."
+      }
+    },
+    {
+      "id": "command-grid",
+      "name": "Orders",
+      "short": "Orders",
+      "boxes": {
+        "1920x1080": [
+          1350,
+          868,
+          286,
+          200
+        ],
+        "1280x720": [
+          900,
+          579,
+          191,
+          133
+        ]
+      },
+      "contents": [
+        "4x3 square buttons, each with its key",
+        "Lit: its page is open, it is being aimed, or it is the present attitude"
+      ],
+      "interactions": [
+        "Click runs the command; Shift queues; right click on the map cancels a target"
+      ],
+      "keys": [
+        "See the key table"
+      ],
+      "wbc2": {
+        "screen": "hud-hero",
+        "region": "commands"
+      },
+      "aoe2": {
+        "screen": "hud",
+        "region": "commands"
+      },
+      "compare": {
+        "current": "Five columns with F1-F9 and Tab pages.",
+        "wbc2": "3x3 command buttons.",
+        "aoe2": "5x3 grid.",
+        "why": "Beside the map, so that orders, pages and map are in one corner. The attitudes and Destroy are buttons here."
+      }
+    },
+    {
       "id": "minimap",
       "name": "Minimap",
       "short": "Minimap",
       "boxes": {
         "1920x1080": [
-          1620,
-          780,
-          300,
-          300
+          1642,
+          802,
+          266,
+          266
         ],
         "1280x720": [
-          1080,
-          520,
-          200,
-          200
+          1095,
+          535,
+          177,
+          177
         ]
       },
       "contents": [
@@ -698,123 +674,123 @@
   "keyTable": [
     {
       "key": "A",
-      "action": "Attack: click an enemy unit, building or mine; ground advances aggressively",
-      "where": "Command grid"
+      "action": "Attack: click an enemy unit, building or mine; ground advances and fights on the way",
+      "where": "Orders"
     },
     {
       "key": "G",
-      "action": "Guard: go there and hold on Defensive",
-      "where": "Command grid"
+      "action": "Guard an own unit or building",
+      "where": "Orders"
     },
     {
       "key": "P",
       "action": "Patrol between here and the clicked point",
-      "where": "Command grid"
+      "where": "Orders"
     },
     {
-      "key": "F",
-      "action": "Formation: Line or Column",
-      "where": "Command grid"
+      "key": "Z",
+      "action": "Hold: stand here",
+      "where": "Orders"
+    },
+    {
+      "key": "X",
+      "action": "Stop; for a building its rally point; for a site send the builder out",
+      "where": "Orders"
     },
     {
       "key": "B",
-      "action": "Buildings dialog",
-      "where": "Command grid"
+      "action": "Page of buildings",
+      "where": "Orders"
     },
     {
       "key": "W",
-      "action": "Walls, towers and gates dialog",
-      "where": "Command grid"
-    },
-    {
-      "key": "K",
-      "action": "Produce dialog: units and research",
-      "where": "Command grid"
+      "action": "Page of walls, towers and mortar",
+      "where": "Orders"
     },
     {
       "key": "E",
-      "action": "Repair: click a damaged building",
-      "where": "Command grid"
+      "action": "Repair; for a building Ctrl+E is faster and dearer",
+      "where": "Orders"
     },
     {
       "key": "Ctrl+C",
-      "action": "Convert mines around the Hero",
-      "where": "Command grid"
+      "action": "Convert mines and buildings around",
+      "where": "Orders"
     },
     {
       "key": "S",
-      "action": "Spells dialog",
-      "where": "Command grid"
-    },
-    {
-      "key": "T",
-      "action": "Attack mine",
-      "where": "Command grid"
-    },
-    {
-      "key": "U",
-      "action": "Upgrade the building",
-      "where": "Command grid"
-    },
-    {
-      "key": "L",
-      "action": "Lock or open a gate",
-      "where": "Command grid"
-    },
-    {
-      "key": "O",
-      "action": "Unload a tower",
-      "where": "Command grid"
-    },
-    {
-      "key": "N",
-      "action": "Next market pair",
-      "where": "Command grid"
-    },
-    {
-      "key": "M",
-      "action": "Sell 100 (Shift: 500) at the market",
-      "where": "Command grid"
-    },
-    {
-      "key": "R",
-      "action": "Turn a gate while placing it",
-      "where": "Command grid"
+      "action": "Page of magic",
+      "where": "Orders"
     },
     {
       "key": "V",
-      "action": "Aggressive stance",
-      "where": "Red gem"
+      "action": "Aggressive",
+      "where": "Orders"
     },
     {
       "key": "D",
-      "action": "Defensive stance",
-      "where": "Blue gem"
+      "action": "Defensive",
+      "where": "Orders"
     },
     {
-      "key": "Ctrl+D",
-      "action": "Destroy the selection (not the Hero)",
-      "where": "Selection panel"
+      "key": "J",
+      "action": "All attitudes",
+      "where": "Orders"
     },
     {
-      "key": "H",
-      "action": "Select the Hero; again centres",
-      "where": "Hero portrait"
+      "key": "K",
+      "action": "Page of the building: next level, units and research",
+      "where": "Orders"
+    },
+    {
+      "key": "T",
+      "action": "Page of trade; there T trades",
+      "where": "Orders"
+    },
+    {
+      "key": "U",
+      "action": "Next level of the building",
+      "where": "Orders"
     },
     {
       "key": "O",
-      "action": "Continuous Production",
-      "where": "Selection panel"
+      "action": "Let all out of a tower",
+      "where": "Orders"
     },
     {
-      "key": "Backspace",
-      "action": "Remove the last queued item with a refund",
+      "key": "Ctrl+D",
+      "action": "Destroy the building or mine; not while a page is open",
+      "where": "Orders"
+    },
+    {
+      "key": "R",
+      "action": "Turn a building before it is placed",
+      "where": "Battlefield"
+    },
+    {
+      "key": "H",
+      "action": "Select the hero; again centres",
+      "where": "Hero plate"
+    },
+    {
+      "key": "I",
+      "action": "Hero sheet, unless a card has the letter",
+      "where": "Hero plate"
+    },
+    {
+      "key": "Delete",
+      "action": "Take the last out of the queue; with Ctrl all of it",
       "where": "Selection panel"
     },
     {
       "key": "Tab",
       "action": "Next production building",
-      "where": "Top bar"
+      "where": "Top left"
+    },
+    {
+      "key": ".",
+      "action": "Next idle builder",
+      "where": "Top left"
     },
     {
       "key": "Space",
@@ -822,23 +798,18 @@
       "where": "Message bar"
     },
     {
-      "key": ".",
-      "action": "Next idle Peasant",
-      "where": "Top bar"
-    },
-    {
       "key": "Letter",
-      "action": "Pick a card in the open dialog",
-      "where": "Card dialog"
+      "action": "Pick a card of the open page; without such a card, the order with that letter",
+      "where": "Pop-up pages"
     },
     {
       "key": "Ctrl+letter",
       "action": "Repeat that unit type",
-      "where": "Card dialog"
+      "where": "Pop-up pages"
     },
     {
       "key": "Esc",
-      "action": "Close the dialog, else cancel the target, else open the menu",
+      "action": "Close the hero sheet, else the page, else cancel the target, else open the menu",
       "where": "Anywhere"
     },
     {
@@ -848,8 +819,13 @@
     },
     {
       "key": "1-9",
-      "action": "Select a control group; Ctrl saves, Shift adds, twice centres",
-      "where": "Control groups"
+      "action": "Select a saved army; Ctrl saves, Shift adds, twice centres",
+      "where": "Saved armies"
+    },
+    {
+      "key": "F10",
+      "action": "Panel to try camera, sizes, day and weather",
+      "where": "Anywhere"
     },
     {
       "key": "Arrows",
@@ -859,20 +835,12 @@
   ],
   "questions": [
     {
-      "question": "Guard is 'go there and hold on Defensive'; should it follow and protect a chosen unit instead?",
-      "recommendation": "Keep it simple until escorts matter; add unit guard with the hero AI."
+      "question": "The design shows magic, mana, items and quick spells of the hero; the game has none of them yet.",
+      "recommendation": "Leave their places out until each comes to the game with its rules."
     },
     {
-      "question": "The command grid has 9 buttons; a Hero, Peasant and Mage together drop the Mine button.",
-      "recommendation": "Keep: T and A on a mine still work."
-    },
-    {
-      "question": "Unit and building pictures are initials on a plate.",
-      "recommendation": "Replace with rendered portraits when the models exist."
-    },
-    {
-      "question": "Long card names (Archery Range) are cut at the card edge.",
-      "recommendation": "Shorten names on cards or widen cards when real pictures arrive."
+      "question": "The design shows Formation and Attack mine as buttons.",
+      "recommendation": "Leave them out: the game has no formations, and Attack on a mine already works."
     }
   ]
 }

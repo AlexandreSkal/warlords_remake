@@ -52,6 +52,7 @@ export function validateLayout(layout) {
     for (const key of ['contents', 'interactions']) {
       if (!texts(region[key]) || !region[key].length) fail(at(key), 'Expected a non-empty list of text');
     }
+    if (region.over !== undefined && typeof region.over !== 'boolean') fail(at('over'), 'Expected true or false');
     if (!texts(region.keys)) fail(at('keys'), 'Expected a list of keys');
     checkReference(region.wbc2, at('wbc2'), fail);
     checkReference(region.aoe2, at('aoe2'), fail);
@@ -79,6 +80,7 @@ export function validateLayout(layout) {
       if (box[0] + box[2] > screen.width || box[1] + box[3] > screen.height) {
         return fail(field, `${region.id} leaves the ${screen.id} screen`);
       }
+      if (region.over === true) return; // it opens over the others
       for (const other of placed) {
         if (overlap(other.box, box)) fail(field, `${other.id} and ${region.id} overlap at ${screen.id}`);
       }

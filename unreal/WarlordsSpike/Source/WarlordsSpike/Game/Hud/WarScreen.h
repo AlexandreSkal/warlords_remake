@@ -28,6 +28,16 @@ struct FWarPlacing
 	FString Why;
 };
 
+/** A page of the pop-up that can be open now, on its tab. */
+struct FWarTab
+{
+	/** The button that opens it. */
+	FName Button;
+	FString Name;
+	FString Key;
+	bool bOpen = false;
+};
+
 struct FWarSpeed
 {
 	FString Name;
@@ -53,10 +63,21 @@ public:
 	const TArray<FWarButton>& Buttons() const { return NowButtons; }
 	const TArray<FWarButton>& Cards() const { return NowCards; }
 	EWarDialog Dialog() const { return NowDialog; }
-	FString DialogTitle() const;
+	/** The pages of the selection, while one of them is open. */
+	TArray<FWarTab> Tabs() const;
+	/** Whether the button of an order is on: its page is open, it is being aimed, or it is the present choice. */
+	bool IsLit(const FWarButton& Button) const;
 	const FWarPlacing& Placing() const { return InHand; }
 	const FWarMessages& Messages() const { return News; }
 	const FWarGroups& Groups() const { return Saved; }
+	/** The saved group of a slot from 1. */
+	const FWarGroupTile& Group(int32 Slot) const { return NowGroups[Slot]; }
+	/** The lowest slot without a group; 0 when all have one. */
+	int32 FreeSlot() const;
+	/** The hero as he is, or as he fell. */
+	const FWarHeroPanel& HeroPanel() const { return NowHero; }
+	/** Seconds since the news shown came or was called back. */
+	double NewsAge() const;
 	/** The hint for what is chosen, or why not: here, or for a few seconds what was refused. */
 	FString Status() const;
 	/** Whether it says why not. */
@@ -76,14 +97,13 @@ public:
 	// What the player does
 	/** A key of the game went down; false when it means nothing now. */
 	bool PressKey(const FKey& Key, bool bCtrl = false, bool bShift = false);
-	/** A round button; bQueue lets an order wait its turn. */
+	/** A button of the orders; bQueue lets an order wait its turn. */
 	void Press(FName Button, bool bQueue = false);
 	/** A card of the open dialog; bRepeat makes a unit over and over, or ends that. */
 	void Pick(FName Card, bool bRepeat = false, bool bQueue = false);
 	void CloseDialog();
 	/** The attitude of the selection. */
 	void SetStance(EWarStance Stance);
-	void ShowStances();
 	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
 	/** A click in the world while something is chosen; true ends the choice. */
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
@@ -99,6 +119,9 @@ public:
 	/** Twice in a row goes there. */
 	void RecallGroup(int32 Slot);
 	void SelectHero();
+	/** All about the hero, at any time of the match. */
+	bool IsSheetOpen() const { return bSheet && !ShowsEnd(); }
+	void OpenSheet(bool bOpen);
 	void SelectIdleBuilder();
 	void SelectProducer();
 	/** The newest message and where it happened, then older ones. */
@@ -159,6 +182,8 @@ public:
 	/** Works out again what is shown; also done ten times a second. */
 	void Refresh();
 	void Warn(const FString& Why);
+	/** Where on the desktop a card, a button or a part of the screen is seen, by its id; false when it is not. */
+	bool Seen(FName Id, FVector2D& At) const;
 
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -170,6 +195,7 @@ private:
 	AWarCameraPawn* Eye() const;
 	const UWarBuildings& Works() const;
 	void Hear(int32 To, const FString& Text);
+	void Post(const FWarMessages::FEntry& Entry);
 	void GoTo(const FVector& Place);
 	FVector Ground(const FVector& At) const;
 	void Open(EWarDialog Which);
@@ -218,6 +244,10 @@ private:
 	FWarMessages News;
 	FWarWatch Watch;
 	FWarGroups Saved;
+	FWarGroupTile NowGroups[FWarGroups::Slots + 1];
+	FWarHeroPanel NowHero;
+	bool bSheet = false;
+	double NewsAt = 0.0;
 	int32 LastSlot = 0;
 	double LastRecall = -100.0;
 	int32 Idle = 0;

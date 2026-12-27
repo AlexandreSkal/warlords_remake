@@ -26,10 +26,10 @@ release 1700 740
 key LeftControl+One
 shot {OUT}/03-group.png
 10
-click 260 880
+tap tile-5-1
 10
 expect selected 3
-click 40 720
+tap group-1
 10
 expect 6 units
 expect ^C
@@ -39,7 +39,7 @@ expect selected 1 'Dwarven Smith'
 key B
 15
 expect dialog 1
-click 117 425
+tap citadel
 10
 expect placing citadel
 click 1400 700 right
@@ -78,14 +78,14 @@ key Tab
 key Tab
 20
 expect selected 1 'Armory'
-click 771 847
+tap produce
 15
 expect dialog 3
-move 295 510
+hover dwarf-infantry
 5
 shot {OUT}/07-produce.png
 10
-click 295 510
+tap dwarf-infantry
 15
 key LeftControl+I
 10
@@ -158,16 +158,16 @@ expect selected 1 'Trading Post'
 shot {OUT}/11b-post.png
 10
 stock 500 400 800 300
-click 857 847
+tap trade
 10
 expect dialog 6
-click 655 436
-click 345 502
-click 370 568
+tap from-crystal
+tap for-metal
+tap amount-200
 5
 shot {OUT}/11c-trade.png
 5
-click 780 644
+tap do-trade
 10
 expect metal 500 crystal 600 stone 300
 key E
@@ -214,7 +214,7 @@ key Period
 expect selected 1 'Dwarven Smith'
 key B
 15
-click 117 425
+tap citadel
 10
 expect placing citadel
 spot
@@ -564,7 +564,6 @@ photo {OUT}/sides.png
 if os.environ.get("HUD_RAISE"):  # by play_match.sh --raise: the Citadel of a player from level to level, by its key and by its button, one of them cancelled each time (T436); RAISE_TYPE=eyrie RAISE_NAME=Eyrie for another building (T467)
     WIDE = os.environ.get("BUILD_WIDE", "46")
     QUICK = os.environ.get("RAISE_QUICK")  # only the pictures: the work is moved on in the match
-    BUTTON, SLOT = os.environ.get("RAISE_BUTTON", "862 855"), os.environ.get("RAISE_SLOT", "380 970")  # where the button and the first place of the queue are
     TYPE, NAME = os.environ.get("RAISE_TYPE", "citadel"), os.environ.get("RAISE_NAME", "Citadel")
     OTHER = TYPE != "citadel"
     MESH = lambda n: f"SM_{NAME}{n if n > 1 else ''}{'' if OTHER else 'Wbc2'}"  # noqa: E731
@@ -593,7 +592,7 @@ wide {WIDE}
     FROM = int(os.environ.get("RAISE_FROM", 2))  # the levels below it are there at once
     STEPS += "\n" + "work 1 1 upgrade\n20\n" * (FROM - 2)
     for n in range(FROM, TOP + 1):
-        ask, off = ("key U", "key Delete") if n % 2 == 0 else (f"click {BUTTON}", f"click {SLOT}")
+        ask, off = ("key U", "key Delete") if n % 2 == 0 else ("tap upgrade", "tap queue-1")
         on = lambda p: f"work 1 {p}\n" if QUICK else ""  # noqa: E731
         STEPS += f"""
 stock 9000 9000 9000 9000

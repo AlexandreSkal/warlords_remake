@@ -316,6 +316,25 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	TestTrue(TEXT("Ctrl+C converts from the Citadel"), Test.Last(TEXT("convert"), NAME_None) && Test.Asked.Last().Subject == Citadel);
 	Screen.PressKey(EKeys::D, true);
 	TestTrue(TEXT("Ctrl+D razes"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+	Test.Asked.Reset();
+	Screen.Press(TEXT("destroy"));
+	TestTrue(TEXT("so does its button"), Test.Last(TEXT("raze"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+
+	// The page of a building begins with its next level, and leaves the orders at hand.
+	for (const bool bKeys : {true, false})
+	{
+		Test.Asked.Reset();
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Pick(TEXT("upgrade"));
+		TestTrue(TEXT("its first card is the next level"), Screen.Cards().Num() > 1 && Screen.Cards()[0].Id == TEXT("upgrade") && Test.Last(TEXT("upgrade"), NAME_None));
+		bKeys ? (void)Screen.PressKey(EKeys::E) : Screen.Press(TEXT("repair-building"));
+		TestTrue(TEXT("a letter without a card is that of an order"), Test.Last(TEXT("repair"), NAME_None));
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::D, true);
+		TestTrue(TEXT("but nothing is torn down by a wrong letter"), Test.Asked.IsEmpty());
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		TestTrue(TEXT("the same again closes it"), Screen.Dialog() == EWarDialog::None);
+	}
 	return true;
 }
 
@@ -530,11 +549,11 @@ bool FWarScreenOrdersTest::RunTest(const FString&)
 	TestTrue(TEXT("Z holds"), Doing(EWarOrder::Hold));
 	for (const bool bKeys : {true, false})
 	{
-		bKeys ? (void)Screen.PressKey(EKeys::V) : Screen.SetStance(EWarStance::Aggressive);
+		bKeys ? (void)Screen.PressKey(EKeys::V) : Screen.Press(TEXT("aggressive"));
 		TestTrue(TEXT("V is aggressive"), Hero->Stance == EWarStance::Aggressive);
-		bKeys ? (void)Screen.PressKey(EKeys::D) : Screen.SetStance(EWarStance::Defensive);
+		bKeys ? (void)Screen.PressKey(EKeys::D) : Screen.Press(TEXT("defensive"));
 		TestTrue(TEXT("D is defensive"), Hero->Stance == EWarStance::Defensive);
-		bKeys ? (void)Screen.PressKey(EKeys::J) : Screen.ShowStances();
+		bKeys ? (void)Screen.PressKey(EKeys::J) : Screen.Press(TEXT("attitudes"));
 		TestTrue(TEXT("J shows them all"), Screen.Dialog() == EWarDialog::Stances && Screen.Cards().Num() == 8);
 		const FKey Letter = Screen.Cards().FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("Rampant"); })->Key;
 		bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(TEXT("Rampant"));
@@ -590,6 +609,12 @@ bool FWarScreenSelectTest::RunTest(const FString&)
 	TestTrue(TEXT("the view stays"), FVector::Dist2D(Test.Eye->GetActorLocation(), FVector::ZeroVector) < 1.f);
 	Screen.PressKey(EKeys::One);
 	TestTrue(TEXT("twice: it goes there"), FVector::Dist2D(Test.Eye->GetActorLocation(), FVector(4000.f, 200.f, 0.f)) < 5.f);
+
+	// By a click on the free number too, which then goes on to the next.
+	TestTrue(TEXT("the group is seen, and is what is selected"), Screen.Group(1).Count == 2 && Screen.Group(1).bChosen && Screen.FreeSlot() == 2);
+	Test.Player->Select({Smith});
+	Screen.SaveGroup(Screen.FreeSlot(), false);
+	TestTrue(TEXT("saved in the second"), Screen.Group(2).Count == 1 && Screen.Group(2).Type == TEXT("dwarven-smith") && Screen.FreeSlot() == 3 && !Screen.Group(1).bChosen);
 
 	Test.Player->Select({A, B, Smith});
 	Screen.NarrowTo(TEXT("dwarf-infantry"), false);
@@ -714,6 +739,86 @@ bool FWarScreenHeroTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenSheetTest, "Hud.Screen.HeroSheet")
+bool FWarScreenSheetTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Turn = [&] { bKeys ? (void)Screen.PressKey(EKeys::I) : Screen.OpenSheet(!Screen.IsSheetOpen()); };
+		Turn();
+		TestFalse(TEXT("without a hero there is no sheet"), Screen.IsSheetOpen());
+		UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 500.f, 0.f);
+		Turn();
+		TestTrue(TEXT("it opens, whatever is selected, and the match goes on"), Screen.IsSheetOpen() && !Test.World->IsPaused());
+		Test.Player->Select({Hero});
+		TestTrue(TEXT("orders work beside it"), Screen.PressKey(EKeys::Z) && Hero->Doing(EWarOrder::Hold) && Screen.IsSheetOpen());
+		Turn();
+		TestFalse(TEXT("the same again closes it"), Screen.IsSheetOpen());
+		Turn();
+		Screen.PressKey(EKeys::Escape);
+		TestTrue(TEXT("so does Esc, before the menu"), !Screen.IsSheetOpen() && !Screen.IsMenuOpen());
+		Test.Player->Select({Smith});
+		Turn();
+		Screen.Press(TEXT("build"));
+		TestTrue(TEXT("a page takes its place"), !Screen.IsSheetOpen() && Screen.Dialog() == EWarDialog::Buildings);
+		Turn();
+		TestTrue(TEXT("and it that of the page"), Screen.IsSheetOpen() && Screen.Dialog() == EWarDialog::None);
+		Hero->Hurt(100000.f, nullptr);
+		Screen.Refresh();
+		TestTrue(TEXT("he can be read after his fall"), Screen.IsSheetOpen() && Screen.HeroPanel().bFallen && Screen.HeroPanel().Hits == 0.f && Screen.HeroPanel().Name == TEXT("Dwarf Hero"));
+	}
+	FScreenWorld Test;
+	Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+	Test.Building(TEXT("foundry"), 1, 9000.f, 0.f); // the Infantry needs it
+	Test.Player->Select({Test.Building(TEXT("armory"), 1, 6000.f, 0.f)});
+	Test.Screen->PressKey(EKeys::K);
+	Test.Screen->PressKey(EKeys::I);
+	TestTrue(TEXT("in the Armory I is the Infantry"), Test.Last(TEXT("train"), TEXT("dwarf-infantry")) && !Test.Screen->IsSheetOpen());
+	return true;
+}
+
+WAR_TEST(FWarScreenTabsTest, "Hud.Screen.Tabs")
+bool FWarScreenTabsTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Go = [&](const FKey& Key, FName Button) { bKeys ? (void)Screen.PressKey(Key) : Screen.Press(Button); };
+		const auto Says = [&] { return FString::JoinBy(Screen.Tabs(), TEXT(" | "), [](const FWarTab& Each) { return (Each.bOpen ? TEXT("*") : TEXT("")) + Each.Name + TEXT(" ") + Each.Key; }); };
+		const auto Lit = [&] { return FString::JoinBy(Screen.Buttons().FilterByPredicate([&](const FWarButton& Each) { return Screen.IsLit(Each); }), TEXT(" "), [](const FWarButton& Each) { return Each.Id.ToString(); }); };
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f);
+		UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 500.f, 0.f);
+		Test.Player->Select({Smith, Lord});
+		TestTrue(TEXT("no page, no tabs"), Screen.Tabs().IsEmpty());
+		Go(EKeys::B, TEXT("build"));
+		TestEqual(TEXT("the pages of a builder and a caster"), Says(), FString(TEXT("*Build B | Walls W | Magic S")));
+		TestEqual(TEXT("its button is lit"), Lit(), FString(TEXT("build")));
+		Go(EKeys::J, TEXT("attitudes"));
+		TestEqual(TEXT("J is that of no card, so it opens the attitudes, alone"), Says(), FString(TEXT("*Attitude J")));
+		Screen.CloseDialog();
+		Go(EKeys::A, TEXT("attack"));
+		TestEqual(TEXT("what is being aimed is lit"), Lit(), FString(TEXT("attack")));
+		Test.Player->EndMode();
+		Test.Player->Select({Smith});
+		Go(EKeys::V, TEXT("aggressive"));
+		TestEqual(TEXT("so is the present attitude"), Lit(), FString(TEXT("aggressive")));
+		UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
+		Citadel->Level = 3;
+		Test.Player->Select({Citadel});
+		Go(EKeys::K, TEXT("produce"));
+		TestEqual(TEXT("a building has its own page"), Says(), FString(TEXT("*Citadel, level 3 K")));
+		Test.Player->Select({Test.Building(TEXT("trading-post"), 1, 6000.f, 0.f)});
+		Go(EKeys::T, TEXT("trade"));
+		TestTrue(TEXT("and trade is another"), Says().Contains(TEXT("| *Trade T")));
+	}
+	return true;
+}
+
 WAR_TEST(FWarScreenLevelTest, "Hud.Screen.Level")
 bool FWarScreenLevelTest::RunTest(const FString&)
 {
@@ -803,6 +908,21 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 	}
 	TestNull(TEXT("a research has none"), Art->Face(TEXT("mithril")));
 	TestNull(TEXT("nor has nothing"), Art->Face(NAME_None));
+	for (const TCHAR* Name : {TEXT("hero"), TEXT("body"), TEXT("card_back"), TEXT("fade"), TEXT("toast"), TEXT("level"), TEXT("tab_on"), TEXT("frame-box"), TEXT("tabs-box"), TEXT("panel-box"), TEXT("counter-box"),
+		TEXT("command-box"), TEXT("command_on-box"), TEXT("command_none-box"), TEXT("card-box"), TEXT("card_hover-box"), TEXT("icon_sheet"), TEXT("icon_day"), TEXT("icon_night"), TEXT("icon_army")})
+	{
+		TestNotNull(FString::Printf(TEXT("the screen has its %s"), Name), Art->Picture(Name)->GetResourceObject());
+	}
+	FWarHudWorld Test;
+	TArray<UWarBody*> Everyone = {Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f), Test.Unit(TEXT("dwarven-smith"), 1, 300.f, 0.f), Test.Unit(TEXT("runelord"), 1, 600.f, 0.f)};
+	TArray<FWarButton> Orders = WarHud::Grid(*Test.Match, 1, Everyone);
+	Orders.Append(WarHud::Grid(*Test.Match, 1, {Everyone[1]}));
+	UWarBody* House = Test.Building(TEXT("trading-post"), 1, 3000.f, 0.f);
+	Orders.Append(WarHud::Grid(*Test.Match, 1, {House}));
+	for (const FWarButton& Each : Orders)
+	{
+		TestNotNull(FString::Printf(TEXT("%s has its sign"), *Each.Name), Art->Picture(FName(TEXT("icon_") + Each.Icon.ToString()))->GetResourceObject());
+	}
 	TestTrue(TEXT("a picture of the screen is no face"), Art->Face(TEXT("panel")) == nullptr && Art->Picture(TEXT("panel")) != nullptr);
 	return true;
 }
@@ -862,14 +982,18 @@ WAR_TEST(FWarScreenLayoutTest, "Hud.Screen.Layout")
 bool FWarScreenLayoutTest::RunTest(const FString&)
 {
 	const TMap<FName, FBox2D> Regions = FWarScreenArt::ReadLayout(FWarCatalog::ContentFolder() / TEXT("ui/layout.json"));
-	for (const TCHAR* Name : {TEXT("army-size"), TEXT("idle-peasant"), TEXT("next-production"), TEXT("message-bar"), TEXT("day-night"), TEXT("resource-bar"),
-		TEXT("card-dialog"), TEXT("control-groups"), TEXT("status-line"), TEXT("hero-portrait"), TEXT("selection-panel"), TEXT("command-grid"), TEXT("minimap")})
+	const TCHAR* const Names[] = {TEXT("army-size"), TEXT("idle-peasant"), TEXT("next-production"), TEXT("message-bar"), TEXT("day-night"), TEXT("resource-bar"), TEXT("card-dialog"),
+		TEXT("control-groups"), TEXT("status-line"), TEXT("hero-portrait"), TEXT("hero-sheet"), TEXT("selection-panel"), TEXT("command-grid"), TEXT("minimap")};
+	for (const TCHAR* Name : Names)
 	{
 		TestTrue(FString::Printf(TEXT("%s has a place"), Name), Regions.Contains(Name));
 	}
-	TestEqual(TEXT("on a wide screen the orders stay with the selection"), FWarScreenArt::Anchor(Regions.FindRef(TEXT("command-grid"))), 0.0);
-	TestTrue(TEXT("the news in the middle, the stocks at the right"), FWarScreenArt::Anchor(Regions.FindRef(TEXT("message-bar"))) == 0.5 && FWarScreenArt::Anchor(Regions.FindRef(TEXT("resource-bar"))) == 1.0);
-	TestTrue(TEXT("the map at the bottom right"), Regions.FindRef(TEXT("minimap")).Max.Equals(FVector2D(1920.0, 1080.0)));
+	const auto Side = [&](const TCHAR* Name) { return FWarScreenArt::Anchor(Regions.FindRef(Name)); };
+	TestTrue(TEXT("on a wide screen the hero stays at the left"), Side(TEXT("hero-portrait")) == 0.0 && Side(TEXT("control-groups")) == 0.0);
+	TestTrue(TEXT("the news and his sheet in the middle"), Side(TEXT("message-bar")) == 0.5 && Side(TEXT("hero-sheet")) == 0.5);
+	TestTrue(TEXT("the selection, the orders, the pages, the map and the stocks at the right"), Side(TEXT("selection-panel")) == 1.0 && Side(TEXT("command-grid")) == 1.0
+		&& Side(TEXT("card-dialog")) == 1.0 && Side(TEXT("minimap")) == 1.0 && Side(TEXT("resource-bar")) == 1.0);
+	TestTrue(TEXT("a page ends over the map"), Regions.FindRef(TEXT("card-dialog")).Max.Y < Regions.FindRef(TEXT("minimap")).Min.Y);
 	return true;
 }
 

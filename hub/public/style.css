@@ -222,6 +222,7 @@ main figure { margin: 0; }
 .layout-screen { fill: #10161c; stroke: #637781; stroke-width: 3; }
 .layout-field { fill: #aab7c1; }
 .layout-region { fill: #20313e; stroke: #ebc783; stroke-width: 2; }
+.layout-region.layout-over { fill: #18242d; stroke-dasharray: 10 8; }
 .layout-label { fill: #ebc783; }
 .layout-wireframe a:focus-visible .layout-region, .layout-wireframe a:hover .layout-region { fill: #2f4a5e; stroke: #fff; stroke-width: 6; }
 .layout-region-card:focus { outline: 2px solid var(--accent); }

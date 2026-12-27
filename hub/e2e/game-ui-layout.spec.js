@@ -4,26 +4,26 @@ import { expect, test } from './hub-fixture.js';
 
 const contentUi = hub => join(hub.feedback, '../ui');
 
-test('the Classic UI layout draws both resolutions, the key table and the in-game captures', async ({ page, request, hub }) => {
+test('the layout of the match screen draws both resolutions, the key table and the in-game captures', async ({ page, request, hub }) => {
   await cp(new URL('../../content/ui/', import.meta.url), contentUi(hub), { recursive: true });
   await page.goto('/game/ui');
-  await page.getByRole('link', { name: 'Classic UI layout' }).click();
+  await page.getByRole('link', { name: 'Layout of the match screen' }).click();
   await expect(page).toHaveURL(/\/game\/ui\/layout$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Classic UI layout');
-  await expect(page.getByRole('status')).toContainText('Approved by the owner (T120)');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Layout of the match screen');
+  await expect(page.getByRole('status')).toContainText('Approved by the owner (T543)');
 
   for (const [id, width, height] of [['1920x1080', 1920, 1080], ['1280x720', 1280, 720]]) {
     const wireframe = page.getByRole('group', { name: 'HUD at ' + id });
     await expect(wireframe).toHaveAttribute('viewBox', `0 0 ${width} ${height}`);
-    await expect(wireframe.getByRole('link')).toHaveCount(16);
+    await expect(wireframe.getByRole('link')).toHaveCount(15);
   }
   const big = page.getByRole('figure', { name: /1920x1080/ });
-  await big.getByRole('link', { name: 'Command grid' }).click();
+  await big.getByRole('link', { name: 'Orders' }).click();
   await expect(page).toHaveURL(/#region-command-grid$/);
   const grid = page.locator('#region-command-grid');
   await expect(grid).toBeFocused();
-  await expect(grid.getByRole('row', { name: /1920x1080/ })).toContainText('728, 804');
-  await expect(grid.getByRole('row', { name: /1280x720/ })).toContainText('172 × 172');
+  await expect(grid.getByRole('row', { name: /1920x1080/ })).toContainText('1350, 868');
+  await expect(grid.getByRole('row', { name: /1280x720/ })).toContainText('191 × 133');
   await expect(grid.getByRole('link', { name: /WBC2: Command buttons/ })).toHaveAttribute('href', '/reference/ui#screen-hud-hero');
 
   const selection = page.locator('#region-selection-panel');
@@ -36,19 +36,19 @@ test('the Classic UI layout draws both resolutions, the key table and the in-gam
   await expect(keys.getByRole('row')).toHaveCount(33);
   await expect(keys.getByRole('row', { name: /^Ctrl\+D/ })).toContainText('Destroy');
   await expect(keys.getByRole('row', { name: /^Tab/ })).toContainText('Next production building');
-  await expect(keys).not.toContainText('F1');
+  await expect(keys).not.toContainText('F1-F9');
 
-  const compare = page.getByRole('table', { name: 'Before T120, Classic UI, WBC2 and AoE2' });
-  await expect(compare.getByRole('row')).toHaveCount(17);
+  const compare = page.getByRole('table', { name: 'Before T543, Now, WBC2 and AoE2' });
+  await expect(compare.getByRole('row')).toHaveCount(16);
 
   const questions = page.getByRole('region', { name: 'Open questions' }).getByRole('listitem');
-  await expect(questions).toHaveCount(4);
+  await expect(questions).toHaveCount(2);
 });
 
 test('the layout page says so when the proposal file is missing', async ({ page, hub }) => {
   await rm(join(contentUi(hub), 'layout.json'), { force: true });
   await page.goto('/game/ui/layout');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Classic UI layout');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Layout of the match screen');
   await expect(page.locator('main')).toContainText('No layout yet');
 });
 

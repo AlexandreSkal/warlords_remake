@@ -203,7 +203,7 @@ void AWarScreen::LookAtMatch()
 {
 	for (const FWarMessages::FEntry& Each : Watch.Look(*Match(), Side()))
 	{
-		News.Post(Each);
+		Post(Each);
 	}
 	Ended = WarHud::End(*Match(), Side());
 	if (Ended != WarHud::EEnd::None)
@@ -272,6 +272,20 @@ void AWarScreen::Refresh()
 			}
 		}
 	}
+	if (OwnHero.IsValid())
+	{
+		NowHero = WarHud::Hero(Now, *OwnHero);
+	}
+	else if (!NowHero.Name.IsEmpty())
+	{
+		NowHero.bFallen = true;
+		NowHero.Hits = NowHero.Mana = 0.f;
+		NowHero.Doing = TEXT("Fallen");
+	}
+	for (int32 Slot = 1; Slot <= FWarGroups::Slots; ++Slot)
+	{
+		NowGroups[Slot] = Saved.Tile(Slot, Chosen);
+	}
 	if (InHand.bThere)
 	{
 		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, InHand.At, InHand.Turns);
@@ -287,9 +301,37 @@ void AWarScreen::Hear(int32 To, const FString& Text)
 {
 	if (To == Side())
 	{
-		News.Post({Text});
+		Post({Text});
 		Warn(Text);
 	}
+}
+
+void AWarScreen::Post(const FWarMessages::FEntry& Entry)
+{
+	News.Post(Entry);
+	NewsAt = GetWorld()->GetRealTimeSeconds();
+}
+
+double AWarScreen::NewsAge() const
+{
+	return GetWorld()->GetRealTimeSeconds() - NewsAt;
+}
+
+int32 AWarScreen::FreeSlot() const
+{
+	for (int32 Slot = 1; Slot <= FWarGroups::Slots; ++Slot)
+	{
+		if (!NowGroups[Slot].Count)
+		{
+			return Slot;
+		}
+	}
+	return 0;
+}
+
+bool AWarScreen::Seen(FName Id, FVector2D& At) const
+{
+	return Widget && Widget->Find(Id, At);
 }
 
 void AWarScreen::Warn(const FString& Why)
@@ -318,20 +360,42 @@ FString AWarScreen::Status() const
 	{
 		return InHand.Type.IsNone() || InHand.Why.IsEmpty() ? Hint : InHand.Why;
 	}
-	if (NowDialog == EWarDialog::Trade)
-	{
-		return TEXT("Choose what to give, what for and how much; T trades. Esc closes");
-	}
-	if (NowDialog != EWarDialog::None)
-	{
-		return NowDialog == EWarDialog::Produce ? TEXT("Press a card's letter or click it; with Ctrl a unit repeats. Esc closes") : TEXT("Press a card's letter or click it. Esc closes");
-	}
 	return FString();
 }
 
-FString AWarScreen::DialogTitle() const
+namespace
 {
-	return NowDialog == EWarDialog::Buildings ? TEXT("Buildings") : NowDialog == EWarDialog::Walls ? TEXT("Walls and towers") : NowDialog == EWarDialog::Spells ? TEXT("Spells") : NowDialog == EWarDialog::Stances ? TEXT("Attitude without an order") : NowDialog == EWarDialog::Trade ? TEXT("Trade") : NowPanel.Title;
+	struct FPage
+	{
+		EWarDialog Dialog;
+		const TCHAR* Button;
+		const TCHAR* Name; // null for that of the building
+	};
+	constexpr FPage Pages[] = {{EWarDialog::Buildings, TEXT("build"), TEXT("Build")}, {EWarDialog::Walls, TEXT("walls"), TEXT("Walls")}, {EWarDialog::Spells, TEXT("spells"), TEXT("Magic")},
+		{EWarDialog::Produce, TEXT("produce"), nullptr}, {EWarDialog::Trade, TEXT("trade"), TEXT("Trade")}, {EWarDialog::Stances, TEXT("attitudes"), TEXT("Attitude")}};
+}
+
+TArray<FWarTab> AWarScreen::Tabs() const
+{
+	TArray<FWarTab> Found;
+	for (const FPage& Page : Pages)
+	{
+		const FWarButton* Button = NowButtons.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Page.Button; });
+		// The attitudes are no page among the others: they have one alone.
+		if (NowDialog != EWarDialog::None && Button && (Page.Dialog == EWarDialog::Stances) == (NowDialog == EWarDialog::Stances))
+		{
+			const TPair<FString, FString>* Level = NowPanel.Lines.FindByPredicate([](const auto& Each) { return Each.Key == TEXT("Level"); });
+			const int32 Number = Level ? FCString::Atoi(*Level->Value) : 0;
+			Found.Add({Button->Id, Page.Name ? FString(Page.Name) : Number ? FString::Printf(TEXT("%s, level %d"), *NowPanel.Title, Number) : NowPanel.Title, Button->KeyText(), Page.Dialog == NowDialog});
+		}
+	}
+	return Found;
+}
+
+bool AWarScreen::IsLit(const FWarButton& Button) const
+{
+	const FPage* Page = MakeArrayView(Pages).FindByPredicate([&](const FPage& Each) { return Button.Id == Each.Button; });
+	return Button.bOn || (!Aiming.IsNone() && Button.Id == Aiming) || (Page && Page->Dialog == NowDialog);
 }
 
 void AWarScreen::CloseDialog()
@@ -353,14 +417,10 @@ void AWarScreen::SetStance(EWarStance Stance)
 	}
 }
 
-void AWarScreen::ShowStances()
-{
-	Open(EWarDialog::Stances);
-}
-
 void AWarScreen::Open(EWarDialog Which)
 {
 	NowDialog = NowDialog == Which ? EWarDialog::None : Which;
+	bSheet = false; // it lies where the page comes
 	DialogOf = WarHud::Building(Side(), Selection());
 	Refresh();
 }
@@ -390,6 +450,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (bMenu)
 		{
 			OpenMenu(false);
+		}
+		else if (Key == EKeys::Escape && bSheet)
+		{
+			OpenSheet(false);
 		}
 		else if (Key == EKeys::Escape && NowDialog != EWarDialog::None)
 		{
@@ -464,10 +528,20 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	const auto WithKey = [&](const FWarButton& Each) { return Each.Key == Key && Each.bCtrl == bCtrl; };
 	if (NowDialog != EWarDialog::None && Key.ToString().Len() == 1)
 	{
-		// Inside the dialog the letters belong to its cards.
-		if (const FWarButton* Card = NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }))
+		// On a page the letters belong to its cards first, and Ctrl repeats a unit.
+		const FWarButton* Card = !bCtrl || NowDialog == EWarDialog::Produce ? NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }) : nullptr;
+		const FWarButton* Button = NowButtons.FindByPredicate(WithKey);
+		if (Card)
 		{
 			Pick(FName(Card->Id), bCtrl, bShift);
+		}
+		else if (Button && Button->Id != TEXT("destroy")) // a wrong letter must not tear a building down
+		{
+			Press(FName(Button->Id), bShift);
+		}
+		else if (Key == EKeys::I && !bCtrl)
+		{
+			OpenSheet(true);
 		}
 		return true;
 	}
@@ -476,13 +550,12 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		Press(FName(Button->Id), bShift);
 		return true;
 	}
-	if (Key == EKeys::D && bCtrl) { Destroy(); return true; }
-	if (NowPanel.bHasStance && !bCtrl)
+	if (NowPanel.bHasStance && !bCtrl) // when their buttons have no room
 	{
 		if (Key == EKeys::V) { SetStance(EWarStance::Aggressive); return true; }
 		if (Key == EKeys::D) { SetStance(EWarStance::Defensive); return true; }
-		if (Key == EKeys::J) { ShowStances(); return true; }
 	}
+	if (Key == EKeys::I && !bCtrl) { OpenSheet(!bSheet); return true; }
 	if (Key == EKeys::H && !bCtrl) { SelectHero(); return true; }
 	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
 	if (Key == EKeys::Tab) { SelectProducer(); return true; }
@@ -552,6 +625,9 @@ void AWarScreen::Press(FName Id, bool bQueue)
 		Warn(Button->Why);
 		return;
 	}
+	if (Id == TEXT("aggressive")) { SetStance(EWarStance::Aggressive); return; }
+	if (Id == TEXT("defensive")) { SetStance(EWarStance::Defensive); return; }
+	if (Id == TEXT("destroy")) { Destroy(); return; }
 	Player()->EndMode();
 	UWarBuilding* Building = WarHud::Building(Side(), Selection());
 	const FString Text = Button->Name + TEXT(": ") + Button->Text + TEXT(". A right click ends it");
@@ -560,6 +636,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
+	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload"))) { Ask(Id, Building); }
@@ -638,6 +715,12 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 	if (NowDialog != EWarDialog::Produce)
 	{
 		Place(Id);
+		return;
+	}
+	if (Id == TEXT("upgrade"))
+	{
+		Ask(TEXT("upgrade"), WarHud::Building(Side(), Selection()));
+		Refresh();
 		return;
 	}
 	Ask(FWarCatalog::Get().Unit(Id) ? TEXT("train") : TEXT("research"), WarHud::Building(Side(), Selection()), Id);
@@ -859,6 +942,21 @@ void AWarScreen::SaveGroup(int32 Slot, bool bAdd)
 	TArray<UWarBody*> Own = Selection();
 	Own.RemoveAll([this](const UWarBody* Each) { return Each->GetSide() != Side(); });
 	Saved.Save(Slot, Own, bAdd);
+	Refresh();
+}
+
+void AWarScreen::OpenSheet(bool bOpen)
+{
+	if (bMenu || ShowsEnd())
+	{
+		return;
+	}
+	Refresh();
+	bSheet = bOpen && !NowHero.Name.IsEmpty();
+	if (bSheet)
+	{
+		CloseDialog();
+	}
 }
 
 void AWarScreen::RecallGroup(int32 Slot)
@@ -917,6 +1015,7 @@ void AWarScreen::SelectProducer()
 void AWarScreen::LastMessage()
 {
 	const FWarMessages::FEntry* Entry = News.Cycle();
+	NewsAt = GetWorld()->GetRealTimeSeconds();
 	if (Entry && !Entry->Place.IsZero())
 	{
 		GoTo(Entry->Place);

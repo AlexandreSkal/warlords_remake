@@ -9,7 +9,7 @@ class UWorld;
 struct FWarMapView;
 
 /**
- * The look of the Classic UI: the pictures of content/ui/art (drawn by
+ * The look of the match (T543, the design ui/match-hud VE02): the pictures of content/ui/art (drawn by
  * content/ui/make_ui_art.py), its colours, and the places of content/ui/layout.json.
  */
 struct FWarScreenArt
@@ -31,16 +31,23 @@ struct FWarScreenArt
 	const FSlateBrush* Face(FName Type) const;
 	FBox2D Region(FName Name) const { return Regions.FindRef(Name); }
 
-	FButtonStyle Round;
+	/** An order. */
+	FButtonStyle Command;
+	/** A button with words. */
 	FButtonStyle Plain;
+	/** A card or a picture that can be clicked. */
 	FButtonStyle Card;
+	/** Nothing but what is in it. */
 	FButtonStyle Bare;
 
+	/** The letters of content/ui/fonts. */
 	static FSlateFontInfo Font(float Pixels, bool bBold = false);
+	/** Small capitals, for names. */
+	static FSlateFontInfo Title(float Pixels);
 	/** A colour for the initials of a type, always the same one. */
 	static FLinearColor OfType(FName Type);
 
-	static const FLinearColor Gold, Pale, Dim, Red, Ink, Green;
+	static const FLinearColor Gold, Pale, Dim, Red, Ember, Ink, Green, Blue, Brass;
 
 private:
 	void Add(FName Name, UTexture2D* Texture, float Margin);

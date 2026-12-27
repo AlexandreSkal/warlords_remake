@@ -2,6 +2,7 @@
 
 #include "Components/SceneCaptureComponent2D.h"
 #include "Dom/JsonObject.h"
+#include "Fonts/CompositeFont.h"
 #include "Engine/SceneCapture2D.h"
 #include "Engine/Texture2D.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -60,12 +61,15 @@ namespace
 	}
 }
 
-const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f2c86e"));
-const FLinearColor FWarScreenArt::Pale = Hex(TEXT("f3e4bd"));
-const FLinearColor FWarScreenArt::Dim = Hex(TEXT("b39c76"));
+const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f3cf80"));
+const FLinearColor FWarScreenArt::Pale = Hex(TEXT("ece4d2"));
+const FLinearColor FWarScreenArt::Dim = Hex(TEXT("a89f8c"));
 const FLinearColor FWarScreenArt::Red = Hex(TEXT("ff8c78"));
-const FLinearColor FWarScreenArt::Ink = Hex(TEXT("1c0d04"));
-const FLinearColor FWarScreenArt::Green = Hex(TEXT("4fd98f"));
+const FLinearColor FWarScreenArt::Ember = Hex(TEXT("e08a5a"));
+const FLinearColor FWarScreenArt::Ink = Hex(TEXT("0a0a0b"));
+const FLinearColor FWarScreenArt::Green = Hex(TEXT("7bb04a"));
+const FLinearColor FWarScreenArt::Blue = Hex(TEXT("4a8fd6"));
+const FLinearColor FWarScreenArt::Brass = Hex(TEXT("c08f3e"));
 
 void FWarScreenArt::Add(FName Name, UTexture2D* Texture, float Margin)
 {
@@ -89,7 +93,8 @@ void FWarScreenArt::Add(FName Name, UTexture2D* Texture, float Margin)
 
 TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pictures)
 {
-	const TMap<FName, float> Margins = {{TEXT("frame"), 32.f}, {TEXT("panel"), 10.f}, {TEXT("counter"), 12.f}, {TEXT("card"), 14.f}, {TEXT("card_hover"), 14.f}};
+	const TMap<FName, float> Margins = {{TEXT("frame"), 16.f}, {TEXT("tabs"), 14.f}, {TEXT("panel"), 6.f}, {TEXT("counter"), 6.f}, {TEXT("command"), 6.f}, {TEXT("command_hover"), 6.f},
+		{TEXT("command_pressed"), 6.f}, {TEXT("command_on"), 6.f}, {TEXT("command_none"), 6.f}, {TEXT("card"), 6.f}, {TEXT("card_hover"), 6.f}};
 	TSharedRef<FWarScreenArt> Made = MakeShared<FWarScreenArt>();
 	const FString Folder = FWarCatalog::ContentFolder() / TEXT("ui");
 	TArray<FString> Files;
@@ -131,7 +136,7 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 	{
 		To.SetNormal(Normal).SetHovered(Hovered).SetPressed(Pressed).SetDisabled(Normal).SetNormalPadding(None).SetPressedPadding(FMargin(0.f, 1.f, 0.f, -1.f));
 	};
-	Style(Made->Round, *Made->Picture(TEXT("button")), *Made->Picture(TEXT("button_hover")), *Made->Picture(TEXT("button_pressed")));
+	Style(Made->Command, *Made->Box(TEXT("command")), *Made->Box(TEXT("command_hover")), *Made->Box(TEXT("command_pressed")));
 	Style(Made->Plain, *Counter, Tinted(Counter, FLinearColor(1.5f, 1.35f, 1.f)), Tinted(Counter, FLinearColor(2.f, 1.6f, 0.8f)));
 	Style(Made->Card, *Made->Box(TEXT("card")), *Made->Box(TEXT("card_hover")), *Made->Box(TEXT("card_hover")));
 	Style(Made->Bare, FSlateNoResource(), FSlateNoResource(), FSlateNoResource());
@@ -179,12 +184,34 @@ const FSlateBrush* FWarScreenArt::Face(FName Type) const
 	return Found ? Found->Get() : nullptr;
 }
 
+namespace
+{
+	/** One of the three fonts, kept for as long as the game runs. */
+	FSlateFontInfo Letters(const TCHAR* File, float Pixels)
+	{
+		static TMap<FString, TSharedPtr<const FCompositeFont>> Read;
+		TSharedPtr<const FCompositeFont>& Font = Read.FindOrAdd(File);
+		if (!Font)
+		{
+			const FString Path = FWarCatalog::ContentFolder() / TEXT("ui/fonts") / File;
+			UE_CLOG(!FPaths::FileExists(Path), LogWar, Error, TEXT("there is no font %s"), *Path);
+			Font = MakeShared<FStandaloneCompositeFont>(NAME_None, Path, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
+		}
+		FSlateFontInfo Made(Font, Pixels * 0.75f); // points
+		Made.OutlineSettings.OutlineSize = 1;
+		Made.OutlineSettings.OutlineColor = FWarScreenArt::Ink;
+		return Made;
+	}
+}
+
 FSlateFontInfo FWarScreenArt::Font(float Pixels, bool bBold)
 {
-	FSlateFontInfo Font = FCoreStyle::GetDefaultFontStyle(bBold ? TEXT("Bold") : TEXT("Regular"), Pixels * 0.75f); // points
-	Font.OutlineSettings.OutlineSize = 1;
-	Font.OutlineSettings.OutlineColor = Ink;
-	return Font;
+	return Letters(bBold ? TEXT("WarlordsSans-Bold.ttf") : TEXT("WarlordsSans-Medium.ttf"), Pixels);
+}
+
+FSlateFontInfo FWarScreenArt::Title(float Pixels)
+{
+	return Letters(TEXT("WarlordsSC-Bold.ttf"), Pixels);
 }
 
 FLinearColor FWarScreenArt::OfType(FName Type)
@@ -196,7 +223,7 @@ FLinearColor FWarScreenArt::OfType(FName Type)
 double FWarScreenArt::Anchor(const FBox2D& Region)
 {
 	const double Off = Region.GetCenter().X - 960.0;
-	return FMath::Abs(Off) < 10.0 ? 0.5 : Off < 0.0 ? 0.0 : 1.0; // the orders end near the middle, but belong to the block at the left
+	return FMath::Abs(Off) < 10.0 ? 0.5 : Off < 0.0 ? 0.0 : 1.0;
 }
 
 UTexture2D* FWarScreenArt::TakeMap(UWorld& World, const FWarMapView& View)

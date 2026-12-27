@@ -23,6 +23,9 @@ public:
 
 	void Construct(const FArguments& Args);
 
+	/** Where on the desktop the middle of a card, a button or another part is; false when it is not there. */
+	bool Find(FName Id, FVector2D& At) const;
+
 private:
 	static constexpr int32 MostLayouts = 40; // the list shows
 
@@ -31,38 +34,58 @@ private:
 	using FColour = TFunction<FLinearColor()>;
 
 	void Put(FName Region, const TSharedRef<SWidget>& Widget);
+	/** One plate behind regions that lie side by side. */
+	void PutPlate(FName First, FName Last);
+	/** Gives a widget a name for Find. */
+	TSharedRef<SWidget> Named(FName Id, const TSharedRef<SWidget>& Inside);
 	/** A framed box; clicks on it do not reach the world. */
 	TSharedRef<SWidget> Framed(FName Picture, float Padding, const TSharedRef<SWidget>& Inside);
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, FColour Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, const FLinearColor& Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(const TCHAR* Text, float Pixels, const FLinearColor& Colour);
+	TSharedRef<SWidget> Bold(FWords Text, float Pixels, FColour Colour);
+	/** A name, in small capitals. */
+	TSharedRef<SWidget> Title(FWords Text, float Pixels, FColour Colour);
 	TSharedRef<SWidget> PlainButton(FWords Text, float Pixels, TFunction<void()> Do, FShown Lit = nullptr);
 	TSharedRef<SWidget> ShownWhen(FShown Shown, const TSharedRef<SWidget>& Inside);
 	TSharedRef<SWidget> Image(const FSlateBrush* Brush, float Size);
 
-	/** What a unit or building looks like, in a square of Size; one without a picture shows the initials of its name. */
-	TSharedRef<SWidget> Face(TFunction<FName()> Type, FWords Name, float Size, float Letters, FColour Colour);
+	/** What a unit or building looks like, as large as there is room; one without a picture shows the initials of its name. */
+	TSharedRef<SWidget> Face(TFunction<FName()> Type, FWords Name, float Letters);
+	/** A small square with a face that can be clicked: a type, someone inside, something in the queue. Part: its bar, below 0 for none. */
+	TSharedRef<SWidget> Tile(float Size, TFunction<FName()> Type, FWords Name, FWords Count, TFunction<float()> Part, FShown Lit, TFunction<void()> Do, bool bWork = false);
+	const FSlateBrush* FaceOf(FName Type) const;
 
 	TSharedRef<SWidget> MessageBar();
 	TSharedRef<SWidget> Stocks();
-	TSharedRef<SWidget> Portrait();
+	TSharedRef<SWidget> Clock();
+	TSharedRef<SWidget> Hero();
+	TSharedRef<SWidget> HeroSheet();
+	/** A name at the left and its value; Wide: room of the name. */
+	TSharedRef<SWidget> Row(TFunction<const TPair<FString, FString>*()> Line, float Pixels, float Wide, bool bRight = false);
 	TSharedRef<SWidget> Selection();
 	TSharedRef<SWidget> SelectionPicture();
-	TSharedRef<SWidget> QueueRow();
+	/** Slots: empty ones are shown too. */
+	TSharedRef<SWidget> QueueRow(const FString& Name, int32 Slots, float Size);
 	TSharedRef<SWidget> CrewRow();
 	TSharedRef<SWidget> GroupTiles();
 	TSharedRef<SWidget> CommandGrid();
-	TSharedRef<SWidget> Gems();
-	TSharedRef<SWidget> RoundButton(int32 Index);
-	TSharedRef<SWidget> CardDialog();
-	TSharedRef<SWidget> Card(int32 Index);
-	/** The title of the open dialog and the button that closes it. */
-	TSharedRef<SWidget> DialogHead();
-	/** The cards of WarHud::Trade: a row for each question, and what comes out. */
-	TSharedRef<SWidget> TradeDialog();
-	TSharedRef<SWidget> TradeCard(int32 Index, float Wide);
-	TSharedRef<SWidget> GroupRow();
+	TSharedRef<SWidget> CommandButton(int32 Index);
+	TSharedRef<SWidget> GroupColumn();
 	TSharedRef<SWidget> StatusLine();
+
+	// In SWarScreenPages.cpp
+	TSharedRef<SWidget> CardPage();
+	TSharedRef<SWidget> Card(int32 Index);
+	TSharedRef<SWidget> Price(TFunction<const FWarButton*()> Now);
+	/** What the card under the mouse is, and the queue of a building. */
+	TSharedRef<SWidget> Well();
+	/** The tabs of the pages, and Esc. */
+	TSharedRef<SWidget> TabStrip();
+	/** The cards of WarHud::Trade: a row for each question, and what comes out. */
+	TSharedRef<SWidget> TradePage();
+	TSharedRef<SWidget> TradeCard(int32 Index, float Wide);
+
 	TSharedRef<SWidget> LevelChoice();
 	/** In SWarStartMenu.cpp. */
 	TSharedRef<SWidget> StartMenu();
@@ -82,6 +105,7 @@ private:
 	const FWarScreenArt* Art = nullptr;
 	TSharedPtr<SConstraintCanvas> Canvas;
 	int32 OverButton = INDEX_NONE;
-	const TCHAR* OverGem = nullptr; // what the gem under the mouse does
-	int32 OverCard = 0;
+	int32 OverCard = INDEX_NONE;
+	TArray<TWeakPtr<SWidget>> CardSpots, ButtonSpots;
+	TMap<FName, TWeakPtr<SWidget>> Spots;
 };

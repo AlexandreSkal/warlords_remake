@@ -163,8 +163,8 @@ namespace WarHudDemo
 		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
 		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
 		const UWarStartMenu& Menu = Now.Start();
-		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' try %d camera %d size %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
-			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Now.Status());
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' sheet %d try %d camera %d size %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsSheetOpen(), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Now.Status());
 	}
 
 	void Run(const TArray<FString>& Args, UWorld* World)
@@ -210,6 +210,18 @@ namespace WarHudDemo
 		}
 		else if (Word == TEXT("click") && Args.Last() == TEXT("here")) { Mouse(*World, Here, true, true, EKeys::LeftMouseButton); }
 		else if (Word == TEXT("click")) { Mouse(*World, Spot, true, true, Button); }
+		else if ((Word == TEXT("tap") || Word == TEXT("hover")) && Args.Num() > 1) // a card, an order or a part of the screen by its id, wherever it is
+		{
+			FVector2D At;
+			if (Now->Seen(FName(*Args[1]), At))
+			{
+				Mouse(*World, At - FVector2D(World->GetGameViewport()->GetGameViewportWidget()->GetTickSpaceGeometry().GetAbsolutePosition()), Word == TEXT("tap"), Word == TEXT("tap"), Button);
+			}
+			else
+			{
+				UE_LOG(LogWar, Display, TEXT("HUD FAIL %s is not on the screen"), *Args[1]);
+			}
+		}
 		else if (Word == TEXT("press")) { Mouse(*World, Spot, true, false, Button); }
 		else if (Word == TEXT("release")) { Mouse(*World, Spot, false, true, Button); }
 		else if (Word == TEXT("on") && Args.Num() > 1 && First(*World, Args[1])) { Mouse(*World, Pixel(*World, *First(*World, Args[1])), true, true, Button); }
@@ -279,7 +291,7 @@ namespace WarHudDemo
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, work Side Share [upgrade], expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], tap Id [right], hover Id, on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, work Side Share [upgrade], expect Words, bring Type Side X Y, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 

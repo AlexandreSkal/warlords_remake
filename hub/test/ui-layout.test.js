@@ -35,6 +35,17 @@ test('overlapping regions are refused at the resolution where they overlap', () 
     ['a and b overlap at 1280x720']);
 });
 
+test('what opens over the others may cover them, but stays on the screen', () => {
+  const layout = sample();
+  layout.regions[1].over = true;
+  layout.regions[1].boxes['1280x720'] = [50, 0, 100, 40];
+  assert.deepEqual(validateLayout(layout), []);
+  layout.regions[1].boxes['1280x720'] = [1200, 0, 100, 40];
+  assert.deepEqual(validateLayout(layout).map(error => error.message), ['b leaves the 1280x720 screen']);
+  layout.regions[1].over = 'yes';
+  assert.ok(validateLayout(layout).some(error => error.field === 'regions.1.over'));
+});
+
 test('a region outside the screen or without a box for every resolution is refused', () => {
   const layout = sample();
   layout.regions[0].boxes['1920x1080'] = [1900, 0, 40, 40];
@@ -56,24 +67,24 @@ test('regions need contents, interactions, keys and a reason; ids are unique', (
   }
 });
 
-test('the committed layout is the approved Classic UI at 1920x1080 and 1280x720', async () => {
+test('the committed layout is the approved match HUD at 1920x1080 and 1280x720', async () => {
   const layout = await read(layoutFile);
   assert.deepEqual(validateLayout(layout), []);
   assert.equal(layout.status, 'approved');
-  assert.equal(layout.task, 'T120');
+  assert.equal(layout.task, 'T543');
   assert.deepEqual(layout.resolutions.map(r => r.id), ['1920x1080', '1280x720']);
   const ids = layout.regions.map(region => region.id);
   for (const id of ['army-size', 'message-bar', 'resource-bar', 'day-night', 'hero-portrait', 'selection-panel',
-    'stance-gems', 'command-grid', 'card-dialog', 'control-groups', 'status-line', 'minimap', 'open-ground']) {
+    'hero-sheet', 'command-grid', 'card-dialog', 'control-groups', 'status-line', 'minimap', 'open-ground']) {
     assert.ok(ids.includes(id), id);
   }
   const box = id => layout.regions.find(region => region.id === id).boxes['1920x1080'];
-  assert.deepEqual(box('minimap'), [1620, 780, 300, 300]);
-  assert.deepEqual(box('open-ground'), [1000, 780, 620, 300]);
+  assert.deepEqual(box('minimap'), [1642, 802, 266, 266]);
+  assert.deepEqual(box('open-ground'), [450, 700, 890, 160]);
   const selection = layout.regions.find(region => region.id === 'selection-panel');
   assert.deepEqual(selection.states.map(state => state.id), ['single', 'group', 'building', 'mine']);
   const keys = new Map(layout.keyTable.map(row => [row.key, row.action]));
-  for (const key of ['A', 'G', 'P', 'F', 'B', 'W', 'K', 'E', 'Ctrl+C', 'Ctrl+D', 'Tab', 'Space', 'Esc', '1-9']) {
+  for (const key of ['A', 'G', 'P', 'V', 'J', 'I', 'B', 'W', 'K', 'E', 'Ctrl+C', 'Ctrl+D', 'Tab', 'Space', 'Esc', '1-9']) {
     assert.ok(keys.has(key), key);
   }
   assert.ok(!layout.keyTable.some(row => /^F[1-9]$/.test(row.key)), 'F1-F9 are gone');

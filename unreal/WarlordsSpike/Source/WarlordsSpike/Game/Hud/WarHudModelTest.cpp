@@ -6,6 +6,8 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarSide.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Hero/WarHeroes.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -54,14 +56,15 @@ bool FWarHudGridTest::RunTest(const FString&)
 	UWarBody* Fighter = Test.Unit(TEXT("dwarf-infantry"), 1, 600.f, 0.f);
 	UWarBody* Enemy = Test.Unit(TEXT("dwarf-infantry"), 2, 900.f, 0.f);
 
-	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P Z X")));
-	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P Z X ^C")));
-	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P Z X B W E")));
-	TestEqual(TEXT("together all fit"), WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter}).Num(), 9);
+	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P Z X V D J")));
+	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P Z X ^C V D J")));
+	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P Z X B W E V D J")));
+	TestEqual(TEXT("together all fit"), WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter}).Num(), 12);
 	TestEqual(TEXT("the enemy obeys nobody"), WarHud::Grid(*Test.Match, 1, {Enemy}).Num(), 0);
 	TestEqual(TEXT("nothing selected"), WarHud::Grid(*Test.Match, 1, {}).Num(), 0);
 	UWarBody* Lord = Test.Unit(TEXT("runelord"), 1, 1200.f, 0.f);
-	TestEqual(TEXT("a caster has spells"), Keys(WarHud::Grid(*Test.Match, 1, {Lord})), FString(TEXT("A G P Z X S")));
+	TestEqual(TEXT("a caster has spells"), Keys(WarHud::Grid(*Test.Match, 1, {Lord})), FString(TEXT("A G P Z X S V D J")));
+	TestEqual(TEXT("with little room the attitudes have one button"), Keys(WarHud::Grid(*Test.Match, 1, {Hero, Smith, Lord})), FString(TEXT("A G P Z X B W E ^C S J")));
 
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	Test.Match->Side(1)->Stock = {250, 0, 0, 100};
@@ -78,9 +81,13 @@ bool FWarHudGridTest::RunTest(const FString&)
 	TestNotNull(TEXT("and converts what is around it"), Find(Buttons, TEXT("convert")));
 	TestNull(TEXT("an Armory does not"), Find(WarHud::Grid(*Test.Match, 1, {Test.Building(TEXT("armory"), 1, 9000.f, 0.f)}), TEXT("convert")));
 	UWarBuilding* Site = Test.Building(TEXT("armory"), 1, 6000.f, 0.f, 0.4f);
-	TestEqual(TEXT("a site has no buttons"), WarHud::Grid(*Test.Match, 1, {Site}).Num(), 0);
+	TestEqual(TEXT("a site can be torn down"), Keys(WarHud::Grid(*Test.Match, 1, {Site})), FString(TEXT("^D")));
 	Site->Builder = Cast<UWarUnit>(Smith);
-	TestEqual(TEXT("but its builder can leave"), Keys(WarHud::Grid(*Test.Match, 1, {Site})), FString(TEXT("X")));
+	TestEqual(TEXT("but its builder can leave"), Keys(WarHud::Grid(*Test.Match, 1, {Site})), FString(TEXT("X ^D")));
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 1, 1, 20000.f, 0.f);
+	TestEqual(TEXT("so can an own mine"), Keys(WarHud::Grid(*Test.Match, 1, {Mine})), FString(TEXT("^D")));
+	Mine->SetSide(War::Neutral);
+	TestEqual(TEXT("but not that of nobody"), WarHud::Grid(*Test.Match, 1, {Mine}).Num(), 0);
 
 	Citadel->Hurt(Citadel->MaxHits * 0.5f, nullptr);
 	const TArray<FWarButton> Damaged = WarHud::Grid(*Test.Match, 1, {Citadel});
@@ -145,6 +152,49 @@ bool FWarHudCardsTest::RunTest(const FString&)
 	Side.Known.Add(TEXT("weaponsmith-1"));
 	Cards = WarHud::Products(*Test.Match, *Works);
 	TestTrue(TEXT("what is known makes room for the next"), !Find(Cards, TEXT("weaponsmith-1")) && Find(Cards, TEXT("weaponsmith-2")));
+
+	// Every building of the catalog has all it makes on one page, each with a key of its own.
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		UWarBuilding* House = Test.Building(Each.Key, 1, -20000.f, 0.f);
+		const TArray<FWarButton> Page = WarHud::Products(*Test.Match, *House);
+		TSet<FString> Letters;
+		for (const FWarButton& Card : Page) { Letters.Add(Card.KeyText()); }
+		TestTrue(FString::Printf(TEXT("%s: %d cards fit and no key is there twice"), *Each.Key.ToString(), Page.Num()), Page.Num() <= WarHud::MostCards && Letters.Num() == Page.Num());
+		TestTrue(TEXT("and they are no higher than the room over the map"), FMath::DivideAndRoundUp(Page.Num(), WarHud::CardColumns(Page.Num())) * (WarHud::CardHeight(Page.Num()) + 5.f) <= 390.f);
+		House->GetOwner()->Destroy();
+	}
+	UWarBuilding* Base = Test.Building(TEXT("citadel"), 1, -20000.f, 0.f);
+	const TArray<FWarButton> Page = WarHud::Products(*Test.Match, *Base);
+	TestTrue(TEXT("the next level is the first card, with the picture of the building"), Page.Num() > 1 && Page[0].Id == TEXT("upgrade") && Page[0].Name == TEXT("Level 2") && Page[0].Key == EKeys::U
+		&& Page[0].Face() == TEXT("citadel") && Page[0].Price == FWarCost{300, 0, 0, 100} && Page[1].Face() == Page[1].Id);
+	Base->Level = Base->Plan().Levels.Num();
+	TestNull(TEXT("above the last there is none"), Find(WarHud::Products(*Test.Match, *Base), TEXT("upgrade")));
+	TestTrue(TEXT("short names for small places"), WarHud::ShortName(TEXT("Dwarven Smith")) == TEXT("Smith") && WarHud::ShortName(TEXT("Dwarf Infantry")) == TEXT("Infantry") && WarHud::ShortName(TEXT("Dwarf")) == TEXT("Dwarf"));
+	return true;
+}
+
+WAR_TEST(FWarHudHeroTest, "Hud.Hero")
+bool FWarHudHeroTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+	Heroes.Open(1, TEXT("dwarf-hero"), FString());
+	Heroes.Learn(80); // the first experience of level 5; level 6 begins at 120
+	UWarUnit* Unit = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, Heroes.Own());
+	Unit->Hurt(10.f, nullptr);
+	FWarHeroPanel Hero = WarHud::Hero(*Test.Match, *Unit);
+	TestTrue(TEXT("who he is"), Hero.Name == TEXT("Dwarf Hero") && Hero.Level == 5 && Hero.Title == TEXT("Level 5") && !Hero.bFallen);
+	TestTrue(TEXT("his hits"), Hero.Hits == Unit->Hits && Hero.MaxHits == Unit->MaxHits && Hero.Hits < Hero.MaxHits);
+	TestTrue(TEXT("a level just begun"), Hero.Experience == TEXT("80 / 120 experience") && Hero.Part == 0.f);
+	TestTrue(TEXT("his points"), Hero.Points == Heroes.Own()->Points && Hero.Points > 0);
+	TestTrue(TEXT("four values, four attributes and ten skills"), Hero.Lines.Num() == 4 && Hero.Attributes.Num() == 4 && Hero.Skills.Num() == 10);
+	TestTrue(TEXT("those of his sheet"), Hero.Attributes[0].Key == TEXT("Strength") && Hero.Attributes[0].Value == FString::FromInt(Unit->UnitType().Attributes[0])
+		&& Hero.Skills[5].Key == TEXT("Command") && Hero.Skills[5].Value == FString::FromInt(Unit->UnitType().Skill(EWarSkill::Command)));
+	TestEqual(TEXT("no mana: he has no magic yet"), Hero.MaxMana, 0.f);
+	Heroes.Choose(TEXT("warrior"));
+	Unit->SetLearned(*Heroes.Own());
+	TestEqual(TEXT("with a profession"), WarHud::Hero(*Test.Match, *Unit).Title, FString(TEXT("Warrior, level 5")));
 	return true;
 }
 
@@ -163,6 +213,8 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestTrue(TEXT("one unit"), Panel.Kind == FWarPanel::EKind::Unit && Panel.Title == TEXT("Dwarf Infantry") && Panel.bOwn);
 	TestTrue(TEXT("its values"), Value(Panel, TEXT("Combat")) == TEXT("5") && Value(Panel, TEXT("Hits")) == TEXT("50 / 80")
 		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Attitude")) == TEXT("Standard"));
+	TestEqual(TEXT("under its name"), Panel.Subtitle(), FString(TEXT("Level 1 (0 / 5), Standard")));
+	TestTrue(TEXT("and beside its picture only what is not said yet"), FString::JoinBy(Panel.Rows(), TEXT(" "), [](const auto& Each) { return Each.Key; }) == TEXT("Combat Speed Damage"));
 	TestEqual(TEXT("it stands"), Panel.Doing, FString(TEXT("Idle")));
 	TestEqual(TEXT("its level, and the points to the next"), Value(Panel, TEXT("Level")), FString(TEXT("1 (0 / 5)")));
 	Test.World->GetSubsystem<UWarExperience>()->Give(*B, 5);
@@ -223,6 +275,7 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestTrue(TEXT("a mine"), Panel.Kind == FWarPanel::EKind::Mine && Panel.Title == TEXT("Ore Mine") && !Panel.bCanDestroy);
 	TestTrue(TEXT("its level, stock, places and owner"), Value(Panel, TEXT("Level")) == TEXT("2") && Value(Panel, TEXT("Left")) == TEXT("7500 metal")
 		&& Value(Panel, TEXT("Workers")) == TEXT("2 of 8") && Value(Panel, TEXT("Owner")) == TEXT("Nobody"));
+	TestEqual(TEXT("whose it is under its name"), Panel.Subtitle(), FString(TEXT("Nobody, Level 2")));
 	Mine->Stock = 0;
 	TestEqual(TEXT("dry"), Value(WarHud::Panel(*Test.Match, 1, {Mine}), TEXT("Left")), FString(TEXT("Run dry")));
 	Mine->Ruined = 200.f;
@@ -352,6 +405,14 @@ bool FWarHudGroupsTest::RunTest(const FString&)
 	TestTrue(TEXT("a unit belongs to one group"), Groups.Living(1).Num() == 1 && Groups.Living(2).Num() == 1);
 	Groups.Save(1, {C}, true);
 	TestEqual(TEXT("Shift adds"), Groups.Living(1).Num(), 2);
+	UWarUnit* D = Test.Unit(TEXT("dwarf-infantry"), 1, 900.f, 0.f);
+	D->Hurt(D->MaxHits * 0.5f, nullptr);
+	Groups.Save(3, {D});
+	const FWarGroupTile One = Groups.Tile(1, {C, A}), Three = Groups.Tile(3, {A, C});
+	TestTrue(TEXT("its picture: what there is most of, how many, and that it is selected"), One.Type == TEXT("griffon") && One.Count == 2 && One.Part == 1.f && One.bChosen);
+	TestTrue(TEXT("another with half its hits, not selected"), Three.Type == TEXT("dwarf-infantry") && Three.Count == 1 && FMath::IsNearlyEqual(Three.Part, 0.5f, 0.02f) && !Three.bChosen);
+	TestFalse(TEXT("a part of it is not the group"), Groups.Tile(1, {A}).bChosen);
+	TestEqual(TEXT("an empty slot"), Groups.Tile(7, {A}).Count, 0);
 	A->Hurt(1000.f, nullptr);
 	TestEqual(TEXT("the dead leave"), Groups.Living(1).Num(), 1);
 	Groups.Save(1, {});

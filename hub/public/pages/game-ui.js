@@ -40,7 +40,7 @@ function wireframe(records) {
 
 export default async function render() {
   heading('UI');
-  main.append(el('p', {}, link('Classic UI layout', '/game/ui/layout'), ' · where each HUD region sits at 1920x1080 and 1280x720, the keys and in-game captures (T120).'));
+  main.append(el('p', {}, link('Layout of the match screen', '/game/ui/layout'), ' · where each part sits at 1920x1080 and 1280x720, and the keys (T543).'));
   main.append(screensPanel(await api('/api/art').catch(() => [])));
   const { ui = [] } = await api('/api/content');
   if (!ui.length) return main.append(empty('No interface designs yet.'));
