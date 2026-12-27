@@ -75,10 +75,10 @@ TStatId UWarMusic::GetStatId() const
 void UWarMusic::Listen(AWarPlayerController& New)
 {
 	Player = &New;
-	int32 Kept = 0;
-	if (!FApp::IsUnattended() && GConfig->GetInt(TEXT("Warlords"), TEXT("Music"), Kept, GGameUserSettingsIni)) // as the player left it (AWarScreen)
+	bool bKept = true;
+	if (!FApp::IsUnattended() && GConfig->GetBool(TEXT("Warlords"), TEXT("MusicOn"), bKept, GGameUserSettingsIni)) // as the player left it (AWarScreen)
 	{
-		Chosen = EWarMusic(FMath::Clamp(Kept, 0, int32(EWarMusic::Count) - 1));
+		bOn = bKept;
 	}
 }
 
@@ -107,7 +107,7 @@ float UWarMusic::Find(FName Piece, USoundBase*& Sound) const
 	{
 		return 0.f;
 	}
-	const FString Path = FString::Printf(TEXT("/Game/Warlords/Music/%s/%s.%s"), Chosen == EWarMusic::Wbc2 ? TEXT("wbc2") : TEXT("ours"), *Piece.ToString(), *Piece.ToString());
+	const FString Path = FString::Printf(TEXT("/Game/Warlords/Music/%s.%s"), *Piece.ToString(), *Piece.ToString());
 	Sound = LoadObject<USoundBase>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
 	static bool bTold = false;
 	UE_CLOG(!Sound && !bTold, LogWar, Warning, TEXT("no %s: run scripts/ue/import_music.py. The game has no music"), *Path);
@@ -163,7 +163,7 @@ void UWarMusic::Play(FName Piece)
 			Component->Play();
 		}
 	}
-	UE_LOG(LogWar, Display, TEXT("Music: %s/%s, %s"), Chosen == EWarMusic::Wbc2 ? TEXT("wbc2") : TEXT("ours"), *Piece.ToString(), *Now.ToString());
+	UE_LOG(LogWar, Display, TEXT("Music: %s, %s"), *Piece.ToString(), *Now.ToString());
 }
 
 void UWarMusic::Stop()
@@ -178,24 +178,18 @@ void UWarMusic::Stop()
 	bPlaying = false;
 }
 
-void UWarMusic::Choose(EWarMusic Wanted)
+void UWarMusic::SetOn(bool bWanted)
 {
-	if (Wanted == Chosen)
+	if (bWanted != bOn)
 	{
-		return;
-	}
-	const FName Same = Playing();
-	Stop();
-	Chosen = Wanted;
-	if (!Same.IsNone() && Wanted != EWarMusic::None)
-	{
-		Play(Same);
+		Stop();
+		bOn = bWanted;
 	}
 }
 
 void UWarMusic::Next()
 {
-	if (Player.IsValid() && Chosen != EWarMusic::None)
+	if (Player.IsValid() && bOn)
 	{
 		Stop();
 		Play(Draw());
@@ -230,7 +224,7 @@ void UWarMusic::Tick(float DeltaTime)
 		Component = nullptr;
 		From = Time + Number(TEXT("pause"));
 	}
-	if (!bPlaying && Chosen != EWarMusic::None && Time >= From)
+	if (!bPlaying && bOn && Time >= From)
 	{
 		Play(Draw());
 	}
