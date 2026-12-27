@@ -50,4 +50,10 @@ unit. When the unit is in Unreal already, its pictures and the film of the attac
 - No effect was changed in Unreal and no run was started. In Unreal the look follows the kind of missile, which also sets
   rules; the first run that needs another look with the same rules has to add a choice by unit. The orders say so.
 
+Validation: 324 Hub unit tests; the new ones failed first. E2e: 220 of 221. `flow-levels.spec.js:29` fails on `main` too when it
+runs after `flow-building` in one worker (both make an "Eyrie"); alone it passes on both. Seen on the Dragon, the Mortar (phone
+width) and the Flow page with the real content.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.
