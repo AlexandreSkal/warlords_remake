@@ -476,6 +476,248 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:08:24.699Z",
+          "author": "claude",
+          "note": "The solid that the approved sides were rendered from, with its materials baked: 626,455 triangles, source of the detail, not the game model. Not from Tripo: its file server still refuses the download here (403), so nothing was generated and no credit spent. Without the rails",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722019,
+              "sha256": "c1757f5bb7102bb2b3d33fe3a8c8deb4014b88de70c0ba3ab1a675c559202f48"
+            },
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2055978,
+              "sha256": "6a3a823c0437596ef51daab96371aef6e5a8375b506b6b51a9eb5e48cf760291"
+            },
+            {
+              "name": "high-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4860836,
+              "sha256": "42c14e0c9311de19867c358bc27d28231d6f348c7f25939eb05931e10813e561"
+            },
+            {
+              "name": "college-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54561676,
+              "sha256": "7c0531cb6c907bcd41baca63ae0476d76000b8e48cc27f9642618cb7814ef6fc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/dwarves/college/make_high.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the approved front and left: outline 99.8% the same, colour within 7%"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "College pronto, alto detalhe"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:08:33.662Z",
+          "author": "claude",
+          "note": "8,938 triangles with the rails (380, loose object), two materials (college, and team for the blue stones of the door arch), one picture set of 4096 px shared with the stages",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3947180,
+              "sha256": "9d3ca2390a4424626d60558f09e7f74adf581ed3138742377283824b0c1c323f"
+            },
+            {
+              "name": "light-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1706492,
+              "sha256": "7d3f2ec8ef732088fd3b291438b0b80c661b60c0821b5ab50f16ea4589561775"
+            },
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2073888,
+              "sha256": "3d1b83b96708a291c453d3492258cb0858f6d30f3b504d128ff3468605bfe22d"
+            },
+            {
+              "name": "light-close-ups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4835926,
+              "sha256": "b2bdc1eb71f673ad4e2a6c607c5f8da49aac0110771a228089a5c4b55022cb77"
+            },
+            {
+              "name": "college-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13601592,
+              "sha256": "38553c1a000fd5a33a956c5833ad2817ee1442af05fdc2ed76a43d22cda42047"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/college/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 99.5% the same, colour within 7% of the approved sides, the door up to 18% darker. Up close the layers of the clay are flatter at the outline. Not seen in Unreal"
+          },
+          "sources": [
+            "model/body@v001",
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "College pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:08:33.945Z",
+          "author": "claude",
+          "note": "4,725 triangles with crane and stock: the wall of the light model cut, same surface and same picture. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3939591,
+              "sha256": "b38018e82535c37d379dfa65bc62b47bb462bcaa7ba359af5796e3639cbbf110"
+            },
+            {
+              "name": "stage-1-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916921,
+              "sha256": "b050ddbe5e15af3ebde942ec7975ac89a308040f066b56978230535f0ecdec02"
+            },
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 497854,
+              "sha256": "ea784b18c1234da11300a12d96b308c4808ccadc383d72ac89c5a9b43a078776"
+            },
+            {
+              "name": "college-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13463428,
+              "sha256": "e5f0bb9fa3165e19e9f46179b5da0b67357b3d6a2d5b63ba5811f11766bf31bc"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/college/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98% the same, the rest is a thin edge along poles and planks; colour within 5% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:08:34.158Z",
+          "author": "claude",
+          "note": "10,936 triangles with scaffolding, crane and stock: the wall of the light model up to 7.7 m, same surface and same picture; arch, door, stars, windows and domes wait on the ground. Objects wall, works, crane, stock",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3930141,
+              "sha256": "a73bb827f5648dc1a45b7224dbd5cb720cadf9f5b5aba7cfee512d56fa89ea85"
+            },
+            {
+              "name": "stage-2-beside-approved.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1556877,
+              "sha256": "5fd3c125b5c4495d2faacecdc679ca2d8e8eb8061bf17da9c3007abc97590aad"
+            },
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 652903,
+              "sha256": "53f394e877a7f4001f24396013cb7124a699ec4f3538b467b78e1dbc313b5a19"
+            },
+            {
+              "name": "college-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13965716,
+              "sha256": "c2a22c2e151461ce0da6a1371ee158921708a5e6b896375e58641519b329db5b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/dwarves/college/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; outline 98% the same, the rest is a thin edge along poles and planks; colour within 2% of the approved stage. The Smiths in the picture are not part of the model"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Meia obra"
     }
   },
   "steps": {
