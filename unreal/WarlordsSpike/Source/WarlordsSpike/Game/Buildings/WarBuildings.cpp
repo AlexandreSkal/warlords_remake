@@ -8,7 +8,9 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -586,6 +588,61 @@ bool UWarBuildings::ReadClick(const UWarUnit& Unit, UWarBody* Target, FWarOrder&
 	Out.Kind = bHelp ? EWarOrder::Build : EWarOrder::Repair;
 	Out.Target = Building;
 	return bHelp || bMend;
+}
+
+void UWarBuildings::Resize(int32 Percent)
+{
+	const float Was = War::BuildCell();
+	War::SetBuildPercent(Percent);
+	const float Times = War::BuildCell() / Was;
+	if (FMath::IsNearlyEqual(Times, 1.f))
+	{
+		return;
+	}
+	TArray<UWarBody*> Solid;
+	for (UWarBody* Body : Match->Bodies())
+	{
+		if (!IsValid(Body))
+		{
+			continue;
+		}
+		if (AWarMineSite* Site = Cast<AWarMineSite>(Body->GetOwner()))
+		{
+			Site->Resize(Times); // in ruins as well: it comes back
+			Solid.Add(Body);
+		}
+		else if (Body->IsA<UWarBuilding>() && Body->IsAlive())
+		{
+			AActor* Actor = Body->GetOwner(); // its walls, flags and lamps hang on it
+			Actor->SetActorScale3D(Actor->GetActorScale3D() * Times);
+			Solid.Add(Body);
+		}
+	}
+	GetWorld()->GetSubsystem<UWarSight>()->Resize(Times);
+	for (UWarBody* Body : Match->Bodies())
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (!IsValid(Unit) || !Unit->IsAlive() || !Unit->IsOnMap())
+		{
+			continue;
+		}
+		for (const UWarBody* Each : Solid)
+		{
+			const FVector From = Unit->Place();
+			if (Each->DistanceTo(From) >= UnitRadius)
+			{
+				continue;
+			}
+			const UWarBuilding* Building = Cast<UWarBuilding>(Each);
+			const FVector Away = (From - Each->Place()).GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
+			FVector Out = Building ? Exit(*Building, From) : Each->Place() + Away * (Each->Radius() + 2.f * UnitRadius);
+			double Height = Out.Z;
+			Ground(Out, Height);
+			Out.Z = Height + Unit->GetOwner()->GetSimpleCollisionHalfHeight() + 2.f;
+			Unit->GetOwner()->SetActorLocation(Out, false, nullptr, ETeleportType::TeleportPhysics);
+			break;
+		}
+	}
 }
 
 FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) const

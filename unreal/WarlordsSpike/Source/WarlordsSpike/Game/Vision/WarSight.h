@@ -78,6 +78,8 @@ public:
 	UTexture2D* Picture() const { return Land; }
 	/** Where a place is on that picture. */
 	FIntPoint PixelAt(const FVector& Place) const { return PixelOf(CellAt(Place)); }
+	/** Buildings and mines are so many times as large as before. */
+	void Resize(float Times);
 	/** Works it out at once. */
 	void Work();
 
@@ -116,6 +118,8 @@ private:
 	bool IsOverCliff(FIntPoint Eye, float Ground, FIntPoint To) const;
 	void Watch(FEyes& Eyes, const UWarBody& Body);
 	void Remember(FEyes& Eyes, const UWarBody& Body);
+	/** The cells a building or mine stands on. */
+	TArray<int32> Under(const UWarBody& Body) const;
 	/** It is no more; those who do not see it go on believing in it. */
 	void Leave(UWarBody& Body);
 	/** A player's order to attack a unit that is out of sight goes on to where it was. */

@@ -65,6 +65,8 @@ private:
 	/** A rule of a test, switched by Do. Index: of EWarCheat. */
 	TSharedRef<SWidget> CheatButton(int32 Index, TFunction<bool()> On, TFunction<void()> Do, float Pixels);
 	TSharedRef<SWidget> Menu();
+	/** Camera and size of the bases, to try while the match runs. */
+	TSharedRef<SWidget> TryPanel();
 	TSharedRef<SWidget> HeroAtTheEnd();
 	TSharedRef<SWidget> EndOfMatch();
 

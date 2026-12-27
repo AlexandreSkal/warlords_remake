@@ -54,6 +54,8 @@ class WARLORDSSPIKE_API AWarMineSite : public ARTSBuilding
 public:
 	AWarMineSite();
 	void Dress(const UWarMine& From);
+	/** So many times as large as before. */
+	void Resize(float Times);
 	virtual void Tick(float DeltaTime) override;
 
 	UPROPERTY(VisibleAnywhere, Category = "Mine") TObjectPtr<UWarMine> Mine;

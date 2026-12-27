@@ -22,6 +22,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "LandscapeProxy.h"
+#include "Misc/App.h"
+#include "Misc/ConfigCacheIni.h"
 #include "RTSCameraComponent.h"
 
 namespace
@@ -31,6 +33,7 @@ namespace
 	constexpr double WarningLasts = 4.0;
 	constexpr double TwiceWithin = 0.35;     // between two presses of a group
 	constexpr double PictureAfter = 1.0;     // seconds of the world, so that the ground is there
+	constexpr int32 PercentStep = 5;
 	constexpr float FarView = 40000.f;       // cm; as far as the frame on the map reaches
 }
 
@@ -44,6 +47,20 @@ namespace
 		const FKey Keys[] = {EKeys::F, EKeys::I, EKeys::U, EKeys::L};
 		static_assert(UE_ARRAY_COUNT(Keys) == int32(EWarCheat::Count));
 		return MakeArrayView(Keys).IndexOfByKey(Key);
+	}
+}
+
+namespace
+{
+
+	/** For the next match; a check leaves alone what the player chose. */
+	void Keep(const TCHAR* Setting, int32 Value)
+	{
+		if (!FApp::IsUnattended())
+		{
+			GConfig->SetInt(TEXT("Warlords"), Setting, Value, GGameUserSettingsIni);
+			GConfig->Flush(false, GGameUserSettingsIni);
+		}
 	}
 }
 
@@ -382,6 +399,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		{
 			Mine->EndMode();
 		}
+		else if (Key == EKeys::Escape && bTry)
+		{
+			OpenTry(false);
+		}
 		else
 		{
 			OpenMenu(true);
@@ -410,6 +431,14 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 			ChooseLevel(Level->Id);
 		}
 		return Level != nullptr;
+	}
+	if (Key == EKeys::F10) { OpenTry(!bTry); return true; }
+	if (bTry)
+	{
+		if (Key == EKeys::F7) { NextCamera(); return true; }
+		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
+		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
+		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
 	}
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Digits); ++Index)
 	{
@@ -465,6 +494,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
+			EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -1013,10 +1043,61 @@ FString AWarScreen::CameraName() const
 
 void AWarScreen::NextCamera()
 {
+	SetCamera((Camera() + 1) % FMath::Max(Cameras().Num(), 1));
+}
+
+TArray<int32> AWarScreen::Cameras() const
+{
+	TArray<int32> Angles;
+	if (const URTSCameraComponent* View = Eye() ? Eye()->FindComponentByClass<URTSCameraComponent>() : nullptr)
+	{
+		for (const FRTSCameraPreset& Each : View->Presets)
+		{
+			Angles.Add(FMath::RoundToInt32(-Each.Pitch));
+		}
+	}
+	return Angles;
+}
+
+int32 AWarScreen::Camera() const
+{
+	const URTSCameraComponent* View = Eye() ? Eye()->FindComponentByClass<URTSCameraComponent>() : nullptr;
+	return View ? View->GetPreset() : 0;
+}
+
+void AWarScreen::SetCamera(int32 Index)
+{
 	if (URTSCameraComponent* View = Eye() ? Eye()->FindComponentByClass<URTSCameraComponent>() : nullptr)
 	{
-		View->SetPreset((View->GetPreset() + 1) % FMath::Max(View->Presets.Num(), 1));
+		View->SetPreset(Index);
+		Keep(TEXT("Camera"), View->GetPreset());
 	}
+}
+
+void AWarScreen::OpenTry(bool bOpen)
+{
+	bTry = bOpen;
+	if (bMenu)
+	{
+		OpenMenu(false); // from its button there: the panel is for looking at the match
+	}
+}
+
+void AWarScreen::SetBuildPercent(int32 Percent)
+{
+	if (GetWorld()->GetNetMode() != NM_Standalone)
+	{
+		Warn(TEXT("The size of the bases can only be tried in a match on this computer"));
+		return;
+	}
+	GetWorld()->GetSubsystem<UWarBuildings>()->Resize(Percent);
+	Keep(TEXT("BuildPercent"), War::BuildPercent());
+	if (InHand.bThere)
+	{
+		InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
+	}
+	Measured = FWarPlacing(); // the grid around it has other cells
+	Refresh();
 }
 
 FString AWarScreen::BloodName() const
