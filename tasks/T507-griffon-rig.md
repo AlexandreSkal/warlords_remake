@@ -1,7 +1,7 @@
 ---
 id: T507
 title: Join the Griffon and give it a skeleton of its own
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T507-griffon-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the joined Griffon and its skeleton in the Hub, or ask for changes
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ Owner request from the Hub Flow (2026-12-27): art step 7. Body and wings in one 
 - [x] `verify.py` passes on the blend and on the exported FBX.
 - [x] Six poses looked at from the game camera and close up.
 - [x] `model/assembled` and `rig/body` in the Hub as review.
-- [ ] Owner accepts them; then `blender` is marked.
+- [x] Owner accepted the rig (2026-12-27); step `blender` marked by the Hub.
 
 ## Implementer report
 

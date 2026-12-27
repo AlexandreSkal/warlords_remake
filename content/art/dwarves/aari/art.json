@@ -765,6 +765,271 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:01:52.680Z",
+          "author": "claude",
+          "note": "Hangs 2 m up on two shallow beats as in WBC2, tail swinging, looks round (T509)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 734437,
+              "sha256": "6fc46fd33a50ef0816fa292f19c9007b3d1617201ee79b858918d8173428a012"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 533457,
+              "sha256": "eca2491b2ef8ff8664167adef3d1126cf06c0f965c89207710d3d8326d5b87b5"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1050852,
+              "sha256": "fc934b6abbfee3c358b1fc9c8db88cbd46eb393b319e02eebd1ca8b084f802f6"
+            },
+            {
+              "name": "A_Griffon_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 432412,
+              "sha256": "395b655e198ae844673af0acff2be2d6fa8cb3e38fb6815a0c044d0b521f4c2a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:02:03.330Z",
+          "author": "claude",
+          "note": "Easy flight, 380 cm/s: front legs ahead, hind legs trailing (T509)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 779525,
+              "sha256": "a745b7665108f7a08672f6ea39845a0c516ef799a904bcd5288e73fd80cf8475"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 574304,
+              "sha256": "2c5627c01c76ea9e66fdfc19c46cdbb8dce5f7b406df73a9e16072ada5ec394c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1042188,
+              "sha256": "eb5a446be6c7a40e606222e04cf634f7aa3e95d5fdff50b1bc78fb1556c5db12"
+            },
+            {
+              "name": "A_Griffon_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 383964,
+              "sha256": "1e9de135e62f8802a3fee5cde8d1be48fdb1325bd455b3c19a4f83484be315a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:02:03.509Z",
+          "author": "claude",
+          "note": "Deep beats, tail straight behind, 570 cm/s, its speed in the match (T509)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 820100,
+              "sha256": "9721f835fb8c125bc8c5ad5513f5b00a2c93eefd2588b768a6d1773964dcf239"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 741088,
+              "sha256": "dc53c2f36e133dae800308304a0db94324b1cac4034642d5bdb75f825f8ff15c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1031068,
+              "sha256": "41967c645324a570006de0813bfe2e39293ebfb16957625c709c0ef83cf11a65"
+            },
+            {
+              "name": "A_Griffon_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 323916,
+              "sha256": "1f2eafbb42534548d4dea24db23e97ee8a128762eb572d6b0ac165b753a4633e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:02:03.696Z",
+          "author": "claude",
+          "note": "Left paw, then the right one harder with the beak open, as in WBC2; it drops to reach the ground; hit on frame 17 of 32 (T509)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600609,
+              "sha256": "0bafe038b4d914bfe8996d5668731d92801e7970151e45373b312899db146c5b"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 369899,
+              "sha256": "303e40fa99dbc98b69e99a00044a9f7c9a5e1e06d2eea11e7040cc37a9bfc524"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1024976,
+              "sha256": "8f21eb2632e7107d26a158e1a9f197b1f183be029a86d4bef1039578f4b2533a"
+            },
+            {
+              "name": "A_Griffon_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 300428,
+              "sha256": "92e0e6963db1ce7cfed0915b065fec6bfbe42def808eca1179bc38dd3ee7940c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:02:03.873Z",
+          "author": "claude",
+          "note": "Struck, falls, small bounce, the wings come down last; WBC2 only has a cloud, the fall is ours (T509)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487248,
+              "sha256": "ed03fa731b4c2a6b3cb6612b27acef61b5f8ecfb19acb6f6795078dfb8da52a3"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 492072,
+              "sha256": "1fc3c5c5a1af5ce171aeb6e95557fbf6ae8902c5f2c4fdb1cf735c92f56cb731"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1040508,
+              "sha256": "2c690539c2433972a80a2115fb65852d1e0074ab8ce35fa2ad8c0f273be42f9e"
+            },
+            {
+              "name": "A_Griffon_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 346028,
+              "sha256": "0e50d467439722fe11ef5c63db3c7254b35f5316413f0b90cc7408af6a0da953"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aari/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
