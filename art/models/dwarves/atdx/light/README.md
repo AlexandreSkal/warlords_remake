@@ -1,4 +1,4 @@
-# Titan (Dwarf), high detail and light model (T522, second light version T524)
+# Titan (Dwarf), high detail and light model (T522, second light version T524, third T528)
 
 Art steps 5 and 6. Files are in the Hub as `model/<piece>` and `model/light`; nothing heavy is in git.
 `make_high.py` comes from the Ballista (`../../ballista/light/`), `bake.py` and `verify.py` from the Dwarf Infantry.
@@ -38,6 +38,8 @@ blender -b -P ../../dwarf-infantry/light/verify.py -- <light dir> body bearer he
 - The hammer is 1.10 times its piece (owner, T524): `HAMMER` in `pose.py`, applied in `make_set.py`; `hammer-light.glb` keeps the old size.
 - Places for step 7 are in `pose.py`: bearers `AT`, `OUT`; pole `POLE`; the king's hips `HIP`, his fist `GRIP`, the haft `HAFT`.
   The approved bearer carries on his right shoulder with rings and shield on the left arm; the men on the other side are him mirrored.
+- Since v003 (T528) his right elbow hangs at his side (`ELBOW`) and the hand follows the forearm: `arm(palm=None)` turns it only as far as
+  the haft asks (22 degrees). In v002 the hand had a direction of its own, which lifted the elbow and bent the wrist.
 - The king's arms are 14% longer than in Tripo's model and his thighs 13 cm longer, so that he reaches the haft and his shins clear the cushion.
 - Size is still open (T518): all this is at 5.6 m. For bearers of 1.40 m scale everything by 0.765 (4.3 m high).
 - For step 7: 7 triangles to spare. Faces that can go: the king's back and seat, his crown under the helmet, the wood
@@ -45,4 +47,4 @@ blender -b -P ../../dwarf-infantry/light/verify.py -- <light dir> body bearer he
 - For step 7: at most 35 bones for five men. The four bearers walk in step, so men can share leg bones only when the
   bones sit where both turn; plan this before rigging.
 - Known: the king's sash hangs in two ends at his left hip; the end of the bearer's braid is a flat flap; horns, mantle
-  and fists are angular up close; the silver cuff behind the king's right elbow is stretched; the bearers' fingers touch the platform; the strap behind the shield is only painted.
+  and fists are angular up close; the bearers' fingers touch the platform; the strap behind the shield is only painted.
