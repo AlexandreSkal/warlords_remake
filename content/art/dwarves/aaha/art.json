@@ -311,8 +311,8 @@
       "title": "Voice"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -358,8 +358,8 @@
       "title": "Corpo em T-pose, sem asas"
     },
     "concept/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -397,8 +397,8 @@
       "title": "Asa"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -459,8 +459,8 @@
       "title": "Corpo, quatro lados"
     },
     "views/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -527,6 +527,16 @@
     },
     "concept": {
       "done": "2026-12-27T14:55:42.202Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T18:36:16.167Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T18:36:16.167Z",
       "by": "owner",
       "concept": "v001"
     }
