@@ -1,7 +1,7 @@
 ---
 id: T566
 title: The Harpy in the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T566-harpy-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Harpy in the Hub; say whether the Dwarves train her, and where.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -32,7 +32,7 @@ Owner, in chat (2026-12-27): the clips are approved, the fall stays as her death
 - [x] Selected by a click and ordered by clicks to fly and to attack, in a match
 - [x] Pictures and a film of a match in the Hub, in review
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
-- [ ] Owner approves `model/assembled` v002; then mark `audit`
+- [x] Owner approved `model/assembled` v002 (2026-12-27, in chat); `audit` is marked
 
 ## Implementer report
 
