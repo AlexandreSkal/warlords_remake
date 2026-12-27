@@ -923,6 +923,468 @@
         }
       ],
       "title": "Wheel"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.354Z",
+          "author": "claude",
+          "note": "High detail, 1,177,192 triangles: the exact Blender solid that views/body was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1766432,
+              "sha256": "60b097760ba5374fa2d554fa84f960136a3e72dd3ed84774ce633b880b354a4e"
+            },
+            {
+              "name": "body-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 53558868,
+              "sha256": "cd476fcc2f419f9b7d280423d6e2de75ec4a5d5f70a6a1011edafef627cace15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Chassis"
+    },
+    "model/arm": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.505Z",
+          "author": "claude",
+          "note": "High detail, 126,648 triangles: the exact Blender solid that views/arm was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "arm-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1034130,
+              "sha256": "d61e9ea39262d3f294a84f21cf030e5d2ace54f81837ab11658f60ab0d114f2f"
+            },
+            {
+              "name": "arm-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15001260,
+              "sha256": "84a42b6c0dcbc2c8cf59e909220c90d00ff9797ff764dbd7d7833d7a2e119c8b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/arm@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Throwing arm"
+    },
+    "model/weight": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.614Z",
+          "author": "claude",
+          "note": "High detail, 880,616 triangles: the exact Blender solid that views/weight was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "weight-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1828875,
+              "sha256": "567afcfbf2f0762925c55d819856c4d29cbcdd6ff8f240b1c39e72e156c4295a"
+            },
+            {
+              "name": "weight-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 46348044,
+              "sha256": "de9b253b20bc5542d6adb44ad9dd7976557c05eebd5bb7e72d8150e6dba7e870"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/weight@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Counterweight"
+    },
+    "model/sling": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.759Z",
+          "author": "claude",
+          "note": "High detail, 28,816 triangles: the exact Blender solid that views/sling was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sling-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1359721,
+              "sha256": "a1691bd55c3c940ac4962496a204717bcc87ce76786f07422636fff52476793a"
+            },
+            {
+              "name": "sling-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8031096,
+              "sha256": "65ad4a1ddc4a06ec2f7fecda5a8c8b117ea6d7667148ae0e0a57b719fc4f22ab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/sling@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sling"
+    },
+    "model/ball": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.865Z",
+          "author": "claude",
+          "note": "High detail, 7,052 triangles: the exact Blender solid that views/ball was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "ball-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1336809,
+              "sha256": "9486f9bb7ad5b5fd6db80ca20e32ec441bc61c51bb4bc86d324d513b0b82ede7"
+            },
+            {
+              "name": "ball-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4251548,
+              "sha256": "ded70bb028bbd685bbd066e3aa9755dae88b9ddd67b3e137a543ab74ee5d5627"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/ball@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Ball"
+    },
+    "model/winch": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:56.962Z",
+          "author": "claude",
+          "note": "High detail, 13,204 triangles: the exact Blender solid that views/winch was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "winch-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1167148,
+              "sha256": "e1d9ba723fe814957ef801cc3b324c53ecd0ee38e469dddf41cfe3549eee0d6b"
+            },
+            {
+              "name": "winch-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12744952,
+              "sha256": "76bacf43fd97c4594deb0b65f4a81eceb5c70efd22e11095e4547928a92d5b1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/winch@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Winch"
+    },
+    "model/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:57.070Z",
+          "author": "claude",
+          "note": "High detail, 12,104 triangles: the exact Blender solid that views/wheel was rendered from, not a Tripo model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wheel-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1805095,
+              "sha256": "ea3cc5048fbb8cdc651030632a0357e0a1c8398fe55c7373810037b1f1a5d176"
+            },
+            {
+              "name": "wheel-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12133608,
+              "sha256": "443e27a10e15e14cb6e52fefed1b477c99ef0685ff45bde5caa058798fad796d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py on art/concepts/dwarves/asca/build_machine.py; pictures 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views because they are renders of it"
+          },
+          "sources": [
+            "views/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wheel"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:52:57.177Z",
+          "author": "claude",
+          "note": "Light Catapult, 5,956 triangles with four wheels (T501); parts still apart, each in its place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2904276,
+              "sha256": "65b7c19718d7e2aeb38f4ac535ccd456a8d73dd6ce8b6f78e380422f62421fad"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6533695,
+              "sha256": "eeaa39e4d55fd710c45c138b759e38b00fe74c4250b5ff0f489dd1facdb0d086"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 221847,
+              "sha256": "86a02ffeb6b6e06564725c5e297f6e40b284841c5c089a0de7c466618300320d"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 44464640,
+              "sha256": "d195a110a82a25bfb8ca2b2e08ae19ff60ecbbf722c9a87ca2655456a5fd597d"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10397760,
+              "sha256": "af6c30ce4a0ff4fab12579625c15134026f53a75e1c07b0af59166172f3e3d67"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10054750,
+              "sha256": "c0e09a5606dd78346e6bc02062440a56a42f33dfd78f2f0131ba7143bca1fc4c"
+            },
+            {
+              "name": "arm-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4094996,
+              "sha256": "42bd4ae2817fe1bcea3efc20e8b0b583630a808458b67f08581aaee95b5c567a"
+            },
+            {
+              "name": "arm-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4005060,
+              "sha256": "59818a7159d48e61cab65b2b4901584b6db93520a1006fa4a335ab1497597d97"
+            },
+            {
+              "name": "weight-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12135780,
+              "sha256": "817b788c54690668e52c8a3e9349bdfaae0455076ee9dea9ec362f82050cb947"
+            },
+            {
+              "name": "weight-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11731941,
+              "sha256": "604114d66ad6a6b30251f5510800aa0a46efb3afd10845fa217965f26f9c416f"
+            },
+            {
+              "name": "sling-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3080804,
+              "sha256": "d4092ad7e7218808c8c922e3a2a88d984111ff1d760d94c9a1b4694c73373ff7"
+            },
+            {
+              "name": "sling-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3025397,
+              "sha256": "6673436d78c63fd8531ae801a0a162acb4fcda38862da50d09cf32b875e693a0"
+            },
+            {
+              "name": "ball-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1686792,
+              "sha256": "fbaf6dfdd66de8cc7ddb4aabda4986b8d473bec096edbc256a055adcff454d56"
+            },
+            {
+              "name": "ball-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 1660049,
+              "sha256": "88b3225d52c8e66ed17b3ae8bb1bb5063c576e0af8605837aaf15b58b612fe33"
+            },
+            {
+              "name": "winch-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4141744,
+              "sha256": "cf4f1a1a2c431570d62950851246a3b6b1679f04593a23a4e13d318e2d404d2e"
+            },
+            {
+              "name": "winch-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4042971,
+              "sha256": "a9a61b7af6ea1a0457e9d1c6048f9f98de8662d20077947b8b7f193fef189778"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8924084,
+              "sha256": "701a9aee099cd237d489475b455883155e5a555a13d03d7f4f7480d38eafca95"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8585117,
+              "sha256": "8fd30b325b96bc7ee006a68aba90b3cf233ce8e127c04b8f2940ce7f281b4124"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/asca/light/make_light.py and make_set.py; pictures 2048 px for chassis, counterweight and wheel, 1024 px for the rest"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; beside the high model it looks the same at game size. Up close wheels, ball and rings are slightly angular and the cord is straight"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/arm@v001",
+            "model/weight@v001",
+            "model/sling@v001",
+            "model/ball@v001",
+            "model/winch@v001",
+            "model/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Light model"
     }
   },
   "steps": {
