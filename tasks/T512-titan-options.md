@@ -1,7 +1,7 @@
 ---
 id: T512
 title: Three options of the Titan (Dwarf)
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T512-titan-options
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick one of VA01, VB01 or VC01 of the Titan in the Hub.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

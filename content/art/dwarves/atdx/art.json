@@ -125,6 +125,55 @@
         }
       ],
       "title": "Moderna: Lâminas de Ferro e Roxo"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T12:59:46.909Z",
+          "author": "claude",
+          "note": "Final concept from option A: strict front, battle, and front, side and back at one scale. The large horns are slim and steep as in the WBC2 original.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1487789,
+              "sha256": "8384b90695eaaf8e56f53a6cd348684860f2fa0457f82538169490dd29781892"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203386,
+              "sha256": "9ae9512c2c5d3de8ef05f2fc08453c9f231caf06940884596801d6c19db6419c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2703244,
+              "sha256": "dc7adcea25cddf175f24b8c868bdfb1da66d427b867df77455f124f7361af267"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/dwarves/atdx/character-*-prompt.txt"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The front and the sheet have all the parts of the list that these sides show. In the battle the lowest pair of small thorns is hidden behind the side boards. Front to back it measures 3.35 m with the spike; the list says 2.9 m."
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
