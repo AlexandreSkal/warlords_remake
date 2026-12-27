@@ -1,10 +1,10 @@
 ---
-id: T532
+id: T533
 title: Units and buildings show a picture of their 3D model on the cards of the game
 status: in-progress
 implementer: claude
 reviewer: claude
-branch: claude/T532-unit-pictures
+branch: claude/T533-unit-pictures
 depends_on: []
 area: [art, gameplay]
 scope: [art/pipeline/tools/**, art/pipeline/README.md, content/ui/pictures/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/Hud/**, tasks/**, AGENTS.md, PROGRESS.md]

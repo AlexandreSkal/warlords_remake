@@ -1,11 +1,11 @@
 ---
-id: T534
+id: T535
 title: The player customizes the UI in the pause menu, first the pictures of the units
 status: todo
 implementer: claude
 reviewer: claude
-branch: claude/T534-ui-customization
-depends_on: [T532]
+branch: claude/T535-ui-customization
+depends_on: [T533]
 area: [gameplay]
 scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/**, content/ui/**]
 validation: [unit, manual]
