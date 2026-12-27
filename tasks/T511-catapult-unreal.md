@@ -28,7 +28,7 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Catapult,
 - [x] The stone leaves on frame 21 of 51, from the sling and not from the body
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Trained by button and by key
-- [ ] Imported and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [x] Pictures and a film of a match in the Hub, in review
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
@@ -44,6 +44,8 @@ The contact frame and the place of the stone failed first and pass now. The new 
 key existed. In the worktree, merged with main: 170 of 170 `Warlords` tests, without `Hud.Screen.Upgrade` (over 20 GB of memory,
 T444). `Combat.Crowd` and `Computer.Level.Attack` failed once, on a cache file two engines wrote at a time, and pass alone.
 322 Hub tests.
+
+In the primary checkout after the merge: built, 170 of 170 again, the audit finds the same units, trained by a click in a match.
 
 In matches: trained by C and by a click on its card, selected, ordered by clicks to roll and to attack; hits a Workshop; a red one
 broken by a Dwarf Lord; stands leaning on a slope. Not looked at: Walk, a large army of them, `L_Westeros`.
