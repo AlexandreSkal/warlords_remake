@@ -40,6 +40,10 @@ bool FWarHudWordsTest::RunTest(const FString&)
 	TestEqual(TEXT("a price"), WarHud::PriceText({100, 0, 0, 50}), FString(TEXT("100 gold + 50 stone")));
 	TestEqual(TEXT("no price"), WarHud::PriceText({}), FString(TEXT("Free")));
 	TestEqual(TEXT("initials of two words"), WarHud::Initials(TEXT("Dwarf Infantry")), FString(TEXT("DI")));
+	TestEqual(TEXT("the race in brackets is none"), WarHud::Initials(TEXT("Titan (Dwarf)")) + WarHud::ShortName(TEXT("Titan (Dwarf)")), FString(TEXT("TiTitan")));
+	TestEqual(TEXT("a level that is missing, short enough for a card"), WarHud::ShortWhy(TEXT("Needs a level 2 Citadel")), FString(TEXT("Needs Citadel 2")));
+	TestEqual(TEXT("and a building"), WarHud::ShortWhy(TEXT("Needs a Workshop")), FString(TEXT("Needs Workshop")));
+	TestEqual(TEXT("other reasons stay"), WarHud::ShortWhy(TEXT("Needs 100 gold more")), FString(TEXT("Needs 100 gold more")));
 	TestEqual(TEXT("and of one"), WarHud::Initials(TEXT("Citadel")), FString(TEXT("Ci")));
 	const TArray<TCHAR> Letters = WarHud::Letters({TEXT("Citadel"), TEXT("College"), TEXT("Dwarf Crossbow"), TEXT("Dwarf Runner"), TEXT("Dwarf")});
 	TestEqual(TEXT("letters, none twice"), FString(Letters), FString(TEXT("CODRW")));

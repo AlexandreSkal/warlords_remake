@@ -198,6 +198,8 @@ namespace WarHud
 	TArray<TCHAR> Letters(const TArray<FString>& Names, const FString& Not = FString());
 	/** Without the name of its race, for small places. */
 	FString ShortName(const FString& Name);
+	/** Why a card cannot be picked, in the few letters it has room for: "Needs Citadel 2". */
+	FString ShortWhy(const FString& Why);
 	/** How a page lays out so many cards. */
 	int32 CardColumns(int32 Cards);
 	float CardHeight(int32 Cards);

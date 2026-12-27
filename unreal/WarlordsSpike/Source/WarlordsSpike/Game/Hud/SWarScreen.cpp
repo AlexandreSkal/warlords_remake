@@ -323,9 +323,9 @@ TSharedRef<SWidget> SWarScreen::Words(const TCHAR* Text, float Pixels, const FLi
 	return SNew(STextBlock).Visibility(EVisibility::HitTestInvisible).Font(Pixels < 26.f ? FArt::Font(Pixels) : FArt::Title(Pixels)).ColorAndOpacity(Colour).Text(FText::FromString(Text));
 }
 
-TSharedRef<SWidget> SWarScreen::Bold(FWords Text, float Pixels, FColour Colour)
+TSharedRef<SWidget> SWarScreen::Bold(FWords Text, float Pixels, FColour Colour, bool bWrap)
 {
-	return SNew(STextBlock).Visibility(EVisibility::HitTestInvisible).Font(FArt::Font(Pixels, true)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+	return SNew(STextBlock).Visibility(EVisibility::HitTestInvisible).Font(FArt::Font(Pixels, true)).AutoWrapText(bWrap).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
 		.ColorAndOpacity_Lambda([Colour] { return FSlateColor(Colour()); }).Text_Lambda([Text] { return FText::FromString(Text()); });
 }
 

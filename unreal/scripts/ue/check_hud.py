@@ -333,7 +333,7 @@ key Escape
 10
 key Escape
 5
-click 952 794
+click 952 833
 240
 expect layout 'Match' map 'Green Valley'
 click 1110 725
@@ -360,7 +360,7 @@ shot {OUT}/9-units.png
 10
 key Escape
 10
-click 952 794
+click 952 833
 240
 key Two
 5
@@ -373,7 +373,7 @@ shot {OUT}/10-westeros.png
 10
 key Escape
 10
-click 952 794
+click 952 833
 240
 key Six
 10

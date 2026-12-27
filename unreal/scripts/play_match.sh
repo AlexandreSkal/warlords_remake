@@ -21,7 +21,7 @@
 #     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side;
 #     RAISE_TYPE=eyrie RAISE_NAME=Eyrie: another building, beside a Citadel of level 5)
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
-#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_FPS (20) the frames of a second
+#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_HERO=WarlordsHeroCheck plays with the hero --hands left, MATCH_FPS (20) the frames of a second
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
@@ -46,7 +46,7 @@ MATCH_OUT="$(realpath "$2")"
 export MATCH_OUT
 check=check_match.py
 # No computer plays during the checks, so that nothing moves by itself.
-computers='?Computers=3?Hero=none' # nor is the player's own hero touched
+computers="?Computers=3?Hero=${MATCH_HERO:-none}" # nor is the player's own hero touched
 [ "$1" = "--check" ] && computers+='?Fog=none' # its pictures are of the map
 [ "$1" = "--check" ] || [ "$1" = "--fog" ] || [ "$1" = "--build" ] || [ "$1" = "--raise" ] && set -- "$@" -WarSeed=1 # the towers stand where they do not cross the ways it measures
 if [ "$1" = "--watch" ]; then computers='?Computers=1?Hero=none'; check=watch_match.py

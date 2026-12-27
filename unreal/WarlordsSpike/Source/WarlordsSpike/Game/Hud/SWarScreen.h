@@ -43,7 +43,7 @@ private:
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, FColour Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(FWords Text, float Pixels, const FLinearColor& Colour, bool bWrap = false);
 	TSharedRef<SWidget> Words(const TCHAR* Text, float Pixels, const FLinearColor& Colour);
-	TSharedRef<SWidget> Bold(FWords Text, float Pixels, FColour Colour);
+	TSharedRef<SWidget> Bold(FWords Text, float Pixels, FColour Colour, bool bWrap = false);
 	/** A name, in small capitals. */
 	TSharedRef<SWidget> Title(FWords Text, float Pixels, FColour Colour);
 	TSharedRef<SWidget> PlainButton(FWords Text, float Pixels, TFunction<void()> Do, FShown Lit = nullptr);

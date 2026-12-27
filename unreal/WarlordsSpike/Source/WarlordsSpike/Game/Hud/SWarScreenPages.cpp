@@ -106,11 +106,11 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 				+ SVerticalBox::Slot().AutoHeight()
 				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().Padding(0.f, 0.f, 3.f, 0.f)[Bold(Name, 16.f, [Lit, Now] { return Lit() ? FLook::Gold : Now() && !Now()->Why.IsEmpty() ? FLook::Dim : FLook::Pale; })]
-					+ SHorizontalBox::Slot().AutoWidth()[Bold([Now] { return Now() ? Now()->KeyText() : FString(); }, 16.f, PaleInk)]
+					+ SHorizontalBox::Slot().Padding(0.f, 0.f, 3.f, 0.f)[Bold(Name, 16.f, [Lit, Now] { return Lit() ? FLook::Gold : Now() && !Now()->Why.IsEmpty() ? FLook::Dim : FLook::Pale; }, true)]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Bold([Now] { return Now() ? Now()->KeyText() : FString(); }, 16.f, PaleInk)]
 				]
 				+ SVerticalBox::Slot().AutoHeight()[ShownWhen([SaysWhy] { return !SaysWhy(); }, Price(Now))]
-				+ SVerticalBox::Slot().AutoHeight()[ShownWhen(SaysWhy, Words([Now] { return Now() ? Now()->Why.Replace(TEXT("Needs a "), TEXT("Needs ")) : FString(); } /* short, for 1280x720; the well has all of it */, 15.f, FLook::Ember))]
+				+ SVerticalBox::Slot().AutoHeight()[ShownWhen(SaysWhy, Words([Now] { return Now() ? WarHud::ShortWhy(Now()->Why) : FString(); }, 15.f, FLook::Ember))]
 			]
 			+ SOverlay::Slot()[ShownWhen(Lit, SNew(SImage).Image(Art->Box(TEXT("card_hover"))).Visibility(EVisibility::HitTestInvisible))]
 		];

@@ -796,8 +796,20 @@ FString WarHud::ShortName(const FString& Name)
 			return Name.RightChop(FCString::Strlen(Race));
 		}
 	}
-	return Name;
+	return Name.Replace(TEXT(" (Dwarf)"), TEXT(""));
 }
+
+FString WarHud::ShortWhy(const FString& Why)
+{
+	const FString Level = TEXT("Needs a level ");
+	FString Number, What;
+	if (Why.StartsWith(Level) && Why.RightChop(Level.Len()).Split(TEXT(" "), &Number, &What))
+	{
+		return TEXT("Needs ") + What + TEXT(" ") + Number;
+	}
+	return Why.Replace(TEXT("Needs a "), TEXT("Needs "));
+}
+
 
 TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names, const FString& Not)
 {
@@ -831,7 +843,7 @@ TArray<TCHAR> WarHud::Letters(const TArray<FString>& Names, const FString& Not)
 FString WarHud::Initials(const FString& Name)
 {
 	TArray<FString> Words;
-	Name.ParseIntoArrayWS(Words);
+	Name.Replace(TEXT(" (Dwarf)"), TEXT("")).ParseIntoArrayWS(Words);
 	if (Words.Num() < 2)
 	{
 		return Name.Left(2);
