@@ -533,7 +533,7 @@
     },
     "model/light": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -620,6 +620,48 @@
             "model/wing@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.169Z",
+          "author": "claude",
+          "note": "Owner: slimmer body, larger wings. Body 20% less wide and high, head the same; wings 15% larger, span 2.88 m. Picture: before on the left, now on the right (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "before-left-now-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1629013,
+              "sha256": "a414a40950f066a9617da1d735f0361bd4300d33879b75dee4ef3c7008963e2f"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1988206,
+              "sha256": "19c51ed9ae51ccc32ffe0ba0ccbcd9f24fb56ad9bb772363cf5f63fc03c9c892"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21254088,
+              "sha256": "8a5827eba43088e6e9a06a1bb73e8825b1509c1ae0a93e8984496a2544ac56c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/light/slim.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same mesh and pictures as VA01, only the proportions changed. Concept and views keep the old ones"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Light model"
@@ -737,6 +779,48 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.336Z",
+          "author": "claude",
+          "note": "Owner: slimmer body, larger wings. Body 20% less wide and high, head the same; wings 15% larger, span 2.88 m. One mesh, one material, 5,026 triangles, mouth that opens (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1988206,
+              "sha256": "19c51ed9ae51ccc32ffe0ba0ccbcd9f24fb56ad9bb772363cf5f63fc03c9c892"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4682182,
+              "sha256": "3c0ffb1795cc9705b0aa9e7709ca03afda203e39d994b1afc67dc44a64f3b6d7"
+            },
+            {
+              "name": "aafb-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9982444,
+              "sha256": "1951a805764d2185b23098c260bcb648e19e40c7a2d7e951d80f109cf2476b21"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light v002 with the mouth shut"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Assembled"
@@ -808,6 +892,69 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T15:03:35.488Z",
+          "author": "claude",
+          "note": "The same 18 bones on the slimmer body and larger wings. Rows: glide, wings up, wings down, drawing breath, spitting fire, fallen (T529)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3780886,
+              "sha256": "f9b712446a692e953fc4d2dd1b17d9ca6b2247dba6313906e28902c0c385cd81"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 756291,
+              "sha256": "fbd031876e723bca45409c15780711acd5a51ac11106f16a0119750296c92f5f"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 118403,
+              "sha256": "e7593bdc8b77d34eaf7c51b50c8fe98a5120c1675721ed655abb4a785a1285b9"
+            },
+            {
+              "name": "aafb.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10000332,
+              "sha256": "f400cc6589308484887b649bff6c76180b4332d042226a4fa8eb0846448a873a"
+            },
+            {
+              "name": "SK_Firebat.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9218988,
+              "sha256": "de6de81be62ac9c10684f43ca455c52b66464f94c0475bf8b9efb98c03c05a92"
+            },
+            {
+              "name": "aafb.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9537274,
+              "sha256": "1ca54fa29349d72ba2991178799db224d3c859e0affcc4e100b91a78164bc662"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aafb/rig: firebat.py, rig.py, poses.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; no wing cuts the body in the six poses. The poses only test the bones, they are not the final animation; the wings do not fold against the body"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Skeleton"
