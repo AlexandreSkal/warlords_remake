@@ -1,0 +1,31 @@
+STYLE: Image 8 (lord.png): an approved dwarf of this race. Take from images 7 and 8 the body, face, materials, palette and wear, never shapes, plume, helmet or gear: dark rusty iron with worn edges, cracked brown leather, matted undyed wool, aged brass, one worn blue.
+PARTS:
+1. Yoke - KEEP the fork that holds the bars; ADAPT: forged from thick aged brass with chamfered edges and rivets.
+2. Iron ball - KEEP: dark forged iron, a little larger.
+3. Two bars - KEEP: fall away to both sides like a shallow roof; ADAPT: a third thicker, dark weathered oak, iron caps.
+4. Banner - KEEP: the large fan, wide on top, drawn together to one point; ADAPT: heavy worn blue wool, stains, frayed edge, two small tears.
+5. Emblem - KEEP: one pale upright hammer-axe below an arc of exactly FIVE pale stars, on both faces; ADAPT: sewn on in undyed felt, larger and thicker so that it reads from the game camera.
+6. Knot and tail - KEEP: knot round the pole, one loose blue end below it, frayed.
+7. Pole - KEEP: straight, in his LEFT hand, arm half stretched to the side; ADAPT: a third thicker, dark oak, worn leather grip.
+8. Pole foot - KEEP: pointed dark iron shoe.
+9. Bald head - KEEP: bare weathered skin on the whole top of the head, an old scar.
+10. Head band - KEEP: metal band round the brow and the back of the head, open on top, a side piece before each ear; ADAPT: dark iron with worn bright edges, large rivets.
+11. Face - KEEP: broad, hard, heavy brow; ADAPT: tired, weathered, broken nose, scars, dirt.
+12. Beard - KEEP: SHORT, full, red-brown, with a moustache, no longer than the top of the collar plate; ADAPT: rough, some grey, one short braid with an iron ring at the chin.
+13. Great collar plate - KEEP: one wide plate round the neck, one rounded point in front over the breastbone, a larger one over the whole back to the waist; ADAPT: thick hammered aged brass, dull and dented, dark in the hollows, a chamfered rim with large rivets. It stays the largest and brightest shape of the body.
+14. Shoulder wings - KEEP: flat wing past each arm with one upright point; ADAPT: thicker brass, blunt points.
+15. Breast plates - ADAPT: two rounded dark iron plates, only their edges seen under the collar.
+16. Shirt - KEEP: fine mail; ADAPT: dark rusty iron.
+17. Upper arms - KEEP: rounded plates in three rings; ADAPT: dark iron with worn edges, mail below.
+18. Forearm guards - KEEP: thick, rounded, two parts, wide at the elbow; ADAPT: aged brass over leather, leather straps.
+19. Hands - KEEP: bare, scarred.
+20. Sash - KEEP, blue: broad, wound round the waist, no buckle; ADAPT: thick worn wool.
+21. Hip plates - KEEP: on each hip THREE horizontal bands, one above the other; ADAPT: dark iron, chamfered, rusty edges.
+22. Skirt panel - KEEP: straight panel of lozenges with studs, in front and behind; ADAPT: fewer, larger brass scales with iron studs on leather.
+23. Breeches - ADAPT: charcoal wool.
+24. Knee cloth - KEEP: a pale band at each knee; ADAPT: matted undyed wool.
+25. Greaves - KEEP: smooth, on the upper shins; ADAPT: aged brass, dented, leather straps.
+26. Boots - KEEP: plain, heavy; ADAPT: cracked brown leather, mud, thick soles.
+27. War hammer head - KEEP: a block that flares to one wide flat striking face, one long spike opposite, one round orange stone on each cheek; ADAPT: a fifth larger, dark forged iron, shorter thicker spike, the stone is dull amber and does not glow.
+28. Hammer shaft - KEEP: straight, 1.1 m with the head, iron cap; ADAPT: thicker oak, leather grip; in the sheet held just below the head, low beside his right thigh, the head in front, the rest pointing backwards.
+OPTION: THIS OPTION is "Our style": the same hero as the poor, war-hardened mountain dwarves of our game would arm him: hammered, riveted, repaired, used for years, few big clear shapes that read from the game camera. The dull brass of collar, forearms and shins still tells him from every other dwarf. Nothing polished, nothing clean.

@@ -1,0 +1,31 @@
+STYLE: Image 8 (lord.png): an approved dwarf of this race; it gives only realism, body, palette and the worn blue, never shapes, plume, helmet or gear.
+PARTS:
+1. Yoke - KEEP the golden fork that holds the bars; ADAPT: one clean faceted form of dark bronze gold.
+2. Iron ball - KEEP the place; ADAPT: an eight-sided ball of black iron.
+3. Two bars - KEEP: fall away to both sides like a shallow roof; ADAPT: faceted dark wood that ends in short iron spear points.
+4. Banner - KEEP: the large blue fan, wide on top, drawn together to one point; ADAPT: deep even folds, a narrow pale border along both sides.
+5. Emblem - KEEP: one pale upright hammer-axe below an arc of exactly FIVE pale stars, on both faces; ADAPT: redrawn bold and angular, larger.
+6. Knot and tail - KEEP: knot round the pole; ADAPT: TWO blue tails of different length.
+7. Pole - KEEP: straight, in his LEFT hand, arm half stretched to the side; ADAPT: eight-sided dark red-brown wood, iron sleeve at the grip.
+8. Pole foot - KEEP: pointed iron shoe; ADAPT: longer, four-edged.
+9. Bald head - KEEP: bare skin on the whole top of the head.
+10. Steel head band - KEEP: steel band round the brow and the back of the head, open on top, a side piece before each ear; ADAPT: faceted, the side pieces follow the cheekbones to a point.
+11. Face - KEEP: broad, hard, heavy brow, broad nose; ADAPT: older, one scar through the brow.
+12. Beard - KEEP: SHORT, full, red-brown, with a moustache, ends at the collar; ADAPT: cut straight and square.
+13. Great collar plate - KEEP: one golden collar round the neck with one point in front over the breastbone and a larger one over the whole back to the waist; ADAPT: built of THREE large overlapping faceted plates in dark gold with a narrow steel edge, the neck rim stands up a little.
+14. Shoulder wings - KEEP: golden wing past each arm with one upright point; ADAPT: the upright point grows into a low ridge that guards the neck.
+15. Breast plates - ADAPT: one steel breastplate under the collar, seen at the sides.
+16. Shirt - KEEP: fine dark blue-grey mail.
+17. Upper arms - KEEP: steel plates in three rings; ADAPT: overlapping, faceted, satin steel.
+18. Forearm guards - KEEP: thick, gold, two parts, wide at the elbow; ADAPT: faceted, the upper part ends in a short point over the elbow.
+19. Hands - KEEP: bare; ADAPT: palms wrapped in leather strips.
+20. Sash - KEEP, blue: broad, wound round the waist, no buckle; ADAPT: one end hangs down over the left hip to the knee.
+21. Hip plates - KEEP: on each hip THREE horizontal steel bands, one above the other; ADAPT: they flare outwards a little, faceted.
+22. Skirt panel - KEEP: straight panel of gold lozenges with dark studs, in front and behind; ADAPT: larger faceted lozenges, the lower edge ends in a point.
+23. Breeches - ADAPT: dark leather.
+24. Knee cloth - REPLACE by a small faceted steel knee plate on a pale cloth.
+25. Greaves - KEEP: gold; ADAPT: faceted, longer, down to the ankle in front.
+26. Boots - KEEP: heavy brown leather; ADAPT: steel toe caps.
+27. War hammer head - KEEP: steel block that flares to one wide flat striking face, one long spike opposite, one round orange stone on each cheek; ADAPT: a quarter larger, faceted, deep bevels.
+28. Hammer shaft - KEEP: straight, 1.1 m with the head, red-brown wood, iron cap; ADAPT: steel strips below the head, wrapped grip; in the sheet held just below the head, low beside his right thigh, the head in front, the rest pointing backwards.
+OPTION: THIS OPTION is "Modern": what this very hero would be if he were designed today for a realistic strategy game: same role, outline and identifying parts, but clean, strong, connected shapes and more contrast between dark gold, satin steel, blue cloth and bare skin. No magic, no glow.
