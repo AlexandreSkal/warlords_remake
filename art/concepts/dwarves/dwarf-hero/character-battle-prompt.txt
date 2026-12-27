@@ -1,0 +1,10 @@
+Use your image generation tool to EDIT image 1, a battle seen by the camera of our game, and save the full size result in the current folder as out.png (landscape 16:9, same size as image 1). Look at the result; if a listed change is missing or something else changed, regenerate once. Do nothing else.
+
+KEEP exactly: camera, framing, ground, light, all skeletons, places and sizes of everybody, and the pose of the hero in the middle: standard raised in his left hand, war hammer lifted in his right hand to strike.
+
+CHANGE only:
+1. The hero becomes exactly the man of image 2 (the final design), same place, same size on the screen: bald, steel band round the head, short red-brown beard, great smooth golden collar plate down to one point, flat golden shoulder wings each with one small upright point, rounded golden plates seen under the collar, dark mail, three steel rings on each upper arm, golden forearm guards in two parts, bare hands, plain blue sash, THREE horizontal steel bands on each hip, between them ONE straight panel of small gold lozenges with dark studs (not hanging strips), tan breeches, a pale cloth band at each knee, golden greaves, plain brown boots.
+2. His standard is exactly that of image 3: golden yoke with one dark iron ball, two sloping red-brown bars with iron caps, wide blue fan, five stars in an arc over the hammer-axe emblem, knot, one loose tail, straight pole with a pointed iron shoe on the ground.
+3. His hammer is exactly that of image 4, about three quarters of his height long: grey steel head that flares to one wide flat striking face, one long narrow spike on the opposite side, exactly ONE round orange stone on the cheek, nothing orange anywhere else, straight wooden shaft with an iron cap, held at the lower third.
+4. The five dwarves with shields at the left each hold one real one-handed bearded axe of steel with a wooden shaft, 65 cm long, instead of the small grey stumps. Nothing else about them changes.
+Blue everywhere a worn medium blue #2F5FA8, not bright. No text, no interface, no other unit.

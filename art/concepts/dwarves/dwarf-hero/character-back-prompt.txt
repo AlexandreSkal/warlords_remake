@@ -1,0 +1,14 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the list; if a part is missing or wrong, regenerate once. Do nothing else.
+
+SUBJECT: the strict BACK view of the man in image 1, a master concept for a 3D game model, empty hands.
+
+REFERENCES
+Image 1: the finished front view of this very man. Same body, armour, materials, light, pose, scale and framing: this is the same man turned round by 180 degrees.
+Image 2: the approved design from behind: the shapes and places of everything on his back. He holds nothing in the new picture.
+Image 3: the original of the old game from behind, enlarged; bright green is BLUE here.
+
+PARTS of the design; all of them stay as far as they show from behind, except 1 to 8, 27 and 28 (standard and hammer), which are NOT in this picture:
+@PARTS@
+
+MIND: the head is bald, the steel band goes round the back of the head; one great smooth golden plate covers the whole back down to a rounded point just above the sash, with the same flat shoulder wings and small upright points as in front; the sash is plain, no knot; the same three steel bands on each hip and the same lozenge panel in the middle; pale knee cloth; the greaves go round the shin in gold; plain heavy boots. No beard is seen, no belt, no cape.
+FRAME: one figure only, whole, 88 % of the height of the frame, same height as in image 1, plain pure white background, no ground, no shadow, flat even light, orthographic look, no text.
