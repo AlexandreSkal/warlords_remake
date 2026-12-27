@@ -85,6 +85,15 @@ original, for units and buildings, always in the same slots:
 
 The orders the Hub sends are `optionRoles` in `hub/server/art-flow.js`.
 
+### Screens (T538)
+
+A screen of the game (the match HUD, a menu) is art of kind `screen` in `content/art/ui/<screen>/`, listed in the
+Hub at `/game/ui`. Its four steps are in `content/art/screen-standard.json`: options, design, built in Unreal, check in
+the game. The design is `concept/character`; what the match shows is `model/assembled`, with names that start with `in-match`.
+Each version has one picture for each state, `hero.jpg` (nothing open) first, with the same names in every option.
+Another option can be added at any time (next free letter), and the design can start again from any option.
+How to draw one: `art/concepts/ui/hud/README.md`.
+
 ### Buildings (T173)
 
 Buildings have their own eight steps in `content/art/building-standard.json`:

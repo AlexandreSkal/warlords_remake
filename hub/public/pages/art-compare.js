@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { button, el, main } from '../dom.js';
 import { loadArt, mediaUrl, modelUrls } from '../art-data.js';
-import { choicesFor, comparisonUrl, entriesOf, kinds, maxItems, nextPick, picksFrom, racesOf, shows } from '../art-compare.js';
+import { choicesFor, comparisonUrl, entriesOf, isUnitArt, kinds, maxItems, nextPick, picksFrom, racesOf, shows } from '../art-compare.js';
 import { mediaPane, modelGroup, openScreen } from '../components/art-screen.js';
 import { heading } from '../components/page.js';
 
@@ -139,7 +139,7 @@ function example() {
 
 export default async function render() {
   heading('Art compare');
-  [catalog, arts] = await Promise.all([api('/api/catalog').catch(() => null), api('/api/art')]);
+  [catalog, arts] = await Promise.all([api('/api/catalog').catch(() => null), api('/api/art').then(all => all.filter(isUnitArt))]);
   picks = picksFrom(location.search);
   if (!picks.length) picks = example();
   if (!picks.length) {

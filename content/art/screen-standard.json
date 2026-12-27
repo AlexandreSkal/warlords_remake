@@ -1,0 +1,11 @@
+{
+  "format": "warlords-screen-standard",
+  "version": 1,
+  "summary": "Every screen of the game (the match HUD, menus, the hero sheet) follows these steps, in this order: options beside each other, one design the owner approves, then Unreal.",
+  "steps": [
+    { "id": "options", "name": "Options", "tool": "HTML and Hub", "rule": "At least three layouts drawn at 1920x1080 over a real capture of the match, each with the same states (nothing open, army selected, every pop-up), a name, and the part of the battlefield it covers. More options can be added at any time.", "needs": [{"slot": "concept/option-*", "count": 3}] },
+    { "id": "concept", "name": "Design", "tool": "HTML and Hub", "rule": "The owner picks one, it is refined with what they asked for, and the owner approves it in the Hub as concept/character, in every state. No Unreal work before that.", "needs": [{"slot": "concept/character", "approved": true}] },
+    { "id": "unreal", "name": "Built in Unreal", "tool": "Unreal", "rule": "Built from the approved design with the values of the match. Every action works by click and by key, and the text fits at 1280x720 and 1920x1080.", "needs": [{"slot": "model/assembled"}] },
+    { "id": "game", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "The owner sees it in a real match and approves model/assembled.", "needs": [{"slot": "model/assembled", "approved": true}] }
+  ]
+}

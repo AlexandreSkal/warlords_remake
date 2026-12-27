@@ -21,6 +21,13 @@ const buildingLabels = {
   animation: { launch: 'Make the construction animation', redo: 'Redo the construction animation' },
 };
 const isBuilding = art => art.kind === 'building';
+// And for a screen of the game (T538).
+const screenLabels = {
+  options: { launch: 'Draw three options', redo: 'Three other options' },
+  concept: { name: 'Design', launch: 'Refine this one', redo: 'Change the design' },
+  game: { launch: 'Build it in Unreal', redo: 'Redo it in Unreal' },
+};
+export const isScreen = art => art.kind === 'screen';
 // And for a level above the first (T372).
 const levelLabels = {
   concept: { launch: 'Make the concept', redo: 'Change the concept' },
@@ -28,7 +35,10 @@ const levelLabels = {
   size: { views: buildingLabels.views, animation: { launch: 'Make the return animation', redo: 'Redo the return animation' } },
 };
 const levelStages = levels => stages.map(stage => ({ ...stage, ...(levelLabels[levels.kind][stage.id] ?? levelLabels[stage.id]) }));
-const stagesOf = art => (isBuilding(art) ? stages.map(stage => ({ ...stage, ...buildingLabels[stage.id] })) : stages);
+const stagesOf = art => {
+  const labels = isBuilding(art) ? buildingLabels : isScreen(art) ? screenLabels : {};
+  return stages.map(stage => ({ ...stage, ...labels[stage.id] }));
+};
 
 const joined = text => 'Approve and ' + text[0].toLowerCase() + text.slice(1);
 export const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
@@ -197,6 +207,15 @@ const levelGoals = {
     end: 'Do not mark or approve anything.' + inGame.replaceAll('`model/assembled`', '`model/level-n-assembled`') },
 };
 
+// A screen of the game (T538): layouts drawn in HTML, then built in Unreal.
+const screenStates = ' One picture at 1920x1080 for each state of the screen, all in one version and with the same names in every option: `hero.jpg` (nothing open) first, then the army and each pop-up. Draw them in HTML as art/concepts/ui/hud/README.md says, check that no text is cut and measure how much of the battlefield is covered.';
+const screenGoals = {
+  options: 'make three options for this screen (`concept/option-a`, `-b`, `-c`; for a new round use new versions of the same slots). They are three different layouts, each with a name as its slot title and its strong and weak point in the note.' + screenStates,
+  more: 'draw one more option for this screen, beside those that are there: take the next free letter (`concept/option-<letter>`), give it a name as its slot title and change none of the others.' + screenStates,
+  concept: 'refine the option the owner picked into `concept/character`, linked to it with `--from`, with what the owner asked for in the notes and requests.' + screenStates,
+  game: 'build the approved `concept/character` in the Unreal game, in the screen of the match (`Game/Hud/`, read `Source/WarlordsSpike/Game/README.md`). Places and keys come from `content/ui/layout.json`, and every number from the match. Write the tests first: each action works by click and by its key, as AGENTS.md says. Rules of the match do not change to fit a picture: when the design shows something the game does not have yet, leave it out and say so in the summary. Build and test in the primary checkout too, but never close the owner\'s Unreal. Then add a version of `model/assembled` with pictures from a real match, one for each state, with names that start with `in-match`: the Hub then asks the owner to approve it.',
+};
+
 function levelOrders(art, { stage, slot, level, along, levels }) {
   if (!levels) return '';
   const numbers = [level, ...along];
@@ -287,7 +306,7 @@ export const workRules = (first, stop, end = '') => [
 export function howToWork(art, { level = 1, extra = '' } = {}) {
   const where = art.race + '/' + art.unit;
   return workRules([
-    'Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
+    'Follow AGENTS.md, agents/profiles/claude-manual.md (section "Runs from the Hub") and art/pipeline/README.md, section 0' + (isBuilding(art) ? ', "Buildings"' : isScreen(art) ? ', "Screens"' : '') + '. Start with `node hub/server/art-cli.js step ' + art.race + ' ' + art.unit + (level > 1 ? ' --level ' + level : '') + '`.',
     ...(extra ? [extra] : []),
     'The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those.' + (extra ? '' : ' By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.'),
   ], 'Stop when this stage is in the Hub for review; the owner starts the next one there.',
@@ -295,25 +314,26 @@ export function howToWork(art, { level = 1, extra = '' } = {}) {
 }
 
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { stage, option, slot, version, note, redo, level = 1, along = [], levels = null, style }) {
+export function buildPrompt(art, { stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style }) {
   const name = (levels && level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const named = levels && (level > 1 || along.length) ? ', ' + levelText([level, ...along]) : '';
-  const extra = slot ? '' : stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '';
-  const what = slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
+  const extra = slot || isScreen(art) ? '' : stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '';
+  const own = isScreen(art) ? screenGoals : isBuilding(art) ? buildingGoals : goals;
+  const what = more ? 'one more option' : slot ? 'new version of ' + slot : (redo ? 'redo, ' : '') + name[0].toLowerCase() + name.slice(1);
   return [
     art.name + (style ? ', ' + style.name : '') + ' (' + art.race + ')' + named + ': ' + what,
     '',
-    'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : '') + '. This is an owner request.',
+    'The owner pressed a button in the Warlords Hub for `' + where + '`' + (isBuilding(art) ? ' (a building)' : isScreen(art) ? ' (a screen of the game)' : '') + '. This is an owner request.',
     '',
-    level > 1 && !slot ? '' : 'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : (isBuilding(art) ? buildingGoals : goals)[stage] + extra),
+    level > 1 && !slot ? '' : 'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : own[more ? 'more' : stage] + extra),
     levelOrders(art, { stage, slot, level, along, levels }),
     specialNotes(art),
     styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     slot?.startsWith('picture/') ? 'This is the picture on the cards of the game, always our 3D model, whole and transparent, close to the pose and side of the WBC2 picture. Read "The picture on the cards" in art/pipeline/README.md and make it with `node hub/server/picture-cli.js ' + art.race + ' ' + art.unit + '` and its options; if the note asks for more than a pose, a side or a height, change `art/pipeline/tools/unit_picture.py` without changing the pictures of the others.' : '',
     option ? 'The owner picked `' + option + '`.' : '',
-    redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
+    redo ? 'The owner did not accept what is there. Make new versions' + (stage === 'options' && !isScreen(art) ? ' with the same three roles; first look for details that were lost.' : '; do not repeat the same idea.') : '',
     ownerNote(note),
     '',
     ...howToWork(art, { level }),

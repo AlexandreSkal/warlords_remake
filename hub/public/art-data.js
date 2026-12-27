@@ -161,10 +161,13 @@ function modelButton(art, key, version, label) {
 // Tapping a picture opens the original, where the phone can zoom in.
 const zoomable = (url, picture) => el('a', { href: url, target: '_blank', class: 'art-zoom', 'aria-label': 'Open the original: ' + picture.alt }, picture);
 
+// A screen of the game (T538): each version has one picture for each state.
+export const isScreen = art => art.kind === 'screen';
+
 // The sheet or model picture, and under it the unit in game where one belongs.
 export function versionMedia(art, key, version, label) {
   const main = mainMedia(art, key, version, label);
-  if (!hasInGame(key)) return main;
+  if (!hasInGame(key) || isScreen(art)) return main;
   const file = inGameFile(version);
   const url = file && mediaUrl(art, key, version.id, file.name);
   const name = label + ' in game';
@@ -187,13 +190,13 @@ function mainMedia(art, key, version, label) {
   if (!file) return el('p', { class: 'empty' }, 'No files.');
   const url = mediaUrl(art, key, version.id, file.name);
   // Views are a set (front, left, back, right): all of them show (T147).
-  const gallery = key.startsWith('views/') ? version.files.filter(entry => entry.kind === 'image') : [];
+  const gallery = key.startsWith('views/') || isScreen(art) ? version.files.filter(entry => entry.kind === 'image') : [];
   const viewer = modelButton(art, key, version, label);
   if (gallery.length > 1) {
-    return el('div', { class: 'art-media' }, el('div', { class: 'art-gallery' }, gallery.map(entry => {
+    return el('div', { class: 'art-media' }, el('div', { class: 'art-gallery' + (isScreen(art) ? ' art-gallery-lead' : '') }, gallery.map(entry => {
       const view = entry.name.replace(/\.[^.]+$/, '');
       return el('figure', {}, zoomable(mediaUrl(art, key, version.id, entry.name),
-        el('img', { ...pictureAttrs(art, key, version.id, entry.name, '(max-width: 800px) 45vw, 15rem'), alt: label + ' ' + view })),
+        el('img', { ...pictureAttrs(art, key, version.id, entry.name, isScreen(art) && entry === gallery[0] ? undefined : '(max-width: 800px) 45vw, 15rem'), alt: label + ' ' + view })),
         el('figcaption', {}, view));
     })), viewer);
   }

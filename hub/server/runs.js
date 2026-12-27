@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { conceptOf, levelOf, levelsOf, levelText } from '../public/building-levels.js';
-import { acceptedBy, buildPrompt, isOption, levelFlows, stages, usable } from './art-flow.js';
+import { acceptedBy, buildPrompt, isOption, isScreen, levelFlows, stages, usable } from './art-flow.js';
 import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion } from './art.js';
 import { standardFor } from './art-steps.js';
 import { styleOrders } from './building-styles.js';
@@ -233,6 +233,19 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     } else if (track === 'vfx') {
       if (input.effect !== undefined && runs.some(run => active(run) && run.effect === input.effect)) throw fail(409, 'Claude is working on this effect now.');
       ({ art, order } = await orderVfx(art, { ...input, note }));
+    } else if (input.more) {
+      // A screen can have one more option at any time (T538).
+      if (!isScreen(art)) throw fail(409, 'Only screens take more options.');
+      if (!note) throw fail(400, 'Say what the option should be like.');
+      order = { stage: 'options', more: true, note };
+    } else if (isScreen(art) && input.option && action.type !== 'pick') {
+      // Another option takes the place of the design. The design that is there stays as a version.
+      const picked = isOption(String(input.option)) && usable(art.slots[input.option]).at(-1);
+      if (!picked) throw fail(400, 'Pick one of the options.');
+      art = await approveVersion(content, { race, unit, ...slotParts(input.option), version: picked.id });
+      const from = input.option + '@' + picked.id;
+      art = await requestVersion(content, { race, unit, ...slotParts(conceptOf(1)), note: 'Start again from ' + from + '.' + (note ? ' ' + note : '') });
+      order = { stage: 'concept', option: from, note };
     } else if (input.redo) {
       if (input.stage !== action.redo?.stage) throw fail(409, 'The unit moved on. Reload the page.');
       if (!note) throw fail(400, 'Say what should change.');
@@ -299,7 +312,7 @@ export function createRuns({ content, directory, project, voices, pictures, limi
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art, standards);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), vfx: vfxOf(art, effects) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), ...(isScreen(art) ? {} : { vfx: vfxOf(art, effects) }) });
     }
     return found;
   }
@@ -331,7 +344,7 @@ export function createRuns({ content, directory, project, voices, pictures, limi
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), vfx: vfxOf(art, await effectsNow()) } : { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), ...(isScreen(art) ? {} : { vfx: vfxOf(art, await effectsNow()) }) } : { error: 'No art steps for this unit.' });
         }
         return true;
       }

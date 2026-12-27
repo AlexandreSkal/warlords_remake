@@ -1,0 +1,439 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "ui",
+  "unit": "match-hud",
+  "name": "Match HUD",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:15.515Z",
+          "author": "claude",
+          "note": "Everything in the corners. Covers 14.2% with nothing open, 28% with Build. Its Citadel trains infantry, which is wrong: the Armory does.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 462250,
+              "sha256": "3beb78cfd3e42629a1a0e531862ad84d868849a7d8a7da2d25c56d284fa9ba2e"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 461086,
+              "sha256": "a37a691894ed2ec49ccc9211ae7599087d26399db826290db0250ac1243c04ea"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 455957,
+              "sha256": "543559ce39ecd7245abc581a74211316cd12711cb3c57d36ccac913cd57e1852"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 449724,
+              "sha256": "ee534880ea07bc01e134c91fa4cab99d3cbf8e21926af1000fdd697672791e24"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 447045,
+              "sha256": "976d0eec1850d9cfb59303d7d228accf28f5f63f243c82d46d296e297aecfbba"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Cantos clássicos"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:15.723Z",
+          "author": "claude",
+          "note": "Covers 12 to 15%, 24% with Build. Its Citadel trains infantry, which is wrong: the Armory does.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471189,
+              "sha256": "b78a0f08035c67f5e924359d89636d380460610576e1a58b405a7643639bc7b3"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465493,
+              "sha256": "267ed49e3a25f02d766769b5413e1bc3fcd6ff79a568810898eb34e1bac264fc"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 461975,
+              "sha256": "186fd8f47fac59ffc5e2081506a1fcfbe570c577df30175392748307a753ddae"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465746,
+              "sha256": "0f35b6287b2a3afe51064a2f166b00b4716639a4abfc99ab07ae43aff87e9346"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 463070,
+              "sha256": "319c4c241d2f04196972809eaf5cdf9313a5b842626607f588cbf3362b8807c4"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VB01"
+        }
+      ],
+      "title": "Herói em destaque"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:15.923Z",
+          "author": "claude",
+          "note": "The lightest: covers 6.5%, 19% with Build, and says the least about the hero. Its Citadel trains infantry, which is wrong: the Armory does.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 480896,
+              "sha256": "3c85502d05580c6aec84c26987a355344bee1f412573bed1b8b74a2d7f4f379f"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482054,
+              "sha256": "209cc8ab61a2428c7e4de0497bb2e2678807ed09d600a33bcd958a40a2845920"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 480170,
+              "sha256": "b992bb9b4233b593f60185dcd0e13f3c32be89baa7f36e6418887613fd148a23"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 474682,
+              "sha256": "8a7ca20bdfedbd7b20a561c26b633780dc88f0bb3d0d79086635512d528abe15"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 467367,
+              "sha256": "07519979bd37ed366792c595a1ba7c425356650d6ac9ec3afec1b2e966e233eb"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Faixa flutuante"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:16.129Z",
+          "author": "claude",
+          "note": "Round portrait with quick spells. Covers 14.4%, 27% with Build. Each building opens its own pop-up.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 472173,
+              "sha256": "8b52d4f621f6982d9e0e7340fc2ae8f0d2b168651ab13fe26ad1cc307fbc466e"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 466667,
+              "sha256": "3af53f11e926444f4b50c70a9b07cd0597693f839be8cabafaf247200c2c7c77"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 463065,
+              "sha256": "944f3fb49dbb4b0a69b4be908435061dc0346b50bba360bc7ec813710094de4f"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 472268,
+              "sha256": "7e9bb37a1c22883a9b72b99eb54c0461389953dd75df68aff6fbb574ef4fbf8a"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 473774,
+              "sha256": "46704d77fcf93b96eb077a6519097e94e40e31a89763fbb77f029152937a8171"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 459686,
+              "sha256": "3b570809872f0b5d57b949cbe52931e6dcabb2548e9b0f77fd881fb626ecd05b"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VD01"
+        }
+      ],
+      "title": "Medalhão"
+    },
+    "concept/option-e": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:16.382Z",
+          "author": "claude",
+          "note": "Chosen by the owner in the chat (2026-12-27), with smaller saved armies and without training from anywhere. Covers 13.6%, 26% with Build.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 467335,
+              "sha256": "91f597e1d3cd8b560d70c22be14088f9c06a30be795ace768ec6427dbc30422a"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 461694,
+              "sha256": "35232ceb0ffe8826b9e08cb6cd2b21747f3a4ff1c663fd9bd0387eebc8a09bc8"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 460302,
+              "sha256": "2de7ac2fe8144f34eeddfd930d4784fdcdbb325a0349946b44cf3c9a10f1e36f"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 470248,
+              "sha256": "5f78c3eb47e24c9fda6f850225f214c9a2566c40399dd8226ada8941acf33910"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 472353,
+              "sha256": "e25c681d808cb9650b9e20cdee03d079e94bdd8ae1d330b6ab04d24adf319e97"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 456327,
+              "sha256": "207d51e86167accf16421d9c952dab4773cfaa0f6d98b21af5d194c4d3f41ca5"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VE01"
+        }
+      ],
+      "title": "Placa com abas"
+    },
+    "concept/option-f": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:16.627Z",
+          "author": "claude",
+          "note": "Hero, quick spells and commands at the left. Covers 14.8%, 27% with Build. The mouse crosses the screen to the pop-ups.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465933,
+              "sha256": "c809592b34f206dbd7b0d473c80e303aa861a5783754d3740c8156bbfd73035f"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 460448,
+              "sha256": "e827d113adb48d96a177ac870c3d1f2c49cb5c11e271fe03bb51d02b66cdf227"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 456630,
+              "sha256": "3c6cb96464ce63f42ba13b549789921b66c64403f81dac0a15bde2049c6c9f58"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465619,
+              "sha256": "f68c7316a6eddf656c6d131be98a79341783304039211364a0641a92d934440b"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 467570,
+              "sha256": "53183903dca2f081063f33c64510572d9b8a2af8940f6da5b941fee8f8b5688b"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 453127,
+              "sha256": "f62c611f010af026622771f32c7116d1809b64e05ed1405d37bde2ef90698843"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VF01"
+        }
+      ],
+      "title": "Comandos junto do herói"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T17:59:16.877Z",
+          "author": "claude",
+          "note": "Option E with what the owner asked for (2026-12-27): saved armies a third smaller, troops trained only at their building, items changed at any time in the hero sheet. Covers 13.0% with nothing open, 25.4% with Build.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 466153,
+              "sha256": "fbbb2e8d52c306f34eb2fa88f7805ade89cfb01f78ef5f852755403355925dd5"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 460549,
+              "sha256": "06ec802ac59a7134a9d6032da2019e53ac289a896c4bc3fc5e0ac96d325920d2"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 457994,
+              "sha256": "531b07407be027fa1f78d2e1b162630fb48b72c77251bd195915ec13950d4b39"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465765,
+              "sha256": "1b68b7693ed0202948e8ea1a8278a5cbe07bdc430846d27ee5caa8eeff693435"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 469679,
+              "sha256": "fd83eed5a397ce679c4f86b29b02be5d74f3115aee1ef0af90f0d93ab8bf1ec5"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 453654,
+              "sha256": "92262d7abffaf1a8064363bdecb1b5d1772ce185882f166972882fc149c37f83"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 424595,
+              "sha256": "4b6b4ce00aef06970ec7aa7c9214b7a9016f151036f56ba21b1e7614d32977c8"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-e@v001"
+          ],
+          "code": "VE02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-27T18:00:13.879Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

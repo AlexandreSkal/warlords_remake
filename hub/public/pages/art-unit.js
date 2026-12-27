@@ -5,11 +5,12 @@ import { levelTabs } from '../components/level-tabs.js';
 import { raceStyleLink } from '../components/race-style.js';
 import { standardWarning } from '../components/unit-standard.js';
 import {
-  approve, artUrl, catalogUnit, confirmTrash, deleteArt, firstRun, frameButtons, hasInGame, inGameFile, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
+  approve, artUrl, catalogUnit, confirmTrash, deleteArt, firstRun, frameButtons, hasInGame, inGameFile, isScreen, loadArt, loadSteps, markStep, mediaUrl, modelFiles, modelUrls, primaryFile, requestForm, requestVersion, stages, treeUrl,
   upload, versionMedia,
 } from '../art-data.js';
 import { stylePicker, stylesOf } from '../components/style-picker.js';
 import { flowPanel, showBeside } from '../components/flow-panel.js';
+import { screenOptions } from '../components/screen-options.js';
 import { loadFlow, loadRuns, runButton, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
 import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
@@ -53,7 +54,9 @@ async function act(task, errorBox) {
 
 const isBuilding = () => art.kind === 'building';
 // A building has no skeleton (T173); a rig someone uploaded still shows.
-const shownStages = () => stages.filter(([stage]) => stage !== 'rig' || !isBuilding() || stageItems('rig').length);
+// A screen has its options and design, and how it is in the game (T538).
+const shownStages = () => (isScreen(art) ? [['concept', 'Design'], ['model', 'In the game']]
+  : stages.filter(([stage]) => stage !== 'rig' || !isBuilding() || stageItems('rig').length));
 
 const emptySlot = { approved: null, status: 'missing', requests: [], versions: [] };
 // Slots that are another tier (axe-t2) or a Tripo take (attack-tripo) of an
@@ -200,7 +203,7 @@ function otherVersion(card, entry) {
 
 function itemCard(cardKey) {
   const card = cardFor(cardKey);
-  const name = cardKey === conceptKey ? 'Concept' : slotName(cardKey, art.slots[cardKey] ?? art.slots['concept/' + cardKey.split('/')[1]]);
+  const name = isScreen(art) ? (cardKey === conceptKey ? 'Design and options' : 'In the game') : cardKey === conceptKey ? 'Concept' : slotName(cardKey, art.slots[cardKey] ?? art.slots['concept/' + cardKey.split('/')[1]]);
   const entry = currentEntry(card);
   // Status, requests and uploads are about the slot of the version on screen.
   const { key, slot } = entry ?? card;
@@ -284,7 +287,7 @@ function comparedMedia(entry, what) {
   const file = comparable[what].file(entry);
   const stage = entry.key.split('/')[0];
   if (!file) return { text: 'No ' + comparable[what].name(stage) + ' in ' + entry.title + '.' };
-  const views = what === 'picture' && stage === 'views' ? entry.version.files.filter(other => other.kind === 'image') : [];
+  const views = (what === 'picture' && stage === 'views') || isScreen(art) ? entry.version.files.filter(other => other.kind === 'image') : [];
   return views.length > 1 ? { type: 'gallery', urls: views.map(view => [view.name.replace(/\.[^.]+$/, ''), url(view)]) }
     : { type: file.kind, url: file.kind === 'model' ? modelUrls(art, entry.key, entry.version.id, file.name) : url(file) };
 }
@@ -389,7 +392,7 @@ function summaryColumn(key, name) {
 function fullUnit() {
   const target = [modelKey, conceptKey, level > 1 ? 'views/level-' + level : 'views/body'].find(key => cardFor(key).entries.length);
   return el('section', { class: 'panel art-full', 'aria-label': 'Full unit' },
-    el('h2', {}, (isBuilding() ? 'Full building' : 'Full unit') + (level > 1 ? ' · Level ' + level : '')),
+    el('h2', {}, (isScreen(art) ? 'Screen' : isBuilding() ? 'Full building' : 'Full unit') + (level > 1 ? ' · Level ' + level : '')),
     steps && level === 1 ? el('div', { class: 'actions' },
       el('span', {}, el('strong', {}, steps.done + ' of ' + steps.total + ' art steps'),
         steps.next ? ' · Next: ' + steps.steps.find(step => step.id === steps.next).name : ' · All done'),
@@ -398,7 +401,7 @@ function fullUnit() {
       wbc2 ? el('figure', { class: 'art-slot art-full-item' }, el('h3', {}, 'WBC2 original'),
         levelPictures(wbc2.record, undefined, level > 1 ? [level - 1, level] : null) ?? [el('img', { src: wbc2.url, alt: 'WBC2 original', class: 'art-original' }),
           el('figcaption', {}, wbc2.name + ' (' + wbc2.code + ')')]) : null,
-      summaryColumn(conceptKey, 'Concept'), summaryColumn(modelKey, '3D')),
+      ...(isScreen(art) ? [summaryColumn(conceptKey, 'Design'), summaryColumn(modelKey, 'In the game')] : [summaryColumn(conceptKey, 'Concept'), summaryColumn(modelKey, '3D')])),
     wbc2 && target ? el('div', { class: 'actions' }, button('Compare with WBC2', () => {
       const card = cardFor(target);
       compare(card, currentEntry(card), true);
@@ -452,7 +455,7 @@ function toggleSection(stage, expand = !open.has(stage)) {
   if (expand) open.add(stage);
   else open.delete(stage);
   page.querySelector('[data-stage="' + stage + '"]')?.replaceWith(
-    stage === 'steps' ? stepSection() : stageSection(stages.find(([id]) => id === stage)));
+    stage === 'steps' ? stepSection() : stageSection(shownStages().find(([id]) => id === stage)));
 }
 
 function showChecklist(scroll) {
@@ -477,7 +480,7 @@ async function setStep(step, done, errorBox) {
 function draw() {
   const focused = document.activeElement?.closest?.('article')?.getAttribute('aria-label');
   const all = expand => () => [...shownStages().map(([stage]) => stage), ...(level > 1 ? [] : ['steps'])].forEach(stage => toggleSection(stage, expand));
-  page.replaceChildren(fullUnit(),
+  page.replaceChildren(fullUnit(), isScreen(art) ? screenOptions(art, reloadPage) : '',
     el('div', { class: 'actions art-stage-tools' }, button('Open all', all(true), { class: 'quiet' }), button('Close all', all(false), { class: 'quiet' })),
     ...shownStages().map(stageSection),
     steps ? stepSection() : '');
@@ -555,12 +558,12 @@ export default async function render({ race, unit }) {
   main.append(tabs, panel());
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
-  main.append(el('p', { class: 'actions' }, link('All unit art', '/production/art'), ' ',
-    link('Genealogy of this unit', treeUrl(art)), ' ',
+  main.append(el('p', { class: 'actions' }, isScreen(art) ? link('All screens', '/game/ui') : link('All unit art', '/production/art'), ' ',
+    link('Genealogy of this ' + (isScreen(art) ? 'screen' : 'unit'), treeUrl(art)), ' ', isScreen(art) ? null : [
     link('Compare with other units', comparisonUrl([...(wbc2 ? ['wbc2'] : []), 'model'].map(show =>
-      ({ race: art.race, kind: kindOf(art), id: art.unit, show })))), ' ', raceStyleLink(art.race), ' ',
+      ({ race: art.race, kind: kindOf(art), id: art.unit, show })))), ' ', raceStyleLink(art.race)], ' ',
     entry ? link(isBuilding() ? 'Building page' : 'Unit page', '/races/' + art.race + '/' + kindOf(art) + '/' + entry.id) : null, ' ',
-    button('Delete this unit art', () => {
+    button(isScreen(art) ? 'Delete this screen' : 'Delete this unit art', () => {
       if (!window.confirm('Delete all art of ' + art.name + '? The files go to the trash folder.')) return;
       deleteArt(art).then(() => location.assign('/production/art'), error => errorBox.replaceChildren(status(error.message)));
     }, { class: 'quiet danger' })), errorBox, page);

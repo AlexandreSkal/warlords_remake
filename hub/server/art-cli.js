@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Command line for the unit art pipeline (T129), used by agents and import scripts.
 //   node hub/server/art-cli.js create <race> <unit> <name> [--unit-id <catalog id>] [--kind building] [--style <building style>]
-//   node hub/server/art-cli.js set <race> <unit> [--kind unit|building] [--unit-id <catalog id>] [--style <building style>]
+//   node hub/server/art-cli.js set <race> <unit> [--kind unit|building|screen] [--unit-id <catalog id>] [--style <building style>]
 //   node hub/server/art-cli.js title <race> <unit> <stage> <slot> <title>   (the name people see: option-a "Barro e Ferro")
 //   node hub/server/art-cli.js add <race> <unit> <stage> <slot> <file> [--author a] [--note n] [--title <name of the slot>]
 //        [--based-on vNNN] [--version vNNN] [--tool '{"provider":"tripo","task":"..."}']

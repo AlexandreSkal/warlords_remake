@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Warlords HUD mock-ups</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="hud.css" rel="stylesheet">
+<body><script>
+const q=new URLSearchParams(location.search),P=q.get('p')||'a',S=q.get('s')||'hero'
+document.body.className=P=='c'?'float':''
+const img=(n,c='')=>`<img src="assets/${n}" class="${c}">`,ic=n=>img(`icon_${n}.png`)
+const at=(x,y,w,h,html,c='')=>`<div class="at solid ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</div>`
+const plate=(x,y,w,h,html,c='',pad='')=>at(x,y,w,h,`<div class="in" style="${pad}">${html}</div>`,'plate '+c)
+const bar=(v,c='')=>`<div class="bar ${c}"><i style="width:calc(${v}% - 2px)"></i></div>`
+const glyph={shield:'M8 6h24v14L20 35 8 20zM20 6v29',skin:'M20 4 34 14v14L20 36 6 28V14zM6 14l14 8 14-8M20 22v14',resist:'M20 5v30M8 12l12 9 12-9M8 28l12-9 12 9',missile:'M6 34 30 10M20 8h12v12M10 10l20 20',item:'M8 34V12l12-7 12 7v22M14 34V20h12v14',stone:'M12 35V22l8-6 8 6v13M20 16V5M12 22 5 15M28 22l7-7'}
+const g=n=>`<svg class="g" viewBox="0 0 40 40"><path d="${glyph[n]}"/></svg>`
+const btn=(i,k,c='')=>i?`<div class="btn ${c}">${i[0]=='<'?i:ic(i)}<kbd>${k}</kbd></div>`:`<div class="btn none"></div>`
+const COM={hero:[['attack','A'],['guard','G'],['patrol','P'],['lock','Z'],['cancel','X'],['build','B'],['walls','W'],['repair','E'],['convert','^C'],['spells','S']],
+ army:[['attack','A'],['guard','G'],['patrol','P'],['lock','Z'],['cancel','X'],['formation','F'],['mine','T']],
+ citadel:[['produce','K'],['upgrade','U'],['guard','X'],['repair','E'],['destroy','^D']]}
+const who=S=='build'||S=='spells'?'hero':S
+const commands=n=>{const l=COM[who].map(([i,k])=>btn(i,k,(S=='build'&&k=='B')||(S=='spells'&&k=='S')?'on':''));while(l.length<n)l.push(btn());return l.join('')}
+const SPELL=[['shield','Shield',5,'Q'],['skin','Stoneskin',12,'W'],['resist','Resist Magic',25,'E'],['missile','Resist Missile',35,'R'],['item','Rune Item',40,'T'],['stone','Stonecall',50,'Y']]
+const BUILD=[['armory','<u>A</u>rmory',100,100,1],['foundry','<u>F</u>oundry',100,100,1],['workshop','<u>W</u>orkshop',100,0,2],['trading-post','<u>T</u>rading Post',200,50,2],['mortar','<u>M</u>ortar',125,125,3],['brewery','<u>B</u>rewery',100,150,3],['eyrie','<u>E</u>yrie',100,200,3],['college','<u>C</u>ollege',100,200,4]]
+const cost=(a,b)=>`<div class="cost"><span>${ic('gold')}${a}</span>${b?`<span>${ic('stone')}${b}</span>`:''}</div>`
+const bcard=([f,n,a,b,l],i)=>`<div class="card ${l>2?'off':''} ${i==0?'sel':''}">${img(f+'.jpg','pic')}<div class="t"><b>${n}</b>${l>2?`<span class="need">Citadel ${l}</span>`:cost(a,b)}</div></div>`
+const scard=([f,n,m,k],i)=>`<div class="card ${m>30?'off':''} ${i==1?'sel':''}" style="display:grid;place-items:start center;padding-top:14px">${g(f).replace('class="g"','class="g" style="width:46%"')}<div class="t"><b>${n}</b><span style="color:${m>30?'#e08a5a':'#8fc4f3'};font-weight:700">${m} mana</span><span style="float:right;font-weight:700">${k}</span></div></div>`
+const cards=S=='build'?BUILD.map(bcard).join(''):SPELL.map(scard).join('')
+const title=S=='build'?'Build':'Rune Magic'
+const detail=S=='build'?`<h3 style="font-size:23px">Armory</h3><p style="margin:3px 0 8px;color:#cfc6b3">Trains all Dwarf infantry.</p>${cost(100,100)}<p style="margin-top:8px;color:var(--soft)">Needs Citadel 1. Built in 30 s.<br>Shift: place several.</p>`
+ :`<h3 style="font-size:23px">Stoneskin</h3><p style="margin:3px 0 8px;color:#cfc6b3">Armor of the caster +2 for 1 minute.</p><b style="color:#8fc4f3">12 mana</b><p style="margin-top:8px;color:var(--soft)">Drag to a quick slot to cast without this window.</p>`
+const popup=(x,y,w,h,cols,ch,dw,side)=>plate(x,y,w,h,`<h2 style="font-size:25px;margin:-2px 0 6px 2px">${title}</h2><span class="close">Esc</span><div style="display:flex;gap:12px;flex-direction:${side?'column':'row'}"><div class="grid" style="flex:1;grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${ch}px">${cards}</div><div class="well" style="width:${side?'100%':dw+'px'};padding:10px 14px">${detail}</div></div>`)
+const minimap=(x,y,s,round)=>{const m=`<svg viewBox="0 0 200 200" width="100%" height="100%" style="display:block"><defs><clipPath id="k">${round?'<circle cx="100" cy="100" r="99"/>':'<rect width="200" height="200"/>'}</clipPath></defs><g clip-path="url(#k)"><rect width="200" height="200" fill="#0a0b0b"/><path d="M8 196 0 90Q40 60 70 76T140 60L176 96 150 160 110 200H0z" fill="#38432b"/><path d="M0 90Q20 120 40 118T70 150 60 200H0z" fill="#232d1e"/><path d="M30 190Q70 130 100 124T160 84" stroke="#6d6250" stroke-width="7" fill="none"/><g fill="#e9d9a4"><path d="M58 98h7v7h-7zM120 82h7v7h-7zM112 158h7v7h-7zM40 160h7v7h-7z"/></g><g fill="#5a93ea"><path d="M66 128h11v11H66zM84 142h7v7h-7zM56 144h7v7h-7zM92 118h4v4h-4zM98 122h4v4h-4zM96 128h4v4h-4zM104 118h4v4h-4z"/></g><g fill="#e0503c"><path d="M140 88h4v4h-4zM146 92h4v4h-4zM142 97h4v4h-4z"/></g><path d="M52 112h72l-12 44H64z" fill="none" stroke="#fff" stroke-width="2"/></g></svg>`
+ return round?at(x,y,s,s,`<div class="round" style="width:100%;height:100%;padding:5px;background:linear-gradient(#8f8a7f,#3a3732)">${m}</div>`,'oval'):plate(x,y,s,s,m,'','padding:9px')}
+const res=['gold','metal','stone','crystal'].map((r,i)=>`<div class="stat">${ic(r)}${[640,285,410,170][i]}</div>`).join('')
+const army=`<div class="stat">${ic('army')}18<small>/ 32</small></div><div class="stat">${img('dwarf-runner.png')}1<small>idle</small></div>`
+const clock=`<div class="stat" style="color:#f3cf80">11:42</div>`
+const toast=(y=58)=>`<div class="at toast" style="top:${y}px;left:960px;transform:translateX(-50%)">Citadel finished <small>Space: go there</small></div>`
+const groups=(x,y)=>`<div class="at row" style="left:${x}px;top:${y}px;gap:5px">${[['dwarf-infantry',12],['dwarf-crossbow',5],['ballista',2]].map(([u,n],i)=>`<div class="group solid"><em>${i+1}</em>${img(u+'.png')}${n}</div>`).join('')}</div>`
+const HS=[['Combat','12'],['Damage','23 crushing'],['Speed','8'],['Command','9']]
+const st=l=>`<div class="stats">${l.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div>`
+const ARMY=[['dwarf-infantry',8,90],['dwarf-crossbow',5,70],['dwarf-berserker',2,100],['runelord',1,55],['ballista',2,80]]
+const thumbs=(s)=>ARMY.map(([u,n,v])=>`<div class="thumb face" style="width:${s}px;height:${s}px;box-shadow:0 0 0 1px #57482c">${img(u+'.png')}<b>${n}</b>${bar(v)}</div>`).join('')
+const queue=s=>`<div class="row" style="gap:5px">${['dwarf-runner','dwarf-infantry','dwarf-infantry'].map((u,i)=>`<div class="thumb face" style="width:${s}px;height:${s}px;box-shadow:0 0 0 1px ${i?'#57482c':'#e0b45c'}">${img(u+'.png')}${i?'':bar(62,'x')}</div>`).join('')}${`<div class="btn none" style="width:${s}px;height:${s}px"></div>`.repeat(2)}</div>`
+const info=(w)=>who=='hero'?`<div style="display:flex;gap:14px;height:100%"><div style="width:136px"><div class="face" style="height:138px">${img('dwarf-lord.png')}<div class="lvl">7</div></div><div style="display:grid;gap:4px;margin-top:6px">${bar(82)}${bar(60,'m')}${bar(35,'x')}</div></div><div style="flex:1"><h2 style="font-size:28px;line-height:1">Dwarf Hero</h2><p style="color:var(--soft);margin:2px 0 9px">Hits 246 / 300, mana 30 / 50</p>${st(HS)}</div></div>`
+ :who=='army'?`<h2 style="font-size:25px;line-height:1">18 units</h2><p style="color:var(--soft);margin:2px 0 10px">Click picks a type, Shift+click drops it</p><div class="row" style="gap:6px;flex-wrap:wrap">${thumbs(w>440?78:62)}</div>`
+ :`<div style="display:flex;gap:14px"><div style="width:104px"><div class="face" style="height:104px">${img('citadel-wbc2.jpg')}</div><div style="margin-top:6px">${bar(100)}</div></div><div><h2 style="font-size:25px;line-height:1">Citadel</h2><p style="color:var(--soft);margin:2px 0 8px">Level 2 of 5</p>${queue(w>440?52:40)}<p style="color:var(--soft);margin-top:5px">Dwarf Runner, 9 s</p></div></div>`
+const pop=S=='build'||S=='spells'
+let H=''
+if(P=='a'){
+ H+=plate(12,10,250,42,army,'top','padding:0 18px')+plate(1370,10,538,42,res+clock,'top','padding:0 18px;justify-content:space-between')
+ H+=at(12,62,84,84,`<div class="in" style="padding:0"><div class="face" style="height:100%">${img('dwarf-lord.png')}<div class="lvl" style="left:8px">7</div><div style="position:absolute;inset:auto 6px 5px">${bar(82)}</div></div></div>`,'plate')
+ H+=toast()+plate(12,856,466,212,info(466))+plate(484,856,346,212,`<div class="grid" style="grid-template-columns:repeat(5,1fr);grid-auto-rows:60px">${commands(15)}</div>`)
+ H+=(pop?popup(12,S=='build'?500:560,818,S=='build'?348:288,S=='build'?4:3,S=='build'?142:112,226):groups(14,818))+minimap(1642,802,266)
+}
+if(P=='b'){
+ H+=plate(12,10,250,42,army,'top','padding:0 18px')+plate(1370,10,538,42,res+clock,'top','padding:0 18px;justify-content:space-between')+toast()
+ // Hero: always here, whatever is selected
+ H+=plate(100,934,400,134,`<div style="margin-left:128px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px;line-height:1">Dwarf Hero</h2><span style="color:#8fc4f3;font-weight:700">30</span></div><div style="margin:6px 0 9px">${bar(60,'m')}</div><div class="grid" style="grid-template-columns:repeat(4,56px);grid-auto-rows:56px">${SPELL.slice(0,4).map(([f,,,],i)=>btn(g(f),'F'+(i+1),'magic')).join('')}</div></div>`)
+ H+=at(12,846,222,222,`<div class="round" style="width:100%;height:100%;padding:10px;background:conic-gradient(from 210deg,var(--hp) 0 246deg,#2a2d2a 246deg 300deg,#3b2f1c 300deg)"><div class="face round" style="height:100%;box-shadow:0 0 0 4px #17191c,0 0 0 5px #a8823a">${img('dwarf-lord.png')}</div></div><div class="lvl" style="left:98px;top:-6px;width:32px;height:40px;font-size:21px">7</div>`,'oval')
+ H+=minimap(1642,802,266)
+ H+=plate(1350,868,286,200,`<div class="grid" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:56px">${commands(12)}</div>`)
+ if(who!='hero')H+=plate(974,868,370,200,info(370))
+ H+=pop?popup(1350,S=='build'?322:392,558,S=='build'?474:404,S=='build'?4:3,S=='build'?128:104,0,1):groups(1352,830)
+}
+if(P=='c'){
+ H+=`<div class="at row solid" style="left:16px;top:12px;height:38px;gap:22px;padding:0 16px;background:#111316b8;border-radius:4px">${army}</div><div class="at row solid" style="right:16px;top:12px;height:38px;gap:22px;padding:0 16px;background:#111316b8;border-radius:4px">${res}${clock}</div>`+toast(12)
+ H+=at(16,946,118,118,`<div class="round" style="width:100%;height:100%;padding:6px;background:conic-gradient(from 210deg,var(--hp) 0 246deg,#2a2d2a 246deg 300deg,var(--mana) 300deg)"><div class="face round" style="height:100%">${img('dwarf-lord.png')}</div></div><div class="lvl" style="left:46px;top:-8px">7</div>`,'oval')
+ const mini=who=='hero'?`<h2 style="font-size:22px;line-height:1">Dwarf Hero</h2><p style="color:var(--soft);margin:3px 0 6px">246 / 300, mana 30</p>${bar(82)}<div style="height:3px"></div>${bar(60,'m')}`:who=='army'?`<div class="row" style="gap:5px">${thumbs(56)}</div>`:`<div style="display:flex;gap:12px;align-items:center"><div><h2 style="font-size:22px;line-height:1">Citadel</h2><p style="color:var(--soft);margin:3px 0 6px">Level 2 of 5</p>${bar(100)}</div>${queue(50)}</div>`
+ const mw=who=='hero'?210:who=='army'?326:390
+ H+=plate(142,978,mw,86,mini,'','padding:9px 12px')
+ const n=COM[who].length
+ H+=at(142+mw+8,1008,n*61-5,56,`<div class="grid" style="grid-template-columns:repeat(${n},56px);grid-auto-rows:56px">${commands(n)}</div>`)
+ H+=pop?popup(142,S=='build'?742:750,S=='build'?1180:1000,S=='build'?220:220,S=='build'?8:6,S=='build'?148:134,S=='build'?210:250):groups(142,938)
+ H+=minimap(1676,836,228,1)
+}
+document.body.insertAdjacentHTML('beforeend',H)
+</script><script src="measure.js"></script></body></html>

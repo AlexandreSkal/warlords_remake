@@ -302,6 +302,11 @@ ten art steps every unit follows and what each unit in Unreal misses (`content/a
 "Check animations" on it compares the clips that move each unit with the speed the match
 gives its present balance speed: `content/mechanics/move-speed.json` (T189, T324; `movement` in the standard).
 
+The UI page (`/game/ui`) lists the screens of the game (T538): art of kind `screen` in `content/art/ui/`, with the four
+steps of `content/art/screen-standard.json` and one picture for each state in a version. Their page is the one of units,
+plus "All options": every option side by side, "Start again from" another and "Draw another option" at any time. The
+lists of units leave them out; the Flow page has them. The orders are `screenGoals` in `server/art-flow.js`.
+
 Art marked as a building (`art-cli.js set <race> <id> --kind building`, T173) follows
 the eight steps of `content/art/building-standard.json` and has no Rig section. A slot can
 have a title (`art-cli.js title`): named options read "A · Barro e Ferro" in the Version

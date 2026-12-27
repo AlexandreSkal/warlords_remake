@@ -2,7 +2,7 @@
 // the pictures, one button to go on and one to ask for something else (T176).
 import { button, el, empty } from '../dom.js';
 import { api } from '../api.js';
-import { approve, idName, versionMedia } from '../art-data.js';
+import { approve, idName, isScreen, versionMedia } from '../art-data.js';
 import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 
 // The stages in their order and, in a row below, what goes beside them at any
@@ -59,20 +59,20 @@ function decision(art, { action, stages, level }, done, reload) {
     parts.push(el('p', {}, el('strong', {}, action.wait), ' Start from there' + (action.type === 'finish' ? '.' : '; this level can go in the same run.')),
       ['approve', 'finish'].includes(action.type) ? concept() : null);
   } else if (action.type === 'pick') {
-    parts.push(levels.node, el('p', {}, 'Choose one. Claude refines it into the final concept.'),
+    parts.push(levels.node, el('p', {}, 'Choose one. Claude refines it into the final ' + (isScreen(art) ? 'design.' : 'concept.')),
       action.options.length ? el('div', { class: 'flow-options' }, action.options.map(option =>
         el('article', { class: 'art-slot', 'aria-label': option.title }, el('h3', {}, option.title),
           versionMedia(art, option.key, versionOf(option.key, option.version), option.title),
           runButton('Choose ' + option.title, order({ option: option.key }), done)))) : empty('No options yet.'));
   } else if (action.type === 'approve') {
-    parts.push(el('p', {}, 'Is this the final concept? Everything after it is made from it.'),
+    parts.push(el('p', {}, isScreen(art) ? 'Is this the final design? The game is built from it.' : 'Is this the final concept? Everything after it is made from it.'),
       concept(), levels.node, runButton(action.label, order({ version: action.version }), done));
   } else if (action.type === 'launch') {
     const last = stages.findLast(stage => stage.state === 'done');
     if (last && action.label.startsWith('Approve')) parts.push(el('p', {}, 'Look at the result (' + last.name + ') below before you go on.'));
     parts.push(levels.node, runButton(action.label, order(), done));
   } else if (action.type === 'finish') {
-    parts.push(el('p', {}, 'It is in Unreal. Approve it to finish the art steps; that also approves the animation still in review.'),
+    parts.push(el('p', {}, 'It is in Unreal. Approve it to finish the art steps' + (isScreen(art) ? '.' : '; that also approves the animation still in review.')),
       versionMedia(art, action.key, versionOf(action.key, action.version), 'In the game ' + idName(art, action.key, action.version)),
       finishButton(art, action, reload, level));
   } else parts.push(el('p', {}, 'Finished: it is in the Unreal game and approved.'));

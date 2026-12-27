@@ -7,6 +7,7 @@ export const kinds = [['units', 'Units'], ['buildings', 'Buildings']];
 
 const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 
+export const isUnitArt = art => art.kind !== 'screen'; // a screen is in the UI page (T538)
 export const kindOf = art => (art.kind === 'building' ? 'buildings' : 'units');
 
 // The name and folder of new art. WBC2 puts the first level in the name of a
