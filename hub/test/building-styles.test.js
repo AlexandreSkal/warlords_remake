@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -31,7 +31,7 @@ async function setup(t) {
   };
   const picture = (unit, slot = 'character') => addFile({ content, media: join(root, 'media') },
     { race: 'dwarves', unit, stage: 'concept', slot, name: 'sheet.png', data: Buffer.from('x') });
-  return { content, get, picture };
+  return { root, content, get, picture };
 }
 
 test('the Dwarves have the original style and the one of the Citadel, and all their buildings say theirs', async () => {
@@ -125,10 +125,22 @@ test('a run is told the style, the buildings to follow and the ones not to', asy
   assert.equal(await styleOrders(content, { race: 'elves', unit: 'hall', kind: 'building' }), null);
 });
 
+test('the CLI keeps to the media folder beside its content, so a test never moves the real one (T544)', async t => {
+  const { root } = await setup(t);
+  const content = join(root, 'checkout/content');
+  await mkdir(content, { recursive: true });
+  const env = { ...process.env, HUB_CONTENT_DIR: content };
+  delete env.HUB_ART_MEDIA_DIR;
+  const run = (...args) => promisify(execFile)(process.execPath, [fileURLToPath(new URL('../server/art-cli.js', import.meta.url)), ...args], { env });
+  await run('create', 'dwarves', 'media-probe', 'Probe');
+  await run('delete', 'dwarves', 'media-probe');
+  assert.equal((await readdir(join(root, 'warlords-media/.trash'))).length, 1);
+});
+
 test('the CLI creates in a style, sets it and prints the styles', async t => {
-  const { content, picture } = await setup(t);
+  const { root, content, picture } = await setup(t);
   const cli = fileURLToPath(new URL('../server/art-cli.js', import.meta.url));
-  const run = async (...args) => (await promisify(execFile)(process.execPath, [cli, ...args], { env: { ...process.env, HUB_CONTENT_DIR: content } })).stdout;
+  const run = async (...args) => (await promisify(execFile)(process.execPath, [cli, ...args], { env: { ...process.env, HUB_CONTENT_DIR: content, HUB_ART_MEDIA_DIR: join(root, 'media') } })).stdout;
   await run('create', 'dwarves', 'citadel', 'Citadel', '--kind', 'building', '--style', 'granite-iron');
   assert.match(await run('create', 'dwarves', 'citadel', 'Citadel', '--kind', 'building', '--style', 'wbc2'), /dwarves\/citadel-wbc2/);
   await run('delete', 'dwarves', 'citadel-wbc2');
