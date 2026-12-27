@@ -28,4 +28,5 @@ even for critics or when Codex reaches its limit. Only the owner can, by hand
   blocking finding; `needs_owner_approval: true` waits as `review`.
 - The coordinator does not start new research or reverse-engineering
   tasks, does not change the profile, and does not touch secrets.
+- Each run deletes its own scratch files when it ends ("Scratch files" in `agents/README.md`).
 - The full procedure is `agents/runner/coordinator-prompt.md`.
