@@ -223,6 +223,16 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 		Test.Asked.Reset();
 		Screen.PressKey(EKeys::Escape);
 	}
+	Citadel->Level = 5; // the Dragon needs the highest Citadel and Eyrie
+	Eyrie->Level = 3;
+	for (const bool bKeys : {true, false})
+	{
+		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
+		bKeys ? (void)Screen.PressKey(EKeys::D) : Screen.Pick(TEXT("dragon"));
+		TestTrue(TEXT("a Dragon"), Test.Last(TEXT("train"), TEXT("dragon")) && Test.Asked.Last().Subject == Eyrie);
+		Test.Asked.Reset();
+		Screen.PressKey(EKeys::Escape);
+	}
 	UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, 12000.f, 0.f);
 	Test.Building(TEXT("brewery"), 1, 15000.f, 0.f);
 	Test.Building(TEXT("workshop"), 1, 18000.f, 0.f);

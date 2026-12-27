@@ -41,6 +41,7 @@
     "/Game/Warlords/RuneLord/BP_RuneLordUnit": "dwarves/runelord",
     "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord",
     "/Game/Warlords/Eagle/BP_EagleUnit": "dwarves/aaeg",
+    "/Game/Warlords/Dragon/BP_DragonUnit": "dwarves/aadr",
     "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista",
     "/Game/Warlords/BatteringRam/BP_BatteringRamUnit": "dwarves/asba",
     "/Game/Warlords/Catapult/BP_CatapultUnit": "dwarves/asca",

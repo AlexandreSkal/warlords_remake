@@ -28,5 +28,8 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 
 - **The fire is not in the clips.** Effect at the mouth (bones `head` and `jaw`), along -Y of `head`, 34 to 43 degrees down:
   `fire` frame 18 starts it, `hit` frame 21 is the damage, `fireEnd` frame 32 stops it.
+- In Unreal (T515) one ball of flames leaves on frame 18, from 1 m in front and 3 m up (table `leaves` of
+  `content/mechanics/missile-flight.json`), and does the damage where it arrives. At Speed 14 a blow lasts 0.85 s, so the clip plays
+  at about twice its speed. A steady jet, as in the concept, is not built: `UWarEffects::Breathe` could draw it.
 - Take the speeds from `flySpeed` in `clips.json` (`fly_speeds`, see `unreal/units/eagle.json`). Life bar and click area go up to it.
 - In Run the wing tips come down to about 0.7 m over the floor.
