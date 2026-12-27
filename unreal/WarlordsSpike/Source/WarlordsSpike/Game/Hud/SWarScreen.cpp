@@ -1028,9 +1028,9 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 		Sounds->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetWeatherSound(Each.Key); }, [this, Each] { return Screen->Weather().Sound() == Each.Key; })];
 	}
 	const TSharedRef<SHorizontalBox> Tunes = SNew(SHorizontalBox);
-	for (const TPair<EWarMusic, const TCHAR*>& Each : {TPair<EWarMusic, const TCHAR*>(EWarMusic::Ours, TEXT("Ours")), {EWarMusic::Wbc2, TEXT("WBC2")}, {EWarMusic::None, TEXT("Off")}})
+	for (const TPair<bool, const TCHAR*>& Each : {TPair<bool, const TCHAR*>(true, TEXT("On")), {false, TEXT("Off")}})
 	{
-		Tunes->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetMusic(Each.Key); }, [this, Each] { return Screen->Music().Whose() == Each.Key; })];
+		Tunes->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetMusic(Each.Key); }, [this, Each] { return Screen->Music().IsOn() == Each.Key; })];
 	}
 	const auto Tune = [this]
 	{

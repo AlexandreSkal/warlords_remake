@@ -292,9 +292,6 @@ what WBC2 does, what Warlords does and how far Unreal is. The files are read on 
 
 ## Effects
 
-`/game/music`, **Music** in the menu (T556), plays each piece of `../content/music/pieces.json` beside the one of
-WBC2, from `sounds/music/` of the media folder. Comments point at `pieces.<id>`.
-
 `/game/effects`, **Effects** in the menu (T280), shows the special effects of the game: what
 to decide, our films and what the reference games do. All of it is
 `../content/effects/library.json`, read on each load. A clip `blood` is `blood.mp4` in
