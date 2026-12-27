@@ -780,8 +780,8 @@
       "title": "Assembled"
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -879,6 +879,11 @@
     },
     "light": {
       "done": "2026-12-27T11:46:03.125Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-27T11:55:40.163Z",
       "by": "owner",
       "concept": "v001"
     }
