@@ -2089,7 +2089,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2154,9 +2154,387 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T23:21:27.650Z",
+          "author": "claude",
+          "note": "Same skeleton; only weights corrected: the iron cone and the bar ends of the standard no longer stretch when the banners swing (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "atdx.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9599993,
+              "sha256": "ee27d57b338958997a13a47167c25455c2e55763bfa9c762e9627c59caf53ba1"
+            },
+            {
+              "name": "atdx.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9996156,
+              "sha256": "a3f9eb45446fb53242a2d2c696513c37d8168b53594e578e75bbdbe018206885"
+            },
+            {
+              "name": "SK_Titan.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8953436,
+              "sha256": "46af4bf7b02b65de22c84c0a33d87db58f546c45023b82ad1280d3c79e9a3c39"
+            },
+            {
+              "name": "banner-fix.png",
+              "kind": "image",
+              "store": "content",
+              "size": 477622,
+              "sha256": "1fd98ee60021c92342ca4ba212c1b4c3b101c5699411f88d9522814ee769b767"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Skeleton"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:21:27.948Z",
+          "author": "claude",
+          "note": "They stand under the weight and breathe, king and bearers look about, the banners sway; WBC2 stands still. 3 s loop (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 866240,
+              "sha256": "c5275c781b85aef3b87ab45b8692391e11c0432f02a9d644496c640453c36b70"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 345134,
+              "sha256": "557b77b4ded37f7a21709549aa4565f13dcf70c1d62542c2e4be58d60333b85d"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 337198,
+              "sha256": "a7e1b07823af03a6964258949018cbeed8cf2f1772446c29258987c5e43fcc90"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1113764,
+              "sha256": "8336572cbe5900a457d1cc08d60299a0df40f265ab5a1d7f148b1044d3c8b5e0"
+            },
+            {
+              "name": "A_Titan_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 397372,
+              "sha256": "808417d1c386852fbff77b2ccb59e126853db4548931f5742e4c275399e007b5"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:21:28.219Z",
+          "author": "claude",
+          "note": "Slow march, all four in step and the throne level, as in WBC2; 145 cm/s, for when it is slowed (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 957631,
+              "sha256": "fd0230686cdd04bfed020d52579143c307f49eb690f526a80fbd4dc74976312d"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 531829,
+              "sha256": "860e3f5712a49dfb395e97690493fab50a936b3429d38d2a2fbd7fb176423678"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1848776,
+              "sha256": "e171c99b9d10641ac6235577dd3297e16a717a5ce751c201bfa24491c7e99c6a"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1099100,
+              "sha256": "034971b83efa7b0b042c1c40a073129e72e0c802177ceff02d43b5cc335ed1db"
+            },
+            {
+              "name": "A_Titan_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 294044,
+              "sha256": "678a06cec962735092bb2d0aec519ff217c2660c39bb8a20d0d0ed807248aead"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:21:28.592Z",
+          "author": "claude",
+          "note": "Carried at a run, all four in step, banners streaming; 450 cm/s, plays at 1.08 for its speed in the match, 488 (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 869904,
+              "sha256": "9ef1bd50d59b20339d1c2aeed3ffb8f94bbe083c80a70e43d6ed2808c01b035a"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 623664,
+              "sha256": "94ac0eb17ca08a2f9bf039bddedc3d7cd97089297ce972e0fb31192f082907ed"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2347635,
+              "sha256": "2fa5600d50d7bba776f3cc651d99bc1a9e9198bd60146676cb60e7c4f53a90ec"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1095036,
+              "sha256": "5321c09cd82d048cc82831535250f81059e3e68ba802ca4d2c030766c85a5389"
+            },
+            {
+              "name": "A_Titan_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 261916,
+              "sha256": "c257aa08b48e767a1111afdc13b90511c661a9943dc5cac49549ebdf4789b92e"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:21:28.962Z",
+          "author": "claude",
+          "note": "As WBC2: the king lifts the hammer before his face, leans forward with it and lowers it; the blast leaves on frame 13. 1.04 s. The magic itself is not made yet (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 895048,
+              "sha256": "6ae116cbb6d2199cae18b4cca416136f717d481fab6ae8004aa343b0dd4be0ad"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 299182,
+              "sha256": "12c8db505c6f4ac679cc3bcfc7c7db9f59229f257d0cb83a88b4ead70e96f2e8"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 963923,
+              "sha256": "1548d7486c30e075da1999b04c79f60a588fff515be39e1842651857c4618927"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1096948,
+              "sha256": "95618504201a1fc969164d9b6f7d5dd3346e22aeec08dbc6729a023a38f998d4"
+            },
+            {
+              "name": "A_Titan_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 297196,
+              "sha256": "8509fe3d52377a7a8904a943c6f40394d761bb7e17c2a1a8173a766bc3030a11"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:21:29.349Z",
+          "author": "claude",
+          "note": "Option 1, falls: the front men go down on their faces, the throne crashes to the ground and stays, the king slumps. Not in WBC2 (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 677324,
+              "sha256": "4e3d4556fd172d9c8efee4d3d458b4866f6e4140e84dc004906be32ef2306757"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 775333,
+              "sha256": "a6ceb2169af15f6d68d062398bffb41ffd1e55f0995de740f3a5fd02e6c5b914"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1554521,
+              "sha256": "ede380ca71b65faa5a61df32c16502d8a9320904878974cd89a09cd524bf2a31"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1123652,
+              "sha256": "893651961bbb61ba6fc79cb8123a1612941ae57dd8b6107d2aeafaec0d693f2d"
+            },
+            {
+              "name": "A_Titan_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 355660,
+              "sha256": "595a0d33827a36faaf524415b4f802e016ce951db5571f9cf0b19263a8ef590f"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-27T23:21:29.672Z",
+          "author": "claude",
+          "note": "Option 2, bursts as in WBC2: the throne shakes, the king lifts his hammer, all is heaved up and bursts on frame 20; nothing stays. Dust and splinters in the film are a stand-in (T559)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1034473,
+              "sha256": "e52039e630c64c3315366cd825daf0eeabfc944b215a7ac4286a11f893808123"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 678045,
+              "sha256": "5e061e1aa9c21f25f967d675a5d2ad2bb1b99d0605ff355c107f35d9e7a8a185"
+            },
+            {
+              "name": "Burst-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1259246,
+              "sha256": "fef198f563f9e2f64e9ad97bbc1a598fd8c5188102d53b97919864c016c0bcb8"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1102068,
+              "sha256": "e84fe586b6f8b5777aa960da514f5676602dcec4821cfc4ae6705a2ae7f54509"
+            },
+            {
+              "name": "A_Titan_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 304124,
+              "sha256": "9e35bdae57050efb241fe0da3252d24459d7d048ce26a14ed93a186357e7eb88"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   },
   "steps": {
