@@ -843,6 +843,123 @@
         }
       ],
       "title": "No jogo"
+    },
+    "upgrade/engineering": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:35.056Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 163922,
+              "sha256": "82c3d5849fb74fa43fb5245fd9af69d82f0d54a3031b5d7af6033b542128a465"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 225478,
+              "sha256": "81bb53b7c6c018cc3e155b1f602e1743ddf1d9827bb43e0ee3d1cf17f2813e18"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "engineering",
+              "code": "PENG"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Engineering"
+    },
+    "upgrade/masonry": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:14:35.302Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 182566,
+              "sha256": "5598035bcc7e704633d6704c843b95cb1e479c30371075b2f2453b0c0a01893b"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 215052,
+              "sha256": "c4df884ca7badb6385cb6898d3b1a3beb678127809bfd2d32333e2958dbc07fb"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "masonry",
+              "code": "PMAS"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Masonry"
+    },
+    "upgrade/siegecraft": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T23:15:42.935Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 181439,
+              "sha256": "ae86d0d9d4c1c02feb2f30bd62aee093ab2479d69dc54c235b5e4061799bea80"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 236102,
+              "sha256": "108ee5c9e79c909f2ec8bc4a46476ff9ecbb42fafdc1c8af21dba9ad4870dcfb"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "upgrade": {
+              "id": "siegecraft",
+              "code": "PSIE"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Siegecraft"
     }
   },
   "steps": {
