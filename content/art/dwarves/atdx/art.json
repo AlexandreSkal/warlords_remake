@@ -144,6 +144,20 @@
               "store": "content",
               "size": 1487789,
               "sha256": "8384b90695eaaf8e56f53a6cd348684860f2fa0457f82538169490dd29781892"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203386,
+              "sha256": "9ae9512c2c5d3de8ef05f2fc08453c9f231caf06940884596801d6c19db6419c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2703244,
+              "sha256": "dc7adcea25cddf175f24b8c868bdfb1da66d427b867df77455f124f7361af267"
             }
           ],
           "tool": {
