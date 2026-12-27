@@ -709,7 +709,7 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		.Padding(0.f)
 		.ColorAndOpacity_Lambda([Now] { return Now() && !Now()->Why.IsEmpty() ? FLinearColor(0.5f, 0.5f, 0.5f) : FLinearColor::White; })
 		[
-			SNew(SBox).WidthOverride(174.f).HeightOverride(78.f)
+			SNew(SBox).WidthOverride(204.f).HeightOverride(78.f)
 			[
 				SNew(SButton)
 				.ButtonStyle(&Art->Card)
