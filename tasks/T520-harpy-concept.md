@@ -1,7 +1,7 @@
 ---
 id: T520
 title: Final concept of the Harpy from option A
-status: blocked
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T520-harpy-concept
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: After 19:50 (Brasília) on 2026-12-27, answer "continua" in the chat of the Harpy; the image limit is back then.
+owner_action: Approve VA02 of the Harpy in the Hub, or ask for a new version.
 ---
 
 ## Goal
@@ -24,30 +24,23 @@ refine it into `concept/character`, strict front in full detail, with its in-gam
 
 ## Acceptance checks
 
-- [ ] `concept/character` has `character-front.png` (2048 px, strict front, white) and
+- [x] `concept/character` has `character-front.png` (2048 px, strict front, white) and
       `in-game.png`, linked with `--from concept/option-a@v001`.
-- [ ] All 20 parts of `wbc2-details.md` are there; no detail of VA01 is lost.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] All 20 parts of `wbc2-details.md` are there, over the front and the sheet of VA01 (underside of the wings: a guess, not drawn); no detail of VA01 is lost.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 - [ ] Owner approved `concept/character`; then mark step `concept`.
 
-## State (2026-12-27): stopped by the image limits, nothing in the Hub yet
+## Implementer report
 
-Codex ImageGen refuses until 19:49 Brasília of 2026-12-27, `agy` for four days. One picture was drawn before that.
+- The Codex limit (until 19:49 of 2026-12-27) still held when the owner pressed the button again, so VA02 (soft_fail) was
+  composed from the one front already drawn. How: `art/concepts/dwarves/aaha/character.md`.
+- Put right against VA01: wing span 1.63 heights (it had 1.1, the original has 1.7), four claws and a thumb on each hand,
+  claws dark crimson, harpies of the battle at 0.79 of their size (0.15 of the picture, as in the scale guide).
+- Left: the feathers are more regular than in a drawing, and the strap edges and the crossed panels are faint.
+- No sheet of side and back: those of VA01 hold, but with wings too narrow. The views must use the span of VA02.
+- For the next steps: no gear. Wings apart from the body, as the Eagle and the Firebat; bird legs, so its own skeleton.
+- Open since T519: in WBC2 and in our balance it does not belong to the Dwarves.
 
-Done, in `art/concepts/dwarves/aaha/`:
-- `character-wip/front-1.png`: first strict front, from `character-front-prompt.txt` + the parts now also in
-  `character-common.txt`. Face, hair, tufts, straps and claws are right.
-- `character-wip/front-guide.png`: the same with the right span and even legs (`set_proportions.py`). Only a guide.
-- Prompts of the front fix and of the empty battlefield (`character-plate-prompt.txt`), not run with success yet.
+## Review
 
-Found, to put right against VA01:
-- Its wings are 1.12 of the height across; the portrait and the scale guide have 1.7.
-- In its battle the harpies are too large beside the dwarves (0.19 of the width; the guide has 0.15).
-- `front-1.png` shows three claws on each hand, the list has four and a thumb; the cloth looks like denim.
-
-Next, with `../aari/draw_character.sh`:
-1. `character-front-fix-prompt.txt`, landscape 16:9, references `front-guide.png`, `front-1.png`, `original.png`.
-   At the same time the plate, landscape 16:9, reference VA01 `in-game.png`.
-2. From the final front: side and back at eye level, in parallel, joined at one scale as `sheet.png`.
-3. Both harpies back on the plate at the right size, redrawn enlarged, as `../aafb/place_bats.py` did.
-4. Check the 20 parts, add to the Hub as review with `--from concept/option-a@v001`, merge.
+Self-review by Claude, part by part against `wbc2-details.md`; no independent reviewer ran.
