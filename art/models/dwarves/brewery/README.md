@@ -70,3 +70,7 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
   posts (`ring_way`). The iron ball goes up a second slipway to the turret (`ball`); the barrels come last, on sleds.
 - The roofs: boards first, then the shingles one by one, row by row (`roofs`).
 - UV2 to UV5 of the GLB carry hours, path and kind (1 wheel, 2 jib, 3 load); the moves of the crane are in the `.json`.
+
+In Unreal since T496: `site_move.py` is the movement as shader code, `python3 verify_site_move.py <work>/brewery-going-up.npz`
+checks it, `unreal/scripts/blender/export_brewery.py` writes the files. See `unreal/NOTES.md`. The `.npz` made before T496 does not
+mark the arch as of the side: run `mesh` again.

@@ -720,8 +720,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -785,6 +785,64 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T02:38:32.714Z",
+          "author": "claude",
+          "note": "In the Unreal game (T496): the Brewery in a real match, in the game camera, beside Dwarf units, the Towers and a mine. Three versions by distance (10,273 / 5,136 / 1,850 triangles, one material); the arch of the door takes the colour of the side, a red one is in the last picture of the stages; built by the keys B and B and a true click, the construction follows the progress of the building.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3453672,
+              "sha256": "5e729ca41d646eaa2300610aa65bf7dcd040a6867b714e69a96c687a35d3ef66"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2806884,
+              "sha256": "31868cee115c136a1f4144d16972c7a92340e809a904322a88cf5652442e1804"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8676058,
+              "sha256": "35514e4d319bfa808db00461047784cdcf7d8aa6c1e4643ee36ded9200b59eb3"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1465946,
+              "sha256": "32c114b4213071c7f4229f2481bd911c6e2394acfdc2b1759a01934fedcdb3b5"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/ue/import_building.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Checked by its author, no independent review: inside the limits of the building standard, the shader moves every piece as the approved animation (0.2 mm), units walk round it, destroyed it leaves its own rubble. The sun of the match makes the shingles paler than in the approved picture, and the door looks to the left in the start view."
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "No jogo"
     }
   },
   "steps": {
@@ -815,6 +873,11 @@
     },
     "light": {
       "done": "2026-12-27T01:35:15.554Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T02:08:56.799Z",
       "by": "owner",
       "concept": "v001"
     }
