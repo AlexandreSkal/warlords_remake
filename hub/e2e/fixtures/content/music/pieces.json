@@ -1,0 +1,9 @@
+{
+  "format": "warlords-music",
+  "version": 1,
+  "summary": "Our pieces beside those of WBC2.",
+  "pieces": {
+    "intro": { "name": "Intro", "plays": "In the start menu.", "caption": "Brass and choir" },
+    "ambient-1": { "name": "Ambient 1", "plays": "During a match.", "caption": "Low drums" }
+  }
+}

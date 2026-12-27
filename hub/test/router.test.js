@@ -60,6 +60,7 @@ const paths = {
   '/systems/combat': 'legacy-systems',
   '/game/mechanics': 'mechanics-map',
   '/game/effects': 'effects',
+  '/game/music': 'music',
   '/mechanics': 'legacy-systems',
   '/mechanics/economy': 'legacy-systems',
   '/mechanics/combat': 'legacy-systems',

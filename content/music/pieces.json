@@ -1,0 +1,59 @@
+{
+  "format": "warlords-music",
+  "version": 1,
+  "summary": "The music of the game: our own pieces, each with the mood, key, pace and length of the one WBC2 plays at that moment, not its melody. In a match F10 changes between ours and WBC2's (F3) and goes to the next piece (F2).",
+  "always": "Instrumental medieval fantasy orchestral score for a real-time strategy game of the year 2002, acoustic orchestra and folk instruments, cinematic, no vocals, spacious hall reverb, clean studio mix",
+  "never": "vocals, singing, lyrics, rap, pop, electronic dance music, synthwave, drum machine, distorted electric guitar, lo-fi, noise",
+  "pieces": {
+    "intro": {
+      "name": "Intro",
+      "plays": "In the start menu, at a victory and at a defeat.",
+      "like": "Intro.mp3",
+      "seconds": 118,
+      "bpm": 120,
+      "key": "C minor",
+      "time": "4",
+      "caption": "Heroic war overture: a triumphant fanfare of trumpets and French horns over snare drum rhythms and timpani rolls, then a bold adventurous main theme for the full orchestra with sweeping strings, dramatic swells, a powerful climax and a final orchestral hit"
+    },
+    "ambient-1": {
+      "name": "Ambient 1",
+      "plays": "During a match, in turn with the other three.",
+      "like": "Ambient1.mp3",
+      "seconds": 222,
+      "bpm": 81,
+      "key": "G minor",
+      "time": "3",
+      "caption": "Dark brooding underscore for a kingdom at war: deep low drums and a heavy bass drone of cellos and double basses, a poignant soaring violin melody over warm violas, slow swells of grandeur in the middle, then calm again, ending quietly"
+    },
+    "ambient-2": {
+      "name": "Ambient 2",
+      "plays": "During a match, in turn with the other three.",
+      "like": "Ambient2.mp3",
+      "seconds": 244,
+      "bpm": 81,
+      "key": "C minor",
+      "time": "4",
+      "caption": "Mysterious journey through old lands: shimmering high strings, harp and a delicate bell-like celesta melody with solo woodwinds, slowly growing into a noble theme of horns and strings with timpani and large drums, falling back to a quiet mystery several times"
+    },
+    "ambient-3": {
+      "name": "Ambient 3",
+      "plays": "During a match, in turn with the other three.",
+      "like": "Ambient3.mp3",
+      "seconds": 304,
+      "bpm": 73,
+      "key": "C minor",
+      "time": "3",
+      "caption": "Majestic saga of a dwarven realm: a grand theme for full strings and woodwinds with tambourine and hand drums, a lyrical solo cello passage, a hushed middle part of harp and soft bells, a second powerful rise with low brass, and a long peaceful fading end"
+    },
+    "ambient-4": {
+      "name": "Ambient 4",
+      "plays": "During a match, in turn with the other three.",
+      "like": "Ambient4.mp3",
+      "seconds": 328,
+      "bpm": 91,
+      "key": "D minor",
+      "time": "4",
+      "caption": "Marching armies at dawn: quiet broad string chords and a lonely flute at first, then a steady march of field drums with low brass and driving string ostinatos, a grand emotional theme passed between the strings, a tense quiet passage, one more epic rise and a gentle close"
+    }
+  }
+}

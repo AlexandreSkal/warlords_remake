@@ -14,7 +14,6 @@ from datetime import datetime
 import numpy as np
 
 MEDIA = os.environ.get("WARLORDS_MEDIA", os.path.expanduser("~/Projects/warlords-media"))
-BORROWED = {"dwarf-hero": "dwarf-lord"}
 RATE = 44100
 PIECE = RATE // 10
 heard = np.fromfile(sys.argv[2], "<i2").astype(np.float64)
@@ -41,7 +40,7 @@ if not len(noise):
     sys.exit("VOICES FAIL: the recording is silent")
 failed, known = not said, None
 for index, (when, unit, line) in enumerate(said):
-    path = sorted(glob.glob(f"{MEDIA}/art/*/{BORROWED.get(unit, unit)}/voice/lines/*/{line}.wav"))[-1]
+    path = sorted(glob.glob(f"{MEDIA}/art/*/{unit}/voice/lines/*/{line}.wav"))[-1]
     with wave.open(path) as f:
         assert (f.getframerate(), f.getnchannels()) == (RATE, 1), path
         wav = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float64)

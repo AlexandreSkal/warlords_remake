@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
+#include "Game/Music/WarMusic.h"
 #include "Game/WarPlayerController.h"
 #include "Game/Weather/WarWeather.h"
 #include "WarScreen.generated.h"
@@ -173,6 +174,9 @@ public:
 	void SetTime(EWarTime Wanted);
 	void SetSky(EWarSky Wanted);
 	void SetWeatherSound(EWarWeatherSound Wanted);
+	/** Whose music, or none (T556). */
+	UWarMusic& Music() const;
+	void SetMusic(EWarMusic Wanted);
 	FString BloodName() const;
 	void NextBlood();
 	void Restart();

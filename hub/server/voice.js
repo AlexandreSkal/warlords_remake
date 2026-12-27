@@ -45,7 +45,8 @@ export function createVoices({ content, media, reference, python, script, design
     const records = races.find(entry => entry.id === art.race)?.units ?? [];
     const record = records.find(entry => entry.id === art.unitId) ?? records.find(entry => entry.id === art.unit)
       ?? records.find(entry => plain(entry.name) === plain(art.name));
-    const code = record && String(record.code ?? record.id).toUpperCase();
+    // The catalog leaves out what is not trained, as a hero: his art names his WBC2 code (T556).
+    const code = String(record?.code ?? record?.id ?? art.unitId ?? '').toUpperCase();
     const seen = new Set();
     return Object.values((code && sounds.units[code]) ?? {}).flat()
       .map(file => ({ name: lineName(file), from: join(reference, 'sounds/speech', file) }))

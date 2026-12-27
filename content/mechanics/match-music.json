@@ -1,0 +1,52 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "match-music",
+  "name": "Music of the match",
+  "status": "implemented",
+  "category": "interface",
+  "summary": "Which music plays in the start menu, during a match and at its end. Only sound: it never changes a match.",
+  "parameters": [
+    {
+      "id": "volume",
+      "type": "number",
+      "default": 45,
+      "description": "Loudness of the music, in percent of the recording."
+    },
+    {
+      "id": "under-voice",
+      "type": "number",
+      "default": 55,
+      "description": "What is left of that loudness while a unit speaks, in percent."
+    },
+    {
+      "id": "pause",
+      "type": "number",
+      "default": 3,
+      "description": "Seconds of silence between two pieces."
+    },
+    {
+      "id": "fade",
+      "type": "number",
+      "default": 2,
+      "description": "Seconds a piece takes to fade out when the match begins or ends, or the player asks for the next one."
+    }
+  ],
+  "tables": [
+    {
+      "id": "tracks",
+      "name": "What may play when",
+      "columns": ["Moment", "Piece"],
+      "rows": [
+        ["menu", "intro"],
+        ["match", "ambient-1"],
+        ["match", "ambient-2"],
+        ["match", "ambient-3"],
+        ["match", "ambient-4"],
+        ["victory", "intro"],
+        ["defeat", "intro"]
+      ]
+    }
+  ],
+  "notes": "Pieces and moments from WBC2 (Music/Battlecry2.ini, 0x5062f0, 0x5065d0; reverse-engineering/notes/sounds.md): it draws one of the four when it is silent, looks every five seconds, and may repeat one. Ours: all four are heard before one comes again, never the same twice in a row, and the music steps back while a unit speaks. Read by Unreal (T556). Making the pieces: art/pipeline/music/README.md."
+}

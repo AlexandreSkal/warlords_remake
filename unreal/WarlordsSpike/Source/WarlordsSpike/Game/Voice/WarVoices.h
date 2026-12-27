@@ -34,6 +34,9 @@ public:
 	/** Says a line if it may speak now. */
 	bool Say(const UWarUnit& Unit, EWarVoice Kind);
 
+	/** Whether a line is being said now. */
+	bool IsSpeaking() const;
+
 	/** A line that was not imported, for a test. Its name is that of the file, such as select-1. */
 	void Teach(FName Voice, FName Line, float Seconds);
 
@@ -59,7 +62,6 @@ private:
 
 	/** Loads its sounds the first time. */
 	FVoice& VoiceOf(FName Type);
-	static FName VoiceName(FName Type);
 	int32 Draw(int32 Lines, int32 Last);
 	bool IsOwn(const UWarBody& Body) const;
 

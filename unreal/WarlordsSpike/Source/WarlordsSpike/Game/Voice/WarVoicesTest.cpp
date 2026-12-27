@@ -18,7 +18,7 @@ namespace
 		{
 			Player = World->SpawnActor<AWarPlayerController>();
 			Voices = World->GetSubsystem<UWarVoices>();
-			for (const TCHAR* Voice : {TEXT("dwarf-lord"), TEXT("dwarf-infantry"), TEXT("dwarven-smith")})
+			for (const TCHAR* Voice : {TEXT("dwarf-hero"), TEXT("dwarf-infantry"), TEXT("dwarven-smith")})
 			{
 				for (const TCHAR* Line : {TEXT("select-1"), TEXT("select-2"), TEXT("select-3"), TEXT("order-1"), TEXT("order-2"), TEXT("ready"), TEXT("deathblow"), TEXT("conversion")})
 				{
@@ -77,7 +77,7 @@ bool FWarVoiceAnswerTest::RunTest(const FString&)
 
 	Test.Run(2.f);
 	Test.Player->Select({A, B, Hero});
-	TestEqual(TEXT("the hero answers for his men, with the voice of the lord"), Test.Heard(), TEXT("dwarf-lord select"));
+	TestEqual(TEXT("the hero answers for his men, with his own voice"), Test.Heard(), TEXT("dwarf-hero select"));
 
 	Test.Run(2.f);
 	Test.Player->Select({Enemy});
@@ -140,7 +140,7 @@ bool FWarVoiceNewsTest::RunTest(const FString&)
 {
 	FVoiceWorld Test;
 	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
-	TestEqual(TEXT("a new unit reports"), Test.Heard(), TEXT("dwarf-lord ready"));
+	TestEqual(TEXT("a new unit reports"), Test.Heard(), TEXT("dwarf-hero ready"));
 	Test.Run(2.f);
 	Test.Unit(TEXT("dwarf-infantry"), 2, 9000.f, 0.f);
 	TestEqual(TEXT("not that of the enemy"), Test.Heard(), FString());
@@ -152,7 +152,7 @@ bool FWarVoiceNewsTest::RunTest(const FString&)
 
 	Test.Run(10.f);
 	Test.Unit(TEXT("dwarven-smith"), 2, 9000.f, 1800.f)->Hurt(100000.f, Hero);
-	TestEqual(TEXT("a last blow"), Test.Heard(), TEXT("dwarf-lord deathblow"));
+	TestEqual(TEXT("a last blow"), Test.Heard(), TEXT("dwarf-hero deathblow"));
 	Test.Run(3.f);
 	Test.Unit(TEXT("dwarven-smith"), 2, 9000.f, 1800.f)->Hurt(100000.f, Hero);
 	TestEqual(TEXT("not one after the other"), Test.Heard(), FString());
@@ -164,7 +164,7 @@ bool FWarVoiceNewsTest::RunTest(const FString&)
 	Convert.Target = Mine;
 	Hero->Give(Convert);
 	Mine->SetSide(1);
-	TestEqual(TEXT("what the hero converts"), Test.Heard(), TEXT("dwarf-lord conversion"));
+	TestEqual(TEXT("what the hero converts"), Test.Heard(), TEXT("dwarf-hero conversion"));
 	return true;
 }
 
