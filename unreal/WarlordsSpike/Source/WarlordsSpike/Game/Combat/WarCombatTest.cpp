@@ -270,6 +270,51 @@ bool FWarCombatOrdersTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatBreathTest, "Combat.Breath")
+bool FWarCombatBreathTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Dragon = Test.Unit(TEXT("dragon"), 1, -9000.f, 0.f); // so far away only its breath counts
+	Test.Occupy(*Dragon);
+	const FName Type(TEXT("dwarf-infantry"));
+	UWarUnit* Meant = Test.Dummy(Type, 2, 600.f, 0.f);
+	TArray<UWarUnit*> Ring;
+	for (int32 Index = 0; Index < 10; ++Index)
+	{
+		const float Turn = Index / 10.f * UE_TWO_PI;
+		Ring.Add(Test.Dummy(Type, 2, 600.f + 200.f * FMath::Cos(Turn), 200.f * FMath::Sin(Turn)));
+	}
+	UWarUnit* Far = Test.Dummy(Type, 2, 1200.f, 0.f);
+	UWarUnit* Friend = Test.Dummy(Type, 1, 700.f, 60.f);
+	TMap<UWarBody*, float> Lost;
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody* By) { if (By == Dragon) { Lost.FindOrAdd(&Body) += Amount; } });
+	FWarShot Shot;
+	Shot.By = Test.Combat.Fighter(*Dragon);
+	Shot.Kind = Shot.By.Arms->Missile;
+	Shot.Shooter = Dragon;
+	Shot.Meant = Meant;
+	Shot.Side = 1;
+	Shot.From = FVector(600.f, 0.f, 900.f); // from above, so that nobody stands in its way
+	Shot.To = FVector(601.f, 0.f, 60.f);
+	Test.Missiles.Launch(Shot);
+	Test.Run(1.f);
+	const float Whole = WarRules::ShotDamage(Shot.By, Test.Combat.Fighter(*Meant));
+	TestEqual(TEXT("who it is meant for takes all of it"), Lost.FindRef(Meant), Whole);
+	int32 Scorched = 0;
+	for (UWarUnit* Each : Ring)
+	{
+		if (const float* Took = Lost.Find(Each))
+		{
+			++Scorched;
+			TestEqual(TEXT("three quarters beside him"), *Took, FMath::FloorToFloat(Whole * 0.75f));
+		}
+	}
+	TestEqual(TEXT("at most 8 of those around burn with him"), Scorched, 8);
+	TestFalse(TEXT("nobody 6 m away"), Lost.Contains(Far));
+	TestFalse(TEXT("no friend"), Lost.Contains(Friend));
+	return true;
+}
+
 WAR_TEST(FWarCombatMissileTest, "Combat.Missiles")
 bool FWarCombatMissileTest::RunTest(const FString&)
 {

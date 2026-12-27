@@ -58,7 +58,11 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	TestTrue(TEXT("the stone of a Catapult leaves on frame 21 of 51"), FMath::IsNearlyEqual(Unit(TEXT("catapult")).Arms->Contact, 20.f / 50.f, 0.001f));
 	TestTrue(TEXT("from its sling, high over the machine"), Unit(TEXT("catapult")).Arms->Leaves.Equals(FVector2f(75.f, 530.f)));
 	TestTrue(TEXT("the fire of a Dragon leaves on frame 18 of 44"), FMath::IsNearlyEqual(Unit(TEXT("dragon")).Arms->Contact, 17.f / 43.f, 0.001f));
-	TestTrue(TEXT("from its mouth, ahead of it and up in the air"), Unit(TEXT("dragon")).Arms->Leaves.Equals(FVector2f(100.f, 300.f)));
+	TestTrue(TEXT("from its mouth, ahead of it and up in the air"), Unit(TEXT("dragon")).Arms->Leaves.Equals(FVector2f(130.f, 240.f)));
+	TestTrue(TEXT("it breathes, it does not throw a ball"), Unit(TEXT("dragon")).Arms->Missile->Id == TEXT("breath"));
+	TestEqual(TEXT("over at most 8 around the one it hits"), Unit(TEXT("dragon")).Arms->Missile->Around, 8);
+	TestEqual(TEXT("a RuneLord still throws a ball for one"), Unit(TEXT("runelord")).Arms->Missile->Around, 0);
+	TestTrue(TEXT("and it reaches who flies"), Unit(TEXT("dragon")).Arms->bAir);
 	TestTrue(TEXT("a bolt from the height of its bow, as told by the body"), Unit(TEXT("ballista")).Arms->Leaves.IsZero());
 	TestTrue(TEXT("the log of a Battering Ram lands on frame 30 of 51"), FMath::IsNearlyEqual(Unit(TEXT("battering-ram")).Arms->Contact, 29.f / 50.f, 0.001f));
 	TestTrue(TEXT("the second paw of a Griffon lands on frame 17 of 32"), FMath::IsNearlyEqual(Unit(TEXT("griffon")).Arms->Contact, 16.f / 31.f, 0.001f));

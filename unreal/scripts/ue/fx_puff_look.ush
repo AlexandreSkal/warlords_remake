@@ -1,5 +1,5 @@
 // What a puff looks like (T280): Look is age 0-1, kind (0 fire, 1 smoke,
-// 2 dust, 3 blood, 4 spark), seed. Returns colour times opacity; Opacity
+// 2 dust, 3 blood, 4 spark, 5 flame), seed. Returns colour times opacity; Opacity
 // covers what is behind, so light may add up without covering.
 struct FFx
 {
@@ -16,6 +16,28 @@ Opacity = 0.0;
 float age = Look.x, seed = Look.z * 61.0;
 int kind = int(Look.y + 0.5);
 if (age <= 0.0 || age >= 1.0) return 0.0;
+if (kind == 5)
+{
+	// Burning gas (Sheet, made by scripts/blender/make_flames.py): two clouds of 32 pictures,
+	// red how much burns in the line of sight, green its soot.
+	float at = min(age * 31.0, 30.99), n = floor(at);
+	float first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
+	float2 one = (float2(fmod(n, 8.0), floor((n + first) / 8.0)) + UV) / 8.0;
+	n += 1.0;
+	float2 two = (float2(fmod(n, 8.0), floor((n + first) / 8.0)) + UV) / 8.0;
+	float2 gas = lerp(Texture2DSample(Sheet, SheetSampler, one).rg, Texture2DSample(Sheet, SheetSampler, two).rg, at - n + 1.0);
+	// The thin of it goes out first, so that tongues are left and not a mist.
+	float burns = saturate((gas.r - lerp(0.05, 0.33, age)) * 1.55) * saturate(age * 14.0) * saturate((1.0 - age) * 3.5) * saturate(Room / 40.0) * Strength;
+	// It cools on its way: white and yellow at the teeth, then orange, then dark red.
+	float heat = burns * lerp(1.15, 0.5, saturate(age * 1.25));
+	float3 fire = lerp(float3(0.22, 0.006, 0.0005), float3(1.05, 0.13, 0.002), saturate(heat * 2.6));
+	fire = lerp(fire, float3(1.9, 0.62, 0.015), saturate(heat * 2.6 - 0.9));
+	fire = lerp(fire, float3(3.4, 2.0, 0.30), saturate(heat * 2.4 - 1.55));
+	float soot = gas.g * saturate(age * 2.0 - 0.7) * (1.0 - age) * 0.7;
+	float seen = saturate(burns * 1.35);
+	Opacity = saturate(seen * 0.8 + soot);
+	return fire * Glow * seen + Smoke * soot;
+}
 float2 q = UV * 2.0 - 1.0;
 float edge = 1.0 - length(q);
 if (edge <= 0.0) return 0.0;

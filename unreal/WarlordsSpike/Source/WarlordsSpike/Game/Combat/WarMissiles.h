@@ -31,6 +31,7 @@ struct FWarShot
 	FVector At(float Time) const;
 };
 
+DECLARE_MULTICAST_DELEGATE_OneParam(FWarOnShotStart, const FWarShot&);
 /** A missile is over, struck or not; where it was then. */
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnShotEnd, const FWarShot&, const FVector& /*At*/);
 
@@ -43,6 +44,8 @@ class WARLORDSSPIKE_API UWarMissiles : public UTickableWorldSubsystem
 public:
 	/** Sends it off; Seconds is worked out here. */
 	void Launch(FWarShot Shot);
+	/** As soon as it leaves. */
+	FWarOnShotStart OnStart;
 	const TArray<FWarShot>& InTheAir() const { return Shots; }
 	FWarOnShotEnd OnEnd;
 
@@ -57,6 +60,7 @@ private:
 	bool Fly(FWarShot& Shot, const FVector& Start, const FVector& End);
 	void Land(FWarShot& Shot);
 	void Strike(FWarShot& Shot, UWarBody& Body, float Share = 1.f);
+	/** Those around At: a stone all of them, in two rings; a breath the nearest few. */
 	void Burst(FWarShot& Shot, const FVector& At);
 	bool MayHit(const FWarShot& Shot, const UWarBody& Body) const;
 	UInstancedStaticMeshComponent* Look(FName Kind);

@@ -11,7 +11,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Flame };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
@@ -49,6 +49,8 @@ public:
 	int32 Stains(EWarStain Kind) const;
 	/** Lines behind arrows and bolts that are still to be seen. */
 	int32 Trails() const;
+	/** Mouths that pour fire now. */
+	int32 Jets() const { return Breaths.Num(); }
 	EWarBlood BloodOf(const UWarBody& Body) const;
 
 	/** What the player chose: 0 none, 1 some, 2 much. */
@@ -68,8 +70,8 @@ public:
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
 	void Crumble(const FVector& At, float Radius, float Seconds);
-	/** Fire poured from a mouth onto the ground, which goes from To to End. Only to be seen. */
-	void Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds);
+	/** Fire poured from a mouth onto the ground, which goes from To to End; it ends with the life of By. Only to be seen. */
+	void Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds, UWarBody* By = nullptr);
 	/** Sets a body alight for so long. Only to be seen. */
 	void Burn(UWarBody& Body, float Seconds);
 
@@ -81,12 +83,14 @@ public:
 private:
 	struct FLine { FVector From, To; double Born = 0.0, Ends = 0.0; float Seconds = 0.f, Top = 0.f, Width = 0.f, Tail = 0.f; };
 	struct FLying { EWarStain Kind; double Ends = 0.0; };
-	struct FBreath { FVector From, To, End; double Began = 0.0; float Seconds = 0.f; float Owed = 0.f; float Marked = 0.f; };
+	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Owed = 0.f, Rolls = 0.f, Marked = 0.f; };
 	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; };
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
+	void Started(const FWarShot& Shot);
+	void Pour(FBreath& Each, float DeltaTime);
 	void Ended(const FWarShot& Shot, const FVector& At);
 	bool Bleeds(const UWarBody& Body) const;
 	/** The figure lies there for a while; the oldest makes room. For the rules it is gone sooner (UWarUnit::Die). */
@@ -113,5 +117,6 @@ private:
 	TArray<FCrumbling> Crumbles;
 	TSet<FName> DryTags, DryRaces, DryUnits;
 	int32 NextPuff = 0, NextStain = 0, NextLine = 0, MostStains = 0, MostFallen = 0;
+	float BreathSeconds = 0.f, BreathWidth = 0.f, MouthRises = 0.f;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;
 };

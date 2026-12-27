@@ -46,7 +46,7 @@ namespace
 				for (const TArray<FString>& Row : Table->Rows)
 				{
 					const auto Cell = [&](int32 Column) { return FCString::Atof(*Row[Column]); };
-					Kinds.Add({FName(*Row[0]), Cell(1) * War::Cell, Cell(2), Cell(3) > 0.f, Cell(4) > 0.f, Cell(5) > 0.f, Cell(6) > 0.f, Cell(7) > 0.f});
+					Kinds.Add({FName(*Row[0]), Cell(1) * War::Cell, Cell(2), Cell(3) > 0.f, Cell(4) > 0.f, Cell(5) > 0.f, Cell(6) > 0.f, Cell(7) > 0.f, int32(Cell(8))});
 				}
 			}
 			Above = Values.Number(TEXT("high-ground"), TEXT("multiplier"));

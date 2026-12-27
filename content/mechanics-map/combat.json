@@ -415,7 +415,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Dragon burns only its target (T515); the 75% around it is not built, nor the Dragonliche."
+        "note": "The Dragon breathes a cone of fire: its target in full, up to 8 more within 1.5 cells at 75%, fliers too (T525). The Dragonliche is not built."
       }
     },
     {

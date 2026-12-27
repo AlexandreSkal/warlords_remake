@@ -88,6 +88,38 @@ bool FWarEffectsFireTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarEffectsBreathTest, "Effects.Breath")
+bool FWarEffectsBreathTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	UWarUnit* Dragon = Test.Unit(TEXT("dragon"), 1, 0.f, 5000.f);
+	UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	FWarMissileKind Fire;
+	Fire.Id = TEXT("breath");
+	Fire.Speed = 2600.f;
+	FWarShot Shot;
+	Shot.Kind = &Fire;
+	Shot.Shooter = Dragon;
+	Shot.From = FVector(130.f, 5000.f, 240.f);
+	Shot.To = FVector(910.f, 5000.f, 60.f);
+	Shot.bHarmless = true;
+	Missiles.Launch(Shot);
+	Test.Run(0.1f);
+	TestEqual(TEXT("the fire pours out of its mouth"), Test.Effects.Jets(), 1);
+	TestEqual(TEXT("the ground burns only when it gets there"), Test.Scorched(), 0);
+	Test.Run(0.3f);
+	TestEqual(TEXT("it still pours when the first of it has arrived"), Test.Effects.Jets(), 1);
+	TestTrue(TEXT("where the ground is black"), Test.Scorched() > 0);
+	Test.Run(0.5f);
+	TestEqual(TEXT("then it takes breath"), Test.Effects.Jets(), 0);
+	Missiles.Launch(Shot);
+	Test.Run(0.1f);
+	Dragon->Hurt(100000.f, nullptr);
+	Test.Run(0.1f);
+	TestEqual(TEXT("a dead one breathes no fire"), Test.Effects.Jets(), 0);
+	return true;
+}
+
 WAR_TEST(FWarEffectsManyTest, "Effects.Many")
 bool FWarEffectsManyTest::RunTest(const FString&)
 {

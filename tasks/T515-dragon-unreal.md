@@ -1,7 +1,7 @@
 ---
 id: T515
 title: The Dragon in the Unreal game, breathing its fire from the mouth
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T515-dragon-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Dragon in the Hub and approve it in the game, or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ Owner request from the Hub Flow (2026-12-27): art step `unreal` of the Dragon, a
 - [x] Trained at the Eyrie by button and by key
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Owner approves `model/assembled` v002; then mark `audit`
+- [ ] Owner approves `model/assembled` v002: refused for its attack; goes on in T525
 
 ## Implementer report
 

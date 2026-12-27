@@ -16,6 +16,7 @@ struct FWarMissileKind
 	bool bWeakOnBuildings = false;
 	bool bHeightDamage = false;
 	bool bHeightRange = false;
+	int32 Around = 0;  // a breath: how many beside the one it hits it burns at most
 };
 
 /** How a type fights, read once from its sheet and its rules. */
