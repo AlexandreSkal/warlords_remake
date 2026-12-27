@@ -718,6 +718,73 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:58:09.811Z",
+          "author": "claude",
+          "note": "The Brewery going up, 55 s, in the game camera: empty ground, foundation (0.30), half built (0.56), finished (T488). One number drives it all. Second film: the work stops, is taken down again, stops and goes on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 17951827,
+              "sha256": "d629b1b6d9c51bb9660a48d4042830ba863c81312257b3d5bd2c2b25f704e742"
+            },
+            {
+              "name": "stop-and-back.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4519275,
+              "sha256": "850fb8a5cfb46cc64998af4e2d95244e068fbeafbf7ec293e5a9f8ab15f202c1"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4608954,
+              "sha256": "1458afbe13edd8ccc99d4413091d44aea33a72efaaa783ae7503e317e0047445"
+            },
+            {
+              "name": "brewery-going-up.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30611020,
+              "sha256": "d531b294ff19143696720d5639c5a66e6f0cb9dbf62c70a669e70a3977ec0ade"
+            },
+            {
+              "name": "brewery-going-up.json",
+              "kind": "file",
+              "store": "media",
+              "size": 44915,
+              "sha256": "c814599b5a732973e9a74fe2f8435c397845ae9c20d3463d537ecc73d74c41b0"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "going_up.py",
+            "settings": "art/models/dwarves/brewery/run_going_up.sh, 24 fps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify_going_up.py passes: the approved stages at 0.30 and 0.56 and the approved light model at the end. The order after stage 2 is in no approved picture: ring of the roof pushed up a slipway, ball rolled up another one, barrels on sleds. Smiths may pass through things, and in the second film one stands in the air for a moment when his scaffold is taken down. Not in Unreal yet."
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

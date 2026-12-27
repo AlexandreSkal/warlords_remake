@@ -5,5 +5,141 @@
   "unit": "aadr",
   "name": "Dragon",
   "unitId": "aadr",
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:13.544Z",
+          "author": "claude",
+          "note": "The WBC2 dragon itself as a real animal: all red, wedge head on a thin neck, yellow lyre horns, bat wings with blue finger bones. No gear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 881939,
+              "sha256": "647c5d31456d4b8b3577c353f2c843eaeb08eca6e624c64837e4b47ccdb58024"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2507159,
+              "sha256": "093386ccb204ddd138ae0697f138c3aa806aadc75e7b35d517f7d6daaa40caf3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-a.txt, then fix-prompt.txt + option-a-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 19 parts are there, at their places and in their colours. Horns a little thicker than on the sprite; in the battle the neck is thicker than in the sheet."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Vermelho com Pontas Azuis"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:14.183Z",
+          "author": "claude",
+          "note": "The same dragon, older and heavier: brick red cracked hide, thicker neck and horns, wing bones wrapped in blue wool, a blue cloth on the back held by a leather strap",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1933176,
+              "sha256": "bf95caa091227c83a5eb8ef9aa2da537c67de5a6ca4a4890a62eb4056cd835a3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2239939,
+              "sha256": "d3a3646124c26b0cb3ab2471cd814e6f007025afb8b731d3166c14a8751c228a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-b.txt, then fix-prompt.txt + option-b-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every identifying part is there. In the battle the wool on the wing bones looks like smooth sleeves and the ankle rings do not show."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Lã e Couro Velho"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-27T01:57:14.887Z",
+          "author": "claude",
+          "note": "The same dragon as a lean hunter: long swept horns, three cheek spikes, dark band along the back, and a blue stain along the rear edge of the wings",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1610266,
+              "sha256": "59f06ae06a2496df38cb71258726d285993326a48c8c3f7c2f4bf249b913057d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2291161,
+              "sha256": "854123509ece58532bd92d1d52ff066b71852df0fb1b583b23ccf537b2ef386c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/option-prompt.txt + option-c.txt, then fix-prompt.txt + option-c-fix.txt",
+            "references": [
+              "WBC2 Dragon portrait, six game views and head (AADR), enlarged",
+              "scale guide, art/concepts/dwarves/aadr/scale",
+              "dwarf-infantry character v005 in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The views differ: from the front at eye level only one finger end shows under each wing, and in the battle the blue rear band is weaker than in the sheet."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Asas de Borda Azul"
+    }
+  }
 }
