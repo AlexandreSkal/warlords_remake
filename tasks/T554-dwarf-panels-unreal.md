@@ -1,7 +1,7 @@
 ---
 id: T554
 title: The match in Unreal shows the panel backgrounds of the Dwarves
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T554-dwarf-panels-unreal
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the match with the Dwarf panels (Hub, Game, UI, Panel backgrounds, or play a match) and approve model/assembled or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -59,4 +59,4 @@ of its side: the match pictures show it. No independent reviewer or critic ran.
 
 ## Review
 
-(Reviewer and critic findings, decision.)
+Accepted by the owner in the chat, 2026-12-27. No independent reviewer or critic ran.
