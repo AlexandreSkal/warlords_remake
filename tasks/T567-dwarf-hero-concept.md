@@ -1,7 +1,7 @@
 ---
 id: T567
 title: Final concept of the Dwarf Hero from option A
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T567-dwarf-hero-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve concept/character (VA02) in the Hub, or ask for a change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ The owner picked option A, Fiel: Colar de Ouro e Cinco Estrelas (VA01, Hub butto
       linked with `--from concept/option-a@v001`.
 - [x] Checked against the 28 parts of `wbc2-details.md`: all are in the detailed pictures.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner approved `concept/character`.
+- [x] Owner approved `concept/character` (2026-12-27).
 
 ## Implementer report
 

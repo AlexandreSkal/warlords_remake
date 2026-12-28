@@ -936,6 +936,67 @@
             "animation/death@v002"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-27T23:56:13.359Z",
+          "author": "claude",
+          "note": "10% smaller than VA04, as the owner asked: span 1.69 m (VA03 had 2.88, the Eagle 2.60). in-game.png beside an Eagle, a Dwarf Infantry and a Dwarf Lord; in-game-before-after.png: VA04 left, this one right; in-match-hud.png: usual distance of the match; in-match.png and in-game.mp4: attacks a red Berserker. No fire yet: VFX track (T560)",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3998326,
+              "sha256": "660190d64fcb6b93d46f72b63d9aa44514a96d18a6cc2e53222c8f6ef3b61c9b"
+            },
+            {
+              "name": "in-game-before-after.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2036543,
+              "sha256": "8b795927546c19a062c962d4023af3b1e0ad06cb7fa60b6e4c8573c546c5d0c3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3660745,
+              "sha256": "35f9d86f50703a2b198b0d23ac5d693963090ccdfa226c003afd8459b9cc65c0"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3921407,
+              "sha256": "10674bb743150fde3ac599826a98f0e0388b2f2d0079c538e2cd1d55cae05b6f"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1210548,
+              "sha256": "f606dd396f4336fca30c73da1589b2288b3ef9be8b79654b50e57e51bce74927"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/firebat.json, size 0.585; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Inside the standard; selected and sent to attack by clicks in a match. Without the effects it attacks with no fire to be seen; the death was not filmed again"
+          },
+          "sources": [
+            "rig/body@v002",
+            "animation/idle@v001",
+            "animation/walk@v001",
+            "animation/run@v001",
+            "animation/attack@v001",
+            "animation/death@v002"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Assembled"
