@@ -202,6 +202,95 @@
         }
       ],
       "title": "Corpo em T-pose"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:19.117Z",
+          "author": "claude",
+          "note": "Source of the detail, not the game model (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1790880,
+              "sha256": "2911d49a3704fa0a53bba9afb0b31c82484672f0d483552b2b3badda468ffd4e"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3512335,
+              "sha256": "c43e5580c5658e6a6712db38894d0c16827d79e6ae0dce8c216238741d357a8d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33300744,
+              "sha256": "15311b878158305f3bcb738d3fa068d54c8f429121d267d86b7d4c10217c6084"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-1b53-7c2f-abd9-1cc06bcf0476"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em alta definição"
+    },
+    "model/weapon": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:19.294Z",
+          "author": "claude",
+          "note": "A model of its own; it stays apart from the body in the game (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "weapon-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916914,
+              "sha256": "157e4001451afc2a6d35533ffe98e2f5c3fa485ed899420d66460a16e8f0dd7f"
+            },
+            {
+              "name": "weapon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19499016,
+              "sha256": "1167b7d87c5c4cd23646f02bf3cc993804f1620d5e49966186189deef1c5aed5"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-283f-7964-83a9-525bf068b096"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/weapon@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bastão de pedra"
     }
   },
   "steps": {

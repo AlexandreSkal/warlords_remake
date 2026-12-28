@@ -202,6 +202,95 @@
         }
       ],
       "title": "Corpo em T-pose"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:17.413Z",
+          "author": "claude",
+          "note": "Source of the detail, not the game model (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2125335,
+              "sha256": "ef1d1bd9feb84f497d72c1bf3a88794b3357fd6a18323737845485df18552500"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3905384,
+              "sha256": "56f9a96d11dd94bd1d035ff0477aed5809c73a104996db93366db254a8407b9d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33504696,
+              "sha256": "bb11e451441a2fb5f23bc2889999bcb9f83c7a75b30874a2666b52fcafcd721d"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-0fea-7bbf-997f-0602a7024060"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em alta definição"
+    },
+    "model/weapon": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:17.586Z",
+          "author": "claude",
+          "note": "A model of its own; it stays apart from the body in the game (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "weapon-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 911687,
+              "sha256": "0b028854eaef5c1367be38e904cf9cf3800b76b5db3931bea3e5eb0630cab35d"
+            },
+            {
+              "name": "weapon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18859688,
+              "sha256": "c9a27dcbf17b5a72be4a118230589d16538da2bab71509c481ebe7395b5f7a3e"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-2261-764e-a213-0d5cf7bf16fb"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/weapon@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Machado"
     }
   },
   "steps": {
