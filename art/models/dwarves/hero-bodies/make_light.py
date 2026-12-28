@@ -97,6 +97,7 @@ blue = np.clip((c[..., 2] - np.maximum(c[..., 0], c[..., 1]) * 1.25) / .06, 0, 1
 if body and sure.sum() > 1000:
     grey = c @ np.array([.3, .59, .11], np.float32)
     fold = np.clip(grey / grey[sure].mean(), .35, 1.7)[..., None]
+    fold = np.where(fold < 1, 1 - (1 - fold) * .4, fold)  # the high model has dark stains on flat cloth: folds come from the relief
     a[..., :3] = np.clip(c + (TEAM * fold - c) * blue[..., None], 0, 1); img.pixels.foreach_set(a.ravel()); img.update(); img.pack()
     print('texels of the team', int(sure.sum()))
 

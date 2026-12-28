@@ -84,8 +84,8 @@
       "title": "Guerreira do Machado"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -175,8 +175,8 @@
       "title": "Machado"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -318,6 +318,46 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:54:41.241Z",
+          "author": "claude",
+          "note": "From the views with dwarf proportions and face (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2118337,
+              "sha256": "0c74d99d068ae5cf151d1e68c0cad268dda274523c6106f5124d44811bd438db"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2546823,
+              "sha256": "8eb279b7664bf6eb69815d84ef6469560c5b8ab60980545136a0af6ac23dd40e"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33690432,
+              "sha256": "c1fca331e0eeedabdf13499aaeb34065e36e0eb1fad804e3eb46ab7e178edf87"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be6b-46e8-7def-823b-a572d73099e5"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Corpo em alta definição"
@@ -414,6 +454,53 @@
             "model/weapon@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:54:42.310Z",
+          "author": "claude",
+          "note": "Body and weapon apart, 5,981 triangles with the standard of the Dwarf Hero (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2051781,
+              "sha256": "b34a38ce11fda7b92595c01b41dc05f1e12ecd16eefcf7bad582f05747122974"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203492,
+              "sha256": "3fd984ccda974e427d84a41c8f42bdf38297760df4d8b3fc7bff605cd6eddae0"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18852148,
+              "sha256": "ffa6eb97992d022a593bf97958be0447bc7048cd84e318e2489ad04d7df0b278"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3703452,
+              "sha256": "c9de294c3f2f38a9ceaa18c275f7af53accc984e64bc04a99fb3bedffb34a482"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/weapon@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Modelo leve"
