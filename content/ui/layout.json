@@ -831,7 +831,7 @@
     },
     {
       "key": "F10",
-      "action": "Panel to try camera, sizes, day and weather",
+      "action": "Panel to try camera, sizes, day and weather, and to see how far units shoot",
       "where": "Anywhere"
     },
     {

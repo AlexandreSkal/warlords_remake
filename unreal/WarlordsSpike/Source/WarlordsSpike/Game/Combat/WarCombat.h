@@ -42,6 +42,13 @@ public:
 	float Mana(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
 
+	/** Whether By can strike Target from where it stands. */
+	bool InReach(const UWarBody& By, const UWarBody& Target) const;
+	/** Of one that shoots, on level ground: X the least and Y the most cm from its middle to the edge of what it hits; both 0 for others. */
+	FVector2f ShotReach(const UWarBody& Body) const;
+	/** No edge of it is farther than this from its middle, in cm. */
+	static float Reach(const UWarBody& Body);
+
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;
 	/** Where the ground is under it, and the height of its head. */
@@ -133,7 +140,6 @@ private:
 	void Shoot(UWarBody& Body, FState& Mine);
 	/** Leaves the fight; the time of a blow that landed still has to pass. */
 	void Drop(UWarBody& Body, FState& Mine);
-	bool InReach(const UWarBody& Body, const UWarBody& Target) const;
 
 	/** Looks when it is time: keeps the victim or takes a better one within Radius cells of At, 0 for what it reaches. */
 	UWarBody* Look(UWarBody& Body, FState& Mine, const FVector& At, float Cells);
@@ -175,7 +181,6 @@ private:
 	};
 	mutable TMap<FIntPoint, TArray<FSpot, TInlineAllocator<8>>> Grid;
 	mutable TArray<FSpot> Wide;
-	static float Reach(const UWarBody& Body);
 	/** Every body that may be within Radius of At; the caller asks the rest. */
 	void Spots(const FVector& At, float Radius, TFunctionRef<void(const FSpot&)> Do) const;
 	mutable double GatheredAt = -1.0;
