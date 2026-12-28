@@ -345,8 +345,8 @@
       "title": "Moderna: Colar de Três Placas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -411,6 +411,402 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:38.727Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1462039,
+              "sha256": "b21c75f02038ea8ff9d0fb3950db926d0160e4495aca987d4d31baca23262141"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/body-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches VA02. From the side the point of the collar ends 2.5 cm lower and the shoulder fin 2 cm lower than from the front. The right side is the left one mirrored."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em T-pose"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:38.848Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1462039,
+              "sha256": "b21c75f02038ea8ff9d0fb3950db926d0160e4495aca987d4d31baca23262141"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 902112,
+              "sha256": "4d061cbd0fc7dd3f9b778220bb00172f0f97435fb071f80e782e7425c1fbbb09"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1359249,
+              "sha256": "ef3b057a812637f3a0d0d686dc7a183302edb269c7b87f63e78ef5fbd88c3b42"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 903877,
+              "sha256": "74d02c5978ddaac400a8526dda17d02f723881269b07554bbdfaec83c846fb81"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/body-*-prompt.txt",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches VA02. From the side the point of the collar ends 2.5 cm lower and the shoulder fin 2 cm lower than from the front. The right side is the left one mirrored."
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em T-pose"
+    },
+    "concept/standard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:39.231Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-standard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 440387,
+              "sha256": "aaebc03c151a46706560f2f32de25ddcccc90e45edfa0fb3914b82d5b3e376f8"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All parts of VA02 at its sizes; the cloth has softer folds and the metal is plainer than in the drawing."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "views/standard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:39.302Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 440387,
+              "sha256": "aaebc03c151a46706560f2f32de25ddcccc90e45edfa0fb3914b82d5b3e376f8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 190634,
+              "sha256": "717547d29deede79fec321b5d4bfc9c67d9a5a832c60c478d48e26b55bbfce7b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 439653,
+              "sha256": "a704f52d1846318d56aac3520c943e5dc93fbc38f7784ad8eb2fe5cc167cafa8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 200520,
+              "sha256": "d16b84c73ed2176c5402386f875b91bb1319e817bc1518acd92f948209ab74b6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All parts of VA02 at its sizes; the cloth has softer folds and the metal is plainer than in the drawing."
+          },
+          "sources": [
+            "concept/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "concept/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:39.579Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-hammer.png",
+              "kind": "image",
+              "store": "content",
+              "size": 370893,
+              "sha256": "7a137a3956b6d9f2ad8011a806ab6dc97571289060d0b5522ba15516d5f4b4cb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02, turned upright; a stone on each cheek."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Martelo de guerra"
+    },
+    "views/hammer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:39.651Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 370893,
+              "sha256": "7a137a3956b6d9f2ad8011a806ab6dc97571289060d0b5522ba15516d5f4b4cb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 345619,
+              "sha256": "87789b5076bc1fdac7323de678867d7213be25aebb36834fab2dee04b451d07d"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371475,
+              "sha256": "f4a8e6f141060956981b46cc5836c3d853234e1403074a3fae80c0a2afa93b29"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 330810,
+              "sha256": "115613d7150e6130c2a89b4fd9a1c04c65db69ccd68249e410ff0cf7df52889d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02, turned upright; a stone on each cheek."
+          },
+          "sources": [
+            "concept/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Martelo de guerra"
+    },
+    "concept/headband": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:39.988Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-headband.png",
+              "kind": "image",
+              "store": "content",
+              "size": 957450,
+              "sha256": "f245b9833e2eeab31e2d6b95f29fe956d5a5b91cc337c71244c2b93759b513f3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; measured on the bare head of the body."
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Faixa de aço"
+    },
+    "views/headband": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:15:40.083Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 957450,
+              "sha256": "f245b9833e2eeab31e2d6b95f29fe956d5a5b91cc337c71244c2b93759b513f3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 754659,
+              "sha256": "8721abcfc6790fd807a7baaa64f532ed8bd450120a48de23f79ce16b115f8590"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 989314,
+              "sha256": "7e6d8dcf74892c8819452ef790d72a51f7d35eadc6709b55a2ccc3309d5c37a2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 740361,
+              "sha256": "3ea43b4165b35f32b9c98e3b0e2621cb691457cff813b29f9d069f41a56a5595"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "prompt": "art/concepts/dwarves/dwarf-hero/views/build_parts.py",
+            "references": [
+              "concept/character v001"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Matches VA02; measured on the bare head of the body."
+          },
+          "sources": [
+            "concept/headband@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Faixa de aço"
     }
   },
   "steps": {
@@ -418,6 +814,21 @@
       "done": "2026-12-27T23:31:28.955Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-28T00:03:39.460Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-28T00:19:46.011Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-28T00:19:46.079Z",
+      "by": "agent",
+      "concept": "v001"
     }
   }
 }
