@@ -1,0 +1,146 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "common",
+  "unit": "walls",
+  "name": "Walls and Gate",
+  "kind": "building",
+  "unitId": "bwg0",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:07:32.444Z",
+          "author": "claude",
+          "note": "The WBC2 walls with real materials: gold shields, fires on every section, loose crooked sticks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918266,
+              "sha256": "444f31d848eb7e6175d8c4630a82bb78a24b78cbec3c7645e09989af7a7923d9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2690285,
+              "sha256": "26aca1526c0964b3f84fd57de683bf150336584712f3688819b61bbfcc39f6a9"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/option-prompt.txt + option-a.txt",
+            "references": [
+              "WBC2 stone wall BWG0-2 and rampart BWRA, enlarged",
+              "scale guide, art/concepts/common/walls/scale",
+              "approved Dwarf buildings, in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The merlons on the camera side of the straight sections are missing; WBC2 has them on both sides. To correct in the final concept."
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Escudos e Fogos"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:07:33.261Z",
+          "author": "claude",
+          "note": "Built by our dwarves: iron shields with the anvil, riveted blue band, one brazier on each post, sharpened stakes tied with rope",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1805213,
+              "sha256": "1c4568bf36d4ec843e615602552470f653d0afebadc289ccb73d3bdd664b1430"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3102042,
+              "sha256": "96079e2b20b289d61d78089fa09a0230a3de694309d2eddb3bee1d724cce1942"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/option-prompt.txt + option-b.txt",
+            "references": [
+              "WBC2 stone wall BWG0-2 and rampart BWRA, enlarged",
+              "scale guide, art/concepts/common/walls/scale",
+              "approved Dwarf buildings, in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The merlons on the camera side of the straight sections are missing; WBC2 has them on both sides. To correct in the final concept. The stakes stand far apart, so the wall looks open."
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Pedra e Bigorna"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:07:33.954Z",
+          "author": "claude",
+          "note": "Sloping posts, arched gate, blue banners; sticks woven into a closed hurdle, ends filled with earth",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1986575,
+              "sha256": "7d4c64431c6b75496e6ac2d1cea84d3bfc058ce3a8820568cb4b9cac53209e64"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3218676,
+              "sha256": "4a2860719a77e86ad7920ffbe6dedd22d9eb007c3442b39ff3a3848d9bda002e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/option-prompt.txt + option-c.txt",
+            "references": [
+              "WBC2 stone wall BWG0-2 and rampart BWRA, enlarged",
+              "scale guide, art/concepts/common/walls/scale",
+              "approved Dwarf buildings, in-game"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The merlons on the camera side of the straight sections are missing; WBC2 has them on both sides. To correct in the final concept."
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Trançado e Arco"
+    }
+  }
+}
