@@ -24,8 +24,19 @@ git) with the index `extracted/sounds.json` (T028, 2026-12-09).
   Tree `BPWT`.
 - Effects named like buildings but unused: `BASH`,
   `BPCV`, `BWT0` (no building with that code).
-- Generic combat sounds (`Attack*`, `Death*`, `Missile*`) are not linked to
-  units by name; the link is probably in the unit binary data.
+- Generic combat sounds (`Attack*`, `Death*`, `Missile*`) are linked to units by numbers in the `.arm` record, see below.
+
+## Sounds of a fight (T589, from the decompiled code)
+
+- `.arm` record, u16 each: `0xd0` weapon (minus 1; below 1 it is 0), `0x108` what the unit is made of (0 flesh, 1 metal,
+  2 bone, 3 stone, 4 spirit, 5 wood), `0x10a` number of its `Death<n>.wav`.
+- `FUN_00503180` plays `Attack<weapon><material of the target>.wav` on the attack frame, hit or miss. Only weapons 0, 1
+  and 2 differ by material; the others end in 0, and the Banshee (`AFGX`, weapon 14) in 1.
+- Buildings are material 3, or 5 when their field `+0x14c` is `EDB1`; where the data sets that was not found.
+- Only a fight within 25 cells of the centre of the view, and visible, is heard.
+- `0x505550` plays `Missile<n>.wav` where a missile strikes (called at `0x5370b2`), by the SHOOT sprite of `Army.cfg`. On a building:
+  arrows 18, stones 22, fire 24, magic 25, sheep 33, cow 34, goblin 35. On a unit: 0, 4, 6, 7, 15, 16, 36.
+- The numbers of all 144 units are in `content/effects/attack-sounds.json`.
 
 ## When a line plays (T267, from the decompiled code)
 

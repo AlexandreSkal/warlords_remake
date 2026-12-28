@@ -486,7 +486,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - A machine or beast whose missile starts far from its body (the Catapult, T511; the mouth of the Dragon, T515) has a row in the table `leaves` of
   `content/mechanics/missile-flight.json`: metres in front of its middle and over the ground. Others shoot from 0.7 of their
   height. `top` in its file covers the arm when it swings, or the shadow is dropped.
-- In a file of steps, `around DwarfLord` finds the hero, who has the same Blueprint: put a `dwarf-runner` in the middle.
+- A checkout made before T593 needs `Content/Warlords/DwarfHero` (`export_light_unit.py`, then `import_light_unit.py`): the hero has a body of his own
+  and no longer wears that of the Dwarf Lord. `top` in his file covers the standard, 2.43 m high.
+- In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
+  The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
 - A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
@@ -1280,6 +1283,11 @@ timed by itself.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
+- Sounds of attacks (T589: those of WBC2), once in each checkout: `python3 scripts/make_attack_sounds.py`, then
+  `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_attack_sounds.py`. Without them a fight is silent. Which sound
+  whom, how loud and how many at once: `content/effects/attack-sounds.json`, without a build.
+  `scripts/check_voices.sh --attack <out-dir>` records a battle and measures it (`ARMY=500`; `ATTACK_ONLY=1` without
+  music and voices): 500 against 500 near -26 dB, music near -31, no sample cut.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
   view mode of the engine: in the panel of F9 (T584, volumes) they are the next piece, and music on or off.

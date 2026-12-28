@@ -77,6 +77,11 @@ The rules of a match. The server decides; clients see what is replicated.
   `War::Loudness(kind)`. A new kind of sound is a line in `EWarVolume` and one in the table of `WarVolume.cpp`; the panel
   (`Hud/SWarSoundPanel.cpp`) and the settings follow. The values in `content/` stay the mix the game comes with.
 
+- `Sound/WarClash`: `UWarClash` plays the sounds of a fight (T589). It only listens: `UWarCombat::OnBlow` and
+  `UWarMissiles::OnStruck`. Which sound, how loud, how far and how many at once: `content/effects/attack-sounds.json`.
+  A fight out of view or in the fog is not heard. Console: `warlords.AttackVolume 0`. Bring the sounds in with
+  `make_attack_sounds.py` and `ue/import_attack_sounds.py`.
+
 - `Vision/`: `UWarSight` knows what each side sees now and has seen (T327). It
   hides nothing before `Begin`, which `AWarGameMode` calls, so tests and maps without
   a match see all. Ask `Sees` for what is seen now, `Shows` for what a player may
