@@ -112,6 +112,11 @@ named by their code in `Army.cfg`.
   moving target, and `0x5341a0` hits the first enemy low on the path. Flags at
   +0x160: 0x40, 0x80, 0x100 arcs; 0x200 goes through and flies to full range;
   0x400 splash; 0x2000 lightning.
+- **Lightning** (`0x535d70`, `0x533820`): flag 0x2000 (sprites EMM1, EMM2, EMM4) is no
+  sprite in flight. The game draws 5 strands of 20 points straight from the shooter to
+  the target, a few pixels of jitter, new every frame, white to blue.
+- **Ball of a dying Dwarf titan** (EMTF, `0x534ddc` to `0x534e47`): where it lands it plays
+  sprite EZ06 and sound STEZ06, the same EZ06 as the spell Ring of Fire (`0x570517`).
 - **Splash** (`0x535ff0`): 100%, 75% in 8 cells, 56% in 12 more. Dragon breath
   (`0x5362e0`): 100% and 75% in 8 cells, 8 victims.
 - **Resistant to missiles** (`0x51d8a0`): ADGX, ADSX, AUIX, AUCX, AADU, and AOIX

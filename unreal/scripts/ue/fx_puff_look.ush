@@ -93,6 +93,23 @@ if (kind == 10)
 	Opacity = saturate(gas.b * 1.15) * fade;
 	return (fx.Skin(gas.r * lerp(0.9, 0.75, age), gas.g) * Glow * saturate(gas.r * 6.0) + Smoke * saturate(1.0 - gas.r * 4.0)) * Opacity;
 }
+if (kind == 11)
+{
+	// As WBC2 draws it (0x535d70): strands that all run straight to the target and tremble, drawn anew many times a second.
+	float x = UV.x * Look.w, y = (UV.y - 0.5) * 150.0, hop = floor(View.GameTime * 24.0) * 7.7 + seed; // metres along, cm across
+	float held = saturate(UV.x * Look.w * 2.0) * saturate((1.0 - UV.x) * Look.w * 2.0);
+	float core = 0.0, light = 0.0;
+	for (int i = 0; i < 4; ++i)
+	{
+		float own = hop + i * 13.1, wide = i == 0 ? 7.0 : 19.0;
+		float d = abs(y - (fx.Zig(x * 2.6, own) + fx.Zig(x * 7.0, own + 3.0) * 0.45) * wide * 1.6 * held);
+		core += exp(-pow(d / (i == 0 ? 4.2 : 1.7), 2.0)) * (i == 0 ? 2.6 : 0.8);
+		light += exp(-d / (i == 0 ? 9.0 : 4.0)) * (i == 0 ? 1.1 : 0.25);
+	}
+	float faint = exp(-abs(y) / 20.0) * 0.55 * smoothstep(75.0, 45.0, abs(y));
+	float fade = saturate((1.0 - age) * 2.8) * (0.85 + 0.3 * fx.Hash(float2(hop, 2.0))) * Strength;
+	return fx.Volt(core, light, faint) * fade * smoothstep(75.0, 55.0, abs(y)) * Bright;
+}
 if (kind == 8)
 {
 	float hop = seed + floor(age * 2.5) * 5.3, x = UV.x, y = UV.y * 2.0 - 1.0;
