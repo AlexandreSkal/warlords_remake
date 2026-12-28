@@ -84,8 +84,8 @@
       "title": "Ancião das Runas"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -175,8 +175,8 @@
       "title": "Bastão de pedra"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -318,6 +318,46 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:54:43.364Z",
+          "author": "claude",
+          "note": "From the views with dwarf proportions and face (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1894732,
+              "sha256": "11be76909ac76ad7ae413152b3071fe3a36642a4658dad209ff3da58f9bf9b4a"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2415583,
+              "sha256": "da00616bf06109a12c536ad8be0aa77504f7726a5363f169ee08088b606f3f4b"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33136696,
+              "sha256": "e82ac34e666d6fb76866bd39786a2547670c78ee9c68b9d772bbb22a1a02ceae"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be6b-51f3-754b-8fdc-dc74106b2645"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Corpo em alta definição"
@@ -414,6 +454,53 @@
             "model/weapon@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:54:44.423Z",
+          "author": "claude",
+          "note": "Body and weapon apart, 5,980 triangles with the standard of the Dwarf Hero (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1830704,
+              "sha256": "fe004e1d3d227f40007bce50cf879783777a0f36f62bf7bf9dc6e49ca54315b5"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1932662,
+              "sha256": "6e526f40dc5490937064f93a4dc610c671701efb5715e7dd346ef798c1b56bc8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15672188,
+              "sha256": "2ae5755f1ab5c1b9616ad15b3b791672aa3e7d6acc43a76d438ea12654bd17c6"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/weapon@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Modelo leve"

@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Accept or refuse views/body v002 of both bodies in the Hub, before new 3D models are made
+owner_action: Accept or refuse model/body and model/light v002 of both bodies in the Hub, before the skeleton
 ---
 
 ## Goal
@@ -33,4 +33,6 @@ Owner, 2026-12-28: the concepts should keep more of a dwarf face; in the T-pose 
 - `views/stocky.py` makes a guide of the right proportions from v001; `views/draw_dwarf.sh` draws the front from it, the
   approved concept and the portrait; `views/draw.sh` draws the other sides. Two tries of each front, the more natural one kept.
 - Front and back agree 88.2 % (Axe Woman) and 93.6 % (Elder). The right side of the Elder is his left one mirrored.
-- `model/body` and `model/light` v001 come from the old views and are to be replaced. Requirement 3 not started.
+- The owner accepted the views on 2026-12-28 ("pode fazer os modelos 3D"). Models v002, made on the branch of T601: one Tripo run
+  each, `verify.py` passes, 5,981 and 5,980 triangles with weapon and standard, limit 6,000. `make_light.py` now keeps dark stains
+  out of the team cloth. Not rigged, not seen in Unreal, no independent reviewer.

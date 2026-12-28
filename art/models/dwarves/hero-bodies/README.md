@@ -1,12 +1,12 @@
-# The other bodies of the Dwarf hero (T599)
+# The other bodies of the Dwarf hero (T599, bodies again in T600)
 
 Axe Woman (`dwarves/dwarf-hero-axe-woman`) and Rune Elder (`dwarves/dwarf-hero-rune-elder`). Files are in the Hub; nothing heavy is in git.
 
 | Piece | High, Tripo HD v3.5 task | Light |
 |---|---|---|
-| Axe Woman, body | `01a2be4c-0fea-7bbf-997f-0602a7024060`, multiview | 5,049 triangles, 2048 px |
+| Axe Woman, body | `01a2be6b-46e8-7def-823b-a572d73099e5`, multiview | 5,049 triangles, 2048 px |
 | Her axe | `01a2be4c-2261-764e-a213-0d5cf7bf16fb`, one picture | 440, 1024 px |
-| Rune Elder, body | `01a2be4c-1b53-7c2f-abd9-1cc06bcf0476`, multiview | 5,047, 2048 px |
+| Rune Elder, body | `01a2be6b-51f3-754b-8fdc-dc74106b2645`, multiview | 5,050, 2048 px |
 | His rod | `01a2be4c-283f-7964-83a9-525bf068b096`, one picture | 438, 1024 px |
 | Standard | that of the Dwarf Hero, `model/standard` and `model/light` | 492 |
 
@@ -22,4 +22,5 @@ blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix>
 - **The weapon is never joined with the body** (owner, 2026-12-28): a mesh of its own on `weapon_r`, so that it can change.
 - For the rig: her half cape and the skirt of his robe need bones or careful weights when they walk; braids lie on the chest;
   his wide sleeves hang under the forearms. The circlet is part of his head.
-- Known: one dark notch at the lower edge of the fur behind his left arm. Not seen from far away.
+- Bodies are `v002` in the Hub, five heads tall. `v001` was refused: it looked human. The weapons are still `v001`.
+- Known: a faint worn patch low on the blue panel of the Elder.

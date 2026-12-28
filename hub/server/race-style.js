@@ -21,6 +21,10 @@ export function validateRaceStyle(style, race) {
       (list !== 'palette' || /^#[0-9A-Fa-f]{6}$/.test(entry.hex)));
     if (!valid) errors.push(list + ' must be a list of ' + fields.join(', '));
   }
+  if (style.face !== undefined && !(Array.isArray(style.face) && style.face.length && style.face.every(entry => filled(entry?.name) && filled(entry.value)))) errors.push('face must be a list of name, value');
+  // What a face or a body is taken from (T601): a file of this machine or a page.
+  if (style.sources !== undefined && !(Array.isArray(style.sources) && style.sources.every(entry => filled(entry?.name) && filled(entry.take) &&
+    (filled(entry.file) !== filled(entry.url)) && (!entry.url || /^https:\/\//.test(entry.url))))) errors.push('sources must be a list of name, take and one of file, url (https)');
   if (style.buildingStyles !== undefined && !validStyles(style.buildingStyles)) errors.push('buildingStyles must be a list of id, name, summary, each id once');
   else if (style.buildingStyles && style.gameStyle !== undefined && !style.buildingStyles.some(entry => entry.id === style.gameStyle)) errors.push('gameStyle must be the id of one of the buildingStyles');
   if (style.heroBodies !== undefined && !validBodies(style.heroBodies)) errors.push('heroBodies must be a list of id, name, summary, art and portraits, nothing twice');
