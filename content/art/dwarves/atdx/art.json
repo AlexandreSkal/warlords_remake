@@ -2038,8 +2038,8 @@
       "title": "Voice"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2707,6 +2707,11 @@
     "unreal": {
       "done": "2026-12-28T00:28:08.411Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T00:48:00.317Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

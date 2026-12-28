@@ -1,7 +1,7 @@
 ---
 id: T571
 title: The Titan (Dwarf) in the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T571-titan-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled v002 (VA02) of the Titan in the Hub and approve it or say what to change.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -33,7 +33,7 @@ Out of scope: the lightning of its attack and of its death, which is the VFX tra
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Pictures and a film of a match in the Hub, in review
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
-- [ ] Owner approves `model/assembled` v002; then mark `audit`
+- [x] Owner approved `model/assembled` v002 (2026-12-27, in chat); `audit` is marked
 
 ## Implementer report
 
