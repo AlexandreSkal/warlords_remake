@@ -96,7 +96,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | Verb | Fields | Does |
 |---|---|---|
 | `place` | Units (builders), What, Place, Number (turns of 45 degrees), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
-| `wall` | Units (builders), What, Place, To, Number (1: by the other corner), bQueue | a wall from Place to To; the builders share its pieces, each paid when its work begins |
+| `wall` | Units (builders), What, Place, To, Number (0 to 3, how it bends: `UWarWalls::Bends`), bQueue | a wall from Place to To; the builders share its pieces, each paid when its work begins |
 | `lock` | Subject (a gate) | shuts it to its own side too, or opens it |
 | `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
@@ -139,6 +139,8 @@ side (`WarGateAreas.h`), which `UWarWalls::WaysOf` leaves out of the ways of the
 that filter. `UWarWallShooters` has who stands on a wall: he is on the map, `UWarUnit::Upon()` is his piece,
 and any order that would walk brings him down first. Values: `content/mechanics/wall-shooters.json`.
 An army sent by an order through a closed wall breaks the nearest piece (`UWarCombat::Breach`).
+Pieces that meet only at a corner join too, when no third does it (T591): the section between is turned and longer
+(`EWarWallShape::Up`, `Down`). Its place on the grid is still 2x2 cells; `EdgeFrom` and `Lay` follow what is seen.
 A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
 after it, the part stays on the nav mesh for good.
 

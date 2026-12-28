@@ -105,8 +105,14 @@ FVector4f UWarBuilding::FreeForWorks() const
 
 FVector UWarBuilding::EdgeFrom(const FVector& From) const
 {
-	const FRotator Way(0.0, GetOwner()->GetActorRotation().Yaw, 0.0);
+	const bool bAslant = UWarWalls::IsAslant(WallShape);
+	const FRotator Way(0.0, bAslant ? UWarWalls::YawOf(WallShape) : GetOwner()->GetActorRotation().Yaw, 0.0);
 	const FVector2D Here(Way.UnrotateVector(From - Place()));
+	if (bAslant)
+	{
+		const FVector2D Half = UWarWalls::AslantHalf();
+		return Place() + Way.RotateVector(FVector(FBox2D(-Half, Half).GetClosestPointTo(Here), 0.0));
+	}
 	FVector2D Best = FVector2D::ZeroVector;
 	double Least = MAX_dbl;
 	for (const FBox2D& Each : Plan().Blocks)
@@ -167,6 +173,11 @@ void UWarBuilding::Show()
 	{
 		WarBuildingLook::Open(*Actor, UWarWalls::IsOpen(*this) ? GetSide() : War::Neutral);
 	}
+	else if (!Plan().Wall.IsNone())
+	{
+		WallShape = Walls.ShapeOf(*this);
+		WarBuildingLook::Lay(*Actor, Plan(), WallShape);
+	}
 	if (UWarSight::Freezes(*this))
 	{
 		return; // in the fog of war it stays as it was last seen
@@ -198,7 +209,7 @@ void UWarBuilding::Show()
 	}
 	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Actor))
 	{
-		Plain->Show(Type, Plan(), Colour, Built, Walls.ShapeOf(*this), bLocked);
+		Plain->Show(Type, Plan(), Colour, Built, WallShape, bLocked);
 	}
 }
 

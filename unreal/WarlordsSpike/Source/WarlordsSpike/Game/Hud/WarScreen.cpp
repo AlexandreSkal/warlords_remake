@@ -333,7 +333,7 @@ void AWarScreen::Aimed()
 	}
 	int32 New = 0;
 	InHand.Why = TEXT("The wall stands there already");
-	for (const FVector& Each : UWarWalls::Line(InHand.From, InHand.At, InHand.bOther))
+	for (const FVector& Each : UWarWalls::Line(InHand.From, InHand.At, InHand.Bend))
 	{
 		const bool bStands = Walls.Stands(Side(), InHand.Type, Each);
 		const FString Why = bStands ? FString() : Walls.WhyNotPiece(Side(), InHand.Type, Each);
@@ -346,7 +346,7 @@ void AWarScreen::Aimed()
 		InHand.Why.Reset(); // what has no place is left out
 		FWarCost All = Works().Price(Side(), Plan.At(1).Cost);
 		for (int32 Kind = 0; Kind < War::Resources; ++Kind) { All[EWarResource(Kind)] *= New; }
-		Hint = FString::Printf(TEXT("%s: %d pieces, %s. Click builds, R: the other corner, Shift: on from there"), *WarHud::NameOf(InHand.Type), New, *WarHud::PriceText(All));
+		Hint = FString::Printf(TEXT("%s: %d pieces, %s. Click builds, R: corner or aslant, Shift: on from there"), *WarHud::NameOf(InHand.Type), New, *WarHud::PriceText(All));
 	}
 }
 
@@ -644,7 +644,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	{
 		if (InHand.bLine)
 		{
-			InHand.bOther = !InHand.bOther;
+			InHand.Bend = (InHand.Bend + 1) % UWarWalls::Bends;
 		}
 		else
 		{
@@ -972,11 +972,10 @@ bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)
 		Command.What = InHand.Type;
 		Command.Place = InHand.bLine ? InHand.From : InHand.At;
 		Command.To = InHand.At;
-		Command.Number = InHand.bLine ? int32(InHand.bOther) : InHand.Turns;
+		Command.Number = InHand.bLine ? InHand.Bend : InHand.Turns;
 		Command.bQueue = bQueue;
 		Player()->Command(Command);
 		InHand.From = InHand.At; // with Shift the next part goes on from here
-		InHand.bOther = false;
 		return !bQueue;
 	}
 	const bool bOwn = Target && Target->GetSide() == Side();
