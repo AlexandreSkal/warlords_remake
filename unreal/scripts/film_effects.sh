@@ -2,6 +2,7 @@
 # Film the effects of T280 on real units, without a window.
 #   film_effects.sh <out-dir> <blood|death|fireball|stone|breath> [frames] [cm across]
 # Leaves <scene>.mp4 and the frames in <out-dir>/<scene>/. FX_AT="x y" moves it;
+# FX_LOOK="-650 -190" turns the camera away from its middle, there to the mouth of the Dragon;
 # LOOK_CVARS="warlords.Blood 2" changes the strength of the blood.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

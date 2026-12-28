@@ -76,7 +76,7 @@ def puff():
         "Speed": (numbers(g, 4, 4), ""),
         "Shape": (numbers(g, 8, 4), ""),
         "Seed": (numbers(g, 12, 2), ""),
-    }, {"return": 3, "Look": 3})
+    }, {"return": 3, "Look": 4})
     g.out(place, MP.MP_WORLD_POSITION_OFFSET)
     room = g.op(unreal.MaterialExpressionSubtract, g.node(unreal.MaterialExpressionSceneDepth), g.node(unreal.MaterialExpressionPixelDepth))
     look = g.hlsl(code("fx_puff_look.ush"), {
@@ -85,6 +85,7 @@ def puff():
         "Strength": (to_pixel(g, numbers(g, 13, 1)), ""),
         "Room": (room, ""),
         "Jets": fire(g, "T_FxFireJet", "fire-jet.png"),
+        "Billows": fire(g, "T_FxFireBillow", "fire-billow.png"),
         "Licks": fire(g, "T_FxFireLick", "fire-lick.png"),
         "Glow": (g.scalar("Glow", 0.42), ""),
         "Bright": (g.scalar("Bright", 1.0), ""),

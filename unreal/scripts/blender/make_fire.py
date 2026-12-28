@@ -1,8 +1,9 @@
 """Real fire for the effects (T536), simulated by Blender and seen from the side as a camera would: what glows is hidden by
-the soot in front of it. Two scenes: `jet`, one whole breath from the mouth to its last flames, and `lick`, flames that
-climb from a body. pack_fire.py makes the sheets of content/effects/ of them.
+the soot in front of it. Three scenes: `jet`, a thin stream that never ends, as it leaves a mouth; `billow`, a ball of fire
+that boils and turns to smoke, as where the jet strikes (T586); `lick`, flames that climb from a body. pack_fire.py makes
+the sheets of content/effects/ of them.
 
-  blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_fire.py -- <empty dir> <jet|lick> <seed> [cells]
+  blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_fire.py -- <empty dir> <jet|billow|lick> <seed> [cells]
 
 Blender does not promise the same flames again, so the sheets are in git."""
 import glob
@@ -19,10 +20,10 @@ import openvdb
 OUT, SCENE, SEED = os.path.abspath(sys.argv[sys.argv.index("--") + 1]), *sys.argv[sys.argv.index("--") + 2:][:2]
 SEED = int(SEED)
 CELLS = int(sys.argv[sys.argv.index("--") + 4]) if len(sys.argv) > sys.argv.index("--") + 4 else 256
-JET = SCENE == "jet"
+JET, BILLOW = SCENE == "jet", SCENE == "billow"
 T = json.loads(os.environ.get('FIRE_TRY', '{}'))
-FRAMES = T.get('frames', 44 if JET else 100)
-SIZE = (8.0, 4.0, 4.0) if JET else (2.0, 2.0, 4.0)
+FRAMES = T.get('frames', 60 if JET else 34 if BILLOW else 100)
+SIZE = (4.0, 1.2, 1.2) if JET else (3.2, 3.2, 3.2) if BILLOW else (2.0, 2.0, 4.0)
 random.seed(SEED)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,10 +39,10 @@ s.domain_type, s.resolution_max, s.use_adaptive_domain = "GAS", CELLS, False
 s.cache_directory, s.cache_type, s.cache_data_format = OUT, "ALL", "OPENVDB"
 s.cache_frame_start, s.cache_frame_end = 1, FRAMES
 s.use_adaptive_timesteps, s.cfl_condition, s.timesteps_max = True, 3, 6
-s.vorticity, s.flame_vorticity, s.flame_smoke = (0.25, 0.9, 1.2) if JET else (0.15, 0.6, 0.6)
-s.burning_rate = T.get('burn', 0.1 if JET else 0.28)
+s.vorticity, s.flame_vorticity, s.flame_smoke = T.get('swirl', (0.3, 0.8, 0.5) if JET else (0.35, 1.0, 1.6) if BILLOW else (0.15, 0.6, 0.6))
+s.burning_rate = T.get('burn', 0.07 if JET else 0.1 if BILLOW else 0.28)
 s.flame_max_temp, s.flame_ignition = 2.4, 1.2
-s.alpha, s.beta = 0.1, T.get('beta', 0.5 if JET else 4.0)
+s.alpha, s.beta = 0.1, T.get('beta', 0.0 if JET else 1.5 if BILLOW else 4.0)
 clouds = bpy.data.textures.new("clouds", "CLOUDS")
 clouds.noise_scale = 0.3
 
@@ -62,14 +63,25 @@ def source(radius, at, speed, fuel, on, offset):
 
 
 if JET:
-    w, speed = source(T.get('r', 0.13), (-3.7, 0, 0), None, T.get('fuel', 1.6), [(1, True), (19, False)], SEED * 3.1)
-    # The head shakes and the lungs push unevenly: that breaks the jet into rolls.
-    for frame in range(1, 20):
-        push = T.get('push', 110) * (1 + 0.22 * math.sin(frame * 1.9 + SEED)) * (0.75 if frame < 3 else 1)
-        w.velocity_coord = (push, T.get('shake', 18) * math.sin(frame * 1.3 + SEED * 2) + random.uniform(-1.5, 1.5), T.get('shake', 9) * math.cos(frame * 1.7 + SEED) + random.uniform(-1.5, 1.5))
+    clouds.noise_scale = 0.12
+    w, _ = source(T.get('r', 0.05), (-1.93, 0, 0), None, T.get('fuel', 1.5), [(1, True)], SEED * 3.1)
+    # Lungs push unevenly and the throat trembles: that tears the edge of the jet into tongues.
+    for frame in range(1, FRAMES + 1):
+        shake = T.get('shake', 3.0)
+        w.velocity_coord = (T.get('push', 60) * random.uniform(0.8, 1.15), random.uniform(-shake, shake), random.uniform(-shake, shake))
         w.keyframe_insert("velocity_coord", frame=frame)
-        w.texture_offset = SEED * 3.1 + frame * 0.4
+        w.texture_offset = SEED * 3.1 + frame * 0.7
         w.keyframe_insert("texture_offset", frame=frame)
+elif BILLOW:
+    # Lumps of fuel all round one place that fly apart and swell into each other.
+    lumps = T.get('lumps', 15)
+    for i in range(lumps):
+        up = 1 - 2 * (i + 0.5) / lumps
+        turn = i * 2.4 + SEED + random.uniform(-0.3, 0.3)
+        way = (math.cos(turn) * math.sqrt(1 - up * up), math.sin(turn) * math.sqrt(1 - up * up), up)
+        far = random.uniform(0.12, 0.3)
+        w, _ = source(random.uniform(0.11, 0.2), tuple(far * v for v in way), None, random.uniform(1.0, 1.8), [(1, True), (random.randint(3, 8), False)], SEED * 5.3 + i)
+        w.velocity_coord = tuple(T.get('burst', 9.0) * random.uniform(0.5, 1.4) * v for v in way)
 else:
     for i in range(16):  # patches of a body that burn, each with a rhythm of its own
         turn = i * 2.4 + SEED
@@ -97,17 +109,34 @@ def cells(path, name):
     return whole
 
 
+def seen(a):
+    """Turned so that the second axis runs along the line of sight of the game camera, 38 degrees down (BILLOW only)."""
+    if not BILLOW:
+        return a
+    n = a.shape[1]
+    down = math.radians(38)
+    y, z = (v - (n - 1) / 2 for v in np.meshgrid(np.arange(n), np.arange(n), indexing="ij"))  # y goes away from the eye, z up
+    fy, fz = (v + (n - 1) / 2 for v in (y * math.cos(down) + z * math.sin(down), -y * math.sin(down) + z * math.cos(down)))
+    iy, iz = (np.clip(np.floor(v).astype(int), 0, n - 2) for v in (fy, fz))
+    ty, tz = np.clip(fy - iy, 0, 1).astype(np.float32), np.clip(fz - iz, 0, 1).astype(np.float32)
+    return (a[:, iy, iz] * (1 - ty) + a[:, iy + 1, iz] * ty) * (1 - tz) + (a[:, iy, iz + 1] * (1 - ty) + a[:, iy + 1, iz + 1] * ty) * tz
+
+
 # Along the line of sight (y): light of the flame, dimmed by the soot before it; its mean heat; what it all covers.
-LIGHT, HEAT, COVER = [], [], []
+# Thick fire hides itself too: only its skin is seen, with dark creases, and that gives it volume (T586).
+SELF = T.get('self', 5.0 if JET else 9.0 if BILLOW else 0.0)
+LIGHT, HEAT, COVER, DEPTH = [], [], [], []
 for path in sorted(glob.glob(os.path.join(OUT, "data", "*.vdb"))):
-    flame, soot, heat = (cells(path, n) for n in ("flame", "density", "temperature"))
-    step = 1 / shape[1]
-    before = np.cumsum(soot, 1) - soot
-    through = np.exp(-6.0 * step * before)
+    flame, soot, heat = (seen(cells(path, n)) for n in ("flame", "density", "temperature"))
+    step = SIZE[1] / 4 / shape[1] if SELF else 1 / shape[1]
+    thick = 6.0 * soot + SELF * 4 * flame if SELF else 6.0 * soot
+    before = np.cumsum(thick, 1) - thick
+    through = np.exp(-step * before)
     glow = flame * through
     light = glow.sum(1) * step
     LIGHT.append(light)
     HEAT.append((glow * heat).sum(1) * step / (light + 1e-6))
-    COVER.append(1 - np.exp(-6.0 * step * soot.sum(1)))
-np.savez_compressed(os.path.join(OUT, "flat.npz"), light=np.array(LIGHT), heat=np.array(HEAT), cover=np.array(COVER))
+    COVER.append(1 - np.exp(-step * thick.sum(1)))
+    DEPTH.append((through > 0.6).sum(1) / shape[1])
+np.savez_compressed(os.path.join(OUT, "flat.npz"), light=np.array(LIGHT), heat=np.array(HEAT), cover=np.array(COVER), depth=np.array(DEPTH))
 print("FIRE", len(LIGHT), np.max(LIGHT), np.max(HEAT))

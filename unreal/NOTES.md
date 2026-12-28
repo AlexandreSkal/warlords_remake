@@ -1209,11 +1209,17 @@ timed by itself.
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
   multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
   box, such as the hand of a body.
-- Breath of the Dragon (T525): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it. Fire (T536) is films of burning gas,
-  simulated by `scripts/blender/make_fire.py` and laid on sheets by `pack_fire.py`: kind Jet is one whole breath on a card from the mouth to
-  the target (`content/effects/fire-jet.png`), kind Lick a flame that turns for ever, for bodies and ground (`fire-lick.png`). The sheets hold
-  light, heat and soot; the colour comes from the heat, in `Burn` of `fx_puff_look.ush`. They never stream, or they are blurred. Length, width and the rise of the
-  mouth: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number, not a bone.
+- Breath of the Dragon (T525, new fire T586): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it. Fire is films of
+  burning gas, simulated by `scripts/blender/make_fire.py` and laid on sheets by `pack_fire.py`; the sheets hold light, heat and cover, the
+  colour comes from the heat in `fx_puff_look.ush`. They never stream, or they are blurred. Three kinds:
+  - Jet (`content/effects/fire-jet.png`): one card from the throat to the target. The shader moves its front and, when the mouth stops, its
+    end, both at 2600 cm/s as the missile.
+  - Billow (`fire-billow.png`): one ball that boils and burns out, taken from the angle of the game camera. Some 18 make the burst.
+  - Lick (`fire-lick.png`): a flame that turns for ever, for bodies and ground (T536).
+
+  Seconds, widths and light: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number
+  (`leaves` in `missile-flight.json`), and the clip holds the head there while it breathes (`art/models/dwarves/aadr/animation/README.md`).
+  A quicker Dragon breathes shorter, as its clip. `FX_LOOK="-650 -190" film_effects.sh <dir> dragon 70 1100` with `LOOK_RES=2560x1440` films the mouth; much nearer the camera stands inside it.
 - Lightning (T582), the Titan of the Dwarves: puffs Orb (a ball with a web of veins), Bolt (one flash on a card from end to end) and Glow, blue
   sparks (Strength 2), and `M_FxShock` (`fx_shock.ush`), which shines on the ground as a stain darkens it: kind Ring opens, kind Creep crawls.
   Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). One Orb puff flies the whole arc on the

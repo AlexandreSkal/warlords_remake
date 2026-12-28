@@ -9,6 +9,7 @@ OUT = os.environ["LOOK_OUT"]
 SCENE, FRAMES = os.environ["FX_SCENE"], int(os.environ.get("FX_FRAMES", "150"))
 WIDTH = float(os.environ.get("FX_WIDTH", "1500"))  # cm across the picture
 X, Y = (float(v) for v in os.environ.get("FX_AT", "0 0").split())
+AWAY_X, AWAY_Y = (float(v) for v in os.environ.get("FX_LOOK", "0 0").split())  # cm from the scene to where the camera looks
 s = {"n": 0}
 
 
@@ -22,7 +23,7 @@ def command(text):
 
 def aim():
     pawn = player().get_controlled_pawn()
-    pawn.set_actor_location(unreal.Vector(X, Y, pawn.get_actor_location().z), False, False)
+    pawn.set_actor_location(unreal.Vector(X + AWAY_X, Y + AWAY_Y, pawn.get_actor_location().z), False, False)
     pawn.get_component_by_class(unreal.CameraComponent).set_ortho_width(WIDTH)
 
 
