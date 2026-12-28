@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Pick the wooden wall (VA01 or VA02) and confirm the rules for shooters in the chat
+owner_action: Pick the wooden wall (VB02 or VB03) and confirm the rules for shooters in the chat
 ---
 
 ## Goal
