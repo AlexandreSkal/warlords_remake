@@ -339,28 +339,44 @@ ERTSWalk URTSUnitMovement::Walk(ACharacter& Character, const FVector& To, float 
 	{
 		return ERTSWalk::NoWay;
 	}
+	if (Who)
+	{
+		Unit->Is = Who(Character);
+	}
 	Unit->Aside = EAside::No; // it has somewhere to go: its old place is no longer its own
 	SetOut(*Unit, MoveTemp(Path), Within, bPaths);
 	return ERTSWalk::Walking;
 }
 
-bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, TArray<FVector>& Path) const
+bool URTSUnitMovement::IsShut(const ACharacter& Unit, const FVector& To) const
+{
+	TArray<FVector> Path;
+	bool bWhole = false;
+	return FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()) && FindWay(Unit, To, Path, &bWhole) && !bWhole;
+}
+
+bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, TArray<FVector>& Path, bool* bWhole) const
 {
 	WAR_TIME(PathFind);
 	const FVector From = Where(Character) - FVector(0.f, 0.f, Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 	const ANavigationData* Data = Nav ? Nav->GetNavDataForProps(Character.GetNavAgentPropertiesRef(), From) : nullptr;
 	FNavLocation End;
-	if (!Data || !Nav->ProjectPointToNavigation(To, End, INVALID_NAVEXTENT, Data))
+	const FSharedConstNavQueryFilter Mine = Data && Open && Who ? Open(*Data, Who(Character).Side) : nullptr;
+	if (!Data || !Nav->ProjectPointToNavigation(To, End, INVALID_NAVEXTENT, Data, Mine))
 	{
 		return false;
 	}
-	FPathFindingQuery Query(&Character, *Data, From, End.Location);
+	FPathFindingQuery Query(&Character, *Data, From, End.Location, Mine);
 	Query.SetAllowPartialPaths(true);
 	const FPathFindingResult Found = Nav->FindPathSync(Query);
 	if (!Found.IsSuccessful() || !Found.Path.IsValid())
 	{
 		return false;
+	}
+	if (bWhole)
+	{
+		*bWhole = !Found.IsPartial();
 	}
 	Path.Reset();
 	for (const FNavPathPoint& Point : Found.Path->GetPathPoints())
@@ -371,6 +387,19 @@ bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, T
 	{
 		Path.Insert(From, 0);
 	}
+	return true;
+}
+
+bool URTSUnitMovement::Project(const FUnit& Unit, const FVector& At, const FVector& Within, FVector& On) const
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const ANavigationData* Data = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
+	FNavLocation Found;
+	if (!Data || !Nav->ProjectPointToNavigation(At, Found, Within, Data, Open ? Open(*Data, Unit.Is.Side) : nullptr))
+	{
+		return false;
+	}
+	On = Found.Location;
 	return true;
 }
 
@@ -472,7 +501,6 @@ bool URTSUnitMovement::Stands(const FUnit& Unit)
 
 bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstArrayView<const FUnit*> Near, TArray<FVector>& Path) const
 {
-	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 	const ACharacter& Character = *Unit.Character;
 	const FVector At = Unit.Place->Of(Character);
 	const float Feet = At.Z - Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
@@ -482,13 +510,7 @@ bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstAr
 
 	const auto IsGround = [&](const FVector2D& Spot, FVector& Floor)
 	{
-		FNavLocation On;
-		if (!Nav || !Nav->ProjectPointToNavigation(FVector(Spot, Feet), On, FVector(OnMesh, OnMesh, GroundReach.Z)))
-		{
-			return false;
-		}
-		Floor = On.Location;
-		return true;
+		return Project(Unit, FVector(Spot, Feet), FVector(OnMesh, OnMesh, GroundReach.Z), Floor);
 	};
 	const auto IsFree = [&](const FVector2D& Spot)
 	{
@@ -783,13 +805,10 @@ bool URTSUnitMovement::LookAtGround(FUnit& Unit, FVector& At)
 	FVector Floor(At.X, At.Y, Unit.Feet);
 	if (Unit.bNavMesh)
 	{
-		const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
-		FNavLocation On;
-		if (!Nav || !Nav->ProjectPointToNavigation(Floor, On, GroundReach))
+		if (!Project(Unit, FVector(Floor), GroundReach, Floor))
 		{
 			return false; // pushed off it: the next point of its way brings it back
 		}
-		Floor = On.Location;
 		Unit.Feet = Floor.Z;
 		if (FVector::DistSquared2D(Floor, At) > 1.0)
 		{

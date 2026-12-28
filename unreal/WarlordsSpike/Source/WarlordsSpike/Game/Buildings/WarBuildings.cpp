@@ -6,6 +6,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarWalls.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
@@ -278,6 +279,13 @@ FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 		return Cells % 2 ? (FMath::FloorToDouble(Where / War::BuildCell()) + 0.5) * War::BuildCell() : FMath::RoundToDouble(Where / War::BuildCell()) * War::BuildCell();
 	};
 	FVector Place(Side(At.X, Size.X), Side(At.Y, Size.Y), At.Z);
+	if (!Plan.Wall.IsNone() && !bAslant)
+	{
+		// Between two places of the grid of walls along a gate, on one of them otherwise.
+		const auto OnWalls = [&](double Where, bool bBetween) { return bBetween ? (FMath::FloorToDouble(Where / UWarWalls::Step()) + 0.5) * UWarWalls::Step() : FMath::RoundToDouble(Where / UWarWalls::Step()) * UWarWalls::Step(); };
+		Place.X = OnWalls(At.X, Plan.bGate && (Turns & 2));
+		Place.Y = OnWalls(At.Y, Plan.bGate && !(Turns & 2));
+	}
 	double Sum = 0.0;
 	int32 Found = 0;
 	for (const FVector2D& Cell : Plan.Cells)
@@ -328,7 +336,7 @@ FString UWarBuildings::Lacks(const AWarSide& Side, const FWarCost& Price) const
 	return Parts.IsEmpty() ? FString() : TEXT("Needs ") + FString::Join(Parts, TEXT(", ")) + TEXT(" more");
 }
 
-FString UWarBuildings::WhyNotBuild(int32 Number, FName Type) const
+FString UWarBuildings::WhyNotBuild(int32 Number, FName Type, bool bPrice) const
 {
 	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
 	const AWarSide* Side = Match->Side(Number);
@@ -349,12 +357,12 @@ FString UWarBuildings::WhyNotBuild(int32 Number, FName Type) const
 			return TEXT("Needs a ") + NameOf(Id);
 		}
 	}
-	return Lacks(*Side, Price(Number, First.Cost));
+	return bPrice ? Lacks(*Side, Price(Number, First.Cost)) : FString();
 }
 
-FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, int32 Turns) const
+FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, int32 Turns, bool bPrice) const
 {
-	const FString Why = WhyNotBuild(Number, Type);
+	const FString Why = WhyNotBuild(Number, Type, bPrice);
 	if (!Why.IsEmpty())
 	{
 		return Why;
@@ -362,6 +370,11 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
 	const FVector Place = Snap(Type, At, Turns);
 	const FIntPoint Size = Plan.Size;
+	if (Plan.bGate && (Turns & 1))
+	{
+		return TEXT("A gate does not stand aslant");
+	}
+	const TArray<UWarBuilding*> Replaced = GetWorld()->GetSubsystem<UWarWalls>()->Replaced(Number, Type, At, Turns);
 	double Height = 0.0;
 	// The cells around it out to the margin of the map must be land.
 	const int32 Edge = FMath::RoundToInt32(Value(TEXT("map-edge")));
@@ -381,7 +394,7 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 	for (const UWarBody* Body : Match->Bodies())
 	{
 		const UWarBuilding* Other = Cast<UWarBuilding>(Body);
-		if (IsValid(Other) && Other->IsAlive() && Own.Overlaps(Other->Plot()))
+		if (IsValid(Other) && Other->IsAlive() && !Replaced.Contains(Other) && Own.Overlaps(Other->Plot()))
 		{
 			return TEXT("Another building is in the way");
 		}
@@ -410,6 +423,10 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 			if (Body->IsA<UWarBuilding>())
 			{
 				bWalls |= Body->DistanceTo(Middle) < War::BuildCell();
+				continue;
+			}
+			if (const UWarUnit* Up = Cast<UWarUnit>(Body); Up && Up->Upon())
+			{
 				continue;
 			}
 			const FVector2D Away = War::Turned(FVector2D(Body->Place() - Middle), -Turns).GetAbs();
@@ -476,6 +493,7 @@ FString UWarBuildings::Place(AWarSide& Side, const FWarCommand& Command)
 	{
 		// It stands on the spot; the builder goes on with what he does.
 		Side.Pay(Price(Side.Number, FWarBuildingPlan::Of(Command.What).At(1).Cost));
+		GetWorld()->GetSubsystem<UWarWalls>()->MakeRoom(Side.Number, Command.What, Command.Place, Command.Number);
 		SpawnBuilding(Command.What, Side.Number, Command.Place, Command.Number, true);
 		CountArmy(Side);
 	}
@@ -514,11 +532,28 @@ EWarStep UWarBuildings::Build(UWarUnit& Unit, FWarOrder& Order, float Seconds)
 			return Walked == EWarWalk::Walking ? EWarStep::Going : Refuse(TEXT("The builder cannot get there"));
 		}
 		// Things may have changed on the way; only now is it paid.
+		if (Order.bWaits)
+		{
+			if (GetWorld()->GetSubsystem<UWarWalls>()->Stands(Unit.GetSide(), Order.What, Order.Place))
+			{
+				return EWarStep::Done; // another built it
+			}
+			if (const FString Lack = Lacks(*Match->Side(Unit.GetSide()), Price(Unit.GetSide(), FWarBuildingPlan::Of(Order.What).At(1).Cost)); !Lack.IsEmpty())
+			{
+				if (!Order.bTold)
+				{
+					Order.bTold = true;
+					OnTold.Broadcast(Unit.GetSide(), NameOf(Order.What) + TEXT(": ") + Lack);
+				}
+				return EWarStep::Going;
+			}
+		}
 		const FString Why = WhyNotPlace(Unit.GetSide(), Order.What, Order.Place, Order.Number);
 		if (!Why.IsEmpty() || !Match->Side(Unit.GetSide())->Pay(Price(Unit.GetSide(), FWarBuildingPlan::Of(Order.What).At(1).Cost)))
 		{
 			return Refuse(Why);
 		}
+		GetWorld()->GetSubsystem<UWarWalls>()->MakeRoom(Unit.GetSide(), Order.What, Order.Place, Order.Number);
 		Site = SpawnBuilding(Order.What, Unit.GetSide(), Order.Place, Order.Number, false);
 		Order.Target = Site;
 		Site->Builder = &Unit;
@@ -553,7 +588,8 @@ EWarStep UWarBuildings::Build(UWarUnit& Unit, FWarOrder& Order, float Seconds)
 void UWarBuildings::StepOut(UWarUnit& Builder, const UWarBuilding& From) const
 {
 	const_cast<UWarBuilding&>(From).Builder = nullptr;
-	Builder.Leave(Exit(From, From.Place() + From.GetOwner()->GetActorForwardVector() * 10000.f));
+	// Beside a wall it stays on the side of the base.
+	Builder.Leave(Exit(From, From.Plan().Wall.IsNone() ? From.Place() + From.GetOwner()->GetActorForwardVector() * 10000.f : GetWorld()->GetSubsystem<UWarWalls>()->Home(From)));
 }
 
 EWarStep UWarBuildings::Repair(UWarUnit& Unit, FWarOrder& Order)

@@ -32,12 +32,12 @@ public:
 	UWarBuilding* SpawnBuilding(FName Type, int32 Side, const FVector& At, int32 Turns, bool bFinished);
 
 	// Placing. Turns are of 45 degrees; at 0 the front looks to +X.
-	/** The nearest place on the grid, on the ground. Aslant it goes by half cells, so that walls can join. */
+	/** The nearest place on the grid, on the ground. Walls have every second cell (UWarWalls); aslant they go by half cells. */
 	FVector Snap(FName Type, const FVector& At, int32 Turns) const;
-	/** Whether the side may build it at all: for the menu of a builder. */
-	FString WhyNotBuild(int32 Side, FName Type) const;
+	/** Whether the side may build it at all: for the menu of a builder. bPrice: and pay for it now. */
+	FString WhyNotBuild(int32 Side, FName Type, bool bPrice = true) const;
 	/** The above, and the place. The side's own builders do not stand in the way. */
-	FString WhyNotPlace(int32 Side, FName Type, const FVector& At, int32 Turns) const;
+	FString WhyNotPlace(int32 Side, FName Type, const FVector& At, int32 Turns, bool bPrice = true) const;
 	/** Whether this unit can build it; None asks for any building. */
 	bool CanBuild(const UWarUnit& Unit, FName Type = NAME_None) const;
 	/** Seconds this unit needs for the whole building. */

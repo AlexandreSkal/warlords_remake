@@ -4,6 +4,7 @@
 #include "Dom/JsonObject.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarWalls.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -22,6 +23,7 @@ void UWarBuilding::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 	DOREPLIFETIME(UWarBuilding, Queue);
 	DOREPLIFETIME(UWarBuilding, bHasRally);
 	DOREPLIFETIME(UWarBuilding, Rally);
+	DOREPLIFETIME(UWarBuilding, bLocked);
 	DOREPLIFETIME(UWarBuilding, Repeats);
 	DOREPLIFETIME(UWarBuilding, Builder);
 	DOREPLIFETIME(UWarBuilding, Crew);
@@ -139,6 +141,7 @@ void UWarBuilding::Show()
 	const AWarSide* Mine = Match() ? Match()->Side(GetSide()) : nullptr;
 	const FLinearColor Colour = Mine ? Mine->Colour : FLinearColor::Gray;
 	ARTSBuilding* Model = Cast<ARTSBuilding>(Actor);
+	const UWarWalls& Walls = *GetWorld()->GetSubsystem<UWarWalls>();
 	if (!bBlocks)
 	{
 		bBlocks = true;
@@ -151,12 +154,18 @@ void UWarBuilding::Show()
 		{
 			Flags.Append(WarBuildingLook::Flags(*Actor, Plan(), Colour));
 		}
+		Walls.Refresh(*this);
 	}
 	if (!IsAlive())
 	{
 		bFell = true;
 		WarBuildingLook::Fall(*Actor, Plan());
+		Walls.Refresh(*this);
 		return;
+	}
+	if (Plan().bGate)
+	{
+		WarBuildingLook::Open(*Actor, UWarWalls::IsOpen(*this) ? GetSide() : War::Neutral);
 	}
 	if (UWarSight::Freezes(*this))
 	{
@@ -189,7 +198,7 @@ void UWarBuilding::Show()
 	}
 	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Actor))
 	{
-		Plain->Show(Type, Plan(), Colour, Built);
+		Plain->Show(Type, Plan(), Colour, Built, Walls.ShapeOf(*this), bLocked);
 	}
 }
 
