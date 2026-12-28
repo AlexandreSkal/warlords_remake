@@ -1,7 +1,7 @@
 {
   "format": "warlords-weather-sounds",
-  "version": 1,
-  "note": "Where the sounds of rain and thunder come from (T558): real recordings in the public domain, cut by unreal/scripts/make_weather_sounds.py. level: dB of the whole rain, or of the loudest second of a thunder. crest: how far single drops may stand out, dB. rise and fade: seconds in which a thunder comes and goes. low and high: ends of the spectrum, Hz. How loud each is in a match: weather.json.",
+  "version": 2,
+  "note": "Where the sounds of rain and thunder come from (T558): real recordings in the public domain, cut by unreal/scripts/make_weather_sounds.py. level: dB of the whole rain, or of the loudest half second of a thunder, both as small speakers give them, which have no deep bass (the first thunders were nearly all bass and could not be heard on a television). crest: how far single drops may stand out, dB. rise and fade: seconds in which a thunder comes and goes. low and high: ends of the spectrum, Hz. How loud each is in a match: weather.json.",
   "sources": {
     "bananas": {
       "title": "Light rain in a field of banana trees, Telaya, Mexico",
@@ -76,72 +76,76 @@
       "low": 40
     },
     "near-1": {
-      "source": "wedmore",
-      "start": 6.8,
-      "seconds": 14,
-      "fade": 7,
-      "level": -12,
-      "low": 45
+      "source": "illinois",
+      "start": 238.72,
+      "seconds": 11,
+      "fade": 6,
+      "level": -9,
+      "low": 90
     },
     "near-2": {
       "source": "wedmore",
-      "start": 58.9,
-      "seconds": 14,
-      "fade": 7,
-      "level": -12,
-      "low": 45
+      "start": 193.85,
+      "seconds": 11,
+      "fade": 6,
+      "level": -9,
+      "low": 90
     },
     "near-3": {
-      "source": "wedmore",
-      "start": 119.2,
-      "seconds": 14,
-      "fade": 7,
-      "level": -12,
-      "low": 45
+      "source": "illinois",
+      "start": 1.95,
+      "seconds": 11,
+      "fade": 6,
+      "level": -9,
+      "low": 90
     },
     "near-4": {
-      "source": "wedmore",
-      "start": 193.9,
-      "seconds": 14,
-      "fade": 7,
-      "level": -12,
-      "low": 45
+      "source": "illinois",
+      "start": 218.52,
+      "seconds": 9,
+      "fade": 6,
+      "level": -9,
+      "low": 90
     },
     "far-1": {
-      "source": "nps",
-      "start": 11.6,
-      "seconds": 16,
-      "fade": 8,
-      "level": -15,
-      "high": 1400,
-      "rise": 1.2
+      "source": "krakow",
+      "start": 1.5,
+      "seconds": 14,
+      "rise": 0.4,
+      "fade": 7,
+      "level": -11,
+      "low": 80,
+      "high": 2200
     },
     "far-2": {
-      "source": "krakow",
-      "start": 103.5,
-      "seconds": 16,
-      "fade": 8,
-      "level": -15,
-      "high": 1400,
-      "rise": 1.2
+      "source": "nps",
+      "start": 3.6,
+      "seconds": 14,
+      "rise": 0.4,
+      "fade": 7,
+      "level": -11,
+      "low": 80,
+      "high": 2200
     },
     "far-3": {
       "source": "illinois",
-      "start": 265,
-      "seconds": 16,
-      "fade": 8,
-      "level": -15,
-      "high": 1400,
-      "rise": 1.2
+      "start": 60.0,
+      "seconds": 14,
+      "rise": 0.4,
+      "fade": 7,
+      "level": -11,
+      "low": 80,
+      "high": 2200
     },
     "far-4": {
-      "source": "krakow",
-      "start": 246,
-      "seconds": 16,
-      "fade": 8,
-      "level": -15,
-      "high": 1400,
-      "rise": 1.2
+      "source": "illinois",
+      "start": 291.0,
+      "seconds": 14,
+      "rise": 0.4,
+      "fade": 7,
+      "level": -11,
+      "low": 80,
+      "high": 2200
     }
   }
 }
