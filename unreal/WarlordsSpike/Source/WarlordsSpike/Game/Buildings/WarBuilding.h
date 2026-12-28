@@ -35,7 +35,7 @@ public:
 	virtual float DistanceTo(const FVector& At) const override;
 	virtual FVector EdgeFrom(const FVector& From) const override;
 	virtual float Radius() const override;
-	/** Quarter turns it was placed with. */
+	/** Turns of 45 degrees it was placed with, 0 to 7. */
 	int32 Turns() const;
 
 	/** 0 to 1; at 1 it works. */

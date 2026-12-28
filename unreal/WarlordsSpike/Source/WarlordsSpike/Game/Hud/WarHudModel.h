@@ -212,6 +212,10 @@ namespace WarHud
 	inline constexpr float PageWide = 534.f;
 	inline constexpr float CardGap = 5.f;
 	inline constexpr float CardEdge = 17.f;
+	/** The words about the card under the mouse always have this room, their name and four lines, however many they are: a
+	 *  page that grew and shrank with them jumped from card to card (T574). And the edge at both sides of them. */
+	inline constexpr float AboutHigh = 114.f;
+	inline constexpr float AboutEdge = 14.f;
 	/** Prices stand on a card in this order: in one row, or two and two when one is too long for a page of so many cards.
 	 *  The row of one of them, none for what it does not cost; and how wide a row is, about. */
 	inline constexpr EWarResource PriceOrder[] = {EWarResource::Gold, EWarResource::Metal, EWarResource::Stone, EWarResource::Crystal};
@@ -231,7 +235,7 @@ namespace WarHud
 	/** Where units are going, by all their orders; none for the idle. */
 	TArray<FWarRoute> Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units);
 
-	/** The cells of a building turned by quarter Turns, from its middle, in cm. */
+	/** The solid cells of a building after Turns of 45 degrees, from its middle, in cm. */
 	TArray<FVector2D> Cells(FName Type, int32 Turns);
 
 	/** The next of the side's bodies that Fits after the one given; null when none does. */

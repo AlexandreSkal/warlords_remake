@@ -149,23 +149,23 @@ void AWarScreen::PaintPlacing(float Scale)
 	{
 		return;
 	}
-	const FIntPoint Size = FWarBuildingPlan::Of(InHand.Type).Size;
-	const FIntPoint Cells = (InHand.Turns % 2 ? FIntPoint(Size.Y, Size.X) : Size) + FIntPoint(Margin * 2, Margin * 2);
-	const FVector2D From = FVector2D(InHand.At) - FVector2D(Cells) * War::BuildCell() * 0.5;
+	// The grid is that of the building and turns with it; its corners are counted from the one behind on its left.
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(InHand.Type);
+	const FIntPoint Before(FMath::Max(Margin, Plan.RoomBack + 1), FMath::Max(Margin, Plan.RoomSides + 1));
+	const FIntPoint Cells = Before + Plan.Size + FIntPoint(FMath::Max(Margin, Plan.RoomFront + 1), Before.Y);
+	const FVector2D Own = FVector2D(Plan.Size) * 0.5 + FVector2D(Before); // the middle of the building, in cells
 	const int32 Wide = Cells.X + 1;
+	const auto Spot = [&](int32 X, int32 Y) { return FVector2D(InHand.At) + War::Turned((FVector2D(X, Y) - Own) * War::BuildCell(), InHand.Turns); };
 	if (Measured.Type != InHand.Type || Measured.Turns != InHand.Turns || !Measured.At.Equals(InHand.At))
 	{
 		Measured = InHand;
 		Heights.Reset();
 		for (int32 Index = 0; Index < Wide * (Cells.Y + 1); ++Index)
 		{
-			Heights.Add(Ground(FVector(From.X + Index % Wide * War::BuildCell(), From.Y + Index / Wide * War::BuildCell(), InHand.At.Z)).Z + Lift);
+			Heights.Add(Ground(FVector(Spot(Index % Wide, Index / Wide), InHand.At.Z)).Z + Lift);
 		}
 	}
-	const auto Corner = [&](int32 X, int32 Y, FVector2D& Out)
-	{
-		return OnCanvas(FVector(From.X + X * War::BuildCell(), From.Y + Y * War::BuildCell(), Heights[Y * Wide + X]), Out);
-	};
+	const auto Corner = [&](int32 X, int32 Y, FVector2D& Out) { return OnCanvas(FVector(Spot(X, Y), Heights[Y * Wide + X]), Out); };
 
 	FShapes Shapes;
 	const auto Line = [&](const FVector2D& P, const FVector2D& Q) { Shapes.Line(P, Q, 1.5 * Scale, FLinearColor(1.f, 1.f, 1.f, 0.2f)); };
@@ -178,15 +178,62 @@ void AWarScreen::PaintPlacing(float Scale)
 			if (Y < Cells.Y && Corner(X, Y, A) && Corner(X, Y + 1, B)) { Line(A, B); }
 		}
 	}
-	const FLinearColor Fill = InHand.Why.IsEmpty() ? FLinearColor(0.1f, 0.9f, 0.2f, 0.36f) : FLinearColor(1.f, 0.08f, 0.04f, 0.36f);
-	for (const FVector2D& Cell : WarHud::Cells(InHand.Type, InHand.Turns))
+	const float Shade = HandModel ? 0.2f : 0.36f; // it lies over the model too
+	const FLinearColor Fill = InHand.Why.IsEmpty() ? FLinearColor(0.1f, 0.9f, 0.2f, Shade) : FLinearColor(1.f, 0.08f, 0.04f, Shade);
+	const auto Paint = [&](int32 X, int32 Y, const FLinearColor& Colour)
 	{
-		const FVector2D At = (Cell + FVector2D(InHand.At) - From) / War::BuildCell();
-		const int32 X = FMath::FloorToInt32(At.X), Y = FMath::FloorToInt32(At.Y);
 		if (X >= 0 && Y >= 0 && X < Cells.X && Y < Cells.Y && Corner(X, Y, A) && Corner(X + 1, Y, B) && Corner(X + 1, Y + 1, C) && Corner(X, Y + 1, D))
 		{
-			Shapes.Add(A, B, C, Fill);
-			Shapes.Add(A, C, D, Fill);
+			Shapes.Add(A, B, C, Colour);
+			Shapes.Add(A, C, D, Colour);
+		}
+	};
+	for (const FVector2D& Cell : Plan.Cells)
+	{
+		const FVector2D At = Cell / War::BuildCell() + Own;
+		Paint(FMath::FloorToInt32(At.X), FMath::FloorToInt32(At.Y), Fill);
+	}
+	// The ground its works will need, and that of the own buildings that stand: no building may come there.
+	const FLinearColor Works(1.f, 0.7f, 0.15f, 0.16f);
+	for (const UWarBody* Body : Match()->Bodies())
+	{
+		const UWarBuilding* Other = Cast<UWarBuilding>(Body);
+		if (!IsValid(Other) || !Other->IsAlive() || Other->GetSide() != Side())
+		{
+			continue;
+		}
+		const FWarPlot Whole = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, true);
+		const FWarPlot House = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, false);
+		if (Whole.Half.Equals(House.Half))
+		{
+			continue;
+		}
+		const auto At = [&](const FWarPlot& Of, int32 Index, FVector2D& Out)
+		{
+			const FVector2D Local(Index == 0 || Index == 3 ? -Of.Half.X : Of.Half.X, Index < 2 ? -Of.Half.Y : Of.Half.Y);
+			return OnCanvas(FVector(Of.Middle + War::Turned(Local, Of.Turns), Other->Place().Z + Lift), Out);
+		};
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			const int32 Next = (Index + 1) % 4;
+			if (At(Whole, Index, A) && At(Whole, Next, B) && At(House, Next, C) && At(House, Index, D))
+			{
+				Shapes.Add(A, B, C, Works);
+				Shapes.Add(A, C, D, Works);
+				Shapes.Line(A, B, 2.0 * Scale, Works.CopyWithNewOpacity(0.6f));
+			}
+		}
+	}
+	const FIntPoint From = Before - FIntPoint(Plan.RoomBack, Plan.RoomSides);
+	const FIntPoint To = Before + Plan.Size + FIntPoint(Plan.RoomFront, Plan.RoomSides);
+	for (int32 Y = From.Y; Y < To.Y; ++Y)
+	{
+		for (int32 X = From.X; X < To.X; ++X)
+		{
+			if (X < Before.X || Y < Before.Y || X >= Before.X + Plan.Size.X || Y >= Before.Y + Plan.Size.Y)
+			{
+				Paint(X, Y, Works);
+			}
 		}
 	}
 	Shapes.Draw(*Canvas);

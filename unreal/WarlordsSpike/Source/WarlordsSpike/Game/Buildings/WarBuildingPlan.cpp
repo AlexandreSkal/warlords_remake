@@ -65,6 +65,19 @@ namespace
 		if (Type.Raw->TryGetObjectField(TEXT("footprint"), Footprint))
 		{
 			(*Footprint)->TryGetStringArrayField(TEXT("shape"), Shape);
+			const TSharedPtr<FJsonObject>* Over = nullptr;
+			if ((*Footprint)->TryGetObjectField(TEXT("over"), Over))
+			{
+				(*Over)->TryGetNumberField(TEXT("front"), Plan.OverFront);
+				(*Over)->TryGetNumberField(TEXT("back"), Plan.OverBack);
+			}
+			const TSharedPtr<FJsonObject>* Room = nullptr;
+			if ((*Footprint)->TryGetObjectField(TEXT("room"), Room))
+			{
+				(*Room)->TryGetNumberField(TEXT("front"), Plan.RoomFront);
+				(*Room)->TryGetNumberField(TEXT("back"), Plan.RoomBack);
+				(*Room)->TryGetNumberField(TEXT("sides"), Plan.RoomSides);
+			}
 		}
 		const int32 Deep = Type.Footprint.Y;
 		const int32 Wide = Type.Footprint.X;
@@ -151,6 +164,50 @@ namespace
 		ReadShape(Type, Plan);
 		return Plan;
 	}
+}
+
+FVector2D War::Turned(const FVector2D& Local, int32 Turns)
+{
+	FVector2D Now = Local;
+	for (int32 Left = (Turns & 7) / 2; Left > 0; --Left)
+	{
+		Now = FVector2D(-Now.Y, Now.X); // to the last digit: cells of straight buildings lie on the grid
+	}
+	return Turns & 1 ? FVector2D(Now.X - Now.Y, Now.X + Now.Y) * UE_DOUBLE_INV_SQRT_2 : Now;
+}
+
+bool FWarPlot::Overlaps(const FWarPlot& Other) const
+{
+	constexpr double Touch = 1.0; // cm
+	const FVector2D Way = Other.Middle - Middle;
+	const auto Apart = [&](const FVector2D& Axis)
+	{
+		const auto Reach = [&](const FWarPlot& Of)
+		{
+			return FMath::Abs(War::Turned(FVector2D(Of.Half.X, 0.0), Of.Turns) | Axis) + FMath::Abs(War::Turned(FVector2D(0.0, Of.Half.Y), Of.Turns) | Axis);
+		};
+		return FMath::Abs(Way | Axis) > Reach(*this) + Reach(Other) - Touch;
+	};
+	for (const int32 Each : {Turns, Other.Turns})
+	{
+		if (Apart(War::Turned(FVector2D(1.0, 0.0), Each)) || Apart(War::Turned(FVector2D(0.0, 1.0), Each)))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+FWarPlot FWarBuildingPlan::Plot(const FVector& Place, int32 Turns, int32 Level, bool bRoom) const
+{
+	const bool bWorks = bRoom && Level < Levels.Num();
+	const double Front = FMath::Max(OverFront, bWorks ? RoomFront : 0.0);
+	const double Back = FMath::Max(OverBack, bWorks ? RoomBack : 0.0);
+	FWarPlot Made;
+	Made.Half = (FVector2D(Size) + FVector2D(Front + Back, bWorks ? RoomSides * 2.0 : 0.0)) * War::BuildCell() * 0.5;
+	Made.Middle = FVector2D(Place) + War::Turned(FVector2D(Front - Back, 0.0) * War::BuildCell() * 0.5, Turns);
+	Made.Turns = Turns;
+	return Made;
 }
 
 const FWarBuildingPlan& FWarBuildingPlan::Of(FName Type)

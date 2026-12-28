@@ -45,6 +45,10 @@ namespace WarBuildingLook
 	WARLORDSSPIKE_API TArray<UStaticMeshComponent*> Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour);
 	/** The picture of a building that is no more, for one who did not see it fall. Nothing touches it and it is no body of the match. */
 	WARLORDSSPIKE_API AActor* Ghost(const AActor& Of, FName Type, const FLinearColor& Colour, float Built);
+	/** The finished building a player is about to place, see-through (T569): seen by him alone, and in nobody's way. Null without M_Placing. */
+	WARLORDSSPIKE_API AActor* InHand(UWorld& World, FName Type, const FLinearColor& Colour);
+	/** Whether it can be built where it is now; if not it is red. */
+	WARLORDSSPIKE_API void ShowFree(AActor& InHand, bool bFree);
 	/** Takes the walls and the building away and leaves its rubble, which blocks nothing. */
 	WARLORDSSPIKE_API void Fall(AActor& Actor, const FWarBuildingPlan& Plan);
 }

@@ -69,6 +69,8 @@ public:
 	/** Whether the button of an order is on: its page is open, it is being aimed, or it is the present choice. */
 	bool IsLit(const FWarButton& Button) const;
 	const FWarPlacing& Placing() const { return InHand; }
+	/** Its see-through model on the grid; null before the mouse shows a place. */
+	const AActor* PlacingModel() const { return HandModel; }
 	const FWarMessages& Messages() const { return News; }
 	const FWarGroups& Groups() const { return Saved; }
 	/** The saved group of a slot from 1. */
@@ -108,6 +110,8 @@ public:
 	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
 	/** A click in the world while something is chosen; true ends the choice. */
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
+	/** The mouse is over this place with a building in hand. */
+	void Hover(const FVector& Place);
 	void CancelQueued(int32 Index);
 	/** All of it, and what repeats. */
 	void EmptyQueue();
@@ -329,6 +333,14 @@ private:
 	};
 	/** By body and kind of ring. */
 	TMap<TPair<TWeakObjectPtr<UWarBody>, int32>, FRing> Rings;
+
+	/** Makes, moves or takes away the model of the building in hand. */
+	void ShowInHand();
+	UPROPERTY(Transient) TObjectPtr<AActor> HandModel;
+	/** What it shows now. */
+	FName HandType;
+	int32 HandPercent = 0;
+	bool bHandFree = false;
 
 	/** Heights of the ground under the corners of the grid around the building in hand. */
 	TArray<float> Heights;

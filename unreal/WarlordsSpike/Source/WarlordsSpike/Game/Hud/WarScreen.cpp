@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
@@ -309,6 +310,42 @@ void AWarScreen::Refresh()
 	{
 		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, InHand.At, InHand.Turns);
 	}
+	ShowInHand();
+}
+
+void AWarScreen::ShowInHand()
+{
+	const int32 Percent = War::BuildPercent();
+	if (HandModel && (!InHand.bThere || HandType != InHand.Type || HandPercent != Percent))
+	{
+		HandModel->Destroy();
+		HandModel = nullptr;
+		HandType = NAME_None;
+	}
+	if (!InHand.bThere)
+	{
+		HandType = NAME_None;
+		return;
+	}
+	const bool bFree = InHand.Why.IsEmpty();
+	if (HandType != InHand.Type)
+	{
+		HandType = InHand.Type; // asked for once, also when there is none
+		HandPercent = Percent;
+		const AWarSide* Mine = Match()->Side(Side());
+		HandModel = WarBuildingLook::InHand(*GetWorld(), InHand.Type, Mine ? Mine->Colour : FLinearColor::Gray);
+		bHandFree = !bFree;
+	}
+	if (!HandModel)
+	{
+		return;
+	}
+	if (bHandFree != bFree)
+	{
+		bHandFree = bFree;
+		WarBuildingLook::ShowFree(*HandModel, bFree);
+	}
+	HandModel->SetActorLocationAndRotation(InHand.At, FRotator(0.f, 45.f * InHand.Turns, 0.f));
 }
 
 const UWarBuildings& AWarScreen::Works() const
@@ -539,7 +576,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (!InHand.Type.IsNone() && Key == EKeys::R)
 	{
-		InHand.Turns = (InHand.Turns + 1) % 4;
+		InHand.Turns = (InHand.Turns + 1) % 8;
 		if (InHand.bThere)
 		{
 			InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
@@ -795,14 +832,7 @@ void AWarScreen::Place(FName Type)
 		{
 			if (Self.IsValid())
 			{
-				FWarPlacing& Hand = Self->InHand;
-				const FVector At = Self->Works().Snap(Hand.Type, Place, Hand.Turns);
-				if (!Hand.bThere || !FVector2D(Hand.At).Equals(FVector2D(At)))
-				{
-					Hand.At = At;
-					Hand.bThere = true;
-					Hand.Why = Self->Works().WhyNotPlace(Self->Side(), Hand.Type, At, Hand.Turns);
-				}
+				Self->Hover(Place);
 			}
 		},
 		[Self]
@@ -810,10 +840,27 @@ void AWarScreen::Place(FName Type)
 			if (Self.IsValid())
 			{
 				Self->InHand = FWarPlacing();
+				Self->ShowInHand();
 			}
 		}});
 	InHand.Type = Type;
-	Hint = WarHud::NameOf(Type) + TEXT(": click where it goes. R turns it, Shift places more, a right click ends it");
+	Hint = WarHud::NameOf(Type) + TEXT(": click where it goes. R turns, Shift: more, right click: end");
+}
+
+void AWarScreen::Hover(const FVector& Place)
+{
+	if (InHand.Type.IsNone())
+	{
+		return;
+	}
+	const FVector At = Works().Snap(InHand.Type, Place, InHand.Turns);
+	if (!InHand.bThere || !FVector2D(InHand.At).Equals(FVector2D(At)))
+	{
+		InHand.At = At;
+		InHand.bThere = true;
+		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, At, InHand.Turns);
+		ShowInHand();
+	}
 }
 
 bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)

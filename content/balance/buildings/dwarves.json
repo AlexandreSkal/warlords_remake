@@ -3,7 +3,7 @@
  "version": 1,
  "race": "dwarves",
  "name": "Dwarves",
- "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10; the Dwarven Smith has 13 and takes 30% less", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk"},
+ "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10; the Dwarven Smith has 13 and takes 30% less", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk, but no other building may stand on; over: cells the finished model reaches past that, never free for a building; room: cells beside it where the works for its next level stand, free of buildings until it has its last level"},
  "notes": "WBC2 baseline (T250). Sources: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies, army limit), English/Help.cfg (Citadel army limit), program 0x4334e0 (research prices and times), 0x431700 and 0x51ca20 (research effects), 0x5272f0 (income). Footprints: mechanics/building-grid gives the Human prototype 2x2 for every large building, which does not fit our art (Citadel 14 to 24 m wide), so the WBC2 tiles are kept here.",
  "buildings": [
   {
@@ -24,7 +24,8 @@
    "footprint": {
     "width": 8,
     "depth": 8,
-    "shape": ["########", "########", "########", "########", "########", "########", "########", ".#.##.#."]
+    "shape": ["########", "########", "########", "########", "########", "########", "########", ".#.##.#."],
+    "room": {"front": 0, "back": 1, "sides": 4}
    },
    "armyLimitOther": 2,
    "levels": [
@@ -205,7 +206,8 @@
    "footprint": {
     "width": 7,
     "depth": 6,
-    "shape": ["...####", ".######", "#######", "######.", ".####..", "..###.."]
+    "shape": ["...####", ".######", "#######", "######.", ".####..", "..###.."],
+    "over": {"back": 0.5}
    },
    "trains": [
     {
@@ -297,7 +299,8 @@
    "footprint": {
     "width": 5,
     "depth": 4,
-    "shape": [".###.", "#####", "#####", ".###."]
+    "shape": [".###.", "#####", "#####", ".###."],
+    "over": {"front": 0.3}
    },
    "researches": [
     {
@@ -432,7 +435,8 @@
    "footprint": {
     "width": 7,
     "depth": 5,
-    "shape": ["...####", ".######", "#######", "#######", ".#####."]
+    "shape": ["...####", ".######", "#######", "#######", ".#####."],
+    "over": {"front": 0.75}
    },
    "researches": [
     {
@@ -494,7 +498,9 @@
    "footprint": {
     "width": 5,
     "depth": 3,
-    "shape": [".###.", "#####", ".###."]
+    "shape": [".###.", "#####", ".###."],
+    "over": {"front": 0.3, "back": 0.7},
+    "room": {"front": 3, "back": 2, "sides": 4}
    },
    "levels": [
     {

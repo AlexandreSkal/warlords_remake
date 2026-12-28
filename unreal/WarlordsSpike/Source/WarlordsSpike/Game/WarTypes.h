@@ -34,6 +34,8 @@ namespace War
 
 	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420), times BuildPercent. */
 	WARLORDSSPIKE_API float BuildCell();
+	/** A place beside the middle of a building that is turned so many times by 45 degrees (T569), as its yaw does. */
+	WARLORDSSPIKE_API FVector2D Turned(const FVector2D& Local, int32 Turns);
 	constexpr int32 LeastBuildPercent = 50, MostBuildPercent = 130;
 	/** The size the player tries for all buildings and mines (T530); 100 is that of the file. */
 	WARLORDSSPIKE_API int32 BuildPercent();
@@ -84,7 +86,7 @@ struct FWarOrder
 	UPROPERTY() FName What;
 	/** A group walks at the speed of its slowest, in cm/s; 0: at its own. UWarMatch::Order sets it. */
 	UPROPERTY() float MostSpeed = 0.f;
-	/** Quarter turns of a building to place. */
+	/** Turns of 45 degrees of a building to place. */
 	UPROPERTY() int32 Number = 0;
 	/** Set once the unit has begun it. */
 	float Seconds = 0.f;
