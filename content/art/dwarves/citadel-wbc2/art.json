@@ -2454,6 +2454,37 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:17.276Z",
+          "author": "claude",
+          "note": "Our Citadel at this level, with the place of the buildings (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 146644,
+              "sha256": "4d7355c451a8a40d58d6be4220750755b892be53016822638cd401429a3d3b7c"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 261458,
+              "sha256": "fc31478d8177698808d58160b22bb9ba0c1c30d5f031207e5d58ebd4452285ca"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "upgrade": {
+              "id": "citadel-level-2",
+              "code": "BKD1"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Citadel Level 2"
@@ -2487,6 +2518,37 @@
           ],
           "tool": {
             "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-3",
+              "code": "BKD2"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:17.683Z",
+          "author": "claude",
+          "note": "Our Citadel at this level, with the place of the buildings (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 139263,
+              "sha256": "ef66ede92551ab8109529e34a19ca48b58460e9ad4fbf99da07ed1c1018b0f67"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 214586,
+              "sha256": "830eed7da9486f5056d1d1edd894e847fac014faf6780d1bf3a612d5131e2538"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
             "upgrade": {
               "id": "citadel-level-3",
               "code": "BKD2"
@@ -2532,6 +2594,37 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:18.051Z",
+          "author": "claude",
+          "note": "Our Citadel at this level, with the place of the buildings (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 138359,
+              "sha256": "687c89cad616bb8dfb8a58975e7467b982bcaf94a3e4b742097b4d163571991f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 199144,
+              "sha256": "b52748dd7471bed00466e6c8e92dec407e28286d7288b92b8ef83a1811b11585"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "upgrade": {
+              "id": "citadel-level-4",
+              "code": "BKD3"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Citadel Level 4"
@@ -2565,6 +2658,37 @@
           ],
           "tool": {
             "provider": "codex",
+            "upgrade": {
+              "id": "citadel-level-5",
+              "code": "BKD4"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:18.415Z",
+          "author": "claude",
+          "note": "Our Citadel at this level, with the place of the buildings (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 133268,
+              "sha256": "303ae868f6aebca63a6c73e61ad245c0af921a3c5bc88e4f41cfa8e85dc4791f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 178568,
+              "sha256": "af1b2466b1496468caa839fabde5f2fdd459646447dfcd43b037cc0cade49fc3"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
             "upgrade": {
               "id": "citadel-level-5",
               "code": "BKD4"
@@ -2610,6 +2734,37 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:18.900Z",
+          "author": "claude",
+          "note": "A dwarf of ours in place of the WBC2 scene (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 147852,
+              "sha256": "66e7318f9108f69a3785aa909a37656d7d1c94934336966db6b7f4aad84da2e1"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 185806,
+              "sha256": "593108c3e9426bacae3899884d620c29a7eb5879e04301bd400f48244368e041"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "upgrade": {
+              "id": "palace-messenger",
+              "code": "PMSG"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Palace Messenger"
@@ -2643,6 +2798,37 @@
           ],
           "tool": {
             "provider": "codex",
+            "upgrade": {
+              "id": "royal-messenger",
+              "code": "PMSR"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:46:19.265Z",
+          "author": "claude",
+          "note": "A dwarf of ours, better dressed than the first messenger (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156015,
+              "sha256": "513462b28b4355695f69b93f556ddb7e2b65701a5359fa977b53c66cd957c653"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 241676,
+              "sha256": "5071c12a35e2151bf9df1effadc089545d601f96ac9d464117421e490637c248"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
             "upgrade": {
               "id": "royal-messenger",
               "code": "PMSR"

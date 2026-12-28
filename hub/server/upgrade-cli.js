@@ -2,15 +2,16 @@
 // The pictures of the upgrades on the cards of the match (T553).
 //   node hub/server/upgrade-cli.js list <race> [<building>] [--json]
 //       every upgrade, the slot of its picture, whether it is made, and the WBC2 picture to draw from
-//   node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing> [--author a] [--note n] [--tool '{"provider":"..."}']
-//       a square drawing without a number; puts it on every step that shares it and into the game
+//   node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing> [--only] [--author a] [--note n] [--tool '{"provider":"..."}']
+//       a square drawing without a number; puts it on every step that shares it and into the game;
+//       --only: on this step alone
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { reference, upgrades } from './picture-setup.js';
 
 const text = { type: 'string' };
-const { values, positionals: [command, race, unit, slot, file] } = parseArgs({ allowPositionals: true, options: { author: text, note: text, tool: text, json: { type: 'boolean' } } });
+const { values, positionals: [command, race, unit, slot, file] } = parseArgs({ allowPositionals: true, options: { author: text, note: text, tool: text, json: { type: 'boolean' }, only: { type: 'boolean' } } });
 try {
   if (command === 'list' && race) {
     const found = (await upgrades.overview()).races.find(entry => entry.id === race);
@@ -27,7 +28,7 @@ try {
       }
     }
   } else if (command === 'add' && file) {
-    const done = await upgrades.add({ race, unit, slot, drawing: await readFile(file), author: values.author, note: values.note, tool: values.tool ? JSON.parse(values.tool) : {} });
+    const done = await upgrades.add({ race, unit, slot, drawing: await readFile(file), only: values.only, author: values.author, note: values.note, tool: values.tool ? JSON.parse(values.tool) : {} });
     for (const entry of done) console.log(entry.slot + ' ' + entry.version + ' -> content/ui/pictures/' + race + '/' + entry.id + '.png');
   } else throw new Error('Usage: upgrade-cli.js list <race> [<building>] [--json] | add <race> <building> <slot> <drawing>');
 } catch (error) {
