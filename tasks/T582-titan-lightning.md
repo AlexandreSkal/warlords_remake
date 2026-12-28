@@ -11,10 +11,10 @@ scope: [unreal/scripts/**, unreal/NOTES.md, unreal/WarlordsSpike/Source/Warlords
 validation: [unit, manual]
 critics: []
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the film of `vfx/attack` VA01 of the Titan and approve it or say what to change
+owner_action: Look at the two films of `vfx/attack` v002 of the Titan (the beam, and the death) and approve it or say what to change
 ---
 
 ## Goal
@@ -22,6 +22,9 @@ owner_action: Look at the film of `vfx/attack` VA01 of the Titan and approve it 
 Owner, in chat (2026-12-27): make the lightning of the attack and of the death. The orb and its burst stay as approved
 (`animation/death` VA03). The pieces that fly off as if he broke up go away. Instead small balls of lightning fly out of him;
 where one strikes the ground it bursts and opens a ring of lightning over the area, as the ring of sparks of WBC2.
+
+Second round, owner in chat: the attack is no ball but a straight ray that reaches the target like a laser, with a very light
+spread on the way; he never saw the balls of the death; and yes, the death does damage, by those balls.
 
 ## Context
 
@@ -32,6 +35,8 @@ where one strikes the ground it bursts and opens a ring of lightning over the ar
 ## Acceptance checks
 
 - [x] The Titan throws lightning, with its own flight, hit, light and mark
+- [x] The attack is one straight beam from the hammer to the target, as a laser, with only a light spread (owner, second round)
+- [x] His own player sees the whole death with the fog of war on
 - [x] He dies in the orb; no piece of him flies; no pool of blood
 - [x] Ten balls leave him at the burst; each opens a ring on the ground and hurts what stands within it, on every side
 - [x] Numbers in `content/`, tests failed first
@@ -49,6 +54,11 @@ where one strikes the ground it bursts and opens a ring of lightning over the ar
 - The rings climb the walls of a building they pass (up to 1.9 m).
 - No sound: the game has none for blows yet. The film of the clip in `animation/death` VA03 still shows the pieces.
 - Not measured: the frame time with the rings of several titans at once.
+
+- Second round. Attack: `Beam` in `WarEffects.cpp`, and the missile kind `lightning` flies at 200 cells a second, so it strikes at once. Reference:
+  the lightning of WBC2, 5 strands from shooter to target ("Lightning" in `reverse-engineering/notes/combat.md`). The web pages of other games
+  (Tesla Trooper of Red Alert 2) could not be read, so no picture of them was used.
+- Death: the fog of war hid it. The sight of a Titan ends as he dies, and an effect in the fog is not drawn. What began in sight is now shown to its end.
 
 ## Validation results
 

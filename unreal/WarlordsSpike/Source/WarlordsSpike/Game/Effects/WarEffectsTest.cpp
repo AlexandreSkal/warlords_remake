@@ -2,6 +2,7 @@
 #include "Game/Combat/WarRules.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Tests/WarTestWorld.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "HAL/IConsoleManager.h"
 
@@ -188,6 +189,27 @@ bool FWarEffectsTitanTest::RunTest(const FString&)
 	TestTrue(TEXT("rings open where the balls come down"), Most >= 3);
 	TestEqual(TEXT("a mark for each of the ten and one for him"), Test.Scorched(), 11);
 	TestEqual(TEXT("no ring stays"), Test.Effects.Rings(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsTitanFogTest, "Effects.TitanInFog")
+bool FWarEffectsTitanFogTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	UWarSight& Sight = *Test.World->GetSubsystem<UWarSight>();
+	UWarUnit* Titan = Test.Unit(TEXT("titan-dwarf"), 1, 0.f, 0.f);
+	Sight.Begin(EWarFog::Hidden, 12000.f);
+	Sight.LookAs(1);
+	Test.Run(0.5f);
+	Titan->Hurt(100000.f, nullptr); // nobody else of his side is there to see it
+	Test.Run(0.8f);
+	TestFalse(TEXT("the fog comes back over his place"), Sight.Sees(1, FVector::ZeroVector));
+	Test.Run(4.2f);
+	TestEqual(TEXT("still his player sees all of his end: a mark for each ball and one for him"), Test.Scorched(), 11);
+	UWarUnit* Other = Test.Unit(TEXT("titan-dwarf"), 2, 8000.f, 0.f);
+	Other->Hurt(100000.f, nullptr);
+	Test.Run(5.f);
+	TestEqual(TEXT("and nothing of one that dies unseen"), Test.Scorched(), 11);
 	return true;
 }
 
