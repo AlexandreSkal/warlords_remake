@@ -1,0 +1,5 @@
+Use your image generation tool. Make exactly one image, landscape 3:2, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at it; if something is wrong, make it once more. Do nothing else.
+SUBJECT: one weapon alone, a master concept for a 3D game model: flat strict SIDE view, lying horizontally, the head at the left, the shaft to the right.
+Image 1: the approved design with the weapon in the right hand: its shape, materials and colours. Draw the weapon without the person.
+DESIGN: @WEAPON@
+FRAME: the whole weapon, 90 % of the width, plain pure white background, no hand, no shadow, flat even light, orthographic look, no text, no knotwork, no letters.

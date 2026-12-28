@@ -1,0 +1,8 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the parts; if one is missing or wrong, make it once more. Do nothing else.
+SUBJECT: the master concept, for a 3D game model, of a hero of the Dwarves in a dark, realistic, grown-up fantasy strategy game, WITHOUT what the hero carries: both hands EMPTY, no weapon, no standard, no pole.
+Image 1: the design the owner approved, front. Redraw EXACTLY this person: same face, clothes, shapes, places, proportions and colours. Only sharper, with more real detail. Leave out the standard and the weapon.
+Image 2: the same person from the game camera: decides where image 1 is not clear.
+Image 3: an approved hero of the same people: standard for framing, stance with arms slightly away from the body, relaxed half open empty hands and photographed realism. Never copy its face or armour.
+PARTS: @PARTS@
+POSE: strict front at eye level, standing straight and symmetrical, looking at the camera, feet shoulder width apart, arms hanging about 25 degrees away from the body so that white shows between arm and trunk. Natural size of head and hands, about 5.2 heads tall, broad.
+FRAME: one figure only, whole, 88 % of the height of the frame, plain pure white background, no ground, no shadow, flat even light, no rim light, orthographic look, no text.
