@@ -1154,8 +1154,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1712,6 +1712,11 @@
     "unreal": {
       "done": "2026-12-26T13:26:33.839Z",
       "by": "agent",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-26T19:58:18.157Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

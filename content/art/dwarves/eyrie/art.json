@@ -1416,8 +1416,8 @@
       "title": "Melhoria para o nível 3"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1474,8 +1474,8 @@
       "title": "No jogo"
     },
     "model/level-2-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1539,8 +1539,8 @@
       "title": "Nível 2 no jogo"
     },
     "model/level-3-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1715,6 +1715,11 @@
     },
     "animation": {
       "done": "2026-12-26T21:33:08.221Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T22:41:31.349Z",
       "by": "owner",
       "concept": "v001"
     }

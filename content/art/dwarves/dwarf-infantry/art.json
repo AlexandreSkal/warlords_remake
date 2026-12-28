@@ -3745,8 +3745,8 @@
       ]
     },
     "animation/get-up": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -4080,8 +4080,8 @@
       "title": "Voice"
     },
     "animation/sprint": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -4183,6 +4183,11 @@
     "unreal": {
       "done": "2026-12-24T02:24:34.740Z",
       "by": "claude",
+      "concept": "v005"
+    },
+    "audit": {
+      "done": "2026-12-25T15:24:32.016Z",
+      "by": "owner",
       "concept": "v005"
     }
   }

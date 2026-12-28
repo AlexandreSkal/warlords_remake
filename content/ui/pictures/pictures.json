@@ -165,6 +165,20 @@
       "art": "dwarves/tower-dwarf",
       "turn": 270,
       "up": 25
+    },
+    "harpy": {
+      "art": "dwarves/aaha",
+      "clip": "attack",
+      "at": 0.7,
+      "turn": 255,
+      "up": 8
+    },
+    "firebat": {
+      "art": "dwarves/aafb",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
     }
   }
 }

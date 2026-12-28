@@ -787,8 +787,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -995,6 +995,11 @@
     },
     "animation": {
       "done": "2026-12-27T11:26:05.889Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-27T11:45:16.498Z",
       "by": "owner",
       "concept": "v001"
     }
