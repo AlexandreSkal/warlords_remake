@@ -1,0 +1,25 @@
+# The other bodies of the Dwarf hero (T599)
+
+Axe Woman (`dwarves/dwarf-hero-axe-woman`) and Rune Elder (`dwarves/dwarf-hero-rune-elder`). Files are in the Hub; nothing heavy is in git.
+
+| Piece | High, Tripo HD v3.5 task | Light |
+|---|---|---|
+| Axe Woman, body | `01a2be4c-0fea-7bbf-997f-0602a7024060`, multiview | 5,049 triangles, 2048 px |
+| Her axe | `01a2be4c-2261-764e-a213-0d5cf7bf16fb`, one picture | 440, 1024 px |
+| Rune Elder, body | `01a2be4c-1b53-7c2f-abd9-1cc06bcf0476`, multiview | 5,047, 2048 px |
+| His rod | `01a2be4c-283f-7964-83a9-525bf068b096`, one picture | 438, 1024 px |
+| Standard | that of the Dwarf Hero, `model/standard` and `model/light` | 492 |
+
+```
+npx @gltf-transform/cli copy <tripo raw>.glb <high dir>/<piece>-high.glb
+blender -b --factory-startup -P make_light.py -- <high dir>/body-high.glb <out dir> body 5050 [.58 for the Elder]
+blender -b --factory-startup -P make_light.py -- <high dir>/weapon-high.glb <out dir> weapon 440
+blender -b --factory-startup -P ../dwarf-infantry/light/verify.py -- <out dir> body weapon standard
+blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix> +X [name:side:up:zoom ...]
+```
+
+- Axes: front +X, longest side 1. To game size: 1.50 m high; weapon 0.80 m long, lying along Y with its head at -Y.
+- **The weapon is never joined with the body** (owner, 2026-12-28): a mesh of its own on `weapon_r`, so that it can change.
+- For the rig: her half cape and the skirt of his robe need bones or careful weights when they walk; braids lie on the chest;
+  his wide sleeves hang under the forearms. The circlet is part of his head.
+- Known: one dark notch at the lower edge of the fur behind his left arm. Not seen from far away.

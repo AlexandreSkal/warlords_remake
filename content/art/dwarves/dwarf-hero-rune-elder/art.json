@@ -202,6 +202,150 @@
         }
       ],
       "title": "Corpo em T-pose"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:19.117Z",
+          "author": "claude",
+          "note": "Source of the detail, not the game model (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1790880,
+              "sha256": "2911d49a3704fa0a53bba9afb0b31c82484672f0d483552b2b3badda468ffd4e"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3512335,
+              "sha256": "c43e5580c5658e6a6712db38894d0c16827d79e6ae0dce8c216238741d357a8d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33300744,
+              "sha256": "15311b878158305f3bcb738d3fa068d54c8f429121d267d86b7d4c10217c6084"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-1b53-7c2f-abd9-1cc06bcf0476"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em alta definição"
+    },
+    "model/weapon": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:19:19.294Z",
+          "author": "claude",
+          "note": "A model of its own; it stays apart from the body in the game (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "weapon-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 916914,
+              "sha256": "157e4001451afc2a6d35533ffe98e2f5c3fa485ed899420d66460a16e8f0dd7f"
+            },
+            {
+              "name": "weapon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19499016,
+              "sha256": "1167b7d87c5c4cd23646f02bf3cc993804f1620d5e49966186189deef1c5aed5"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2be4c-283f-7964-83a9-525bf068b096"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/weapon@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bastão de pedra"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:22:38.925Z",
+          "author": "claude",
+          "note": "Body and weapon apart, 5,977 triangles with the standard of the Dwarf Hero (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1751436,
+              "sha256": "7039aa652dc93d0c69480c620d24daba96be84eceeedd956c483df2a6b8bb305"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2414940,
+              "sha256": "a5199c09b943632e7bf7cc86f4e2611385dada315ed9c2ec565b91f24d1039bf"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15666720,
+              "sha256": "160eeacd808dfccc613de3bfbdcd774166f970b593b8905a8db3da6862dd232a"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/weapon@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Modelo leve"
     }
   },
   "steps": {

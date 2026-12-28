@@ -1,0 +1,107 @@
+"""Light body or weapon of a hero body, reduced from the high detail model (T599).
+
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to]
+
+The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
+smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
+the cloth of the team gets the blue of the race. A weapon is reduced as it is and keeps its place, head at -Y.
+Axes: front +X, up +Z. Writes <piece>-light.glb and .blend, prints STATS.
+"""
+import os
+import sys
+
+import bmesh
+import bpy
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../dwarf-infantry/light'))
+from bake import _pixels, bake_from_high, export, load_high, unwrap
+
+src, out, piece, target, *top = sys.argv[sys.argv.index('--') + 1:]
+top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
+target, body = int(target), piece == 'body'
+HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
+TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
+os.makedirs(out, exist_ok=True)
+high = load_high(src)
+bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6); bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth()
+low = high.copy(); low.data = high.data.copy(); low.name = low.data.name = piece + '_light'; bpy.context.scene.collection.objects.link(low)
+low.data.materials.clear()
+while low.data.uv_layers: low.data.uv_layers.remove(low.data.uv_layers[0])
+bpy.ops.object.select_all(action='DESELECT'); low.select_set(True); bpy.context.view_layer.objects.active = low
+low.data.remesh_voxel_size = .0032; low.data.remesh_voxel_adaptivity = 0; bpy.ops.object.voxel_remesh()
+
+
+def biggest(bm):
+    """Drop everything but the largest connected piece: hidden inner shells and loose tufts."""
+    left, best = set(bm.verts), []
+    while left:
+        todo = [left.pop()]; part = list(todo)
+        while todo:
+            for e in todo.pop().link_edges:
+                for v in e.verts:
+                    if v in left: left.remove(v); todo.append(v); part.append(v)
+        if len(part) > len(best): best = part
+    keep = set(best); print('dropped', len(bm.verts) - len(best), 'of', len(bm.verts))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in keep], context='VERTS')
+
+
+bm = bmesh.new(); bm.from_mesh(low.data); biggest(bm)
+z = [v.co.z for v in bm.verts]; bottom, H = min(z), max(z) - min(z); rel = lambda v: (v.co.z - bottom) / H
+if body:
+    cloth = [v for v in bm.verts if .06 < rel(v) < top and abs(v.co.y) < .37]
+    for _ in range(5): bmesh.ops.smooth_vert(bm, verts=cloth, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+bm.to_mesh(low.data); bm.free()
+
+
+class Stretch:
+    """Smoothly enlarge part of the body along one axis and across it, and undo it: larger parts keep more triangles."""
+    def __init__(self, axis, steps, centre):
+        self.axis, self.centre = axis, np.array(centre); self.at = np.linspace(-1, 1, 4001)
+        self.k = np.interp(self.at, *zip(*steps)); way = np.cumsum(self.k) * (self.at[1] - self.at[0]); self.to = way - np.interp(0, self.at, way)
+
+    def go(self, p, back=False):
+        t = p[:, self.axis]; old = np.interp(t, self.to, self.at) if back else t; k = np.interp(old, self.at, self.k)
+        q = self.centre + (p - self.centre) * (1 / k if back else k)[:, None]; q[:, self.axis] = old if back else np.interp(t, self.at, self.to); return q
+
+
+def move(f):
+    p = np.empty(len(low.data.vertices) * 3); low.data.vertices.foreach_get('co', p)
+    low.data.vertices.foreach_set('co', f(p.reshape(-1, 3)).ravel()); low.data.update()
+
+
+warps = []
+if body:
+    Z = lambda r: bottom + r * H
+    p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4].mean(0)
+    warps = [Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand[0], 0, hand[2])),
+             Stretch(2, [(Z(.77), 1), (Z(.85), HEAD)], (head[0], 0, 0))]
+for q in warps: move(q.go)
+m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)
+bpy.ops.object.modifier_apply(modifier='d')
+for q in warps[::-1]: move(lambda v: q.go(v, True))
+c = np.array([q.center for q in low.data.polygons]); r = (c[:, 2] - bottom) / H
+if body: print('triangles: head', int((r > .82).sum()), 'hands', int((abs(c[:, 1]) > .385).sum()), 'legs', int((r < .25).sum()), 'all', len(c))
+bm = bmesh.new(); bm.from_mesh(low.data); bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges); bmesh.ops.triangulate(bm, faces=bm.faces)
+bmesh.ops.join_triangles(bm, faces=bm.faces, angle_face_threshold=.35, angle_shape_threshold=.6)
+print('open edges', sum(len(e.link_faces) == 1 for e in bm.edges), 'edges of more than two faces', sum(len(e.link_faces) > 2 for e in bm.edges))
+bm.to_mesh(low.data); bm.free()
+if low.data.validate(verbose=False): print('repaired: faces that lay on each other')
+size = 2048 if body else 1024
+unwrap(low, 60, .003 if body else .006)
+bake_from_high(high, low, out, size, .014, .035, angle=66)
+
+img = next(i for i in bpy.data.images if i.name.endswith('_color')); a = _pixels(img); c = a[..., :3].copy()
+blue = np.clip((c[..., 2] - np.maximum(c[..., 0], c[..., 1]) * 1.25) / .06, 0, 1); sure = blue > .9
+if body and sure.sum() > 1000:
+    grey = c @ np.array([.3, .59, .11], np.float32)
+    fold = np.clip(grey / grey[sure].mean(), .35, 1.7)[..., None]
+    a[..., :3] = np.clip(c + (TEAM * fold - c) * blue[..., None], 0, 1); img.pixels.foreach_set(a.ravel()); img.update(); img.pack()
+    print('texels of the team', int(sure.sum()))
+
+# where two parts nearly touch the ray met the wrong one and the relief points away: grey patches. Limit its slope.
+nrm = next(i for i in bpy.data.images if i.name.endswith('_normal')); q = _pixels(nrm); v = q[..., :3] * 2 - 1
+v[v[..., 2] < .1] = (0, 0, 1); slope = np.hypot(v[..., 0], v[..., 1]) / v[..., 2]; v[..., :2] *= np.minimum(1, 1.2 / np.maximum(slope, 1e-6))[..., None]
+q[..., :3] = v / np.linalg.norm(v, axis=-1, keepdims=True) * .5 + .5; nrm.pixels.foreach_set(q.ravel()); nrm.update(); nrm.pack()
+export(low, high, out, piece + '-light')
