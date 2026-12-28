@@ -199,17 +199,19 @@ TSharedRef<SWidget> SWarScreen::Well()
 	};
 	const auto IsMaking = [this] { return Screen->Dialog() == EWarDialog::Produce; };
 	const auto Line = [this](FWords Text, const FLinearColor& Colour) { return ShownWhen([Text] { return !Text().IsEmpty(); }, Words(Text, 16.f, Colour, true)); };
-	return SNew(SBox).MinDesiredHeight_Lambda([IsMaking] { return FOptionalSize(IsMaking() ? 142.f : 112.f); })
-	[
-		InWell(FMargin(14.f, 8.f),
-			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight()[Title([Over] { return Over() ? Over()->Name : FString(); }, 20.f, PaleInk)]
-			+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() ? Over()->Text : FString(); }, FLook::Pale)]
-			+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() && !Over()->Requires.IsEmpty() ? TEXT("Requires: ") + Over()->Requires : FString(); }, FLook::Dim)]
-			+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() ? Over()->Why : FString(); }, FLook::Ember)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
-			[
-				ShownWhen(IsMaking,
+	const TSharedRef<SWidget> About = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[Title([Over] { return Over() ? Over()->Name : FString(); }, 20.f, PaleInk)]
+		+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() ? Over()->Text : FString(); }, FLook::Pale)]
+		+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() && !Over()->Requires.IsEmpty() ? TEXT("Requires: ") + Over()->Requires : FString(); }, FLook::Dim)]
+		+ SVerticalBox::Slot().AutoHeight()[Line([Over] { return Over() ? Over()->Why : FString(); }, FLook::Ember)];
+	return InWell(FMargin(WarHud::AboutEdge, 8.f),
+		SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(WarHud::AboutHigh)[About]]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+		[
+			ShownWhen(IsMaking,
+				SNew(SBox).HeightOverride(54.f)
+				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth()[QueueRow(TEXT("page-queue"), PageQueue, 54.f)]
 					+ SHorizontalBox::Slot().VAlign(VAlign_Center).Padding(6.f, 0.f, 0.f, 0.f)
@@ -217,9 +219,9 @@ TSharedRef<SWidget> SWarScreen::Well()
 						SNew(SVerticalBox)
 						+ SVerticalBox::Slot().AutoHeight()[ShownWhen([this] { return !Screen->Panel().Queue.IsEmpty(); }, Words([this] { return WarHud::ShortName(Screen->Panel().Doing); }, 15.f, FLook::Gold, true))]
 						+ SVerticalBox::Slot().AutoHeight()[Words([this] { return FString(Screen->Panel().Queue.IsEmpty() ? TEXT("Ctrl+click makes a unit again and again") : TEXT("A click takes one out")); }, 15.f, FLook::Dim, true)]
-					])
-			])
-	];
+					]
+				])
+		]);
 }
 
 TSharedRef<SWidget> SWarScreen::InWell(const FMargin& Padding, const TSharedRef<SWidget>& Inside)
