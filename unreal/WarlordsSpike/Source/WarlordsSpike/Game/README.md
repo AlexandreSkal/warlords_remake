@@ -84,7 +84,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 
 | Verb | Fields | Does |
 |---|---|---|
-| `place` | Units (builders), What, Place, Number (quarter turns), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
+| `place` | Units (builders), What, Place, Number (turns of 45 degrees), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
 | `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
 | `upgrade` | Subject | queues the next level |

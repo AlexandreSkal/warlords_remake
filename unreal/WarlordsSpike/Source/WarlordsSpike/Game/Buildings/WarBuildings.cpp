@@ -38,17 +38,7 @@ namespace
 
 	FVector Turned(const FVector2D& Local, int32 Turns)
 	{
-		FVector2D Now = Local;
-		for (int32 Left = ((Turns % 4) + 4) % 4; Left > 0; --Left)
-		{
-			Now = FVector2D(-Now.Y, Now.X);
-		}
-		return FVector(Now, 0.0);
-	}
-
-	FIntPoint TurnedSize(const FWarBuildingPlan& Plan, int32 Turns)
-	{
-		return Turns % 2 ? FIntPoint(Plan.Size.Y, Plan.Size.X) : Plan.Size;
+		return FVector(War::Turned(Local, Turns), 0.0);
 	}
 
 	/** The nav mesh, or null in a world that has none yet, as in a test. */
@@ -234,7 +224,7 @@ UWarBuilding* UWarBuildings::SpawnBuilding(FName Type, int32 Side, const FVector
 	}
 	FActorSpawnParameters How;
 	How.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	AActor* Actor = GetWorld()->SpawnActor<AActor>(WarBuildingLook::ClassOf(Type), FTransform(FRotator(0.f, 90.f * Turns, 0.f), Snap(Type, At, Turns)), How);
+	AActor* Actor = GetWorld()->SpawnActor<AActor>(WarBuildingLook::ClassOf(Type), FTransform(FRotator(0.f, 45.f * (Turns & 7), 0.f), Snap(Type, At, Turns)), How);
 	Actor->SetReplicates(true);
 	UWarBuilding* Made = NewObject<UWarBuilding>(Actor);
 	Made->Setup(*Sheet, Side);
@@ -277,9 +267,14 @@ bool UWarBuildings::Ground(const FVector& At, double& Height) const
 FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 {
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
-	const FIntPoint Size = TurnedSize(Plan, Turns);
-	const auto Side = [](double Where, int32 Cells)
+	const bool bAslant = Turns & 1;
+	const FIntPoint Size = Turns & 2 ? FIntPoint(Plan.Size.Y, Plan.Size.X) : Plan.Size;
+	const auto Side = [&](double Where, int32 Cells)
 	{
+		if (bAslant)
+		{
+			return FMath::RoundToDouble(Where / War::BuildCell() * 2.0) * War::BuildCell() * 0.5;
+		}
 		return Cells % 2 ? (FMath::FloorToDouble(Where / War::BuildCell()) + 0.5) * War::BuildCell() : FMath::RoundToDouble(Where / War::BuildCell()) * War::BuildCell();
 	};
 	FVector Place(Side(At.X, Size.X), Side(At.Y, Size.Y), At.Z);
@@ -366,7 +361,7 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 	}
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
 	const FVector Place = Snap(Type, At, Turns);
-	const FIntPoint Size = TurnedSize(Plan, Turns);
+	const FIntPoint Size = Plan.Size;
 	double Height = 0.0;
 	// The cells around it out to the margin of the map must be land.
 	const int32 Edge = FMath::RoundToInt32(Value(TEXT("map-edge")));
@@ -375,11 +370,37 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 		for (int32 Y = -Edge; Y < Size.Y + Edge; ++Y)
 		{
 			const bool bInside = X >= 0 && X < Size.X && Y >= 0 && Y < Size.Y;
-			if (!bInside && !Ground(Place + FVector(X + 0.5 - Size.X * 0.5, Y + 0.5 - Size.Y * 0.5, 0.0) * War::BuildCell(), Height))
+			if (!bInside && !Ground(Place + Turned(FVector2D(X + 0.5 - Size.X * 0.5, Y + 0.5 - Size.Y * 0.5) * War::BuildCell(), Turns), Height))
 			{
 				return TEXT("Too near the edge of the map");
 			}
 		}
+	}
+	// Between buildings the whole boxes count, and the ground where the works for a next level will stand (T569).
+	const FWarPlot Own = Plan.Plot(Place, Turns, 1, false);
+	const FWarPlot OwnWorks = Plan.Plot(Place, Turns, 1, true);
+	FString Crowded;
+	for (const UWarBody* Body : Match->Bodies())
+	{
+		const UWarBuilding* Other = Cast<UWarBuilding>(Body);
+		if (!IsValid(Other) || !Other->IsAlive())
+		{
+			continue;
+		}
+		const FWarPlot Theirs = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, false);
+		if (Own.Overlaps(Theirs))
+		{
+			return TEXT("Another building is in the way");
+		}
+		const bool bIntoTheirs = Own.Overlaps(Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, true));
+		if (bIntoTheirs || OwnWorks.Overlaps(Theirs))
+		{
+			Crowded = FString::Printf(TEXT("The %s needs room to grow"), *NameOf(bIntoTheirs ? Other->Type : Type)); // short: it has one line
+		}
+	}
+	if (!Crowded.IsEmpty())
+	{
+		return Crowded;
 	}
 	const UNavigationSystemV1* Nav = nullptr;
 	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);
@@ -404,15 +425,10 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 			}
 			if (Body->IsA<UWarBuilding>())
 			{
-				const float Far = Body->DistanceTo(Middle);
-				if (Far < War::BuildCell() * 0.5f - 1.f)
-				{
-					return TEXT("Another building is in the way");
-				}
-				bWalls |= Far < War::BuildCell();
+				bWalls |= Body->DistanceTo(Middle) < War::BuildCell();
 				continue;
 			}
-			const FVector Away = (Body->Place() - Middle).GetAbs();
+			const FVector2D Away = War::Turned(FVector2D(Body->Place() - Middle), -Turns).GetAbs();
 			const FVector2D Out(FMath::Max(Away.X - War::BuildCell() * 0.5, 0.0), FMath::Max(Away.Y - War::BuildCell() * 0.5, 0.0));
 			if (Out.Size() < Body->Radius() - 1.f)
 			{
@@ -650,7 +666,8 @@ FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) con
 	const UNavigationSystemV1* Nav = nullptr;
 	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);
 	const FVector Place = Building.Place();
-	const FVector2D Half = FVector2D(TurnedSize(Building.Plan(), Building.Turns())) * War::BuildCell() * 0.5;
+	const int32 Turns = Building.Turns();
+	const FVector2D Half = FVector2D(Building.Plan().Size) * War::BuildCell() * 0.5;
 	const auto Free = [&](FVector& At)
 	{
 		double Height = 0.0;
@@ -681,10 +698,10 @@ FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) con
 			{
 				for (const double Way : {-1.0, 1.0})
 				{
-					FVector Each = Place;
-					Each[Axis] += Way * Out[Axis];
-					Each[1 - Axis] += Step * Between;
-					Places.Add(Each);
+					FVector2D Each;
+					Each[Axis] = Way * Out[Axis];
+					Each[1 - Axis] = Step * Between;
+					Places.Add(Place + Turned(Each, Turns));
 				}
 			}
 		}
@@ -697,7 +714,7 @@ FVector UWarBuildings::Exit(const UWarBuilding& Building, const FVector& To) con
 			}
 		}
 	}
-	return Place + FVector(Half.X + UnitRadius + Reach, 0.f, 0.f); // walled in all round: at least outside
+	return Place + Turned(FVector2D(Half.X + UnitRadius + Reach, 0.0), Turns); // walled in all round: at least outside
 }
 
 // ---------------------------------------------------------------- Work
