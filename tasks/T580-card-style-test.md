@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose one of the three styles of the card pictures at /production/art/ui/card-pictures.
+owner_action: Choose one of the four styles of the card pictures at /production/art/ui/card-pictures.
 ---
 
 ## Goal
@@ -24,13 +24,15 @@ like the Citadel. The message was cut there, so the other two options are the ag
 
 ## Acceptance checks
 
-- [x] Three options, each with the whole page of the Citadel and of the Armory, seen in a real match.
+- [x] Four options, each with the whole page of the Citadel and of the Armory, seen in a real match.
 - [x] The pictures of the game did not change.
 
 ## Implementer report
 
 A: painted like the picture of the next level of the Citadel. B: painted, sober. C: 3D models, as the units are.
 How: `art/concepts/ui/card-style/README.md`. After the choice: all 26 upgrades (A, B and C) and all units and buildings (A and B) are to be made.
+
+D, asked for by the owner after seeing the first three: six units painted like the upgrades, the place behind by class. The upgrades stay.
 
 ## Review
 

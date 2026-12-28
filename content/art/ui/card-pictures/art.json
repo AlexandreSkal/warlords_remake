@@ -128,6 +128,47 @@
         }
       ],
       "title": "Modelo 3D"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:56:17.066Z",
+          "author": "claude",
+          "note": "Units painted in the style of the upgrades, which stay as they are. The place behind belongs to the class: Infantry and Berserker share the red stronghold. now.jpg is the match today.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 227776,
+              "sha256": "51d2e6978b5cd514c64a97f610bc3b8f5c39a2053fd1a2bc6a4cd16e89314c33"
+            },
+            {
+              "name": "drawings.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 903886,
+              "sha256": "b51ddc71ca31a25fdd597f6b0a1e102ec5f24269082f811cd21dd67cd7d54efa"
+            },
+            {
+              "name": "now.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 204667,
+              "sha256": "d8d6d0b6e5261f941427ca50e135b8deb1b20fb93740bdfa43a48bbd7840974c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VD01"
+        }
+      ],
+      "title": "Pintura com cena por classe"
     }
   },
   "steps": {
