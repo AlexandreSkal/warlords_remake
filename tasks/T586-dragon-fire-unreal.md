@@ -47,7 +47,7 @@ looked 41 degrees lower than the jet goes. Rules of the work: `art/pipeline/vfx.
 - `UWarEffects`: kind Jet has a front and an end, new kind Billow (10; 7 to 9 are the lightning of T582), a lamp at the jaws. The pour lasts
   0.37 s, less for a quicker Dragon.
 - Sheets: `fire-jet.png` (endless jet) and `fire-billow.png` (two balls), from `make_fire.py` and `pack_fire.py`.
-- Tests: all of `Warlords` pass after the merge with main, 212 in five parts. In the first round three failed because the parts fought for one
+- Tests: all of `Warlords` pass after the merge with main (T578 too), 223 in five parts. In the first round three failed because the parts fought for one
   cache file of the engine (`CachedAssetRegistry`), not in the game; those parts passed when run again. Hub 345.
 - Cost: `time_battle.sh` with 100 a side is not slower than before, `Effects` stays at about 0.02 ms. No Dragon is in that battle; the cost of
   many Dragons at once was not measured.
