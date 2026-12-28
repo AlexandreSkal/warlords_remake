@@ -568,7 +568,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Played with plain shapes: lines, blocks and sections, shooters on top, armies break a wall that closes their way (T578). No own models yet; the computer does not build walls."
+        "note": "Played with their own models (T592): lines, blocks and sections, shooters on top, armies break a wall that closes their way (T578); R bends a line aslant (T591). The computer does not build walls."
       },
       "ours": {
         "rule": "A stone wall and a wooden one, in pieces of 2x2 cells on one grid. Shift and a click begin a line, the next click ends it; each piece is a job of its own, paid when its work begins. Ends, corners and both sides of a gate are square blocks. On the stone wall stands one shooter for every two sections (mechanics/wall-shooters): in at a block, seen on top, shot at but not struck by hand; when his section falls he loses 30 hits.",
@@ -617,7 +617,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Played with plain shapes: opens to its side only, L locks it (T578). No own models yet."
+        "note": "Played with its own models: opens to its side only, L locks it and shuts its leaves (T578, T592). None aslant."
       }
     },
     {

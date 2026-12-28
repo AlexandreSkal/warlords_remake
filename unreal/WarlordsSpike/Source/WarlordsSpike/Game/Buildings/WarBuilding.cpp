@@ -175,8 +175,15 @@ void UWarBuilding::Show()
 	}
 	else if (!Plan().Wall.IsNone())
 	{
-		WallShape = Walls.ShapeOf(*this);
+		const EWarWallShape Now = Walls.ShapeOf(*this);
+		const bool bChanged = Now != WallShape || bWallStands != IsFinished();
+		WallShape = Now;
+		bWallStands = IsFinished();
 		WarBuildingLook::Lay(*Actor, Plan(), WallShape);
+		if (bChanged)
+		{
+			Walls.Refresh(*this); // the blocks beside it have steps up from a section
+		}
 	}
 	if (UWarSight::Freezes(*this))
 	{
@@ -209,7 +216,7 @@ void UWarBuilding::Show()
 	}
 	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Actor))
 	{
-		Plain->Show(Type, Plan(), Colour, Built, WallShape, bLocked);
+		Plain->Show(Type, Plan(), Colour, Built, Walls.LookOf(*this));
 	}
 }
 

@@ -1,14 +1,18 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Game/Buildings/WarWalls.h"
+#include "Game/Buildings/WarWallLook.h"
 #include "GameFramework/Actor.h"
 #include "WarBuildingLook.generated.h"
 
+class UStaticMesh;
 class UStaticMeshComponent;
 struct FWarBuildingPlan;
 
-/** A building without a model yet: a few plain shapes, another outline for each type. It rises with the work. */
+/**
+ * A building without a model yet: a few plain shapes, another outline for each type. It rises with the work.
+ * A piece of a wall too, which is put together from the models of the walls when they are here (T592).
+ */
 UCLASS()
 class WARLORDSSPIKE_API AWarPlainBuilding : public AActor
 {
@@ -16,18 +20,25 @@ class WARLORDSSPIKE_API AWarPlainBuilding : public AActor
 
 public:
 	AWarPlainBuilding();
-	/** Shape: of a piece of a wall. */
-	void Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, EWarWallShape Shape = EWarWallShape::Post, bool bShut = false);
-	EWarWallShape Shape() const { return Made; }
+	/** Look: of a piece of a wall. */
+	void Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, const FWarWallLook& Look = FWarWallLook());
+	const FWarWallLook& Look() const { return Made; }
+	bool HasModel() const { return bModel; }
 
 private:
+	/** False without the models. */
+	bool ShowWall(const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, const FWarWallLook& Look);
+	void Clear();
+
 	/** Its height is the share that stands. */
 	UPROPERTY() TObjectPtr<USceneComponent> Rising;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Coloured;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Parts;
-	EWarWallShape Made = EWarWallShape::Post;
+	FWarWallLook Made;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Door; // of a gate that is shut
 	bool bMade = false;
+	bool bModel = false;
+	bool bWhole = false; // the model shown is the finished one
 };
 
 namespace WarBuildingLook
@@ -43,6 +54,8 @@ namespace WarBuildingLook
 	WARLORDSSPIKE_API UClass* ClassOf(FName Type, int32 Level, FName Style);
 	/** In the style of its race. */
 	WARLORDSSPIKE_API UClass* ClassOf(FName Type, int32 Level = 1);
+	/** A mesh on an actor, still to be placed and registered: only the mouse finds it. */
+	WARLORDSSPIKE_API UStaticMeshComponent* Piece(AActor& Actor, USceneComponent& On, UStaticMesh& Mesh);
 	/** A plain shape on an actor: only the mouse finds it. Its origin is the middle of its foot. */
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
 	/** Invisible walls over the solid cells; units and their paths go round them. */
