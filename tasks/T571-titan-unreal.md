@@ -32,7 +32,7 @@ Out of scope: the lightning of its attack and of its death, which is the VFX tra
 - [x] Selected by a click, ordered by clicks to walk and to attack, in a match
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported (assets copied from the worktree) and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v002; then mark `audit`
 
 ## Implementer report
@@ -48,6 +48,9 @@ Out of scope: the lightning of its attack and of its death, which is the VFX tra
 
 The contact and the place of the hammer failed first, then passed. In the worktree 23 of 23 `Warlords.Game.Combat` and 31 of 31
 `Warlords.Game.Hud`; one Hud run beside another engine failed `EyrieUpgrade` on `Error moving file` (`unreal/NOTES.md`), alone it passed.
+
+In the primary checkout after the merge: built, 344 of 344 Hub tests, all 192 `Warlords.Game` pass. They ran in three engines at once: `Lane` and
+`Crowd` failed there on `Error moving file` and passed alone. Two Titans recruited in a match, one by key and one by card.
 
 ## Review
 
