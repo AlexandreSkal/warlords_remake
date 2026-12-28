@@ -345,8 +345,8 @@
       "title": "Moderna: Colar de Três Placas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -418,6 +418,11 @@
       "done": "2026-12-27T23:31:28.955Z",
       "by": "owner",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-28T00:03:39.460Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
