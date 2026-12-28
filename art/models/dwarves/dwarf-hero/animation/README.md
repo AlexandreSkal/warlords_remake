@@ -14,15 +14,19 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 
 | Clip | WBC2 sheet | What it does |
 | --- | --- | --- |
-| Idle | `f`, frame 1 | Standard on the ground, hammer up. Breathing and wind are ours. Loop of 72 frames. |
+| Idle | `f`, frame 1 | Standard on the ground, the hammer hanging at his side as in the concept. Breathing and wind are ours. Loop of 72 frames. |
 | Walk | `w` | Loop of 24 frames, 78 cm/s, captured motion, the standard carried upright. |
 | Run | none | Loop of 18 frames, 452 cm/s, captured motion: the run of the match (421 cm/s at Speed 8, up to about 690 levelled). |
-| Attack | `f` | One-handed blow over the shoulder, the standard stays planted. 42 frames, `hit`: frame 20. |
+| Attack | `f` | One-handed blow over the shoulder, body and right arm from captured motion (`one-hand-chop.json`); the standard stays planted and gives with him. 43 frames, `hit`: frame 24. |
 | Death | `d` | Both pieces leave his hands, he drops on his knees and falls on his face. 52 frames, hold the last. |
 
 - The banner (`banner_sim.py`): four springs in the triangle and a chain of two links for the loose end, moved by the
   motion of the pole and by wind (`wind` of each clip: steady, gust). It is baked into the clips, so Unreal needs no cloth
   simulation; for loops it runs until the end meets the start. The ground, the hand and the pole stop it.
+- The hammer is carried where it balances, 35 cm above the grip of the rig (`slide`), arm hanging, head low in front; in
+  Walk and Run the arm swings with the captured one. In the blow the hand slides down to the grip of the rig (owner, v002).
+- Attack: `CHOP` stretches the captured blow (four frames) to seven, or the arm jumps; `arm` and `wrist` bring the hammer
+  straight ahead and lower than the axe at the tree. `Sword_Attack` of the same library turns the chest 180 degrees and would tear out the standard.
 - `RIDE` in `make_clips.py`: the pole follows only a fifth of the turn of the chest, or the banner sweeps over his face.
 - Play Walk and Run at `speed / strideMetres * seconds` (`clips.json`) or the feet slide.
 - Not made: sheet `a` (looks around) and sheet `s` (raises the hammer to cast; the game has no hero spells yet).

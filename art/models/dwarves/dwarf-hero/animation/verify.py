@@ -94,7 +94,7 @@ g = np.array(rig.data.bones['weapon_r'].head_local); ahead = bind['weapon_r'][:,
 g = np.array(rig.data.bones['weapon_l'].head_local); high = (co0 - g) @ bind['weapon_l'][:, 1]; tip, top_ = np.flatnonzero(pole & (high < -.80)), np.flatnonzero(pole & (high > 1.25) & ~cloth)
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
 near = data['Idle'][2][0, 4:]
-held = {'Walk': [(1, 25)] * 2, 'Run': [(1, 19)] * 2, 'Idle': [(1, 73)] * 2, 'Attack': [(1, 42)] * 2, 'Death': [(1, 4)] * 2}
+held = {'Walk': [(1, 25)] * 2, 'Run': [(1, 19)] * 2, 'Idle': [(1, 73)] * 2, 'Attack': [(1, 43)] * 2, 'Death': [(1, 4)] * 2}
 for c, spans in held.items():
     for s, (a, b), n, stood in zip(('left', 'right'), spans, data[c][2][:, 4:].T, near): check(n[a - 1:b].max() < stood + .02, f'{c}: {s} hand on its haft, frames {a}-{b} (palm at most {n[a - 1:b].max() * 100:.1f} cm from it, standing {stood * 100:.1f})')
 for c in ('Idle', 'Attack'): q = data[c][1][:, tip]; q = q[:, q[0, :, 2].argmin()]; check(np.abs(q[:, 2]).max() < .01 and np.ptp(q[:, :2], axis=0).max() < .01, f'{c}: the standard stands still on its spike ({np.ptp(q[:, :2], axis=0).max() * 100:.1f} cm)')
