@@ -1387,8 +1387,8 @@
       "title": "Light model"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2016,6 +2016,11 @@
     "unreal": {
       "done": "2026-12-27T12:08:29.587Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-27T12:52:21.326Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

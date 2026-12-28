@@ -36,7 +36,7 @@ where one strikes the ground it bursts and opens a ring of lightning over the ar
 - [x] Ten balls leave him at the burst; each opens a ring on the ground and hurts what stands within it, on every side
 - [x] Numbers in `content/`, tests failed first
 - [x] Film and pictures in the Hub, in review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 
 ## Implementer report
 
@@ -54,5 +54,6 @@ where one strikes the ground it bursts and opens a ring of lightning over the ar
 
 `Combat.TitanDeath` failed first (0 blasts of 10, no damage), then passed. `Effects.Titan` and `Effects.Lightning` ask for things that did not
 exist, so before the change they did not compile. Filmed three times in the game camera and tuned.
+After the merge, in the primary checkout: 199 of 199 `Warlords.Game` and 344 of 344 Hub tests pass.
 
 ## Review
