@@ -14,6 +14,7 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `swing-shoulders-run.json` | 100STYLE, `SwingShoulders_FR`, frames 438-4238, straightened | CC BY 4.0 |
 | `long-run.json` | Quaternius Universal Animation Library, `Jog_Fwd_Loop` | CC0 1.0 |
 | `overhand-throw.json` | Quaternius Universal Animation Library 2, `OverhandThrow` | CC0 1.0 |
+| `one-hand-chop.json` | Quaternius Universal Animation Library 2, `TreeChopping_Loop` (a blow with one hand, feet planted) | CC0 1.0 |
 | `lying-to-standing.json` | Quaternius Universal Animation Library 2, `LayToIdle` | CC0 1.0 |
 | `fall-back.json` | Quaternius Universal Animation Library, `Death01` | CC0 1.0 |
 

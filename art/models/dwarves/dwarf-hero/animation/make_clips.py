@@ -1,7 +1,7 @@
 """Key the clips of the Dwarf Hero after the WBC2 unit ADHX (T588; method of the Dwarf Lord, T219).
 
 blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <dir of rig/body v002: dwarf-hero.blend, grip.json> <out dir> [<clip> ...]
-Walk and Run take body and legs from motion capture; the other clips are tables of key poses, numbered in frames.
+Walk, Run and Attack take body and legs from motion capture, Attack the right arm too; the other clips are tables of key poses, numbered in frames.
 Everything between is interpolated, arms and legs are solved with IK on every frame, and the cloth of the standard is
 simulated (banner_sim.py) from the way the pole moves.
 
@@ -11,6 +11,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   head      (yaw, pitch, roll) in the world
   foot_*    ankle position and pitch (+ = toes down)
   hammer, hup, hface     the right hand on the hammer, where its head points, where its striking face looks
+  slide     how far up the haft from the grip of the rig the right hand holds it (0.35 = where the hammer hangs level)
+  arm, wrist   Attack: degrees the captured right arm is taken further down and to the right, and the wrist further down and to the left
   spike, sup, sface      the lower end of the standard, where its top points, where the front of the banner looks
   grab      how far up the pole the left hand holds it (0.84 = as in the rig)
   right, left   1 = that hand is on its piece, 0 = free along *u (upper arm) and *f
@@ -31,13 +33,14 @@ import banner_sim
 from captured import Mocap, curve, plant
 from humanoid_rig import BONES
 
+SIDE_ARM = ('upperarm_r', 'lowerarm_r', 'hand_r')
 FPS, FOOT_OUT, ANKLE, LEG = 24, 8, .105, .535                                     # LEG: hip to ankle, straight
 BALL, DROP, HOLD = .117, .074, .84                                               # from the ankle to the ball of the foot: ahead, down; the grip on the pole
 HANG = dict(lu=(.10, .52, -.85), lf=(.36, .14, -.92), lt=(1, -.2, .2), ru=(.10, .52, -.85), rf=(.36, .14, -.92), rt=(1, -.2, .2))
 # Standing: the standard planted at his left and leaning out, clear of his face; the hammer up at his right
 REST = dict(pelvis=(0, 0, -.014), hips=(0, 0, 0), chest=(0, 2, 0), head=(0, 1, 0), foot_l=(.03, .165, ANKLE, 0), foot_r=(-.04, -.165, ANKLE, 0),
-            hammer=(.20, -.46, .85), hup=(.46, -.16, .88), hface=(.88, 0, -.45), spike=(.20, .36, 0), sup=(-.02, .10, 1), sface=(1, .20, 0), grab=(HOLD,), right=(1,), left=(1,),
-            er=(-.9, .5, -.3), el=(-1, .3, -.2), hdown=(0,), sdown=(0,), shoulders=(0, 0, 0, 0), **HANG)
+            hammer=(.09, -.455, .725), hup=(.92, -.08, -.38), hface=(-.38, 0, -.92), slide=(.35,), arm=(0, 0), wrist=(0, 0), spike=(.20, .36, 0), sup=(-.02, .10, 1), sface=(1, .20, 0), grab=(HOLD,), right=(1,), left=(1,),
+            er=(-1, .35, -.1), el=(-1, .3, -.2), hdown=(0,), sdown=(0,), shoulders=(0, 0, 0, 0), **HANG)
 
 
 def heel(forward, left, pitch):
@@ -47,30 +50,21 @@ def heel(forward, left, pitch):
 
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.3, lift=1.7, head=3); WALK.start = WALK.n * 5 / 6
 RUN = Mocap(LEG, 'long-run', frames=18, reach=.88, roll=1.24, bob=.75, start=3, head=5, upright=8, calm=.45)       # the speed of the match, faster than the Lord: his Speed grows with his level
-STEP = dict(foot_l=(.17, .175, ANKLE, 0))
-BACK = dict(pelvis=(-.030, -.015, -.030), hips=(-10, -4, 0), chest=(-26, -8, 0), head=(-4, 3, 0), foot_l=(.10, .172, .125, -5), hammer=(-.12, -.50, 1.40), hup=(-.60, -.10, .78), hface=(.78, 0, .60), er=(-.2, 1, -.4), spike=(.20, .36, 0), sup=(-.05, .11, 1), shoulders=(8, -8, 0, 22))
-HIT = dict(pelvis=(.070, 0, -.115), hips=(8, 18, 0), chest=(16, 26, 0), head=(0, 16, 0), foot_r=heel(-.04, -.165, 18), **STEP, hammer=(.52, -.14, .74), hup=(.95, .10, -.10), hface=(-.10, 0, -1), er=(-.3, .9, -.2), sup=(-.10, .13, 1), sface=(1, .1, 0), shoulders=(-8, 26, 0, 0))
+# The blow is captured too: a man felling a tree with one hand, his feet planted. From frame 9 of the capture he pulls back, on frames 23 to 27, stretched here to seven, he strikes.
+CHOP = Mocap(LEG, 'one-hand-chop', times=((1, 11), (6, 14), (12, 20.5), (16, 23), (17.8, 24), (19.2, 25), (20.7, 26), (22.4, 27), (26, 30), (31, 32.5), (43, 36)))
 FACE = dict(pelvis=(.24, 0, -.500), hips=(4, 90, 0), chest=(2, 4, 0), head=(-14, 76, 0), foot_l=(-.47, .17, .115, 134), foot_r=(-.46, -.18, .115, 134), shoulders=(0, 0, 10, 10), left=(0,), right=(0,), hdown=(1,), sdown=(1,),
             hammer=(.42, -.78, .10), hup=(.85, -.52, .080), hface=(.52, .85, 0), spike=(.12, .52, 0), sup=(.10, 1, .016), sface=(0, 0, 1), lu=(.62, .76, -.50), lf=(.74, -.66, -.30), lt=(-.6, -.8, 0), ru=(.40, .88, -.50), rf=(.90, -.42, -.30), rt=(-.4, -.9, 0))
 CLIPS = {
     # Standing: he breathes, shifts his grip a little and the wind plays with the banner.
     'Idle': dict(loop=True, source='stand', wind=(2.2, .8), keys={
-        1: {}, 25: dict(pelvis=(0, .004, -.018), chest=(0, 4, 0), head=(3, 0, 0), hammer=(.205, -.462, .842), sup=(-.02, .112, 1), shoulders=(0, 0, 1.5, 1.5)), 49: dict(pelvis=(0, -.003, -.016), chest=(0, 3, 0), head=(-4, 1, 0), hammer=(.20, -.46, .848), sup=(-.03, .095, 1), shoulders=(0, 0, .8, .8)), 73: {}}),
+        1: {}, 25: dict(pelvis=(0, .004, -.018), chest=(0, 4, 0), head=(3, 0, 0), hammer=(.095, -.457, .720), sup=(-.02, .112, 1), shoulders=(0, 0, 1.5, 1.5)), 49: dict(pelvis=(0, -.003, -.016), chest=(0, 3, 0), head=(-4, 1, 0), hammer=(.09, -.455, .723), sup=(-.03, .095, 1), shoulders=(0, 0, .8, .8)), 73: {}}),
     # Sheet w: a heavy walk, the standard carried upright and leaning out, the hammer ahead at his side.
-    'Walk': dict(loop=True, source='w', mocap=WALK, twist=.5, grip=.5, wind=(.4, .6), keys={1: dict(hammer=(.10, -.46, .76), hup=(.86, -.12, .48), hface=(.48, 0, -.86), spike=(.27, .345, .15), sup=(-.10, .10, 1)), WALK.frames + 1: dict(hammer=(.10, -.46, .76), hup=(.86, -.12, .48), hface=(.48, 0, -.86), spike=(.27, .345, .15), sup=(-.10, .10, 1))}),
+    'Walk': dict(loop=True, source='w', mocap=WALK, twist=.5, swing=.8, grip=.5, wind=(.4, .6), keys={1: dict(hammer=(.09, -.48, .72), hup=(.94, -.08, -.30), hface=(-.30, 0, -.94), spike=(.27, .345, .15), sup=(-.10, .10, 1)), WALK.frames + 1: dict(hammer=(.09, -.48, .72), hup=(.94, -.08, -.30), hface=(-.30, 0, -.94), spike=(.27, .345, .15), sup=(-.10, .10, 1))}),
     # The run at the speed of the match; WBC2 has only the walk. The standard leans back and streams.
-    'Run': dict(loop=True, source='own', mocap=RUN, twist=.35, grip=.25, wind=(0, .6), keys={1: dict(hammer=(.10, -.47, .82), hup=(.80, -.20, .56), hface=(.56, 0, -.80), spike=(.33, .27, .15), sup=(-.18, .16, 1)), RUN.frames + 1: dict(hammer=(.10, -.47, .82), hup=(.80, -.20, .56), hface=(.56, 0, -.80), spike=(.33, .27, .15), sup=(-.18, .16, 1))}),
-    # Sheet f: swings the hammer out and back over his right shoulder, holds, and brings it down in front with a bent back. The standard stays planted.
-    'Attack': dict(loop=False, source='f', hit=20, wind=(2.2, .8), keys={
-        1: {},
-        5: dict(pelvis=(-.010, -.005, -.030), hips=(-5, 2, 0), chest=(-12, 3, 0), head=(-2, 3, 0), hammer=(.14, -.52, .98), hup=(.10, -.40, .92), hface=(.92, 0, -.10), shoulders=(4, -4, 0, 6)),
-        10: BACK, 14: {**BACK, 'pelvis': (-.036, -.018, -.034), 'hammer': (-.14, -.49, 1.41), 'hup': (-.70, -.06, .70), 'hface': (.70, 0, .70), 'foot_l': (.16, .175, .118, -4)},
-        16.5: dict(pelvis=(.005, -.005, -.050), hips=(-2, 5, 0), chest=(-6, 6, 0), head=(-2, 8, 0), foot_r=heel(-.04, -.165, 6), **STEP, hammer=(.18, -.42, 1.42), hup=(-.05, -.02, 1), hface=(1, 0, .05), er=(-.1, 1, -.3), sup=(-.06, .11, 1), shoulders=(0, 10, 0, 20)),
-        18.4: dict(pelvis=(.045, 0, -.085), hips=(4, 12, 0), chest=(8, 18, 0), head=(0, 13, 0), foot_r=heel(-.04, -.165, 13), **STEP, hammer=(.42, -.26, 1.10), hup=(.58, -.05, .81), hface=(.81, 0, -.58), er=(-.2, 1, -.2), sup=(-.08, .12, 1), shoulders=(-6, 22, 0, 8)),
-        20: HIT, 22: {**HIT, 'pelvis': (.074, 0, -.124), 'chest': (17, 29, 0), 'hammer': (.52, -.13, .70), 'hup': (.94, .10, -.16), 'hface': (-.16, 0, -1)}, 25: {**HIT, 'hammer': (.51, -.15, .74)},
-        31: dict(pelvis=(.040, 0, -.065), hips=(4, 8, 0), chest=(6, 12, 0), head=(0, 8, 0), foot_r=heel(-.04, -.165, 5), **STEP, hammer=(.40, -.32, .82), hup=(.85, -.05, .40), hface=(.40, 0, -.85), sup=(-.06, .115, 1), shoulders=(-2, 12, 0, 0)),
-        36: dict(pelvis=(.012, 0, -.032), hips=(1, 2, 0), chest=(2, 5, 0), head=(0, 3, 0), foot_l=(.10, .170, .127, -4), hammer=(.27, -.42, .84), hup=(.62, -.12, .74), hface=(.74, 0, -.62), shoulders=(0, 4, 0, 0)),
-        42: {}}),
+    'Run': dict(loop=True, source='own', mocap=RUN, twist=.35, swing=.5, grip=.25, wind=(0, .6), keys={1: dict(hammer=(.12, -.49, .78), hup=(.98, -.10, -.10), hface=(-.10, 0, -.98), spike=(.33, .27, .15), sup=(-.18, .16, 1)), RUN.frames + 1: dict(hammer=(.12, -.49, .78), hup=(.98, -.10, -.10), hface=(-.10, 0, -.98), spike=(.33, .27, .15), sup=(-.18, .16, 1))}),
+    # Sheet f: swings the hammer back over his right shoulder and brings it down in front with a bent back, the hand sliding down the haft as it goes up. The standard stays planted and gives with him.
+    'Attack': dict(loop=False, source='f', act=CHOP, on=(1, 9, 29, 42), hit=24, wind=(2.2, .8), keys={
+        1: {}, 6: dict(slide=(.22,)), 13: dict(slide=(.02,)), 17: dict(slide=(0,)), 24: dict(slide=(0,), arm=(14, 10), wrist=(46, 24)), 26: dict(slide=(0,), arm=(14, 10), wrist=(46, 24)), 32: dict(slide=(.02,), arm=(8, 22), wrist=(15, 8)), 38: dict(slide=(.18,), arm=(0, 14)), 43: {}}),
     # Sheet d: struck, the hammer leaves his hand, he drops on his knees and falls on his face; the standard topples to his left, front up, and the cloth settles last.
     'Death': dict(loop=False, source='d', settle=28, wind=(2.2, .8), keys={
         1: {},
@@ -166,13 +160,16 @@ def main():
         keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; source, soles, lifts, prev, worst, angle = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
         side = lambda v, o: Vector((v[1] * o, -v[0], v[2]))                      # (forward, outward, up) to Blender
+        swing = lambda m: (lambda d: math.degrees(math.atan2(-d.y, -d.z)))(m['upperarm_r'] @ Vector((-1, 0, 0)))       # degrees the captured right arm is ahead of hanging
         aimed = {s: path(keys, xs, lambda k, a=a, b=b: basis(W(*k[a]), W(*k[b]))) for s, a, b in (('_r', 'hup', 'hface'), ('_l', 'sup', 'sface'))}
         free = {b + s: path(keys, xs, lambda k, c=s[1] + c, t=s[1] + 't', o=o: basis(side(k[c], o), side(k[t], o)) @ basis(Vector((o, 0, 0)), W(1, 0, 0)).transposed()) for s, o in SIDES for b, c in (('upperarm', 'u'), ('lowerarm', 'f'))}
-        yaw = lambda m, b='spine_03': (lambda y: math.atan2(y.x, -y.y))(m[b] @ W(1, 0, 0)); level = sum(yaw(source(f)[0]) for f in range(1, last)) / (last - 1) if source else 0
+        yaw = lambda m, b='spine_03': (lambda y: math.atan2(y.x, -y.y))(m[b] @ W(1, 0, 0)); level = sum(yaw(source(f)[0]) for f in range(1, last)) / (last - 1) if source else 0; hangs = sum(swing(source(f)[0]) for f in range(1, last)) / (last - 1) if source else 0
 
         def solve(f, lift=0):
             """Everything but the arms: turns, joints, the values of the keys, the poleaxe and the hands that hold it."""
-            k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {})
+            k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {}); act, way, go = None, None, 0
+            if 'act' in clip: act, way = clip['act'](f); a, b, c, d = clip['on']; ease = lambda t: (lambda t: t * t * (3 - 2 * t))(min(max(t, 0), 1)); go = ease((f - a) / (b - a)) * ease((d - f) / (d - c))
+            k['act'], k['w'] = act, go
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             P['pelvis'] = H['pelvis'] + (move['pelvis'] if m else W(*k['pelvis'])) + Vector((0, 0, lift)); R['pelvis'] = turn(*k['hips'])
             for i, b in enumerate(MIDDLE[1:4]): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(k['hips'], k['chest'])))
@@ -180,15 +177,25 @@ def main():
             if m:
                 R.update({b: m[b].to_matrix() for b in MIDDLE}); more = (yaw(m) - level) * clip['twist'] - level
                 for b, w in (('spine_01', 1 / 3), ('spine_02', 2 / 3), ('spine_03', 1), ('neck_01', .5)): R[b] = Matrix.Rotation(more * w, 3, 'Z') @ R[b]
+            if act:
+                P['pelvis'] = P['pelvis'].lerp(H['pelvis'] + way['pelvis'], go)
+                for b in MIDDLE: R[b] = R[b].to_quaternion().slerp(act[b], go).to_matrix()
             for b in MIDDLE[1:]: put(b)
             pieces = {}
             for s, n, down in (('_r', 'hammer', 'hdown'), ('_l', 'spike', 'sdown')):
                 hold, piece = W(*k[n]), aimed[s](f)
                 ride = Matrix.Rotation(yaw(R) * RIDE[s], 3, 'Z') if m else Matrix.Identity(3)
                 if m: hold = P['spine_03'] + ride @ (hold - H['spine_03']); piece = ride @ piece
-                at = hold + piece.col[0] * HOLD if n == 'spike' else hold; low = min((piece @ v).z for v in wood[s]) + at.z; touch = min(max(k[down][0], 0), 1); at.z += -low * touch if low > 0 else -low; pieces[s] = piece, at
+                if m and s == '_r':                                              # the arm swings from the shoulder with the captured one, the hammer half as far
+                    a = math.radians(clip['swing'] * (swing(m) - hangs)); joint = P['spine_03'] + ride @ (H['upperarm_r'] - H['spine_03']); axis = ride @ W(0, 1, 0)
+                    hold = joint + Matrix.Rotation(-a, 3, axis) @ (hold - joint); piece = Matrix.Rotation(-a * .5, 3, axis) @ piece
+                if act and s == '_l':                                            # the hand goes with the shoulder and takes the pole along, which turns on its spike
+                    grab = hold + piece.col[0] * HOLD; goal = P['spine_03'] + Matrix.Rotation(yaw(R) * .45, 3, 'Z') @ (grab - H['spine_03']); piece = basis(grab.lerp(goal, go * .8) - hold, piece.col[1])
+                at = hold + piece.col[0] * HOLD if n == 'spike' else hold - piece.col[0] * k['slide'][0]; low = min((piece @ v).z for v in wood[s]) + at.z; touch = min(max(k[down][0], 0), 1); at.z += -low * touch if low > 0 else -low; pieces[s] = piece, at
             for (s, o), ahead, high in zip(SIDES, k['shoulders'][:2], k['shoulders'][2:]):
                 R['clavicle' + s] = R['spine_03'] @ Matrix.Rotation(math.radians(-o * ahead), 3, 'Z') @ Matrix.Rotation(math.radians(-o * high), 3, 'Y')
+                
+                if act: R['clavicle' + s] = R['clavicle' + s].to_quaternion().slerp(act['clavicle' + s], go * (1 if s == '_r' else .4)).to_matrix()
                 put('clavicle' + s); put('upperarm' + s); put('thigh' + s); w = math.radians(FOOT_OUT * o); fa, fl, fu, fp = k['foot' + s]
                 if m:
                     legs(R, P, s, H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))), m['thigh' + s] @ W(1, 0, 0))
@@ -197,10 +204,14 @@ def main():
                     bend = max(min(fp, 60), 0) * min(max((132 - fp) / 34, 0), 1) * min(max((.28 - fu) / .04, 0), 1)       # toes stay flat while the heel is up
                     if fp > 45: a, t = math.radians(fp), math.radians(fp - bend); fu = max(fu, BALL * math.sin(a) + DROP * math.cos(a) + .075 * math.sin(t) + .032 * max(math.cos(t), 0))        # never in the ground
                     pole = Matrix.Rotation(math.radians(k['hips'][0] * .5), 3, 'Z') @ W(math.cos(w), math.sin(w), 0)
-                    legs(R, P, s, W(fa, fl, fu), pole.lerp(W(.25, .1 * o, -1), min(max((fp - 85) / 25, 0), 1)))          # knees point down once he kneels
+                    ankle = W(fa, fl, fu)
+                    if act: pole = pole.lerp(act['thigh' + s] @ W(1, 0, 0), go); ankle = ankle.lerp(H['foot' + s] + way['foot' + s], go) + Vector((0, 0, .05 * math.sin(math.pi * go)))
+                    legs(R, P, s, ankle, pole.lerp(W(.25, .1 * o, -1), min(max((fp - 85) / 25, 0), 1)))          # knees point down once he kneels
                     for b, a in (('foot', fp), ('ball', fp - bend)): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X')
+                    if act:
+                        for b in ('foot' + s, 'ball' + s): R[b] = R[b].to_quaternion().slerp(act[b], go).to_matrix()
             ride = R['spine_03'] if m else Matrix.Identity(3)
-            hands = {s: (min(max(k[n][0], 0), 1), pieces[s][0], pieces[s][1] + pieces[s][0].col[0] * ((k['grab'][0] - HOLD) if s == '_l' else 0), ride @ side(k['e' + s[1]], o)) for (s, o), n in zip(SIDES, ('left', 'right'))}
+            hands = {s: (min(max(k[n][0], 0), 1), pieces[s][0], pieces[s][1] + pieces[s][0].col[0] * ((k['grab'][0] - HOLD) if s == '_l' else k['slide'][0]), ride @ side(k['e' + s[1]], o)) for (s, o), n in zip(SIDES, ('left', 'right'))}
             return R, P, k, pieces, hands
 
         def key(f, lift=0):
@@ -212,6 +223,12 @@ def main():
                     for b in got: R[b] = R[b].to_quaternion().slerp(got[b].to_quaternion(), on).to_matrix()
                     if on == 1:
                         for n, v in zip(('miss', 'wrist', 'twist'), bad): worst[n + s] = max(worst.get(n + s, (0, 0)), (round(v, 3), f))
+            if k['act']:                                                         # the captured arm, and the hammer goes where the hand takes it
+                u, l, h = SIDE_ARM; w, more = k['w'], Matrix.Rotation(-math.radians(k['arm'][1]), 3, 'Z') @ Matrix.Rotation(math.radians(k['arm'][0]), 3, 'X')
+                for b in SIDE_ARM: R[b] = R[b].to_quaternion().slerp(k['act'][b], w).to_matrix(); R[b] = more @ R[b]
+                R[h] = Matrix.Rotation(math.radians(k['wrist'][1]), 3, 'Z') @ Matrix.Rotation(math.radians(k['wrist'][0]), 3, 'X') @ R[h]; deg = (angle['_r'][f - 1] + 180) % 360 - 180
+                piece = R[h] @ held['_r'].inverted() @ Matrix.Rotation(-math.radians(deg * (1 - w)), 3, 'X')
+                joint = P[u] + R[u] @ (H[l] - H[u]) + R[l] @ (H[h] - H[l]); pieces['_r'] = piece, joint + R[h] @ (Vector(grip['r']['at']) - H[h]) - piece.col[0] * k['slide'][0]
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
@@ -258,8 +275,9 @@ def main():
         turned = max(abs(np.diff(angle[s])).max() for s, _ in SIDES); print('CLIP', name, last, worst, f'hands turn round the haft {turned:.0f} deg a frame at most')
         n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'stand': 1, 'own': 0}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
-        if name == 'Attack': x = [1, 3, 6, 9, 12, 15, 17, 18, 20, 23, 26, 29, 32, 35, 38, 41]; info[name].update(wbc2Frames=x, events={'hit': clip['hit']})
+        if name == 'Attack': x = [1, 3, 6, 8, 11, 15, 19, 21, 24, 27, 30, 33, 35, 37, 40, 42]; info[name].update(wbc2Frames=x, events={'hit': clip['hit']})
         if name == 'Death': info[name]['wbc2Frames'] = [1, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19, 20, 21, 23, 26, 29]
+        if 'act' in clip: info[name]['motion'] = [d['credit'] for d in clip['act'].d]
         if source: info[name].update(motion=[d['credit'] for d in source.d], strideMetres=round(source.stride, 3))
     rig.animation_data.action = bpy.data.actions['Idle']; sc.frame_start, sc.frame_end = 1, info['Idle']['frames'][1] - 1; sc.frame_set(1)
     json.dump({c: info[c] for c in CLIPS if c in info}, open(os.path.join(out, 'clips.json'), 'w'), indent=1)

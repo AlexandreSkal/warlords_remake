@@ -1328,6 +1328,55 @@
             "rig/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:29:20.199Z",
+          "author": "claude",
+          "note": "The hammer hangs at his side, held where it balances, head low in front as in the concept (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 777221,
+              "sha256": "515bb3cb2135427c51ead11a595f563988a26d63ff397d0e01f4e5a35985b549"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 520529,
+              "sha256": "deb8e0c83ec172c505e08e33e852f864e5f2e742d1fb6923b6aac94b78447e4d"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1095988,
+              "sha256": "dcdeb8a0487a7c47691aebe7ca3777994f7245ae9be2ca5eaad5893aea802cd1"
+            },
+            {
+              "name": "A_DwarfHero_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 385980,
+              "sha256": "16f8f7466308a095bad27e84c3cb4f416bd3996e33c32acd00fd97e0bf8b65ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; wrist nearly straight"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1391,6 +1440,62 @@
             "rig/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:29:20.401Z",
+          "author": "claude",
+          "note": "The same hold; the right arm swings with the captured walk (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 915243,
+              "sha256": "9094fdf462fc23ce64b4effa243d5f1637d7685c23c9fe56914eb768b321cb1a"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 883916,
+              "sha256": "1e641719a4e2ca7dbd7ebb64bfb646bde5d51034a6ed496fa77972988d1050db"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1347067,
+              "sha256": "648cb561d9353cd7dee4cefc2dc9a6a2ed46a5d3c8b4a37282011213acd0f25c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1074132,
+              "sha256": "ee9cc0c3d9762de191c1898a286492210611e18ee1e0849dd2b4ed8ccb7e4f78"
+            },
+            {
+              "name": "A_DwarfHero_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 269740,
+              "sha256": "affc5306026035aefdbbaaaa698840f592d3a8c11ca696bffba8ba400a317633"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1447,6 +1552,55 @@
             "rig/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:29:20.653Z",
+          "author": "claude",
+          "note": "The same hold; the right arm swings with the captured run, 452 cm/s (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 925931,
+              "sha256": "346b48bd0ed532fe21a447f94e0ede61ae500f8a21b5cfccc8855a8211dbbb09"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 891690,
+              "sha256": "fe1bdeaae9a30cea6a2076249d205bbc4dce6dcfca7892d561cb17a1cc393833"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1070740,
+              "sha256": "624e15a29d939bdc7d330347ca2db9e9f7d7c8960df99b839362307129d9e9c8"
+            },
+            {
+              "name": "A_DwarfHero_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250732,
+              "sha256": "45dc317d39f80885a408d581afea5c44b1d10358b1dfdff7075df41525a83794"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1510,6 +1664,62 @@
             "rig/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:29:20.865Z",
+          "author": "claude",
+          "note": "Captured one-handed blow (Quaternius TreeChopping_Loop, CC0): he steps, pulls back over the shoulder, strikes and recovers; the hand slides along the haft and the standard gives with him. 43 frames, hits on frame 24 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788287,
+              "sha256": "e2983d1d5068deca419096b892531d3e1801adf6c8e0ed19207bca5dbf044139"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1002598,
+              "sha256": "41760d448fffe516e98094638f05d03a3036317d9bbf330eccc3efa668f4e650"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1298978,
+              "sha256": "a77fd87faa6fa90ffe782a0fed059c2cd373da8395b8a513471503f436e0cf94"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1083528,
+              "sha256": "1f5cbe94267a346fd939e6cf54d64f360fb4101680ebff3a3076e66a96cf3183"
+            },
+            {
+              "name": "A_DwarfHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 309916,
+              "sha256": "abf34ae19145165104f3577eb8fbe64ff713a332f8b2987cd41508478f5cc997"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; the hammer strikes ahead at the height of a belly, not on the ground as in WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1573,6 +1783,62 @@
             "rig/body@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:29:21.119Z",
+          "author": "claude",
+          "note": "Starts from the new hold; the rest as in v001 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 500492,
+              "sha256": "f845b65b64827c774d41e37faa59f37f676e76326778656d068c5720f3c06c72"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1006706,
+              "sha256": "0a33d999ee900537defd51336763766ec58cd2f84788dc71e85c3200583230cd"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1259198,
+              "sha256": "e72437e364db2334e64a5555843c36cdb82b670bc6f3bb1abffa00d173b79240"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1091424,
+              "sha256": "76c1eaada20e9d406db0bc9edebc0ffc30584e8f110eea87869fa88709774b95"
+            },
+            {
+              "name": "A_DwarfHero_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 321580,
+              "sha256": "91cce875bd84e8216a7df91bbfd20a1361c1552f269c12ec18f67f12f1981f77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }
