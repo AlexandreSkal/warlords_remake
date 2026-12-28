@@ -1,7 +1,7 @@
 ---
 id: T580
 title: Test of one style for all pictures on the cards
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T580-card-style-test
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Choose one of the four styles of the card pictures at /production/art/ui/card-pictures.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -37,3 +37,5 @@ D, asked for by the owner after seeing the first three: six units painted like t
 ## Review
 
 No independent critic ran.
+
+The owner chose option D (2026-12-27); T587 puts it into the game.

@@ -1,7 +1,7 @@
 {
   "format": "warlords-pictures",
   "version": 1,
-  "summary": "The picture of each unit and building on the cards of the game, made from its 3D model by art/pipeline/tools/unit_picture.py. Transparent: the game draws what is behind.",
+  "summary": "The picture of each unit and building on the cards of the game. `painted`: a painting in the style of the upgrades, with the place of its class behind (art/concepts/ui/card-style). The others are made from the 3D model by art/pipeline/tools/unit_picture.py, transparent: the game draws what is behind.",
   "size": 256,
   "pictures": {
     "ballista": {
@@ -9,21 +9,24 @@
       "clip": "idle",
       "at": 0,
       "turn": 300,
-      "up": 30
+      "up": 30,
+      "painted": true
     },
     "battering-ram": {
       "art": "dwarves/asba",
       "clip": "idle",
       "at": 0,
       "turn": 212,
-      "up": 22
+      "up": 22,
+      "painted": true
     },
     "catapult": {
       "art": "dwarves/asca",
       "clip": "idle",
       "at": 0,
       "turn": 220,
-      "up": 25
+      "up": 25,
+      "painted": true
     },
     "daemon": {
       "art": "daemons/aade",
@@ -37,63 +40,72 @@
       "clip": "walk",
       "at": 0,
       "turn": 200,
-      "up": 12
+      "up": 12,
+      "painted": true
     },
     "dwarf-berserker": {
       "art": "dwarves/dwarf-berserker",
       "clip": "idle",
       "at": 0,
       "turn": 275,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "dwarf-crossbow": {
       "art": "dwarves/dwarf-crossbow",
       "clip": "idle",
       "at": 0,
       "turn": 285,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "dwarf-infantry": {
       "art": "dwarves/dwarf-infantry",
       "clip": "idle",
       "at": 0,
       "turn": 285,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "dwarf-lord": {
       "art": "dwarves/dwarf-lord",
       "clip": "idle",
       "at": 0,
       "turn": 268,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "dwarf-runner": {
       "art": "dwarves/dwarf-runner",
       "clip": "idle",
       "at": 0,
       "turn": 275,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "dwarven-smith": {
       "art": "dwarves/dwarven-smith",
       "clip": "idle",
       "at": 0,
       "turn": 278,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "eagle": {
       "art": "dwarves/aaeg",
       "clip": "walk",
       "at": 0,
       "turn": 215,
-      "up": 15
+      "up": 15,
+      "painted": true
     },
     "griffon": {
       "art": "dwarves/aari",
       "clip": "walk",
       "at": 0,
       "turn": 217,
-      "up": 12
+      "up": 12,
+      "painted": true
     },
     "minotaur": {
       "art": "minotaurs/minotaur",
@@ -114,57 +126,68 @@
       "clip": "idle",
       "at": 0,
       "turn": 305,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "citadel": {
       "art": "dwarves/citadel-wbc2",
       "turn": 270,
-      "up": 35
+      "up": 35,
+      "painted": true
     },
     "armory": {
       "art": "dwarves/armory",
       "turn": 315,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "foundry": {
       "art": "dwarves/foundry",
       "turn": 290,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "workshop": {
       "art": "dwarves/workshop",
       "turn": 270,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "trading-post": {
       "art": "dwarves/trading-post",
       "turn": 270,
-      "up": 35
+      "up": 35,
+      "painted": true
     },
     "mortar": {
       "art": "dwarves/mortar",
       "turn": 285,
-      "up": 30
+      "up": 30,
+      "painted": true
     },
     "brewery": {
       "art": "dwarves/brewery",
       "turn": 270,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "eyrie": {
       "art": "dwarves/eyrie",
       "turn": 270,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "college": {
       "art": "dwarves/college",
       "turn": 270,
-      "up": 28
+      "up": 28,
+      "painted": true
     },
     "tower": {
       "art": "dwarves/tower-dwarf",
       "turn": 270,
-      "up": 25
+      "up": 25,
+      "painted": true
     },
     "harpy": {
       "art": "dwarves/aaha",
@@ -179,6 +202,10 @@
       "at": 0,
       "turn": 285,
       "up": 10
+    },
+    "titan-dwarf": {
+      "art": "dwarves/atdx",
+      "painted": true
     }
   }
 }

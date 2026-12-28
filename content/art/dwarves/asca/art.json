@@ -1926,6 +1926,50 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:57.524Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 170570,
+              "sha256": "309d7425607176729dff9b809299baee725945d23e47c59f61f54ebf83b8bd92"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 282610,
+              "sha256": "bf3a4852266f4acede3e25f4face6174daf77e924713d9ca81eeada3b472ee69"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/asca",
+              "clip": "idle",
+              "at": 0,
+              "turn": 220,
+              "up": 25,
+              "id": "catapult",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

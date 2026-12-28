@@ -1469,6 +1469,50 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:50.055Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 155849,
+              "sha256": "8471f26c85c0f1f565e3d0f14e784037a797e64bd77e439d5f1edbfe4655d909"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 259522,
+              "sha256": "8041f6fc220f559a8d21c234a9bf29d713040519bec94d18e0086a4d7da267d2"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/dwarf-berserker",
+              "clip": "idle",
+              "at": 0,
+              "turn": 275,
+              "up": 8,
+              "id": "dwarf-berserker",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

@@ -539,8 +539,22 @@ scripts left with the old Dwarf Infantry (T180).
 
 ### The picture on the cards (T533)
 
-The cards, the queue, the groups and the selection of the match show a picture of each unit and building, made from its 3D
-model (owner, 2026-12-27): whole, in a pose and from a side close to the WBC2 picture. Without one they show the initials.
+The cards, the queue, the groups and the selection of the match show a picture of each unit and building. Without one they show
+the initials. **The pictures are paintings in the style of the upgrades, and the place behind belongs to the class** (owner,
+2026-12-27, T580 and T587): infantry in the red stronghold, archers in the cold mountains, and so on. The Dwarves have theirs.
+
+#### A painted one
+
+1. `art/concepts/ui/card-style/`: `classes.tsv` has the place and main colour of each class; add the unit to `cards.tsv` (the
+   first picture gives the pose: the 3D one below is good for that) and to `scenes.tsv`, with a finished card of its class.
+2. `draw.sh d <name> <folder>` draws it with Codex ImageGen; the finished cards `d-*.png` must be in that folder, copied from
+   `~/Projects/warlords-media/ui/card-style/`. Exit code 75 is the image limit. Compare it with the design of the unit.
+3. `node hub/server/picture-cli.js <race> <unit> --painted <drawing>` keeps it as `picture/card` and puts it into the game. Copy
+   the drawing to the media folder of step 2 too. A painting covers its card; what is cut out is seen whole.
+
+#### One from the 3D model
+
+It shows until there is a painting: whole, in a pose and from a side close to the WBC2 picture. A new race also begins with it.
 
 The usual way is the Hub (T534): **Picture** in the Flow of the unit, or `node hub/server/picture-cli.js <race> <unit>`; the owner's
 approval puts it in the game. By hand, for many at once:

@@ -1680,6 +1680,48 @@
         }
       ],
       "title": "Eyrie Level 3"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:04.649Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 143048,
+              "sha256": "004ee327916fdd4f78eb2fc0303d904af0da9bd318e3109ae1fef4f123fe3c81"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 218718,
+              "sha256": "a0b05a6f1cf5c61523bca24d8c49b39b9f7006ab088fc328348a783d5ae57692"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/eyrie",
+              "turn": 270,
+              "up": 32,
+              "id": "eyrie",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
