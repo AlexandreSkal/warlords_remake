@@ -43,6 +43,8 @@ struct WARLORDSSPIKE_API FWarPlot
 
 	/** Boxes that only touch do not. */
 	bool Overlaps(const FWarPlot& Other) const;
+	/** Lowers Free, the cm from its middle that are free before (X), behind (Y), at its right (Z) and at its left (W), to where Other begins, on the side where it is. */
+	void Limit(const FWarPlot& Other, FVector4f& Free) const;
 };
 
 /** What the sheet of a building says beyond FWarBuildingType: for its rules, its panel and the computer. */
@@ -59,10 +61,6 @@ struct WARLORDSSPIKE_API FWarBuildingPlan
 	/** Cells the finished model reaches past its box before and behind it (T569). */
 	double OverFront = 0.0;
 	double OverBack = 0.0;
-	/** Cells before, behind and at each side of it where the works for its next level stand. */
-	int32 RoomFront = 0;
-	int32 RoomBack = 0;
-	int32 RoomSides = 0;
 	/** Its level is that of the side's base: a Citadel. */
 	bool bBase = false;
 	/** What a Citadel adds to the army limit when the side has a higher one. */
@@ -73,8 +71,8 @@ struct WARLORDSSPIKE_API FWarBuildingPlan
 
 	/** Of a building of the catalog; an empty one for an unknown type. */
 	static const FWarBuildingPlan& Of(FName Type);
-	/** Its whole box, also the cells its shape leaves open, and what the model reaches past it; bRoom: with the ground of its works, while a level is left. */
-	FWarPlot Plot(const FVector& Place, int32 Turns, int32 Level, bool bRoom) const;
+	/** Its whole box, also the cells its shape leaves open, and what the model reaches past it. */
+	FWarPlot Plot(const FVector& Place, int32 Turns) const;
 	const FWarBuildingLevel& At(int32 Level) const { return Levels[FMath::Clamp(Level, 1, Levels.Num()) - 1]; }
 	const FWarOffer* Training(FName Unit) const { return Trains.FindByPredicate([&](const FWarOffer& Each) { return Each.Id == Unit; }); }
 	const FWarOffer* Research(FName Id) const { return Researches.FindByPredicate([&](const FWarOffer& Each) { return Each.Id == Id; }); }

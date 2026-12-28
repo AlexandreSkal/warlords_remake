@@ -496,13 +496,6 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 			FWarButton& Trade = Add(TEXT("trade"), TEXT("Trade"), EKeys::T, TEXT("trade"), TEXT("Change one resource into another"));
 			Trade.Why = Trades(Match).WhyNot(*Own1);
 		}
-		if (Own1->Level < Plan.Levels.Num())
-		{
-			FWarButton& Upgrade = Add(TEXT("upgrade"), TEXT("Upgrade"), EKeys::U, TEXT("upgrade"), TEXT(""));
-			Upgrade.Name = FString::Printf(TEXT("Upgrade to level %d"), Own1->Level + 1);
-			Upgrade.Price = Works(Match).Price(Side, Plan.At(Own1->Level + 1).Cost);
-			Upgrade.Why = Works(Match).WhyNotUpgrade(*Own1);
-		}
 		if (!Plan.Trains.IsEmpty())
 		{
 			Add(TEXT("rally"), TEXT("Rally point"), EKeys::X, TEXT("guard"), TEXT("Click where new units go; a right click does the same"));

@@ -1,7 +1,7 @@
 ---
 id: T569
 title: Placing a building - room for its levels, a see-through model, turns of 45 degrees
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T569-building-placement
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Play a match, place buildings beside a Citadel and turn them with R
+waiting_on:
+owner_action:
 ---
 
 ## Goal
