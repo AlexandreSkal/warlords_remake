@@ -2238,6 +2238,53 @@
             "rig/body@v002"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-28T19:37:34.761Z",
+          "author": "claude",
+          "note": "The Titan is 6.0 m high (4.3 m before): as many times a dwarf soldier as in WBC2, about four. Before and after beside the Citadel (T594).",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1653322,
+              "sha256": "c4a3c5c0969f3de4ff2986a98f5723c809c8829b34d35c3ead5e2e441fb17501"
+            },
+            {
+              "name": "size-before-after.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3316514,
+              "sha256": "76224d0dbecd5936f90c89c6c14210493437689bd48e4c8fbdaebe2b9a8de7c4"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3866184,
+              "sha256": "87d08f434743ad5c0446253fae2b6e6cc0506010858ded61e0a341e012749b61"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1481477,
+              "sha256": "4af85c5be66ad6eab4ba663b77df1e0c956cea6bc0dfa2ea564c8f79084515d9"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "L_Match with fog of war, and the effects scene titan-death; game camera"
+          },
+          "verdict": null,
+          "sources": [
+            "vfx/attack@v003",
+            "rig/body@v002"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Assembled"
@@ -2854,6 +2901,46 @@
             "animation/death@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-28T19:37:34.595Z",
+          "author": "claude",
+          "note": "Death: the ten balls are small, 0.44 m, about a third of a dwarf as in WBC2 (1 m before); their rings are as wide as before. The beam of the attack is unchanged (T594).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3239023,
+              "sha256": "b165e53c2b0c5edce626ebafc15f38f57d679f8ad2e983c3facc1881ea188d5b"
+            },
+            {
+              "name": "death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519145,
+              "sha256": "27572aa6862512c317b03ada5c2f72f41bf423700cdab5186b859ed6a4518e50"
+            },
+            {
+              "name": "attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1481477,
+              "sha256": "4af85c5be66ad6eab4ba663b77df1e0c956cea6bc0dfa2ea564c8f79084515d9"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "L_Match with fog of war, and the effects scene titan-death; game camera"
+          },
+          "verdict": null,
+          "sources": [
+            "animation/attack@v001",
+            "animation/death@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },

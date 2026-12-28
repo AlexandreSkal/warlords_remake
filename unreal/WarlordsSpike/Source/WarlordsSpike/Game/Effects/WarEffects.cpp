@@ -42,6 +42,12 @@ namespace
 	const FName Lightning(TEXT("lightning")), LightningBall(TEXT("lightning-ball"));
 	const FLinearColor Blue(0.22f, 0.5f, 1.f);
 
+	/** How wide the card of an Orb is: wider than the ball, by the halo around it (fx_puff_look.ush). */
+	float Card(float Radius)
+	{
+		return Radius * 2.f / 0.72f;
+	}
+
 	/** FMath and not the dice of the match: effects must not change what the rules throw. */
 	FVector Aside(float Radius, float Up = 0.f)
 	{
@@ -143,6 +149,7 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	OrbRadius = Orb->GetNumberField(TEXT("orb"));
 	OrbStarts = Orb->GetNumberField(TEXT("starts"));
 	OrbBursts = Orb->GetNumberField(TEXT("bursts"));
+	BallRadius = Orb->GetNumberField(TEXT("ball"));
 	BlueLight = Orb->GetNumberField(TEXT("light"));
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
@@ -443,7 +450,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		if (Kind == LightningBall)
 		{
 			const TGuardValue<bool> Seen(bWitnessed, Witnessed.Remove(Shot.Id) > 0);
-			Strike(Shot.To, 1.15f, Shot.BlastRadius);
+			Strike(Shot.To, 0.75f, Shot.BlastRadius);
 		}
 		else
 		{
@@ -489,7 +496,7 @@ void UWarEffects::Started(const FWarShot& Shot)
 	New.Speed = (Shot.To - Shot.From) / Seconds + FVector(0.f, 0.f, 4.f * Top / Seconds);
 	New.Falls = 8.f * Top / FMath::Square(Seconds);
 	New.Seconds = Seconds + 0.05f;
-	New.Size = New.Grown = 140.f;
+	New.Size = New.Grown = Card(BallRadius);
 	New.Age = -Shot.Wait;
 	if (const int32 Index = Puff(New); Index != INDEX_NONE)
 	{
@@ -659,10 +666,10 @@ void UWarEffects::Strike(const FVector& At, float Size, float Ring)
 		// The ball stays where it fell and shrinks while the ring runs from it, as in WBC2 (EZ06).
 		New = FWarPuff();
 		New.Kind = EWarPuff::Orb;
-		New.At = Ground + FVector(0.f, 0.f, 55.f);
+		New.At = Ground + FVector(0.f, 0.f, BallRadius * 1.5f);
 		New.Seconds = 1.f;
-		New.Size = 190.f * Size;
-		New.Grown = 25.f;
+		New.Size = Card(BallRadius * 1.5f);
+		New.Grown = Card(BallRadius * 0.2f);
 		Puff(New);
 		Shock(EWarShock::Ring, Ground, Ring, 1.15f);
 		// Sparks run with the ring.
@@ -694,8 +701,8 @@ void UWarEffects::Crackle(const FWarShot& Shot, float DeltaTime)
 		New.Kind = EWarPuff::Glow;
 		New.At = Shot.At(FMath::Max(Shot.Seen - Back, 0.f));
 		New.Seconds = 0.42f;
-		New.Size = 70.f;
-		New.Grown = 12.f;
+		New.Size = BallRadius * 2.2f;
+		New.Grown = BallRadius * 0.4f;
 		New.Strength = 0.22f;
 		Puff(New);
 	}
@@ -703,11 +710,11 @@ void UWarEffects::Crackle(const FWarShot& Shot, float DeltaTime)
 	{
 		if (FMath::FRand() < 0.6f)
 		{
-			BlueSparks(Shot.At(FMath::Max(Shot.Seen - Back, 0.f)), 1, 130.f, 90.f, 3.5f);
+			BlueSparks(Shot.At(FMath::Max(Shot.Seen - Back, 0.f)), 1, 130.f, 90.f, 2.5f);
 		}
 		if (FMath::FRand() < 0.75f)
 		{
-			Bolt(At, At + FMath::VRand() * FMath::FRandRange(60.f, 125.f), 38.f, 0.08f);
+			Bolt(At, At + FMath::VRand() * BallRadius * FMath::FRandRange(1.4f, 2.8f), BallRadius * 0.9f, 0.08f);
 		}
 	}
 }
@@ -720,8 +727,6 @@ bool UWarEffects::Grow(FOverload& Each, float DeltaTime)
 	FWarPuff Ball;
 	Ball.Kind = EWarPuff::Orb;
 	Ball.At = Each.At;
-	// The card is wider than the ball, by the halo around it: fx_puff_look.ush.
-	const auto Card = [](float Radius) { return Radius * 2.f / 0.72f; };
 	if (Each.Stage == 0 && Time >= OrbStarts)
 	{
 		++Each.Stage;
