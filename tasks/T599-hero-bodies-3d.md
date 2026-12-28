@@ -1,7 +1,7 @@
 ---
 id: T599
 title: Views and 3D models of the Axe Woman and the Rune Elder
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T599-hero-bodies-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept model/body, model/weapon and model/light of both bodies in the Hub
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -44,3 +44,4 @@ looked like a picture of an AI and not like a dwarf.
 - Steps `tripo` and `light` are not marked: they wait for the owner. Not rigged, not seen in Unreal. No independent reviewer ran.
 
 ## Review
+- Owner, 2026-12-28: the bodies look human. Done again in T600; the weapons are kept.

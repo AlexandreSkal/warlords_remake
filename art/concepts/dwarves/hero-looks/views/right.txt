@@ -3,3 +3,4 @@ Turnaround view for a 3D model of the exact person of image 1, same T-pose, exac
 PARTS, as far as they show from here: @PARTS@
 FROM HERE: @SIDE@
 Exactly the same size in the frame as image 1: top of the head and soles at the same heights, every part at the same height. Same colours, materials, wear and light everywhere. Orthographic look, camera at chest height, never 3/4. Photographed film costume, no crackle, vein or wormy pattern, no plastic, no cartoon, no knotwork. Pure white background, no shadow, no text, one figure, soft flat even light. No standard, no weapon, no pole: the hands are empty.
+PROPORTIONS AND FACE come from image 1 only: a DWARF, FIVE heads tall, big broad head on a very short thick neck, barrel body, short thick legs. The other images are taller and more human: never copy their proportions, head or face.

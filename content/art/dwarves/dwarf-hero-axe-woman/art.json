@@ -112,6 +112,31 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:30:25.008Z",
+          "author": "claude",
+          "note": "Dwarf proportions, five heads tall, and a dwarf face: the owner said v001 looked human (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1962398,
+              "sha256": "e6040b2815254fe19dd2e0ef22cbbfcbd898066d617f5fc6be835a59ab44041c"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_dwarf.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Corpo em T-pose"
@@ -199,6 +224,52 @@
             "concept/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:30:25.055Z",
+          "author": "claude",
+          "note": "Dwarf proportions, five heads tall, and a dwarf face: the owner said v001 looked human (T600)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1962398,
+              "sha256": "e6040b2815254fe19dd2e0ef22cbbfcbd898066d617f5fc6be835a59ab44041c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1220491,
+              "sha256": "61a28a62e4abd324ee7165233e4871f5ecdc6fa5bd78f50cc73b624bed4f4471"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1913972,
+              "sha256": "33ec4b78f1c7074e30c4358d78c618f59e5dcfb44a77cfc7d11832d2db349593"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232073,
+              "sha256": "37ee9c2e2c71e6d70d6489a28c7864fc0369ab88d92ee11f146796ef7a5a711a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_dwarf.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Corpo em T-pose"

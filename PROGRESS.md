@@ -6,7 +6,8 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
-- T599 in review (2026-12-28), waits for the owner: 3D models of the two new bodies of the Dwarf hero, Axe Woman and Rune Elder: four sides, high detail and light models, the weapon a model of its own; 5,981 and 5,977 triangles with the standard. The portrait of the Young Champion is drawn again. Next: skeleton, then clips; her cape and his robe need care when they walk. Not seen in Unreal. Not reviewed by an independent critic.
+- T600 in review (2026-12-28), waits for the owner: T-pose and four sides of the Axe Woman and the Rune Elder drawn again (v002), five heads tall and with dwarf faces, because v001 looked human. Next: new 3D models of both bodies from them, then skeleton and clips.
+- T599 closed (2026-12-28): the 3D bodies made from the first views were refused as too human (`model/body` and `model/light` v001, replaced after T600); the weapons, the way to make light models (`art/models/dwarves/hero-bodies/`) and the new portrait of the Young Champion stay.
 - T597 complete (2026-12-28), accepted by the owner: final concepts of both, `dwarves/dwarf-hero-axe-woman` and `dwarves/dwarf-hero-rune-elder`, `concept/character` v001.
 - T598 complete (2026-12-28): a hero has several bodies in the Hub: `heroBodies` in `content/art/dwarves/style.json`, a dropdown and the portraits on the art page of each body. The Unreal game does not read it yet: next are name, body, portrait and colour kept with the hero, then the screen that makes one, then the common spells. Not reviewed by an independent critic.
 - T595 in review (2026-12-28), waits for the owner: portraits of the Dwarf hero, four for each of his three bodies (`dwarves/hero-portraits`), nine of them new. Looks change no attribute; other standards wait for the items. Not reviewed by an independent critic.
