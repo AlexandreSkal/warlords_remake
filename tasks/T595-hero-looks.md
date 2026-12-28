@@ -1,7 +1,7 @@
 ---
 id: T595
 title: Looks of the Dwarf hero, four new bodies and eight portraits to choose from
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T595-hero-looks
@@ -11,10 +11,10 @@ scope: [content/art/dwarves/hero-bodies/**, content/art/dwarves/hero-portraits/*
 validation: [manual]
 critics: []
 max_attempts: 2
-attempts: 0
+attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Pick two of the four bodies and the portraits that stay
 ---
 
 ## Goal
@@ -47,9 +47,19 @@ This task is only the pictures to choose from.
 
 ## Acceptance checks
 
-- [ ] Four bodies and eight portraits in the Hub, in review, each looked at against its text.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] Four bodies and eight portraits in the Hub, in review, each looked at against its text.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 
 ## Implementer report
+
+- `dwarves/hero-bodies`, `concept/option-a` to `-d`, and `dwarves/hero-portraits`, `concept/option-a` to `-h`, drawn by Codex
+  with `art/concepts/dwarves/hero-looks/draw.sh`. They are of kind `screen` only so that they can hold any number of options;
+  a chosen body becomes art of its own with the ten steps of a unit.
+- Bodies: B, C and D have all that their text names. A is a soft fail: knotwork on the hem and sleeves, which the style of
+  the race forbids; remove it in the final concept.
+- For the 3D steps: the robe of A and the pelt of D reach the legs and need care when he walks; the stove of C is seen from
+  the front only as a rim, from the game camera it is clear.
+- Portraits A to E show the present hero and the four bodies; F, G and H are other people.
+- Not seen in the game, nor at the size of the panel. No independent reviewer ran.
 
 ## Review
