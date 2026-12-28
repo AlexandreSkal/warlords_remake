@@ -1,0 +1,6 @@
+Use your image generation tool to EDIT image 1, a battle seen by the camera of our game, and save the full size result in the current folder as out.png (landscape 16:9, same size as image 1). Look at the result; if a listed change is missing or something else changed, make it once more. Do nothing else.
+KEEP exactly: camera, framing, ground, light, all skeletons, the five dwarves at the left, places and sizes of everybody, the standard in the hero's left hand, and the pose of the hero in the middle, the right arm lifted to strike.
+CHANGE only the hero in the middle:
+1. The hero becomes exactly the person of image 2, same place, same size on the screen. Nothing of the old golden armour, bald head or steel band stays. @PARTS@
+2. The weapon in the right hand becomes exactly that of image 3, at its real size, about half as long as the hero is tall.
+Blue everywhere a worn medium blue #2F5FA8. No text, no interface, no other unit.

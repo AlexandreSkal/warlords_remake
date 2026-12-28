@@ -1,0 +1,94 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-hero-rune-elder",
+  "name": "Dwarf Hero: Rune Elder",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:09:16.237Z",
+          "author": "claude",
+          "note": "The body the owner chose (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2343975,
+              "sha256": "6a56f30c687bb60f2565d60f97e0ce3426bc0811e3f39765814853992cd3f80e"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Ancião das Runas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:09:16.319Z",
+          "author": "claude",
+          "note": "Strict front with empty hands, back, the weapon apart, and the battle; the standard is that of the Dwarf Hero (T597)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2889105,
+              "sha256": "f8963835f3b5a6e60623d847c13163d313bcbc3809ba8b9ea2e15bd9de408eb3"
+            },
+            {
+              "name": "character-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2775036,
+              "sha256": "f264726b1ef913125a64d0f191e08316888444295addbfd0f7fc063e89ec6c78"
+            },
+            {
+              "name": "weapon.png",
+              "kind": "image",
+              "store": "content",
+              "size": 707606,
+              "sha256": "0fd847daa4aca6361d912cd5ed5983545e428c1dbbb1c0ed9afc147b04007296"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2141004,
+              "sha256": "3ff8ca599c7bec73d686069297e88f8152045bb945f6008532a8677d6ec853ce"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Ancião das Runas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-28T20:09:16.499Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

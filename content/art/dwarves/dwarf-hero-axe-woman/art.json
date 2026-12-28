@@ -1,0 +1,94 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "dwarf-hero-axe-woman",
+  "name": "Dwarf Hero: Axe Woman",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:09:15.871Z",
+          "author": "claude",
+          "note": "The body the owner chose (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2207837,
+              "sha256": "3457e3319864bb10d7d0ad478feb8eda3ee2bb937fe9f49f54b9d8cd23e16860"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Guerreira do Machado"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:09:15.959Z",
+          "author": "claude",
+          "note": "Strict front with empty hands, back, the weapon apart, and the battle; the standard is that of the Dwarf Hero (T597)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2346235,
+              "sha256": "5c6bd1aa0164d24205613081b216079944ef80d0487e8e2bfc9d58a9096b011a"
+            },
+            {
+              "name": "character-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2453611,
+              "sha256": "99f6b0703bee176372f3e11033b4c0cd30efad8664dd01f03ce4a63e0f80f1ba"
+            },
+            {
+              "name": "weapon.png",
+              "kind": "image",
+              "store": "content",
+              "size": 840424,
+              "sha256": "b109cc60eb9b5daf19c254285322a576a01a920256b3c456fc4fbcab3699620e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2264164,
+              "sha256": "33eb672746536d24d406e4648017a3455e4c4d099bde23ddb97f6de5a1573249"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Guerreira do Machado"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-28T20:09:16.141Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

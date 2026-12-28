@@ -1,0 +1,6 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the parts; if one is missing or wrong, make it once more. Do nothing else.
+SUBJECT: the strict BACK view of the person in image 1, a master concept for a 3D game model, empty hands, no weapon, no standard.
+Image 1: the finished front view of this very person. Same body, clothes, materials, light, pose, scale and framing: the same person turned round by 180 degrees.
+Image 2: the approved design from behind: the shapes and places of everything on the back. Leave out the standard and the weapon.
+PARTS, as far as they show from behind: @PARTS@
+FRAME: one figure only, whole, 88 % of the height of the frame, same height as in image 1, plain pure white background, no ground, no shadow, flat even light, orthographic look, no text.
