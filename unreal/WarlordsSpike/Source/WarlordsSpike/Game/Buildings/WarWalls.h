@@ -13,14 +13,15 @@ class UWarMatch;
 class UWarUnit;
 struct FWarCommand;
 
-/** How a piece of a wall looks: a square block, or a section of a straight line. */
-enum class EWarWallShape : uint8 { Post, AlongX, AlongY };
+/** How a piece of a wall looks: a square block, or a section of a straight line; Up and Down go aslant, along Y as X grows. */
+enum class EWarWallShape : uint8 { Post, AlongX, AlongY, Up, Down };
 
 /**
  * Walls (T578): pieces of 2x2 cells on one grid of their own. A piece between
  * two others of its wall in a straight line is a section; an end, a corner, a
- * crossing and what stands beside a gate is a square block. A piece placed
- * aslant stands for itself. Rules: tasks/T570-walls-and-gate.md.
+ * crossing and what stands beside a gate is a square block. Two that meet only
+ * at a corner are one wall too, aslant, unless a third joins them (T591). A
+ * piece that is itself turned aslant stands for itself. Rules: tasks/T570-walls-and-gate.md.
  */
 UCLASS()
 class WARLORDSSPIKE_API UWarWalls : public UWorldSubsystem
@@ -34,6 +35,15 @@ public:
 	static bool IsOnGrid(const FVector& At);
 
 	EWarWallShape ShapeOf(const UWarBuilding& Piece) const;
+	/** The shape of a section between two places. */
+	static EWarWallShape Between(const FVector& One, const FVector& Other);
+	/** What turns something made along Y into that shape, in degrees. */
+	static float YawOf(EWarWallShape Shape);
+	static bool IsAslant(EWarWallShape Shape) { return Shape == EWarWallShape::Up || Shape == EWarWallShape::Down; }
+	/** Half the thickness and half the length of a section aslant. */
+	static FVector2D AslantHalf();
+	/** cm from one piece to the next along it. */
+	static float LengthOf(EWarWallShape Shape);
 	/** The piece and all that hang together with it, of its kind and side; gates too. */
 	TArray<UWarBuilding*> Joined(const UWarBuilding& Piece) const;
 	/** The finished sections among these, in straight runs without a gap, each from its beginning. */
@@ -43,8 +53,10 @@ public:
 	/** The pieces beside this one look again at what they are. */
 	void Refresh(const UWarBuilding& Changed) const;
 
-	/** Where the pieces of a line stand: along the longer way first and then the other; bOther turns that round. */
-	static TArray<FVector> Line(const FVector& From, const FVector& To, bool bOther);
+	/** The ways a line can bend: the longer way first, the shorter first, aslant and then straight, straight and then aslant. */
+	static constexpr int32 Bends = 4;
+	/** Where the pieces of a line stand. */
+	static TArray<FVector> Line(const FVector& From, const FVector& To, int32 Bend);
 	/** Why a piece of a line has no place here; empty when it has, or when one of the side's own stands there already. The price does not count. */
 	FString WhyNotPiece(int32 Side, FName Type, const FVector& At) const;
 	/** Whether a piece of the side's own wall of this kind stands there. */
@@ -68,7 +80,7 @@ private:
 
 	/** By their places on the grid; a gate has two. */
 	const TMap<FIntPoint, TWeakObjectPtr<UWarBuilding>>& Pieces() const;
-	/** The one of its wall so many places from it, or null. */
+	/** The one of its wall beside it that way, or null; aslant only when no third one joins them, and never a gate. */
 	UWarBuilding* Beside(const UWarBuilding& Piece, const FIntPoint& Place, const FIntPoint& Way) const;
 
 	/** What the ways of a side leave out: the gates of the others. Null while there are no gates. */

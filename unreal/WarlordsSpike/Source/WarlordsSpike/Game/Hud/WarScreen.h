@@ -37,9 +37,9 @@ struct FWarPlacing
 	int32 Wanted = 0;
 	/** Where the mouse is. */
 	FVector Mouse = FVector::ZeroVector;
-	/** A wall between two clicks: from here, by the other corner or not, and its pieces. */
+	/** A wall between two clicks: from here, bent like this (UWarWalls::Bends), and its pieces. */
 	bool bLine = false;
-	bool bOther = false;
+	int32 Bend = 0;
 	FVector From = FVector::ZeroVector;
 	TArray<FPiece> Line;
 	FVector At = FVector::ZeroVector;

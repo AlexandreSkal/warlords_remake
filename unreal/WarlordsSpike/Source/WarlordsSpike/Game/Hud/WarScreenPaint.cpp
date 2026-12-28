@@ -89,12 +89,12 @@ namespace
 	};
 
 	/** A square on the ground, or on a wall, with an edge; Project puts a place on the canvas. */
-	void Square(FShapes& Shapes, TFunctionRef<bool(const FVector&, FVector2D&)> Project, const FVector& Middle, const FVector2D& Half, const FLinearColor& Colour, double Edge)
+	void Square(FShapes& Shapes, TFunctionRef<bool(const FVector&, FVector2D&)> Project, const FVector& Middle, const FVector2D& Half, const FLinearColor& Colour, double Edge, float Yaw = 0.f)
 	{
 		FVector2D Corners[4];
 		for (int32 Index = 0; Index < 4; ++Index)
 		{
-			if (!Project(Middle + FVector(Index == 0 || Index == 3 ? -Half.X : Half.X, Index < 2 ? -Half.Y : Half.Y, 0.0), Corners[Index])) { return; }
+			if (!Project(Middle + FRotator(0.f, Yaw, 0.f).RotateVector(FVector(Index == 0 || Index == 3 ? -Half.X : Half.X, Index < 2 ? -Half.Y : Half.Y, 0.0)), Corners[Index])) { return; }
 		}
 		Shapes.Add(Corners[0], Corners[1], Corners[2], Colour);
 		Shapes.Add(Corners[0], Corners[2], Corners[3], Colour);
@@ -216,10 +216,15 @@ void AWarScreen::PaintLine(float Scale)
 	const auto On = [this](const FVector& At, FVector2D& Out) { return OnCanvas(At, Out); };
 	const double Half = UWarWalls::Step() * 0.5;
 	FShapes Shapes;
-	for (const FWarPlacing::FPiece& Each : InHand.Line)
+	for (int32 Index = 0; Index < InHand.Line.Num(); ++Index)
 	{
+		const FWarPlacing::FPiece& Each = InHand.Line[Index];
+		// Between two in a straight line it is a section, turned and longer when it goes aslant.
+		const auto Way = [&](int32 To) { return InHand.Line.IsValidIndex(To) && InHand.Line.IsValidIndex(To - 1) ? InHand.Line[To].At - InHand.Line[To - 1].At : FVector::ZeroVector; };
+		const EWarWallShape Shape = UWarWalls::Between(FVector::ZeroVector, Way(Index));
+		const bool bAslant = Way(Index).X != 0.0 && Way(Index).Y != 0.0 && Way(Index).Equals(Way(Index + 1), 1.0);
 		const FLinearColor Colour = Each.bStands ? FLinearColor(1.f, 1.f, 1.f, 0.12f) : Each.bFree ? FLinearColor(0.1f, 0.9f, 0.2f, 0.36f) : FLinearColor(1.f, 0.08f, 0.04f, 0.36f);
-		Square(Shapes, On, Ground(Each.At) + FVector(0.f, 0.f, Lift), FVector2D(Half - 6.0), Colour, 2.0 * Scale);
+		Square(Shapes, On, Ground(Each.At) + FVector(0.f, 0.f, Lift), bAslant ? FVector2D(Half * 0.8, UWarWalls::LengthOf(Shape) * 0.5 - 6.0) : FVector2D(Half - 6.0), Colour, 2.0 * Scale, bAslant ? UWarWalls::YawOf(Shape) : 0.f);
 	}
 	Shapes.Draw(*Canvas);
 }
@@ -230,9 +235,9 @@ void AWarScreen::PaintWallPlaces(float Scale)
 	FShapes Shapes;
 	for (const FWarWallPlace& Each : OnWall)
 	{
-		const double Half = UWarWalls::Step() * 0.5, Long = Half * FMath::Max(Each.Pieces.Num(), 1) - 12.0, Wide = Half * 0.8;
-		Square(Shapes, On, Each.At + FVector(0.f, 0.f, Lift), Each.bAlongX ? FVector2D(Long, Wide) : FVector2D(Wide, Long),
-			Each.Unit ? FLinearColor(1.f, 0.08f, 0.04f, 0.4f) : FLinearColor(0.1f, 0.9f, 0.2f, 0.4f), 2.5 * Scale);
+		const double Half = UWarWalls::Step() * 0.5, Long = UWarWalls::LengthOf(Each.Shape) * 0.5 * FMath::Max(Each.Pieces.Num(), 1) - 12.0, Wide = Half * 0.8;
+		Square(Shapes, On, Each.At + FVector(0.f, 0.f, Lift), FVector2D(Wide, Long),
+			Each.Unit ? FLinearColor(1.f, 0.08f, 0.04f, 0.4f) : FLinearColor(0.1f, 0.9f, 0.2f, 0.4f), 2.5 * Scale, UWarWalls::YawOf(Each.Shape));
 	}
 	Shapes.Draw(*Canvas);
 }
