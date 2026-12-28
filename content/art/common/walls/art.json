@@ -143,8 +143,8 @@
       "title": "Moderna: Trançado e Arco"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -226,6 +226,53 @@
             "concept/option-b@v001"
           ],
           "code": "VB03"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-28T00:33:02.488Z",
+          "author": "claude",
+          "note": "Final concept: stone wall of VB02 and VB03 joined (merlons on both sides, steps), wooden wall of VB03; slots.png shows the places for shooters on a selected wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1975914,
+              "sha256": "678081fd0cd5a71ba5b4a2fa880e82b2204bb92bb4b55a84d65eddefdf4b297e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094558,
+              "sha256": "aaf1b36447b5be38db7dc94db4be70eba64b3a9d4a2a3e17ec97ed78641edc30"
+            },
+            {
+              "name": "slots.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2884050,
+              "sha256": "95012023316662ec517533ab3ed6f9dbe3ddea84207124cda141dfacbd48fcea"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/final-prompt.py",
+            "references": [
+              "concept/character v002 in-game",
+              "concept/character v001 in-game (steps)",
+              "scale guides guide-manned, guide-manned-sheet, guide-slots"
+            ]
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All parts are there, with the right count of blocks, gates and fields"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VB04"
         }
       ],
       "title": "Pedra com besteiros, madeira"

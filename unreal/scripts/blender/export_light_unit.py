@@ -4,8 +4,8 @@ its three textures (T177).
 blender -b --factory-startup --python-exit-code 1 -P export_light_unit.py -- <clips.blend> <unit .json> <out dir>
 
 Centimetres with bone scale 1, or retargeted and GPU clips shrink (T126).
-`size` in the unit's file makes the body smaller or larger (T560). The ways of its clips stay as
-they are, in metres: right for a flier, which keeps its height, but not for feet on the ground.
+`size` in the unit's file makes the body smaller or larger (T560). A flier (`fly_speeds`) keeps the ways of
+its clips in metres, and so its height. For feet on the ground (`walk_speeds`, T571) the ways change with the body.
 Writes SK_<name>.fbx (mesh and all clips) and T_<name>_{color,normal,orm}.png.
 """
 import json
@@ -17,7 +17,8 @@ import bpy
 blend, spec, out = sys.argv[sys.argv.index('--') + 1:]
 spec = json.load(open(spec))
 size = spec.get('size', 1)
-assert size == 1 or 'fly_speeds' in spec, 'size is for fliers: the feet of others would slide'
+assert size == 1 or 'fly_speeds' in spec or 'walk_speeds' in spec, 'size needs the speeds of the clips, or the feet slide'
+way = 100 * (1 if 'fly_speeds' in spec else size)
 name, out = spec['name'], os.path.abspath(out)
 bpy.ops.wm.open_mainfile(filepath=blend)
 os.makedirs(out, exist_ok=True)
@@ -57,7 +58,7 @@ for action in bpy.data.actions:
                     if fc.data_path.endswith('.location'):
                         for k in fc.keyframe_points:
                             for v in (k.co, k.handle_left, k.handle_right):
-                                v[1] *= 100
+                                v[1] *= way
                         fc.update()
 rig.animation_data.action = bpy.data.actions[spec['idle']]
 rig.animation_data.action_slot = rig.animation_data.action.slots[0]

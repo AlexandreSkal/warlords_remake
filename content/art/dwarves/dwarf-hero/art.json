@@ -809,8 +809,8 @@
       "title": "Faixa de aço"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -867,8 +867,8 @@
       ]
     },
     "model/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -909,8 +909,8 @@
       ]
     },
     "model/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -951,8 +951,8 @@
       ]
     },
     "model/headband": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1018,6 +1018,11 @@
     },
     "views": {
       "done": "2026-12-28T00:19:46.079Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-28T00:36:40.538Z",
       "by": "agent",
       "concept": "v001"
     }
