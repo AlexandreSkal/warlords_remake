@@ -1,0 +1,181 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "ui",
+  "unit": "card-pictures",
+  "name": "Card pictures",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:45:17.085Z",
+          "author": "claude",
+          "note": "Everything painted like the picture of the next level of the Citadel: saturated blue and gold, with a place behind. Eight new drawings of our own designs. now.jpg is the match today.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 232059,
+              "sha256": "44be6be4b2a5630f1224ec29390978f940a7bf5aa3b2c08374ba5f4a13a353e6"
+            },
+            {
+              "name": "drawings.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 832103,
+              "sha256": "474a2f1d8b0effb38ca68f112d0c4455de82e3b0b9fb9ad36dd5e7685ba099e5"
+            },
+            {
+              "name": "now.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 204667,
+              "sha256": "d8d6d0b6e5261f941427ca50e135b8deb1b20fb93740bdfa43a48bbd7840974c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Pintura viva"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:45:17.228Z",
+          "author": "claude",
+          "note": "Everything painted, in the muted colours of the Dwarves, on a dark forge background. Eight new drawings of our own designs. now.jpg is the match today.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 208395,
+              "sha256": "c226a390f8408ec1813ac53e58590a33531a8ac81ed627aa2606beda1dd61dc5"
+            },
+            {
+              "name": "drawings.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 542827,
+              "sha256": "c415cddb47cdf1aaf9bd8601828ded4e22969adfe63d74003e221449ec9fcc62"
+            },
+            {
+              "name": "now.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 204667,
+              "sha256": "d8d6d0b6e5261f941427ca50e135b8deb1b20fb93740bdfa43a48bbd7840974c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VB01"
+        }
+      ],
+      "title": "Pintura sóbria"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:45:17.367Z",
+          "author": "claude",
+          "note": "Everything as the units are today: the 3D model on the background of the card. The next level is the building itself; only the messenger is drawn, as if he were a model. now.jpg is the match today.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 198443,
+              "sha256": "d44e13e19254c3da270670de4a91bce72dcbd87f5cb955177a28f09f051505cf"
+            },
+            {
+              "name": "drawings.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 125359,
+              "sha256": "2b17b02db4869391b52efee33991bbd9a2b4ad4b6d4800eb290a844af32f9ec6"
+            },
+            {
+              "name": "now.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 204667,
+              "sha256": "d8d6d0b6e5261f941427ca50e135b8deb1b20fb93740bdfa43a48bbd7840974c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Modelo 3D"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:56:17.066Z",
+          "author": "claude",
+          "note": "Units painted in the style of the upgrades, which stay as they are. The place behind belongs to the class: Infantry and Berserker share the red stronghold. now.jpg is the match today.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 227776,
+              "sha256": "51d2e6978b5cd514c64a97f610bc3b8f5c39a2053fd1a2bc6a4cd16e89314c33"
+            },
+            {
+              "name": "drawings.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 903886,
+              "sha256": "b51ddc71ca31a25fdd597f6b0a1e102ec5f24269082f811cd21dd67cd7d54efa"
+            },
+            {
+              "name": "now.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 204667,
+              "sha256": "d8d6d0b6e5261f941427ca50e135b8deb1b20fb93740bdfa43a48bbd7840974c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VD01"
+        }
+      ],
+      "title": "Pintura com cena por classe"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-28T00:45:17.507Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

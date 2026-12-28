@@ -30,7 +30,8 @@ namespace
 	FLinearColor Hex(const TCHAR* Code) { return FLinearColor(FColor::FromHex(Code)); }
 
 	/** A picture with its smaller versions, so that it does not break up in a small place; null when it cannot be read. */
-	UTexture2D* ReadShrinking(const FString& File)
+	/** CutOut: told whether its first corner is empty. */
+	UTexture2D* ReadShrinking(const FString& File, bool* CutOut = nullptr)
 	{
 		FImage Image;
 		if (!FImageUtils::LoadImage(*File, Image))
@@ -38,6 +39,7 @@ namespace
 			return nullptr;
 		}
 		Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+		if (CutOut) { *CutOut = Image.AsBGRA8()[0].A < 255; }
 		UTexture2D* Made = UTexture2D::CreateTransient(Image.SizeX, Image.SizeY, PF_B8G8R8A8, NAME_None, Image.RawData);
 		if (!Made)
 		{
@@ -115,7 +117,8 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 	IFileManager::Get().FindFilesRecursive(Files, *FacesFolder, TEXT("*.png"), true, false);
 	for (const FString& File : Files)
 	{
-		if (UTexture2D* Texture = ReadShrinking(File))
+		bool bCutOut = false;
+		if (UTexture2D* Texture = ReadShrinking(File, &bCutOut))
 		{
 			Pictures.Add(Texture);
 			TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
@@ -125,6 +128,12 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 			FString Name = FPaths::GetBaseFilename(File, false);
 			FPaths::MakePathRelativeTo(Name, *(FacesFolder / TEXT("")));
 			Made->Faces.Add(FName(*Name), Brush);
+			for (const float From : bCutOut ? TArray<float>() : TArray<float>{0.f, 0.98f})
+			{
+				const TSharedPtr<FSlateBrush> Strip = MakeShared<FSlateBrush>(*Brush);
+				Strip->SetUVRegion(FBox2f(FVector2f(From, 0.f), FVector2f(From + 0.02f, 1.f)));
+				Made->Paintings.FindOrAdd(Brush.Get()).Add(Strip);
+			}
 		}
 	}
 	Made->Regions = ReadLayout(Folder / TEXT("layout.json"));

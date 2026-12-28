@@ -47,7 +47,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "UWarBuildings::WhyNotPlace and Snap. Our ground has no steps, so up to 100 cm between cells counts as level (a first value). Unlike WBC2 (owner, 2026-12-27, T569): the whole box of a footprint is closed to other buildings, a building with levels to come keeps the ground of their works free (footprint.room), and R turns by 45 degrees. The ghost is the model, see-through, red where it cannot stand."
+        "note": "UWarBuildings::WhyNotPlace and Snap. Our ground has no steps, so up to 100 cm between cells counts as level (a first value). Unlike WBC2 (owner, 2026-12-27, T569): the whole box of a footprint is closed to other buildings, the works of a building give way to its neighbours (T585), and R turns by 45 degrees. The ghost is the model, see-through, red where it cannot stand."
       }
     },
     {

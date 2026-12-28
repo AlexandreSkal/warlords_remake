@@ -22,6 +22,7 @@ it when it is destroyed (blender/make_rubble.py, T452).
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
+import re
 import sys
 
 import unreal
@@ -36,6 +37,7 @@ SRC = os.path.join(matgraph.source_dir(), NAME)
 INFO = json.load(open(os.path.join(SRC, "building.json")))
 LIMITS = json.load(open(os.path.join(HERE, "..", "..", "..", "content", "art", "building-standard.json")))["limits"]
 SCREENS = [1.0, 0.35, 0.12]
+WHEEL = 2.3  # m from the middle of the wheel of a crane to its end
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 meshes = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
@@ -66,7 +68,18 @@ SWAY = sway()
 
 def own_site(move):
     """The movement a building brings along: it works in metres of the art, whose front (-Y) is +X here."""
-    code = "\n".join(move).replace("GONE", "float3(0, 0, -20000)")
+    code = "\n".join(move)
+    crane = re.search(r"if \(k >= (\d) && k <= (\d)\)", code)
+    (wx, wy), (mx, my) = (map(float, re.search(rf"float3 {one} = float3\(([-\d.]+), ([-\d.]+)", code).groups()) for one in "wm")
+    tread = WHEEL if wx > mx else -WHEEL
+    corners = [(-my * 100, -mx * 100), (-wy * 100, -(wx + tread) * 100)]  # its mast and the far end of its wheel, in cm of the mesh
+    shut = " || ".join(f"(Free.{side} > 0 && {max(sign * at[axis] for at in corners):.1f} > Free.{side})"
+                       for side, axis, sign in (("x", 0, 1), ("y", 0, -1), ("z", 1, 1), ("w", 1, -1)))
+    # Beside a neighbour a crane that does not fit whole stays away (T585); what else stands there is cut in surface().
+    kind = "int k = int(round(Kind));"
+    if code.count(kind) != 1:
+        raise RuntimeError("the work does not say which pieces are of the crane")
+    code = code.replace(kind, f"{kind}\nif (k >= {crane[1]} && k <= {crane[2]} && ({shut})) return GONE;").replace("GONE", "float3(0, 0, -20000)")
     return SWAY + f"""
 float3 A = float3(-L.y, -L.x, L.z) / {100 * SCALE:.4f};
 float Kind = Mark.x;
@@ -134,6 +147,7 @@ def surface(path, textures, code, inputs, name=NAME, own=None):
     """Colour times tone, normal, ORM, glow that flickers, and a move of the points. own: what is of the side takes its colour."""
     m = matgraph.material(path)
     m.set_editor_property("two_sided", inputs)  # an unfinished dome is seen from inside
+    m.set_editor_property("blend_mode", M.BlendMode.BLEND_MASKED if inputs else M.BlendMode.BLEND_OPAQUE)
     g = matgraph.Graph(m)
     tone = g.node(M.MaterialExpressionVertexColor)
     mark = g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=MARK[inputs]) if MARK else None
@@ -164,6 +178,13 @@ def surface(path, textures, code, inputs, name=NAME, own=None):
         progress = g.node(M.MaterialExpressionScalarParameter, parameter_name="progress", default_value=1.0,
                           use_custom_primitive_data=True, primitive_data_index=0)
         given.update({"Hours": (uv[1], ""), "Path": (uv[2], ""), "More": (uv[3], ""), "Kind": (tone, "A"), "P": (progress, "")})
+        free = g.node(M.MaterialExpressionVectorParameter, parameter_name="free", default_value=unreal.LinearColor(0, 0, 0, 0),
+                      use_custom_primitive_data=True, primitive_data_index=5)  # RTSBuilding::SetFree
+        free4 = g.op(M.MaterialExpressionAppendVector, free, free, "", "A")
+        given["Free"] = (free4, "")
+        here = g.node(M.MaterialExpressionLocalPosition)
+        g.out(g.hlsl("float4 far = float4(L.x, -L.x, L.y, -L.y); return any(Free > 0 && far > Free) ? 0 : 1;", {"L": (here, ""), "Free": (free4, "")}, {"seen": 1}),
+              P.MP_OPACITY_MASK)
         if mark:  # its kind is there
             del given["Kind"]
             given["Mark"] = (mark, "")

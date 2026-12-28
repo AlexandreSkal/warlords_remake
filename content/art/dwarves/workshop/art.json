@@ -788,8 +788,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -922,6 +922,48 @@
         }
       ],
       "title": "Bowyer"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:02.716Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 146606,
+              "sha256": "a9a60895dfe699c3f220e0b86711cc9645918cd68b595b4bc48f3b44f59e10b7"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 246236,
+              "sha256": "4dc55459f630d1b87431c9cb40814b7da4cdcb7898eefd22570f79754abdc636"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/workshop",
+              "turn": 270,
+              "up": 32,
+              "id": "workshop",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -957,6 +999,11 @@
     },
     "animation": {
       "done": "2026-12-26T19:55:59.588Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T21:22:56.704Z",
       "by": "owner",
       "concept": "v001"
     }

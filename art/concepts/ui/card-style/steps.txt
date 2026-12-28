@@ -1,0 +1,24 @@
+scene 990 -7210
+150
+look citadel
+40
+on citadel
+15
+tap produce
+15
+expect dialog 3
+hover upgrade
+8
+shot {OUT}/citadel.png
+8
+key Escape
+look armory
+40
+on armory
+15
+tap produce
+15
+hover dwarf-infantry
+8
+shot {OUT}/armory.png
+10

@@ -565,6 +565,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		{
 			OpenMenu(false);
 		}
+		else if (Key == EKeys::Escape && bSound)
+		{
+			OpenSound(false);
+		}
 		else if (Key == EKeys::Escape && bSheet)
 		{
 			OpenSheet(false);
@@ -587,6 +591,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		return true;
 	}
+	if (Key == EKeys::F9) { OpenSound(!IsSoundOpen()); return true; }
 	if (bMenu)
 	{
 		const int32 Cheat = CheatOf(Key);
@@ -596,6 +601,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 			return true;
 		}
 		return false;
+	}
+	if (bSound && PressSoundKey(Key))
+	{
+		return true;
 	}
 	if (Start().IsAsking())
 	{
@@ -617,9 +626,6 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (Key == EKeys::F7) { NextCamera(); return true; }
 		if (Key == EKeys::F6) { SetTime(EWarTime((int32(Weather().Time()) + 1) % int32(EWarTime::Count))); return true; }
 		if (Key == EKeys::F5) { SetSky(EWarSky((int32(Weather().Sky()) + 1) % int32(EWarSky::Count))); return true; }
-		if (Key == EKeys::F4) { SetWeatherSound(EWarWeatherSound((int32(Weather().Sound()) + 1) % int32(EWarWeatherSound::Count))); return true; }
-		if (Key == EKeys::F3) { SetMusic(!Music().IsOn()); return true; }
-		if (Key == EKeys::F2) { Music().Next(); return true; }
 		if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { SetBuildPercent(War::BuildPercent() - PercentStep); return true; }
 		if (Key == EKeys::Equals || Key == EKeys::Add) { SetBuildPercent(War::BuildPercent() + PercentStep); return true; }
 		if (Key == EKeys::Zero) { SetBuildPercent(100); return true; }
@@ -693,7 +699,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F8, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F8, EKeys::F9, EKeys::F10, EKeys::Left, EKeys::Right, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -761,7 +767,6 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
-	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
@@ -1342,6 +1347,23 @@ bool AWarScreen::PressStartKey(const FKey& Key)
 	return false;
 }
 
+bool AWarScreen::PressSoundKey(const FKey& Key)
+{
+	constexpr int32 Kinds = int32(EWarVolume::Count);
+	if (Key == EKeys::F4) { SetWeatherSound(EWarWeatherSound((int32(Weather().Sound()) + 1) % int32(EWarWeatherSound::Count))); return true; }
+	if (Key == EKeys::F3) { SetMusic(!Music().IsOn()); return true; }
+	if (Key == EKeys::F2) { Music().Next(); return true; }
+	if (Key == EKeys::Up || Key == EKeys::Down) { NowSound = EWarVolume((int32(NowSound) + (Key == EKeys::Up ? Kinds - 1 : 1)) % Kinds); return true; }
+	if (Key == EKeys::Left || Key == EKeys::Right)
+	{
+		SetVolume(NowSound, War::Volume(NowSound) + (Key == EKeys::Left ? -PercentStep : PercentStep));
+		HearVolume(NowSound);
+		return true;
+	}
+	if (Key == EKeys::Zero) { ResetVolumes(); return true; }
+	return false;
+}
+
 void AWarScreen::SaveLayout(const FString& Name)
 {
 	const FString Why = Start().Save(Name);
@@ -1429,10 +1451,55 @@ void AWarScreen::SetCamera(int32 Index)
 void AWarScreen::OpenTry(bool bOpen)
 {
 	bTry = bOpen;
+	bSound &= !bOpen; // they lie in the same place
 	if (bMenu)
 	{
 		OpenMenu(false); // from its button there: the panel is for looking at the match
 	}
+}
+
+void AWarScreen::OpenSound(bool bOpen)
+{
+	bSound = bOpen;
+	bTry &= !bOpen;
+	NowSound = EWarVolume::All;
+	if (bMenu)
+	{
+		OpenMenu(false); // rain and thunder rest while the match does
+	}
+}
+
+void AWarScreen::SetVolume(EWarVolume Kind, int32 Percent)
+{
+	NowSound = Kind;
+	War::SetVolume(Kind, Percent);
+}
+
+void AWarScreen::HearVolume(EWarVolume Kind)
+{
+	if (Kind == EWarVolume::Rain) { Weather().TryRain(); }
+	if (Kind == EWarVolume::Thunder) { Weather().TryThunder(); }
+	if (Kind == EWarVolume::Voices)
+	{
+		TArray<UWarUnit*> Units = Player()->SelectedUnits();
+		for (UWarBody* Each : Match()->Bodies())
+		{
+			UWarUnit* Unit = Units.IsEmpty() && Each && Each->IsAlive() && Each->GetSide() == Side() ? Cast<UWarUnit>(Each) : nullptr;
+			if (Unit && GetWorld()->GetSubsystem<UWarVoices>()->Speaker({Unit}))
+			{
+				Units.Add(Unit);
+			}
+		}
+		if (const UWarUnit* Unit = GetWorld()->GetSubsystem<UWarVoices>()->Speaker(Units))
+		{
+			GetWorld()->GetSubsystem<UWarVoices>()->Say(*Unit, EWarVoice::Select);
+		}
+	}
+}
+
+void AWarScreen::ResetVolumes()
+{
+	War::ResetVolumes();
 }
 
 void AWarScreen::SetBuildPercent(int32 Percent)

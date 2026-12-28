@@ -144,6 +144,8 @@ private:
 	void Begin(UWarBody& Body, FState& Mine, UWarBody& Target);
 	void Land(UWarBody& Body, FState& Mine);
 	void Shoot(UWarBody& Body, FState& Mine);
+	/** A titan throws its blasts as it dies. */
+	void BurstApart(UWarBody& Body);
 	/** Leaves the fight; the time of a blow that landed still has to pass. */
 	void Drop(UWarBody& Body, FState& Mine);
 

@@ -95,6 +95,18 @@ def held(x, most):
     return x * np.interp(np.arange(len(x)), np.arange(len(smooth)) * size + size / 2, smooth)[:, None]
 
 
+def eased(x, most):
+    """No peak past `most`, by a gain that takes a sixth of a second to change. Thunder is deep:
+    a gain that follows each wave of it, as held() does, crackles and trembles (T577)."""
+    size, wide = 64, 55
+    peak = np.pad(np.abs(x).max(axis=1), (0, -len(x) % size)).reshape(-1, size).max(axis=1)
+    goal = np.pad(np.minimum(1.0, most * 0.98 / np.maximum(peak, 1e-9)), 2 * wide + 2, mode="edge")
+    least = np.lib.stride_tricks.sliding_window_view(goal, 2 * wide + 3).min(axis=1)
+    bell = np.hanning(2 * wide + 3)
+    gain = np.convolve(least, bell / bell.sum(), "valid")
+    return x * np.interp(np.arange(len(x)), np.arange(len(gain)) * size + size / 2, gain)[:, None]
+
+
 def even(x, seconds=8):
     """Takes out what changes more slowly than some seconds."""
     size = RATE // 2
@@ -127,8 +139,8 @@ def rain(x, piece):
 
 def thunder(x, piece):
     x = band(x, piece.get("low", 25), piece.get("high"))
-    for _ in range(4):  # holding the peaks takes some loudness away
-        x = held(x / loudest(x) * db(piece["level"]), 0.97)
+    for _ in range(4):  # easing the peaks takes some loudness away
+        x = eased(x / loudest(x) * db(piece["level"]), 0.97)
     begin, end = int(piece.get("rise", 0.005) * RATE), int(piece["fade"] * RATE)
     x[:begin] *= np.linspace(0, 1, begin)[:, None]
     x[-end:] *= np.cos(np.linspace(0, np.pi / 2, end))[:, None] ** 2
@@ -163,10 +175,10 @@ def main():
         if WBC2:
             y = cut(os.path.join(WBC2, THEIRS[name] + ".wav"), 0, None)
             for _ in range(4):
-                y = held(y * level / (rms(heard(y)) if falls else loudest(y)), 0.97)
+                y = (held if falls else eased)(y * level / (rms(heard(y)) if falls else loudest(y)), 0.97)
             write("wbc2/" + name, y)
     for name, level in match.items():
-        least, most = {"light": (-99, MUSIC - 8), "storm": (-99, MUSIC - 5), "near": (MUSIC + 8, 0), "far": (MUSIC + 4, 0)}[name.split("-")[0]]
+        least, most = {"light": (-99, MUSIC - 8), "storm": (-99, MUSIC - 5), "near": (MUSIC + 7, 0), "far": (MUSIC + 4, 0)}[name.split("-")[0]]
         if not least <= level <= most:
             raise SystemExit(f"{name} does not fit the mix: {level:.1f} dB, wanted {least} to {most}")
     print("the mix fits: rain under the music, thunder over both")

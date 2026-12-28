@@ -1297,6 +1297,104 @@
           "verdict": null
         }
       ]
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:55:01.514Z",
+          "author": "claude",
+          "note": "A thin dense jet out of the throat, in line with the head, that bursts into rolling billows only where it strikes. sheet.png: six moments; mouth.png: how it fits the mouth, with measures; in-game.png: the strongest moment (T581)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5455300,
+              "sha256": "0948f12dd87bf3e1d24838016644cc38b2c91c3791378932e56bc64b0492d0c9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2327795,
+              "sha256": "cbacb9ae91b2bbd2dd8ba14cc7d55f3da205397de9303cc4341ea65ae2980d02"
+            },
+            {
+              "name": "mouth.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2827442,
+              "sha256": "1e25d601636b32d4bcb9937a138ff30b02e3b08bae4fb216ab6ab279939f41cf"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/aadr/vfx/*.txt",
+            "references": [
+              "guide.py: render of the real model",
+              "concept/character v001",
+              "War for Westeros, Steam picture, only for how fire behaves"
+            ]
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001",
+            "model/assembled@v004",
+            "animation/attack@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Jato fino que explode no chão"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:59.817Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 134858,
+              "sha256": "f8733558f8649b4003a6964207af7ec744347e8c099221f0ec48c92c857b3a0f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 141588,
+              "sha256": "2056768eae32d2e33ed4d056004767ab3a4ad51110b132c55b0875689186975f"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/aadr",
+              "clip": "walk",
+              "at": 0,
+              "turn": 200,
+              "up": 12,
+              "id": "dragon",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

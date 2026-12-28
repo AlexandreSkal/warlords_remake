@@ -1,0 +1,24 @@
+infantry	infantry	the great gate, an arch of stone with one burning torch at each side.	
+berserker	infantry	before the mouth of a huge forge in the same stone wall, glowing red.	d-infantry.png
+crossbow	archer	a snowy ridge with one dark peak behind.	
+runner	worker	on the road, the hills and the first sun behind.	
+lord	leader	before the high stone throne.	
+titan	titan	on a dark hill, small far banners of an army below.	
+smith	worker	beside the same road, one wooden scaffold far behind.	d-runner.png
+runelord	leader	between two pillars of the hall, before a carved wall.	d-lord.png
+ballista	siege	on trodden mud, a palisade behind.	
+ram	siege	on the road out of the camp, smoke behind.	d-ballista.png
+catapult	siege	on a low mound of the camp.	d-ballista.png
+griffon	flier	high over the clouds.	
+eagle	flier	beside a mountain top over the clouds.	d-griffon.png
+dragon	flier	over the clouds, far mountain tops below.	d-griffon.png
+citadel	building	on dark open ground, low hills far behind.	
+armory	building	on dark open ground, low hills far behind.	d-citadel.png
+foundry	building	on dark open ground, low hills far behind.	d-citadel.png
+workshop	building	on dark open ground, low hills far behind.	d-citadel.png
+trading-post	building	on dark open ground, low hills far behind.	d-citadel.png
+brewery	building	on dark open ground, low hills far behind.	d-citadel.png
+eyrie	building	on dark open ground, low hills far behind.	d-citadel.png
+college	building	on dark open ground, low hills far behind.	d-citadel.png
+tower	building	on dark open ground, low hills far behind.	d-citadel.png
+mortar	building	on dark open ground, low hills far behind.	d-citadel.png

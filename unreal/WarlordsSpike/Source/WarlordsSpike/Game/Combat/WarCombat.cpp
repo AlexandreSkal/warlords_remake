@@ -141,6 +141,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Mine.Attacker = By;
 		Mine.HurtAt = Now();
 	});
+	Match->OnDeath.AddWeakLambda(this, [this](UWarBody& Body, UWarBody*) { BurstApart(Body); });
 	Match->OnOrderEnded.AddLambda([this](UWarUnit& Unit, const FWarOrder& Ended)
 	{
 		FState& Mine = State(Unit);
@@ -684,6 +685,37 @@ void UWarCombat::Land(UWarBody& Body, FState& Mine)
 	{
 		const int32 Damage = WarRules::BlowDamage(By, Fighter(*Each), Mine.Blow);
 		Each->Hurt(Damage, &Body);
+	}
+}
+
+void UWarCombat::BurstApart(UWarBody& Body)
+{
+	const FWarFighter By = Fighter(Body);
+	const FWarDeathBurst* Death = By.Arms ? By.Arms->Death.Get() : nullptr;
+	if (!Death || !Body.IsOnMap())
+	{
+		return;
+	}
+	for (const FVector2D& Place : Death->Places)
+	{
+		FWarShot Ball;
+		Ball.By = By;
+		Ball.Shooter = &Body;
+		Ball.Side = Body.GetSide();
+		Ball.Kind = Death->Missile;
+		Ball.Wait = Death->Seconds;
+		Ball.BlastDamage = Death->Damage;
+		Ball.BlastRadius = Death->Radius;
+		Ball.From = Body.Place();
+		Ball.To = Ball.From + FVector(Place, 0.0);
+		FHitResult Hit;
+		const FVector Up(0.f, 0.f, 20000.f);
+		// Units are pawns and buildings are WorldDynamic, so only the land answers; without land it is off the map.
+		if (GetWorld()->LineTraceSingleByObjectType(Hit, Ball.To + Up, Ball.To - Up, FCollisionObjectQueryParams(ECC_WorldStatic)))
+		{
+			Ball.To.Z = Hit.ImpactPoint.Z;
+			GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Ball));
+		}
 	}
 }
 

@@ -63,6 +63,46 @@ int32 UWarBuilding::Turns() const
 	return FMath::RoundToInt32(FRotator::ClampAxis(GetOwner()->GetActorRotation().Yaw) / 45.0) % 8;
 }
 
+FWarPlot UWarBuilding::Plot() const
+{
+	return Plan().Plot(Place(), Turns());
+}
+
+FVector4f UWarBuilding::FreeForWorks() const
+{
+	constexpr float Far = 1.0e6f;
+	FVector4f Free(Far, Far, Far, Far);
+	FWarPlot Own; // around its middle, where its model stands
+	Own.Middle = FVector2D(Place());
+	Own.Half = FVector2D(Plan().Size) * War::BuildCell() * 0.5;
+	Own.Turns = Turns();
+	for (const UWarBody* Body : Match() ? Match()->Bodies() : TArray<TObjectPtr<UWarBody>>())
+	{
+		if (!IsValid(Body) || Body == this)
+		{
+			continue;
+		}
+		const UWarBuilding* House = Cast<UWarBuilding>(Body);
+		if (House && House->IsAlive())
+		{
+			Own.Limit(House->Plot(), Free);
+		}
+		else if (!House && !Body->IsA<UWarUnit>()) // a mine, in ruins too
+		{
+			FWarPlot Pit;
+			Pit.Middle = FVector2D(Body->Place());
+			Pit.Half = FVector2D(Body->Radius());
+			Pit.Turns = Own.Turns;
+			Own.Limit(Pit, Free);
+		}
+	}
+	for (int32 Side = 0; Side < 4; ++Side)
+	{
+		Free[Side] = Free[Side] >= Far ? 0.f : Free[Side];
+	}
+	return Free;
+}
+
 FVector UWarBuilding::EdgeFrom(const FVector& From) const
 {
 	const FRotator Way(0.0, GetOwner()->GetActorRotation().Yaw, 0.0);
@@ -139,6 +179,10 @@ void UWarBuilding::Show()
 			Model->Wear(*Look); // a level of its own look
 		}
 		Model->SetBanners(Colour);
+		if (Built < 1.f || Model->Raised > 0.f || !Queue.IsEmpty())
+		{
+			Model->SetFree(FreeForWorks() / War::ModelScale());
+		}
 		Model->SetProgress(Built);
 		const FWarWork* Up = !Queue.IsEmpty() && Queue[0].What == Type && Queue[0].Done > 0.f ? &Queue[0] : nullptr;
 		const ARTSBuilding* Next = Up ? Cast<ARTSBuilding>(WarBuildingLook::ClassOf(Type, Level + 1)->GetDefaultObject()) : nullptr;

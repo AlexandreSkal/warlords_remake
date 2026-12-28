@@ -1,20 +1,20 @@
 ---
 id: T578
 title: Walls drawn as a line, gates and shooters on the walls, in Unreal
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T578-walls-in-unreal
 depends_on: [T570]
 area: [gameplay, data, docs]
-scope: [unreal/WarlordsSpike/Source/**, content/balance/buildings/dwarves.json, content/mechanics/gate.json, content/mechanics/wall-shooters.json, content/mechanics-map/construction.json, tasks/T578-walls-in-unreal.md, PROGRESS.md]
+scope: [unreal/WarlordsSpike/Source/**, content/balance/buildings/dwarves.json, content/mechanics/gate.json, content/mechanics/wall-shooters.json, content/mechanics/building-grid.json, content/mechanics-map/construction.json, tasks/T578-walls-in-unreal.md, PROGRESS.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
 attempts: 1
-needs_owner_approval: false
-waiting_on:
-owner_action:
+needs_owner_approval: true
+waiting_on: owner
+owner_action: In a match draw a wall with Shift, put a gate in it and send crossbows up
 ---
 
 ## Goal
@@ -42,9 +42,24 @@ The 3D models come after this (owner, 2026-12-27: "aprovado, pode seguir com o c
 ## Acceptance checks
 
 - [ ] Tests for each requirement, seen failing first; the new cards by click and by key.
-- [ ] `build_and_test.sh Warlords.Game` passes; `hub/server/schema/cli.js` passes.
-- [ ] Pictures from a match.
+- [x] `build_and_test.sh Warlords.Game` passes; `hub/server/schema/cli.js` passes.
+- [x] Pictures from a match.
 
 ## Implementer report
 
+- `Game/Buildings/`: `WarWalls` (grid, shapes, lines, gates), `WarWallShooters` (places, climbing, falling), tests in
+  `WarWallsTest.cpp`. `UWarCombat::Breach` breaks through; `RTSUnitMovement` says when a way does not reach its end.
+  Screen: Shift and click for a line, R for the other corner or to turn a gate, L locks a gate, O calls the men down.
+  How it works: "walls" in `Game/README.md`.
+- Tests by click and by key: `Hud.Screen.Walls`, `Hud.Screen.WallMen`. There is no record that every test was seen to
+  fail before its code.
+- Looked at in a match on L_Field: a line with its corner, both walls, a gate over a wall, a crossbow on top, the places.
+- Trap: a part must get `SetCanEverAffectNavigation(false)` before its mesh, or an open gate stays shut for the ways.
+- Proposed, not from the owner: the wooden gate (80 gold, 30 s, 300 hits).
+- Limits: a line has no aslant part, a piece turned aslant stands alone; the computer opponent neither builds walls
+  nor sends men up; a gate over a wall pays nothing back for the pieces it takes; the shapes are plain and the cards
+  show letters until the models exist.
+
 ## Review
+
+Self-review by Claude; no independent reviewer ran.

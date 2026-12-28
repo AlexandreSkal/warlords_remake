@@ -138,6 +138,18 @@ bool UWarMissiles::Fly(FWarShot& Shot, const FVector& Start, const FVector& End)
 	return false;
 }
 
+void UWarMissiles::Blast(const FWarShot& Shot)
+{
+	TArray<UWarBody*> Around;
+	Combat->Near(Shot.To, Shot.BlastRadius, [&](UWarBody& Body) { Around.Add(&Body); });
+	for (UWarBody* Body : Around)
+	{
+		// Nobody is a killer of his own side.
+		UWarBody* By = Shot.Shooter.IsValid() && Shot.Shooter->IsEnemyOf(*Body) ? Shot.Shooter.Get() : nullptr;
+		Body->Hurt(WarRules::Through(Shot.BlastDamage, Combat->Fighter(*Body).Armor[int32(Shot.By.DamageType)]), By);
+	}
+}
+
 void UWarMissiles::Land(FWarShot& Shot)
 {
 	if (Shot.Kind->bPierces)
@@ -178,7 +190,14 @@ void UWarMissiles::Step(float Seconds)
 		const FVector Start = Shot.At(Shot.Flown);
 		Shot.Flown += Moves;
 		bool bOver = Shot.Flown >= Shot.Seconds;
-		if (!Shot.bHarmless)
+		if (Shot.BlastDamage > 0)
+		{
+			if (bOver)
+			{
+				Blast(Shot);
+			}
+		}
+		else if (!Shot.bHarmless)
 		{
 			if (Fly(Shot, Start, Shot.At(Shot.Flown)))
 			{
@@ -233,9 +252,10 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue;
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
-		if (Shot.Kind->Id == TEXT("fire") || Shot.Kind->Id == TEXT("breath"))
+		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
+		if (Drawn.Contains(Shot.Kind->Id))
 		{
-			continue; // UWarEffects draws it as flames
+			continue; // by UWarEffects, as flames and as lightning
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

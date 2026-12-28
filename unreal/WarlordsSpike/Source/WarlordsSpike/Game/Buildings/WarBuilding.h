@@ -8,6 +8,7 @@ class UStaticMeshComponent;
 class UWarUnit;
 struct FWarBuildingPlan;
 struct FWarBuildingType;
+struct FWarPlot;
 
 /** Something a building is making. */
 USTRUCT()
@@ -37,6 +38,9 @@ public:
 	virtual float Radius() const override;
 	/** Turns of 45 degrees it was placed with, 0 to 7. */
 	int32 Turns() const;
+	FWarPlot Plot() const;
+	/** How far its works may reach before they stand in a neighbour (FWarPlot::Limit); 0 is without end. */
+	FVector4f FreeForWorks() const;
 
 	/** 0 to 1; at 1 it works. */
 	UPROPERTY(Replicated) float Built = 0.f;

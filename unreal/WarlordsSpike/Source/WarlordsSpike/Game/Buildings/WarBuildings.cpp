@@ -389,31 +389,15 @@ FString UWarBuildings::WhyNotPlace(int32 Number, FName Type, const FVector& At, 
 			}
 		}
 	}
-	// Between buildings the whole boxes count, and the ground where the works for a next level will stand (T569).
-	const FWarPlot Own = Plan.Plot(Place, Turns, 1, false);
-	const FWarPlot OwnWorks = Plan.Plot(Place, Turns, 1, true);
-	FString Crowded;
+	// Between buildings the whole boxes count (T569).
+	const FWarPlot Own = Plan.Plot(Place, Turns);
 	for (const UWarBody* Body : Match->Bodies())
 	{
 		const UWarBuilding* Other = Cast<UWarBuilding>(Body);
-		if (!IsValid(Other) || !Other->IsAlive() || Replaced.Contains(Other))
-		{
-			continue;
-		}
-		const FWarPlot Theirs = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, false);
-		if (Own.Overlaps(Theirs))
+		if (IsValid(Other) && Other->IsAlive() && !Replaced.Contains(Other) && Own.Overlaps(Other->Plot()))
 		{
 			return TEXT("Another building is in the way");
 		}
-		const bool bIntoTheirs = Own.Overlaps(Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, true));
-		if (bIntoTheirs || OwnWorks.Overlaps(Theirs))
-		{
-			Crowded = FString::Printf(TEXT("The %s needs room to grow"), *NameOf(bIntoTheirs ? Other->Type : Type)); // short: it has one line
-		}
-	}
-	if (!Crowded.IsEmpty())
-	{
-		return Crowded;
 	}
 	const UNavigationSystemV1* Nav = nullptr;
 	const ANavigationData* Mesh = NavMesh(GetWorld(), Nav);

@@ -2,6 +2,7 @@
 
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
+#include "Game/Sound/WarVolume.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
@@ -151,7 +152,7 @@ bool UWarVoices::Say(const UWarUnit& Unit, EWarVoice Kind)
 		Old->FadeOut(CutSeconds, 0.f);
 	}
 	Playing = nullptr;
-	const float Loud = Catalog.Number(File, TEXT("volume")) / 100.0 * Volume.GetValueOnGameThread();
+	const float Loud = Loudness();
 	if (Line.Sound && Loud > 0.f)
 	{
 		Playing = UGameplayStatics::SpawnSound2D(this, Line.Sound, Loud);
@@ -161,6 +162,11 @@ bool UWarVoices::Say(const UWarUnit& Unit, EWarVoice Kind)
 	UE_LOG(LogWar, Verbose, TEXT("Voice of %s: %s"), *Unit.Type.ToString(), *Line.Name.ToString());
 	OnSaid.Broadcast(Unit.Type, Line.Name);
 	return true;
+}
+
+float UWarVoices::Loudness() const
+{
+	return FWarCatalog::Get().Number(File, TEXT("volume")) / 100.0 * FMath::Max(Volume.GetValueOnGameThread(), 0.f) * War::Loudness(EWarVolume::Voices);
 }
 
 bool UWarVoices::IsSpeaking() const

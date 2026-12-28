@@ -214,6 +214,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[TryPanel()]
 		+ SOverlay::Slot()[StartMenu()]
 		+ SOverlay::Slot()[LevelChoice()]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[SoundPanel()]
 		+ SOverlay::Slot()[Menu()]
 		+ SOverlay::Slot()[EndOfMatch()]
 	];
@@ -387,7 +388,19 @@ TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float
 	return SNew(SOverlay).Visibility(EVisibility::HitTestInvisible)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
-			ShownWhen([Now] { return Now() != nullptr; }, SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image_Lambda(Now)])
+			ShownWhen([this, Now] { return Now() && !Art->Covers(Now()); }, SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image_Lambda(Now)])
+		]
+		+ SOverlay::Slot()
+		[
+			// A painting is seen whole; where the room is wider, its edges go on.
+			ShownWhen([this, Now] { return Art->Covers(Now()); }, SNew(SOverlay)
+				+ SOverlay::Slot()
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot()[SNew(SImage).Image_Lambda([this, Now] { return Art->Strip(Now(), 0); })]
+					+ SHorizontalBox::Slot()[SNew(SImage).Image_Lambda([this, Now] { return Art->Strip(Now(), 1); })]
+				]
+				+ SOverlay::Slot()[SNew(SScaleBox).Stretch(EStretch::ScaleToFit).VAlign(VAlign_Top)[SNew(SImage).Image_Lambda(Now)]])
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
@@ -984,7 +997,8 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[Speeds]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Camera: ") + Screen->CameraName(); }, [this] { Screen->NextCamera(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return TEXT("Blood: ") + Screen->BloodName(); }, [this] { Screen->NextBlood(); })]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, day, weather and music (F10)")); }, [this] { Screen->OpenTry(true); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Sound (F9)")); }, [this] { Screen->OpenSound(true); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, sizes, day and weather (F10)")); }, [this] { Screen->OpenTry(true); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
@@ -1022,26 +1036,11 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	{
 		Skies->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetSky(Each.Key); }, [this, Each] { return Screen->Weather().Sky() == Each.Key; })];
 	}
-	const TSharedRef<SHorizontalBox> Sounds = SNew(SHorizontalBox);
-	for (const TPair<EWarWeatherSound, const TCHAR*>& Each : {TPair<EWarWeatherSound, const TCHAR*>(EWarWeatherSound::Ours, TEXT("Ours")), {EWarWeatherSound::Wbc2, TEXT("WBC2")}, {EWarWeatherSound::None, TEXT("Off")}})
-	{
-		Sounds->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetWeatherSound(Each.Key); }, [this, Each] { return Screen->Weather().Sound() == Each.Key; })];
-	}
-	const TSharedRef<SHorizontalBox> Tunes = SNew(SHorizontalBox);
-	for (const TPair<bool, const TCHAR*>& Each : {TPair<bool, const TCHAR*>(true, TEXT("On")), {false, TEXT("Off")}})
-	{
-		Tunes->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetMusic(Each.Key); }, [this, Each] { return Screen->Music().IsOn() == Each.Key; })];
-	}
 	const TSharedRef<SHorizontalBox> Ranges = SNew(SHorizontalBox);
 	for (const TPair<bool, const TCHAR*>& Each : {TPair<bool, const TCHAR*>(true, TEXT("On")), {false, TEXT("Off")}})
 	{
 		Ranges->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->ShowRanges(Each.Key); }, [this, Each] { return Screen->AreRangesOn() == Each.Key; })];
 	}
-	const auto Tune = [this]
-	{
-		const FName Piece = Screen->Music().Playing();
-		return Piece.IsNone() ? FString(TEXT("Next piece (F2)")) : FString::Printf(TEXT("Next piece (F2), now %s"), *Piece.ToString());
-	};
 	const auto Weather = [this]
 	{
 		const UWarWeather& Now = Screen->Weather();
@@ -1069,11 +1068,6 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Weather (F5)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Skies]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 0.f, 0.f, 14.f)[Words(Weather, 17.f, FArt::Pale)]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Sound of rain and thunder (F4)"), 17.f, FArt::Dim)]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Sounds]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Music (F3)"), 17.f, FArt::Dim)]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Tunes]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)[Button(Tune, [this] { Screen->Music().Next(); })]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("How far they shoot (F8)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Ranges]
 				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])

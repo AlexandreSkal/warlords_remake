@@ -794,8 +794,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1006,6 +1006,48 @@
         }
       ],
       "title": "Trade"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:03.262Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 138124,
+              "sha256": "ed2c77edc461eab88784507e9cd0a88eb9a6b2b48aa28bbfb793b4a80536f652"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 245350,
+              "sha256": "55c833943e7c0c82f56ed0e8116a10b3216e1124d83275fe2178697b00e5a68a"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/trading-post",
+              "turn": 270,
+              "up": 35,
+              "id": "trading-post",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1041,6 +1083,11 @@
     },
     "animation": {
       "done": "2026-12-27T02:09:23.275Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-27T02:46:03.485Z",
       "by": "owner",
       "concept": "v001"
     }
