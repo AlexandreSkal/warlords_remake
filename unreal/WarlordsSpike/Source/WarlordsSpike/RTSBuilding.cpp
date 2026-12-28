@@ -12,6 +12,7 @@ namespace
 	constexpr int32 ProgressSlot = 0;      // custom primitive data read by M_BuildingSite
 	constexpr int32 BannerSlot = 1;        // and the two after it: the colour of the banners
 	constexpr int32 FireSlot = 4;          // 1: what glows in it burns
+	constexpr int32 FreeSlot = 5;          // and the three after it: how far the works may reach
 	constexpr float SmokeFrom = 0.93f;     // the forge is lit near the end of the work
 	constexpr float BackPace = 2.f;        // a cancelled level is taken down so many times as fast, as in the approved films
 	constexpr float LampReach = 550.f;     // cm
@@ -74,6 +75,7 @@ void ARTSBuilding::Wear(const ARTSBuilding& Other)
 	Ruin = Other.Ruin;
 	Raising = Other.Raising;
 	Raised = RaisedTo = Other.Raised;
+	Free = Other.Free.X + Other.Free.Y + Other.Free.Z + Other.Free.W > 0.f ? Other.Free : Free; // a look of the catalog knows no neighbours
 	HangLamps();
 	Show();
 }
@@ -146,6 +148,7 @@ void ARTSBuilding::Show()
 	Body->SetCustomPrimitiveDataFloat(ProgressSlot, bRaising ? Raised : Progress);
 	Body->SetCustomPrimitiveDataVector3(BannerSlot, FVector(Banners.R, Banners.G, Banners.B));
 	Body->SetCustomPrimitiveDataFloat(FireSlot, bFire ? 1.f : 0.f);
+	Body->SetCustomPrimitiveDataVector4(FreeSlot, FVector4(Free));
 	Smoke->SetCustomPrimitiveDataFloat(ProgressSlot, Progress);
 	Smoke->SetVisibility(bFire && Progress >= SmokeFrom);
 	const float Worn = GetActorScale3D().X; // a smaller house has smaller fires, or its walls would glare
