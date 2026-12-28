@@ -602,7 +602,7 @@ wide {WIDE}
     FROM = int(os.environ.get("RAISE_FROM", 2))  # the levels below it are there at once
     STEPS += "\n" + "work 1 1 upgrade\n20\n" * (FROM - 2)
     for n in range(FROM, TOP + 1):
-        ask, off = ("key U", "key Delete") if n % 2 == 0 else ("tap upgrade", "tap queue-1")
+        ask, off = ("key K\n5\nkey U", "key Delete") if n % 2 == 0 else ("tap produce\n5\ntap upgrade", "tap queue-1")
         on = lambda p: f"work 1 {p}\n" if QUICK else ""  # noqa: E731
         STEPS += f"""
 stock 9000 9000 9000 9000

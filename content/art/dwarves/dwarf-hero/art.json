@@ -1144,7 +1144,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1214,6 +1214,363 @@
           },
           "sources": [
             "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:14:31.018Z",
+          "author": "claude",
+          "note": "Six bones more for the cloth of the standard, 31 in all (limit 35); body, mesh and weapon bones as in v001 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 674518,
+              "sha256": "0f89401387d4d1a9b1d8da4a05cb5bc4d327a2c485eb91405ba10a3c95e7c989"
+            },
+            {
+              "name": "dwarf-hero.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10073416,
+              "sha256": "0652882c33dde8d93a978814649873326dcadf354a5f87678f76a2684be41eb1"
+            },
+            {
+              "name": "SK_DwarfHero.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8893724,
+              "sha256": "a9485a79acd5e0127c3318ccaa1429863101fb9f5b070baaaf71be6c8f18730d"
+            },
+            {
+              "name": "dwarf-hero.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9669549,
+              "sha256": "1be7bff7f6ed96c8f605eefbe0f8ada87c3f1bf53a44b415f822c8b2e6c23519"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1140,
+              "sha256": "15efc04897be353416f3dd3a24ab3052dbd850542ce00e44864c5dd4f8f2b0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/rig/banner.py on rig/body v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; only the cloth has new weights"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.237Z",
+          "author": "claude",
+          "note": "Standing with the standard on the ground and the hammer up, breathing; the banner waves in a light wind, 72-frame loop (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780112,
+              "sha256": "8b82c00f1715b107b12498d4c2f509169ebd5aab78d94f1d553b098467042a33"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 525257,
+              "sha256": "ebabed405ef3da7d57703009d62f37a7d1f1afad0bc9edb2f4b4d8187063175b"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1095268,
+              "sha256": "917dc1376e0421b1caed1445cc83c00d06a6ddec50e0aee9295e71f7c839d6c2"
+            },
+            {
+              "name": "A_DwarfHero_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 385676,
+              "sha256": "6d47a48c737c859ed617fe87ce7db593b27bc3e09f722d7df4d96dab9ea36eaa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: cloth waves up to 40 cm, loop closes. Seen from his left front the banner hides part of his face"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.386Z",
+          "author": "claude",
+          "note": "Heavy walk of 24 frames, 78 cm/s, the standard carried upright, the banner waves (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 917064,
+              "sha256": "b8f25b4928592a35e07272779039c8f0f862207eb388f779133e0a2692db2945"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 873589,
+              "sha256": "b88d6f11dfadb8d86f569af1e163c5c70f24aa656e34904dc201b3434331580e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1337186,
+              "sha256": "2fcab8806df7786cf72e03350be68c53b90e6f48cf27e0aeb59e94b145c4340c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1073756,
+              "sha256": "e016aa9f4b17f5430fae2e8962b4ae1a06cec34f92d257f7347b0a062da111c7"
+            },
+            {
+              "name": "A_DwarfHero_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 269740,
+              "sha256": "cd52766334458e0764ae751128a1b08ef9690a86ef31743f47859f1b9f271e5e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.581Z",
+          "author": "claude",
+          "note": "Run of 18 frames, 452 cm/s, for the 421 cm/s of the match (plays at 0.93); WBC2 has only the walk (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929547,
+              "sha256": "d1129ac2393012a22d79cead588d3d7f0df594b19fe360a1f44316f6b608cd75"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 882224,
+              "sha256": "253a72755bbcbfdf6da51f1e9008f95fde615f74df491dc94433085151e005ec"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1070324,
+              "sha256": "d37f9a87ea99a3fdd8590161a6e0506aa6ba50e6027c38f8cfbc9d2dfc3c96cb"
+            },
+            {
+              "name": "A_DwarfHero_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250732,
+              "sha256": "385bcc9f43e90dd51f81b95901ec077674ec22b7bd7ee4f1983599e9c68648f5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut; the loose end streams back"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.814Z",
+          "author": "claude",
+          "note": "One-handed blow from over the shoulder with the standard planted, 42 frames, hits on frame 20 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 781891,
+              "sha256": "2829c10b81e7a0549425e42fc83626dedbcb5817951a28caa9bdb28918b4b041"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 944183,
+              "sha256": "85f4def0e60966d9ecd9301334519ae089c92ec94c43a9c4e1c41347a1c53140"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1265285,
+              "sha256": "366589fdfa443bfbd48a644f329fa7e35fea7d16f4799aa7541444194a48362e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1083896,
+              "sha256": "85e973d76e012df2fa0bcaff412156d9288cbf8d2f930f3442fa447d549a75cb"
+            },
+            {
+              "name": "A_DwarfHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 306396,
+              "sha256": "119168aff370a549bb383d83022407209d96b74d330a24be5c064af43dcd3d8d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; follows the WBC2 sheet, but he stands more upright than there"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:32.050Z",
+          "author": "claude",
+          "note": "Hammer and standard leave his hands, he drops on his knees and falls on his face; the banner settles on the ground. 52 frames, hold the last (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 502015,
+              "sha256": "0412fa389bba6ff5d34d2c9e4d1450ec5dab9a554fdb0707bf6b200e42c2d95d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1020558,
+              "sha256": "3c3f6b9e20006c0da7c4a9a81a5954a6cd4b10ee25dfbd143682222b828311ad"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1285835,
+              "sha256": "7e575ec753ab698a520f6c45da0ac72ff8b5a778000b955859f7659f8dfc1404"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1091424,
+              "sha256": "ed4a4aee67fb58fb6881f0bf4b4c9c23e9c226547e766bfa332da32aceb7023c"
+            },
+            {
+              "name": "A_DwarfHero_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 321596,
+              "sha256": "b26bf53731387e5b06f57f3d1c8ee1d875fd5c13c522d6a1aabd9f460e14bee7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; hammer and standard lie apart from him, so he takes more ground than in WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
           ],
           "code": "VA01"
         }

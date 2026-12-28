@@ -71,13 +71,6 @@ namespace
 				(*Over)->TryGetNumberField(TEXT("front"), Plan.OverFront);
 				(*Over)->TryGetNumberField(TEXT("back"), Plan.OverBack);
 			}
-			const TSharedPtr<FJsonObject>* Room = nullptr;
-			if ((*Footprint)->TryGetObjectField(TEXT("room"), Room))
-			{
-				(*Room)->TryGetNumberField(TEXT("front"), Plan.RoomFront);
-				(*Room)->TryGetNumberField(TEXT("back"), Plan.RoomBack);
-				(*Room)->TryGetNumberField(TEXT("sides"), Plan.RoomSides);
-			}
 		}
 		const int32 Deep = Type.Footprint.Y;
 		const int32 Wide = Type.Footprint.X;
@@ -198,14 +191,27 @@ bool FWarPlot::Overlaps(const FWarPlot& Other) const
 	return true;
 }
 
-FWarPlot FWarBuildingPlan::Plot(const FVector& Place, int32 Turns, int32 Level, bool bRoom) const
+void FWarPlot::Limit(const FWarPlot& Other, FVector4f& Free) const
 {
-	const bool bWorks = bRoom && Level < Levels.Num();
-	const double Front = FMath::Max(OverFront, bWorks ? RoomFront : 0.0);
-	const double Back = FMath::Max(OverBack, bWorks ? RoomBack : 0.0);
+	FBox2D Box(ForceInit); // of the other, as this one looks
+	for (const FVector2D& Corner : {FVector2D(1.0, 1.0), FVector2D(1.0, -1.0), FVector2D(-1.0, 1.0), FVector2D(-1.0, -1.0)})
+	{
+		Box += War::Turned(Other.Middle + War::Turned(Corner * Other.Half, Other.Turns) - Middle, -Turns);
+	}
+	const double Begins[] = {Box.Min.X, -Box.Max.X, Box.Min.Y, -Box.Max.Y};
+	int32 Side = 0;
+	for (int32 Index = 1; Index < 4; ++Index)
+	{
+		Side = Begins[Index] - Half[Index / 2] > Begins[Side] - Half[Side / 2] ? Index : Side;
+	}
+	Free[Side] = FMath::Min(Free[Side], float(FMath::Max(Begins[Side], Half[Side / 2])));
+}
+
+FWarPlot FWarBuildingPlan::Plot(const FVector& Place, int32 Turns) const
+{
 	FWarPlot Made;
-	Made.Half = (FVector2D(Size) + FVector2D(Front + Back, bWorks ? RoomSides * 2.0 : 0.0)) * War::BuildCell() * 0.5;
-	Made.Middle = FVector2D(Place) + War::Turned(FVector2D(Front - Back, 0.0) * War::BuildCell() * 0.5, Turns);
+	Made.Half = (FVector2D(Size) + FVector2D(OverFront + OverBack, 0.0)) * War::BuildCell() * 0.5;
+	Made.Middle = FVector2D(Place) + War::Turned(FVector2D(OverFront - OverBack, 0.0) * War::BuildCell() * 0.5, Turns);
 	Made.Turns = Turns;
 	return Made;
 }

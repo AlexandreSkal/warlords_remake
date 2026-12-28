@@ -151,8 +151,8 @@ void AWarScreen::PaintPlacing(float Scale)
 	}
 	// The grid is that of the building and turns with it; its corners are counted from the one behind on its left.
 	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(InHand.Type);
-	const FIntPoint Before(FMath::Max(Margin, Plan.RoomBack + 1), FMath::Max(Margin, Plan.RoomSides + 1));
-	const FIntPoint Cells = Before + Plan.Size + FIntPoint(FMath::Max(Margin, Plan.RoomFront + 1), Before.Y);
+	const FIntPoint Before(Margin, Margin);
+	const FIntPoint Cells = Before + Plan.Size + Before;
 	const FVector2D Own = FVector2D(Plan.Size) * 0.5 + FVector2D(Before); // the middle of the building, in cells
 	const int32 Wide = Cells.X + 1;
 	const auto Spot = [&](int32 X, int32 Y) { return FVector2D(InHand.At) + War::Turned((FVector2D(X, Y) - Own) * War::BuildCell(), InHand.Turns); };
@@ -192,49 +192,6 @@ void AWarScreen::PaintPlacing(float Scale)
 	{
 		const FVector2D At = Cell / War::BuildCell() + Own;
 		Paint(FMath::FloorToInt32(At.X), FMath::FloorToInt32(At.Y), Fill);
-	}
-	// The ground its works will need, and that of the own buildings that stand: no building may come there.
-	const FLinearColor Works(1.f, 0.7f, 0.15f, 0.16f);
-	for (const UWarBody* Body : Match()->Bodies())
-	{
-		const UWarBuilding* Other = Cast<UWarBuilding>(Body);
-		if (!IsValid(Other) || !Other->IsAlive() || Other->GetSide() != Side())
-		{
-			continue;
-		}
-		const FWarPlot Whole = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, true);
-		const FWarPlot House = Other->Plan().Plot(Other->Place(), Other->Turns(), Other->Level, false);
-		if (Whole.Half.Equals(House.Half))
-		{
-			continue;
-		}
-		const auto At = [&](const FWarPlot& Of, int32 Index, FVector2D& Out)
-		{
-			const FVector2D Local(Index == 0 || Index == 3 ? -Of.Half.X : Of.Half.X, Index < 2 ? -Of.Half.Y : Of.Half.Y);
-			return OnCanvas(FVector(Of.Middle + War::Turned(Local, Of.Turns), Other->Place().Z + Lift), Out);
-		};
-		for (int32 Index = 0; Index < 4; ++Index)
-		{
-			const int32 Next = (Index + 1) % 4;
-			if (At(Whole, Index, A) && At(Whole, Next, B) && At(House, Next, C) && At(House, Index, D))
-			{
-				Shapes.Add(A, B, C, Works);
-				Shapes.Add(A, C, D, Works);
-				Shapes.Line(A, B, 2.0 * Scale, Works.CopyWithNewOpacity(0.6f));
-			}
-		}
-	}
-	const FIntPoint From = Before - FIntPoint(Plan.RoomBack, Plan.RoomSides);
-	const FIntPoint To = Before + Plan.Size + FIntPoint(Plan.RoomFront, Plan.RoomSides);
-	for (int32 Y = From.Y; Y < To.Y; ++Y)
-	{
-		for (int32 X = From.X; X < To.X; ++X)
-		{
-			if (X < Before.X || Y < Before.Y || X >= Before.X + Plan.Size.X || Y >= Before.Y + Plan.Size.Y)
-			{
-				Paint(X, Y, Works);
-			}
-		}
 	}
 	Shapes.Draw(*Canvas);
 }
