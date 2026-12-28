@@ -1243,7 +1243,9 @@ timed by itself.
 - Sounds of rain and thunder (T547), once in each checkout: `python3 scripts/make_weather_sounds.py`, then
   `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py`. Without them the weather is silent.
   To hear a match without a person, record it as `scripts/check_voices.sh` does. Unit voices are near -18 dB;
-  keep the storm near -26 and thunder below the voices' peaks (`sound` in `content/effects/weather.json`).
+  the music near -26, the storm 5 dB or more under it (T573) (`sound` in `content/effects/weather.json`).
+  Measure as the owner hears: a television gives hardly anything below 180 Hz, and thunder that was loud in a full
+  recording was not heard at all (T573). `make_weather_sounds.py` measures that way and stops when the mix does not fit.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
