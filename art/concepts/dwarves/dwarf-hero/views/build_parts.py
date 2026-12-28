@@ -272,11 +272,11 @@ for s in (-1, 1):
     stud("bright", ring(a, .0065, 0), ring(a, 1, 0) - ring(a, 0, 0) , .0075, .6)
     top, along = ring(a, .0015, H / 2 - .010), (ring(a + .01, 0, 0) - ring(a - .01, 0, 0)).normalized()
     along.z = 0
-    out = (ring(a, 1, 0) - ring(a, 0, 0)).normalized()
+    away = (ring(a, 1, 0) - ring(a, 0, 0)).normalized()
     rings = []
     for f, wide, bow in ((0, .0150, 0), (.25, .0160, .0010), (.55, .0145, .0005), (.85, .0125, -.0020), (1, .0090, -.0045)):
-        c = top + Vector((0, 0, -.124 * f)) + out * bow
-        rings.append([c + along * (e * wide) + out * d for e, d in ((-1, 0), (1, 0), (1, .0055), (-1, .0055))])
+        c = top + Vector((0, 0, -.124 * f)) + away * bow
+        rings.append([c + along * (e * wide) + away * d for e, d in ((-1, 0), (1, 0), (1, .0055), (-1, .0055))])
     loft("bright", rings, .0014)
 
 # ---------------------------------------------------------------- picture

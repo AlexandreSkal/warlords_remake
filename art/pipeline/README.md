@@ -63,6 +63,10 @@ go back to. Do not raise a limit to silence a warning; that is the owner's
 decision. Heroes may keep loose gear and more detail; their limits come with
 the first hero.
 
+**Every hero has a standard** (owner, 2026-12-27): the pole with the banner of its race, in all three options, then in the slots
+`concept/standard`, `views/standard` and `model/standard`, apart from the body. Example: Dwarf Hero,
+`art/concepts/dwarves/dwarf-hero/views/build_parts.py`.
+
 ### The three options (T233)
 
 Owner, 2026-12-24: the options used to be three different ideas, and details of
