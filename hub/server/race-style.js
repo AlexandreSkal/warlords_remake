@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { mediaUrl, raceArt } from './art.js';
 import { styleOf, validStyles } from './building-styles.js';
+import { validBodies } from './hero-bodies.js';
 
 const filled = value => typeof value === 'string' && value.trim() !== '';
 const lists = { body: ['name', 'value'], palette: ['name', 'hex', 'use'], rules: ['name', 'text'] };
@@ -22,6 +23,7 @@ export function validateRaceStyle(style, race) {
   }
   if (style.buildingStyles !== undefined && !validStyles(style.buildingStyles)) errors.push('buildingStyles must be a list of id, name, summary, each id once');
   else if (style.buildingStyles && style.gameStyle !== undefined && !style.buildingStyles.some(entry => entry.id === style.gameStyle)) errors.push('gameStyle must be the id of one of the buildingStyles');
+  if (style.heroBodies !== undefined && !validBodies(style.heroBodies)) errors.push('heroBodies must be a list of id, name, summary, art and portraits, nothing twice');
   return errors;
 }
 

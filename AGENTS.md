@@ -79,6 +79,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369). `gameStyle` there is the one the match shows (T419).
+- `heroBodies` in the same file: the bodies and portraits a player can choose for the hero, looks only (T598).
 - `content/art/building-standard.json`: the eight art steps of buildings (T173); see "Buildings" in `art/pipeline/README.md`.
 - `content/art/ui/<screen>/`: the screens of the game (T538), with options, versions and approval in the Hub at `/game/ui`; steps in `content/art/screen-standard.json`, drawn from `art/concepts/ui/`.
 - `content/art/<race>/hud-panels/`: the pictures behind the panels of the match, one set for each civilization, same steps and page (T551).

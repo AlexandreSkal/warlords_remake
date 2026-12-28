@@ -10,6 +10,7 @@ import { cp, link, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, 
 import { extname, join, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { approvedStep, artSteps, standardFor, stepProgress } from './art-steps.js';
+import { heroBodies } from './hero-bodies.js';
 import { allBuildingStyles, loadBuildingStyles, sameBuilding, sameName, styleOf } from './building-styles.js';
 import { pictureSlot, publishPicture } from './card-picture.js';
 import { writeJson } from './files.js';
@@ -795,6 +796,19 @@ export async function artRoute(request, response, pathname, searchParams, { body
     const [, race, unit] = buildingStyles;
     try {
       json(response, 200, race ? await stylesOf(content, { race, unit, name: searchParams.get('name') }) : await allBuildingStyles(content));
+    } catch (error) {
+      if (!error.status) throw error;
+      json(response, error.status, { error: error.message });
+    }
+    return true;
+  }
+  const bodies = /^\/api\/hero-bodies\/([^/]+)\/([^/]+)$/.exec(pathname);
+  if (bodies && request.method === 'GET') {
+    const [, race, unit] = bodies;
+    try {
+      checkId(race, 'race');
+      checkId(unit, 'unit');
+      json(response, 200, await heroBodies(content, { race, unit }));
     } catch (error) {
       if (!error.status) throw error;
       json(response, error.status, { error: error.message });

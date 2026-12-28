@@ -9,6 +9,7 @@ import {
   upload, versionMedia,
 } from '../art-data.js';
 import { stylePicker, stylesOf } from '../components/style-picker.js';
+import { heroBodyPanel } from '../components/hero-bodies.js';
 import { flowPanel, showBeside } from '../components/flow-panel.js';
 import { screenOptions } from '../components/screen-options.js';
 import { loadFlow, loadRuns, runButton, startRun } from '../components/runs.js';
@@ -548,7 +549,7 @@ export default async function render({ race, unit }) {
     record: entry, levels: grownLevels(entry).filter(level => level.icon) } : null;
   if (asked && !asked.art) return notMadeYet(styles, asked);
   heading(art.name + ' · Art');
-  main.append(pickerFor(styles, current));
+  main.append(pickerFor(styles, current), await heroBodyPanel(race, unit).catch(() => null) ?? '');
   steps = await loadSteps(art).catch(() => null);
   const errorBox = el('div');
   paired = await loadRuns().then(runs => runs.paired, () => false);

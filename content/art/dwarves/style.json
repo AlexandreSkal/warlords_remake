@@ -37,5 +37,10 @@
   "buildingStyles": [
     { "id": "wbc2", "name": "Original (WBC2)", "summary": "The base as WBC2 draws it: walls of ochre-brown clay in worn, uneven layers with rain streaks, no cut blocks; smooth bare iron domes with a little rust, pale clay rims, small copper windows, and blue only on the door frame and bands." },
     { "id": "granite-iron", "name": "Granite and Iron", "summary": "A mountain fortress: walls of grey-brown granite laid stone by stone in low uneven courses, slate skirts, ribbed and riveted iron domes, forge fire and torches, blue banners." }
+  ],
+  "heroBodies": [
+    {"id": "warrior", "name": "Guerreiro", "summary": "Bald, steel band round the head, great golden collar, war hammer.", "art": "dwarf-hero", "portraits": ["option-a", "option-i", "option-j", "option-k"]},
+    {"id": "axe-woman", "name": "Guerreira do Machado", "summary": "Copper-red braids, dark iron lamellar coat, one big shoulder plate, blue half cape, bearded axe.", "art": "dwarf-hero-axe-woman", "portraits": ["option-c", "option-o", "option-p", "option-q"]},
+    {"id": "rune-elder", "name": "Ancião das Runas", "summary": "Long grey beard in two braids, fur mantle, floor-length robe with a blue panel, stone rod.", "art": "dwarf-hero-rune-elder", "portraits": ["option-b", "option-l", "option-m", "option-n"]}
   ]
 }
