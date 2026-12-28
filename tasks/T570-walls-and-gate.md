@@ -1,7 +1,7 @@
 ---
 id: T570
 title: Walls of sticks and stone, and a gate of 4 cells - concepts and rules
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T570-walls-and-gate
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve the final concept of the walls, `concept/character` v003
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -41,7 +41,7 @@ started from a Hub button.
 ## Acceptance checks
 
 - [x] Three options in the Hub at `common/walls`, for review.
-- [ ] The rules the owner decided are written here before the code starts.
+- [x] The rules the owner decided are written here before the code starts.
 
 ## Second round (owner, 2026-12-27)
 
@@ -74,3 +74,5 @@ are right in all; the camera-side merlons of the straight sections are missing i
 Second round: two pictures (`manned-*.txt`, `make_manned.sh`, scale `guide-manned.png`), stored as `concept/character` v001 and v002.
 
 Final concept: `concept/character` v003 (`final-prompt.py`, `make_final.sh`, scale `guide-slots.png`). T569 is merged: the code can start.
+
+Approved by the owner in the chat, 2026-12-27. He wants the code first, with stand-ins in place of the models.
