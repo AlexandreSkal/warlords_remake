@@ -28,6 +28,7 @@ void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(UWarUnit, In);
+	DOREPLIFETIME(UWarUnit, On);
 	DOREPLIFETIME(UWarUnit, Hero);
 	DOREPLIFETIME(UWarUnit, Experience);
 	DOREPLIFETIME(UWarUnit, Level);
@@ -168,8 +169,24 @@ void UWarUnit::Halt()
 	}
 }
 
+bool UWarUnit::ComesDown()
+{
+	if (!On || !Now() || Doing(EWarOrder::Attack) || !Descend)
+	{
+		return false; // whoever only shoots, or has nothing to do, stays up
+	}
+	const TFunction<void()> Do = MoveTemp(Descend);
+	Descend = nullptr;
+	Do();
+	return true;
+}
+
 EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 {
+	if (ComesDown())
+	{
+		return EWarWalk::Walking;
+	}
 	if (FVector::Dist2D(Place(), To) <= Within)
 	{
 		if (bWalking)
@@ -177,6 +194,10 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 			Halt();
 		}
 		return EWarWalk::Arrived;
+	}
+	if (On)
+	{
+		return EWarWalk::Blocked; // a place on a wall is no larger than who stands there
 	}
 	ACharacter* Body = Character();
 	AAIController* Controller = Body ? Cast<AAIController>(Body->GetController()) : nullptr;
@@ -235,6 +256,10 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 
 EWarWalk UWarUnit::WalkTo(const UWarBody& Target, float Within)
 {
+	if (ComesDown())
+	{
+		return EWarWalk::Walking;
+	}
 	if (Target.DistanceTo(Place()) - Radius() <= Within)
 	{
 		if (bWalking)
@@ -254,6 +279,7 @@ void UWarUnit::Enter(UWarBody& Building)
 {
 	Halt();
 	In = &Building;
+	On = nullptr;
 	GetOwner()->SetActorHiddenInGame(true);
 	GetOwner()->SetActorEnableCollision(false);
 	if (ACharacter* Body = Character())
@@ -262,9 +288,20 @@ void UWarUnit::Enter(UWarBody& Building)
 	}
 }
 
+void UWarUnit::Climb(UWarBody& Wall, const FVector& At, TFunction<void()> ComeDown)
+{
+	Leave(At);
+	On = &Wall;
+	Descend = MoveTemp(ComeDown);
+	if (ACharacter* Body = Character())
+	{
+		Body->GetCharacterMovement()->DisableMovement(); // no nav mesh up there, and nobody pushes it
+	}
+}
+
 void UWarUnit::Leave(const FVector& At)
 {
-	In = nullptr;
+	In = On = nullptr;
 	GetOwner()->SetActorHiddenInGame(false);
 	GetOwner()->SetActorEnableCollision(true); // first: without it an actor has no height
 	GetOwner()->SetActorLocation(At + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), false, nullptr, ETeleportType::TeleportPhysics);

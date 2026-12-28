@@ -554,7 +554,7 @@
       "name": "Walls",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "own",
       "wbc2": {
         "rule": "Walls are drawn by click and drag, in posts and sections of 2x2 cells, each 20 gold, 40 stone, 15 s and 600 hits; every section is its own building job. There are three looks, one for good, one for neutral and one for evil races, with the same numbers. Nobody passes, not even the owner.",
         "source": "Bwg*.bui, Bwn*.bui, Bwe*.bui; manual",
@@ -568,7 +568,11 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Single pieces of 2x2 cells; no click and drag, no sections."
+        "note": "Played with plain shapes: lines, blocks and sections, shooters on top, armies break a wall that closes their way (T578). No own models yet; the computer does not build walls."
+      },
+      "ours": {
+        "rule": "A stone wall and a wooden one, in pieces of 2x2 cells on one grid. Shift and a click begin a line, the next click ends it; each piece is a job of its own, paid when its work begins. Ends, corners and both sides of a gate are square blocks. On the stone wall stands one shooter for every two sections (mechanics/wall-shooters): in at a block, seen on top, shot at but not struck by hand; when his section falls he loses 30 hits.",
+        "decided": "T570"
       }
     },
     {
@@ -576,7 +580,7 @@
       "name": "Ramparts",
       "group": "Defence",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "own",
       "wbc2": {
         "rule": "A cheap low wall of every race: 20 gold, 10 s, 300 hits, 2x2 cells, piercing armor 4, crushing 4, slashing 3, fire 1, magic 2.",
         "source": "Bwra.bui; Building.cfg",
@@ -589,7 +593,11 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Single pieces of 2x2 cells."
+        "note": "Played with plain shapes (T578); no own models yet."
+      },
+      "ours": {
+        "rule": "The cheap wall, of wood, drawn and built like the stone wall, with a gate of its own. Nobody stands on it.",
+        "decided": "T570"
       }
     },
     {
@@ -599,17 +607,17 @@
       "origin": "aoe2",
       "decision": "own",
       "ours": {
-        "rule": "A gate 4 cells long and 1 deep, 80 gold, 160 stone, 50 s, built alone or over a straight wall. It opens to its own side, is a wall to others, and the owner can lock it. WBC2 has no gate: its walls are left with gaps. Not needed in the first match.",
-        "decided": "T114, T118"
+        "rule": "A gate 4 cells long and 2 deep, one for each kind of wall, built alone or over a straight wall. It opens to its own side, is a wall to others, and the owner can lock it. WBC2 has no gate: its walls are left with gaps.",
+        "decided": "T114, T118, T570"
       },
-      "values": "mechanics/gate",
+      "values": "balance/buildings/dwarves",
       "links": [
         "construction/walls"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Played with plain shapes: opens to its side only, L locks it (T578). No own models yet."
       }
     },
     {

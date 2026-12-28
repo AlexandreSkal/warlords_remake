@@ -67,7 +67,7 @@ void UWarMatch::TeachWay(URTSUnitMovement& Army) const
 		}
 		const UWarCombat* Combat = Character.GetWorld()->GetSubsystem<UWarCombat>();
 		// An order of any kind, a fight or the order to stand its ground keeps it where it is.
-		return {Unit->GetSide(), !Unit->Now() && Unit->Stance != EWarStance::StandGround && !(Combat && Combat->Victim(*Unit))};
+		return {Unit->GetSide(), !Unit->Now() && !Unit->Upon() && Unit->Stance != EWarStance::StandGround && !(Combat && Combat->Victim(*Unit))};
 	});
 }
 

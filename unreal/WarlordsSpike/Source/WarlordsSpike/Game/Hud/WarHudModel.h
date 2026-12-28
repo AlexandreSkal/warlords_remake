@@ -235,6 +235,8 @@ namespace WarHud
 	/** Where units are going, by all their orders; none for the idle. */
 	TArray<FWarRoute> Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units);
 
+	/** Who is inside a building, or up on the wall it is part of. */
+	TArray<UWarUnit*> Crew(const UWarMatch& Match, const UWarBuilding& Building);
 	/** The solid cells of a building after Turns of 45 degrees, from its middle, in cm. */
 	TArray<FVector2D> Cells(FName Type, int32 Turns);
 

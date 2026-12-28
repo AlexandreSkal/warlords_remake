@@ -144,7 +144,7 @@ bool FWarHudCardsTest::RunTest(const FString&)
 	TestTrue(TEXT("a Citadel needs nothing"), Citadel->Why.IsEmpty());
 	TestFalse(TEXT("an Armory needs a Citadel"), Armory->Why.IsEmpty());
 	const TArray<FWarButton> Walls = WarHud::Buildings(*Test.Match, 1, true);
-	TestTrue(TEXT("tower, wall, rampart, mortar"), Walls.Num() == 4 && Find(Walls, TEXT("tower")) && Find(Walls, TEXT("mortar")));
+	TestTrue(TEXT("tower, wall, rampart, a gate for each, mortar"), Walls.Num() == 6 && Find(Walls, TEXT("wall-gate")) && Find(Walls, TEXT("rampart-gate")) && Find(Walls, TEXT("tower")) && Find(Walls, TEXT("mortar")));
 
 	Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	UWarBuilding* Works = Test.Building(TEXT("foundry"), 1, 6000.f, 0.f);

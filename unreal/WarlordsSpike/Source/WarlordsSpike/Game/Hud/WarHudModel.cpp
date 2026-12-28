@@ -4,6 +4,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarWallShooters.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
@@ -143,6 +144,7 @@ namespace
 		case EWarOrder::Build: Text = TEXT("Building") + Target; break;
 		case EWarOrder::Repair: Text = TEXT("Repairing") + Target; break;
 		case EWarOrder::Garrison: Text = TEXT("Going into") + Target; break;
+		case EWarOrder::Climb: Text = TEXT("Going up on") + Target; break;
 		case EWarOrder::Cast: Text = TEXT("Casting"); break;
 		}
 		const int32 More = Unit.Queue().Num() - 1;
@@ -259,10 +261,13 @@ namespace
 			Add(TEXT("Damage"), Own.Damage, Now.Damage, *(TEXT(" ") + FString(War::Name(Now.DamageType))));
 			Add(TEXT("Range"), Own.Range, Now.Range, TEXT(""));
 		}
-		if (const int32 Places = Building.Plan().Garrison; Places && Building.IsFinished())
+		const bool bWall = Building.Plan().Walkway > 0.f;
+		const int32 Places = bWall ? Match.GetWorld()->GetSubsystem<UWarWallShooters>()->Places(Building).Num() : Building.Plan().Garrison;
+		if (Places && Building.IsFinished())
 		{
-			Panel.Lines.Add({TEXT("Inside"), FString::Printf(TEXT("%d of %d"), Building.Crew.Num(), Places)});
-			for (const UWarUnit* Unit : Building.Crew)
+			const TArray<UWarUnit*> Crew = WarHud::Crew(Match, Building);
+			Panel.Lines.Add({bWall ? TEXT("On the wall") : TEXT("Inside"), FString::Printf(TEXT("%d of %d"), Crew.Num(), Places)});
+			for (const UWarUnit* Unit : Crew)
 			{
 				Panel.Crew.Add(IsValid(Unit) ? FWarSlot{Unit->Type, WarHud::NameOf(*Unit), Unit->Hits / Unit->MaxHits} : FWarSlot());
 			}
@@ -503,6 +508,14 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		if (Plan.Garrison)
 		{
 			Add(TEXT("unload"), TEXT("Unload"), EKeys::O, TEXT("unload"), TEXT("All inside come out; a click on one lets out that one")).Why = Own1->Crew.IsEmpty() ? TEXT("Nobody is inside. Send units in with a right click on it") : TEXT("");
+		}
+		if (Plan.bGate)
+		{
+			Add(TEXT("lock"), Own1->bLocked ? TEXT("Open") : TEXT("Lock"), EKeys::L, TEXT("lock"), Own1->bLocked ? TEXT("Your units pass again") : TEXT("Nobody passes, not even your own"));
+		}
+		if (Plan.Walkway > 0.f && !Works(Match).GetWorld()->GetSubsystem<UWarWallShooters>()->Places(*Own1).IsEmpty())
+		{
+			Add(TEXT("unload"), TEXT("Come down"), EKeys::O, TEXT("unload"), TEXT("All on this wall come down; a click on one brings down that one")).Why = Crew(Match, *Own1).IsEmpty() ? TEXT("Nobody is up. Send units that shoot with a right click on it") : TEXT("");
 		}
 		if (Own1->Hits < Own1->MaxHits)
 		{
@@ -1003,6 +1016,16 @@ TArray<FWarRoute> WarHud::Routes(const UWarMatch& Match, TConstArrayView<UWarUni
 			return true;
 		});
 		Same ? (void)++Same->Units : (void)Found.Add(MoveTemp(Made));
+	}
+	return Found;
+}
+
+TArray<UWarUnit*> WarHud::Crew(const UWarMatch& Match, const UWarBuilding& Building)
+{
+	TArray<UWarUnit*> Found(Building.Crew);
+	for (const FWarWallPlace& Each : Match.GetWorld()->GetSubsystem<UWarWallShooters>()->Places(Building))
+	{
+		if (Each.Unit) { Found.Add(Each.Unit); }
 	}
 	return Found;
 }

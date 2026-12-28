@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Buildings/WarWalls.h"
 #include "GameFramework/Actor.h"
 #include "WarBuildingLook.generated.h"
 
@@ -15,12 +16,17 @@ class WARLORDSSPIKE_API AWarPlainBuilding : public AActor
 
 public:
 	AWarPlainBuilding();
-	void Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built);
+	/** Shape: of a piece of a wall. */
+	void Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, EWarWallShape Shape = EWarWallShape::Post, bool bShut = false);
+	EWarWallShape Shape() const { return Made; }
 
 private:
 	/** Its height is the share that stands. */
 	UPROPERTY() TObjectPtr<USceneComponent> Rising;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Coloured;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Parts;
+	EWarWallShape Made = EWarWallShape::Post;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Door; // of a gate that is shut
 	bool bMade = false;
 };
 
@@ -41,6 +47,8 @@ namespace WarBuildingLook
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
 	/** Invisible walls over the solid cells; units and their paths go round them. */
 	WARLORDSSPIKE_API void Block(AActor& Actor, const FWarBuildingPlan& Plan);
+	/** Lets units of a side through a gate and keeps the others out; 0: nobody passes. */
+	WARLORDSSPIKE_API void Open(AActor& Gate, int32 Side);
 	/** Two flags beside the front of a model whose own banners are small from far above. */
 	WARLORDSSPIKE_API TArray<UStaticMeshComponent*> Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour);
 	/** The picture of a building that is no more, for one who did not see it fall. Nothing touches it and it is no body of the match. */
