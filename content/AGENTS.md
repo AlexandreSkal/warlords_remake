@@ -80,6 +80,10 @@ original first. To add one, add it to the list; the Hub offers it by itself. Nev
 or reuse an id. `art-cli.js create ... --kind building --style <id>` starts a building in a
 style, `art-cli.js set <race> <unit> --style <id>` corrects one.
 
+`heroBodies` (id, name, summary, art, portraits; optional, T598) are the bodies a player can
+choose for the hero, looks only. `art` is the art folder of the body, a unit with its own ten
+steps; `portraits` are option slots of `hero-portraits` of the race, each used by one body.
+
 ## Unit art (`art/<race>/<unit>/art.json`)
 
 The art pipeline manifests (`warlords-art`, version 1) are written only by

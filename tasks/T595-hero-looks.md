@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Pick two of the four bodies and the portraits that stay
+owner_action: Look at the nine new portraits in the Hub
 ---
 
 ## Goal
@@ -61,5 +61,10 @@ This task is only the pictures to choose from.
   the front only as a rim, from the game camera it is clear.
 - Portraits A to E show the present hero and the four bodies; F, G and H are other people.
 - Not seen in the game, nor at the size of the panel. No independent reviewer ran.
+
+Second round (owner, chat, 2026-12-28): the bodies are the Dwarf Hero, the Axe Woman (option B) and the Rune Elder (option A);
+only portraits of these three stay, with about three more faces for each. Drawn with `draw.sh face` from the first portrait of
+the body: same clothes, another person. Now four for each body: Warrior A I J K, Elder B L M N, Axe Woman C O P Q. The other
+five were moved to the trash of the Hub. The circlet of the Elders still has a small woven pattern.
 
 ## Review
