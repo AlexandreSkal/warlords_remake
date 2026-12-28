@@ -77,7 +77,7 @@
       "id": "gate-length",
       "type": "integer",
       "default": 4,
-      "description": "Gate length in cells (T118); a gate is one cell deep and runs along its wall, so four units pass side by side."
+      "description": "Gate length in cells (T118); a gate is as deep as its wall (T570) and runs along it."
     },
     {
       "id": "mine-size",

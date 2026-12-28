@@ -5,12 +5,14 @@
 #include "Engine/CollisionProfile.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarGateAreas.h"
 #include "Game/Buildings/WarRuins.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/FileHelper.h"
 #include "NavAreas/NavArea_Null.h"
+#include "NavigationSystem.h"
 #include "RTSBuilding.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -60,8 +62,14 @@ namespace
 			// A dome.
 			{TEXT("college"), {{Cube, {0, 0, 0}, {0.75, 0.75, 350}, Stone}, {Ball, {0, 0, 150}, {0.65, 0.65, 520}, None, true}}},
 			{TEXT("tower"), {{Drum, {0, 0, 0}, {0.6, 0.6, 750}, Stone}, {Cube, {0, 0, 750}, {0.65, 0.65, 120}, None, true}}},
-			{TEXT("wall"), {{Cube, {0, 0, 0}, {1, 1, 330}, Stone}, {Cube, {0, 0, 330}, {0.4, 0.4, 60}, None, true}}},
-			{TEXT("rampart"), {{Cube, {0, 0, 0}, {1, 1, 130}, Wood}, {Cube, {0, 0, 130}, {0.25, 0.25, 40}, None, true}}}};
+			// Walls (T570): the square block, and what stands between two of them, along Y. The walkway of stone is 210 cm high in the match.
+			{TEXT("wall"), {{Cube, {0, 0, 0}, {1, 1, 480}, Stone}, {Cube, {0, 0, 480}, {0.84, 0.84, 60}, Dark}, {Cube, {0, 0, 540}, {0.35, 0.35, 40}, None, true}}},
+			{TEXT("wall-section"), {{Cube, {0, 0, 0}, {0.8, 1, 420}, Stone}, {Cube, {0.36, 0, 420}, {0.08, 1, 60}, Stone}, {Cube, {-0.36, 0, 420}, {0.08, 1, 60}, Stone},
+				{Cube, {0.36, 0, 480}, {0.08, 0.45, 40}, Stone}, {Cube, {-0.36, 0, 480}, {0.08, 0.45, 40}, Stone}}},
+			{TEXT("wall-gate"), {{Cube, {0, -0.46, 0}, {1, 0.08, 560}, Stone}, {Cube, {0, 0.46, 0}, {1, 0.08, 560}, Stone}, {Cube, {0, 0, 440}, {0.7, 0.84, 120}, Stone}, {Cube, {0, 0, 560}, {0.3, 0.3, 50}, None, true}}},
+			{TEXT("rampart"), {{Cube, {0, 0, 0}, {0.8, 0.8, 380}, Wood}, {Cone, {0, 0, 380}, {1, 1, 110}, Dark}, {Cube, {0, 0, 470}, {0.2, 0.2, 40}, None, true}}},
+			{TEXT("rampart-section"), {{Cube, {0, 0, 0}, {0.25, 1, 370}, Wood}, {Cube, {0.18, 0, 230}, {0.12, 1, 40}, Dark}, {Cube, {-0.18, 0, 230}, {0.12, 1, 40}, Dark}}},
+			{TEXT("rampart-gate"), {{Cube, {0, -0.46, 0}, {0.5, 0.08, 480}, Wood}, {Cube, {0, 0.46, 0}, {0.5, 0.08, 480}, Wood}, {Cube, {0, 0, 420}, {0.3, 0.84, 50}, Dark}, {Cube, {0, 0, 470}, {0.2, 0.2, 40}, None, true}}}};
 		static const TArray<FShape> Other = {{Cube, {0, 0, 0}, {0.8, 0.8, 350}, Stone}, {Cube, {0, 0, 350}, {0.3, 0.3, 80}, None, true}};
 		const TArray<FShape>* Found = All.Find(Type);
 		return Found ? *Found : Other;
@@ -76,23 +84,46 @@ AWarPlainBuilding::AWarPlainBuilding()
 	Rising->SetupAttachment(GetRootComponent());
 }
 
-void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built)
+void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, EWarWallShape Shape, bool bShut)
 {
+	if (bShut && !Door)
+	{
+		const float Cell = War::BuildCell();
+		Door = WarBuildingLook::Part(*this, *Rising, TEXT("Cube"), FVector::ZeroVector, FVector(0.1f * Plan.Size.X * Cell, 0.86f * Plan.Size.Y * Cell, 430.f * War::ModelScale()), Wood);
+	}
+	if (Door)
+	{
+		Door->SetVisibility(bShut);
+	}
 	const FVector Share(1.f, 1.f, FMath::Clamp(Built, 0.04f, 1.f));
 	if (!Rising->GetRelativeScale3D().Equals(Share))
 	{
 		Rising->SetRelativeScale3D(Share);
 	}
+	const bool bSection = Shape != EWarWallShape::Post;
+	if (bMade && bSection != (Made != EWarWallShape::Post))
+	{
+		for (UStaticMeshComponent* Each : Parts) { Each->DestroyComponent(); }
+		Parts.Reset();
+		Coloured.Reset();
+		bMade = false;
+	}
+	Made = Shape;
+	if (bSection)
+	{
+		Rising->SetWorldRotation(FRotator(0.f, Shape == EWarWallShape::AlongX ? 90.f : 0.f, 0.f)); // it is made along Y
+	}
 	if (!bMade)
 	{
 		bMade = true;
 		const FVector Room(Plan.Size.X * War::BuildCell(), Plan.Size.Y * War::BuildCell(), War::ModelScale());
-		for (const FShape& Each : Shapes(Type))
+		for (const FShape& Each : Shapes(bSection ? FName(Type.ToString() + TEXT("-section")) : Type))
 		{
-			UStaticMeshComponent* Made = WarBuildingLook::Part(*this, *Rising, Each.Mesh, Each.Foot * Room, Each.Size * Room, Each.bSide ? Colour : Each.Colour);
+			UStaticMeshComponent* Part = WarBuildingLook::Part(*this, *Rising, Each.Mesh, Each.Foot * Room, Each.Size * Room, Each.bSide ? Colour : Each.Colour);
+			Parts.Add(Part);
 			if (Each.bSide)
 			{
-				Coloured.Add(Made);
+				Coloured.Add(Part);
 			}
 		}
 		return;
@@ -172,8 +203,8 @@ UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, 
 {
 	UStaticMeshComponent* Made = NewObject<UStaticMeshComponent>(&Actor);
 	Made->SetMobility(EComponentMobility::Movable);
+	Made->SetCanEverAffectNavigation(false); // before the mesh, or that puts the part in the way of units for good
 	Made->SetStaticMesh(WarStandIn::Shape(Shape));
-	Made->SetCanEverAffectNavigation(false);
 	Made->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
 	Made->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	Made->SetCollisionObjectType(ECC_WorldDynamic);
@@ -202,6 +233,10 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 		UBoxComponent* Wall = NewObject<UBoxComponent>(&Actor);
 		Wall->SetBoxExtent(FVector(Each.GetExtent(), BlockHeight * 0.5f) / Worn);
 		Wall->SetCollisionProfileName(UCollisionProfile::BlockAllDynamic_ProfileName); // not WorldStatic: that is the ground
+		if (Plan.Walkway > 0.f)
+		{
+			Wall->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore); // a click finds who stands on top
+		}
 		Wall->bDynamicObstacle = true;
 		Wall->SetAreaClassOverride(UNavArea_Null::StaticClass());
 		Wall->SetCanEverAffectNavigation(true);
@@ -209,6 +244,20 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f) / Worn); // from below the ground, which may slope
 		Wall->RegisterComponent();
 	}
+}
+
+void WarBuildingLook::Open(AActor& Gate, int32 Side)
+{
+	UClass* const Area = WarGate::AreaOf(Side) ? WarGate::AreaOf(Side) : UNavArea_Null::StaticClass();
+	Gate.ForEachComponent<UBoxComponent>(false, [&](UBoxComponent* Each)
+	{
+		if (Each->GetDesiredAreaClass() != Area)
+		{
+			Each->SetAreaClassOverride(Area);
+			Each->SetCollisionResponseToChannel(ECC_Pawn, WarGate::AreaOf(Side) ? ECR_Ignore : ECR_Block);
+			FNavigationSystem::UpdateComponentData(*Each);
+		}
+	});
 }
 
 TArray<UStaticMeshComponent*> WarBuildingLook::Flags(AActor& Actor, const FWarBuildingPlan& Plan, const FLinearColor& Colour)
@@ -251,7 +300,8 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 	}
 	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Made))
 	{
-		Plain->Show(Type, Plan, Colour, Built);
+		const AWarPlainBuilding* Seen = Cast<AWarPlainBuilding>(&Of);
+		Plain->Show(Type, Plan, Colour, Built, Seen ? Seen->Shape() : EWarWallShape::Post);
 	}
 	Made->ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
 	{

@@ -79,6 +79,8 @@ private:
 		FVector Errand = FVector::ZeroVector; // where it runs or wanders to
 		bool bErrand = false;
 		double WaitUntil = 0.0;       // the way was closed
+		TWeakObjectPtr<UWarBody> Breach; // the piece of a wall it breaks through, for its order leads behind it
+		double BreachAt = 0.0;        // looks then whether a way is open
 		TWeakObjectPtr<UWarBody> Attacker;
 		double HurtAt = -1000.0;
 		bool bRound = false, bTurn = false; // of a patrol
@@ -133,6 +135,10 @@ private:
 
 	/** One step of the fight with Target: walks up, strikes. bWalk false stays where it is. */
 	void Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk);
+	/** The way to To ended: when walls of an enemy close it, the piece next to it is to fall. */
+	void LookForBreach(UWarUnit& Unit, FState& Mine, const FVector& To);
+	/** Fights that piece, while it stands and no way is open; false when there is none. */
+	bool Breach(UWarUnit& Unit, FState& Mine, const FVector& To);
 	/** Goes on with the blow in hand; false when there is none. */
 	bool Swing(UWarBody& Body, FState& Mine);
 	void Begin(UWarBody& Body, FState& Mine, UWarBody& Target);

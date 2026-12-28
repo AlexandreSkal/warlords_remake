@@ -5,38 +5,7 @@
   "name": "Gate",
   "status": "implemented",
   "category": "buildings",
-  "summary": "A gate in a wall, 4 cells long and 1 deep (gate-length in building-grid), like Age of Empires. Peasants and the Hero build it on free cells, turned with R, or over their own straight wall, where it turns with the wall and replaces the sections it covers with nothing paid back; a bend refuses it. Finished, it opens all its cells to its own side's units, so several cross side by side, and is a wall to everyone else; enemies attack it like any building, and a destroyed gate leaves a 4-cell gap. Its owner can lock it shut to everyone.",
-  "parameters": [
-    {
-      "id": "gold",
-      "type": "number",
-      "default": 80,
-      "description": "Gold price."
-    },
-    {
-      "id": "metal",
-      "type": "number",
-      "default": 0,
-      "description": "Metal price."
-    },
-    {
-      "id": "crystal",
-      "type": "number",
-      "default": 0,
-      "description": "Crystal price."
-    },
-    {
-      "id": "stone",
-      "type": "number",
-      "default": 160,
-      "description": "Stone price."
-    },
-    {
-      "id": "build-seconds",
-      "type": "number",
-      "default": 50,
-      "description": "Peasant work in reference seconds (8 ticks per 3): 50 is 133 ticks."
-    }
-  ],
-  "notes": "Owner, 2026-12-18 (T114, T118). WBC2 Humans have no gate; AoE2 gates open for their owner and allies, can be locked and must be destroyed by enemies. T118 (owner): the one-cell gate let too few units through; it became 4 cells by 1, AoE2 style, at 80 gold, 160 stone and 50 s. Hits and armor are the wall's (600, 4/4/4/4/3), compiled in human_buildings.hpp. Over an own wall the gate takes the wall's direction; a gate that would replace a section with a wall beside it across the gate (a bend, crossing or thick wall) is refused. Enemies strike it at any of its cells. A locked gate closes once no unit of its side stands in it."
+  "summary": "A gate in a wall, 4 cells long and 2 deep, like Age of Empires; the stone wall and the wooden one have each their own. Builders place it on free cells, turned with R, or over their own straight wall, where it turns with the wall and replaces the sections it covers with nothing paid back. Finished, it opens to its own side's units and is a wall to everyone else; enemies attack it like any building, and a destroyed gate leaves a gap. Its owner can lock it shut to everyone.",
+  "parameters": [],
+  "notes": "Owner, 2026-12-18 (T114, T118) and 2026-12-27 (T570: as deep as the wall, and one for the wooden wall too). Prices, seconds and hits: `wall-gate` and `rampart-gate` in balance/buildings. WBC2 has no gate; AoE2 gates open for their owner and allies, can be locked and must be destroyed by enemies. Over an own wall the gate takes the wall's direction; where a section has a wall beside it across the gate (a bend, a crossing) it is refused. In Unreal (T578) a gate is a nav area of its side, left out of the ways of the others."
 }

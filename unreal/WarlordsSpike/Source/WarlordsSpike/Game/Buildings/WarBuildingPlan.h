@@ -68,6 +68,12 @@ struct WARLORDSSPIKE_API FWarBuildingPlan
 	bool bHeroBuilds = true;
 	/** Units that fit inside: only in a tower. */
 	int32 Garrison = 0;
+	/** What wall it is a piece of: stone or wood; None for other buildings. Pieces of one kind join (UWarWalls). */
+	FName Wall;
+	/** A gate in that wall. */
+	bool bGate = false;
+	/** cm over the ground at which shooters stand on it; 0: nobody does. */
+	float Walkway = 0.f;
 
 	/** Of a building of the catalog; an empty one for an unknown type. */
 	static const FWarBuildingPlan& Of(FName Type);

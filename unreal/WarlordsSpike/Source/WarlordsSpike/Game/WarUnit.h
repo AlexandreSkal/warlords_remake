@@ -55,6 +55,10 @@ public:
 
 	/** Off the map, into a building; it keeps its orders and is safe there. */
 	void Enter(UWarBody& Building);
+	/** Up on a wall, seen, with its feet at At. It leaves with Leave; ComeDown is called when an order sends it elsewhere. */
+	void Climb(UWarBody& Wall, const FVector& At, TFunction<void()> ComeDown);
+	/** The piece of a wall it stands on, or null. */
+	UWarBody* Upon() const { return On; }
 	/** Back on the map, on the ground at At. */
 	void Leave(const FVector& At);
 	/** The building it is in, or null. */
@@ -95,6 +99,10 @@ private:
 	mutable FName SheetOf;
 	mutable TWeakObjectPtr<URTSUnitClips> ClipsFound;
 	UPROPERTY(Replicated) TObjectPtr<UWarBody> In;
+	UPROPERTY(Replicated) TObjectPtr<UWarBody> On;
+	TFunction<void()> Descend;
+	/** Whether its order has just brought it down from a wall. */
+	bool ComesDown();
 	TMap<FName, float> Paces;
 	TMap<FName, float> Points;
 	FVector Goal = FVector::ZeroVector;

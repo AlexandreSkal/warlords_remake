@@ -50,6 +50,9 @@ public:
 	UPROPERTY(Replicated) bool bHasRally = false;
 	UPROPERTY(Replicated) FVector Rally = FVector::ZeroVector;
 
+	/** A gate shut by its owner: nobody passes. */
+	UPROPERTY(Replicated) bool bLocked = false;
+
 	/** Units it makes over and over when its queue is empty, in turn. */
 	UPROPERTY(Replicated) TArray<FName> Repeats;
 	/** The one who works inside the site, or null. */
