@@ -22,6 +22,8 @@ struct FWarShot
 	FVector To = FVector::ZeroVector;
 	const FWarMissileKind* Kind = nullptr;
 	bool bHarmless = false;            // only to be seen
+	int32 BlastDamage = 0;             // above 0 it flies over all and hurts everybody around the place where it lands, friends too
+	float BlastRadius = 0.f;           // cm from there to the edge of a body
 	float Wait = 0.f;                  // seconds before it leaves
 	float Seconds = 0.f;               // of the whole way
 	float Flown = 0.f;
@@ -62,6 +64,8 @@ private:
 	void Strike(FWarShot& Shot, UWarBody& Body, float Share = 1.f);
 	/** Those around At: a stone all of them, in two rings; a breath the nearest few. */
 	void Burst(FWarShot& Shot, const FVector& At);
+	/** Everybody around the place where it lands, whoever owns them. */
+	void Blast(const FWarShot& Shot);
 	bool MayHit(const FWarShot& Shot, const UWarBody& Body) const;
 	UInstancedStaticMeshComponent* Look(FName Kind);
 

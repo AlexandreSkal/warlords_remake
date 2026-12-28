@@ -827,8 +827,8 @@
       "values": "mechanics/death-explosion",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Titan of the Dwarves throws ten balls of lightning: 150 less armor in a circle of 4 cells, on every side (T582). The other titans are not built."
       }
     },
     {

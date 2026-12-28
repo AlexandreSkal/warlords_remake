@@ -35,11 +35,11 @@ In Unreal since T571 (`unreal/units/titan-dwarf.json`), 4.3 m high (`size` 0.765
 2.1 m up (`leaves` in `content/mechanics/missile-flight.json`).
 
 - `release` is frame 13 of 26 (`contact` of `content/mechanics/attack-rate.json`); the middle of the hammer is then 0.56 m in front and 2.72 m up. 1.04 s, the game's blow at Speed 11 is 1.0 s.
-- The lightning is only in the film: `orb.py` draws it in Blender and `orb_film.py` adds the glow. It is the look to reach in Unreal:
+- The lightning is in Unreal since T582 (`lightning` in `unreal/NOTES.md`, "Effects"). There **no pieces fly** (owner, 2026-12-27): ten balls of
+  lightning do, and open rings on the ground. The film of VA03 still shows the pieces. What follows is how the film was made: `orb.py` draws it in Blender and `orb_film.py` adds the glow. It is the look to reach in Unreal:
   - Orb: a ball whose light is a moving web of veins (thin places of a noise, `plasma`), brighter at its edge, over a hot core; radius 0.25 to 1.85 m, 0.75 m
     just before the burst, then out to 4.3 m. Arcs crawl on it and jump to the standard, the horns, the pole spikes and the ground, new ones every 2 frames.
   - Burst: one white frame, a flash on each bearer, 13 bolts and a ring over the ground, sparks, burnt pieces of throne, poles and standard, a burnt mark, lightning that creeps for 0.7 s, thin smoke.
   - No man comes apart (owner, 2026-12-24): only wood and iron fly.
-- The magic of the attack (lightning) and the blasts of a dying titan (`combat/titans` in the mechanics map) are not made yet.
 - After `burst` everything waits 8 m under the ground, so it is gone even if the game does not hide it.
 - `ball_l` and `ball_r` do not exist here: `walk_speeds` in the unit's file takes them from `walkSpeed`.

@@ -33,5 +33,11 @@
     "crystal": 1200,
     "stone": 1200
   },
+  "rules": [
+    {
+      "mechanic": "death-explosion",
+      "note": "Manual: Explodes on death."
+    }
+  ],
   "notes": "WBC2 baseline from ATDX (game record; manual for view, build time and army points). Manual: Causes Terror. Ignores enemy armor. Explodes on death."
 }
