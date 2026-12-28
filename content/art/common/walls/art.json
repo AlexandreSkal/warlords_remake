@@ -276,6 +276,630 @@
         }
       ],
       "title": "Pedra com besteiros, madeira"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.211Z",
+          "author": "claude",
+          "note": "Four sides of a line with its gate, stone above and wood below, without perspective",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1054367,
+              "sha256": "d0370312dc6138fa5a4e78c45f434a53687bc3821d6aaaa90d5b419efd6d819a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1057819,
+              "sha256": "5b66df1f70c60bd77a84c12a9c4b0406d983791453b3e063fa3ac943723d86a6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1061549,
+              "sha256": "abbc0b8d235f3aeb34910494a8f144968ea94380a70f5fc8d54227d6e4b16c2d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1063013,
+              "sha256": "9c8eccf2626ab061e6b3489f61ac7aa19eba36feea0937b42d22d64a26fee9bd"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "settings": "art/models/common/walls/look.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same parts and colours as the final concept; the pieces lock without gaps"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.389Z",
+          "author": "claude",
+          "note": "30% of the work: scaffold and raw courses of stone; logs between uprights. No crane: a piece is 2 m long",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 894826,
+              "sha256": "383992e1c3540fc47ac47a145ecd21e783ddacc52a361211bf7e67c04f6580ae"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 566604,
+              "sha256": "ecd92b218633d79acf582c191612fd4d9f65cab977e96107435457df02f31609"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every piece is a job of its own, so each shows its own share"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.477Z",
+          "author": "claude",
+          "note": "56% of the work: walls nearly as high as they will be, the frame of the gate stands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1395623,
+              "sha256": "012d0191dbfc8f9ed6ab6e76732aff57353beed159efaae2030c42234ce32c55"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 745191,
+              "sha256": "b6a4817bf15254f79952f04f8476caa4417b5120ac7b440b21260400f776c1a9"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every piece is a job of its own, so each shows its own share"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.566Z",
+          "author": "claude",
+          "note": "Four sides at 30%",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 447428,
+              "sha256": "7f0bb1b737be3eca4eedc86c79a84df753489672f26dbfe4e1baf14361f13ee1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 523346,
+              "sha256": "5ee4e10c2e05249cf5693e12cc877e53f291ec746907930b44ee9bc055fcbc4a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 448653,
+              "sha256": "8f80e261e3ad5ff5f9ffc0038fc603e8780e5c66c6e4a372f55d7d9aa6d10033"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 531657,
+              "sha256": "912811f0117e32366dfec1e79c8fad661d3af41078ab251dafc9a758d6f59502"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same scale and ground line as the finished walls"
+          },
+          "sources": [
+            "concept/stage-1@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.745Z",
+          "author": "claude",
+          "note": "Four sides at 56%",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 695756,
+              "sha256": "7b117503d5078a77d67d3b1557da02cd78a729ca8dbc25fe01214dc24d4192b5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 776205,
+              "sha256": "be8899d179feaecd45ab0592270ca4b73a180ee34aaa6e69f6e23d34e10dbef6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 700766,
+              "sha256": "85af9322ccdcee765d4291705c41de13908aef94d3ce263359ba1322e4c0d6f1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 789384,
+              "sha256": "46f604b8e70fa10e52bbe30afb207bbc0df206053f080e9684cd3bd558191b40"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same scale and ground line as the finished walls"
+          },
+          "sources": [
+            "concept/stage-2@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:07.922Z",
+          "author": "claude",
+          "note": "The detailed pieces made in Blender from code, not in Tripo, because they have to lock to the centimetre: 114,014 triangles of stone, 374,156 of wood. The models are in plain colours; the picture has the real materials",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104582,
+              "sha256": "d4fd0129400e239662e2098175bca950aca030a87a19f7b8cfdc2784dff27397"
+            },
+            {
+              "name": "walls-stone-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1174780,
+              "sha256": "16d2c39cba8ca0f0d0c3b3724174967b34d6936db940da8b0e47055661efd34e"
+            },
+            {
+              "name": "walls-wood-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1138092,
+              "sha256": "25fa991339b1debdfb5265b018cc7e253740a15abbce855d0ec43c24af4b6071"
+            }
+          ],
+          "tool": {
+            "provider": "Blender Cycles",
+            "settings": "art/models/common/walls/look.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Source of the detail, not the game model"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:08.063Z",
+          "author": "claude",
+          "note": "Stone: block 234 triangles, section 158, gate 280. Wood: block 1,679, section 606, gate 148. One material and one 4096 px picture set for each wall. In the comparison: high detail above, this one below",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1019775,
+              "sha256": "c20a90314ce9b41bd3cbb5d276dbb0937b54f1cd20702f97272b12879574a140"
+            },
+            {
+              "name": "light-aslant.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1385796,
+              "sha256": "f1ae22d5cb78542904286e022b2211b1b9e24acf837cbd39950cb7c9299e357d"
+            },
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028263,
+              "sha256": "3b955b1a1bf9aa3b7ca696d3ffe5e4c56a4bae999bea6e4ed3e12a1247fa7869"
+            },
+            {
+              "name": "walls-stone-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6555780,
+              "sha256": "a82e8c673aca8364aedc2e49d1a431674a22f11ed169a7d389a603c47d11091b"
+            },
+            {
+              "name": "walls-wood-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4982284,
+              "sha256": "05624d319af10405eb4f66741904f45ea9274d810946bce1e56448b52b660aeb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Inside the limits; the aslant section locks into the block"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:08.312Z",
+          "author": "claude",
+          "note": "The light pieces at 30%",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 566604,
+              "sha256": "ecd92b218633d79acf582c191612fd4d9f65cab977e96107435457df02f31609"
+            },
+            {
+              "name": "walls-stone-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6654012,
+              "sha256": "1660825bbe3f1ec5f991d9f2aca54755d502382528fdf9289497dafd9baea799"
+            },
+            {
+              "name": "walls-wood-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4820228,
+              "sha256": "0f49005574c1b1db7157ecaa56600baa6529f93558120298cc7852a0ad2c96e1"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture set"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-1@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:08.465Z",
+          "author": "claude",
+          "note": "The light pieces at 56%",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 745191,
+              "sha256": "b6a4817bf15254f79952f04f8476caa4417b5120ac7b440b21260400f776c1a9"
+            },
+            {
+              "name": "walls-stone-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6796876,
+              "sha256": "f8133552cdda8f10d3aa83c8b25e033889ba22a912c7a537e8f66ac34e1dabef"
+            },
+            {
+              "name": "walls-wood-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4886520,
+              "sha256": "bc7d68917f5f3675b0d0a69d12b039588aa6478ed486f715867e592d11e90b97"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same picture set"
+          },
+          "sources": [
+            "model/light@v001",
+            "concept/stage-2@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:08.614Z",
+          "author": "claude",
+          "note": "The whole work in 3 s, stone above and wood below; parts come down from above. In the match a piece of stone takes 15 s",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 588669,
+              "sha256": "8bdc47f0961f2fbfeb92ccb38d68ef1547c2de1f1ce74f6e676d889ef9ea1baf"
+            },
+            {
+              "name": "moments.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10805974,
+              "sha256": "919943c71929a843597ef4864ed16ac8dfefdd65287970791a7b585c47f817f3"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_light.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One number drives it all, as in the game"
+          },
+          "sources": [
+            "model/light@v001",
+            "model/stage-1@v001",
+            "model/stage-2@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T02:40:08.712Z",
+          "author": "claude",
+          "note": "In the Unreal game: both walls, straight and aslant, gates with leaves that shut when locked, fire beside the stone gate, a crossbow on the wall, a site, and the pictures on the cards",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "both-walls.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4062078,
+              "sha256": "9af5b2ff420af0809954c4a9ea5fd5e71cac84c0d3629218480297b9e0effa5d"
+            },
+            {
+              "name": "stone-with-crossbow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4195249,
+              "sha256": "eff968d2c62a8beccc541517e02f662490c7672b8e3490346c55ed53b79a7aba"
+            },
+            {
+              "name": "wood-aslant.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4062371,
+              "sha256": "84e08a4794bba8876c4e31cb4481292f26633d0e7c0f25629bc437fff700013f"
+            },
+            {
+              "name": "drawing-a-line.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4069033,
+              "sha256": "9836d65b679fdcaaf0187468f1b8ca666c3430e7a39383a1633d7d46279bd26b"
+            },
+            {
+              "name": "building-site.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4158667,
+              "sha256": "ae2c5340180d00117d97a08b7443118b8c49f3253309cffa325bc40b55741df7"
+            },
+            {
+              "name": "cards.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3906341,
+              "sha256": "1fbd1f614c33997c77806799c42769c69bf89e5dc559269fc8749a0e019f76ec"
+            }
+          ],
+          "tool": {
+            "provider": "Unreal",
+            "prompt": "unreal/scripts/ue/import_walls.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Tests and pictures of a match"
+          },
+          "sources": [
+            "model/light@v001",
+            "animation/construction@v001"
+          ],
+          "code": "VB01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-28T01:00:59.917Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "concept": {
+      "done": "2026-12-28T01:00:59.917Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-28T02:40:15.563Z",
+      "by": "claude",
+      "concept": "v003"
+    },
+    "construction": {
+      "done": "2026-12-28T02:40:15.613Z",
+      "by": "claude",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-28T02:40:15.658Z",
+      "by": "claude",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-28T02:40:15.703Z",
+      "by": "claude",
+      "concept": "v003"
+    },
+    "animation": {
+      "done": "2026-12-28T02:40:15.750Z",
+      "by": "claude",
+      "concept": "v003"
     }
   }
 }
