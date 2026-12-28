@@ -193,6 +193,11 @@
           "dragon",
           1.3,
           2.4
+        ],
+        [
+          "titan-dwarf",
+          0.45,
+          2.1
         ]
       ]
     },
@@ -233,5 +238,5 @@
       ]
     }
   ],
-  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon where its mouth is (T515). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball."
+  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon where its mouth is (T515), the magic of the Titan at the hammer of the king (T571). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball."
 }

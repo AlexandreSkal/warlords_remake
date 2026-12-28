@@ -263,11 +263,14 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	}
 	College->GetOwner()->Destroy();
 	Test.Player->Select({Citadel});
+	Test.Match->Side(1)->Stock = {5000, 5000, 5000, 5000}; // a Titan costs 1200 of each
 	for (const bool bKeys : {true, false})
 	{
 		bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce"));
 		bKeys ? (void)Screen.PressKey(EKeys::L) : Screen.Pick(TEXT("dwarf-lord"));
 		TestTrue(TEXT("a Lord"), Test.Last(TEXT("train"), TEXT("dwarf-lord")) && Test.Asked.Last().Subject == Citadel);
+		bKeys ? (void)Screen.PressKey(EKeys::T) : Screen.Pick(TEXT("titan-dwarf"));
+		TestTrue(TEXT("the Titan"), Test.Last(TEXT("train"), TEXT("titan-dwarf")) && Test.Asked.Last().Subject == Citadel);
 		Test.Asked.Reset();
 		Screen.PressKey(EKeys::Escape);
 	}
