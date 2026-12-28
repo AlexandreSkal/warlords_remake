@@ -72,7 +72,7 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	TestTrue(TEXT("she strikes with her claws, no missile"), !Unit(TEXT("harpy")).Arms->Missile);
 	TestTrue(TEXT("the hammer of the Dwarf Hero lands on frame 24 of 43"), FMath::IsNearlyEqual(Unit(TEXT("dwarf-hero")).Arms->Contact, 23.f / 42.f, 0.001f));
 	TestTrue(TEXT("the magic of a Titan leaves on frame 13 of 26"), FMath::IsNearlyEqual(Unit(TEXT("titan-dwarf")).Arms->Contact, 12.f / 25.f, 0.001f));
-	TestTrue(TEXT("from the hammer of the king, over his bearers"), Unit(TEXT("titan-dwarf")).Arms->Leaves.Equals(FVector2f(45.f, 210.f)));
+	TestTrue(TEXT("from the hammer of the king, over his bearers"), Unit(TEXT("titan-dwarf")).Arms->Leaves.Equals(FVector2f(63.f, 294.f)));
 	TestTrue(TEXT("a missile of lightning"), Unit(TEXT("titan-dwarf")).Arms->Missile && Unit(TEXT("titan-dwarf")).Arms->Missile->Id == TEXT("lightning"));
 	TestTrue(TEXT("the whip of a Daemon lands on frame 28 of 56"), FMath::IsNearlyEqual(Unit(TEXT("daemon")).Arms->Contact, 27.f / 55.f, 0.001f));
 	TestTrue(TEXT("the ball of a Minotaur lands on frame 20 of 44"), FMath::IsNearlyEqual(Unit(TEXT("minotaur")).Arms->Contact, 19.f / 43.f, 0.001f));

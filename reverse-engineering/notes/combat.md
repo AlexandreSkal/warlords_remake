@@ -115,7 +115,9 @@ named by their code in `Army.cfg`.
 - **Lightning** (`0x535d70`, `0x533820`): flag 0x2000 (sprites EMM1, EMM2, EMM4) is no
   sprite in flight. The game draws 5 strands of 20 points straight from the shooter to
   the target, a few pixels of jitter, new every frame, white to blue.
-- **Ball of a dying Dwarf titan** (EMTF, `0x534ddc` to `0x534e47`): where it lands it plays
+- **Sizes on the screen** (pixels, without shadows): Dwarf titan (ATDX) 190 high, Dwarf Infantry (ADIX) 46, Citadel (BKD0) 218 wide
+  and 190 high, ball of a dying titan (EMF0) 14 to 17.
+- **Ball of a dying Dwarf titan** (EMTF, sprite EMF0, `0x534ddc` to `0x534e47`): where it lands it plays
   sprite EZ06 and sound STEZ06, the same EZ06 as the spell Ring of Fire (`0x570517`).
 - **Splash** (`0x535ff0`): 100%, 75% in 8 cells, 56% in 12 more. Dragon breath
   (`0x5362e0`): 100% and 75% in 8 cells, 8 victims.

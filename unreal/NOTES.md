@@ -1239,7 +1239,7 @@ timed by itself.
   sparks (Strength 2), and `M_FxShock` (`fx_shock.ush`), which shines on the ground as a stain darkens it: kind Ring opens, kind Creep crawls.
   Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). The attack is no ball: it flies so fast that it
   strikes at once, and `Beam` draws one straight puff of kind Beam from the hammer to the target for half a second (a card as long as the way,
-  four strands that tremble). Of `lightning-ball` one Orb puff flies the whole arc on the graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
+  four strands that tremble). Of `lightning-ball` one Orb puff flies the whole arc on the graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes, that of the flying balls (`ball`, radius in cm) and
   start, `bursts` in `content/mechanics/death-explosion.json` the second it bursts, which must be the burst frame of the clip.
 - Fog: an effect in the fog is not drawn (`Hidden`), but what began in the player's sight is shown to its end (`Witnessed`). His own Titan's
   sight ends as he dies, and that hid the whole burst from his player (T582).

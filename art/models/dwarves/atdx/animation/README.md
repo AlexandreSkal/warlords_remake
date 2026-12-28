@@ -31,7 +31,7 @@ blender -b <out dir>/titan-clips.blend -P render.py -- <renders> Attack -50,30 f
 
 ## For steps 9 and 10
 
-In Unreal since T571 (`unreal/units/titan-dwarf.json`), 4.3 m high (`size` 0.765, owner). At that size the magic leaves 0.45 m in front and
+In Unreal since T571 (`unreal/units/titan-dwarf.json`), 6.0 m high (`size` 1.07, T594; 4.3 m before). At that size the magic leaves 0.45 m in front and
 2.1 m up (`leaves` in `content/mechanics/missile-flight.json`).
 
 - `release` is frame 13 of 26 (`contact` of `content/mechanics/attack-rate.json`); the middle of the hammer is then 0.56 m in front and 2.72 m up. 1.04 s, the game's blow at Speed 11 is 1.0 s.

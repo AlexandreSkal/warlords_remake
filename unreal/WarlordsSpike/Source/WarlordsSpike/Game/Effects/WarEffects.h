@@ -165,6 +165,6 @@ private:
 	TSet<FName> DryTags, DryRaces, DryUnits;
 	int32 NextPuff = 0, NextStain = 0, NextLine = 0, NextShock = 0, MostStains = 0, MostFallen = 0;
 	float BreathSeconds = 0.f, BreathWidth = 0.f, JetWidth = 0.f, BreathLight = 0.f;
-	float OrbRadius = 0.f, OrbStarts = 0.f, OrbBursts = 0.f, BlueLight = 0.f;
+	float OrbRadius = 0.f, OrbStarts = 0.f, OrbBursts = 0.f, BallRadius = 0.f, BlueLight = 0.f;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;
 };
