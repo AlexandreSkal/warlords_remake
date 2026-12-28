@@ -8,6 +8,7 @@
 #include "Game/Buildings/WarRuins.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/FileHelper.h"
 #include "NavAreas/NavArea_Null.h"
 #include "RTSBuilding.h"
@@ -258,6 +259,78 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	});
 	return Made;
+}
+
+AActor* WarBuildingLook::InHand(UWorld& World, FName Type, const FLinearColor& Colour)
+{
+	UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Warlords/Buildings/M_Placing.M_Placing"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Look)
+	{
+		static bool bTold = false;
+		UE_CLOG(!bTold, LogWar, Warning, TEXT("no M_Placing: run scripts/ue/make_placing.py. A building in hand shows only its grid"));
+		bTold = true;
+		return nullptr;
+	}
+	FActorSpawnParameters Always;
+	Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	// Far below the land until nothing of it can touch the paths of the units.
+	AActor* Made = World.SpawnActor<AActor>(ClassOf(Type), FTransform(FVector(0.f, 0.f, -100000.f)), Always);
+	if (!Made)
+	{
+		return nullptr;
+	}
+	Made->SetReplicates(false);
+	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Made))
+	{
+		Model->SetActorScale3D(FVector(War::ModelScale()));
+		Model->SetBanners(Colour);
+		Model->SetFire(false);
+		Model->SetProgress(1.f);
+		Flags(*Made, FWarBuildingPlan::Of(Type), Colour);
+	}
+	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Made))
+	{
+		Plain->Show(Type, FWarBuildingPlan::Of(Type), Colour, 1.f);
+	}
+	Made->SetActorTickEnabled(false);
+	Made->ForEachComponent<UPrimitiveComponent>(false, [&](UPrimitiveComponent* Each)
+	{
+		Each->SetCanEverAffectNavigation(false);
+		Each->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Each->SetCastShadow(false);
+		for (int32 Slot = 0; Slot < Each->GetNumMaterials(); ++Slot)
+		{
+			const UMaterialInterface* Own = Each->GetMaterial(Slot);
+			UMaterialInstanceDynamic* Mine = UMaterialInstanceDynamic::Create(Look, Made);
+			UTexture* Paint = nullptr;
+			FLinearColor Flat;
+			if (Own && Own->GetTextureParameterValue(FName(TEXT("color")), Paint) && Paint)
+			{
+				Mine->SetTextureParameterValue(TEXT("color"), Paint);
+			}
+			else if (Own && Own->GetVectorParameterValue(FName(TEXT("Color")), Flat))
+			{
+				Mine->SetVectorParameterValue(TEXT("Flat"), Flat);
+			}
+			Each->SetMaterial(Slot, Mine);
+		}
+	});
+	return Made;
+}
+
+void WarBuildingLook::ShowFree(AActor& InHand, bool bFree)
+{
+	InHand.ForEachComponent<UPrimitiveComponent>(false, [&](UPrimitiveComponent* Each)
+	{
+		for (int32 Slot = 0; Slot < Each->GetNumMaterials(); ++Slot)
+		{
+			if (UMaterialInstanceDynamic* Mine = Cast<UMaterialInstanceDynamic>(Each->GetMaterial(Slot)))
+			{
+				Mine->SetVectorParameterValue(TEXT("Tint"), bFree ? FLinearColor(0.1f, 0.9f, 0.2f) : FLinearColor(1.f, 0.05f, 0.03f));
+				Mine->SetScalarParameterValue(TEXT("TintShare"), bFree ? 0.12f : 0.65f);
+			}
+		}
+	});
 }
 
 void WarBuildingLook::Fall(AActor& Actor, const FWarBuildingPlan& Plan)

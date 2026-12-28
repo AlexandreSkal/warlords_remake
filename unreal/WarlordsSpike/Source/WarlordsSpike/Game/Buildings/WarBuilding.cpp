@@ -58,7 +58,7 @@ const FWarBuildingPlan& UWarBuilding::Plan() const
 
 int32 UWarBuilding::Turns() const
 {
-	return FMath::RoundToInt32(FRotator::ClampAxis(GetOwner()->GetActorRotation().Yaw) / 90.0) % 4;
+	return FMath::RoundToInt32(FRotator::ClampAxis(GetOwner()->GetActorRotation().Yaw) / 45.0) % 8;
 }
 
 FVector UWarBuilding::EdgeFrom(const FVector& From) const

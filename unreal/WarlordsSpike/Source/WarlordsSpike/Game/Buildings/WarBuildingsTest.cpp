@@ -130,7 +130,7 @@ bool FWarPlaceTest::RunTest(const FString&)
 	const float Cell = War::BuildCell();
 	TestTrue(TEXT("an even side snaps to a corner of the cells"), Rules.Snap(TEXT("citadel"), FVector(0.45f, 5.65f, 0.f) * Cell, 0).Equals(FVector(0.f, 6.f, 0.f) * Cell, 1.f));
 	TestTrue(TEXT("an odd one to the middle of a cell; turning swaps them"), Rules.Snap(TEXT("foundry"), FVector(0.45f, 0.45f, 0.f) * Cell, 0).Equals(FVector(0.f, 0.5f, 0.f) * Cell, 1.f)
-		&& Rules.Snap(TEXT("foundry"), FVector(0.45f, 0.45f, 0.f) * Cell, 1).Equals(FVector(0.5f, 0.f, 0.f) * Cell, 1.f));
+		&& Rules.Snap(TEXT("foundry"), FVector(0.45f, 0.45f, 0.f) * Cell, 2).Equals(FVector(0.5f, 0.f, 0.f) * Cell, 1.f));
 
 	const auto Why = [&](FName Type, float X, float Y) { return Rules.WhyNotPlace(1, Type, FVector(X, Y, 0.f), 0); };
 	TestEqual(TEXT("a Citadel on open ground"), Why(TEXT("citadel"), 0.f, 0.f), FString());
@@ -155,6 +155,100 @@ bool FWarPlaceTest::RunTest(const FString&)
 	TestTrue(TEXT("not on a step in the ground"), Why(TEXT("armory"), -3000.f, 0.f).Contains(TEXT("level")));
 	TestTrue(TEXT("one cell from the edge of the map"), Why(TEXT("armory"), 20000.f - 3.f * Cell, 5000.f).Contains(TEXT("map")) && Why(TEXT("armory"), 20000.f - 4.f * Cell, 5000.f).IsEmpty());
 	TestFalse(TEXT("nobody knows it"), Why(TEXT("pyramid"), 5000.f, 5000.f).IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarRoomTest, "Buildings.Room")
+bool FWarRoomTest::RunTest(const FString&)
+{
+	// T569: the works for the next level of a Citadel stand beside it, 4 cells to each side.
+	FTown Town;
+	const float Cell = War::BuildCell();
+	const auto Why = [&](FName Type, float X, float Y) { return Town.Buildings->WhyNotPlace(1, Type, FVector(X, Y, 0.f) * Cell, 0); };
+	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	for (const float Side : {-1.f, 1.f})
+	{
+		TestTrue(TEXT("an Armory beside it would stand in its works"), Why(TEXT("armory"), 0.f, Side * 7.f).Contains(TEXT("Citadel needs room")));
+		TestTrue(TEXT("also with only a cell of it"), Why(TEXT("armory"), 0.f, Side * 10.f).Contains(TEXT("Citadel needs room")));
+		TestEqual(TEXT("past them it may"), Why(TEXT("armory"), 0.f, Side * 11.f), FString());
+	}
+	Citadel->Level = 5;
+	TestEqual(TEXT("no level is left: wall to wall"), Why(TEXT("armory"), 0.f, 7.f), FString());
+
+	Town.Building(TEXT("armory"), 0.f, 40.f * Cell);
+	TestTrue(TEXT("a new Citadel asks the same of what stands there"), Why(TEXT("citadel"), 0.f, 47.f).Contains(TEXT("Citadel needs room")));
+	TestEqual(TEXT("and gets it farther away"), Why(TEXT("citadel"), 0.f, 51.f), FString());
+	TestTrue(TEXT("a corner its shape leaves open is not for another building"), Why(TEXT("armory"), 5.f, 45.f).Contains(TEXT("way")));
+	TestEqual(TEXT("corner to corner is"), Why(TEXT("armory"), 6.f, 46.f), FString());
+
+	Town.Building(TEXT("brewery"), 40.f * Cell, 0.5f * Cell); // 5 deep, and its vats reach past the front
+	TestTrue(TEXT("not into a model that reaches past its cells"), Why(TEXT("armory"), 45.f, 0.f).Contains(TEXT("way")) && Why(TEXT("armory"), 46.f, 0.f).Contains(TEXT("way")));
+	TestEqual(TEXT("behind it they may touch"), Why(TEXT("armory"), 35.f, 0.f), FString());
+	return true;
+}
+
+WAR_TEST(FWarWorksTest, "Buildings.Works")
+bool FWarWorksTest::RunTest(const FString&)
+{
+	// T569: what is seen of a level, and of the work for it, stays on the ground that is kept free.
+	constexpr double Over = 25.0; // cm of cloth and clay past a cell
+	int32 Seen = 0;
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
+		for (int32 Level = 1; Level <= Plan.Levels.Num(); ++Level)
+		{
+			const ARTSBuilding* Look = Cast<ARTSBuilding>(WarBuildingLook::ClassOf(Each.Key, Level)->GetDefaultObject());
+			const auto Fits = [&](const TCHAR* What, const UStaticMesh* Mesh, bool bRoom)
+			{
+				if (Mesh)
+				{
+					FBox Box = Mesh->GetBoundingBox(); // without what is added for pieces that move
+					Box.Max -= Mesh->GetPositiveBoundsExtension();
+					Box.Min += Mesh->GetNegativeBoundsExtension();
+					const FWarPlot Plot = Plan.Plot(FVector::ZeroVector, 0, 1, bRoom);
+					const FBox2D Ground(Plot.Middle - Plot.Half - FVector2D(Over), Plot.Middle + Plot.Half + FVector2D(Over));
+					const FVector2D Low = FVector2D(Box.Min) * War::ModelScale(), High = FVector2D(Box.Max) * War::ModelScale();
+					TestTrue(FString::Printf(TEXT("%s %d, %s: %s to %s"), *Each.Key.ToString(), Level, What, *Low.ToString(), *High.ToString()), Ground.IsInside(FBox2D(Low, High)));
+					++Seen;
+				}
+			};
+			if (Look)
+			{
+				Fits(TEXT("finished"), Look->Finished, false);
+				Fits(TEXT("its work"), Level > 1 ? Look->FromBelow.Get() : nullptr, true);
+			}
+		}
+	}
+	if (!Seen)
+	{
+		AddWarning(TEXT("no models in Content: their size is not tested"));
+	}
+	return true;
+}
+
+WAR_TEST(FWarTurnTest, "Buildings.Turn")
+bool FWarTurnTest::RunTest(const FString&)
+{
+	// T569: by 45 degrees.
+	FTown Town;
+	const float Cell = War::BuildCell();
+	const UWarBuildings& Rules = *Town.Buildings;
+	Town.Building(TEXT("citadel"), 0.f, -60.f * Cell);
+	for (int32 Turns = 0; Turns < 8; ++Turns)
+	{
+		UWarBuilding* Made = Town.Buildings->SpawnBuilding(TEXT("foundry"), 1, FVector(-60.f + Turns * 15.f, 60.f, 0.f) * Cell, Turns, true);
+		TestTrue(FString::Printf(TEXT("%d turns are %d degrees"), Turns, Turns * 45), FMath::Abs(FMath::FindDeltaAngleDegrees(Made->GetOwner()->GetActorRotation().Yaw, Turns * 45.0)) < 0.01 && Made->Turns() == Turns);
+		const FVector Out = Rules.Exit(*Made, Made->Place() + FVector(10000.f, 0.f, 0.f));
+		TestTrue(TEXT("who comes out stands beside it"), Made->DistanceTo(Out) > 30.f && FVector::Dist2D(Out, Made->Place()) < 8.f * Cell);
+	}
+	const auto Why = [&](FName Type, float X, float Y, int32 Turns) { return Rules.WhyNotPlace(1, Type, FVector(X, Y, 0.f) * Cell, Turns); };
+	Town.Buildings->SpawnBuilding(TEXT("wall"), 1, FVector::ZeroVector, 1, true);
+	TestEqual(TEXT("a wall goes on aslant"), Why(TEXT("wall"), 1.5f, 1.5f, 1), FString());
+	TestTrue(TEXT("but not in itself"), Why(TEXT("wall"), 1.f, 1.f, 1).Contains(TEXT("way")));
+	TestTrue(TEXT("a straight one meets its corner"), Why(TEXT("wall"), 2.f, 0.f, 0).Contains(TEXT("way")));
+	TestEqual(TEXT("and stands beside it farther out"), Why(TEXT("wall"), 3.f, 0.f, 0), FString());
+	TestEqual(TEXT("eight turns are none"), Why(TEXT("wall"), 3.f, 0.f, 8), FString());
 	return true;
 }
 

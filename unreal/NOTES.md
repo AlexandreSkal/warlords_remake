@@ -633,6 +633,17 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
+### Placing a building (T569)
+
+- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, with two numbers in
+  `content/balance/buildings/`: `over`, cells the finished model reaches past its box, and `room`, cells where the works for
+  its next level stand (crane, stock). `room` is free again at the last level. `Buildings.Works` measures both on the meshes:
+  after importing a new building or level, correct the numbers until it passes.
+- `Turns` are of 45 degrees everywhere (`War::Turned`). Aslant a building snaps to half cells, so that walls can join.
+- The see-through model is `WarBuildingLook::InHand` with `M_Placing`. A checkout needs
+  `scripts/headless.sh scripts/ue/make_placing.py` once; without it only the grid is shown.
+- The site of a **new** building (crane, scaffolding) may still pass its box for as long as it is built; nothing reserves that.
+
 ### What is left of a destroyed building (T452)
 
 `AWarRuins` (`Game/Buildings/WarRuins.h`) takes the look of the building as it stood, breaks it down into the ground behind

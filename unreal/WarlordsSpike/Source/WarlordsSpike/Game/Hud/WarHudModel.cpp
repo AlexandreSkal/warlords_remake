@@ -1019,10 +1019,7 @@ TArray<FVector2D> WarHud::Cells(FName Type, int32 Turns)
 	TArray<FVector2D> Found = FWarBuildingPlan::Of(Type).Cells;
 	for (FVector2D& At : Found)
 	{
-		for (int32 Turn = 0; Turn < (Turns & 3); ++Turn)
-		{
-			At = FVector2D(-At.Y, At.X); // as a yaw of 90 degrees
-		}
+		At = War::Turned(At, Turns);
 	}
 	return Found;
 }

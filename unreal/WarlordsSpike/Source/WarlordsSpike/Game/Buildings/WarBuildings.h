@@ -31,8 +31,8 @@ public:
 	/** The building's own model, or a plain stand-in. A site stands empty until a builder comes. */
 	UWarBuilding* SpawnBuilding(FName Type, int32 Side, const FVector& At, int32 Turns, bool bFinished);
 
-	// Placing. Turns are quarter turns; at 0 the front looks to +X.
-	/** The nearest place on the grid, on the ground. */
+	// Placing. Turns are of 45 degrees; at 0 the front looks to +X.
+	/** The nearest place on the grid, on the ground. Aslant it goes by half cells, so that walls can join. */
 	FVector Snap(FName Type, const FVector& At, int32 Turns) const;
 	/** Whether the side may build it at all: for the menu of a builder. */
 	FString WhyNotBuild(int32 Side, FName Type) const;
