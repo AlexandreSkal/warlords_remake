@@ -6,6 +6,7 @@
 #include "Engine/Engine.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -17,7 +18,8 @@
 #include "GameFramework/Character.h"
 
 // What AWarScreen draws over the world: hits, the building in hand, the
-// rally point, how far the side converts, and where orders lead.
+// rally point, how far the side converts, what is being converted, how far
+// those on the map shoot, and where orders lead.
 
 namespace
 {
@@ -33,6 +35,11 @@ namespace
 	constexpr float TrailStep = 250.f;       // cm between two points on the ground
 	constexpr int32 MostTrails = 12;         // more would only cover the ground
 	constexpr float RingStep = 130.f;        // cm between two points of a ring
+	constexpr float RangeStep = 300.f;       // the same where there may be a ring for each of an army
+	constexpr float TakenWider = 1.3f;       // a ring around what is converted, by its radius
+
+	const FLinearColor OwnRange(0.25f, 0.85f, 1.f);
+	const FLinearColor EnemyRange(1.f, 0.35f, 0.1f);
 	constexpr float TrailShows = 0.5f;       // opacity: light
 
 	FLinearColor ColourOf(EWarOrder Kind)
@@ -97,7 +104,7 @@ void AWarScreen::DrawHUD()
 		return;
 	}
 	const float Scale = Canvas->SizeY / 1080.f;
-	PaintRadius(Scale);
+	PaintRings(Scale);
 	PaintRoutes(Scale);
 	PaintMarks(Scale);
 	PaintRally(Scale);
@@ -387,47 +394,40 @@ void AWarScreen::PaintRoutes(float Scale)
 	Shapes.Draw(*Canvas);
 }
 
-void AWarScreen::PaintRadius(float Scale)
+void AWarScreen::PaintRings(float Scale)
 {
-	if (!bRadius)
-	{
-		Rings.Reset();
-		return;
-	}
 	const double Now = GetWorld()->GetRealTimeSeconds();
-	// Dark under gold, to be seen on snow and on grass.
-	FShapes Dark, Gold;
-	for (const TWeakObjectPtr<UWarBody>& Each : Converters)
+	// Dark under the colour, to be seen on snow and on grass.
+	FShapes Dark, Bright;
+	enum EKind { Converts, Shoots, ShootsLeast, IsTaken };
+	// Full: which part of it, from the far side on, is strong; the rest is faint.
+	const auto Ring = [&](UWarBody& Body, EKind Kind, float Wide, float Step, float Thick, const FLinearColor& Colour, float Full)
 	{
-		const float Wide = Each.IsValid() ? ShownRadius(*Each) : 0.f;
-		if (Wide <= 0.f)
-		{
-			continue;
-		}
-		const int32 Sides = FMath::Clamp(FMath::CeilToInt32(2.f * UE_PI * Wide / RingStep), 32, 256);
-		const FVector Middle = Each->Place();
+		const int32 Sides = FMath::Clamp(FMath::CeilToInt32(2.f * UE_PI * Wide / Step), 32, 256);
+		const FVector Middle = Body.Place();
 		const auto At = [&](int32 Side)
 		{
 			const double Turn = 2.0 * UE_DOUBLE_PI * Side / Sides;
 			return FVector(Middle.X + Wide * FMath::Cos(Turn), Middle.Y + Wide * FMath::Sin(Turn), Middle.Z);
 		};
 		// The ring goes with its body every frame; the ground under it is looked at less often, for that is dear.
-		FRing& Ring = Rings.FindOrAdd(Each);
-		if (Ring.Heights.Num() != Sides || Wide != Ring.Wide || (Now >= Ring.Next && !Middle.Equals(Ring.At, 1.0)))
+		FRing& Under = Rings.FindOrAdd({&Body, Kind});
+		Under.Seen = GFrameCounter;
+		if (Under.Heights.Num() != Sides || Wide != Under.Wide || (Now >= Under.Next && !Middle.Equals(Under.At, 1.0)))
 		{
-			Ring.Next = Now + TrailEvery;
-			Ring.At = Middle;
-			Ring.Wide = Wide;
-			Ring.Heights.Reset();
+			Under.Next = Now + TrailEvery;
+			Under.At = Middle;
+			Under.Wide = Wide;
+			Under.Heights.Reset();
 			for (int32 Side = 0; Side < Sides; ++Side)
 			{
-				Ring.Heights.Add(Ground(At(Side)).Z + Lift);
+				Under.Heights.Add(Ground(At(Side)).Z + Lift);
 			}
 		}
 		const auto Seen = [&](int32 Side, FVector2D& Out)
 		{
 			const FVector Place = At(Side);
-			return OnCanvas(FVector(Place.X, Place.Y, Ring.Heights[Side % Sides]), Out);
+			return OnCanvas(FVector(Place.X, Place.Y, Under.Heights[Side % Sides]), Out);
 		};
 		FVector2D Last, Next;
 		bool bLast = Seen(0, Last);
@@ -436,15 +436,55 @@ void AWarScreen::PaintRadius(float Scale)
 			const bool bNext = Seen(Side, Next);
 			if (bLast && bNext)
 			{
-				Dark.Line(Last, Next, 5.0 * Scale, FLinearColor(0.f, 0.f, 0.f, 0.35f));
-				Gold.Line(Last, Next, 2.5 * Scale, ColourOf(EWarOrder::Convert).CopyWithNewOpacity(0.85f));
+				const bool bFull = Side <= Full * Sides;
+				Dark.Line(Last, Next, 2.0 * Thick * Scale, FLinearColor(0.f, 0.f, 0.f, 0.35f));
+				Bright.Line(Last, Next, Thick * Scale, Colour.CopyWithNewOpacity(bFull ? 0.9f : 0.5f));
 			}
 			Last = Next;
 			bLast = bNext;
 		}
+	};
+	for (const TWeakObjectPtr<UWarBody>& Each : Converters)
+	{
+		if (const float Wide = Each.IsValid() ? ShownRadius(*Each) : 0.f; Wide > 0.f)
+		{
+			Ring(*Each, Converts, Wide, RingStep, 2.5f, ColourOf(EWarOrder::Convert), 1.f);
+		}
+	}
+	for (const TPair<TWeakObjectPtr<UWarBody>, FVector2f>& Each : Shots)
+	{
+		UWarBody* Body = Each.Key.Get();
+		if (!Body || ShownRange(*Body) <= 0.f)
+		{
+			continue;
+		}
+		const FLinearColor Colour = Body->GetSide() == Side() ? OwnRange : EnemyRange;
+		Ring(*Body, Shoots, Each.Value.Y, RangeStep, 2.5f, Colour, 1.f);
+		if (Each.Value.X > 0.f)
+		{
+			Ring(*Body, ShootsLeast, Each.Value.X, RangeStep, 1.5f, Colour, 0.f);
+		}
+	}
+	for (const TPair<TWeakObjectPtr<UWarBody>, TArray<TWeakObjectPtr<UWarBody>>>& Each : Taken)
+	{
+		UWarBody* Body = Each.Key.Get();
+		const float Part = Body ? TakenPart(*Body) : -1.f;
+		if (Part >= 0.f)
+		{
+			// Mine is the work of this side, unless a rival is farther on.
+			const bool bMine = !Each.Value.ContainsByPredicate([&](const TWeakObjectPtr<UWarBody>& By) { return By.IsValid() && By->GetSide() != Side() && By->Converting >= Part; });
+			Ring(*Body, IsTaken, FMath::Max(UWarCombat::Reach(*Body), Body->Radius() * TakenWider), RingStep, 5.f, ColourOf(bMine ? EWarOrder::Convert : EWarOrder::Attack), Part);
+		}
+	}
+	for (auto Each = Rings.CreateIterator(); Each; ++Each)
+	{
+		if (Each.Value().Seen != GFrameCounter)
+		{
+			Each.RemoveCurrent();
+		}
 	}
 	Dark.Draw(*Canvas);
-	Gold.Draw(*Canvas);
+	Bright.Draw(*Canvas);
 }
 
 void AWarScreen::PaintMarks(float Scale)
