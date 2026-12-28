@@ -8,7 +8,8 @@ the turn of the wheel named by `wheel` in the unit's file (bone, radius in cm). 
 the wheels stand (cm to the front and to the side of the model, one of each pair): the machine leans with the ground there (T452). Run
 through headless.sh; safe to run again, also after a model was replaced.
 A flier has no foot on the ground: `fly_speeds` in its file names the clips.json
-of its clips, which says the `flySpeed` of each.
+of its clips, which says the `flySpeed` of each. `walk_speeds` does the same with `walkSpeed`, for feet
+without the bones ball_l and ball_r; it is made smaller or larger with `size` (T571).
 The units are those of unreal/units/*.json, made by import_light_unit.py."""
 import glob
 import json
@@ -23,11 +24,12 @@ eal = unreal.EditorAssetLibrary
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", ".."))
 
 
-def fly_speeds(u):
-    if "fly_speeds" not in u:
+def known_speeds(u):
+    file, key_of, size = (u["fly_speeds"], "flySpeed", 1) if "fly_speeds" in u else (u.get("walk_speeds"), "walkSpeed", u.get("size", 1))
+    if not file:
         return None
-    clips = json.load(open(os.path.join(REPO, u["fly_speeds"])))
-    return {slot: clips[u[key]]["flySpeed"] for slot, key in (("move", "move"), ("fast", "move_fast")) if key in u}
+    clips = json.load(open(os.path.join(REPO, file)))
+    return {slot: clips[u[key]][key_of] * size for slot, key in (("move", "move"), ("fast", "move_fast")) if key in u}
 
 
 for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", "units", "*.json"))):
@@ -38,7 +40,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
-            "speeds": fly_speeds(u),
+            "speeds": known_speeds(u),
             "wheel": u.get("wheel"),
             "forward": u.get("capsule", {}).get("forward", 0),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
