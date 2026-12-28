@@ -1,7 +1,7 @@
 ---
 id: T583
 title: Join and rig the Dwarf Hero
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T583-dwarf-hero-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body VA01 of the Dwarf Hero in the Hub and accept them or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ Owner request in the chat (2026-12-27): join the pieces of the light Dwarf Hero 
 - [x] Shared skeleton unchanged; hammer and standard on bones of their own.
 - [x] Four test poses: both hands reach, no piece goes through the trunk, the standard stands on the ground.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted it; `blender` marked.
+- [x] Owner accepted it (2026-12-27); `blender` marked. The banner shall wave: step 8.
 
 ## Implementer report
 

@@ -1094,8 +1094,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1143,8 +1143,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1248,6 +1248,11 @@
     },
     "light": {
       "done": "2026-12-28T00:49:10.757Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-28T01:00:26.197Z",
       "by": "owner",
       "concept": "v001"
     }
