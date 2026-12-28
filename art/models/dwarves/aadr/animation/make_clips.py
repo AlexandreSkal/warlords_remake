@@ -15,7 +15,7 @@ keys for each part on its own frames, with smooth curves that do not stop at a k
 import json, math, os, sys
 import bpy
 import numpy as np
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../pipeline/tools')]
 from captured import curve
 
@@ -63,11 +63,11 @@ LOOPS = {
 IDLE = LOOPS['Idle']['beat'](0)
 KEYS = {
     # Draws breath with the wings back and high, throws them forward, flat to the enemy, and the neck goes down with the fire.
-    'Attack': dict(last=44, events={'fire': 18, 'hit': 21, 'fireEnd': 32}, both={
-        'at': {7: (0, .10, 1.96), 13: (0, .26, 2.16), 19: (0, -.10, 2.08), 25: (0, .02, 2.02), 32: (0, .08, 2.05), 38: (0, .02, 1.98)},
+    'Attack': dict(last=44, events={'fire': 18, 'hit': 21, 'fireEnd': 37}, mouth=dict(at=(0, -1.05, 2.66), to=(0, -8, .35), up=23, full=(17, 37), fades=(7, 6)), both={
+        'at': {7: (0, .10, 1.96), 13: (0, .26, 2.16), 19: (0, 0, 2.08), 25: (0, .02, 2.02), 32: (0, .04, 2.05), 38: (0, .02, 1.98)},
         'body': {7: (-7, 0, 0), 13: (-15, 0, 0), 19: (-9, 0, 0), 26: (-13, 0, 0), 32: (-12, 0, 0), 39: (-6, 0, 0)}, 'chest': {7: (-3, 0, 0), 13: (-8, 0, 0), 19: (6, 0, 0), 26: (5, 0, 0), 32: (4, 0, 0), 39: (0, 0, 0)},
-        'neck': {7: (-14, 0, 0), 13: (-34, 0, 0), 18: (24, 0, 2), 22: (30, 0, 5), 27: (28, 0, -4), 32: (26, 0, 0), 38: (6, 0, 0)}, 'nape': {7: (4, 0, 0), 13: (16, 0, 0), 18: (14, 0, 1), 22: (16, 0, 4), 27: (16, 0, -4), 32: (14, 0, 0), 38: (4, 0, 0)},
-        'head': {7: (8, 0, 0), 13: (32, 0, 0), 18: (2, 0, 1), 22: (-2, 0, 5), 27: (0, 0, -6), 32: (0, 0, 0), 38: (4, 0, 0)}, 'jaw': {8: (0,), 13: (7,), 16: (20,), 18: (32,), 25: (30,), 31: (30,), 36: (6,), 40: (0,)},
+        'neck': {7: (-14, 0, 0), 13: (-29, 0, 0), 18: (24, 0, 2), 22: (30, 0, 5), 27: (28, 0, -4), 32: (26, 0, 0), 38: (6, 0, 0)}, 'nape': {7: (4, 0, 0), 13: (16, 0, 0), 18: (14, 0, 1), 22: (16, 0, 4), 27: (16, 0, -4), 32: (14, 0, 0), 38: (4, 0, 0)},
+        'head': {7: (8, 0, 0), 13: (32, 0, 0), 18: (2, 0, 1), 22: (-2, 0, 5), 27: (0, 0, -6), 32: (0, 0, 0), 38: (4, 0, 0)}, 'jaw': {8: (0,), 13: (7,), 16: (20,), 18: (32,), 25: (31,), 36: (31,), 40: (8,), 43: (0,)},
         'tail': {7: (-4, -5, -5, 2), 13: (-10, -14, -16, 0), 20: (-4, -14, -22, -2), 27: (-8, -12, -16, 2), 34: (-3, -5, -8, 0)},
         'fore': {7: (26, 38, 24), 13: (34, 44, 26), 19: (-8, 12, 10), 26: (-6, 12, 8), 32: (0, 16, 12), 39: (18, 32, 22)}, 'hind': {7: (30, 16, 30), 13: (36, 20, 32), 19: (6, 8, 16), 26: (8, 8, 18), 32: (12, 10, 22), 39: (26, 14, 30)},
         'wing': {6: wing((2, 0, 3), (-7, 0, 3), (-8, 0, 2)), 13: wing((40, 8, 18), (14, 0, 16), (-6, 0, 10)), 17: wing((30, -4, 2), (13, -3, -9), (3, 0, -4)), 21: wing((17, -20, -4), (8, -9, -17), (-6, 0, -6)),
@@ -109,6 +109,26 @@ def turns(k):
     return r
 
 
+def hold(rig, m, f):
+    """While the fire pours the corner of the mouth stays at one place and the head looks along the jet, whatever the body does, as
+    a bird holds its head (T586). `m`: that place, what the fire strikes, how far the skull
+    looks over it so that the jet runs midway between the jaws, the frames it holds, and how it comes and goes."""
+    (a, b), (early, late) = m['full'], m['fades']; part = min(max(min((f - a + early) / early, (b + late - f) / late), 0), 1); part = part * part * (3 - 2 * part)
+    if not part: return
+    bones = rig.pose.bones; at, to = Vector(m['at']), Vector(m['to']); names = ('neck_01', 'neck_02', 'head'); was = {n: bones[n].rotation_quaternion.copy() for n in names}
+    def turn(n, q):
+        o = bones[n]; p = o.matrix.translation.copy(); o.matrix = Matrix.Translation(p) @ q.to_matrix().to_4x4() @ Matrix.Translation(-p) @ o.matrix; bpy.context.view_layer.update()
+    bpy.context.view_layer.update()
+    for _ in range(30):                                                          # the joint before the head turns least at a time, so the neck bends as one
+        for n, share in (('neck_02', .5), ('neck_01', .8)):
+            o = bones[n].matrix.translation; turn(n, Quaternion().slerp((bones['jaw'].head - o).rotation_difference(at - o), share))
+        head = bones['head'].matrix.to_quaternion(); look = (to - bones['jaw'].head).normalized(); side = look.cross(Vector((0, 0, 1))).normalized(); look = Quaternion(side, math.radians(m['up'])) @ look
+        want = Matrix((-side, -look, -look.cross(side))).transposed().to_quaternion(); turn('head', want @ head.inverted())
+        if (bones['jaw'].head - at).length < .002: break
+    for n in names:
+        q = was[n].slerp(bones[n].rotation_quaternion if was[n].dot(bones[n].rotation_quaternion) > 0 else -bones[n].rotation_quaternion, part); o = bones[n]; o.rotation_quaternion = q; o.location = (0, 0, 0); o.scale = (1, 1, 1); o.keyframe_insert('rotation_quaternion', frame=f)
+
+
 def main():
     src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'aadr.blend'))
     rig, mesh, sc = bpy.data.objects['Armature'], bpy.data.objects['Dragon'], bpy.context.scene; sc.render.fps = FPS; rig.animation_data_create(); info = {}
@@ -126,6 +146,8 @@ def main():
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; loop = name in LOOPS; clip = LOOPS[name] if loop else KEYS[name]
         last = clip['frames'] + 1 if loop else clip['last']; states = {f: clip['beat']((f - 1) / (last - 1)) for f in range(1, last + 1)} if loop else table(clip); prev = {}
         for f, k in states.items(): key(f, k, prev)
+        if 'mouth' in clip:
+            for f in states: sc.frame_set(f); hold(rig, clip['mouth'], f)
         if 'land' in clip:                                                       # from the impact on it lies on the ground, after one small bounce; the frames before take a growing part of that
             land = clip['land']; off = {f: -.005 - lowest(f) + .06 * max(0, sin(math.pi * (f - land) / 7)) * (f < land + 7) for f in states if f >= land}
             off.update({f: max(off[land] * max(0, (f - land + 10) / 10) ** 2, -.005 - lowest(f)) for f in states if f < land}); print('MOVED', {f: round(float(u) * 100, 1) for f, u in off.items() if f > land - 10})

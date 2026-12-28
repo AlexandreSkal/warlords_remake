@@ -100,6 +100,7 @@ bool FWarEffectsBreathTest::RunTest(const FString&)
 	FWarShot Shot;
 	Shot.Kind = &Fire;
 	Shot.Shooter = Dragon;
+	Shot.By.Speed = Dragon->SpeedPoints();
 	Shot.From = FVector(130.f, 5000.f, 240.f);
 	Shot.To = FVector(910.f, 5000.f, 60.f);
 	Shot.bHarmless = true;
@@ -112,6 +113,9 @@ bool FWarEffectsBreathTest::RunTest(const FString&)
 	TestTrue(TEXT("where the ground is black"), Test.Scorched() > 0);
 	Test.Run(0.5f);
 	TestEqual(TEXT("then it takes breath"), Test.Effects.Jets(), 0);
+	// It may not go on when the mouth is shut (frames 18 to 37 of 44), nor look wider than what it burns.
+	TestTrue(TEXT("the jet stops before the mouth shuts"), Test.Effects.PourSeconds() <= WarRules::ClipSeconds(Dragon->SpeedPoints()) * 19.f / 43.f + 0.005f);
+	TestTrue(TEXT("the burst stays within what it burns"), Test.Effects.BurstWidth() <= 2.f * FWarCatalog::Get().Number(TEXT("splash-damage"), TEXT("radius")) * War::Cell);
 	Missiles.Launch(Shot);
 	Test.Run(0.1f);
 	Dragon->Hurt(100000.f, nullptr);
