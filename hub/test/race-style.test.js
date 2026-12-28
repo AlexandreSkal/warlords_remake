@@ -96,3 +96,23 @@ test('the panel backgrounds of a race are no unit to follow (T551)', async t => 
   await approveVersion(content, { ...panels, version: 'v001' });
   assert.deepEqual((await loadRaceStyle(content, 'dwarves')).references.map(entry => entry.unit), ['dwarf-infantry']);
 });
+
+test('the face guide and its sources are checked (T601)', () => {
+  assert.deepEqual(validateRaceStyle({ ...style, face: undefined, sources: undefined }, 'dwarves'), []);
+  assert.match(validateRaceStyle({ ...style, face: [{ name: 'Nose' }] }, 'dwarves').join(), /face/);
+  assert.match(validateRaceStyle({ ...style, sources: [{ name: 'A film', take: 'The nose' }] }, 'dwarves').join(), /sources/);
+  assert.match(validateRaceStyle({ ...style, sources: [{ name: 'A film', take: 'The nose', url: 'javascript:alert(1)' }] }, 'dwarves').join(), /sources/);
+});
+
+test('the CLI prints the face guide, or says that the race has none (T601)', async t => {
+  const cli = fileURLToPath(new URL('../server/art-cli.js', import.meta.url));
+  const print = async source => {
+    const { content } = await setup(t, JSON.stringify(source));
+    return (await promisify(execFile)(process.execPath, [cli, 'style', 'dwarves'], { env: { ...process.env, HUB_CONTENT_DIR: content } })).stdout;
+  };
+  const full = await print(style);
+  assert.match(full, /Face\n- Test: /);
+  assert.match(full, /HeroPic\{0,14/);
+  assert.doesNotMatch(full, /NO FACE GUIDE/);
+  assert.match(await print({ ...style, face: undefined }), /NO FACE GUIDE/);
+});

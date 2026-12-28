@@ -232,6 +232,37 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 
 ### From a WBC2 unit to our concept (T135)
 
+**Faces: every race looks like its own people** (owner, 2026-12-28, T601). The Dwarf heroes came out as short humans because the
+style of the race said nothing about the build of a face. Before the first concept or portrait of a race, `content/art/<race>/style.json` needs:
+
+- `face`: head, brow and eyes, nose, cheeks and jaw, ears, skin, hair, women, and a "Test" that tells the race from a human with clothes and
+  hair covered. Say what differs from a human, not the mood. For a race of humans: what tells it from the other human races.
+- `sources`: where it comes from. WBC2 is always the first, then films, animation, games and miniatures, read about and named with the page;
+  their pictures are looked at for the build of a face, never copied.
+
+`art-cli.js style <race>` prints both, and a warning when the face guide is missing. Then: attach a sheet of the WBC2 portraits of the race to
+every prompt with a face; count the heads (height divided by the head) in the T-pose and compare with `body`; look at the head large and alone,
+beside a human one. A body picture gives clothes and pose, but an image model pulls every face back to a human: say it in the prompt again.
+Example: `art/concepts/dwarves/hero-looks/dwarf-faces/`.
+
+The WBC2 portraits, `reverse-engineering/extracted/xcr/HeroFaces/`, sorted by eye (the game does not tie them to a race); there are more by race
+name (`Orc.bmp`) and by class:
+
+| Race | `HeroPic<n>.bmp` |
+|---|---|
+| Dwarves | 0, 14, 27, 30, 31, 32, 33 |
+| Dark Dwarves | `DarkDwarf.bmp`, 31 |
+| Humans | 8, 15, 21, 22, 24 |
+| Barbarians | 2, 3, 25, 29 |
+| High Elves | 5, 12, 20 |
+| Wood Elves | 9, 13, 38 |
+| Dark Elves | 6, 11, 16, 19 |
+| Fey | 26, 36 |
+| Orcs | 7, 17, 42 |
+| Minotaurs | 10, 41 |
+| Undead | 4, 18, 37, 39, 40 |
+| Daemons | 28, 34, 35 |
+
 Order: race style guide → `character` → owner approval → body, gear, views.
 Generate nothing below `character` before the owner approves it.
 

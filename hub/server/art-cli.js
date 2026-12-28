@@ -105,6 +105,9 @@ try {
     if (!result) throw new Error('No art style for ' + race + ': write content/art/' + race + '/style.json first.');
     const { style, references } = result;
     console.log([style.name + ': ' + style.summary, style.basis, '', 'Body', ...style.body.map(entry => '- ' + entry.name + ': ' + entry.value),
+      '', 'Face', ...(style.face?.map(entry => '- ' + entry.name + ': ' + entry.value) ??
+        ['NO FACE GUIDE: write "face" and "sources" in content/art/' + race + '/style.json before the next concept or portrait ("Faces" in art/pipeline/README.md)']),
+      ...(style.sources ? ['', 'Sources, look at them before a prompt', ...style.sources.map(entry => '- ' + entry.name + ' (' + (entry.file ?? entry.url) + '): ' + entry.take)] : []),
       '', 'Colours', ...style.palette.map(entry => '- ' + entry.name + ' ' + entry.hex + ': ' + entry.use),
       '', 'Rules', ...style.rules.map(entry => '- ' + entry.name + ': ' + entry.text),
       ...(style.buildingStyles ? ['', 'Building styles, attach only buildings of the one you work in', ...style.buildingStyles.map(entry => '- ' + entry.id + ', ' + entry.name + ': ' + entry.summary)] : []),

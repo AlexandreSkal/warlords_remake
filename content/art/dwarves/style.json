@@ -7,13 +7,29 @@
   "basis": "Taken from the approved Dwarf Infantry (concept/character v005). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
   "body": [
     { "name": "Height", "value": "1.40 m, a little shorter than a human (1.70 m)" },
-    { "name": "Proportions", "value": "About 5.2 heads tall, natural and not squat" },
+    { "name": "Proportions", "value": "About 5.2 heads tall, never more: more reads as a short human. Heavy and compact, belt low, short thick legs" },
     { "name": "Shoulders", "value": "Wide: with clothes, about half of the height" },
     { "name": "Belt", "value": "A little above the middle of the body" },
-    { "name": "Arms", "value": "Fingertips reach the upper thigh; hands of natural size" },
-    { "name": "Build", "value": "Broad, heavy and strong like a real man made shorter; not a bodybuilder" },
-    { "name": "Face", "value": "Hard, tired and weathered; broken nose, scars, dirt" },
-    { "name": "Beard", "value": "Always full and natural, no wider than the neck; braids and iron rings are allowed and show rank" }
+    { "name": "Arms", "value": "Fingertips reach the upper thigh; broad, strong hands" },
+    { "name": "Build", "value": "Broad, heavy and strong like a real man made shorter; not a bodybuilder" }
+  ],
+  "face": [
+    { "name": "Test", "value": "Cover the clothes and the beard: brow, eyes, nose and ears alone must still say dwarf. If it could be a man from the street, draw it again; if it could be an ogre, an ape or a gnome, too" },
+    { "name": "Head", "value": "Broad and heavy, set low between the shoulders with hardly any neck. The skull keeps its natural height and forehead: a pressed, flat head is an ogre, not a dwarf" },
+    { "name": "Brow and eyes", "value": "Strong brow ridge, thick eyebrows; deep-set, clever, living eyes that can be seen well" },
+    { "name": "Nose", "value": "Broad, fleshy, with a wide bridge, often broken; big, but a real nose and never a clown's" },
+    { "name": "Cheeks and jaw", "value": "Very broad cheekbones, full ruddy cheeks, massive square jaw" },
+    { "name": "Ears", "value": "A little large and thick, longer with age; close to the head, round, never pointed" },
+    { "name": "Skin", "value": "Weathered and worn: soot, burst veins, scars, small burns. Every skin colour" },
+    { "name": "Beard", "value": "A dense mass, wider than the face, with a heavy moustache; it hides the neck. Never trimmed. Braids and iron rings show rank" },
+    { "name": "Women", "value": "The same heavy bones, brow, nose and jaw, but still a woman; short fine hair in front of the ears, no full beard" }
+  ],
+  "sources": [
+    { "name": "WBC2, dwarf portraits", "file": "reverse-engineering/extracted/xcr/HeroFaces/HeroPic{0,14,27,30,31,32,33}.bmp", "take": "The first source: build of the head, brow, nose and mass of beard. Attach them to every prompt with a face" },
+    { "name": "WBC2, dwarf units", "file": "reverse-engineering/extracted/reference-sheets/dwarves/", "take": "Design of each unit, wide low body, big boots" },
+    { "name": "The Hobbit films (Weta)", "url": "https://collider.com/richard-taylor-the-hobbit-interview", "take": "Five heads tall instead of eight, wide head with ears that stand out, low belt, larger hands and feet; a silhouette of his own for each dwarf" },
+    { "name": "The Rings of Power", "url": "https://www.syfy.com/syfy-wire/lotr-rings-of-power-prosthetics-orcs-adar-dwarf-women-beards", "take": "A sizeable nose that stays a real one, long ears for the old, women with a little fine facial hair" },
+    { "name": "Trudvang miniature", "url": "https://80.lv/articles/sculpting-trudvang-dwarf-miniature-in-zbrush", "take": "Large round nose and small eyes; legs set apart at the hips so that a short body can move" }
   ],
   "palette": [
     { "name": "Team colour", "hex": "#2F5FA8", "use": "One large worn cloth, easy to spot from above and behind; nothing else is blue" },
@@ -31,7 +47,7 @@
     { "name": "Shapes", "text": "Few big clear shapes that read from the game camera (38 degrees). Chamfered plates and large rivets." },
     { "name": "Emblem", "text": "A flat black anvil. Only our own runes (art/pipeline/styles/dwarves-runes.svg)." },
     { "name": "Told apart", "text": "Same body and materials in every unit; the outline and the place of the blue cloth say which unit it is." },
-    { "name": "Avoid", "text": "Cartoon looks, big heads or hands, inflated muscles, shiny metal, bright clean cloth, filigree, Celtic knots, skulls." }
+    { "name": "Avoid", "text": "Faces and proportions of a human, cartoon looks, clown noses, inflated muscles, shiny metal, bright clean cloth, filigree, Celtic knots, skulls." }
   ],
   "gameStyle": "wbc2",
   "buildingStyles": [

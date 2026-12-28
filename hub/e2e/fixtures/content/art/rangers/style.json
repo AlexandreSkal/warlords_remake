@@ -6,6 +6,8 @@
   "summary": "Quiet forest people in worn green cloth.",
   "basis": "Taken from the approved Scout.",
   "body": [{ "name": "Height", "value": "1.75 m" }],
+  "face": [{ "name": "Nose", "value": "Long and thin." }],
+  "sources": [{ "name": "An old film", "url": "https://example.com/film", "take": "The hoods." }],
   "palette": [{ "name": "Moss", "hex": "#4A6B3A", "use": "Cloaks" }],
   "rules": [{ "name": "Avoid", "text": "Bright metal." }]
 }

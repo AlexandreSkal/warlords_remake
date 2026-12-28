@@ -8,6 +8,8 @@ test('the race page shows the art style and the approved units as references', a
   await expect(panel).toContainText('1.75 m');
   await expect(panel).toContainText('#4A6B3A');
   await expect(panel).toContainText('Bright metal.');
+  await expect(panel).toContainText('Long and thin.');
+  await expect(panel.getByRole('link', { name: 'An old film' })).toHaveAttribute('href', 'https://example.com/film');
   await expect(panel).toContainText('No approved unit yet');
 
   await newArt(page, 'style-a', 'Style A');

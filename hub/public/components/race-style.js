@@ -23,6 +23,9 @@ export async function raceStylePanel(race) {
         el('img', { src: image.url, ...lightPicture(image.url, image.hash, '16rem'), alt: unit.name + ' ' + image.name.replace(/\.\w+$/, '').replaceAll('-', ' '), loading: 'lazy' })))))))
       : el('p', { class: 'empty' }, 'No approved unit yet.'),
     el('h3', {}, 'Body and proportions'), facts(style.body, 'value'),
+    ...(style.face ? [el('h3', {}, 'Face'), facts(style.face, 'value')] : []),
+    ...(style.sources ? [el('h3', {}, 'Where it comes from'), el('dl', {}, style.sources.map(source => el('div', {},
+      el('dt', {}, source.url ? el('a', { href: source.url, rel: 'noreferrer' }, source.name) : source.name), el('dd', {}, source.take))))] : []),
     el('h3', {}, 'Colours'),
     el('ul', { class: 'race-style-palette' }, style.palette.map(colour => el('li', {},
       el('span', { class: 'race-style-swatch', style: 'background:' + colour.hex, 'aria-hidden': 'true' }),
