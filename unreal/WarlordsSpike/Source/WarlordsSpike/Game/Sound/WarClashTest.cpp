@@ -59,11 +59,13 @@ bool FWarClashWhoseTest::RunTest(const FString&)
 	const UWarUnit* Armoured = Test.Unit(TEXT("dwarf-infantry"), 2, 3000.f, 0.f);
 	const UWarUnit* Bare = Test.Unit(TEXT("dwarven-smith"), 2, 3000.f, 500.f);
 	const UWarBuilding* House = Test.Building(TEXT("armory"), 2, -3000.f, 0.f);
-	const UWarBuilding* Fence = Test.Building(TEXT("wall"), 2, -3000.f, 2000.f);
+	const UWarBuilding* Stones = Test.Building(TEXT("wall"), 2, -3000.f, 2000.f);
+	const UWarBuilding* Logs = Test.Building(TEXT("rampart"), 2, -3000.f, 3000.f);
 	Is(TEXT("dwarf-infantry"), Armoured, TEXT("Attack01"));
 	Is(TEXT("dwarf-infantry"), Bare, TEXT("Attack00"));
 	Is(TEXT("dwarf-infantry"), House, TEXT("Attack03"));
-	Is(TEXT("dwarf-infantry"), Fence, TEXT("Attack05"));
+	Is(TEXT("dwarf-infantry"), Stones, TEXT("Attack03"));
+	Is(TEXT("dwarf-infantry"), Logs, TEXT("Attack05"));
 	Is(TEXT("battering-ram"), House, TEXT("Attack23"));
 	Is(TEXT("dwarf-crossbow"), Armoured, TEXT("Attack70"));
 	Is(TEXT("dragon"), nullptr, TEXT("Attack30"));

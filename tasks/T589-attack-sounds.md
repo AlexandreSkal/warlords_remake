@@ -36,7 +36,7 @@ The owner (2026-12-27): make the sounds of attacks, starting with those of Warlo
   0.07 s, each a little higher or lower, softer when many sound and when far from the view, from its side of the screen.
 - The 35 recordings are brought to one loudness, measured without deep bass, as a television gives them.
 - Attacks stand at 50, so they can be made louder.
-- Ours, not of WBC2: towers sound as a bow, the mortar as fire, and only walls and gates of wood count as wood;
+- Ours, not of WBC2: towers sound as a bow, the mortar as fire, and only the rampart and its gate (T578) count as wood;
   how WBC2 marks a wooden building was not found.
 - Not made: sounds of deaths and of buildings.
 

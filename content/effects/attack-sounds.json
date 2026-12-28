@@ -30,7 +30,7 @@
     "rock": {"unit": "Missile4", "building": "Missile22"},
     "stone": {"unit": "Missile4", "building": "Missile22"}
   },
-  "buildings": { "made": "stone", "wood": ["wall", "wall-gate"], "weapons": { "tower": "bow", "mortar": "fire" } },
+  "buildings": { "made": "stone", "weapons": { "tower": "bow", "mortar": "fire" } },
   "units": {
     "air-elemental": ["blunt", "spirit"],
     "ancient-wisp": ["great-spell", "spirit"],

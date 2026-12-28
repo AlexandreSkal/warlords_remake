@@ -63,7 +63,6 @@ private:
 	TMap<FName, TPair<FName, FName>> Missiles; // on a unit, on a building
 	TMap<FName, FKit> Units;
 	TMap<FName, FName> Towers;                 // the weapon of a building that shoots
-	TSet<FName> Wooden;
 	FName Walls;
 	float Strike = 0.f, Shot = 0.f, Impact = 0.f, Gap = 0.f, Pitch = 0.f, Near = 0.f, Far = 0.f;
 	int32 Most = 0;

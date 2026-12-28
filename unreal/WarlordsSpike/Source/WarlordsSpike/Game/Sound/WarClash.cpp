@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Sound/WarVolume.h"
@@ -113,7 +114,6 @@ bool UWarClash::Read()
 	}
 	const FJsonObject& Houses = *Json->GetObjectField(TEXT("buildings"));
 	Walls = FName(Houses.GetStringField(TEXT("made")));
-	for (const TSharedPtr<FJsonValue>& Each : Houses.GetArrayField(TEXT("wood"))) { Wooden.Add(FName(Each->AsString())); }
 	for (const auto& Each : Houses.GetObjectField(TEXT("weapons"))->Values) { Towers.Add(FName(FString(Each.Key)), FName(Each.Value->AsString())); }
 	return true;
 }
@@ -156,8 +156,8 @@ FName UWarClash::MadeOf(const UWarBody* Body) const
 	}
 	if (!Body->IsA<UWarUnit>())
 	{
-		static const FName Wood(TEXT("wood"));
-		return Wooden.Contains(Body->Type) ? Wood : Walls;
+		const UWarBuilding* House = Cast<UWarBuilding>(Body);
+		return House && !House->Plan().Wall.IsNone() ? House->Plan().Wall : Walls;
 	}
 	const FKit* Kit = Units.Find(Body->Type);
 	return Kit ? Kit->Made : Flesh;
