@@ -18,7 +18,7 @@ namespace
 {
 	constexpr double OffGrid = 1.0; // cm
 	constexpr int32 MostSteps = 60; // of a line along each axis: 120 m
-	const FIntPoint Around[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+	const FIntPoint Around[] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, 1}, {-1, 1}, {1, -1}}; // each beside its opposite
 
 	FIntPoint PlaceOf(const FVector& At)
 	{
@@ -134,8 +134,35 @@ const TMap<FIntPoint, TWeakObjectPtr<UWarBuilding>>& UWarWalls::Pieces() const
 
 UWarBuilding* UWarWalls::Beside(const UWarBuilding& Piece, const FIntPoint& Place, const FIntPoint& Way) const
 {
-	UWarBuilding* Other = Pieces().FindRef(Place + Way).Get();
-	return Other && Other != &Piece && Other->IsAlive() && Other->GetSide() == Piece.GetSide() && Other->Plan().Wall == Piece.Plan().Wall ? Other : nullptr;
+	const auto Own = [&](const FIntPoint& By)
+	{
+		UWarBuilding* Other = Pieces().FindRef(Place + By).Get();
+		return Other && Other != &Piece && Other->IsAlive() && Other->GetSide() == Piece.GetSide() && Other->Plan().Wall == Piece.Plan().Wall ? Other : nullptr;
+	};
+	UWarBuilding* Other = Own(Way);
+	const bool bAslant = Way.X && Way.Y;
+	return Other && bAslant && (Piece.Plan().bGate || Other->Plan().bGate || Own(FIntPoint(Way.X, 0)) || Own(FIntPoint(0, Way.Y))) ? nullptr : Other;
+}
+
+EWarWallShape UWarWalls::Between(const FVector& One, const FVector& Other)
+{
+	const FIntPoint Way = PlaceOf(Other) - PlaceOf(One);
+	return !Way.Y ? EWarWallShape::AlongX : !Way.X ? EWarWallShape::AlongY : (Way.X > 0) == (Way.Y > 0) ? EWarWallShape::Up : EWarWallShape::Down;
+}
+
+float UWarWalls::YawOf(EWarWallShape Shape)
+{
+	return Shape == EWarWallShape::AlongX ? 90.f : Shape == EWarWallShape::Up ? -45.f : Shape == EWarWallShape::Down ? 45.f : 0.f;
+}
+
+float UWarWalls::LengthOf(EWarWallShape Shape)
+{
+	return IsAslant(Shape) ? Step() * UE_SQRT_2 : Step();
+}
+
+FVector2D UWarWalls::AslantHalf()
+{
+	return FVector2D(0.8, UE_SQRT_2) * Step() * 0.5;
 }
 
 EWarWallShape UWarWalls::ShapeOf(const UWarBuilding& Piece) const
@@ -145,14 +172,17 @@ EWarWallShape UWarWalls::ShapeOf(const UWarBuilding& Piece) const
 	{
 		return EWarWallShape::Post;
 	}
-	const auto Look = [&](int32 X, int32 Y) { return Beside(Piece, Places[0], FIntPoint(X, Y)); };
-	const UWarBuilding *Behind = Look(-1, 0), *Ahead = Look(1, 0), *Left = Look(0, -1), *Right = Look(0, 1);
-	const auto Between = [](const UWarBuilding* One, const UWarBuilding* Other) { return One && Other && !One->Plan().bGate && !Other->Plan().bGate; };
-	if (Between(Behind, Ahead) && !Left && !Right)
+	TArray<int32, TInlineAllocator<8>> Found; // where it has a neighbour
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(Around); ++Index)
 	{
-		return EWarWallShape::AlongX;
+		if (const UWarBuilding* Other = Beside(Piece, Places[0], Around[Index]))
+		{
+			if (Other->Plan().bGate) { return EWarWallShape::Post; }
+			Found.Add(Index);
+		}
 	}
-	return Between(Left, Right) && !Behind && !Ahead ? EWarWallShape::AlongY : EWarWallShape::Post;
+	const bool bStraight = Found.Num() == 2 && Found[0] / 2 == Found[1] / 2;
+	return bStraight ? Between(FVector::ZeroVector, FVector(Around[Found[1]].X, Around[Found[1]].Y, 0.0) * Step()) : EWarWallShape::Post;
 }
 
 bool UWarWalls::IsOpen(const UWarBuilding& Gate)
@@ -187,7 +217,9 @@ TArray<UWarBuilding*> UWarWalls::Replaced(int32 Side, FName Type, const FVector&
 	for (const FVector& Each : {Middle - Half, Middle + Half})
 	{
 		UWarBuilding* Piece = Stands(Side, Type, Each) ? Pieces().FindRef(PlaceOf(Each)).Get() : nullptr;
-		if (Piece && !Piece->Plan().bGate && Piece->IsFinished() && !Beside(*Piece, PlaceOf(Each), Across) && !Beside(*Piece, PlaceOf(Each), FIntPoint(-Across.X, -Across.Y)))
+		const auto Free = [&](const FIntPoint& Way) { return !Beside(*Piece, PlaceOf(Each), Way); };
+		if (Piece && !Piece->Plan().bGate && Piece->IsFinished() && Free(Across) && Free(FIntPoint(-Across.X, -Across.Y))
+			&& Free(FIntPoint(1, 1)) && Free(FIntPoint(-1, -1)) && Free(FIntPoint(1, -1)) && Free(FIntPoint(-1, 1)))
 		{
 			Made.Add(Piece);
 		}
@@ -252,7 +284,7 @@ TArray<UWarBuilding*> UWarWalls::Joined(const UWarBuilding& Piece) const
 
 TArray<TArray<UWarBuilding*>> UWarWalls::Runs(TConstArrayView<UWarBuilding*> Among) const
 {
-	struct FSection { UWarBuilding* Piece; bool bAlongX; int32 Row, At; };
+	struct FSection { UWarBuilding* Piece; EWarWallShape Shape; int32 Row, At; };
 	TArray<FSection> Sections;
 	for (UWarBuilding* Each : Among)
 	{
@@ -260,16 +292,16 @@ TArray<TArray<UWarBuilding*>> UWarWalls::Runs(TConstArrayView<UWarBuilding*> Amo
 		if (Shape != EWarWallShape::Post)
 		{
 			const FIntPoint Place = PlaceOf(Each->Place());
-			const bool bAlongX = Shape == EWarWallShape::AlongX;
-			Sections.Add({Each, bAlongX, bAlongX ? Place.Y : Place.X, bAlongX ? Place.X : Place.Y});
+			const int32 Row = Shape == EWarWallShape::AlongX ? Place.Y : Shape == EWarWallShape::AlongY ? Place.X : Shape == EWarWallShape::Up ? Place.X - Place.Y : Place.X + Place.Y;
+			Sections.Add({Each, Shape, Row, Shape == EWarWallShape::AlongY ? Place.Y : Place.X});
 		}
 	}
-	Sections.Sort([](const FSection& A, const FSection& B) { return MakeTuple(A.bAlongX, A.Row, A.At) < MakeTuple(B.bAlongX, B.Row, B.At); });
+	Sections.Sort([](const FSection& A, const FSection& B) { return MakeTuple(A.Shape, A.Row, A.At) < MakeTuple(B.Shape, B.Row, B.At); });
 	TArray<TArray<UWarBuilding*>> Made;
 	for (int32 Index = 0; Index < Sections.Num(); ++Index)
 	{
 		const FSection& Now = Sections[Index];
-		if (Index == 0 || Sections[Index - 1].bAlongX != Now.bAlongX || Sections[Index - 1].Row != Now.Row || Sections[Index - 1].At != Now.At - 1)
+		if (Index == 0 || Sections[Index - 1].Shape != Now.Shape || Sections[Index - 1].Row != Now.Row || Sections[Index - 1].At != Now.At - 1)
 		{
 			Made.AddDefaulted();
 		}
@@ -312,23 +344,27 @@ void UWarWalls::Refresh(const UWarBuilding& Changed) const
 	}
 }
 
-TArray<FVector> UWarWalls::Line(const FVector& From, const FVector& To, bool bOther)
+TArray<FVector> UWarWalls::Line(const FVector& From, const FVector& To, int32 Bend)
 {
 	const FIntPoint First = PlaceOf(From);
 	FIntPoint Way = PlaceOf(To) - First;
 	Way = FIntPoint(FMath::Clamp(Way.X, -MostSteps, MostSteps), FMath::Clamp(Way.Y, -MostSteps, MostSteps));
 	TArray<FVector> Made;
 	const auto Add = [&](const FIntPoint& Place) { Made.Add(FVector(Place.X * Step(), Place.Y * Step(), From.Z)); };
-	const int32 Long = (FMath::Abs(Way.X) >= FMath::Abs(Way.Y)) == bOther ? 1 : 0;
+	const int32 Long = FMath::Abs(Way.X) >= FMath::Abs(Way.Y) ? 0 : 1;
+	const int32 Most = FMath::Abs(Way[Long]), Least = FMath::Abs(Way[1 - Long]);
+	FIntPoint Go[2] = {FIntPoint::ZeroValue, FIntPoint::ZeroValue}; // a step along each axis
+	Go[0].X = FMath::Sign(Way.X);
+	Go[1].Y = FMath::Sign(Way.Y);
 	FIntPoint Now = First;
 	Add(Now);
-	for (const int32 Axis : {Long, 1 - Long})
+	const auto Walk = [&](const FIntPoint& Step, int32 Count) { for (; Count > 0; --Count) { Add(Now += Step); } };
+	switch (Bend)
 	{
-		for (int32 Left = FMath::Abs(Way[Axis]); Left > 0; --Left)
-		{
-			Now[Axis] += FMath::Sign(Way[Axis]);
-			Add(Now);
-		}
+	case 1: Walk(Go[1 - Long], Least); Walk(Go[Long], Most); break;
+	case 2: Walk(Go[0] + Go[1], Least); Walk(Go[Long], Most - Least); break;
+	case 3: Walk(Go[Long], Most - Least); Walk(Go[0] + Go[1], Least); break;
+	default: Walk(Go[Long], Most); Walk(Go[1 - Long], Least); break;
 	}
 	return Made;
 }
@@ -371,7 +407,7 @@ FString UWarWalls::Build(AWarSide& Side, const FWarCommand& Command) const
 	}
 	FString Last = TEXT("The wall stands there already");
 	TArray<FVector> Places;
-	for (const FVector& Each : Line(Command.Place, Command.To, Command.Number != 0))
+	for (const FVector& Each : Line(Command.Place, Command.To, Command.Number))
 	{
 		if (Stands(Side.Number, Command.What, Each))
 		{

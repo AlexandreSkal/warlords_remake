@@ -93,7 +93,7 @@ TArray<FWarWallPlace> UWarWallShooters::Places(const UWarBuilding& Piece) const
 			if (Each.IsValid()) { Place.Pieces.Add(Each.Get()); Taken.Add(Each.Get()); }
 		}
 		Place.At = Post.At;
-		Place.bAlongX = Place.Pieces.Num() < 2 || FMath::Abs(Place.Pieces[0]->Place().X - Place.Pieces[1]->Place().X) > 1.0;
+		Place.Shape = Place.Pieces.Num() < 2 ? EWarWallShape::AlongX : UWarWalls::Between(Place.Pieces[0]->Place(), Place.Pieces[1]->Place());
 		Place.Unit = Post.Unit.Get();
 	}
 	// Those who stand keep their sections; the rest of each run is shared out from its beginning.
@@ -111,7 +111,7 @@ TArray<FWarWallPlace> UWarWallShooters::Places(const UWarBuilding& Piece) const
 			Free.Add(Section);
 			if (Free.Num() == Each)
 			{
-				Made.Add({Free, Top(Free), Walls.ShapeOf(*Section) == EWarWallShape::AlongX, nullptr});
+				Made.Add({Free, Top(Free), Walls.ShapeOf(*Section), nullptr});
 				Free.Reset();
 			}
 		}

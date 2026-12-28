@@ -24,6 +24,7 @@ Sources:
 | 0x36 | missile range (0 = melee) | 96% |
 | 0x5e / 0x60 / 0x62 / 0x64 | cost gold / metal / crystal / stone | 95–100% |
 | 0xca | setup points | 100% |
+| 0xd0, 0x108, 0x10a | weapon, material and death sound: see "Sounds of a fight" in `sounds.md` | from the code |
 | 0x05 (byte) | movement kind: land, air, naval, amphibious (cost tables at `0x616730`) | T250, from code |
 | 0x26 | View number, 0 to 18 (see gameplay.md, "Sight and fog") | T250, matches all manual classes |
 | 0x39 (byte) | size in cells for walking, 1 to 3 (`0x42aaa0`, `0x429fc0`) | T250, from code |

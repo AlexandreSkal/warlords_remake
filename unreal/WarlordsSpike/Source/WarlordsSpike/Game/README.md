@@ -77,6 +77,11 @@ The rules of a match. The server decides; clients see what is replicated.
   `War::Loudness(kind)`. A new kind of sound is a line in `EWarVolume` and one in the table of `WarVolume.cpp`; the panel
   (`Hud/SWarSoundPanel.cpp`) and the settings follow. The values in `content/` stay the mix the game comes with.
 
+- `Sound/WarClash`: `UWarClash` plays the sounds of a fight (T589). It only listens: `UWarCombat::OnBlow` and
+  `UWarMissiles::OnStruck`. Which sound, how loud, how far and how many at once: `content/effects/attack-sounds.json`.
+  A fight out of view or in the fog is not heard. Console: `warlords.AttackVolume 0`. Bring the sounds in with
+  `make_attack_sounds.py` and `ue/import_attack_sounds.py`.
+
 - `Vision/`: `UWarSight` knows what each side sees now and has seen (T327). It
   hides nothing before `Begin`, which `AWarGameMode` calls, so tests and maps without
   a match see all. Ask `Sees` for what is seen now, `Shows` for what a player may
@@ -91,7 +96,7 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | Verb | Fields | Does |
 |---|---|---|
 | `place` | Units (builders), What, Place, Number (turns of 45 degrees), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
-| `wall` | Units (builders), What, Place, To, Number (1: by the other corner), bQueue | a wall from Place to To; the builders share its pieces, each paid when its work begins |
+| `wall` | Units (builders), What, Place, To, Number (0 to 3, how it bends: `UWarWalls::Bends`), bQueue | a wall from Place to To; the builders share its pieces, each paid when its work begins |
 | `lock` | Subject (a gate) | shuts it to its own side too, or opens it |
 | `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
@@ -134,6 +139,8 @@ side (`WarGateAreas.h`), which `UWarWalls::WaysOf` leaves out of the ways of the
 that filter. `UWarWallShooters` has who stands on a wall: he is on the map, `UWarUnit::Upon()` is his piece,
 and any order that would walk brings him down first. Values: `content/mechanics/wall-shooters.json`.
 An army sent by an order through a closed wall breaks the nearest piece (`UWarCombat::Breach`).
+Pieces that meet only at a corner join too, when no third does it (T591): the section between is turned and longer
+(`EWarWallShape::Up`, `Down`). Its place on the grid is still 2x2 cells; `EdgeFrom` and `Lay` follow what is seen.
 A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
 after it, the part stays on the nav mesh for good.
 

@@ -299,6 +299,8 @@ Fixes after the owner's first Play test (2026-12-22,
 - Scene: `scripts/assets/fetch_test_buildings.sh` (CC0),
   `scripts/blender/test_buildings.py`, `scripts/ue/setup_camera_test.py`.
   It also raises the exposure of Dark Plains by 1 stop.
+- Tests in parts at the same time, right after an import, can fail once with `LogFileManager: Error moving file ... CachedAssetRegistry`: they
+  fight for one cache file. Read the log; such a part passes when it runs again (T586).
 - Checks: `scripts/build_and_test.sh` (editor closed), then in the open
   editor `scripts/check_camera_keys.py`, `scripts/check_camera_list.py`
   (real clicks on the list; a floating Content Browser window blocks them)
@@ -1225,9 +1227,12 @@ timed by itself.
   A quicker Dragon breathes shorter, as its clip. `FX_LOOK="-650 -190" film_effects.sh <dir> dragon 70 1100` with `LOOK_RES=2560x1440` films the mouth; much nearer the camera stands inside it.
 - Lightning (T582), the Titan of the Dwarves: puffs Orb (a ball with a web of veins), Bolt (one flash on a card from end to end) and Glow, blue
   sparks (Strength 2), and `M_FxShock` (`fx_shock.ush`), which shines on the ground as a stain darkens it: kind Ring opens, kind Creep crawls.
-  Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). One Orb puff flies the whole arc on the
-  graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
+  Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). The attack is no ball: it flies so fast that it
+  strikes at once, and `Beam` draws one straight puff of kind Beam from the hammer to the target for half a second (a card as long as the way,
+  four strands that tremble). Of `lightning-ball` one Orb puff flies the whole arc on the graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
   start, `bursts` in `content/mechanics/death-explosion.json` the second it bursts, which must be the burst frame of the clip.
+- Fog: an effect in the fog is not drawn (`Hidden`), but what began in the player's sight is shown to its end (`Witnessed`). His own Titan's
+  sight ends as he dies, and that hid the whole burst from his player (T582).
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way. The CPU writes it at the start and at the end.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
@@ -1268,6 +1273,11 @@ timed by itself.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
+- Sounds of attacks (T589: those of WBC2), once in each checkout: `python3 scripts/make_attack_sounds.py`, then
+  `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_attack_sounds.py`. Without them a fight is silent. Which sound
+  whom, how loud and how many at once: `content/effects/attack-sounds.json`, without a build.
+  `scripts/check_voices.sh --attack <out-dir>` records a battle and measures it (`ARMY=500`; `ATTACK_ONLY=1` without
+  music and voices): 500 against 500 near -26 dB, music near -31, no sample cut.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
   view mode of the engine: in the panel of F9 (T584, volumes) they are the next piece, and music on or off.

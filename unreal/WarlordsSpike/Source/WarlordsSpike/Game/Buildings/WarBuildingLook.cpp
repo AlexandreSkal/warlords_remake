@@ -95,7 +95,7 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 	{
 		Door->SetVisibility(bShut);
 	}
-	const FVector Share(1.f, 1.f, FMath::Clamp(Built, 0.04f, 1.f));
+	const FVector Share(1.f, UWarWalls::IsAslant(Shape) ? 1.8f : 1.f, FMath::Clamp(Built, 0.04f, 1.f)); // aslant into the blocks at its ends
 	if (!Rising->GetRelativeScale3D().Equals(Share))
 	{
 		Rising->SetRelativeScale3D(Share);
@@ -111,7 +111,7 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 	Made = Shape;
 	if (bSection)
 	{
-		Rising->SetWorldRotation(FRotator(0.f, Shape == EWarWallShape::AlongX ? 90.f : 0.f, 0.f)); // it is made along Y
+		Rising->SetWorldRotation(FRotator(0.f, UWarWalls::YawOf(Shape), 0.f)); // it is made along Y
 	}
 	if (!bMade)
 	{
@@ -244,6 +244,23 @@ void WarBuildingLook::Block(AActor& Actor, const FWarBuildingPlan& Plan)
 		Wall->SetRelativeLocation(FVector(Each.GetCenter(), BlockHeight * 0.5f - 50.f) / Worn); // from below the ground, which may slope
 		Wall->RegisterComponent();
 	}
+}
+
+void WarBuildingLook::Lay(AActor& Piece, const FWarBuildingPlan& Plan, EWarWallShape Shape)
+{
+	const bool bAslant = UWarWalls::IsAslant(Shape);
+	const double Worn = Piece.GetActorScale3D().X;
+	Piece.ForEachComponent<UBoxComponent>(false, [&](UBoxComponent* Each)
+	{
+		const FVector2D Size = bAslant ? UWarWalls::AslantHalf() : FVector2D(Plan.Blocks[0].GetExtent());
+		const FVector Extent(Size / Worn, Each->GetUnscaledBoxExtent().Z);
+		if (!Each->GetUnscaledBoxExtent().Equals(Extent, 0.1))
+		{
+			Each->SetBoxExtent(Extent);
+			bAslant ? Each->SetWorldRotation(FRotator(0.f, UWarWalls::YawOf(Shape), 0.f)) : Each->SetRelativeRotation(FRotator::ZeroRotator);
+			FNavigationSystem::UpdateComponentData(*Each);
+		}
+	});
 }
 
 void WarBuildingLook::Open(AActor& Gate, int32 Side)

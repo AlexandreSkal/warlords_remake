@@ -114,8 +114,8 @@ export function createUpgrades({ content, media, reference }) {
     return { races };
   }
 
-  // Puts one drawing on every step of its upgrade and into the game. Returns the slots.
-  async function add({ race, unit, slot, drawing, author = 'agent', note = '', tool = {} }) {
+  // Puts one drawing on every step of its upgrade and into the game, or on `only` this step (T590). Returns the slots.
+  async function add({ race, unit, slot, drawing, only = false, author = 'agent', note = '', tool = {} }) {
     const art = await readArt(content, { race, unit });
     if (!art) throw fail(404, 'No art for this building.');
     const items = art.unitId ? itemsOf(await load(), race, art.unitId) : [];
@@ -127,7 +127,7 @@ export function createUpgrades({ content, media, reference }) {
     if (Math.min(width, height) < size || Math.abs(width - height) > 0.05 * width) throw fail(400, 'The drawing must be a square of at least ' + size + ' px.');
     const large = await sharp(drawing).removeAlpha().resize(1024, 1024, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 90 }).toBuffer();
     const done = [];
-    for (const item of items.filter(entry => entry.drawing === chosen.drawing)) {
+    for (const item of items.filter(entry => only ? entry === chosen : entry.drawing === chosen.drawing)) {
       const [stage, name] = item.slot.split('/');
       const target = { race, unit, stage, slot: name, author };
       const added = await addFile({ content, media }, { ...target, name: cardFile, data: [await drawCard(drawing, item.number)], title: item.name.slice(0, 60), note, tool: { ...tool, upgrade: { id: item.id, code: item.code } } });

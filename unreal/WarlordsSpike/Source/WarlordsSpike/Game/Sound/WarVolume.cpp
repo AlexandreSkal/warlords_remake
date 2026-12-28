@@ -11,11 +11,12 @@ namespace
 		const TCHAR* Name;
 		int32 Usual;
 	};
-	// The usual place leaves as much room above as the recordings bear: music and rain twice, thunder 1.4 times; voices none.
+	// The usual place leaves as much room above as the recordings bear: music, attacks and rain twice, thunder 1.4 times; voices none.
 	constexpr FKind Kinds[] = {
 		{TEXT("VolumeAll"), TEXT("Everything"), 100},
 		{TEXT("VolumeMusic"), TEXT("Music"), 50},
 		{TEXT("VolumeVoices"), TEXT("Voices of the units"), 100},
+		{TEXT("VolumeAttacks"), TEXT("Attacks"), 50},
 		{TEXT("VolumeRain"), TEXT("Rain"), 50},
 		{TEXT("VolumeThunder"), TEXT("Thunder"), 70},
 	};

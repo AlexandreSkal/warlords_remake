@@ -47,6 +47,8 @@ namespace WarBuildingLook
 	WARLORDSSPIKE_API UStaticMeshComponent* Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour);
 	/** Invisible walls over the solid cells; units and their paths go round them. */
 	WARLORDSSPIKE_API void Block(AActor& Actor, const FWarBuildingPlan& Plan);
+	/** The walls of a piece lie as it is seen: turned and longer for a section aslant. */
+	WARLORDSSPIKE_API void Lay(AActor& Piece, const FWarBuildingPlan& Plan, EWarWallShape Shape);
 	/** Lets units of a side through a gate and keeps the others out; 0: nobody passes. */
 	WARLORDSSPIKE_API void Open(AActor& Gate, int32 Side);
 	/** Two flags beside the front of a model whose own banners are small from far above. */

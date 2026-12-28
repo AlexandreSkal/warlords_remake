@@ -55,7 +55,7 @@ The 3D models come after this (owner, 2026-12-27: "aprovado, pode seguir com o c
   fail before its code.
 - Looked at in a match on L_Field: a line with its corner, both walls, a gate over a wall, a crossbow on top, the places.
 - Trap: a part must get `SetCanEverAffectNavigation(false)` before its mesh, or an open gate stays shut for the ways.
-- Proposed, not from the owner: the wooden gate (80 gold, 30 s, 300 hits).
+- The wooden gate (80 gold, 30 s, 300 hits) was proposed here; the owner accepted it (2026-12-27: "preço ok").
 - Limits: a line has no aslant part, a piece turned aslant stands alone; the computer opponent neither builds walls
   nor sends men up; a gate over a wall pays nothing back for the pieces it takes; the shapes are plain and the cards
   show letters until the models exist.
