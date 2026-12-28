@@ -32,7 +32,7 @@ Out of scope: a painting for his card, spells, looking around, voice.
 - [x] Sash and banner take the colour of the player (blue and red seen)
 - [x] Audit without a warning; `content/art/unreal-units.json` committed
 - [x] Pictures and a film of a match in the Hub, in review
-- [ ] Imported (assets copied from the worktree) and tested in the primary checkout
+- [x] Imported (assets copied from the worktree) and tested in the primary checkout
 - [ ] Owner approves `model/assembled` v002
 
 ## Implementer report
@@ -47,6 +47,8 @@ Out of scope: a painting for his card, spells, looking around, voice.
 ## Validation results
 
 The body and the frame of the hit failed first, then passed. In the worktree all 210 `Warlords.Game` and 345 of 345 Hub tests pass.
+
+In the primary checkout after the merge: built, all 216 `Warlords.Game` and 346 of 346 Hub tests pass.
 
 ## Review
 
