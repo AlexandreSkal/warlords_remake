@@ -96,7 +96,12 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 							+ SVerticalBox::Slot().AutoHeight()[ShownWhen([Menu] { return Menu->Now().Battle <= 0; }, Rules)]
 							+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 12.f, 0.f, 0.f)[ShownWhen([Menu] { return Menu->Now().Battle <= 0; }, Keep)]
 							+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f)[Words([this, Menu] { return Menu->WhyNot().IsEmpty() ? Screen->StartNews() : Menu->WhyNot(); }, 16.f, FLook::Pale)]
-							+ SVerticalBox::Slot().VAlign(VAlign_Bottom)[Row([] { return FString(TEXT("Start (Enter)")); }, [Menu] { Menu->Begin(); }, 58.f, 26.f)]
+							+ SVerticalBox::Slot().VAlign(VAlign_Bottom)
+							[
+								SNew(SHorizontalBox)
+								+ SHorizontalBox::Slot()[Row([] { return FString(TEXT("Start (Enter)")); }, [Menu] { Menu->Begin(); }, 58.f, 26.f)]
+								+ SHorizontalBox::Slot().AutoWidth().Padding(8.f, 0.f, 0.f, 0.f)[SNew(SBox).WidthOverride(150.f)[Row([] { return FString(TEXT("Sound (F9)")); }, [this] { Screen->OpenSound(!Screen->IsSoundOpen()); }, 58.f)]]
+							]
 						]
 					])
 			]

@@ -73,6 +73,10 @@ The rules of a match. The server decides; clients see what is replicated.
   only listens, as the voices, and steps back while one speaks. Values: `content/mechanics/match-music.json`. Console:
   `warlords.MusicVolume 0`, `warlords.NextMusic`. Bring pieces in with `ue/import_music.py`.
 
+- `Sound/WarVolume`: the volumes the player sets in the panel of F9 (T584). Whatever plays a sound multiplies its loudness by
+  `War::Loudness(kind)`. A new kind of sound is a line in `EWarVolume` and one in the table of `WarVolume.cpp`; the panel
+  (`Hud/SWarSoundPanel.cpp`) and the settings follow. The values in `content/` stay the mix the game comes with.
+
 - `Vision/`: `UWarSight` knows what each side sees now and has seen (T327). It
   hides nothing before `Begin`, which `AWarGameMode` calls, so tests and maps without
   a match see all. Ask `Sees` for what is seen now, `Shows` for what a player may

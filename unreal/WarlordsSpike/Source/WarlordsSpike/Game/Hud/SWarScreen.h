@@ -95,6 +95,8 @@ private:
 	TSharedRef<SWidget> Menu();
 	/** Camera and size of the bases, to try while the match runs. */
 	TSharedRef<SWidget> TryPanel();
+	/** A slider for each kind of sound. In SWarSoundPanel.cpp. */
+	TSharedRef<SWidget> SoundPanel();
 	TSharedRef<SWidget> HeroAtTheEnd();
 	TSharedRef<SWidget> EndOfMatch();
 
