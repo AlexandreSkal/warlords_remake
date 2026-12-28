@@ -43,6 +43,7 @@ export const routes = [
   ['unit', /^\/races\/(?<race>[a-z0-9-]+)\/units\/(?<unit>[a-z0-9-]+)\/?$/],
   ['building', /^\/races\/(?<race>[a-z0-9-]+)\/buildings\/(?<building>[a-z0-9-]+)\/?$/],
   ['tech-tree', /^\/races\/(?<race>[a-z0-9-]+)\/tech-tree\/?$/],
+  ['race-reference', /^\/races\/(?<race>[a-z0-9-]+)\/reference\/?$/],
   ['race-hero', /^\/races\/(?<race>[a-z0-9-]+)\/hero\/?$/],
   ['heroes', /^\/heroes\/?$/],
   ['profession', /^\/heroes\/professions\/(?<profession>[a-z0-9-]+)\/?$/],

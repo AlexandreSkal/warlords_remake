@@ -74,6 +74,12 @@ permission to create file symlinks.
 On failure, screenshots and traces land in `test-results/`. Open a trace
 with `npx playwright show-trace test-results/<test>/trace.zip`.
 
+## Reference of a race
+
+`/races/<race>/reference` (T602) shows and edits `content/art/<race>/reference.json`: who the people are, the base prompt, its proofs and the
+pictures. "Approve the prompt" stores the hash of the text, so any later change waits for the owner again. "Add a picture" takes PNG, JPEG or WebP up to
+20 MB into `references/<race>/` of the art media folder, outside git. `server/race-reference.js` serves only pictures named in the file.
+
 ## Service
 
 On the host the Hub runs as a systemd user service. The unit file is

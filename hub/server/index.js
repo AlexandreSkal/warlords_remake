@@ -29,6 +29,7 @@ import { pendingChangesRoute } from './pending-changes.js';
 import { loadUiReference, serveUiAsset } from './wbc2-ui.js';
 import { loadLayoutPage } from './ui-layout.js';
 import { artRoute } from './art.js';
+import { raceReferenceRoute } from './race-reference.js';
 import { effectsPath, effectsRoute, loadEffects } from './effects.js';
 import { loadMechanicsMap } from './mechanics-map.js';
 import { matchesRoute } from './matches.js';
@@ -481,6 +482,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
     const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
     if (await runsRoute(request, response, pathname, { body, json })) return;
     if (await artRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, maxUpload: artMaxUpload })) return;
+    if (await raceReferenceRoute(request, response, pathname, searchParams, { body, json, content, media: artMedia, reference })) return;
     if (await effectsRoute(request, response, pathname, searchParams, { json, content, media: artMedia })) return;
     if (await contentFilesRoute(request, response, pathname, searchParams, { body, json, content, backups })) return;
     if (await comparisonsRoute(request, response, pathname, searchParams, { body, json, content, reference, directory: resolve(hub, '../reverse-engineering') })) return;

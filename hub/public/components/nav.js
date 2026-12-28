@@ -31,7 +31,8 @@ export async function initNavigation(pathname) {
     const href = '/races/' + id;
     races.append(el('section', { 'data-label': name, 'data-icon': 'races' },
       el('a', { href, 'data-icon': 'races' }, name), el('a', { href: href + '/buildings', 'data-icon': 'buildings' }, 'Buildings'),
-      el('a', { href: href + '/units', 'data-icon': 'units' }, 'Units'), el('a', { href: href + '/tech-tree', 'data-icon': 'tech-tree' }, 'Tech tree')));
+      el('a', { href: href + '/units', 'data-icon': 'units' }, 'Units'), el('a', { href: href + '/tech-tree', 'data-icon': 'tech-tree' }, 'Tech tree'),
+      el('a', { href: href + '/reference', 'data-icon': 'reference' }, 'Reference')));
   }
   const route = matchRoute(pathname).id;
   const activePath = rootFor[route] ?? pathname;
