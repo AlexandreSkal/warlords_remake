@@ -1032,6 +1032,11 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 	{
 		Tunes->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->SetMusic(Each.Key); }, [this, Each] { return Screen->Music().IsOn() == Each.Key; })];
 	}
+	const TSharedRef<SHorizontalBox> Ranges = SNew(SHorizontalBox);
+	for (const TPair<bool, const TCHAR*>& Each : {TPair<bool, const TCHAR*>(true, TEXT("On")), {false, TEXT("Off")}})
+	{
+		Ranges->AddSlot().Padding(2.f, 0.f)[Button([Each] { return FString(Each.Value); }, [this, Each] { Screen->ShowRanges(Each.Key); }, [this, Each] { return Screen->AreRangesOn() == Each.Key; })];
+	}
 	const auto Tune = [this]
 	{
 		const FName Piece = Screen->Music().Playing();
@@ -1069,6 +1074,8 @@ TSharedRef<SWidget> SWarScreen::TryPanel()
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Music (F3)"), 17.f, FArt::Dim)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Tunes]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)[Button(Tune, [this] { Screen->Music().Next(); })]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("How far they shoot (F8)"), 17.f, FArt::Dim)]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 14.f)[Ranges]
 				+ SVerticalBox::Slot().AutoHeight()[Button([] { return FString(TEXT("Close (F10)")); }, [this] { Screen->OpenTry(false); })])
 		]);
 }

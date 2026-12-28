@@ -40,6 +40,8 @@ The rules of a match. The server decides; clients see what is replicated.
   so for measurements. Side 2 wins most matches of equal computers (T279).
 - `Computer/WarComputerHero` makes the hero of a computer side for each match, by
   the level of the best hero of the players.
+- F8, or the panel of F10, shows how far units and towers shoot (`UWarCombat::ShotReach`, T576): all that the player sees,
+  or only those of a selection that shoots; blue own, orange rivals, a fainter ring inside for the least range of a siege weapon.
 - F10 opens a panel to try the camera and the size of buildings and mines (T530). `War::BuildCell` can change in play:
   never keep it, or a length worked out from it, in a static or a cache; `UWarBuildings::Resize` tells who must follow.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:

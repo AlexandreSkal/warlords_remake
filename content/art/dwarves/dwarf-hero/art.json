@@ -998,6 +998,100 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:43:55.626Z",
+          "author": "claude",
+          "note": "Light Dwarf Hero with standard, hammer and head band, 5,980 triangles (T579); pieces still apart",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-set-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 695967,
+              "sha256": "151bd51dbe4f6efd57970afeb3c413a71137b1c0fc1ba8a863bc4858d69ea40a"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5224867,
+              "sha256": "2280885648818ce604beb9a26aa86b87ee941f1e568842c37d9030b4ac89da29"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 37289,
+              "sha256": "5ed96ddd164cc72b1cc7befd6b5a15d113e008010063794ce42234a67ef700c5"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 26322952,
+              "sha256": "14fca1e8491d26a5916b4563cf09d03118ab05184b5af152b0502757ac46af70"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16757264,
+              "sha256": "bcdf66cdbf099ddb6be5df6f9a17a4793be73b8b515e5e5a924a12b6e157dc50"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3226436,
+              "sha256": "5800e149c9af36aeafaf9d5931ec372b5a8e0647a4f6acb5e8055e88e32c2532"
+            },
+            {
+              "name": "hammer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4013740,
+              "sha256": "c5f162d6d8e81775a6fe0f51b307aea63ea6a3ba7488616fd0717188da7bdd4c"
+            },
+            {
+              "name": "headband-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2325328,
+              "sha256": "3f706678df8e8776feacf48e6baa16f89bff97c0ff943823b78817129b17dfdc"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16237480,
+              "sha256": "3ffbed0dc397c9f753536723ff76a47a780ffb092f5d3d66109f2edd725982e7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/light: make_light_body.py, make_light_gear.py; ../high/make_set.py; body 2048 px, gear 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Under the 6,000 limit, body without holes, same look at game size; edge of the plate gone, steel and sash as in the views; not joined or rigged yet"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/standard@v001",
+            "model/hammer@v001",
+            "model/headband@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

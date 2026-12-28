@@ -3,6 +3,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Effects/WarEffects.h"
@@ -1004,6 +1005,88 @@ bool FWarScreenLevelTest::RunTest(const FString&)
 			TestEqual(TEXT("chosen"), Got, FName(Try.Got));
 			TestFalse(TEXT("and the question goes"), Screen.AsksLevel());
 		}
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenTakenTest, "Hud.Screen.Taken")
+bool FWarScreenTakenTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarMine* Near = Test.Mine(EWarResource::Gold, 1, War::Neutral, 1200.f, 0.f);
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 2, -1200.f, 0.f);
+	UWarMine* Far = Test.Mine(EWarResource::Metal, 1, War::Neutral, 30000.f, 0.f);
+	UWarMine* Own = Test.Mine(EWarResource::Stone, 1, 1, 0.f, 1200.f);
+	Screen.Refresh();
+	TestTrue(TEXT("nothing before it begins"), Screen.TakenPart(*Near) < 0.f && Screen.TakenPart(*Armory) < 0.f);
+	Hero->Converting = 0.f;
+	Screen.Refresh();
+	TestTrue(TEXT("as soon as it begins, whatever R says"), !Screen.IsRadiusOn() && Screen.TakenPart(*Near) == 0.f);
+	TestTrue(TEXT("all he takes, and only that"), Screen.TakenPart(*Armory) == (Armory->CanBeConverted() ? 0.f : -1.f) && Screen.TakenPart(*Far) < 0.f && Screen.TakenPart(*Own) < 0.f && Screen.TakenPart(*Hero) < 0.f);
+	Hero->Converting = 0.4f;
+	TestEqual(TEXT("it fills with the work"), Screen.TakenPart(*Near), 0.4f);
+
+	// A rival who takes what is mine; both at one mine show the one who is farther on.
+	UWarUnit* Rival = Test.Unit(TEXT("dwarf-hero"), 2, 1200.f, 1200.f);
+	Rival->Converting = 0.7f;
+	Screen.Refresh();
+	TestTrue(TEXT("mine that a rival takes"), Screen.TakenPart(*Own) == 0.7f && Screen.TakenPart(*Near) == 0.7f);
+	Rival->Converting = -1.f;
+	Hero->Converting = -1.f;
+	TestTrue(TEXT("it goes when they stop"), Screen.TakenPart(*Near) < 0.f && Screen.TakenPart(*Own) < 0.f);
+	return true;
+}
+
+WAR_TEST(FWarScreenRangesTest, "Hud.Screen.Ranges")
+bool FWarScreenRangesTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Turn = [&] { bKeys ? (void)Screen.PressKey(EKeys::F8) : Screen.ShowRanges(!Screen.AreRangesOn()); };
+		UWarUnit* Archer = Test.Unit(TEXT("dwarf-crossbow"), 1, 0.f, 0.f);
+		UWarUnit* Fighter = Test.Unit(TEXT("dwarf-infantry"), 1, 500.f, 0.f);
+		UWarUnit* Ballista = Test.Unit(TEXT("ballista"), 1, 0.f, 3000.f);
+		UWarUnit* Other = Test.Unit(TEXT("dwarf-crossbow"), 2, 1000.f, 0.f);
+		UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 0.f, -9000.f);
+		UWarBuilding* Rising = Test.Building(TEXT("tower"), 1, 5000.f, -9000.f, 0.5f);
+		Screen.Refresh();
+		TestTrue(TEXT("off at first"), !Screen.AreRangesOn() && Screen.ShownRange(*Archer) == 0.f);
+		Turn();
+		TestTrue(TEXT("all that shoot, a rival too"), Screen.AreRangesOn() && Screen.ShownRange(*Archer) > 0.f && Screen.ShownRange(*Ballista) > 0.f && Screen.ShownRange(*Other) > 0.f && Screen.ShownRange(*Tower) > 0.f);
+		TestTrue(TEXT("not who strikes by hand, nor a tower that is not finished"), Screen.ShownRange(*Fighter) == 0.f && Screen.ShownRange(*Rising) == 0.f);
+		const UWarCombat& Rules = *Test.World->GetSubsystem<UWarCombat>();
+		for (UWarBody* Each : TArray<UWarBody*>{Archer, Ballista, Tower})
+		{
+			// The ring tells the truth: who touches it can be shot.
+			const FVector From = Each->Place();
+			Other->GetOwner()->SetActorLocation(From + FVector(Screen.ShownRange(*Each) + Other->Radius() - 5.f, 0.f, 0.f));
+			TestTrue(TEXT("what its edge touches is in reach"), Rules.InReach(*Each, *Other));
+			Other->GetOwner()->SetActorLocation(From + FVector(Screen.ShownRange(*Each) + Other->Radius() + 5.f, 0.f, 0.f));
+			TestFalse(TEXT("what lies outside is not"), Rules.InReach(*Each, *Other));
+		}
+		// Too near for a siege weapon.
+		const float Least = Rules.ShotReach(*Ballista).X;
+		TestTrue(TEXT("a siege weapon has a least range, an archer none"), Least > Ballista->Radius() && Rules.ShotReach(*Archer).X == 0.f);
+		Other->GetOwner()->SetActorLocation(Ballista->Place() + FVector(Least + Other->Radius() - 5.f, 0.f, 0.f));
+		TestFalse(TEXT("inside it nothing is shot"), Rules.InReach(*Ballista, *Other));
+		Other->GetOwner()->SetActorLocation(Ballista->Place() + FVector(Least + Other->Radius() + 5.f, 0.f, 0.f));
+		TestTrue(TEXT("outside it is"), Rules.InReach(*Ballista, *Other));
+
+		Test.Player->Select({Archer, Fighter});
+		Screen.Refresh();
+		TestTrue(TEXT("of a selection that shoots only its own"), Screen.ShownRange(*Archer) > 0.f && Screen.ShownRange(*Tower) == 0.f && Screen.ShownRange(*Other) == 0.f);
+		Test.Player->Select({Fighter});
+		Screen.Refresh();
+		TestTrue(TEXT("else all of them"), Screen.ShownRange(*Archer) > 0.f && Screen.ShownRange(*Tower) > 0.f);
+		Turn();
+		TestTrue(TEXT("the same again hides them"), !Screen.AreRangesOn() && Screen.ShownRange(*Archer) == 0.f && Screen.ShownRange(*Tower) == 0.f);
+		Screen.PressKey(EKeys::F10);
+		Turn();
+		TestTrue(TEXT("with the panel open too"), Screen.IsTryOpen() && Screen.AreRangesOn());
 	}
 	return true;
 }

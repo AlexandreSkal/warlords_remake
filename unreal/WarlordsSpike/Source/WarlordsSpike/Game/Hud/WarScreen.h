@@ -132,6 +132,13 @@ public:
 	void ShowRadius(bool bShow);
 	/** The cm of the ring around a body; 0 while it has none. */
 	float ShownRadius(const UWarBody& Body) const;
+	/** How far the conversion of a mine or building is, 0 to 1, by whoever is farthest on; below 0 when nobody takes it (T576). */
+	float TakenPart(const UWarBody& Body) const;
+	/** For development: rings as far as those on the map shoot; of a selection that shoots only its own (T576). */
+	bool AreRangesOn() const { return bRanges; }
+	void ShowRanges(bool bShow);
+	/** The cm of the outer ring around a body; 0 while it has none. */
+	float ShownRange(const UWarBody& Body) const;
 	void SelectIdleBuilder();
 	void SelectProducer();
 	/** The newest message and where it happened, then older ones. */
@@ -231,8 +238,10 @@ private:
 	void PaintRally(float Scale);
 	/** While Shift is held: the way of the selected units through all their orders. */
 	void PaintRoutes(float Scale);
-	/** How far each of the side converts. */
-	void PaintRadius(float Scale);
+	/** How far each of the side converts, how far those shown shoot, and what is being converted. */
+	void PaintRings(float Scale);
+	/** Works out who shoots and what is being converted. */
+	void LookForRings();
 	/** A ring that closes where an order was just given. */
 	void PaintMarks(float Scale);
 	/** Points on the ground along the way from From to To as Unit would walk it. */
@@ -264,6 +273,7 @@ private:
 	FWarHeroPanel NowHero;
 	bool bSheet = false;
 	bool bRadius = false;
+	bool bRanges = false;
 	double NewsAt = 0.0;
 	int32 LastSlot = 0;
 	double LastRecall = -100.0;
@@ -308,6 +318,10 @@ private:
 
 	/** Who of the side can convert now. */
 	TArray<TWeakObjectPtr<UWarBody>> Converters;
+	/** What is being converted, and by whom. */
+	TMap<TWeakObjectPtr<UWarBody>, TArray<TWeakObjectPtr<UWarBody>>> Taken;
+	/** Who shoots, and from where to where, as UWarCombat::ShotReach. */
+	TMap<TWeakObjectPtr<UWarBody>, FVector2f> Shots;
 	/** Heights of the ground under a ring, and where its body stood then. */
 	struct FRing
 	{
@@ -315,8 +329,10 @@ private:
 		FVector At = FVector::ZeroVector;
 		float Wide = 0.f;
 		double Next = 0.0;
+		uint64 Seen = 0; // the frame it was last drawn in
 	};
-	TMap<TWeakObjectPtr<UWarBody>, FRing> Rings;
+	/** By body and kind of ring. */
+	TMap<TPair<TWeakObjectPtr<UWarBody>, int32>, FRing> Rings;
 
 	/** Makes, moves or takes away the model of the building in hand. */
 	void ShowInHand();

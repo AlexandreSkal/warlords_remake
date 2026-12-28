@@ -163,8 +163,8 @@ namespace WarHudDemo
 		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
 		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
 		const UWarStartMenu& Menu = Now.Start();
-		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' sheet %d radius %d try %d camera %d size %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
-			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsSheetOpen(), Now.IsRadiusOn(), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Now.Status());
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' sheet %d radius %d ranges %d try %d camera %d size %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsSheetOpen(), Now.IsRadiusOn(), Now.AreRangesOn(), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Now.Status());
 	}
 
 	void Run(const TArray<FString>& Args, UWorld* World)
@@ -271,11 +271,12 @@ namespace WarHudDemo
 				if (!Building->Queue.IsEmpty()) { Building->Queue[0].Done = FMath::Max(Building->Queue[0].Done, Building->Queue[0].Seconds * float(Number(2))); }
 			}
 		}
-		else if (Word == TEXT("army"))
+		else if (Word == TEXT("army")) // "army 200 dwarf-crossbow"; Infantry when no type is given
 		{
+			const FName Type(Args.Num() > 2 ? *Args[2] : TEXT("dwarf-infantry"));
 			for (int32 Index = 0; Index < int32(Number(1)); ++Index)
 			{
-				World->GetSubsystem<UWarMatch>()->SpawnUnit(TEXT("dwarf-infantry"), 1 + Index % 2, Now->Player()->GetPawn()->GetActorLocation() + FVector(Index % 20 * 130.f - 1300.f, Index / 20 * 130.f - 1300.f, 0.f))->Hurt(10.f + Index % 60, nullptr);
+				World->GetSubsystem<UWarMatch>()->SpawnUnit(Type, 1 + Index % 2, Now->Player()->GetPawn()->GetActorLocation() + FVector(Index % 20 * 130.f - 1300.f, Index / 20 * 130.f - 1300.f, 0.f))->Hurt(10.f + Index % 60, nullptr);
 			}
 			World->GetSubsystem<UWarMatch>()->End(); // a fight would cost more in one half of the measure than in the other
 		}
