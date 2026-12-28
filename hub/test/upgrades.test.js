@@ -88,6 +88,16 @@ test('the next levels of a building are named after it, only in the style of the
   assert.deepEqual([races[1].buildings[0].unit, races[1].buildings[0].items[0].state], [null, 'todo']);
 });
 
+test('a step can have a drawing of its own, and the others keep theirs', async t => {
+  const { upgrades, state, game } = await setup(t);
+  await upgrades.add({ ...brewery, slot: 'morale-1', drawing: await square('red') });
+  const first = await game('morale-1');
+  const done = await upgrades.add({ ...brewery, slot: 'morale-2', drawing: await square('blue'), only: true });
+  assert.deepEqual(done.map(entry => entry.slot), ['upgrade/morale-2']);
+  assert.deepEqual(await game('morale-1'), first);
+  assert.deepEqual((await state(brewery)).items.slice(0, 2).map(item => item.version), ['v001', 'v002']);
+});
+
 test('it refuses what is no upgrade and no square picture; other art and a Hub without the reference have none', async t => {
   const { content, upgrades, state } = await setup(t);
   await assert.rejects(upgrades.add({ ...brewery, slot: 'mithril', drawing: await square('red') }), { status: 404 });

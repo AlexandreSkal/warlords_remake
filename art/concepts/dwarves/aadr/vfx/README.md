@@ -31,7 +31,7 @@ In the Hub as `vfx/concept` v001 of `dwarves/aadr`. The owner refused the fire o
    The burst is the small addition to `UWarEffects`: a new film on the kinds of card that exist.
 4. A small light and glow at the mouth, one frame before the jet.
 
-Not tried in Unreal; the pictures show the aim, and whether the billows can be so sharp is only known there.
+Built in T586: `unreal/NOTES.md`, "Effects". The billows did come out sharp, as films of simulated gas.
 
 ## Files
 

@@ -590,6 +590,10 @@ Only the building of the style the match shows (`gameStyle`) has them.
 
 A next level without a picture shows the building, a research its initials. Never add the WBC2 picture itself.
 
+The levels of the Citadel and the messengers no longer follow the WBC2 picture (owner, 2026-12-27, T590): they show our building at
+that level and our people, drawn with `art/concepts/ui/card-style/draw.sh` as the units are, each step with a drawing of its own:
+`upgrade-cli.js add ... --only`. Keep the high left corner free of what matters: the number stands there.
+
 ## 6. Checklist before submitting to Tripo
 
 - [ ] 2048 PNG, white background, 70–90 % fill, margin on every edge.

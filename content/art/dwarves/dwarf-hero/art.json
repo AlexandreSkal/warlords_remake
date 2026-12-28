@@ -1143,8 +1143,8 @@
       ]
     },
     "rig/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1276,8 +1276,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1381,8 +1381,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1500,8 +1500,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1605,8 +1605,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1720,12 +1720,68 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-28T01:42:28.566Z",
+          "author": "claude",
+          "note": "The hand keeps its hold in the middle of the haft for the whole blow, as the owner asked; the lower end passes beside his right hip. Same captured motion, 43 frames, hits on frame 24 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 765941,
+              "sha256": "187b51c8bddfdf7b93574fc9222d50265298e57513d848168b4361fe30fd1c07"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1004660,
+              "sha256": "bd98cc26600db17c409a003a52cd067fb9f84bb0742934bdebc0c797dadf9ca3"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1303484,
+              "sha256": "33be746f98c87899910cc96dbec64a7f98c838fc2a66506d18cb0c129f3e99a6"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1083032,
+              "sha256": "cc361f0e0b567c856f7ba89109adaa55c4f0eea750f47584fd87d6a80ceceb53"
+            },
+            {
+              "name": "A_DwarfHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 309676,
+              "sha256": "96ff2e48c1eb9f5a6d2b3b114d290e4d952a768e89595b73388fdd9af12351e7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: the hand slides 0 cm, nothing cut. The reach is 35 cm shorter than in v002"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1876,6 +1932,11 @@
     },
     "blender": {
       "done": "2026-12-28T01:00:26.197Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-28T01:45:46.433Z",
       "by": "owner",
       "concept": "v001"
     }

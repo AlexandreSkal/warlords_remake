@@ -23,9 +23,9 @@ ground, and the mark it leaves. One layer alone looks artificial.
 
 ## 3. Simulate and pack (gas)
 
-1. `unreal/scripts/blender/make_fire.py`: a jet or a standing flame. Try the shape at 96 to 112 cells, which takes seconds;
+1. `unreal/scripts/blender/make_fire.py`: a jet, a ball that boils or a standing flame. Try the shape at 96 to 112 cells, which takes seconds;
    go to 160 to 224 cells only when the shape is right. Two seeds, so that two units never burn alike.
-2. `unreal/scripts/blender/pack_fire.py`: a sheet of 8 x 8 pictures with light, heat and soot in red, green and blue. No colour
+2. `unreal/scripts/blender/pack_fire.py`: a sheet of pictures with light, heat and what covers in red, green and blue. No colour
    in the sheet: the shader gives it by heat, so it is tuned without simulating again. What burns on is packed as a loop.
 3. The texture must never stream (`never_stream`), or the game shows a blurred copy.
 
@@ -35,7 +35,9 @@ Only a film of the real scene counts, at the width of the game (about 1700 cm), 
 `scripts/headless.sh scripts/ue/make_effects.py`, film 75 to 130 frames, look at 16 frames side by side and 4 large. What to look for:
 
 - Colours: dark at the edge, the pale colour only in the heart. A large pale area reads as a lamp, not as fire.
-- Joints: it touches where it leaves the unit and where it hits. The mouth moves, so check several frames.
+- Joints: it touches where it leaves the unit and where it hits. Film the mouth or hand from near (`FX_LOOK`) over several frames. When it does
+  not fit, measure the clip first: the head of the Dragon looked 41 degrees past its own fire, and no change of the fire could hide that (T586).
+- A soft fade near other things (`Room` in `fx_puff_look.ush`) also eats the effect where it leaves the body. Keep it to a few cm there.
 - Things that repeat: no pop when a layer starts, no round front of a second jet inside the first, no hard flat foot of a flame.
 - Sizes vary: many small, few large. The same size everywhere looks like a stamp.
 - Light on the ground is felt, not seen as a disc.
