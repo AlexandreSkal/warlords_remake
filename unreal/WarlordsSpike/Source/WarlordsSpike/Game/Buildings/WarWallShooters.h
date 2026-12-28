@@ -1,12 +1,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Buildings/WarBuilding.h"
 #include "Game/WarMatch.h"
+#include "Game/WarUnit.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarWallShooters.generated.h"
 
-class UWarBuilding;
-class UWarUnit;
 
 /** Where one may stand on a wall. */
 struct FWarWallPlace

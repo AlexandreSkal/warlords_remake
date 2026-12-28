@@ -10,7 +10,9 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarWalls.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
@@ -308,9 +310,65 @@ void AWarScreen::Refresh()
 	}
 	if (InHand.bThere)
 	{
-		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, InHand.At, InHand.Turns);
+		Aimed();
 	}
+	LookForWallPlaces();
 	ShowInHand();
+}
+
+void AWarScreen::Aimed()
+{
+	const UWarWalls& Walls = *GetWorld()->GetSubsystem<UWarWalls>();
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(InHand.Type);
+	InHand.Turns = Plan.bGate ? Walls.GateTurns(Side(), InHand.Type, InHand.Mouse, InHand.Wanted) : InHand.Wanted;
+	InHand.At = Works().Snap(InHand.Type, InHand.Mouse, InHand.Turns);
+	InHand.bThere = true;
+	InHand.Line.Reset();
+	if (!InHand.bLine)
+	{
+		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, InHand.At, InHand.Turns);
+		return;
+	}
+	int32 New = 0;
+	InHand.Why = TEXT("The wall stands there already");
+	for (const FVector& Each : UWarWalls::Line(InHand.From, InHand.At, InHand.bOther))
+	{
+		const bool bStands = Walls.Stands(Side(), InHand.Type, Each);
+		const FString Why = bStands ? FString() : Walls.WhyNotPiece(Side(), InHand.Type, Each);
+		InHand.Line.Add({Each, Why.IsEmpty(), bStands});
+		New += Why.IsEmpty() && !bStands;
+		InHand.Why = Why.IsEmpty() ? InHand.Why : Why;
+	}
+	if (New)
+	{
+		InHand.Why.Reset(); // what has no place is left out
+		FWarCost All = Works().Price(Side(), Plan.At(1).Cost);
+		for (int32 Kind = 0; Kind < War::Resources; ++Kind) { All[EWarResource(Kind)] *= New; }
+		Hint = FString::Printf(TEXT("%s: %d pieces, %s. Click builds, R: the other corner, Shift: on from there"), *WarHud::NameOf(InHand.Type), New, *WarHud::PriceText(All));
+	}
+}
+
+void AWarScreen::LookForWallPlaces()
+{
+	OnWall.Reset();
+	const TArray<UWarBody*> Chosen = Selection();
+	const UWarBuilding* Wall = WarHud::Building(Side(), Chosen);
+	if (!Wall && Player() && !Player()->HasMode() && WarHud::Units(Side(), Chosen).ContainsByPredicate([](const UWarUnit* Each) { return UWarWallShooters::IsShooter(*Each); }))
+	{
+		FVector2D Mouse;
+		UWarBody* Body = nullptr;
+		FVector Ground;
+		if (Player()->GetMousePosition(Mouse.X, Mouse.Y) && Player()->Under(Mouse, Body, Ground))
+		{
+			const UWarUnit* Up = Cast<UWarUnit>(Body);
+			Wall = Cast<UWarBuilding>(Up ? Up->Upon() : Body);
+			Wall = Wall && Wall->GetSide() == Side() ? Wall : nullptr;
+		}
+	}
+	if (Wall)
+	{
+		OnWall = GetWorld()->GetSubsystem<UWarWallShooters>()->Places(*Wall);
+	}
 }
 
 void AWarScreen::ShowInHand()
@@ -576,10 +634,15 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (!InHand.Type.IsNone() && Key == EKeys::R)
 	{
-		InHand.Turns = (InHand.Turns + 1) % 8;
-		if (InHand.bThere)
+		if (InHand.bLine)
 		{
-			InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
+			InHand.bOther = !InHand.bOther;
+		}
+		else
+		{
+			// A gate stands along the grid only.
+			InHand.Wanted = (InHand.Wanted + (FWarBuildingPlan::Of(InHand.Type).bGate ? 2 : 1)) % 8;
+			InHand.Turns = InHand.Wanted;
 		}
 		Refresh();
 		return true;
@@ -700,7 +763,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
 	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
-	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload"))) { Ask(Id, Building); }
+	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Id == TEXT("stop"))
@@ -844,7 +907,9 @@ void AWarScreen::Place(FName Type)
 			}
 		}});
 	InHand.Type = Type;
-	Hint = WarHud::NameOf(Type) + TEXT(": click where it goes. R turns, Shift: more, right click: end");
+	const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Type);
+	Hint = WarHud::NameOf(Type) + (Plan.Wall.IsNone() || Plan.bGate ? TEXT(": click where it goes. R turns, Shift: more, right click: end")
+		: TEXT(": click for one piece; Shift and a click begin a line, the next click ends it"));
 }
 
 void AWarScreen::Hover(const FVector& Place)
@@ -853,12 +918,10 @@ void AWarScreen::Hover(const FVector& Place)
 	{
 		return;
 	}
-	const FVector At = Works().Snap(InHand.Type, Place, InHand.Turns);
-	if (!InHand.bThere || !FVector2D(InHand.At).Equals(FVector2D(At)))
+	InHand.Mouse = Place;
+	if (!InHand.bThere || !FVector2D(InHand.At).Equals(FVector2D(Works().Snap(InHand.Type, Place, InHand.Turns))))
 	{
-		InHand.At = At;
-		InHand.bThere = true;
-		InHand.Why = Works().WhyNotPlace(Side(), InHand.Type, At, InHand.Turns);
+		Aimed();
 		ShowInHand();
 	}
 }
@@ -881,18 +944,32 @@ bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)
 			Warn(TEXT("No builder is selected"));
 			return true;
 		}
-		Command.Verb = TEXT("place");
-		Command.What = InHand.Type;
-		Command.Place = Works().Snap(InHand.Type, Place, InHand.Turns);
-		Command.Number = InHand.Turns;
-		Command.bQueue = bQueue;
-		const FString Why = Works().WhyNotPlace(Side(), InHand.Type, Command.Place, InHand.Turns);
-		if (!Why.IsEmpty())
+		InHand.Mouse = Place;
+		Aimed();
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(InHand.Type);
+		if (!InHand.Why.IsEmpty() && (InHand.bLine || !bQueue || !GetWorld()->GetSubsystem<UWarWalls>()->Stands(Side(), InHand.Type, InHand.At)))
 		{
-			Warn(Why);
+			Warn(InHand.Why);
 			return false;
 		}
+		// Shift and a click begin a wall; it follows the mouse to the next click.
+		const bool bWall = !Plan.Wall.IsNone() && !Plan.bGate && !(InHand.Turns & 1);
+		if (bWall && !InHand.bLine && bQueue)
+		{
+			InHand.bLine = true;
+			InHand.From = InHand.At;
+			Aimed();
+			return false;
+		}
+		Command.Verb = InHand.bLine ? TEXT("wall") : TEXT("place");
+		Command.What = InHand.Type;
+		Command.Place = InHand.bLine ? InHand.From : InHand.At;
+		Command.To = InHand.At;
+		Command.Number = InHand.bLine ? int32(InHand.bOther) : InHand.Turns;
+		Command.bQueue = bQueue;
 		Player()->Command(Command);
+		InHand.From = InHand.At; // with Shift the next part goes on from here
+		InHand.bOther = false;
 		return !bQueue;
 	}
 	const bool bOwn = Target && Target->GetSide() == Side();
@@ -969,12 +1046,13 @@ void AWarScreen::CancelQueued(int32 Index)
 void AWarScreen::LetOut(int32 Index)
 {
 	UWarBuilding* Building = WarHud::Building(Side(), Selection());
-	if (Building && Building->Crew.IsValidIndex(Index))
+	const TArray<UWarUnit*> Crew = Building ? WarHud::Crew(*Match(), *Building) : TArray<UWarUnit*>();
+	if (Crew.IsValidIndex(Index))
 	{
 		FWarCommand Command;
 		Command.Verb = TEXT("unload");
 		Command.Subject = Building;
-		Command.Units.Add(Building->Crew[Index]);
+		Command.Units.Add(Crew[Index]);
 		Player()->Command(Command);
 		Refresh();
 	}
@@ -1368,7 +1446,8 @@ void AWarScreen::SetBuildPercent(int32 Percent)
 	Keep(TEXT("BuildCell"), FMath::RoundToInt32(War::BuildCell()));
 	if (InHand.bThere)
 	{
-		InHand.At = Works().Snap(InHand.Type, InHand.At, InHand.Turns);
+		InHand.bLine = false;
+		Aimed();
 	}
 	Measured = FWarPlacing(); // the grid around it has other cells
 	Refresh();

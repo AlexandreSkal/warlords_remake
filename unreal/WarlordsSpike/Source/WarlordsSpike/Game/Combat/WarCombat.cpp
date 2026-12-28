@@ -16,6 +16,7 @@
 #include "Game/Weather/WarWeather.h"
 #include "GameFramework/Actor.h"
 #include "RTSUnitClips.h"
+#include "RTSUnitMovement.h"
 #include "RTSUnitOrders.h"
 
 namespace
@@ -24,6 +25,8 @@ namespace
 	constexpr float BuildingTop = 300.f;   // cm, for a body without a size
 	constexpr float PostNear = 100.f;      // cm from its post at which a unit is home
 	constexpr float TryAgain = 1.f;        // seconds after the way was closed
+	constexpr float BreachWithin = 600.f;  // cm to the wall that closes the way
+	constexpr float BreachLook = 2.f;      // seconds between two looks for a way beside it
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	// Names asked of every unit in every step: made once, not from text each time.
 	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), RaceUndead(TEXT("undead"));
@@ -145,6 +148,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Mine.Post = Unit.Place();
 		Mine.bErrand = Mine.bTurn = false;
 		Mine.WaitUntil = 0.0;
+		Mine.Breach = nullptr;
 		Mine.bRound = Mine.bRound && Unit.Doing(EWarOrder::Patrol);
 	});
 	Match->On(EWarPhase::Combat).AddUObject(this, &UWarCombat::Step);
@@ -521,7 +525,51 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		// The places around the target are taken: it asks for a way again in a while.
 		Unit->Halt();
 		Mine.WaitUntil = Now() + TryAgain;
+		LookForBreach(*Unit, Mine, Target.Place());
 	}
+}
+
+void UWarCombat::LookForBreach(UWarUnit& Unit, FState& Mine, const FVector& To)
+{
+	const FWarOrder* Order = Unit.Now();
+	const bool bSent = Order && (Order->Kind == EWarOrder::Attack || Order->Kind == EWarOrder::AttackMove || Order->Kind == EWarOrder::Patrol);
+	if (!bSent || Mine.Breach.IsValid())
+	{
+		return; // by itself it does not run against walls
+	}
+	const FWarFighter Self = Fighter(Unit);
+	UWarBody* Best = nullptr;
+	float Least = BreachWithin;
+	Near(Unit.Place(), BreachWithin, [&](UWarBody& Body)
+	{
+		if (IsWall(Body) && Unit.IsEnemyOf(Body) && Body.DistanceTo(Unit.Place()) < Least && WarRules::CanStrike(Self, Fighter(Body)))
+		{
+			Least = Body.DistanceTo(Unit.Place());
+			Best = &Body;
+		}
+	});
+	if (Best && GetWorld()->GetSubsystem<URTSUnitMovement>()->IsShut(*Unit.Character(), To))
+	{
+		Mine.Breach = Best;
+		Mine.BreachAt = Now() + BreachLook;
+	}
+}
+
+bool UWarCombat::Breach(UWarUnit& Unit, FState& Mine, const FVector& To)
+{
+	UWarBody* Wall = Mine.Breach.Get();
+	if (Wall && Now() >= Mine.BreachAt)
+	{
+		Mine.BreachAt = Now() + BreachLook;
+		Wall = GetWorld()->GetSubsystem<URTSUnitMovement>()->IsShut(*Unit.Character(), To) ? Wall : nullptr;
+	}
+	if (!Wall || !IsOut(*Wall) || !Unit.IsEnemyOf(*Wall))
+	{
+		Mine.Breach = nullptr;
+		return false;
+	}
+	Fight(Unit, Mine, *Wall, true);
+	return true;
 }
 
 void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
@@ -777,6 +825,10 @@ EWarStep UWarCombat::DoAttack(UWarUnit& Unit, FWarOrder& Order)
 	{
 		return EWarStep::Done; // it does not leave the wall for that
 	}
+	if (Breach(Unit, Mine, Order.Target->Place()))
+	{
+		return EWarStep::Going;
+	}
 	Fight(Unit, Mine, *Order.Target, true);
 	return EWarStep::Going;
 }
@@ -784,12 +836,23 @@ EWarStep UWarCombat::DoAttack(UWarUnit& Unit, FWarOrder& Order)
 EWarStep UWarCombat::DoAttackMove(UWarUnit& Unit, FWarOrder& Order)
 {
 	FState& Mine = State(Unit);
-	if (UWarBody* Target = Look(Unit, Mine, Unit.Place(), NearCells(Fighter(Unit))))
+	UWarBody* Target = Look(Unit, Mine, Unit.Place(), NearCells(Fighter(Unit)));
+	const bool bBehind = Target && Target != Mine.Breach && !InReach(Unit, *Target); // of the wall it breaks
+	if (Mine.Breach.IsValid() && (!Target || bBehind || Target == Mine.Breach) && Breach(Unit, Mine, bBehind ? Target->Place() : Order.Place))
+	{
+		return EWarStep::Going;
+	}
+	if (Target)
 	{
 		Fight(Unit, Mine, *Target, true);
 		return EWarStep::Going;
 	}
-	return Swing(Unit, Mine) || Unit.Walk(Order.Place) == EWarWalk::Walking ? EWarStep::Going : EWarStep::Done;
+	if (Swing(Unit, Mine) || Unit.Walk(Order.Place) == EWarWalk::Walking)
+	{
+		return EWarStep::Going;
+	}
+	LookForBreach(Unit, Mine, Order.Place);
+	return Mine.Breach.IsValid() ? EWarStep::Going : EWarStep::Done;
 }
 
 EWarStep UWarCombat::DoHold(UWarUnit& Unit)

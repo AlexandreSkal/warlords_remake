@@ -2,6 +2,7 @@
 
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarWallShooters.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Computer/WarVictory.h"
@@ -582,6 +583,116 @@ bool FWarScreenTowerTest::RunTest(const FString&)
 	TestTrue(TEXT("a click on one lets out that one"), Second && !Second->Inside() && Inside() == 2);
 	Screen.LetOut(3);
 	TestEqual(TEXT("an empty place lets out nobody"), Inside(), 2);
+	return true;
+}
+
+WAR_TEST(FWarScreenWallsTest, "Hud.Screen.Walls")
+bool FWarScreenWallsTest::RunTest(const FString&)
+{
+	const auto InHand = [this](FScreenWorld& Test, FName Type, bool bKeys)
+	{
+		AWarScreen& Screen = *Test.Screen;
+		Test.Player->EndMode();
+		bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Press(TEXT("walls"));
+		const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Type.ToString(); });
+		if (!TestNotNull(*(TEXT("a card for ") + Type.ToString()), Card)) { return; }
+		const FKey Key = Card->Key;
+		bKeys ? (void)Screen.PressKey(Key) : Screen.Pick(Type);
+		TestTrue(*(Type.ToString() + (bKeys ? TEXT(" is in hand by key") : TEXT(" is in hand by card"))), Screen.Placing().Type == Type);
+	};
+	const auto Pieces = [](const FScreenWorld& Test, FName Type)
+	{
+		return Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Each) { return Each->Type == Type && Each->IsAlive(); }).Num();
+	};
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 3000.f);
+		Test.Player->Select({Smith});
+		for (const TCHAR* Type : {TEXT("wall"), TEXT("rampart"), TEXT("wall-gate"), TEXT("rampart-gate")})
+		{
+			InHand(Test, Type, bKeys);
+			Screen.Click(nullptr, FVector(6000.f, 0.f, 0.f), false);
+			TestTrue(*(FString(Type) + TEXT(" is asked for")), Test.Last(TEXT("place"), Type));
+		}
+		for (const FName Type : {FName(TEXT("wall")), FName(TEXT("rampart"))})
+		{
+			Smith->Stop();
+			const float Y = Type == TEXT("wall") ? 0.f : 1000.f;
+			InHand(Test, Type, bKeys);
+			Screen.Hover(FVector(0.f, Y, 0.f));
+			TestTrue(TEXT("no line before the first click"), Screen.Placing().Line.IsEmpty());
+			TestFalse(TEXT("Shift and a click begin a line"), Screen.Click(nullptr, FVector(0.f, Y, 0.f), true));
+			TestTrue(TEXT("nothing is built yet"), !Smith->Now());
+			Screen.Hover(FVector(1000.f, Y + 610.f, 0.f));
+			TestEqual(TEXT("the line follows the mouse"), Screen.Placing().Line.Num(), 9);
+			TestTrue(TEXT("along the longer way first"), Screen.Placing().Line.Num() == 9 && Screen.Placing().Line[5].At.Equals(FVector(1000.f, Y, 0.f), 1.0));
+			TestTrue(*(TEXT("it says how many and what they cost: ") + Screen.Status()), Screen.Status().Contains(TEXT("9 pieces")));
+			Screen.PressKey(EKeys::R);
+			TestTrue(TEXT("R takes the other corner"), Screen.Placing().Line.Num() == 9 && Screen.Placing().Line[3].At.Equals(FVector(0.f, Y + 600.f, 0.f), 1.0));
+			Screen.PressKey(EKeys::R);
+			TestFalse(TEXT("with Shift it goes on from there"), Screen.Click(nullptr, FVector(1000.f, Y, 0.f), true));
+			TestEqual(TEXT("six pieces wait"), Smith->Queue().Num(), 6);
+			TestTrue(TEXT("the last without it"), Screen.Click(nullptr, FVector(1000.f, Y - 400.f, 0.f), false));
+			TestTrue(TEXT("all are to be built"), Smith->Doing(EWarOrder::Build) && Smith->Now()->What == Type);
+			Test.Player->EndMode();
+			TestTrue(TEXT("put away"), Screen.Placing().Type.IsNone() && Screen.Placing().Line.IsEmpty());
+		}
+		// And truly built.
+		Smith->Stop();
+		Test.Match->Side(1)->Cheats |= 1 << int32(EWarCheat::Instant);
+		InHand(Test, TEXT("wall"), bKeys);
+		Screen.Click(nullptr, FVector(0.f, -3000.f, 0.f), true);
+		Screen.Click(nullptr, FVector(1400.f, -3000.f, 0.f), false);
+		TestEqual(TEXT("eight pieces stand"), Pieces(Test, TEXT("wall")), 8);
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenWallMenTest, "Hud.Screen.WallMen")
+bool FWarScreenWallMenTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	UWarBuildings& Works = *Test.World->GetSubsystem<UWarBuildings>();
+	TArray<UWarBuilding*> Wall;
+	for (int32 X = 0; X < 8; ++X) { Wall.Add(Works.SpawnBuilding(TEXT("wall"), 1, FVector(X * 200.f, 0.f, 0.f), 0, true)); }
+	UWarBuilding* Gate = Works.SpawnBuilding(TEXT("wall-gate"), 1, FVector(0.f, 3000.f, 0.f), 0, true);
+	for (const bool bKeys : {true, false})
+	{
+		Test.Player->Select({Gate});
+		bKeys ? (void)Screen.PressKey(EKeys::L) : Screen.Press(TEXT("lock"));
+		TestTrue(TEXT("L locks the gate"), Gate->bLocked);
+		bKeys ? (void)Screen.PressKey(EKeys::L) : Screen.Press(TEXT("lock"));
+		TestFalse(TEXT("and opens it"), Gate->bLocked);
+	}
+	TArray<UWarUnit*> Bows;
+	for (int32 Index = 0; Index < 2; ++Index) { Bows.Add(Test.Unit(TEXT("dwarf-crossbow"), 1, 100.f + 200.f * Index, 400.f)); }
+	const auto Up = [&] { return Bows.FilterByPredicate([](const UWarUnit* Each) { return Each->Upon() != nullptr; }).Num(); };
+	const auto Red = [&] { return Screen.WallPlaces().FilterByPredicate([](const FWarWallPlace& Each) { return Each.Unit != nullptr; }).Num(); };
+	for (const bool bKeys : {true, false})
+	{
+		Test.Player->Select({Wall[3]});
+		Screen.PressKey(EKeys::Q);
+		TestTrue(FString::Printf(TEXT("three places are shown, none taken: %d, %d"), Screen.WallPlaces().Num(), Red()), Screen.WallPlaces().Num() == 3 && Red() == 0);
+		Test.Match->Click(1, Bows, Wall[3], Wall[3]->Place(), false);
+		TestTrue(TEXT("a right click sends them up"), Test.Until([&] { return Up() == 2; }, 20.f) >= 0.f);
+		Test.Player->Select({Wall[3]});
+		Screen.PressKey(EKeys::Q);
+		TestTrue(TEXT("theirs are taken"), Screen.WallPlaces().Num() == 3 && Red() == 2);
+		TestTrue(TEXT("the panel names them"), Screen.Panel().Crew.Num() == 2 && Screen.Panel().Lines.ContainsByPredicate([](const TPair<FString, FString>& Each) { return Each.Value == TEXT("2 of 3"); }));
+		bKeys ? (void)Screen.PressKey(EKeys::O) : Screen.Press(TEXT("unload"));
+		TestEqual(TEXT("O brings all down"), Up(), 0);
+	}
+	Test.Match->Click(1, Bows, Wall[3], Wall[3]->Place(), false);
+	Test.Until([&] { return Up() == 2; }, 20.f);
+	Test.Player->Select({Wall[3]});
+	Screen.LetOut(1);
+	TestEqual(TEXT("a click on one brings down that one"), Up(), 1);
+	Test.Player->Select({Gate});
+	Screen.PressKey(EKeys::Q);
+	TestTrue(TEXT("nothing is shown for a gate alone"), Screen.WallPlaces().IsEmpty());
 	return true;
 }
 

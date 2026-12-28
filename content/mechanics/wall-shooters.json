@@ -3,7 +3,7 @@
   "version": 1,
   "id": "wall-shooters",
   "name": "Shooters on a wall",
-  "status": "accepted",
+  "status": "implemented",
   "category": "buildings",
   "summary": "Units that shoot go up on their own stone wall, one for every two sections in a straight line. They go in through the nearest square block, are seen on top and shoot by themselves with their own values, as from high ground. Missiles, fliers and stones hit them there; a weapon in the hand does not reach them. When a section under one falls he falls with it.",
   "parameters": [

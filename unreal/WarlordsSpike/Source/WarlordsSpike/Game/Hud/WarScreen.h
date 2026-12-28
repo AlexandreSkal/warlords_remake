@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Game/Buildings/WarWallShooters.h"
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Music/WarMusic.h"
@@ -21,8 +22,25 @@ enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances
 /** The building in the player's hand. */
 struct FWarPlacing
 {
+	/** One piece of a wall that is being drawn. */
+	struct FPiece
+	{
+		FVector At = FVector::ZeroVector;
+		bool bFree = false;
+		bool bStands = false; // a piece of the same wall is there already
+	};
+
 	FName Type;
 	int32 Turns = 0;
+	/** The turns the player chose; a gate over an own wall turns by itself. */
+	int32 Wanted = 0;
+	/** Where the mouse is. */
+	FVector Mouse = FVector::ZeroVector;
+	/** A wall between two clicks: from here, by the other corner or not, and its pieces. */
+	bool bLine = false;
+	bool bOther = false;
+	FVector From = FVector::ZeroVector;
+	TArray<FPiece> Line;
 	FVector At = FVector::ZeroVector;
 	/** Whether the mouse has shown a place yet. */
 	bool bThere = false;
@@ -112,6 +130,8 @@ public:
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);
 	/** The mouse is over this place with a building in hand. */
 	void Hover(const FVector& Place);
+	/** The places for shooters that are shown: of the selected wall, or of the one the mouse is over while shooters are selected. */
+	const TArray<FWarWallPlace>& WallPlaces() const { return OnWall; }
 	void CancelQueued(int32 Index);
 	/** All of it, and what repeats. */
 	void EmptyQueue();
@@ -235,6 +255,13 @@ private:
 
 	void PaintBars(float Scale);
 	void PaintPlacing(float Scale);
+	/** The pieces of a wall that is being drawn. */
+	void PaintLine(float Scale);
+	/** Where shooters may stand on a wall: green while free, red when taken. */
+	void PaintWallPlaces(float Scale);
+	void LookForWallPlaces();
+	/** Works out what is in hand anew: its place and turn, the line, and why not. */
+	void Aimed();
 	void PaintRally(float Scale);
 	/** While Shift is held: the way of the selected units through all their orders. */
 	void PaintRoutes(float Scale);
@@ -262,6 +289,7 @@ private:
 	/** Kept from one trade to the next; nothing before the first. */
 	TOptional<FWarTrading> Trading;
 	FWarPlacing InHand;
+	TArray<FWarWallPlace> OnWall;
 	FName Aiming;
 	FString Hint;
 	FString Warning;

@@ -134,6 +134,8 @@ public:
 	 */
 	ERTSWalk Walk(ACharacter& Unit, const FVector& To, float Within, bool bPaths);
 	void Stop(ACharacter& Unit);
+	/** Whether something closes every way to To; false without a nav mesh. */
+	bool IsShut(const ACharacter& Unit, const FVector& To) const;
 	bool IsWalking(const ACharacter& Unit) const;
 	/** The points still ahead of a unit that walks here; false when it does not. */
 	bool Way(const ACharacter& Unit, TArray<FVector>& Points) const;
@@ -206,8 +208,8 @@ private:
 	FUnit* Find(const ACharacter& Character);
 	const FUnit* Find(const ACharacter& Character) const;
 	void EndWalk(FUnit& Unit);
-	/** The way to To; false when nothing leads there. */
-	bool FindWay(const ACharacter& Unit, const FVector& To, TArray<FVector>& Path) const;
+	/** The way to To; false when nothing leads there. Whole: whether it ends there and not short of it. */
+	bool FindWay(const ACharacter& Unit, const FVector& To, TArray<FVector>& Path, bool* bWhole = nullptr) const;
 	/** The nearest place on the nav mesh where the unit may stand. */
 	bool Project(const FUnit& Unit, const FVector& At, const FVector& Within, FVector& On) const;
 	void SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh);

@@ -260,4 +260,33 @@ bool FWarGatePassTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarBreachTest, "Buildings.Walls.Breach")
+bool FWarBreachTest::RunTest(const FString&)
+{
+	for (const bool bVictim : {false, true})
+	{
+		FWalled Test;
+		UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+		Nav->OnNavigationBoundsUpdated(Test.World->SpawnActor<AWarTestNavBounds>());
+		TArray<UWarBuilding*> Wall;
+		for (int32 X = -16; X <= 16; ++X) { Wall.Add(Test.Piece(X, 0, Stone, 2)); Wall.Last()->Hits = 60.f; }
+		UWarUnit* Farmer = Test.Unit(TEXT("dwarven-smith"), 2, 0.f, 900.f);
+		Farmer->Stance = EWarStance::StandGround;
+		Test.Run(1.f);
+		Test.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, -900.f);
+		UWarUnit* Idle = Test.Unit(TEXT("dwarf-infantry"), 1, -700.f, -200.f);
+		FWarOrder Go;
+		Go.Kind = bVictim ? EWarOrder::Attack : EWarOrder::AttackMove;
+		Go.Target = bVictim ? Farmer : nullptr;
+		Go.Place = FVector(300.f, 900.f, 0.f);
+		Test.Match->Order(1, {Axe}, Go, false);
+		const float Took = Test.Until([&] { return Axe->Place().Y > 300.0; }, 90.f);
+		const int32 Fallen = 33 - Test.Standing(true, 2).Num();
+		TestTrue(FString::Printf(TEXT("%s: through the wall in %.0f s, %d pieces fell, at %s"), bVictim ? TEXT("attack") : TEXT("advance"), Took, Fallen, *Axe->Place().ToCompactString()), Took > 0.f && Fallen >= 1 && Fallen <= 3);
+		TestTrue(TEXT("one without an order leaves the wall beside it alone"), Idle->IsAlive() && Wall[12]->Hits >= 60.f && Wall[13]->Hits >= 60.f);
+	}
+	return true;
+}
+
 #endif

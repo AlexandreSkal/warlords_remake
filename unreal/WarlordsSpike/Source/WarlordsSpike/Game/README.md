@@ -87,13 +87,15 @@ Commands (`FWarCommand`): Subject is the building unless said otherwise.
 | Verb | Fields | Does |
 |---|---|---|
 | `place` | Units (builders), What, Place, Number (turns of 45 degrees), bQueue | sends the nearest builder; on arrival he pays, places the site and works in it |
+| `wall` | Units (builders), What, Place, To, Number (1: by the other corner), bQueue | a wall from Place to To; the builders share its pieces, each paid when its work begins |
+| `lock` | Subject (a gate) | shuts it to its own side too, or opens it |
 | `train` | Subject, What, Number (1: turn repeating on or off) | queues a unit |
 | `research` | Subject, What | queues a research |
 | `upgrade` | Subject | queues the next level |
 | `cancel` | Subject, Number (place in the queue; -1: all) | takes it out, pays back |
 | `repair` | Subject, Number (1: fast) | pays for the missing hits, which come back in time |
 | `leave` | Subject (a site) | puts the builder out; the site waits |
-| `unload` | Subject (a tower), Units (one, or none for all) | lets out who is inside |
+| `unload` | Subject (a tower, or a piece of a stone wall), Units (one, or none for all) | lets out who is inside; brings down who is on the wall |
 | `rally` | Subject, Place | where new units go |
 | `stop` | Units | forget their orders and stand |
 | `raze` | Subject | destroys an own building or mine |
@@ -112,14 +114,24 @@ Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost
 which counts the Merchant skill of its hero.
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
-`Garrison` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
+`Garrison`, `Climb` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
 Combat. Priorities of a right click: attack an enemy 100, work in an own mine
-90, help build or repair 80, go into a tower 75, convert 70, move 0.
+90, help build or repair 80, go into a tower 75, up on a wall 74, convert 70, move 0.
 
 `UWarGarrison` (in `Buildings/`) has the units inside a tower (T475), kept in `UWarBuilding::Crew`:
 who may go in, what each gives, how they come out. `UWarCombat::Fighter` of a tower counts
 them already. `FWarFighter::DamageType` and `Missile` are those of the tower with its
 crew, so do not read them from its sheet. Values: `content/mechanics/garrison.json`.
+
+Walls (T578), in `Buildings/`: `UWarWalls` has the grid of pieces (2x2 cells), whether a piece is a block or a
+section (`ShapeOf`), what hangs together (`Joined`), lines and gates. A sheet says it with `wall`: `of` (stone,
+wood), `walkway` (cm; shooters may stand there) and `gate`. The ground in an open gate is a nav area of its
+side (`WarGateAreas.h`), which `UWarWalls::WaysOf` leaves out of the ways of the others; ask the nav mesh with
+that filter. `UWarWallShooters` has who stands on a wall: he is on the map, `UWarUnit::Upon()` is his piece,
+and any order that would walk brings him down first. Values: `content/mechanics/wall-shooters.json`.
+An army sent by an order through a closed wall breaks the nearest piece (`UWarCombat::Breach`).
+A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
+after it, the part stays on the nav mesh for good.
 
 `Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
 answers who fights whom, fear, mana and expected damage; `WarRules` has the

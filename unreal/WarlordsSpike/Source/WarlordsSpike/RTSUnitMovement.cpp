@@ -348,7 +348,14 @@ ERTSWalk URTSUnitMovement::Walk(ACharacter& Character, const FVector& To, float 
 	return ERTSWalk::Walking;
 }
 
-bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, TArray<FVector>& Path) const
+bool URTSUnitMovement::IsShut(const ACharacter& Unit, const FVector& To) const
+{
+	TArray<FVector> Path;
+	bool bWhole = false;
+	return FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()) && FindWay(Unit, To, Path, &bWhole) && !bWhole;
+}
+
+bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, TArray<FVector>& Path, bool* bWhole) const
 {
 	WAR_TIME(PathFind);
 	const FVector From = Where(Character) - FVector(0.f, 0.f, Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
@@ -366,6 +373,10 @@ bool URTSUnitMovement::FindWay(const ACharacter& Character, const FVector& To, T
 	if (!Found.IsSuccessful() || !Found.Path.IsValid())
 	{
 		return false;
+	}
+	if (bWhole)
+	{
+		*bWhole = !Found.IsPartial();
 	}
 	Path.Reset();
 	for (const FNavPathPoint& Point : Found.Path->GetPathPoints())
