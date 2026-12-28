@@ -704,7 +704,6 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
-	else if (Id == TEXT("upgrade")) { Ask(TEXT("upgrade"), Building); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }

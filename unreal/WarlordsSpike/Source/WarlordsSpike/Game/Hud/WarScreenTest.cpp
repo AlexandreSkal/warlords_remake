@@ -364,7 +364,7 @@ bool FWarScreenProduceTest::RunTest(const FString&)
 	{
 		Test.Asked.Reset();
 		bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Press(TEXT("upgrade"));
-		TestTrue(TEXT("U asks for the next level"), Test.Last(TEXT("upgrade"), NAME_None) && Test.Asked.Last().Subject == Citadel);
+		TestTrue(TEXT("without the page of the building nothing asks for the next level"), Test.Asked.IsEmpty());
 	}
 	Screen.PressKey(EKeys::X);
 	Screen.Click(nullptr, FVector(2000.f, 2000.f, 0.f), false);
@@ -435,7 +435,12 @@ bool RaiseThrough(FAutomationTestBase& Of, FName Type, int32 Top, TFunctionRef<F
 		const UStaticMeshComponent* Body = CastChecked<UStaticMeshComponent>(Model->GetRootComponent());
 		const auto Seen = [&] { return GetNameSafe(Body->GetStaticMesh()); };
 		const auto Share = [&] { return Body->GetCustomPrimitiveData().Data[0]; };
-		const auto Ask = [&] { Screen.Refresh(); bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Press(TEXT("upgrade")); };
+		const auto Ask = [&] 
+		{
+			Screen.Refresh();
+			if (Screen.Dialog() != EWarDialog::Produce) { bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce")); }
+			bKeys ? (void)Screen.PressKey(EKeys::U) : Screen.Pick(TEXT("upgrade"));
+		};
 		Player->Select({House});
 		for (int32 Level = 2; Level <= Top; ++Level)
 		{

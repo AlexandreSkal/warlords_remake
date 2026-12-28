@@ -637,14 +637,16 @@ with its three versions by distance. Rebuild:
 
 ### Placing a building (T569)
 
-- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, with two numbers in
-  `content/balance/buildings/`: `over`, cells the finished model reaches past its box, and `room`, cells where the works for
-  its next level stand (crane, stock). `room` is free again at the last level. `Buildings.Works` measures both on the meshes:
-  after importing a new building or level, correct the numbers until it passes.
+- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, and `over` in
+  `content/balance/buildings/`: cells the finished model reaches past its box. `Buildings.Works` measures it on the meshes.
+- Nothing is kept free for works (T585; T569 did, and the owner found it far too much ground). They give way instead:
+  `UWarBuilding::FreeForWorks` says where the neighbours and mines begin on each side, `ARTSBuilding::SetFree` hands it to the
+  materials of sites and raises (primitive data 5-8), and those cut what stands farther out and leave out a crane that does
+  not fit whole. The crane is read from `move` in building.json (`w` its wheel, `m` its mast). A checkout needs
+  `import_building.py <Name> --look` for every building with a site or a raise, about 25 s each, or their material files.
 - `Turns` are of 45 degrees everywhere (`War::Turned`). Aslant a building snaps to half cells, so that walls can join.
 - The see-through model is `WarBuildingLook::InHand` with `M_Placing`. A checkout needs
   `scripts/headless.sh scripts/ue/make_placing.py` once; without it only the grid is shown.
-- The site of a **new** building (crane, scaffolding) may still pass its box for as long as it is built; nothing reserves that.
 
 ### What is left of a destroyed building (T452)
 
