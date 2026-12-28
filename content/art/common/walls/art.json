@@ -141,6 +141,94 @@
         }
       ],
       "title": "Moderna: Trançado e Arco"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:20:47.712Z",
+          "author": "claude",
+          "note": "Stone wall with walkway, doors and steps; wooden wall of upright pointed logs, open log blockhouses",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2023146,
+              "sha256": "96091ca57c9a1f205b04f342510665f18a88e385170f825f221bb7a0f20b6775"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3098892,
+              "sha256": "75fe00441c84d33e23a9247206825535cb7c6ffd6e5a0f531fe0bf73db728bba"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/manned-prompt.txt + manned-d.txt",
+            "references": [
+              "option-b v001 in-game",
+              "scale guide-manned",
+              "three pictures of Age of Empires IV sent by the owner, not in git"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Merlons missing on the far side of the straight stone sections in the match picture"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VB02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T00:20:47.861Z",
+          "author": "claude",
+          "note": "Same stone wall; wooden wall of lying logs with points above, blockhouses and gate with shingle roofs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1895623,
+              "sha256": "5de956daa872caab403453228b42b69655b07e2f6195e4b644e19c02d5024c5b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3217812,
+              "sha256": "2db7d9c3c526900e4b8d12aa4283bad868480b1dbd89c541e0142b3299caa785"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/common/walls/manned-prompt.txt + manned-e.txt",
+            "references": [
+              "option-b v001 in-game",
+              "scale guide-manned",
+              "three pictures of Age of Empires IV sent by the owner, not in git"
+            ]
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "No steps from the walkway up to the posts"
+          },
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VB03"
+        }
+      ],
+      "title": "Pedra com besteiros, madeira"
     }
   }
 }

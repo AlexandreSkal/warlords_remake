@@ -1,12 +1,15 @@
 """Scale guide of the walls and the gate: plain blocks seen by the game camera (T570).
 
-    blender -b --factory-startup -P blockout.py -- <dwarf light-set.glb> <out_dir>
+    blender -b --factory-startup -P blockout.py -- <dwarf light-set.glb> <out_dir> [name of one picture]
 
 Metres of the match (a building cell is 1 m, T530), front -Y. Measured on the WBC2 sprites Bwg0-2 and
 Bwra (about 31 pixels for 2 cells): post 2 x 2 m, section 2 m long and 1.15 m thick, both 2.5 m high;
 rampart 2 x 2 cells, sticks up to 2 m. The gate is ours: 4 cells long, opening 2.8 m wide and 2.4 m high.
 Writes guide-game.png (open gate, dwarves), guide-game-8m.png (a gate of 8 m, to compare) and
 guide-sheet.png (closed gate, on white).
+Second round, after the owner's pictures of 2026-12-27: guide-manned.png and guide-manned-sheet.png. The stone wall is 1.5 m
+thick with a walkway at 2.1 m and one crossbow for every two sections, a door at the foot of the posts; a post stands on
+each side of a gate, so the opening is 3.4 m; the wooden wall is a closed palisade with a gate of its own.
 """
 import math
 import random
@@ -15,7 +18,7 @@ import sys
 import bpy
 from mathutils import Vector
 
-DWARF, OUT = sys.argv[sys.argv.index("--") + 1:]
+DWARF, OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
 PITCH, HFOV, GROUND, HEIGHT = 38, 54, 24.0, 1.40
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete()
@@ -34,6 +37,9 @@ M = {k: material(k, c) for k, c in {"stone": (.2, .18, .16), "top": (.42, .35, .
                                     "blue": (.03, .11, .4), "fire": (.9, .4, .03), "ground": (.13, .15, .07)}.items()}
 
 
+CUBES = {}
+
+
 def paint(mat):
     o = bpy.context.object
     o.data.materials.clear()
@@ -43,8 +49,15 @@ def paint(mat):
 
 def box(mat, low, high):
     low, high = Vector(low), Vector(high)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(low + high) / 2)
-    paint(mat).scale = high - low
+    if mat not in CUBES:  # one mesh for all: an operator for each box is slow
+        a = .5
+        CUBES[mat] = bpy.data.meshes.new(mat)
+        CUBES[mat].from_pydata([(x, y, z) for x in (-a, a) for y in (-a, a) for z in (-a, a)], [],
+                               [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+        CUBES[mat].materials.append(M[mat])
+    o = bpy.data.objects.new(mat, CUBES[mat])
+    bpy.context.collection.objects.link(o)
+    o.location, o.scale = (low + high) / 2, high - low
 
 
 def stick(p, q, r=0.055):
@@ -170,10 +183,10 @@ def dwarves(spots):
     source = [(o.data, o.matrix_world.copy()) for o in meshes]
     for o in list(bpy.context.selected_objects):
         o.hide_render = True
-    for i, (x, y) in enumerate(spots):
+    for i, (x, y, *up) in enumerate(spots):
         root = bpy.data.objects.new(f"dwarf{i}", None)
         bpy.context.collection.objects.link(root)
-        root.scale, root.location = (k, k, k), (x, y, -low * k)
+        root.scale, root.location = (k, k, k), (x, y, (up[0] if up else 0) - low * k)
         root.rotation_euler.z = 0.6 * math.sin(i * 7)
         for data, matrix in source:
             o = bpy.data.objects.new(f"dwarf{i}", data)
@@ -203,12 +216,83 @@ def shot(name, size, white=False):
     bpy.ops.render.render(write_still=True)
 
 
+def tall_post(cx, cy):
+    """Square block, half a metre over the walkway, with a door at its foot."""
+    block(cx, cy, 2, 2, 2.7, merlons=(4, 4))
+    box("wood", (cx - .35, cy - 1.05, 0), (cx + .35, cy - .9, 1.5))
+
+
+def walk(cx, cy, along="x"):
+    block(cx, cy, *((2, 1.5) if along == "x" else (1.5, 2)), sides="y" if along == "x" else "x")
+
+
+def leaves(cx, cy, half, opened, high):
+    for s in (-1, 1):
+        if opened:
+            box("wood", (cx + s * half - .08, cy + .5, 0), (cx + s * half + .08, cy + .5 + half, high))
+        else:
+            box("wood", (min(cx, cx + s * half) + .02, cy - .3, 0), (max(cx, cx + s * half) - .02, cy - .12, high))
+
+
+def palisade(x0, x1, cy):
+    r, n = random.Random(int(x0 * 10)), round((x1 - x0) / .25)
+    for i in range(n):
+        x = x0 + (x1 - x0) * (i + .5) / n
+        stick((x, cy, 0), (x, cy, r.uniform(1.9, 2.15)), .13)
+    box("blue", (x0, cy - .17, .45), (x1, cy - .1, .7))
+    box("wood", (x0, cy + .1, 1.3), (x1, cy + .22, 1.45))
+
+
+def log_post(cx, cy):
+    box("wood", (cx - .95, cy - .95, 0), (cx + .95, cy + .95, 2.4))
+    box("blue", (cx - 1, cy - 1, .45), (cx + 1, cy + 1, .7))
+    for t in range(8):
+        u = -.9 + 1.8 * t / 7
+        for x, y in ((u, -.9), (u, .9), (-.9, u), (.9, u)):
+            stick((cx + x, cy + y, 2.2), (cx + x, cy + y, 3.0), .1)
+
+
+def manned(opened):
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    y, f = 3.0, -4.2
+    for s in (-1, 1):  # gate of 4 cells, a post on each side of it, two sections, a post
+        tall_post(s * 3, y)
+        walk(s * 5, y)
+        walk(s * 7, y)
+        tall_post(s * 9, y)
+        box("stone", (s * 2 - .3 * (s > 0), y - .75, 0), (s * 2 + .3 * (s < 0), y + .75, 2.5))
+    box("stone", (-2, y - .75, 2.5), (2, y + .75, 3.0))
+    box("top", (-2, y - .82, 3.0), (2, y + .82, 3.2))
+    for i in range(4):
+        for s in (-1, 1):
+            box("top", (-1.7 + i, y + s * .7 - .14, 3.2), (-1.3 + i, y + s * .7 + .14, 3.65))
+    leaves(0, y, 1.7, opened, 2.45)
+    walk(9, y + 2, "y")
+    walk(9, y + 4, "y")
+    tall_post(9, y + 6)
+    for s in (-1, 1):
+        log_post(s * 3, f)
+        palisade(*sorted((s * 4, s * 8)), f)
+        log_post(s * 9, f)
+        box("wood", (s * 2 - .2, f - .2, 0), (s * 2 + .2, f + .2, 2.9))
+    box("wood", (-2, f - .25, 2.5), (2, f + .25, 2.9))
+    leaves(0, f, 1.8, opened, 2.3)
+
+
 WALKERS = [(-.7, -.4), (.5, .3), (-.3, 1.6), (.8, 2.6), (5.6, -2.0), (5.8, -4.6), (-9, -.5), (-4, .2)]
-for name, long, opened in (("guide-game", 4, True), ("guide-game-8m", 8, True), ("guide-sheet", 4, False)):
-    scene(long, opened)
+TOP = 2.1
+CROWD = [(-6, 3, TOP), (6, 3, TOP), (9, 6, TOP), (-.6, 1.0, 0), (.6, 2.4, 0), (9.3, 1.0, 0), (-.5, -5.8, 0), (.5, -4.0, 0), (10.8, -5.4, 0), (-8, .6, 0)]
+for name, build, opened, people in (("guide-game", lambda: scene(4, True), True, WALKERS), ("guide-game-8m", lambda: scene(8, True), True, WALKERS),
+                                    ("guide-sheet", lambda: scene(4, False), False, []), ("guide-manned", lambda: manned(True), True, CROWD),
+                                    ("guide-manned-sheet", lambda: manned(False), False, [])):
+    if ONLY and name not in ONLY:
+        continue
+    GROUND = 31.0 if "manned" in name else 24.0
+    build()
     light()
     if opened:
-        dwarves(WALKERS)
+        dwarves(people)
         bpy.ops.mesh.primitive_plane_add(size=300)
         paint("ground")
     shot(name, (1536, 864), white=not opened)

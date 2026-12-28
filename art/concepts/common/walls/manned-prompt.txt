@@ -1,0 +1,32 @@
+Use your image generation tool. Make exactly two separate landscape 16:9 images and save them in the current folder as in-game.png and sheet.png (copy the full size originals from where the tool stores them, never shrink them). Make in-game.png first, then sheet.png with in-game.png as a further reference, so that both show the same walls. Look at each result and check it against the PARTS list and the LAYOUT; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the WALLS of a dark, realistic, grown-up fantasy real-time strategy game: a strong wall of STONE with a walkway where crossbowmen stand, a cheap wall of WOOD, and a gate in each.
+
+REFERENCES
+Image 1 (guide-manned.png): plain blocks seen by the real game camera. Exact camera, framing, LAYOUT and SCALE of in-game.png. The blocks give size and place, not surface. Stiff arms mean nothing.
+Image 2 (guide-manned-sheet.png): the same without people and with the gates closed: layout of sheet.png.
+Image 3 (own.png): our earlier drawing: material, colour, iron anvil shields, riveted blue band and square merloned posts of the STONE wall to keep.
+Image 4 (stone.png): the kind of stone wall wanted: a broad paved walkway behind merlons with archers on it, steps up to the towers, small doors at the foot of the wall, buttresses. Take the idea and the solidity, not its round towers, its curves or its exact design.
+Images 5 and 6 (palisade.png, logs.png): two wooden walls. Ours lies BETWEEN them, see the parts. Do not copy either; their red is not ours.
+
+LAYOUT (count it): back row, stone, from left to right: square POST, two straight sections, square POST, GATE, square POST, two sections, square POST at the corner; from there the wall turns away from the camera: two sections and one more square POST. Front row, wood: square BLOCKHOUSE, wall, square BLOCKHOUSE, GATE, square BLOCKHOUSE, wall, square BLOCKHOUSE. Every line begins and ends with a SQUARE block, wider in depth and higher than the wall between; one stands on each side of a gate. All straight, all square, no round tower.
+
+SCALE: a dwarf is 1.40 m. Stone wall: walkway 2.1 m above the ground, 1.5 m broad; posts 2 x 2 m, top 2.8 m. Gates 4 m long, opening 3.4 m wide, 2.4 m high. Wooden wall 2 m high, its blockhouses 2 x 2 m, 2.4 m high and pointed logs above.
+
+PARTS, STONE:
+1. Post - square block of large uneven grey-brown mountain stone, iron clamps at the corners, pale parapet lip on corbels, 4 thick square merlons on every side.
+2. Section - the same stone, a broad paved walkway, thick square merlons on BOTH long sides, also on the side of the camera.
+3. Shield - one dark iron shield with a flat black anvil in a shallow arched niche on each section.
+4. Band - a band of forged iron painted worn BLUE near the foot all along, large rivets.
+5. Door - a small heavy oak door with iron straps at the foot of each post, on the camera side: this is where the crossbowmen go in.
+6. Steps - two or three stone steps from the walkway up into each post.
+7. Fire - one small iron brazier only on the two posts beside the gate.
+8. Gate - heavy lintel with merlons between the two posts, the anvil shield in its middle, two leaves of dark oak with riveted iron.
+9. Crossbowmen (only in in-game.png) - three, one in the middle of each straight run, standing on the walkway, aiming outwards over the merlons, the whole upper body visible above the stone.
+PARTS, WOOD:
+@PARTS@
+
+FOR ALL: realistic materials like a photograph of a real place, old and weathered: rain streaks, chips, mud at the foot. Shapes few, big and clear, so that they read from this high camera. Team colour one worn medium blue #2F5FA8, only where the parts say so. No cartoon, no toy look, no letters, no text, no interface, no glowing magic.
+
+in-game.png: camera, framing and layout of image 1. Open grass with trodden mud along the walls and a dirt road through both gates, overcast daylight. Both gates OPEN, leaves folded back behind them; dwarf crossbowmen in brown padded coats, blue cloth and iron hats, as SMALL as in image 1 and at the same places. No other building.
+sheet.png: camera and layout of image 2, both gates CLOSED, plain pure white background, no ground, no shadow on the ground, no people, flat even light.
