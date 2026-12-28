@@ -781,8 +781,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1032,6 +1032,48 @@
         }
       ],
       "title": "Mithril"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:02.074Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148632,
+              "sha256": "59d71fe9fe5ceba5a55c5da260bc53bd2c3803346c5da1b73123edf37067eedf"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 271068,
+              "sha256": "cdbef71869dbc80df7e2eaaa54dbf55b4664e1f0a2477132190da2040488c345"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/foundry",
+              "turn": 290,
+              "up": 32,
+              "id": "foundry",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1067,6 +1109,11 @@
     },
     "animation": {
       "done": "2026-12-26T14:15:20.787Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T19:48:04.127Z",
       "by": "owner",
       "concept": "v001"
     }

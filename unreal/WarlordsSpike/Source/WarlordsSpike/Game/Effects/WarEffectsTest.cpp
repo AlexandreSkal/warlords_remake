@@ -162,6 +162,51 @@ bool FWarEffectsTrailTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarEffectsTitanTest, "Effects.Titan")
+bool FWarEffectsTitanTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	Test.Kill(TEXT("titan-dwarf"), 0.f);
+	TestEqual(TEXT("lightning leaves no blood"), Test.Blood(), 0);
+	TestEqual(TEXT("the orb grows round him"), Test.Effects.Orbs(), 1);
+	Test.Run(1.f);
+	TestEqual(TEXT("nothing is burnt before it bursts"), Test.Scorched(), 0);
+	Test.Run(0.3f);
+	TestEqual(TEXT("then the orb is gone"), Test.Effects.Orbs(), 0);
+	TestEqual(TEXT("and has left its mark and its ring"), Test.Scorched() + Test.Effects.Rings(), 2);
+	int32 Most = 0;
+	for (int32 Step = 0; Step < 80; ++Step)
+	{
+		Test.Run(0.05f);
+		Most = FMath::Max(Most, Test.Effects.Rings());
+	}
+	TestTrue(TEXT("rings open where the balls come down"), Most >= 3);
+	TestEqual(TEXT("a mark for each of the ten and one for him"), Test.Scorched(), 11);
+	TestEqual(TEXT("no ring stays"), Test.Effects.Rings(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsLightningTest, "Effects.Lightning")
+bool FWarEffectsLightningTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	static FWarMissileKind Lightning;
+	Lightning.Id = TEXT("lightning");
+	Lightning.Speed = 2600.f;
+	FWarShot Shot;
+	Shot.Kind = &Lightning;
+	Shot.From = FVector(0.f, 0.f, 210.f);
+	Shot.To = FVector(1300.f, 0.f, 90.f);
+	Shot.bHarmless = true;
+	Test.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	Test.Run(0.3f);
+	TestEqual(TEXT("nothing is burnt on its way"), Test.Scorched(), 0);
+	Test.Run(0.4f);
+	TestEqual(TEXT("the ground is burnt where it strikes"), Test.Scorched(), 1);
+	return true;
+}
+
 WAR_TEST(FWarEffectsColourTest, "Effects.BloodColour")
 bool FWarEffectsColourTest::RunTest(const FString&)
 {

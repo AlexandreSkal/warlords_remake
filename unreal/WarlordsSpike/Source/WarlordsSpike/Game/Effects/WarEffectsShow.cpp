@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon|titan|titan-death> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Combat/WarMissiles.h"
@@ -72,7 +72,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon|titan|titan-death> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -189,6 +189,36 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			const float Part = Index / 12.f;
 			Scene.Later(0.8f + 0.55f + Part * 2.4f, [=] { Scene.Scorch(FMath::Lerp(To, End, Part), 170.f, 1); });
 		}
+	}
+	else if (Args[0] == TEXT("titan"))
+	{
+		// By the rules too, against some who can take a few blows.
+		Match->Teach(EWarOrder::Garrison, [](UWarUnit&, FWarOrder&, float) { return EWarStep::Going; });
+		UWarUnit* King = Scene.Unit(TEXT("titan-dwarf"), 1, -480.f, 330.f, -30.f);
+		Scene.Group(Infantry, 2, 330.f, -200.f, 150.f, 4, 2);
+		for (UWarBody* Body : Match->Bodies())
+		{
+			if (UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit != King)
+			{
+				Unit->Hits = Unit->MaxHits = 150.f;
+				FWarOrder Wait;
+				Wait.Kind = EWarOrder::Garrison;
+				Unit->Give(Wait);
+			}
+		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("titan-death"))
+	{
+		const TWeakObjectPtr<UWarBody> King(Scene.Unit(TEXT("titan-dwarf"), 2, 0.f, 0.f, -45.f));
+		Scene.Group(Infantry, 1, 1150.f, 800.f, 225.f, 3, 2);
+		Scene.Group(Infantry, 2, -1000.f, 1000.f, -45.f, 3, 2);
+		for (UWarBody* Body : Match->Bodies())
+		{
+			if (UWarUnit* Unit = Cast<UWarUnit>(Body)) { Unit->Stance = EWarStance::StandGround; }
+		}
+		Match->Begin();
+		Scene.Later(0.8f, [=] { if (King.IsValid()) { King->Hurt(100000.f, nullptr); } });
 	}
 	else if (Args[0] == TEXT("dragon"))
 	{

@@ -4,6 +4,20 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float3(age, Shape.w, Seed.x);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 7.5 && Shape.w < 8.5)
+{
+	// One flash of lightning on a card from end to end, turned to the eye.
+	float3 way = Speed.xyz, side = cross(normalize(way), View.ViewToTranslatedWorld[2].xyz);
+	side /= max(length(side), 0.05);
+	return Birth.xyz + way * UV.x + side * (UV.y - 0.5) * Shape.y - P;
+}
+if (Shape.w > 6.5)
+{
+	// A ball of lightning, or its light: flies as thrown, and stands before what is inside it.
+	float across = lerp(Shape.y, Shape.z, 1.0 - (1.0 - age) * (1.0 - age));
+	float3 ball = Birth.xyz + Speed.xyz * t - float3(0, 0, 0.5 * Shape.x * t * t) - normalize(View.ViewToTranslatedWorld[2].xyz) * across * 0.4;
+	return ball + (View.ViewToTranslatedWorld[0].xyz * (UV.x - 0.5) + View.ViewToTranslatedWorld[1].xyz * (0.5 - UV.y)) * across - P;
+}
 if (Shape.w > 5.5)
 {
 	// A flame that climbs from its foot, upright in the world. Look.z: where its film is, and 4 more for the second film.

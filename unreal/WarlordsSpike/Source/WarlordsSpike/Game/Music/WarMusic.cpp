@@ -4,6 +4,7 @@
 #include "Engine/World.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarVictory.h"
+#include "Game/Sound/WarVolume.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
 #include "Game/WarCatalog.h"
@@ -210,8 +211,9 @@ void UWarMusic::Tick(float DeltaTime)
 		Now = Wanted;
 		Left.Reset();
 	}
-	const float Full = Number(TEXT("volume")) / 100.0 * FMath::Max(Volume.GetValueOnGameThread(), 0.f);
-	const float Goal = GetWorld()->GetSubsystem<UWarVoices>()->IsSpeaking() ? Full * Number(TEXT("under-voice")) / 100.0 : Full;
+	const float Full = Number(TEXT("volume")) / 100.0 * FMath::Max(Volume.GetValueOnGameThread(), 0.f) * War::Loudness(EWarVolume::Music);
+	const UWarVoices& Voices = *GetWorld()->GetSubsystem<UWarVoices>();
+	const float Goal = Voices.IsSpeaking() && Voices.Loudness() > 0.f ? Full * Number(TEXT("under-voice")) / 100.0 : Full;
 	const float Real = FMath::Max(FApp::GetDeltaTime(), DeltaTime); // a paused match has no time of its own
 	Loud = bPlaying ? FMath::FInterpConstantTo(Loud, Goal, Real, FMath::Max(Full, Loud) / StepBackSeconds) : Goal;
 	if (Component)

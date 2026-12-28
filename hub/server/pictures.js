@@ -8,10 +8,11 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { usable } from './art-flow.js';
 import { addFile, mediaUrl, readArt } from './art.js';
-import { loadPictures, pictureFile, pictureSlot, picturesFolder } from './card-picture.js';
+import { loadPictures, pictureFile, pictureSlot, picturesFolder, publishPicture } from './card-picture.js';
 import { loadCatalog } from './catalog.js';
 
 const execute = promisify(execFile);
+const loadSharp = async () => (await import('sharp')).default;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const [stage, slot] = pictureSlot.split('/');
 const exists = file => access(file).then(() => true, () => false);
@@ -70,7 +71,7 @@ export function createPictures({ content, media, reference, blender, script, des
     const made = art.slots[pictureSlot];
     const latest = usable(made).at(-1);
     const clips = clipsOf(art);
-    const { art: _, id: __, ...last } = latest?.tool?.picture ?? card.recipe ?? {};
+    const { art: _, id: __, painted: ___, ...last } = latest?.tool?.picture ?? card.recipe ?? {};
     const shown = await exists(join(picturesFolder(content), card.id + '.png'));
     const wait = isBuilding(art) ? (newest(art, 'model/light') ? null : 'It needs its light model first.')
       : clips.length ? null : 'It needs an animation first, for its pose.';
@@ -130,5 +131,27 @@ export function createPictures({ content, media, reference, blender, script, des
     return run;
   };
 
-  return { load, stateOf, make };
+  // A drawing somebody painted (T587) goes straight into the game; the owner asks for another one in the Hub.
+  async function paint({ race, unit, drawing, author = 'agent', note = '', tool = {} }) {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const { list, ...names } = await load();
+    const card = cardOf(art, { list, ...names });
+    if (!card) throw fail(409, art.name + ' has no card in the game, or another style is on it.');
+    const { size } = list;
+    const sharp = await loadSharp();
+    const { width, height } = await sharp(drawing).metadata().catch(() => { throw fail(400, 'This is not a picture.'); });
+    if (Math.min(width, height) < size || Math.abs(width - height) > 0.05 * width) throw fail(400, 'The drawing must be a square of at least ' + size + ' px.');
+    const small = await sharp(drawing).removeAlpha().resize(size, size, { fit: 'cover' }).png().toBuffer();
+    const large = await sharp(drawing).removeAlpha().resize(1024, 1024, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 90 }).toBuffer();
+    const target = { race, unit, stage, slot, author };
+    const added = await addFile({ content, media }, { ...target, name: pictureFile, data: [small], title: 'Picture on the cards', note,
+      tool: { ...tool, picture: { ...card.recipe, id: card.id, art: race + '/' + unit, painted: true } } });
+    const version = added.slots[pictureSlot].versions.at(-1).id;
+    const { slots } = await addFile({ content, media }, { ...target, name: 'drawing.webp', data: [large], version });
+    await publishPicture(content, join(content, 'art', race, unit), slots[pictureSlot].versions.at(-1));
+    return { id: card.id, name: art.name, version };
+  }
+
+  return { load, stateOf, make, paint };
 }

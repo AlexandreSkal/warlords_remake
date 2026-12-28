@@ -2102,8 +2102,8 @@
       "title": "Melhoria para o nível 5"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2160,8 +2160,8 @@
       "title": "No jogo"
     },
     "model/level-2-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2225,8 +2225,8 @@
       "title": "Nível 2 no jogo"
     },
     "model/level-3-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2290,8 +2290,8 @@
       "title": "Nível 3 no jogo"
     },
     "model/level-4-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2355,8 +2355,8 @@
       "title": "Nível 4 no jogo"
     },
     "model/level-5-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2652,6 +2652,48 @@
         }
       ],
       "title": "Royal Messenger"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:00.559Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148067,
+              "sha256": "7bf6e4c4a75b659ef65e67c95c89b3475f110fe3fa24f554bd9c448d45460b4f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 232766,
+              "sha256": "f1def62ca91e117b735880b72d8ad55ba4477a334ce23fe3dab25d4e17ccbe01"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/citadel-wbc2",
+              "turn": 270,
+              "up": 35,
+              "id": "citadel",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -2687,6 +2729,11 @@
     },
     "animation": {
       "done": "2026-12-26T03:15:58.603Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T12:03:46.911Z",
       "by": "owner",
       "concept": "v001"
     }

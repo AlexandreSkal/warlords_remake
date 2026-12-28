@@ -787,8 +787,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -960,6 +960,48 @@
         }
       ],
       "title": "Siegecraft"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:05.316Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 125289,
+              "sha256": "447aa58e23bbf43a3da3e344d87da5a1c0a79201e25a459058948e8958ed1e6a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 172802,
+              "sha256": "d11b962a299a93ad2d81e9824cf065a997b61dfe613637fec690287a6d85a4ed"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/college",
+              "turn": 270,
+              "up": 28,
+              "id": "college",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -995,6 +1037,11 @@
     },
     "animation": {
       "done": "2026-12-27T11:26:05.889Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-27T11:45:16.498Z",
       "by": "owner",
       "concept": "v001"
     }

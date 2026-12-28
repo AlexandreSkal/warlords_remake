@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { addFile, approveVersion, createArt, readArt, requestVersion } from '../server/art.js';
 import { createPictures } from '../server/pictures.js';
 
@@ -94,4 +95,24 @@ test('it refuses a view that makes no sense, a lost model and a broken tool', as
   const broken = await setup(t, 'false');
   await broken.add(lord, 'animation', 'idle', 'Idle.glb');
   await assert.rejects(broken.pictures.make(lord), { status: 503 });
+});
+
+test('a painted one goes straight into the game, keeps the drawing and says that it is painted', async t => {
+  const { content, pictures, add, state, game } = await setup(t);
+  const drawing = await sharp({ create: { width: 600, height: 600, channels: 3, background: '#a03020' } }).png().toBuffer();
+  assert.deepEqual(await pictures.paint({ ...lord, drawing, author: 'claude' }), { id: 'dwarf-lord', name: 'Dwarf Lord', version: 'v001' }); // it needs no model
+  const { width, height } = await sharp(await readFile(join(content, 'ui/pictures/dwarf-lord.png'))).metadata();
+  assert.deepEqual([width, height], [256, 256]);
+  assert.deepEqual((await game())['dwarf-lord'], { art: 'dwarves/adgx', painted: true });
+  const { files } = (await readArt(content, lord)).slots['picture/card'].versions[0];
+  assert.deepEqual(files.map(file => file.name), ['card.png', 'drawing.webp']);
+  assert.equal((await state(lord)).state, 'review');
+
+  await pictures.paint({ ...hall, drawing });
+  assert.deepEqual((await game()).citadel, { art: 'dwarves/hall', turn: 315, up: 35, painted: true }); // the side is kept for a 3D one
+  await add(hall, 'model', 'light', 'hall-light.glb');
+  assert.deepEqual((await state(hall)).view, { turn: 315, up: 35 });
+
+  await assert.rejects(pictures.paint({ ...lord, drawing: Buffer.from('x') }), { status: 400 });
+  await assert.rejects(pictures.paint({ ...lord, unit: 'nobody', drawing }), { status: 404 });
 });

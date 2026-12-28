@@ -1311,8 +1311,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1772,6 +1772,50 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:56.153Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 167424,
+              "sha256": "0afd7b59faeecfb13880cd2507fc77698665f701923251edab53015eeb950fc8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 291594,
+              "sha256": "7d09c1f5d98f8aa90e4b47d373e64edf0a5cc799e2688cfed1f6d1ba0b512845"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/ballista",
+              "clip": "idle",
+              "at": 0,
+              "turn": 300,
+              "up": 30,
+              "id": "ballista",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1818,6 +1862,11 @@
     "unreal": {
       "done": "2026-12-25T16:04:13.187Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-25T16:26:11.646Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

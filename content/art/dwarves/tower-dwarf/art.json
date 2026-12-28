@@ -919,8 +919,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -973,6 +973,48 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:05.901Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 115176,
+              "sha256": "b40baabf2d02f924c25c75ef3a044cc9372cf74295b5702f1bfced7d2feaba64"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 138786,
+              "sha256": "979867360513cacb96bbd69f474baba8b9ff6beffc3cbef86eb50ab5b6f77a0c"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/tower-dwarf",
+              "turn": 270,
+              "up": 25,
+              "id": "tower",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1008,6 +1050,11 @@
     },
     "animation": {
       "done": "2026-12-25T15:17:50.228Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-25T16:27:04.704Z",
       "by": "owner",
       "concept": "v001"
     }

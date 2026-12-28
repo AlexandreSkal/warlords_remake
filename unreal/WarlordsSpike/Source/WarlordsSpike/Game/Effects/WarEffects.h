@@ -12,16 +12,21 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
-enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
+enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight };
+
+/** Lightning on the ground; M_FxShock draws each its own way. */
+enum class EWarShock : uint8 { Ring, Creep };
 
 /** The colour of what a body bleeds; the materials know it by its number. */
 enum class EWarBlood : uint8 { Red, Black, Green };
 
 /** One puff as it is born. A Jet is a whole breath: Speed is its way in cm and Falls how far its mouth goes up.
- * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed. The graphics card does the rest until it is gone. */
+ * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed.
+ * A Bolt is one flash of lightning from At to At + Speed, on a card Size wide. An Orb is a ball of it, a Glow only its light; an Orb of Strength 2 bursts.
+ * A Spark of Strength 2 is blue. The graphics card does the rest until it is gone. */
 struct FWarPuff
 {
 	EWarPuff Kind = EWarPuff::Smoke;
@@ -53,6 +58,10 @@ public:
 	int32 Trails() const;
 	/** Mouths that pour fire now. */
 	int32 Jets() const { return Breaths.Num(); }
+	/** Dying titans whose orb has not burst yet. */
+	int32 Orbs() const { return Overloads.Num(); }
+	/** Rings of lightning that open on the ground now. */
+	int32 Rings() const;
 	EWarBlood BloodOf(const UWarBody& Body) const;
 
 	/** What the player chose: 0 none, 1 some, 2 much. */
@@ -60,7 +69,8 @@ public:
 	/** Kept for the next match too. */
 	static void SetBlood(int32 Level);
 
-	void Puff(const FWarPuff& New);
+	/** Its place in the pool, or none when nobody sees it. */
+	int32 Puff(const FWarPuff& New);
 	/** Radius in cm; it spreads for Spreads seconds. Seconds 0: as long as the settings say. */
 	void Stain(EWarStain Kind, const FVector& At, float Radius, float Strength = 1.f, float Spreads = 0.f, float Seconds = 0.f, EWarBlood Colour = EWarBlood::Red);
 
@@ -68,6 +78,9 @@ public:
 	void Bleed(const FVector& At, const FVector& Way, float Strength, EWarBlood Colour = EWarBlood::Red);
 	/** Where a ball of fire bursts. */
 	void Blaze(const FVector& At, float Size = 1.f);
+	/** Where lightning strikes; a Ring wider than 0 opens on the ground, so many cm. */
+	void Strike(const FVector& At, float Size, float Ring);
+	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
@@ -88,8 +101,18 @@ private:
 	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Owed = 0.f, Rolls = 0.f, Smokes = 0.f, Marked = 0.f; int32 Jets = 0; };
 	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
-	/** A lamp that shines on what stands around a breath. */
-	void Shine(const FVector& At, float Strength);
+	struct FOverload { FVector At, Ground; double Born = 0.0; float Seconds = 0.f, Owed = 0.f; int32 Stage = 0; };
+	/** A light that goes out by itself. */
+	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; };
+	/** A lamp that shines on what stands around a breath or a flash. */
+	void Shine(const FVector& At, float Strength, const FLinearColor& Colour = FLinearColor(1.f, 0.36f, 0.08f));
+	/** One flash of lightning between two places. */
+	void Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength = 1.f);
+	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
+	/** The orb round a dying titan; false when it has burst. */
+	bool Grow(FOverload& Each, float DeltaTime);
+	/** The arcs and the tail of a ball of lightning in the air. */
+	void Crackle(const FWarShot& Shot, float DeltaTime);
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
@@ -111,6 +134,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Puffs;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Marks;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Lines;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Shocks;
 	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lamps;
 	int32 LampsLit = 0;
 	TArray<FLying> Lying;
@@ -121,8 +145,14 @@ private:
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
 	TArray<FCrumbling> Crumbles;
+	TArray<FOverload> Overloads;
+	TArray<FFlash> Flashes;
+	TArray<double> RingEnds;                         // one for each instance of Shocks
+	TMap<uint32, TPair<int32, double>> Balls;        // the shots of lightning in the air: the orb of each, and when that was born
+	TArray<double> PuffBorn;
 	TSet<FName> DryTags, DryRaces, DryUnits;
-	int32 NextPuff = 0, NextStain = 0, NextLine = 0, MostStains = 0, MostFallen = 0;
+	int32 NextPuff = 0, NextStain = 0, NextLine = 0, NextShock = 0, MostStains = 0, MostFallen = 0;
 	float BreathSeconds = 0.f, BreathWidth = 0.f, MouthRises = 0.f, BreathLight = 0.f;
+	float OrbRadius = 0.f, OrbStarts = 0.f, OrbBursts = 0.f, BlueLight = 0.f;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;
 };

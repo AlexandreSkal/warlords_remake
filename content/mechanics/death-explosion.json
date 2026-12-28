@@ -3,20 +3,90 @@
   "version": 1,
   "id": "death-explosion",
   "name": "Explodes on death",
-  "status": "proposed",
+  "status": "implemented",
   "category": "combat",
-  "summary": "When the unit dies it explodes and damages units around it.",
+  "summary": "When the unit dies it throws ten blasts to fixed places around it. Each hurts everything near the place where it lands, whoever owns it.",
   "parameters": [
     {
       "id": "damage",
       "type": "number",
-      "description": "Damage dealt to each unit in the radius."
+      "default": 150,
+      "description": "Damage of one blast to each unit and building, before armor."
     },
     {
       "id": "radius",
       "type": "number",
-      "description": "Explosion radius in unit widths."
+      "default": 4,
+      "description": "Cells from the place where a blast lands to the edge of a body that it still hurts."
     }
   ],
-  "notes": "WBC2 manual lists it for all titans; damage and radius are not documented. Not in the simulation."
+  "tables": [
+    {
+      "id": "bursts",
+      "name": "What each unit throws, and when: its clip has to burst then",
+      "columns": [
+        "Unit",
+        "Kind of missile",
+        "Seconds after its death"
+      ],
+      "rows": [
+        [
+          "titan-dwarf",
+          "lightning-ball",
+          1.125
+        ]
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Where the blasts land, from the place of the unit",
+      "columns": [
+        "Cells along x",
+        "Cells along y"
+      ],
+      "rows": [
+        [
+          -5,
+          5
+        ],
+        [
+          -3,
+          -11
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          1,
+          -4
+        ],
+        [
+          -6,
+          12
+        ],
+        [
+          11,
+          -8
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          -11,
+          -4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          -3
+        ]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: 0x517b30 throws, 0x5341a0 hurts, table 0x61a300 has the places; a place off the map is left out. There a blast takes a square of 8 x 8 cells; here a circle of 4 cells, the ring that is seen (T582). The armor is that against the damage type of the unit. In Unreal a unit needs this rule and a row in bursts; the second of the row is the burst frame of its clip (frame 28 at 24 a second for the Titan of the Dwarves)."
 }

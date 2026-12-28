@@ -787,8 +787,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -999,6 +999,48 @@
         }
       ],
       "title": "Morale (III)"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:03.989Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 154805,
+              "sha256": "7f4656d178bc1a3f64f348118e9ed99e26493605598085cbf696019afe682f77"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 294004,
+              "sha256": "fddc9b4932d5200d83dc7a9c78b177c7714cf4ec72e1bfe6a20cace7c2b8f7e8"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/brewery",
+              "turn": 270,
+              "up": 32,
+              "id": "brewery",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1034,6 +1076,11 @@
     },
     "animation": {
       "done": "2026-12-27T02:08:56.799Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-27T02:45:48.959Z",
       "by": "owner",
       "concept": "v001"
     }

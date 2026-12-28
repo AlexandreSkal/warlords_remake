@@ -5,7 +5,7 @@ key H
 150
 click 640 420 right
 200
-key F10
+key F9
 20
 shot {OUT}/panel-on.png
 40
@@ -17,5 +17,5 @@ key F3
 240
 key F2
 240
-key F10
+key F9
 60
