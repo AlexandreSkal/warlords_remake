@@ -1,4 +1,4 @@
-"""Check the rigged Dwarf Hero against the unit standard and the shared skeleton (T583, from T212).
+"""Check the rigged Dwarf Hero against the unit standard and the shared skeleton (T583, from T212), after banner.py (T588).
 
 blender -b --python-exit-code 1 -P verify.py -- <dir with dwarf-hero.blend, SK_DwarfHero.fbx and grip.json>
 """
@@ -16,11 +16,14 @@ def check(ok, text):
     if not ok: bad.append(text)
 
 
+CLOTH = {**{b: 'weapon_l' for b in ('banner_01', 'banner_02', 'banner_l', 'banner_r', 'tail_01')}, 'tail_02': 'tail_01'}      # banner.py, T588
+
+
 def common(where):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = [o for o in bpy.data.objects if o.type == 'MESH']
     check(len(rigs) == 1 and rigs[0].name == shared['object'], f'{where}: one armature named {shared["object"]}')
     bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
-    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r', 'weapon_l': 'hand_l'} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, weapon_r for the hammer, weapon_l for the standard: {len(bones)}')
+    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r', 'weapon_l': 'hand_l', **CLOTH} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, weapon_r for the hammer, weapon_l for the standard, six for its cloth: {len(bones)}')
     check(len(meshes) <= limit['meshes'] and len(meshes[0].data.materials) <= limit['materials'], f'{where}: one mesh, one material')
     tris = sum(len(p.vertices) - 2 for p in meshes[0].data.polygons); check(tris <= limit['triangles'], f'{where}: {tris} triangles, limit {limit["triangles"]}')
     return rigs[0], meshes[0]
@@ -33,7 +36,7 @@ tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 held = lambda ok: {tuple(sorted(names[g.group] for g in v.groups if g.weight > 0)) for v in me.vertices if ok(v)}
-for i, (piece, bone) in enumerate((('head band', 'head'), ('hammer', 'weapon_r'), ('standard', 'weapon_l')), 1): check(held(lambda v: part[v.index] == i) == {(bone,)}, f'{piece} fixed to {bone}')
+for i, (piece, bone) in enumerate((('head band', 'head'), ('hammer', 'weapon_r'), ('standard', 'weapon_l')), 1): check({b for k in held(lambda v: part[v.index] == i) for b in k} == ({bone, *CLOTH} if i == 3 else {bone}), f'{piece} fixed to {bone}' + (', its cloth to its own bones' if i == 3 else ''))
 skull = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]]); band = co[(part == 1) & (co[:, 2] > 1.39)]; gap = np.array([skull.find_nearest(Vector(c))[3] for c in band])
 check(gap.max() < .022, f'head band lies on the head: its upper and outer edges at most {gap.max() * 100:.1f} cm from the skin'); check(abs(band[:, 0].min() + band[:, 0].max()) < .008, f'head band in the middle ({(band[:, 0].min() + band[:, 0].max()) * 50:.1f} cm off)')
 size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; print('     pictures', size)

@@ -3745,8 +3745,8 @@
       ]
     },
     "animation/get-up": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -4080,8 +4080,8 @@
       "title": "Voice"
     },
     "animation/sprint": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -4137,6 +4137,50 @@
           "code": "VE01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:49.116Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156414,
+              "sha256": "b85e273a08ec0695934f7aa0ffadf5b66f180b0e99fd675064c5f33e036456cb"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 254088,
+              "sha256": "12c6dda9c4c4b7d4af78426b841dd047bb92182dc00d2af8aa2c9d89f6b02585"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/dwarf-infantry",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 8,
+              "id": "dwarf-infantry",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -4183,6 +4227,11 @@
     "unreal": {
       "done": "2026-12-24T02:24:34.740Z",
       "by": "claude",
+      "concept": "v005"
+    },
+    "audit": {
+      "done": "2026-12-25T15:24:32.016Z",
+      "by": "owner",
       "concept": "v005"
     }
   }

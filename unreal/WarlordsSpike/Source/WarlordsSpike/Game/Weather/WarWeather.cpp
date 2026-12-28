@@ -15,6 +15,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Sound/WarVolume.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -39,6 +40,7 @@ namespace
 	const FName Rules(TEXT("weather-modifier"));
 	constexpr int32 MostDrops = 9000;
 	constexpr float FlashSeconds = 0.55f;
+	constexpr double TrySeconds = 4.0; // of rain to hear how loud it is
 	TAutoConsoleVariable<float> Volume(TEXT("warlords.WeatherVolume"), 1.f, TEXT("Loudness of rain and thunder, on top of content/effects/weather.json; 0: none"));
 	enum EColumn { ByDay = 1, ByNight, WhenFine, InRain }; // of the table combat-by-race
 
@@ -363,14 +365,30 @@ void UWarWeather::Load()
 
 float UWarWeather::Loudness(EWarRain Kind) const
 {
-	return Heard == EWarWeatherSound::None ? 0.f : Kind == EWarRain::Light ? LightShare * LightLoud : Kind == EWarRain::Storm ? StormShare * StormLoud : 0.f;
+	const float Share = Kind == EWarRain::Light ? FMath::Max(LightShare, TryShare) * LightLoud : Kind == EWarRain::Storm ? StormShare * StormLoud : 0.f;
+	return Heard == EWarWeatherSound::None ? 0.f : Share * FMath::Max(Volume.GetValueOnGameThread(), 0.f) * War::Loudness(EWarVolume::Rain);
+}
+
+float UWarWeather::ThunderLoudness(bool bNear) const
+{
+	return Heard == EWarWeatherSound::None ? 0.f : (bNear ? NearLoud : FarLoud) * FMath::Max(Volume.GetValueOnGameThread(), 0.f) * War::Loudness(EWarVolume::Thunder);
+}
+
+void UWarWeather::TryRain()
+{
+	TryUntil = Falls == EWarRain::None ? GetWorld()->GetTimeSeconds() + TrySeconds : -1.0;
+}
+
+void UWarWeather::TryThunder()
+{
+	Thunder(true);
 }
 
 void UWarWeather::PlayRain()
 {
 	for (int32 Index = 0; Index < 2; ++Index)
 	{
-		const float Loud = Loudness(Index ? EWarRain::Storm : EWarRain::Light) * FMath::Max(Volume.GetValueOnGameThread(), 0.f);
+		const float Loud = Loudness(Index ? EWarRain::Storm : EWarRain::Light);
 		TObjectPtr<UAudioComponent>& Loop = Loops[Index];
 		if (Loud <= 0.f)
 		{
@@ -404,9 +422,8 @@ void UWarWeather::PlayRain()
 
 void UWarWeather::Thunder(bool bNear)
 {
-	++Thundered;
-	const float Loud = (bNear ? NearLoud : FarLoud) * FMath::Max(Volume.GetValueOnGameThread(), 0.f);
-	if (Heard == EWarWeatherSound::None || Loud <= 0.f)
+	const float Loud = ThunderLoudness(bNear);
+	if (Loud <= 0.f)
 	{
 		return;
 	}
@@ -471,9 +488,11 @@ void UWarWeather::Tick(float DeltaTime)
 		{
 			const bool bNear = Claps[Index].bNear;
 			Claps.RemoveAt(Index);
+			++Thundered;
 			Thunder(bNear);
 		}
 	}
+	TryShare = FMath::FInterpConstantTo(TryShare, Now < TryUntil ? 1.f : 0.f, DeltaTime, 2.f);
 	PlayRain();
 
 	const FWarSkyLook Clear;

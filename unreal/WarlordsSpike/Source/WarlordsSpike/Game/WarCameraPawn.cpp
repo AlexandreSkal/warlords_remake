@@ -1,4 +1,5 @@
 #include "Game/WarCameraPawn.h"
+#include "Game/Hud/WarScreen.h"
 
 #include "Camera/CameraComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -67,6 +68,10 @@ void AWarCameraPawn::Tick(float DeltaTime)
 	}
 	const auto Down = [&](const FKey& Key) { return Player->IsInputKeyDown(Key) ? 1.0 : 0.0; };
 	FVector2D Way(Down(EKeys::Right) - Down(EKeys::Left), Down(EKeys::Up) - Down(EKeys::Down));
+	if (const AWarScreen* Screen = Player->GetHUD<AWarScreen>(); Screen && Screen->IsSoundOpen())
+	{
+		Way = FVector2D::ZeroVector; // the arrows move the sliders
+	}
 	FVector2D Mouse;
 	int32 Wide = 0, High = 0;
 	Player->GetViewportSize(Wide, High);

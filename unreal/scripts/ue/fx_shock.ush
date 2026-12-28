@@ -1,0 +1,52 @@
+// Lightning on the ground (T582). Like a stain, a box stands around the place and
+// this looks through it at what the camera sees there, so it climbs every bump;
+// but it shines. Life: seconds, radius in cm, kind (0 a ring that opens, 1 bolts
+// that creep about and die), seed.
+struct FFx
+{
+	float Hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+	float Noise(float2 p)
+	{
+		float2 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + 1.0), f.x), f.y);
+	}
+	// Forked lines: the thin places where a bent noise is in its middle.
+	float Forks(float2 p, float thin)
+	{
+		p += (float2(Noise(p * 2.3), Noise(p * 2.3 + 19.0)) - 0.5) * 0.7 + (float2(Noise(p * 6.1 + 5.0), Noise(p * 6.1 + 31.0)) - 0.5) * 0.25;
+		return pow(1.0 - abs(Noise(p) * 2.0 - 1.0), thin);
+	}
+} fx;
+float age = (Time - Born.w) / max(Life.x, 0.01);
+if (age < 0.0 || age >= 1.0 || Life.y <= 0.0) return 0.0;
+float3 d = Seen - Born.xyz;
+float low = saturate(((Life.z > 0.5 ? 50.0 : 190.0) - abs(d.z)) / (Life.z > 0.5 ? 25.0 : 90.0));
+float r = length(d.xy), radius = Life.y, seed = Life.w * 57.0, hop = floor(Time * 16.0) * 3.1 + seed;
+if (r > radius * 1.1 || low <= 0.0) return 0.0;
+float core, arc, faint;
+if (Life.z > 0.5)
+{
+	float alive = smoothstep(0.35, 0.65, fx.Noise(d.xy / 130.0 + hop)); // now here, now there
+	float forks = fx.Forks(d.xy / 80.0 + hop, 44.0) * alive * saturate((radius - r) / radius * 2.5) * (1.0 - age);
+	core = forks * 1.1;
+	arc = forks + pow(forks, 0.4) * 0.12;
+	faint = 0.0;
+}
+else
+{
+	float front = radius * (1.0 - pow(1.0 - age, 2.2));
+	float2 way = d.xy / max(r, 1.0);
+	// Round the middle without a seam: the noise is read on a circle.
+	float bent = (fx.Noise(way * 5.0 + hop) - 0.5) * 60.0 + (fx.Noise(way * 17.0 + hop * 1.7) - 0.5) * 34.0 + (fx.Noise(way * 43.0 + hop * 2.3) - 0.5) * 14.0;
+	float off = r - front - bent * saturate(front / 200.0), near = abs(off);
+	float fade = pow(1.0 - age, 0.8), behind = saturate(1.0 + off / (radius * 0.35)) * step(off, 0.0);
+	float gaps = 0.55 + 0.45 * smoothstep(0.25, 0.6, fx.Noise(way * 7.0 - hop));
+	float other = (fx.Noise(way * 6.0 + hop * 2.9 + 40.0) - 0.5) * 80.0 + (fx.Noise(way * 21.0 - hop) - 0.5) * 30.0;
+	float second = exp(-pow((r - front + 50.0 + other) / 6.0, 2.0)) * 0.6 * smoothstep(0.35, 0.7, fx.Noise(way * 4.0 + hop)); // a thinner line that runs with it
+	float forks = fx.Forks(d.xy / 150.0 + floor(Time * 10.0) * 1.3 + seed, 22.0) * behind * behind;
+	core = (exp(-pow(near / 9.0, 2.0)) * 1.7 * gaps + second + forks * 1.1) * fade;
+	arc = (exp(-near / 32.0) * 0.8 + forks * 0.9) * fade;
+	faint = (behind * behind * 0.13 + exp(-near / 90.0) * 0.25) * fade;
+}
+return (float3(0.80, 0.93, 1.0) * core + float3(0.16, 0.50, 1.0) * arc + float3(0.16, 0.14, 0.85) * faint) * low * Bright;

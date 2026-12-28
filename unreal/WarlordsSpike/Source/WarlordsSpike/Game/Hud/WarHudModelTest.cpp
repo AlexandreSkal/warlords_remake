@@ -84,14 +84,16 @@ bool FWarHudGridTest::RunTest(const FString&)
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	Test.Match->Side(1)->Stock = {250, 0, 0, 100};
 	const TArray<FWarButton> Buttons = WarHud::Grid(*Test.Match, 1, {Citadel});
-	const FWarButton* Upgrade = Find(Buttons, TEXT("upgrade"));
+	TestNull(TEXT("its next level has no button of its own, only a card (T585)"), Find(Buttons, TEXT("upgrade")));
+	const TArray<FWarButton> Page = WarHud::Products(*Test.Match, *Citadel);
+	const FWarButton* Upgrade = Find(Page, TEXT("upgrade"));
 	if (TestNotNull(TEXT("a Citadel has levels"), Upgrade))
 	{
 		TestTrue(TEXT("the second costs 300 gold and 100 stone"), Upgrade->Price == FWarCost{300, 0, 0, 100});
 		TestFalse(TEXT("50 gold are missing"), Upgrade->Why.IsEmpty());
 	}
 	Test.Match->Side(1)->Stock.Gold = 300;
-	TestTrue(TEXT("now it can"), Find(WarHud::Grid(*Test.Match, 1, {Citadel}), TEXT("upgrade"))->Why.IsEmpty());
+	TestTrue(TEXT("now it can"), Find(WarHud::Products(*Test.Match, *Citadel), TEXT("upgrade"))->Why.IsEmpty());
 	TestNotNull(TEXT("and makes things"), Find(Buttons, TEXT("produce")));
 	TestNotNull(TEXT("and converts what is around it"), Find(Buttons, TEXT("convert")));
 	TestNull(TEXT("an Armory does not"), Find(WarHud::Grid(*Test.Match, 1, {Test.Building(TEXT("armory"), 1, 9000.f, 0.f)}), TEXT("convert")));

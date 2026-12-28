@@ -1,6 +1,6 @@
-"""The three materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
+"""The four materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the line behind an arrow (T290). The breath and burning bodies play the
+the line behind an arrow (T290), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
 fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
@@ -88,6 +88,7 @@ def puff():
         "Billows": fire(g, "T_FxFireBillow", "fire-billow.png"),
         "Licks": fire(g, "T_FxFireLick", "fire-lick.png"),
         "Glow": (g.scalar("Glow", 0.42), ""),
+        "Bright": (g.scalar("Bright", 1.0), ""),
         "Blood": (g.vector("Blood", (0.06, 0.003, 0.003)), ""),
         "Smoke": (g.vector("Smoke", (0.018, 0.017, 0.016)), ""),
         "Dust": (g.vector("Dust", (0.17, 0.14, 0.10)), ""),
@@ -97,15 +98,19 @@ def puff():
     matgraph.finish(m)
 
 
-def stain():
-    m, g = begin("M_FxStain", unreal.BlendMode.BLEND_MODULATE)
-    m.set_editor_property("disable_depth_test", True)  # the box may stand behind a bump
-    # The place on the ground behind this pixel: farther along the line of sight.
-    where = g.hlsl("return Eye + (P - Eye) * (Behind / max(Here, 1.0));", {
+def seen(g):
+    """The place on the ground behind this pixel: farther along the line of sight."""
+    return g.hlsl("return Eye + (P - Eye) * (Behind / max(Here, 1.0));", {
         "P": (g.node(unreal.MaterialExpressionWorldPosition), ""),
         "Eye": (g.node(unreal.MaterialExpressionCameraPositionWS), ""),
         "Behind": (g.node(unreal.MaterialExpressionSceneDepth), ""),
         "Here": (g.node(unreal.MaterialExpressionPixelDepth), "")}, {"return": 3})
+
+
+def stain():
+    m, g = begin("M_FxStain", unreal.BlendMode.BLEND_MODULATE)
+    m.set_editor_property("disable_depth_test", True)  # the box may stand behind a bump
+    where = seen(g)
     look = g.hlsl(code("fx_stain.ush"), {
         "Seen": (where, ""),
         "Time": (g.node(unreal.MaterialExpressionTime), ""),
@@ -147,7 +152,22 @@ return Pale * Opacity;""", {
     matgraph.finish(m)
 
 
+def shock():
+    m, g = begin("M_FxShock", unreal.BlendMode.BLEND_ADDITIVE)
+    m.set_editor_property("disable_depth_test", True)
+    look = g.hlsl(code("fx_shock.ush"), {
+        "Seen": (seen(g), ""),
+        "Time": (g.node(unreal.MaterialExpressionTime), ""),
+        "Born": (to_pixel(g, numbers(g, 0, 4)), ""),
+        "Life": (to_pixel(g, numbers(g, 4, 4)), ""),
+        "Bright": (g.scalar("Bright", 1.0), ""),
+    }, {"return": 3})
+    g.out(look, MP.MP_EMISSIVE_COLOR)
+    matgraph.finish(m)
+
+
 puff()
 stain()
 trail()
+shock()
 print("effects made")

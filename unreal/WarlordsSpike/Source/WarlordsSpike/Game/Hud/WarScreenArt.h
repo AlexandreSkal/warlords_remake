@@ -41,6 +41,10 @@ struct FWarScreenArt
 	const FSlateBrush* Box(FName Name) const { return Picture(FName(Name.ToString() + TEXT("-box"))); }
 	/** The picture of a unit or a building (content/ui/pictures, from its 3D model), or race/upgrade (a drawing, T553); null when it has none: show its initials. */
 	const FSlateBrush* Face(FName Type) const;
+	/** A painting with its own place behind (T587) covers its card, under the name too; a 3D model, cut out, stands above it. */
+	bool Covers(const FSlateBrush* Face) const { return Paintings.Contains(Face); }
+	/** The outermost strip of a painting, to go on with where a card is wider than it. Side: 0 left, 1 right. */
+	const FSlateBrush* Strip(const FSlateBrush* Face, int32 Side) const { const auto* Found = Paintings.Find(Face); return Found ? (*Found)[Side].Get() : nullptr; }
 	FBox2D Region(FName Name) const { return Regions.FindRef(Name); }
 
 	/** An order. */
@@ -73,5 +77,6 @@ private:
 	FName Worn;
 	bool bFrieze = false;
 	TMap<FName, TSharedPtr<FSlateBrush>> Faces;
+	TMap<const FSlateBrush*, TArray<TSharedPtr<FSlateBrush>>> Paintings;
 	TMap<FName, FBox2D> Regions;
 };

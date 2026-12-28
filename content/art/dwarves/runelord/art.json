@@ -658,8 +658,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1787,6 +1787,50 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:55.329Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 149054,
+              "sha256": "726300bbd69f56e2305beb11dbd942c1a4b863aaf21510281fa7d606e05650b0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 280254,
+              "sha256": "8a26cc4045afb8cb416e7b79fe8c9b06a4475d0aa016cbd97c84b77eab0f28a2"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/runelord",
+              "clip": "idle",
+              "at": 0,
+              "turn": 305,
+              "up": 8,
+              "id": "runelord",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -1832,6 +1876,11 @@
     },
     "unreal": {
       "done": "2026-12-25T21:35:27.093Z",
+      "by": "owner",
+      "concept": "v003"
+    },
+    "audit": {
+      "done": "2026-12-26T02:30:34.935Z",
       "by": "owner",
       "concept": "v003"
     }

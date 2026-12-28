@@ -1,7 +1,7 @@
 ---
 id: T586
 title: Build the approved fire of the Dragon in Unreal
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T586-dragon-fire-unreal
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: look at vfx/attack v002 of the Dragon in the Hub and approve it or ask for a change
 ---
 
 ## Goal
@@ -37,6 +37,23 @@ looked 41 degrees lower than the jet goes. Rules of the work: `art/pipeline/vfx.
 
 ## Acceptance checks
 
-- [ ] `verify.py` measures mouth and jet in the clip.
-- [ ] `Warlords.Game` passes, with tests of place, end of the jet and width of the burst.
-- [ ] Films from the game camera and close up, in the Hub for review.
+- [x] `verify.py` measures mouth and jet in the clip.
+- [x] `Warlords.Game` passes, with tests of place, end of the jet and width of the burst.
+- [x] Films from the game camera and close up, in the Hub for review.
+
+## Implementer report
+
+- Clip `Attack`: `hold()` keeps the corner of the mouth within 12 cm and the mouth at most 3 degrees off the jet, frames 17 to 37.
+- `UWarEffects`: kind Jet has a front and an end, new kind Billow (10; 7 to 9 are the lightning of T582), a lamp at the jaws. The pour lasts
+  0.37 s, less for a quicker Dragon.
+- Sheets: `fire-jet.png` (endless jet) and `fire-billow.png` (two balls), from `make_fire.py` and `pack_fire.py`.
+- Tests: all of `Warlords` pass after the merge with main, 212 in five parts. In the first round three failed because the parts fought for one
+  cache file of the engine (`CachedAssetRegistry`), not in the game; those parts passed when run again. Hub 345.
+- Cost: `time_battle.sh` with 100 a side is not slower than before, `Effects` stays at about 0.02 ms. No Dragon is in that battle; the cost of
+  many Dragons at once was not measured.
+- Two seconds of fire hide much of the group that burns; the Dragon strikes again after 0.85 s. If the owner finds it too much, `burst` in
+  `content/effects/settings.json` makes it smaller.
+
+## Review
+
+No independent reviewer or critic ran.

@@ -4,7 +4,7 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
-if (Shape.w > 6.5)
+if (Shape.w > 9.5)
 {
 	// A ball of fire that boils: its film was taken from this camera, so it always stands upright. It is braked by the air.
 	Look.z = frac(Seed.x * 7.31) + (frac(Seed.x * 13.0) > 0.5 ? 4.0 : 0.0);
@@ -14,6 +14,20 @@ if (Shape.w > 6.5)
 	float2 q = (UV - 0.5) * float2(frac(Seed.x * 3.0) > 0.5 ? 1.0 : -1.0, 1.0);
 	q = float2(q.x * c - q.y * s, q.x * s + q.y * c) * lerp(Shape.y, Shape.z, 1.0 - (1.0 - age) * (1.0 - age));
 	return on + View.ViewToTranslatedWorld[0].xyz * q.x + View.ViewToTranslatedWorld[1].xyz * q.y - P;
+}
+if (Shape.w > 7.5 && Shape.w < 8.5)
+{
+	// One flash of lightning on a card from end to end, turned to the eye.
+	float3 way = Speed.xyz, side = cross(normalize(way), View.ViewToTranslatedWorld[2].xyz);
+	side /= max(length(side), 0.05);
+	return Birth.xyz + way * UV.x + side * (UV.y - 0.5) * Shape.y - P;
+}
+if (Shape.w > 6.5)
+{
+	// A ball of lightning, or its light: flies as thrown, and stands before what is inside it.
+	float across = lerp(Shape.y, Shape.z, 1.0 - (1.0 - age) * (1.0 - age));
+	float3 ball = Birth.xyz + Speed.xyz * t - float3(0, 0, 0.5 * Shape.x * t * t) - normalize(View.ViewToTranslatedWorld[2].xyz) * across * 0.4;
+	return ball + (View.ViewToTranslatedWorld[0].xyz * (UV.x - 0.5) + View.ViewToTranslatedWorld[1].xyz * (0.5 - UV.y)) * across - P;
 }
 if (Shape.w > 5.5)
 {

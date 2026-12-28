@@ -637,14 +637,16 @@ with its three versions by distance. Rebuild:
 
 ### Placing a building (T569)
 
-- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, with two numbers in
-  `content/balance/buildings/`: `over`, cells the finished model reaches past its box, and `room`, cells where the works for
-  its next level stand (crane, stock). `room` is free again at the last level. `Buildings.Works` measures both on the meshes:
-  after importing a new building or level, correct the numbers until it passes.
+- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, and `over` in
+  `content/balance/buildings/`: cells the finished model reaches past its box. `Buildings.Works` measures it on the meshes.
+- Nothing is kept free for works (T585; T569 did, and the owner found it far too much ground). They give way instead:
+  `UWarBuilding::FreeForWorks` says where the neighbours and mines begin on each side, `ARTSBuilding::SetFree` hands it to the
+  materials of sites and raises (primitive data 5-8), and those cut what stands farther out and leave out a crane that does
+  not fit whole. The crane is read from `move` in building.json (`w` its wheel, `m` its mast). A checkout needs
+  `import_building.py <Name> --look` for every building with a site or a raise, about 25 s each, or their material files.
 - `Turns` are of 45 degrees everywhere (`War::Turned`). Aslant a building snaps to half cells, so that walls can join.
 - The see-through model is `WarBuildingLook::InHand` with `M_Placing`. A checkout needs
   `scripts/headless.sh scripts/ue/make_placing.py` once; without it only the grid is shown.
-- The site of a **new** building (crane, scaffolding) may still pass its box for as long as it is built; nothing reserves that.
 
 ### What is left of a destroyed building (T452)
 
@@ -1201,7 +1203,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`, `dragon` (a real one). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1218,6 +1220,11 @@ timed by itself.
   Seconds, widths and light: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number
   (`leaves` in `missile-flight.json`), and the clip holds the head there while it breathes (`art/models/dwarves/aadr/animation/README.md`).
   A quicker Dragon breathes shorter, as its clip. `FX_LOOK="-650 -190" film_effects.sh <dir> dragon 70 1100` with `LOOK_RES=2560x1440` films the mouth; much nearer the camera stands inside it.
+- Lightning (T582), the Titan of the Dwarves: puffs Orb (a ball with a web of veins), Bolt (one flash on a card from end to end) and Glow, blue
+  sparks (Strength 2), and `M_FxShock` (`fx_shock.ush`), which shines on the ground as a stain darkens it: kind Ring opens, kind Creep crawls.
+  Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). One Orb puff flies the whole arc on the
+  graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
+  start, `bursts` in `content/mechanics/death-explosion.json` the second it bursts, which must be the burst frame of the clip.
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way. The CPU writes it at the start and at the end.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
@@ -1260,5 +1267,5 @@ timed by itself.
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
-  view mode of the engine: in the panel of F10 they are the next piece, and music on or off.
+  view mode of the engine: in the panel of F9 (T584, volumes) they are the next piece, and music on or off.
 - Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.

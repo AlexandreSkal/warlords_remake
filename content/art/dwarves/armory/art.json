@@ -786,8 +786,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -841,6 +841,48 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:08:01.320Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 145862,
+              "sha256": "e60667f9414f89565f1683ca09cafdbb5427e91e94c35841d3debf3aa2353fc0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 232070,
+              "sha256": "0a87d778bf0aeb64c5e2cb3f7936daf68d805e57898d34efbf3838afe2af94ec"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/armory",
+              "turn": 315,
+              "up": 32,
+              "id": "armory",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -876,6 +918,11 @@
     },
     "animation": {
       "done": "2026-12-25T19:36:30.180Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T02:27:47.179Z",
       "by": "owner",
       "concept": "v001"
     }

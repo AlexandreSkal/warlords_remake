@@ -905,6 +905,43 @@
           "tool": null,
           "verdict": null,
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-28T01:39:26.052Z",
+          "author": "claude",
+          "note": "Attacks with the new fire (vfx/attack v002); the head looks along its fire. A real fight by the rules (T586)",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2278527,
+              "sha256": "a6e8cb072fbf3a95560061ae2396cff2a7f644dbfd89a78ff5e398e798578a2f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1658691,
+              "sha256": "6d6ab1fda67a224b1ced3a1a08b8785220cf4c30b88c90f85545033ee99aea1a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1657785,
+              "sha256": "3249ae1502363506ce08db144961d980de62aa91f948df4c63e6b6c88509dc77"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "animation/attack@v002",
+            "vfx/attack@v002"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Assembled"
@@ -1155,7 +1192,7 @@
     },
     "animation/attack": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1210,6 +1247,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:39:25.553Z",
+          "author": "claude",
+          "note": "Neck and head come down onto the line of the fire and hold still from frame 17 to 37: the mouth looks at most 3 degrees past the jet, 41 before (T586)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 533944,
+              "sha256": "11f0bd2a92a0d3d58a0c48554c0bc5d13c6585e821a842c03727e641110f6320"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 313721,
+              "sha256": "32b61327ac982d4fce6b8678a7218f877c93722a2fe19695484dd0963fd1b053"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 530577,
+              "sha256": "4ededcd81fae1ab5d0c8135e3dd434cd8253e0cbd9bc643d14a46a0b4ec86e4f"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 697468,
+              "sha256": "203fbaaabcc3ed8c930e2a3255598c76c68df03a01de41ea3701119548b6204e"
+            },
+            {
+              "name": "A_Dragon_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 334636,
+              "sha256": "c2e06ee2dfb2d0600f9776e5a27bea0213b220fa59b757f860ec582d2bcc85c6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/aadr/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001",
+            "vfx/concept@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1295,6 +1386,43 @@
           ],
           "tool": null,
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:39:25.859Z",
+          "author": "claude",
+          "note": "The approved concept VA01 in the game: a thin dense jet out of the throat, in line with the head, bursts into balls of fire that boil, with black smoke. Film: from near, the mouth at half speed, the game camera. No rule changed (T586)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 9156874,
+              "sha256": "d8c62f74148f30e8191343a2bd0a43ae8ae321d003ea332bd2a8e439e65b06a8"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1518847,
+              "sha256": "b2e8a1c06114f8e20439427bfacd4a36f837c2977a58d295e5b43d2c66c10a9b"
+            },
+            {
+              "name": "mouth.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1524354,
+              "sha256": "bfe16e20ebe34745467fbacd278faf39b704215ff774d88fead80a3404ce00e1"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "vfx/concept@v001",
+            "animation/attack@v002"
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -1351,6 +1479,50 @@
         }
       ],
       "title": "Jato fino que explode no chão"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:59.817Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 134858,
+              "sha256": "f8733558f8649b4003a6964207af7ec744347e8c099221f0ec48c92c857b3a0f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 141588,
+              "sha256": "2056768eae32d2e33ed4d056004767ab3a4ad51110b132c55b0875689186975f"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/aadr",
+              "clip": "walk",
+              "at": 0,
+              "turn": 200,
+              "up": 12,
+              "id": "dragon",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

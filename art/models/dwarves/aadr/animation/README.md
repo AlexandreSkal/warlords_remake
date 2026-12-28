@@ -18,6 +18,7 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 | Attack | 44 | Wings back and high while it draws breath, then thrown ahead, open to the enemy; neck and head come down onto the line of the fire and hold still there with the mouth wide open; one beat to recover | `AADRf.RLE`; the open mouth is ours |
 | Death | 66 | Struck, rears up and roars, tips to its right, falls with the wings streaming up, one small bounce, the wings come down last. `land`: frame 30, for dust and sound | `AADRd.RLE`: only a cloud of pieces; the fall is ours |
 
+- `dragon-clips.blend` of T586 is kept as `~/Projects/warlords-media/backups/clips-blend-2026-12-27/dragon-clips-T586.blend`.
 - No clip could be reused: no other unit in the Hub had these bones. The method and scripts are the Eagle's
   (`../../aaeg/animation/`): waves for the beats, few keys for Attack and Death.
 - `wing()` sets the three fingers that cross the skin from the arm and hand, so the skin at the thigh neither

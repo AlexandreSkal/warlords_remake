@@ -64,6 +64,10 @@ public:
 	void SetSound(EWarWeatherSound Wanted);
 	/** How loud that rain is now, 0 to 1; it follows what is seen. */
 	float Loudness(EWarRain Kind) const;
+	float ThunderLoudness(bool bNear) const;
+	/** To hear how loud it is: a few seconds of rain, unless it rains already, or one thunder. Nothing is seen of it. */
+	void TryRain();
+	void TryThunder();
 	/** Claps of thunder so far: one after each flash, sooner or later. */
 	int32 Thunders() const { return Thundered; }
 
@@ -142,6 +146,8 @@ private:
 	float TurnSeconds = 20.f, PickedSeconds = 2.5f, FirstBolt = 2.5f, LeastBolt = 5.f, MostBolt = 14.f, BoltIntensity = 9.f, BoltGain = 0.45f;
 	/** Shares on the way to what they shall be. */
 	float Dark = 0.f, LightShare = 0.f, StormShare = 0.f;
+	float TryShare = 0.f;        // of light rain that is only heard
+	double TryUntil = -1.0;
 	/** How far the drops have fallen, in cm: they fall on when the rain changes its speed. */
 	FVector Fallen = FVector::ZeroVector;
 	bool bPicked = false;        // the player changed it: it comes fast

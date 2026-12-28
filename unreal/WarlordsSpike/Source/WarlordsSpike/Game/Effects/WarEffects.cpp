@@ -1,5 +1,6 @@
 #include "Game/Effects/WarEffects.h"
 
+#include "Algo/Count.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -36,6 +37,10 @@ namespace
 	constexpr int32 LineNumbers = 12;  // as M_FxTrail reads them
 	constexpr int32 PuffNumbers = 14;  // as M_FxPuff reads them
 	constexpr int32 StainNumbers = 10;  // as M_FxStain reads them
+	constexpr int32 MostShocks = 48;
+	constexpr int32 ShockNumbers = 8;   // as M_FxShock reads them
+	const FName Lightning(TEXT("lightning")), LightningBall(TEXT("lightning-ball"));
+	const FLinearColor Blue(0.22f, 0.5f, 1.f);
 
 	/** FMath and not the dice of the match: effects must not change what the rules throw. */
 	FVector Aside(float Radius, float Up = 0.f)
@@ -134,6 +139,11 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	BreathWidth = Mouth->GetNumberField(TEXT("burst"));
 	JetWidth = Mouth->GetNumberField(TEXT("jet"));
 	BreathLight = Mouth->GetNumberField(TEXT("light"));
+	const TSharedPtr<FJsonObject> Orb = Json->GetObjectField(TEXT("lightning"));
+	OrbRadius = Orb->GetNumberField(TEXT("orb"));
+	OrbStarts = Orb->GetNumberField(TEXT("starts"));
+	OrbBursts = Orb->GetNumberField(TEXT("bursts"));
+	BlueLight = Orb->GetNumberField(TEXT("light"));
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
 	Missiles->OnStart.AddUObject(this, &UWarEffects::Started);
@@ -185,26 +195,29 @@ UInstancedStaticMeshComponent* UWarEffects::Pool(const TCHAR* Material, const TC
 	return Made;
 }
 
-void UWarEffects::Puff(const FWarPuff& New)
+int32 UWarEffects::Puff(const FWarPuff& New)
 {
 	if (UWarSight::Hides(GetWorld(), New.At))
 	{
-		return;
+		return INDEX_NONE;
 	}
 	if (!Puffs)
 	{
 		Puffs = Pool(TEXT("M_FxPuff"), TEXT("Plane"), MostPuffs, PuffNumbers);
+		PuffBorn.Init(0.0, MostPuffs);
 	}
 	const int32 Index = NextPuff;
 	NextPuff = (NextPuff + 1) % MostPuffs;
+	PuffBorn[Index] = Now() - New.Age;
 	const float Numbers[PuffNumbers] = {
 		float(New.At.X), float(New.At.Y), float(New.At.Z), float(Now() - New.Age),
 		float(New.Speed.X), float(New.Speed.Y), float(New.Speed.Z), New.Seconds,
 		New.Falls, New.Size, New.Grown, float(New.Kind), FMath::FRand(), New.Strength };
 	// The material moves it; the mesh only has to be about as large as its way, or it is culled.
-	const float Reach = New.Grown * 2.f + New.Speed.Size() * (New.Kind == EWarPuff::Jet ? 2.f : New.Seconds * 0.6f);
+	const float Reach = New.Grown * 2.f + New.Speed.Size() * (New.Kind == EWarPuff::Jet || New.Kind == EWarPuff::Bolt ? 2.f : New.Seconds * 0.6f);
 	Puffs->SetCustomData(Index, Numbers, false);
 	Puffs->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, New.At, FVector(FMath::Max(Reach / 50.f, 1.f))), true, false, true);
+	return Index;
 }
 
 void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float Strength, float Spreads, float Seconds, EWarBlood Colour)
@@ -227,7 +240,7 @@ void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float S
 		float(Kind) + FMath::Clamp(Strength, 0.f, 1.f) * 0.9f, float(Colour) + FMath::FRand() * 0.99f };
 	Marks->SetCustomData(Index, Numbers, false);
 	// A box around the ground it may lie on: the material looks through it.
-	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind == EWarStain::Light ? 3.2f : 0.8f)), true, false, true);
+	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind == EWarStain::Light || Kind == EWarStain::BlueLight ? 3.2f : 0.8f)), true, false, true);
 }
 
 int32 UWarEffects::Stains(EWarStain Kind) const
@@ -300,6 +313,16 @@ void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 	const FVector Ground = GroundUnder(Body);
 	const UCapsuleComponent* Room = Shape(Body);
 	const float Size = Room ? FMath::Clamp(Room->GetScaledCapsuleRadius() / 35.f, 0.8f, 4.f) : 1.f;
+	if (FWarArms::Of(Unit->UnitType()).Death)
+	{
+		// He goes up in lightning, whatever killed him.
+		FOverload& New = Overloads.AddDefaulted_GetRef();
+		New.At = Body.Place();
+		New.Ground = Ground;
+		New.Born = Now();
+		New.Seconds = FWarArms::Of(Unit->UnitType()).Death->Seconds;
+		return;
+	}
 	// How he died is how he lies: fire leaves ashes, a blade leaves blood.
 	if (ByFire(By) || Fires.ContainsByPredicate([&](const FBurning& Each) { return Each.Body == &Body; }))
 	{
@@ -401,6 +424,23 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		Drawn[Line].Ends = Now();
 		WriteTrail(Line);
 	}
+	if (Kind == Lightning || Kind == LightningBall)
+	{
+		TPair<int32, double> Orb;
+		if (Balls.RemoveAndCopyValue(Shot.Id, Orb) && PuffBorn[Orb.Key] == Orb.Value)
+		{
+			Puffs->UpdateInstanceTransform(Orb.Key, FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), true, false, true); // it may strike sooner
+		}
+		if (Kind == LightningBall)
+		{
+			Strike(Shot.To, 1.15f, Shot.BlastRadius);
+		}
+		else
+		{
+			Strike(At, 0.8f, 0.f);
+		}
+		return;
+	}
 	if (Kind == TEXT("fire"))
 	{
 		// One ball for one target; it burns the ground only where it gets down to it.
@@ -423,6 +463,300 @@ void UWarEffects::Started(const FWarShot& Shot)
 		// A quicker Dragon shuts its mouth sooner: it holds still for 19 of the 43 steps of its clip.
 		Breathe(Shot.From, Shot.To, Shot.To, FMath::Min(BreathSeconds, WarRules::ClipSeconds(Shot.By.Speed) * 19.f / 43.f), Shot.Shooter.Get());
 	}
+	const bool bBall = Shot.Kind->Id == LightningBall;
+	if (!bBall && Shot.Kind->Id != Lightning)
+	{
+		return;
+	}
+	// One orb for the whole way: the card moves it as the rules do, along the same arc.
+	const float Seconds = FMath::Max(Shot.Seconds, 0.05f), Top = Shot.Kind->Arc * FVector::Dist2D(Shot.From, Shot.To);
+	FWarPuff New;
+	New.Kind = EWarPuff::Orb;
+	New.At = Shot.From;
+	New.Speed = (Shot.To - Shot.From) / Seconds + FVector(0.f, 0.f, 4.f * Top / Seconds);
+	New.Falls = 8.f * Top / FMath::Square(Seconds);
+	New.Seconds = Seconds + 0.05f;
+	New.Size = New.Grown = bBall ? 125.f : 105.f;
+	New.Age = -Shot.Wait;
+	if (const int32 Index = Puff(New); Index != INDEX_NONE)
+	{
+		Balls.Add(Shot.Id, {Index, PuffBorn[Index]});
+	}
+	if (!bBall)
+	{
+		// It leaps from the hammer.
+		New = FWarPuff();
+		New.Kind = EWarPuff::Glow;
+		New.At = Shot.From;
+		New.Seconds = 0.22f;
+		New.Size = 130.f;
+		New.Grown = 260.f;
+		Puff(New);
+		for (int32 Count = 0; Count < 5; ++Count)
+		{
+			Bolt(Shot.From, Shot.From + FMath::VRand() * FMath::FRandRange(70.f, 150.f), 45.f, FMath::FRandRange(0.08f, 0.2f));
+		}
+		BlueSparks(Shot.From, 8, 260.f, 200.f, 4.f);
+		Flashes.Add({Shot.From, Now(), 0.25f, 0.8f});
+	}
+}
+
+void UWarEffects::Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength)
+{
+	FWarPuff New;
+	New.Kind = EWarPuff::Bolt;
+	New.At = From;
+	New.Speed = To - From;
+	New.Size = New.Grown = Width;
+	New.Seconds = Seconds;
+	New.Strength = Strength;
+	Puff(New);
+}
+
+void UWarEffects::BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size)
+{
+	for (; Count > 0; --Count)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Spark;
+		New.At = At;
+		New.Speed = Aside(Speed, FMath::FRandRange(0.2f, 1.f) * Up);
+		New.Falls = 700.f;
+		New.Seconds = FMath::FRandRange(0.35f, 0.9f);
+		New.Size = Size * FMath::FRandRange(0.7f, 1.5f);
+		New.Grown = 1.5f;
+		New.Strength = 2.f;
+		Puff(New);
+	}
+}
+
+void UWarEffects::Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds)
+{
+	if (UWarSight::Hides(GetWorld(), At))
+	{
+		return;
+	}
+	if (!Shocks)
+	{
+		Shocks = Pool(TEXT("M_FxShock"), TEXT("Cube"), MostShocks, ShockNumbers);
+		RingEnds.Init(0.0, MostShocks);
+	}
+	const int32 Index = NextShock;
+	NextShock = (NextShock + 1) % MostShocks;
+	RingEnds[Index] = Kind == EWarShock::Ring ? Now() + Seconds : 0.0;
+	const float Numbers[ShockNumbers] = {float(At.X), float(At.Y), float(At.Z), float(Now()), Seconds, Radius, float(Kind), FMath::FRand()};
+	Shocks->SetCustomData(Index, Numbers, false);
+	// A box over the ground: the material looks through it, so the ring climbs every bump.
+	const float Wide = Radius * 1.12f / 50.f;
+	Shocks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Wide, Wide, 6.f)), true, true, true);
+}
+
+int32 UWarEffects::Rings() const
+{
+	return Algo::CountIf(RingEnds, [this](double Ends) { return Ends > Now(); });
+}
+
+void UWarEffects::Strike(const FVector& At, float Size, float Ring)
+{
+	FVector Ground = At;
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByObjectType(Hit, At + FVector(0.f, 0.f, 500.f), At - FVector(0.f, 0.f, 1000.f), FCollisionObjectQueryParams(ECC_WorldStatic)))
+	{
+		Ground.Z = Hit.ImpactPoint.Z;
+	}
+	const FVector Heart = FVector(At.X, At.Y, FMath::Max(At.Z, Ground.Z + 45.f * Size));
+	FWarPuff New;
+	New.Kind = EWarPuff::Glow;
+	New.At = Heart;
+	New.Seconds = 0.28f;
+	New.Size = 220.f * Size;
+	New.Grown = 480.f * Size;
+	New.Strength = 1.3f;
+	Puff(New);
+	New.Kind = EWarPuff::Orb;
+	New.Seconds = 0.3f;
+	New.Size = 90.f * Size;
+	New.Grown = 330.f * Size;
+	New.Strength = 2.f;
+	Puff(New);
+	// Bolts that run out over the ground and some that stand up.
+	const int32 Bolts = 9;
+	for (int32 Index = 0; Index < Bolts; ++Index)
+	{
+		const float Turn = (Index + FMath::FRand() * 0.8f) / Bolts * UE_TWO_PI;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		const bool bUp = Index % 3 == 0;
+		const FVector To = (bUp ? Heart : Ground) + Out * FMath::FRandRange(110.f, 260.f) * Size + FVector(0.f, 0.f, bUp ? FMath::FRandRange(60.f, 190.f) * Size : 12.f);
+		Bolt(Heart, To, 75.f * Size, FMath::FRandRange(0.14f, 0.34f));
+	}
+	BlueSparks(Heart, Ring > 0.f ? 26 : 14, 520.f * Size, 520.f, 5.5f);
+	New = FWarPuff();
+	for (int32 Index = 0; Index < 3; ++Index)
+	{
+		New.Kind = EWarPuff::Smoke;
+		New.At = Ground + Aside(45.f * Size, 35.f);
+		New.Speed = Aside(40.f, FMath::FRandRange(60.f, 130.f));
+		New.Seconds = FMath::FRandRange(1.2f, 2.f);
+		New.Size = 60.f * Size;
+		New.Grown = 180.f * Size;
+		New.Strength = 0.3f;
+		Puff(New);
+	}
+	Shock(EWarShock::Creep, Ground, 210.f * Size, 0.7f);
+	Stain(EWarStain::Scorch, Ground, (Ring > 0.f ? 115.f : 70.f) * Size, Ring > 0.f ? 0.8f : 0.35f, 0.2f); // his blows fall on one place again and again
+	Stain(EWarStain::BlueLight, Ground, 480.f * Size, 1.f, 0.f, 0.5f);
+	Flashes.Add({Heart + FVector(0.f, 0.f, 60.f), Now(), 0.4f, 1.2f * Size});
+	if (Ring > 0.f)
+	{
+		Shock(EWarShock::Ring, Ground, Ring, 0.95f);
+		// Sparks run with the ring.
+		for (int32 Index = 0; Index < 30; ++Index)
+		{
+			const float Turn = (Index + FMath::FRand()) / 30.f * UE_TWO_PI;
+			New = FWarPuff();
+			New.Kind = EWarPuff::Spark;
+			New.At = Ground + FVector(0.f, 0.f, 15.f);
+			New.Speed = FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * Ring * FMath::FRandRange(0.9f, 1.5f) + FVector(0.f, 0.f, FMath::FRandRange(90.f, 260.f));
+			New.Falls = 500.f;
+			New.Seconds = FMath::FRandRange(0.45f, 0.75f);
+			New.Size = FMath::FRandRange(5.f, 9.f);
+			New.Grown = 2.f;
+			New.Strength = 2.f;
+			Puff(New);
+		}
+	}
+}
+
+void UWarEffects::Crackle(const FWarShot& Shot, float DeltaTime)
+{
+	const FVector At = Shot.At(Shot.Seen), Was = Shot.At(FMath::Max(Shot.Seen - 0.13f, 0.f));
+	const bool bBall = Shot.Kind->Id == LightningBall;
+	const float Gap = 14.f / FMath::Max(Shot.Kind->Speed, 1.f); // close enough to be one tail
+	for (float Back = FMath::FRand() * Gap; Back < DeltaTime; Back += Gap)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Glow;
+		New.At = Shot.At(FMath::Max(Shot.Seen - Back, 0.f));
+		New.Seconds = bBall ? 0.42f : 0.26f;
+		New.Size = 70.f;
+		New.Grown = 12.f;
+		New.Strength = 0.22f;
+		Puff(New);
+	}
+	for (float Back = FMath::FRand() * 0.02f; Back < DeltaTime; Back += 0.02f)
+	{
+		if (FMath::FRand() < 0.6f)
+		{
+			BlueSparks(Shot.At(FMath::Max(Shot.Seen - Back, 0.f)), 1, 130.f, 90.f, 3.5f);
+		}
+		if (FMath::FRand() < 0.75f)
+		{
+			Bolt(At, At + FMath::VRand() * FMath::FRandRange(60.f, 125.f), 38.f, 0.08f);
+		}
+	}
+	if (!bBall && Shot.Seen > 0.03f)
+	{
+		// The bolt itself: it is drawn anew all the time, so it never stands still.
+		Bolt(Was, At + (At - Was) * 0.15f, 85.f, 0.06f);
+		Bolt(FMath::Lerp(Was, At, 0.35f), At, 60.f, 0.05f, 0.8f);
+	}
+}
+
+bool UWarEffects::Grow(FOverload& Each, float DeltaTime)
+{
+	const float Time = float(Now() - Each.Born);
+	const float Draws = FMath::Max(Each.Seconds - 0.1f, OrbStarts + 0.1f); // it draws in just before it bursts
+	FWarPuff Ball;
+	Ball.Kind = EWarPuff::Orb;
+	Ball.At = Each.At;
+	// The card is wider than the ball, by the halo around it: fx_puff_look.ush.
+	const auto Card = [](float Radius) { return Radius * 2.f / 0.72f; };
+	if (Each.Stage == 0 && Time >= OrbStarts)
+	{
+		++Each.Stage;
+		Ball.Seconds = Draws - OrbStarts;
+		Ball.Size = Card(OrbRadius * 0.14f);
+		Ball.Grown = Card(OrbRadius);
+		Puff(Ball);
+	}
+	if (Each.Stage == 1 && Time >= Draws)
+	{
+		++Each.Stage;
+		Ball.Seconds = FMath::Max(Each.Seconds - Draws, 0.02f) + 0.02f;
+		Ball.Size = Card(OrbRadius);
+		Ball.Grown = Card(OrbRadius * 0.4f);
+		Puff(Ball);
+	}
+	if (Time >= Each.Seconds)
+	{
+		Ball.Seconds = 0.42f;
+		Ball.Size = Card(OrbRadius * 0.6f);
+		Ball.Grown = Card(OrbBursts);
+		Ball.Strength = 2.f;
+		Puff(Ball);
+		Ball.Kind = EWarPuff::Glow;
+		Ball.Seconds = 0.3f;
+		Ball.Size = OrbBursts * 1.7f;
+		Ball.Grown = OrbBursts * 2.7f;
+		Ball.Strength = 2.2f;
+		Puff(Ball);
+		for (int32 Index = 0; Index < 13; ++Index)
+		{
+			const float Turn = (Index + FMath::FRand() * 0.8f) / 13.f * UE_TWO_PI;
+			const FVector Out = FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * OrbBursts * FMath::FRandRange(0.7f, 1.15f);
+			Bolt(Each.At, Index % 2 ? Each.Ground + Out : Each.At + Out + FVector(0.f, 0.f, FMath::FRandRange(-0.2f, 0.7f) * OrbBursts), 130.f, FMath::FRandRange(0.2f, 0.45f));
+		}
+		BlueSparks(Each.At, 70, 900.f, 650.f, 6.f);
+		Shock(EWarShock::Ring, Each.Ground, OrbBursts * 1.35f, 0.6f);
+		Shock(EWarShock::Creep, Each.Ground, OrbBursts, 0.9f);
+		Stain(EWarStain::Scorch, Each.Ground, OrbBursts * 0.85f, 0.9f, 0.2f);
+		Stain(EWarStain::BlueLight, Each.Ground, OrbBursts * 3.f, 1.f, 0.f, 0.6f);
+		Flashes.Add({Each.At, Now(), 0.5f, 3.f});
+		for (int32 Index = 0; Index < 7; ++Index)
+		{
+			FWarPuff New;
+			New.Kind = EWarPuff::Smoke;
+			New.At = Each.Ground + Aside(120.f, 50.f);
+			New.Speed = Aside(60.f, FMath::FRandRange(60.f, 160.f));
+			New.Seconds = FMath::FRandRange(1.6f, 2.8f);
+			New.Size = 110.f;
+			New.Grown = 330.f;
+			New.Strength = 0.3f;
+			Puff(New);
+		}
+		return false;
+	}
+	if (Each.Stage == 0)
+	{
+		return true;
+	}
+	const float Part = FMath::Clamp((Time - OrbStarts) / (Draws - OrbStarts), 0.f, 1.f);
+	const float Radius = Each.Stage == 1 ? OrbRadius * FMath::Lerp(0.14f, 1.f, 1.f - FMath::Square(1.f - Part)) : OrbRadius * 0.6f;
+	Shine(Each.At + FVector(0.f, 0.f, 40.f), (0.4f + Part) * FMath::FRandRange(0.8f, 1.2f), Blue);
+	for (int32 Count = DueNow(Each.Owed, 45.f, DeltaTime); Count > 0; --Count)
+	{
+		// Some crawl on the ball, some leap to the standard and the ground.
+		const FVector Out = FMath::VRand(), On = Each.At + Out * Radius;
+		const float Seconds = FMath::FRandRange(0.07f, 0.16f);
+		if (Count % 3 == 0)
+		{
+			Bolt(On, Each.Ground + Aside(Radius * 2.1f, 5.f), 70.f, Seconds);
+		}
+		else if (Count % 3 == 1)
+		{
+			Bolt(On, Each.At + Aside(70.f, OrbRadius * FMath::FRandRange(1.1f, 1.6f)), 60.f, Seconds);
+		}
+		else
+		{
+			Bolt(On, Each.At + (Out + FMath::VRand() * 0.8f).GetSafeNormal() * Radius * 1.08f, 45.f, Seconds);
+		}
+		BlueSparks(On, 1, 160.f, 160.f, 4.f);
+	}
+	if (FMath::FRand() < DeltaTime * 5.f)
+	{
+		Stain(EWarStain::BlueLight, Each.Ground, 420.f * (0.5f + Part * 0.5f), 0.5f, 0.f, 0.3f);
+	}
+	return true;
 }
 
 void UWarEffects::Breathe(const FVector& From, const FVector& To, const FVector& End, float Seconds, UWarBody* By)
@@ -472,7 +806,7 @@ void UWarEffects::Pour(FBreath& Each, float DeltaTime)
 	const bool bPours = Time < Each.Seconds;
 	if (bPours)
 	{
-		Shine(From + Along * 45.f, FMath::FRandRange(0.10f, 0.16f), 260.f); // the jaws and the breast are lit by it
+		Shine(From + Along * 45.f, FMath::FRandRange(0.10f, 0.16f), FLinearColor(1.f, 0.36f, 0.08f), 260.f); // the jaws and the breast are lit by it
 	}
 	for (int32 Count = bPours ? DueNow(Each.Owed, 45.f, DeltaTime) : 0; Count > 0; --Count)
 	{
@@ -495,8 +829,8 @@ void UWarEffects::Pour(FBreath& Each, float DeltaTime)
 	Shine(Aim + FVector(0.f, 0.f, 90.f), FMath::SmoothStep(0.f, 0.1f, Struck) * FMath::FRandRange(0.8f, 1.1f));
 	const FVector Ahead = Way.GetSafeNormal2D(), Beside(-Ahead.Y, Ahead.X, 0.f);
 	const float Half = BreathWidth * 0.5f;
-	const int32 Balls = FMath::CeilToInt32(FMath::Min(Struck, Each.Seconds) / BreathSeconds * 15.f) + 3;
-	for (; Each.Balls < Balls; ++Each.Balls)
+	const int32 Due = FMath::CeilToInt32(FMath::Min(Struck, Each.Seconds) / BreathSeconds * 15.f) + 3;
+	for (; Each.Balls < Due; ++Each.Balls)
 	{
 		// The golden angle spreads them evenly; the first ones are the heart, those after them roll farther out.
 		const float Out = FMath::Sqrt((Each.Balls % 18 + 0.5f) / 18.f), Turn = Each.Balls * 2.4f + FMath::FRandRange(-0.4f, 0.4f);
@@ -569,7 +903,7 @@ void UWarEffects::Burn(UWarBody& Body, float Seconds)
 	Fires.Add({&Body, Ends, 0.f, Body.Place()});
 }
 
-void UWarEffects::Shine(const FVector& At, float Strength, float Reach)
+void UWarEffects::Shine(const FVector& At, float Strength, const FLinearColor& Colour, float Reach)
 {
 	constexpr int32 MostLamps = 6; // a flock of Dragons shares them
 	if (LampsLit >= MostLamps || !Host)
@@ -582,14 +916,14 @@ void UWarEffects::Shine(const FVector& At, float Strength, float Reach)
 		Lamp->SetMobility(EComponentMobility::Movable);
 		Lamp->SetCastShadows(false);
 		Lamp->SetIntensityUnits(ELightUnits::Candelas);
-		Lamp->SetLightColor(FLinearColor(1.f, 0.36f, 0.08f));
 		Lamp->RegisterComponent();
 		Lamps.Add(Lamp);
 	}
 	UPointLightComponent* Lamp = Lamps[LampsLit++];
 	Lamp->SetWorldLocation(At);
 	Lamp->SetAttenuationRadius(Reach);
-	Lamp->SetIntensity(BreathLight * Strength);
+	Lamp->SetLightColor(Colour);
+	Lamp->SetIntensity((Colour == Blue ? BlueLight : BreathLight) * Strength);
 	Lamp->SetVisibility(true);
 }
 
@@ -607,6 +941,11 @@ void UWarEffects::Tick(float DeltaTime)
 		const bool bFire = Shot.Kind->Id == TEXT("fire"), bStone = Shot.Kind->Id == TEXT("stone");
 		if (Shot.Wait > 0.f)
 		{
+			continue;
+		}
+		if (Shot.Kind->Id == Lightning || Shot.Kind->Id == LightningBall)
+		{
+			Crackle(Shot, DeltaTime);
 			continue;
 		}
 		if (!bFire && !bStone)
@@ -651,6 +990,19 @@ void UWarEffects::Tick(float DeltaTime)
 			continue;
 		}
 		Pour(Each, DeltaTime);
+	}
+	for (int32 Index = Overloads.Num() - 1; Index >= 0; --Index)
+	{
+		if (!Grow(Overloads[Index], DeltaTime))
+		{
+			Overloads.RemoveAtSwap(Index);
+		}
+	}
+	Flashes.RemoveAll([this](const FFlash& Each) { return Now() - Each.Born >= Each.Seconds; });
+	for (int32 Index = Flashes.Num() - 1; Index >= 0; --Index) // the newest first: there are few lamps
+	{
+		const FFlash& Each = Flashes[Index];
+		Shine(Each.At, Each.Strength * FMath::Square(1.f - float(Now() - Each.Born) / Each.Seconds), Blue);
 	}
 	for (int32 Index = LampsLit; Index < Lamps.Num(); ++Index)
 	{
@@ -732,7 +1084,7 @@ void UWarEffects::Tick(float DeltaTime)
 			}
 		}
 	}
-	for (UInstancedStaticMeshComponent* Each : {Puffs.Get(), Marks.Get()})
+	for (UInstancedStaticMeshComponent* Each : {Puffs.Get(), Marks.Get(), Shocks.Get()})
 	{
 		if (Each)
 		{

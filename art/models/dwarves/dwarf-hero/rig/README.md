@@ -21,4 +21,4 @@ blender -b --factory-startup -P show.py -- <out dir>/dwarf-hero.blend <picture d
   origin at the grip, +Y to the head, +Z to the front. Both can slide or fall. `weapon_l` is new: not tried in Unreal yet.
 - The breast plate is stiff on the chest, its shoulder caps go half with the arms. Skirt and cloths follow the thighs in part.
 - For step 8: start from `poses.make()`. His arms are short (0.41 m): keep the standard hand within 0.43 m of the middle.
-  The banner is stiff; ten bones are free if it should wave. Seen from his left front it hides the face: lean the pole outward.
+  `banner.py` (T588, `rig/body` v002) adds six bones so that the banner waves, 31 in all. Seen from his left front it hides the face: lean the pole outward.

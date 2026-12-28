@@ -1,5 +1,5 @@
 // What a puff looks like (T280): Look is age 0-1, kind (0 fire, 1 smoke,
-// 2 dust, 3 blood, 4 spark, 5 jet, 6 lick, 7 billow), seed, end of a jet. Returns colour times opacity; Opacity
+// 2 dust, 3 blood, 4 spark, 5 jet, 6 lick, 7 orb, 8 bolt, 9 glow, 10 billow), seed, end of a jet. Returns colour times opacity; Opacity
 // covers what is behind, so light may add up without covering.
 struct FFx
 {
@@ -34,6 +34,33 @@ struct FFx
 		return lerp(c, float3(4.6, 2.5, 0.45), saturate(t * 4.0 - 3.05));
 	}
 	float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
+	float Hash3(float3 p) { p = frac(p * float3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return frac((p.x + p.y) * p.z); }
+	float Noise3(float3 p)
+	{
+		float3 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		float2 o = float2(0, 1);
+		float4 a = float4(Hash3(i), Hash3(i + o.yxx), Hash3(i + o.xyx), Hash3(i + o.yyx));
+		float4 b = float4(Hash3(i + o.xxy), Hash3(i + o.yxy), Hash3(i + o.xyy), Hash3(i + 1.0));
+		float4 c = lerp(a, b, f.z);
+		return lerp(lerp(c.x, c.y, f.x), lerp(c.z, c.w, f.x), f.y);
+	}
+	// Veins: the thin places where a noise is in its middle.
+	float Web(float3 p, float now)
+	{
+		p += (Noise3(p * 1.7 + now * 0.6) - 0.5) * 0.9;
+		float wide = 1.0 - abs(Noise3(p * 2.3 + float3(0, now * 0.7, 0)) * 2.0 - 1.0), fine = 1.0 - abs(Noise3(p * 5.1 - float3(now * 0.9, 0, 0)) * 2.0 - 1.0);
+		return pow(wide, 16.0) + pow(fine, 14.0) * 0.45;
+	}
+	// A way with corners, 0 in the middle.
+	float Zig(float x, float seed)
+	{
+		float i = floor(x);
+		return lerp(Hash(float2(i, seed)), Hash(float2(i + 1.0, seed)), frac(x)) - 0.5;
+	}
+	float Jag(float x, float seed) { return Zig(x * 6.0, seed) + Zig(x * 15.0, seed + 3.7) * 0.5 + Zig(x * 37.0, seed + 8.1) * 0.2; }
+	// Lightning is white in its heart, blue around it and violet where it dies.
+	float3 Volt(float core, float arc, float faint) { return float3(0.80, 0.93, 1.0) * core + float3(0.16, 0.50, 1.0) * arc + float3(0.16, 0.14, 0.85) * faint; }
 } fx;
 Opacity = 0.0;
 float age = Look.x, seed = Look.z * 61.0;
@@ -58,13 +85,55 @@ if (kind == 5)
 	return fx.Skin(light, gas.g) * Glow * seen;
 }
 if (age <= 0.0 || age >= 1.0) return 0.0;
-if (kind == 7)
+if (kind == 10)
 {
 	float first = Look.z >= 4.0 ? 32.0 : 0.0, at = min(age * 31.0, 30.99), n = floor(at);
 	float3 gas = fx.Film(Billows, BillowsSampler, float2(UV.x, 1.0 - UV.y), first + n, first + n + 1.0, at - n);
 	float fade = saturate(Room / 22.0) * saturate((1.0 - age) * 4.0);
 	Opacity = saturate(gas.b * 1.15) * fade;
 	return (fx.Skin(gas.r * lerp(0.9, 0.75, age), gas.g) * Glow * saturate(gas.r * 6.0) + Smoke * saturate(1.0 - gas.r * 4.0)) * Opacity;
+}
+if (kind == 8)
+{
+	float hop = seed + floor(age * 2.5) * 5.3, x = UV.x, y = UV.y * 2.0 - 1.0;
+	float held = saturate(x * 5.0) * saturate((1.0 - x) * 5.0); // both ends stay where they belong
+	float main = fx.Jag(x, hop) * 0.85 * held, d = abs(y - main);
+	float line_ = exp(-pow(d / 0.05, 2.0)) * lerp(1.0, 0.45, x), light = exp(-d * 6.0) * lerp(0.6, 0.2, x);
+	for (int i = 0; i < 2; ++i)
+	{
+		// A branch leaves it and dies out.
+		float from = 0.2 + 0.3 * i + 0.15 * frac(hop * 0.37 + i * 0.41), on = (x - from) / 0.42;
+		if (on <= 0.0 || on >= 1.0) continue;
+		float turn = (i == 0) == (frac(hop * 1.7) > 0.5) ? 1.0 : -1.0;
+		float b = abs(y - (fx.Jag(from, hop) * 0.85 + turn * on * 0.62 + fx.Jag(x, hop + 11.0 + i) * 0.45 * saturate(on * 4.0)));
+		line_ += exp(-pow(b / 0.035, 2.0)) * (1.0 - on) * 0.6;
+		light += exp(-b * 8.0) * (1.0 - on) * 0.2;
+	}
+	float fade = Strength * saturate((1.0 - age) * 2.0) * smoothstep(1.0, 0.7, abs(y)) * saturate((1.0 - x) * 12.0 + 0.2) * saturate(x * 12.0 + 0.2);
+	return fx.Volt(line_ * 2.4, light * 1.1, light * 0.5) * fade * Bright;
+}
+if (kind == 9)
+{
+	float r = length(UV * 2.0 - 1.0), out_ = saturate(1.0 - r);
+	return fx.Volt(exp(-r * r * 14.0), exp(-r * r * 5.0) * 0.8, out_ * out_ * 0.6) * out_ * (1.0 - age) * (1.0 - age) * Strength * Bright;
+}
+if (kind == 7)
+{
+	float2 on = (UV * 2.0 - 1.0) / 0.72; // the rest of the card is its halo
+	on.y = -on.y;
+	float r = length(on), now = View.GameTime + seed;
+	bool burst = Strength > 1.5;
+	float fade = burst ? (1.0 - age) * (1.0 - age) : Strength;
+	float halo = exp(-max(r - 1.0, 0.0) * 9.0) * smoothstep(1.38, 1.0, r);
+	if (r >= 1.0) return fx.Volt(halo * 0.25, halo * 0.55, halo * 0.35) * fade * Bright;
+	float z = sqrt(1.0 - r * r), s, c;
+	sincos(now * 0.9, s, c);
+	float3 front = float3(on.x * c + z * s, on.y, z * c - on.x * s), back = float3(on.x * c - z * s, on.y, -z * c - on.x * s);
+	float veins = fx.Web(front + seed, now) + fx.Web(back + seed, now) * 0.45;
+	float torn = 0.35 + 0.65 * fx.Noise3(front * 3.0 + now * 2.0); // the edge is alive, not a hoop
+	float rim = pow(1.0 - z, 3.0) * torn, heart = exp(-r * r * (burst ? 3.0 : 9.0)) * (burst ? 2.5 * (1.0 - age) : 0.6);
+	Opacity = 0.0;
+	return fx.Volt(veins * 0.55 + rim * 0.3 + heart * 1.3, veins * 0.9 + rim * 0.9 + heart * 1.4 + 0.07, 0.16 + rim * 0.6) * fade * Bright;
 }
 if (kind >= 5)
 {
@@ -91,7 +160,7 @@ if (kind == 3)
 }
 if (kind == 4)
 {
-	return float3(1.0, 0.45, 0.10) * Glow * saturate(edge * 2.0) * (1.0 - age);
+	return (Strength > 1.5 ? float3(0.75, 1.5, 3.0) : float3(1.0, 0.45, 0.10)) * Glow * saturate(edge * 2.0) * (1.0 - age);
 }
 if (kind == 2 && Strength > 1.0)
 {
