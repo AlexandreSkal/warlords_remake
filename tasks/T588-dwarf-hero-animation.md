@@ -1,7 +1,7 @@
 ---
 id: T588
 title: Animate the Dwarf Hero, with a waving banner
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T588-dwarf-hero-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 3
 attempts: 3
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the five films of the Dwarf Hero in the Hub (Animation) and accept them or say what to change.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ Owner request in the chat (2026-12-27): animate the Dwarf Hero with the cloth of
 - [x] `node hub/server/art-cli.js validate` reports no problems.
 - [x] Changes asked by the owner (2026-12-27, on v001): the hammer held in a natural way, the attack less like a robot, from ready-made motion if it fits. Done in v002.
 - [x] Changes asked by the owner on v002 of the attack: the hand stays in the middle of the haft. Done in v003 (`verify.py` checks it).
-- [ ] Owner accepted it.
+- [x] Owner accepted it (2026-12-27): attack v003, the other clips v002, `rig/body` v002.
 
 ## Implementer report
 
