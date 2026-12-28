@@ -16,6 +16,7 @@
 #include "Game/WarPlayerController.h"
 #include "RTSBuilding.h"
 #include "Misc/ConfigCacheIni.h"
+#include "Widgets/Text/STextBlock.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -47,6 +48,63 @@ namespace
 
 		bool Last(FName Verb, FName What) const { return !Asked.IsEmpty() && Asked.Last().Verb == Verb && Asked.Last().What == What; }
 	};
+}
+
+WAR_TEST(FWarScreenAboutTest, "Hud.Screen.About")
+bool FWarScreenAboutTest::RunTest(const FString&)
+{
+	// As SWarScreen::Well writes them, one under the other.
+	const auto High = [](const FString& Text, const FSlateFontInfo& Font, float Wrap)
+	{
+		const TSharedRef<STextBlock> Block = SNew(STextBlock).Font(Font).WrapTextAt(Wrap).Text(FText::FromString(Text));
+		Block->SlatePrepass(1.f);
+		return Text.IsEmpty() ? 0.f : float(Block->GetDesiredSize().Y);
+	};
+	const auto Fits = [&](const TArray<FWarButton>& Cards, const TCHAR* Page)
+	{
+		for (const FWarButton& Card : Cards)
+		{
+			float All = High(Card.Name, FWarScreenArt::Title(20.f), 0.f);
+			for (const FString& Text : {Card.Text, Card.Requires.IsEmpty() ? FString() : TEXT("Requires: ") + Card.Requires, Card.Why})
+			{
+				All += High(Text, FWarScreenArt::Font(16.f), WarHud::PageWide - 2.f * WarHud::AboutEdge);
+			}
+			TestTrue(FString::Printf(TEXT("%s, %s: %.0f high, '%s' '%s' '%s'"), Page, *Card.Name, All, *Card.Text, *Card.Requires, *Card.Why), All > 20.f && All <= WarHud::AboutHigh);
+		}
+	};
+	{
+		FScreenWorld Test;
+		UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
+		Fits(WarHud::Stances({Lord}), TEXT("attitudes"));
+		Fits(WarHud::Spells(*Test.Match, {Lord}), TEXT("spells"));
+	}
+	// Nothing is there and nothing can be paid; then all is there, and still nothing can be paid.
+	for (const bool bAll : {false, true})
+	{
+		FScreenWorld Test;
+		AWarSide& Side = *Test.Match->Side(1);
+		Side.Stock = {};
+		if (bAll)
+		{
+			for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+			{
+				if (Each.Value.Race == Side.Race) { Test.Building(Each.Key, 1, 9000.f, 0.f)->Level = FMath::Max(1, FWarBuildingPlan::Of(Each.Key).Levels.Num()); }
+			}
+		}
+		Fits(WarHud::Buildings(*Test.Match, 1, false), TEXT("buildings"));
+		Fits(WarHud::Buildings(*Test.Match, 1, true), TEXT("walls"));
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			UWarBuilding* House = Test.Building(Each.Key, 1, -20000.f, 0.f);
+			for (int32 Level = 1; Level <= FMath::Max(1, House->Plan().Levels.Num()); ++Level)
+			{
+				House->Level = Level;
+				Fits(WarHud::Products(*Test.Match, *House), *Each.Key.ToString());
+			}
+			House->GetOwner()->Destroy();
+		}
+	}
+	return true;
 }
 
 WAR_TEST(FWarScreenBuildTest, "Hud.Screen.Build")
