@@ -1,0 +1,53 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "dark-dwarves",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-darkdwarf",
+      "group": "WBC2, portraits",
+      "name": "DarkDwarf picture",
+      "file": "extracted/xcr/HeroFaces/DarkDwarf.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic31",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 31",
+      "file": "extracted/xcr/HeroFaces/HeroPic31.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-engineer",
+      "group": "WBC2, units",
+      "name": "Engineer",
+      "file": "extracted/reference-sheets/dark-dwarves/engineer-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-bronze-golem",
+      "group": "WBC2, units",
+      "name": "Bronze golem",
+      "file": "extracted/reference-sheets/dark-dwarves/bronze-golem-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-stone-golem",
+      "group": "WBC2, units",
+      "name": "Stone golem",
+      "file": "extracted/reference-sheets/dark-dwarves/stone-golem-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-d-dwarf",
+      "group": "WBC2, units",
+      "name": "Titan d dwarf",
+      "file": "extracted/reference-sheets/dark-dwarves/titan-d-dwarf-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

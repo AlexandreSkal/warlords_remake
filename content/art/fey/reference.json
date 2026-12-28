@@ -1,0 +1,67 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "fey",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-faery",
+      "group": "WBC2, portraits",
+      "name": "Faery picture",
+      "file": "extracted/xcr/HeroFaces/Faery.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic26",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 26",
+      "file": "extracted/xcr/HeroFaces/HeroPic26.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic36",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 36",
+      "file": "extracted/xcr/HeroFaces/HeroPic36.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-sylph",
+      "group": "WBC2, units",
+      "name": "Sylph",
+      "file": "extracted/reference-sheets/fey/sylph-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-spriggan",
+      "group": "WBC2, units",
+      "name": "Spriggan",
+      "file": "extracted/reference-sheets/fey/spriggan-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-banshee",
+      "group": "WBC2, units",
+      "name": "Banshee",
+      "file": "extracted/reference-sheets/fey/banshee-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-oakman",
+      "group": "WBC2, units",
+      "name": "Oakman",
+      "file": "extracted/reference-sheets/fey/oakman-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-fey",
+      "group": "WBC2, units",
+      "name": "Titan fey",
+      "file": "extracted/reference-sheets/fey/titan-fey-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

@@ -1,0 +1,95 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "dark-elves",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-darkelf",
+      "group": "WBC2, portraits",
+      "name": "DarkElf picture",
+      "file": "extracted/xcr/HeroFaces/DarkElf.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic6",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 6",
+      "file": "extracted/xcr/HeroFaces/HeroPic6.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic11",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 11",
+      "file": "extracted/xcr/HeroFaces/HeroPic11.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic16",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 16",
+      "file": "extracted/xcr/HeroFaces/HeroPic16.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic19",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 19",
+      "file": "extracted/xcr/HeroFaces/HeroPic19.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dark-infantry",
+      "group": "WBC2, units",
+      "name": "Dark infantry",
+      "file": "extracted/reference-sheets/dark-elves/dark-infantry-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dark-archer",
+      "group": "WBC2, units",
+      "name": "Dark archer",
+      "file": "extracted/reference-sheets/dark-elves/dark-archer-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dark-rider",
+      "group": "WBC2, units",
+      "name": "Dark rider",
+      "file": "extracted/reference-sheets/dark-elves/dark-rider-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-assassin",
+      "group": "WBC2, units",
+      "name": "Assassin",
+      "file": "extracted/reference-sheets/dark-elves/assassin-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-blackguard",
+      "group": "WBC2, units",
+      "name": "Blackguard",
+      "file": "extracted/reference-sheets/dark-elves/blackguard-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-sorceror",
+      "group": "WBC2, units",
+      "name": "Sorceror",
+      "file": "extracted/reference-sheets/dark-elves/sorceror-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-dark-elf",
+      "group": "WBC2, units",
+      "name": "Titan dark elf",
+      "file": "extracted/reference-sheets/dark-elves/titan-dark-elf-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

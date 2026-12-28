@@ -1,0 +1,102 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "orcs",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-orc",
+      "group": "WBC2, portraits",
+      "name": "Orc picture",
+      "file": "extracted/xcr/HeroFaces/Orc.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic7",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 7",
+      "file": "extracted/xcr/HeroFaces/HeroPic7.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic17",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 17",
+      "file": "extracted/xcr/HeroFaces/HeroPic17.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic42",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 42",
+      "file": "extracted/xcr/HeroFaces/HeroPic42.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-orc",
+      "group": "WBC2, units",
+      "name": "Orc",
+      "file": "extracted/reference-sheets/orcs/orc-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-goblin",
+      "group": "WBC2, units",
+      "name": "Goblin",
+      "file": "extracted/reference-sheets/orcs/goblin-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-goblin-shaman",
+      "group": "WBC2, units",
+      "name": "Goblin shaman",
+      "file": "extracted/reference-sheets/orcs/goblin-shaman-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-gobshooter",
+      "group": "WBC2, units",
+      "name": "Gobshooter",
+      "file": "extracted/reference-sheets/orcs/gobshooter-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-kobold",
+      "group": "WBC2, units",
+      "name": "Kobold",
+      "file": "extracted/reference-sheets/orcs/kobold-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-ogre",
+      "group": "WBC2, units",
+      "name": "Ogre",
+      "file": "extracted/reference-sheets/orcs/ogre-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-troll",
+      "group": "WBC2, units",
+      "name": "Troll",
+      "file": "extracted/reference-sheets/orcs/troll-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-wolfrider",
+      "group": "WBC2, units",
+      "name": "Wolfrider",
+      "file": "extracted/reference-sheets/orcs/wolfrider-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-orc",
+      "group": "WBC2, units",
+      "name": "Titan orc",
+      "file": "extracted/reference-sheets/orcs/titan-orc-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

@@ -1,0 +1,109 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "undead",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-undead",
+      "group": "WBC2, portraits",
+      "name": "Undead picture",
+      "file": "extracted/xcr/HeroFaces/Undead.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic4",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 4",
+      "file": "extracted/xcr/HeroFaces/HeroPic4.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic18",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 18",
+      "file": "extracted/xcr/HeroFaces/HeroPic18.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic37",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 37",
+      "file": "extracted/xcr/HeroFaces/HeroPic37.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic39",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 39",
+      "file": "extracted/xcr/HeroFaces/HeroPic39.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic40",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 40",
+      "file": "extracted/xcr/HeroFaces/HeroPic40.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-skeleton",
+      "group": "WBC2, units",
+      "name": "Skeleton",
+      "file": "extracted/reference-sheets/undead/skeleton-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-zombie",
+      "group": "WBC2, units",
+      "name": "Zombie",
+      "file": "extracted/reference-sheets/undead/zombie-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-wight",
+      "group": "WBC2, units",
+      "name": "Wight",
+      "file": "extracted/reference-sheets/undead/wight-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-vampire",
+      "group": "WBC2, units",
+      "name": "Vampire",
+      "file": "extracted/reference-sheets/undead/vampire-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-liche",
+      "group": "WBC2, units",
+      "name": "Liche",
+      "file": "extracted/reference-sheets/undead/liche-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-doom-knight",
+      "group": "WBC2, units",
+      "name": "Doom knight",
+      "file": "extracted/reference-sheets/undead/doom-knight-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-slayer-knight",
+      "group": "WBC2, units",
+      "name": "Slayer knight",
+      "file": "extracted/reference-sheets/undead/slayer-knight-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-undead",
+      "group": "WBC2, units",
+      "name": "Titan undead",
+      "file": "extracted/reference-sheets/undead/titan-undead-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

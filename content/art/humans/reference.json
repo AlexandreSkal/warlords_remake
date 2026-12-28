@@ -1,0 +1,116 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "humans",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-human",
+      "group": "WBC2, portraits",
+      "name": "Human picture",
+      "file": "extracted/xcr/HeroFaces/Human.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic8",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 8",
+      "file": "extracted/xcr/HeroFaces/HeroPic8.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic15",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 15",
+      "file": "extracted/xcr/HeroFaces/HeroPic15.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic21",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 21",
+      "file": "extracted/xcr/HeroFaces/HeroPic21.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic22",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 22",
+      "file": "extracted/xcr/HeroFaces/HeroPic22.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic24",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 24",
+      "file": "extracted/xcr/HeroFaces/HeroPic24.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-peasant",
+      "group": "WBC2, units",
+      "name": "Peasant",
+      "file": "extracted/reference-sheets/humans/peasant-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-pikeman",
+      "group": "WBC2, units",
+      "name": "Pikeman",
+      "file": "extracted/reference-sheets/humans/pikeman-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-knight",
+      "group": "WBC2, units",
+      "name": "Knight",
+      "file": "extracted/reference-sheets/humans/knight-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-knight-lord",
+      "group": "WBC2, units",
+      "name": "Knight lord",
+      "file": "extracted/reference-sheets/humans/knight-lord-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-squire",
+      "group": "WBC2, units",
+      "name": "Squire",
+      "file": "extracted/reference-sheets/humans/squire-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-mercenary",
+      "group": "WBC2, units",
+      "name": "Mercenary",
+      "file": "extracted/reference-sheets/humans/mercenary-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-white-mage",
+      "group": "WBC2, units",
+      "name": "White mage",
+      "file": "extracted/reference-sheets/humans/white-mage-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-red-mage",
+      "group": "WBC2, units",
+      "name": "Red mage",
+      "file": "extracted/reference-sheets/humans/red-mage-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-black-mage",
+      "group": "WBC2, units",
+      "name": "Black mage",
+      "file": "extracted/reference-sheets/humans/black-mage-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}
