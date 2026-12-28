@@ -33,8 +33,8 @@
       "title": "Ancião das Runas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -82,6 +82,126 @@
         }
       ],
       "title": "Ancião das Runas"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:15:58.848Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1828251,
+              "sha256": "173832e92deb438fa173b764e465417b3e310fea084acfa9173a38322d7887e3"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em T-pose"
+    },
+    "concept/weapon": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:15:58.896Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-weapon.png",
+              "kind": "image",
+              "store": "content",
+              "size": 707606,
+              "sha256": "0fd847daa4aca6361d912cd5ed5983545e428c1dbbb1c0ed9afc147b04007296"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Bastão de pedra"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:15:58.941Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1828251,
+              "sha256": "173832e92deb438fa173b764e465417b3e310fea084acfa9173a38322d7887e3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1100585,
+              "sha256": "7feabf8bca877724af923ce02b80ba4ead20ba097ae27c9cb63fe5f5d5f2109e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1668446,
+              "sha256": "a72ff3b2c75f1a10203f4a326f1dd44a3e528ad3c3ea762bbf814b637dbaadc7"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1110661,
+              "sha256": "16cab6d87012021bad3b6795a1cb1a0fc4d3535b648c5c29e9e1f21f09da25f4"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Corpo em T-pose"
     }
   },
   "steps": {
@@ -89,6 +209,21 @@
       "done": "2026-12-28T20:09:16.499Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-28T20:10:52.565Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-28T20:15:59.113Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-28T20:15:59.162Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

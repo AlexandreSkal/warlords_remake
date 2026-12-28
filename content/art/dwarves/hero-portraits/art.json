@@ -113,6 +113,25 @@
             "concept/option-a@v001"
           ],
           "code": "VI01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:15:59.205Z",
+          "author": "claude",
+          "note": "Drawn again: the owner said the first looked like an AI picture and not like a dwarf (T599)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1911233,
+              "sha256": "93494c1ea35afe8923e63e5fa4b933c040365c2bfc984a98454fa6652cabf14f"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VI02"
         }
       ],
       "title": "Guerreiro: Jovem Campeão"
