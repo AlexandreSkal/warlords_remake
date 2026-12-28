@@ -1,5 +1,5 @@
 Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Make no other file and run nothing you do not need for that.
 
-It stands on a card of a fantasy strategy game, in one row with cards of units, buildings and improvements. All of them must look like the work of one artist: same technique, same light, same palette. subject-*.png show who or what it is: keep the design, clothes, weapons, materials and team blue exactly; the first one also gives the pose. style.png, when it is there, is a finished card of the same set: take its technique, light and palette, never its subject or its number.
+It stands on a card of a fantasy strategy game, in one row with cards of units, buildings and improvements. All of them must look like the work of one artist: same technique, same light, same palette. subject-*.png show who or what it is: keep the design, clothes, weapons, materials and team blue exactly; the first one also gives the pose. style*.png, when there, are finished cards of the same set: take their technique, never their subject or number.
 
 It is seen as small as 60 pixels: a strong shape of one subject, clear contrast with the background, no tiny details that turn to noise. Leave the low fifth quiet: the name and the price stand there. No frame, border, text, number, circle or signature.

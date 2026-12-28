@@ -1000,8 +1000,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1092,6 +1092,132 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:57:49.506Z",
+          "author": "claude",
+          "note": "One mesh, one material, 5,978 triangles: hammer in the right hand, standard in the left, head band fitted to his head (T583)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2423127,
+              "sha256": "74cb795b973783ec581dbf43feb11f56a10056c57fd2bdf946c98c728f56b800"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4322288,
+              "sha256": "63fd7c8650cca2f5ab584a0c0a434c93c1504a0bafe807aa4c5a62297a1a3c61"
+            },
+            {
+              "name": "hero-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9942368,
+              "sha256": "d02cba3f38912eeae7628123624e5a7c5be300f01461a0248b7f776b1bd9a6f7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. Body made again with 4,800 triangles to pay for the closed hands; both hafts 4.9 cm across in his hands"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:57:49.733Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and one bone each for hammer and standard, 25 bones; tested on guard, raised, strike and stride (T583)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4545155,
+              "sha256": "207c98b8188fe7e9e29dd638af417f800af3c9bd00dd1c65b56db7b0677ea9e5"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 758333,
+              "sha256": "2c42bf7b9f0db19cf4e8977551534f70a11d8d996a5ee9ac0a36669306d8d1df"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156456,
+              "sha256": "a2e9071fd9a4fdeacdc980b7abdcb32948d266d4ee23674ad451b5958cfc8a03"
+            },
+            {
+              "name": "dwarf-hero.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10071884,
+              "sha256": "a6b658770abe614a81f4a3e277573fbbc997937feea8add00bb7887b61dfc693"
+            },
+            {
+              "name": "SK_DwarfHero.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8880844,
+              "sha256": "554f5603d01fe966a94ccf0308a90badc1051e4d8280687da295138c77e042a8"
+            },
+            {
+              "name": "dwarf-hero.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9667509,
+              "sha256": "133fc1725ffcd668794fff8b538be6306fa6651ca4934036a3d2408806b8d050"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1140,
+              "sha256": "15efc04897be353416f3dd3a24ab3052dbd850542ce00e44864c5dd4f8f2b0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation; the cloth of the standard does not move by itself"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -1118,6 +1244,16 @@
     "tripo": {
       "done": "2026-12-28T00:36:40.538Z",
       "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-28T00:49:10.757Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-28T01:00:26.197Z",
+      "by": "owner",
       "concept": "v001"
     }
   }
