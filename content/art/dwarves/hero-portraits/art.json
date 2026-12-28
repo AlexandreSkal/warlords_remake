@@ -8,7 +8,7 @@
   "slots": {
     "concept/option-a": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -29,13 +29,35 @@
           "tool": null,
           "verdict": null,
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:28.979Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1959693,
+              "sha256": "d11ade31efee12cf5284bf0d3b7930035f2cb689c56f422fc22a9f1475412914"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VA02"
         }
       ],
       "title": "Guerreiro"
     },
     "concept/option-b": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -56,13 +78,35 @@
           "tool": null,
           "verdict": null,
           "code": "VB01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.024Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2014922,
+              "sha256": "538c1da96751544a35175dccb6bec92d18c28d67983723ba1f1d96de9075eb99"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VB02"
         }
       ],
       "title": "Ancião das Runas"
     },
     "concept/option-c": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -83,6 +127,28 @@
           "tool": null,
           "verdict": null,
           "code": "VC01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.069Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1961522,
+              "sha256": "065b50d1be1e61776759cf7ddc891d6874364465a370e5b4d6df24acb31b8dca"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VC02"
         }
       ],
       "title": "Guerreira do Machado"
@@ -162,6 +228,28 @@
             "concept/option-a@v001"
           ],
           "code": "VJ01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.115Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2044597,
+              "sha256": "cc538f5e24bba521ad0825e673b599ed7d086c617f70ad721ad33ef513f8e8a2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VJ02"
         }
       ],
       "title": "Guerreiro: Velho Comandante"
@@ -192,6 +280,28 @@
             "concept/option-a@v001"
           ],
           "code": "VK01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.161Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1944811,
+              "sha256": "5d4d9d75860ace961cf3c9cb8e978035d64a1729c48dd2423c112aadf88fa4b1"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VK02"
         }
       ],
       "title": "Guerreiro: Quebra-Ossos"
@@ -222,6 +332,28 @@
             "concept/option-b@v001"
           ],
           "code": "VL01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.205Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1955862,
+              "sha256": "39e42f66116e6ea2751f2af81947a52c83b062a84c9a9e4f8b686790891a5a5f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VL02"
         }
       ],
       "title": "Ancião: Vidente Cego"
@@ -252,6 +384,28 @@
             "concept/option-b@v001"
           ],
           "code": "VM01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.248Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1869680,
+              "sha256": "d250244c4bb9a9713bf3f3298d55876d98d3e371d5c59479986ca667af4042aa"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VM02"
         }
       ],
       "title": "Ancião: Guardião das Runas"
@@ -282,6 +436,28 @@
             "concept/option-b@v001"
           ],
           "code": "VN01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.293Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2005669,
+              "sha256": "7b17624dd1ada88ddcae9d05ad0f3da1b617e15ef8f802fbafc43acfd7dbecb6"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VN02"
         }
       ],
       "title": "Ancião: Sábio Severo"
@@ -312,6 +488,28 @@
             "concept/option-c@v001"
           ],
           "code": "VO01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.337Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1816704,
+              "sha256": "fdea68eb4892b000fc0556ef51440e42c90079354a73d86dfb3f07397601d37e"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VO02"
         }
       ],
       "title": "Guerreira: Jovem Lâmina"
@@ -342,6 +540,28 @@
             "concept/option-c@v001"
           ],
           "code": "VP01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.377Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2026502,
+              "sha256": "da31dbf4cf7b6a5be4085db1d80230bde65a9df69d399c35b0c4fef17a2a1166"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VP02"
         }
       ],
       "title": "Guerreira: Matriarca"
@@ -372,6 +592,28 @@
             "concept/option-c@v001"
           ],
           "code": "VQ01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T20:58:29.423Z",
+          "author": "claude",
+          "note": "A dwarf face, after the WBC2 portraits and the face guide of the race: the owner said v001 did not look like a dwarf (T601)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1941281,
+              "sha256": "21b87860ca20b45ebf67f6a977f973c7c27a36e6d5afb4688f3b8c151675b3bb"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/dwarf-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VQ02"
         }
       ],
       "title": "Guerreira: Filha da Forja"

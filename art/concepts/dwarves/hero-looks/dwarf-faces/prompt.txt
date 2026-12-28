@@ -1,0 +1,9 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Look at it: if the face could be that of a human, make it once more. Do nothing else.
+
+A portrait for the DWARF leader of a dark, grown-up fantasy strategy game. The player must see at once, even at 100 pixels, that this is a DWARF and not a short human.
+old.png is the present portrait: KEEP its clothes, armour, headgear, framing, carved stone wall behind, warm forge light from one side and cold light from the other, and rich oil painting technique. DO NOT keep its face: it is too human.
+wbc2.png shows six dwarves of the original game: take from them how a dwarf's head is built: a broad heavy skull of NATURAL height, low between the shoulders, strong brow, deep eyes, broad fleshy nose, a mass of beard that is wider than the face and hides neck and collar. Never copy one of them.
+@THIRD@
+HOW THIS PEOPLE LOOKS: @RACE@
+WHO: @WHO@
+The head without the beard is a little wider than that of a human and NOT pressed flat: full forehead, normal distance from brow to nose and from nose to mouth. It fills more than half of the height and sits low on the shoulders with no neck to be seen. Turned slightly to one side, eyes on the viewer, a clear strong expression. A real living being painted from life, like a dwarf of a great fantasy film: skin with pores, burst veins, soot and old scars; a person with dignity and wit, noble in his own way; not cartoon, not an ogre, a troll or an ape, no jutting muzzle, no flat nose, not a gnome, not a clown nose, not a pretty model, no trimmed beard. No knotwork, no weapon, no hand, no frame, letters, text, number or signature.
