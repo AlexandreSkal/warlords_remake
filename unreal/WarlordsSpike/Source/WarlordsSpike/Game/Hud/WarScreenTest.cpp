@@ -11,6 +11,7 @@
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
+#include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Materials/Material.h"
 #include "Misc/ScopeExit.h"
@@ -1276,18 +1277,6 @@ bool FWarScreenTryTest::RunTest(const FString&)
 		TestTrue(TEXT("light rain, a storm"), Sky(EWarSky::Light) && Screen.Weather().Rain() == EWarRain::Light && Sky(EWarSky::Storm)
 			&& Screen.Weather().Rain() == EWarRain::Storm);
 		TestTrue(TEXT("by itself, always fine"), Sky(EWarSky::Turns) && Sky(EWarSky::Fine) && Screen.Weather().Rain() == EWarRain::None);
-		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
-		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
-		const auto Music = [&](bool Next) { Do(EKeys::F3, [&] { Screen.SetMusic(Next); }); return Screen.Music().IsOn() == Next; };
-		TestTrue(TEXT("no music, and music again"), Music(false) && Music(true));
-		Screen.Music().Teach(TEXT("ambient-1"), 60.f);
-		Screen.Music().Teach(TEXT("ambient-2"), 60.f);
-		Screen.Music().Teach(TEXT("ambient-3"), 60.f);
-		Screen.Music().Teach(TEXT("ambient-4"), 60.f);
-		Test.Run(6.f);
-		const FName Piece = Screen.Music().Playing();
-		Do(EKeys::F2, [&] { Screen.Music().Next(); });
-		TestTrue(TEXT("another piece"), !Piece.IsNone() && !Screen.Music().Playing().IsNone() && Screen.Music().Playing() != Piece);
 		Do(EKeys::F10, [&] { Screen.OpenTry(false); });
 		TestFalse(TEXT("it closes"), Screen.IsTryOpen());
 	}
@@ -1303,6 +1292,98 @@ bool FWarScreenTryTest::RunTest(const FString&)
 	TestTrue(TEXT("the other keys work beside it"), Screen.Dialog() == EWarDialog::Buildings);
 	Screen.PressKey(EKeys::Escape);
 	TestTrue(TEXT("Esc closes the cards first"), Screen.Dialog() == EWarDialog::None && Screen.IsTryOpen());
+	return true;
+}
+
+WAR_TEST(FWarScreenSoundTest, "Hud.Screen.Sound")
+bool FWarScreenSoundTest::RunTest(const FString&)
+{
+	ON_SCOPE_EXIT { War::ResetVolumes(); };
+	War::ResetVolumes();
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	TestFalse(TEXT("closed, its keys rest"), Screen.PressKey(EKeys::Left) || Screen.PressKey(EKeys::F3));
+	for (const bool bKeys : {true, false})
+	{
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click) { bKeys ? (void)Screen.PressKey(Key) : Click(); };
+		Do(EKeys::F9, [&] { Screen.OpenMenu(true); Screen.OpenSound(true); });
+		TestTrue(TEXT("it opens, and the match goes on"), Screen.IsSoundOpen() && !Screen.IsMenuOpen() && !Test.World->IsPaused());
+		for (int32 Index = 0; Index < int32(EWarVolume::Count); ++Index)
+		{
+			const EWarVolume Kind = EWarVolume(Index);
+			const int32 Usual = War::UsualVolume(Kind);
+			if (bKeys)
+			{
+				TestEqual(TEXT("the arrows go from one to the next"), Screen.SoundRow(), Kind);
+			}
+			Do(EKeys::Left, [&] { Screen.SetVolume(Kind, War::Volume(Kind) - 5); Screen.HearVolume(Kind); });
+			Do(EKeys::Left, [&] { Screen.SetVolume(Kind, War::Volume(Kind) - 5); Screen.HearVolume(Kind); });
+			TestTrue(FString::Printf(TEXT("%s two steps lower"), War::Name(Kind)), War::Volume(Kind) == Usual - 10 && Screen.SoundRow() == Kind);
+			Do(EKeys::Right, [&] { Screen.SetVolume(Kind, War::Volume(Kind) + 5); });
+			TestEqual(FString::Printf(TEXT("%s one higher"), War::Name(Kind)), War::Volume(Kind), Usual - 5);
+			if (bKeys)
+			{
+				Screen.PressKey(EKeys::Down);
+			}
+		}
+		if (bKeys)
+		{
+			TestEqual(TEXT("from the last to the first"), Screen.SoundRow(), EWarVolume::All);
+			Screen.PressKey(EKeys::Up);
+			TestEqual(TEXT("and up again"), Screen.SoundRow(), EWarVolume::Thunder);
+			Screen.PressKey(EKeys::Down);
+		}
+		Do(EKeys::Zero, [&] { Screen.ResetVolumes(); });
+		TestTrue(TEXT("as the game comes"), War::Volume(EWarVolume::All) == 100 && War::Volume(EWarVolume::Thunder) == War::UsualVolume(EWarVolume::Thunder));
+		const auto Sound = [&](EWarWeatherSound Next) { Do(EKeys::F4, [&] { Screen.SetWeatherSound(Next); }); return Screen.Weather().Sound() == Next; };
+		TestTrue(TEXT("its sound as in WBC2, none, ours again"), Sound(EWarWeatherSound::Wbc2) && Sound(EWarWeatherSound::None) && Sound(EWarWeatherSound::Ours));
+		const auto Music = [&](bool Next) { Do(EKeys::F3, [&] { Screen.SetMusic(Next); }); return Screen.Music().IsOn() == Next; };
+		TestTrue(TEXT("no music, and music again"), Music(false) && Music(true));
+		Screen.Music().Teach(TEXT("ambient-1"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-2"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-3"), 60.f);
+		Screen.Music().Teach(TEXT("ambient-4"), 60.f);
+		Test.Run(6.f);
+		const FName Piece = Screen.Music().Playing();
+		Do(EKeys::F2, [&] { Screen.Music().Next(); });
+		TestTrue(TEXT("another piece"), !Piece.IsNone() && !Screen.Music().Playing().IsNone() && Screen.Music().Playing() != Piece);
+		Do(EKeys::F9, [&] { Screen.OpenSound(false); });
+		TestFalse(TEXT("it closes"), Screen.IsSoundOpen());
+	}
+
+	Screen.PressKey(EKeys::F9);
+	Screen.PressKey(EKeys::F10);
+	TestTrue(TEXT("one panel at a time"), Screen.IsTryOpen() && !Screen.IsSoundOpen());
+	Screen.PressKey(EKeys::F9);
+	TestTrue(TEXT("either way"), !Screen.IsTryOpen() && Screen.IsSoundOpen());
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("Esc closes it before it opens the menu"), !Screen.IsSoundOpen() && !Screen.IsMenuOpen());
+	Screen.OpenMenu(true);
+	Screen.PressKey(EKeys::F9);
+	TestTrue(TEXT("by its key from the menu"), Screen.IsSoundOpen() && !Screen.IsMenuOpen());
+	Screen.PressKey(EKeys::Escape);
+
+	Screen.Start().Ask(TEXT("L_Match"), false, [](const FString&, const FString&) {});
+	const int32 Chosen = Screen.Start().Chosen();
+	Screen.PressKey(EKeys::F9);
+	Screen.PressKey(EKeys::Down);
+	TestTrue(TEXT("over the start menu too, and the arrows are its own"), Screen.IsSoundOpen() && Screen.SoundRow() == EWarVolume::Music && Screen.Start().Chosen() == Chosen);
+	Screen.PressKey(EKeys::Escape);
+	TestTrue(TEXT("Esc leaves the start menu"), !Screen.IsSoundOpen() && !Screen.IsMenuOpen() && Screen.Start().IsAsking());
+
+	FScreenWorld Other;
+	UWarVoices& Voices = *Other.World->GetSubsystem<UWarVoices>();
+	Voices.Teach(TEXT("dwarf-infantry"), TEXT("select-1"), 1.f);
+	int32 Said = 0;
+	Voices.OnSaid.AddLambda([&](FName, FName) { ++Said; });
+	Other.Screen->HearVolume(EWarVolume::Voices);
+	TestEqual(TEXT("nobody there to speak"), Said, 0);
+	Other.Unit(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	Other.Screen->HearVolume(EWarVolume::Voices);
+	TestEqual(TEXT("not a rival"), Said, 0);
+	Other.Unit(TEXT("dwarf-infantry"), 1, 500.f, 0.f);
+	Other.Screen->HearVolume(EWarVolume::Voices);
+	TestEqual(TEXT("one of ours lets the voices be heard"), Said, 1);
 	return true;
 }
 

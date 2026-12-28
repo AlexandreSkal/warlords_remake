@@ -1254,5 +1254,5 @@ timed by itself.
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
-  view mode of the engine: in the panel of F10 they are the next piece, and music on or off.
+  view mode of the engine: in the panel of F9 (T584, volumes) they are the next piece, and music on or off.
 - Two editors of one checkout at once can fail a test with "Error moving file ... CachedAssetRegistry"; run it again alone.
