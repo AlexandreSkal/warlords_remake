@@ -807,6 +807,197 @@
         }
       ],
       "title": "Faixa de aço"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:25:18.203Z",
+          "author": "claude",
+          "note": "The body in high detail; source of the detail, not the game model. set-to-scale.png shows him with all his pieces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5868166,
+              "sha256": "0baecbb392ed80e525320a59592591e15bd36d91027ee67766b893fae6326685"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4009059,
+              "sha256": "2986b52e064e6a395636b9bfabddd8d96e4e4339c456f129ed8de2a6d7019601"
+            },
+            {
+              "name": "set-to-scale.png",
+              "kind": "image",
+              "store": "content",
+              "size": 402773,
+              "sha256": "7d40f8c969bca77b3da2451eb3930868e89bcaaa3d4339fe693f2f766bd83003"
+            },
+            {
+              "name": "body-multiview.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31912956,
+              "sha256": "df67ae2248792d21d5b75ae4c18eae5c373f03ac8229617a58c73c99b9de0f48"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2ba06-2462-72d5-86c1-1a55be4a11f4",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Matches the views. A faint edge runs down the middle of the golden plate, front and back; the steel is paler than drawn; two dark spots on the brow lie by the head band. To be put right in the light model."
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:25:18.521Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2992109,
+              "sha256": "d5e84d0f6d73443e15c80b593a400787bd9966268e0fc7f58d56a3ccfcd85a58"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14747384,
+              "sha256": "8f37456d6558760b807369dba63883d8fee55c7e60c77ca284c9f86dee05dcdb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/dwarf-hero/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The same solid as the views."
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/hammer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:25:18.680Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hammer-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3091171,
+              "sha256": "f1aab57fb882d52fff7ab74d1e423d1c0bcf5c0f8160279c1dbbd4aa1eccb8e4"
+            },
+            {
+              "name": "hammer-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10457952,
+              "sha256": "c4aa7147a6ebfca45a933d4c9c99eb708f2afeed7a192c29cfddc1c4a01e0a4e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/dwarf-hero/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The same solid as the views."
+          },
+          "sources": [
+            "views/hammer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/headband": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T00:25:18.877Z",
+          "author": "claude",
+          "note": "The solid that the approved views were rendered from, its materials baked into pictures. headband-on-head.png: on his head, 13% deeper and 3% wider",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "headband-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5190574,
+              "sha256": "98303183c2ccdd683bde681255b6c104a4a7bd0bfdb7784b6b17bdd4a3c02716"
+            },
+            {
+              "name": "headband-on-head.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5075333,
+              "sha256": "4ed4b022c460d8ebd7dd1a915a1978a53459e9d7cfb7730807b478d468e82d4f"
+            },
+            {
+              "name": "headband-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4546888,
+              "sha256": "a251555b93a63a6b5c485e3369f1bedefba4bb0d4236fda7d3f6a7c13b4baaac"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/ballista/light/make_high.py with art/concepts/dwarves/dwarf-hero/views/build_parts.py, 2048 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The same solid as the views; it must be 13% deeper to fit the head of the model."
+          },
+          "sources": [
+            "views/headband@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
