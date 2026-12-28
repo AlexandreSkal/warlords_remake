@@ -1,0 +1,13 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at the result and check it against the text; if a part is missing or wrong, regenerate once. Do nothing else.
+
+Body for a 3D game model, realistic. The exact DWARF HERO of image 1 (front) and image 2 (back), standing in the T-POSE of image 3. Image 3 gives ONLY pose, camera and framing, not the clothes, body, hair or face.
+Same man, same armour, same shapes, same proportions, same colours and materials as image 1:
+- bald head, hard broad tanned face, heavy brow, SHORT full round red-brown beard with moustache that ends at the collar;
+- one great smooth plate of worn gold round the neck, over the chest to a rounded point; on each shoulder it goes on as a flat golden wing that lies over the raised upper arm, with a small upright golden fin where wing and collar meet; below the plate the edges of two rounded golden breast plates;
+- fine dark mail shirt; three polished steel rings round each upper arm, then dark mail at the elbow, then a thick golden forearm guard of two parts, wide at the elbow, narrow at the wrist; bare hands;
+- broad plain blue wool sash #2F5FA8, no buckle;
+- exactly THREE rounded horizontal steel bands on each hip, one above the other; between them the straight panel of gold lozenges with dark studs;
+- short tan breeches, pale cloth band at the knee, smooth golden greaves on the upper shin, heavy brown leather boots.
+CHANGE: NO STEEL HEAD BAND and no side pieces before the ears: it is a separate model. The head is quite bare: smooth bald skull and forehead, both ears free. No standard, no hammer, no cape, no helmet.
+Arms straight out horizontally at shoulder height, palms down, fingers together but outlined, thumb slightly apart, hands empty. Clear gap between the legs, feet shoulder width apart, toes pointing at the camera.
+STRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. The whole figure with both hands inside the frame, arm span 88 percent of the frame width. Photographed film costume, small shallow hammer marks in the gold, no engraving, no crackle, vein or wormy pattern, no plastic, no cartoon. Pure white background, no shadow, no text, one figure, soft flat even light.
