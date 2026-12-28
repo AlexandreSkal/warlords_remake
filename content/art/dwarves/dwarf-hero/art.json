@@ -1230,6 +1230,34 @@
               "store": "content",
               "size": 674518,
               "sha256": "0f89401387d4d1a9b1d8da4a05cb5bc4d327a2c485eb91405ba10a3c95e7c989"
+            },
+            {
+              "name": "dwarf-hero.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10073416,
+              "sha256": "0652882c33dde8d93a978814649873326dcadf354a5f87678f76a2684be41eb1"
+            },
+            {
+              "name": "SK_DwarfHero.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8893724,
+              "sha256": "a9485a79acd5e0127c3318ccaa1429863101fb9f5b070baaaf71be6c8f18730d"
+            },
+            {
+              "name": "dwarf-hero.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9669549,
+              "sha256": "1be7bff7f6ed96c8f605eefbe0f8ada87c3f1bf53a44b415f822c8b2e6c23519"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1140,
+              "sha256": "15efc04897be353416f3dd3a24ab3052dbd850542ce00e44864c5dd4f8f2b0cb"
             }
           ],
           "tool": {
@@ -1265,6 +1293,27 @@
               "store": "content",
               "size": 780112,
               "sha256": "8b82c00f1715b107b12498d4c2f509169ebd5aab78d94f1d553b098467042a33"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 525257,
+              "sha256": "ebabed405ef3da7d57703009d62f37a7d1f1afad0bc9edb2f4b4d8187063175b"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1095268,
+              "sha256": "917dc1376e0421b1caed1445cc83c00d06a6ddec50e0aee9295e71f7c839d6c2"
+            },
+            {
+              "name": "A_DwarfHero_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 385676,
+              "sha256": "6d47a48c737c859ed617fe87ce7db593b27bc3e09f722d7df4d96dab9ea36eaa"
             }
           ],
           "tool": {
@@ -1300,6 +1349,34 @@
               "store": "content",
               "size": 917064,
               "sha256": "b8f25b4928592a35e07272779039c8f0f862207eb388f779133e0a2692db2945"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 873589,
+              "sha256": "b88d6f11dfadb8d86f569af1e163c5c70f24aa656e34904dc201b3434331580e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1337186,
+              "sha256": "2fcab8806df7786cf72e03350be68c53b90e6f48cf27e0aeb59e94b145c4340c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1073756,
+              "sha256": "e016aa9f4b17f5430fae2e8962b4ae1a06cec34f92d257f7347b0a062da111c7"
+            },
+            {
+              "name": "A_DwarfHero_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 269740,
+              "sha256": "cd52766334458e0764ae751128a1b08ef9690a86ef31743f47859f1b9f271e5e"
             }
           ],
           "tool": {
@@ -1335,6 +1412,27 @@
               "store": "content",
               "size": 929547,
               "sha256": "d1129ac2393012a22d79cead588d3d7f0df594b19fe360a1f44316f6b608cd75"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 882224,
+              "sha256": "253a72755bbcbfdf6da51f1e9008f95fde615f74df491dc94433085151e005ec"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1070324,
+              "sha256": "d37f9a87ea99a3fdd8590161a6e0506aa6ba50e6027c38f8cfbc9d2dfc3c96cb"
+            },
+            {
+              "name": "A_DwarfHero_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250732,
+              "sha256": "385bcc9f43e90dd51f81b95901ec077674ec22b7bd7ee4f1983599e9c68648f5"
             }
           ],
           "tool": {
@@ -1370,6 +1468,34 @@
               "store": "content",
               "size": 781891,
               "sha256": "2829c10b81e7a0549425e42fc83626dedbcb5817951a28caa9bdb28918b4b041"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 944183,
+              "sha256": "85f4def0e60966d9ecd9301334519ae089c92ec94c43a9c4e1c41347a1c53140"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1265285,
+              "sha256": "366589fdfa443bfbd48a644f329fa7e35fea7d16f4799aa7541444194a48362e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1083896,
+              "sha256": "85e973d76e012df2fa0bcaff412156d9288cbf8d2f930f3442fa447d549a75cb"
+            },
+            {
+              "name": "A_DwarfHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 306396,
+              "sha256": "119168aff370a549bb383d83022407209d96b74d330a24be5c064af43dcd3d8d"
             }
           ],
           "tool": {
@@ -1405,6 +1531,34 @@
               "store": "content",
               "size": 502015,
               "sha256": "0412fa389bba6ff5d34d2c9e4d1450ec5dab9a554fdb0707bf6b200e42c2d95d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1020558,
+              "sha256": "3c3f6b9e20006c0da7c4a9a81a5954a6cd4b10ee25dfbd143682222b828311ad"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1285835,
+              "sha256": "7e575ec753ab698a520f6c45da0ac72ff8b5a778000b955859f7659f8dfc1404"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1091424,
+              "sha256": "ed4a4aee67fb58fb6881f0bf4b4c9c23e9c226547e766bfa332da32aceb7023c"
+            },
+            {
+              "name": "A_DwarfHero_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 321596,
+              "sha256": "b26bf53731387e5b06f57f3d1c8ee1d875fd5c13c522d6a1aabd9f460e14bee7"
             }
           ],
           "tool": {
