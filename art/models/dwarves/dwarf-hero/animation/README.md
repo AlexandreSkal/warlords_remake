@@ -1,0 +1,30 @@
+# Dwarf Hero, clips (T588)
+
+Art step 8, after the WBC2 unit ADHX, on the shared skeleton plus `weapon_r` (hammer), `weapon_l` (standard) and six
+bones for the cloth of the standard. The files are in the Hub under `animation/*`. All clips are in place, 24 fps.
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../rig/banner.py -- <dir of rig/body v001> <rig v002 dir>
+blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <rig v002 dir> <out dir> [<clip> ...]
+blender -b --factory-startup --python-exit-code 1 -P export.py     -- <out dir>
+blender -b --factory-startup --python-exit-code 1 -P verify.py     -- <out dir> <out dir>/A_DwarfHero_*.fbx
+blender -b <out dir>/dwarf-hero-clips.blend -P render.py -- <renders dir> <clip> -90,30 -45,30 45,30
+python3 film.py <out dir> <renders dir> [<clip> ...]
+```
+
+| Clip | WBC2 sheet | What it does |
+| --- | --- | --- |
+| Idle | `f`, frame 1 | Standard on the ground, hammer up. Breathing and wind are ours. Loop of 72 frames. |
+| Walk | `w` | Loop of 24 frames, 78 cm/s, captured motion, the standard carried upright. |
+| Run | none | Loop of 18 frames, 452 cm/s, captured motion: the run of the match (421 cm/s at Speed 8, up to about 690 levelled). |
+| Attack | `f` | One-handed blow over the shoulder, the standard stays planted. 42 frames, `hit`: frame 20. |
+| Death | `d` | Both pieces leave his hands, he drops on his knees and falls on his face. 52 frames, hold the last. |
+
+- The banner (`banner_sim.py`): four springs in the triangle and a chain of two links for the loose end, moved by the
+  motion of the pole and by wind (`wind` of each clip: steady, gust). It is baked into the clips, so Unreal needs no cloth
+  simulation; for loops it runs until the end meets the start. The ground, the hand and the pole stop it.
+- `RIDE` in `make_clips.py`: the pole follows only a fifth of the turn of the chest, or the banner sweeps over his face.
+- Play Walk and Run at `speed / strideMetres * seconds` (`clips.json`) or the feet slide.
+- Not made: sheet `a` (looks around) and sheet `s` (raises the hammer to cast; the game has no hero spells yet).
+- The timing is ours: the duration of a WBC2 frame was not found.
+- `-vs-wbc2` films hold WBC2 art: media folder only, never git.

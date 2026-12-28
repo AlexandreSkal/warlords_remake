@@ -1144,7 +1144,7 @@
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1214,6 +1214,209 @@
           },
           "sources": [
             "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T01:14:31.018Z",
+          "author": "claude",
+          "note": "Six bones more for the cloth of the standard, 31 in all (limit 35); body, mesh and weapon bones as in v001 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 674518,
+              "sha256": "0f89401387d4d1a9b1d8da4a05cb5bc4d327a2c485eb91405ba10a3c95e7c989"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/rig/banner.py on rig/body v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; only the cloth has new weights"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.237Z",
+          "author": "claude",
+          "note": "Standing with the standard on the ground and the hammer up, breathing; the banner waves in a light wind, 72-frame loop (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780112,
+              "sha256": "8b82c00f1715b107b12498d4c2f509169ebd5aab78d94f1d553b098467042a33"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: cloth waves up to 40 cm, loop closes. Seen from his left front the banner hides part of his face"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.386Z",
+          "author": "claude",
+          "note": "Heavy walk of 24 frames, 78 cm/s, the standard carried upright, the banner waves (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 917064,
+              "sha256": "b8f25b4928592a35e07272779039c8f0f862207eb388f779133e0a2692db2945"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.581Z",
+          "author": "claude",
+          "note": "Run of 18 frames, 452 cm/s, for the 421 cm/s of the match (plays at 0.93); WBC2 has only the walk (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929547,
+              "sha256": "d1129ac2393012a22d79cead588d3d7f0df594b19fe360a1f44316f6b608cd75"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground, nothing cut; the loose end streams back"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:31.814Z",
+          "author": "claude",
+          "note": "One-handed blow from over the shoulder with the standard planted, 42 frames, hits on frame 20 (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 781891,
+              "sha256": "2829c10b81e7a0549425e42fc83626dedbcb5817951a28caa9bdb28918b4b041"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; follows the WBC2 sheet, but he stands more upright than there"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:14:32.050Z",
+          "author": "claude",
+          "note": "Hammer and standard leave his hands, he drops on his knees and falls on his face; the banner settles on the ground. 52 frames, hold the last (T588)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 502015,
+              "sha256": "0412fa389bba6ff5d34d2c9e4d1450ec5dab9a554fdb0707bf6b200e42c2d95d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; hammer and standard lie apart from him, so he takes more ground than in WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
           ],
           "code": "VA01"
         }
