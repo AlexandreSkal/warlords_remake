@@ -33,6 +33,9 @@ This task is only the pictures to choose from.
 3. Eight portraits in the painted style of the cards (T587, option D).
 4. A body and a portrait are looks only: no attribute depends on them.
 5. No sliders for face or body (owner).
+6. Owner (chat, 2026-12-28): the two new bodies are made with the weapon apart, a mesh of its own on `weapon_r`, not joined
+   with the body as in `model/assembled` of the present hero.
+7. Owner (chat, 2026-12-28): one standard for now. Other standards of the Dwarves are decided with the items.
 
 ## Later tasks
 
