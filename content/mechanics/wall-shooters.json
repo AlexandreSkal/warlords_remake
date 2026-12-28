@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "wall-shooters",
+  "name": "Shooters on a wall",
+  "status": "accepted",
+  "category": "buildings",
+  "summary": "Units that shoot go up on their own stone wall, one for every two sections in a straight line. They go in through the nearest square block, are seen on top and shoot by themselves with their own values, as from high ground. Missiles, fliers and stones hit them there; a weapon in the hand does not reach them. When a section under one falls he falls with it.",
+  "parameters": [
+    {
+      "id": "sections",
+      "type": "integer",
+      "default": 2,
+      "description": "Sections of wall in a straight line that hold one shooter."
+    }
+  ],
+  "notes": "Owner, 2026-12-27 (T570, T578); not in WBC2. Who may go up: the units of mechanics/garrison that shoot; no machines, no fliers. High ground: mechanics/high-ground. Hits lost in a fall: fall-damage of mechanics/garrison. Height of the walkway: `wall.walkway` of the building."
+}

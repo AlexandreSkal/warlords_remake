@@ -59,6 +59,7 @@ struct FWarFighter
 	float HitLoss = 0.f;               // points off the chance of its shots
 	bool bBuilding = false;
 	bool bCannotShoot = false;
+	bool bUp = false;                  // on a wall, where only missiles and fliers reach it
 };
 
 /** How well a blow lands, in halves of the damage. */

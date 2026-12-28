@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AI/Navigation/NavQueryFilter.h"
 #include "CoreMinimal.h"
 #include "Engine/EngineTypes.h"
 #include "GameFramework/Actor.h"
@@ -7,6 +8,7 @@
 #include "RTSUnitMovement.generated.h"
 
 class ACharacter;
+class ANavigationData;
 
 /** What became of a way asked from URTSUnitMovement::Walk. */
 enum class ERTSWalk : uint8
@@ -137,6 +139,8 @@ public:
 	bool Way(const ACharacter& Unit, TArray<FVector>& Points) const;
 	/** From now on idle units make way and the others are solid; Who tells them apart. */
 	void MakeWay(const FRTSStepAside& Rule, TFunction<FRTSStanding(const ACharacter&)> Who);
+	/** What the ways of a side leave out on a nav mesh, such as the gates of others; a null filter leaves nothing out. */
+	void SetWays(TFunction<FSharedConstNavQueryFilter(const ANavigationData&, int32 Side)> Asked) { Open = MoveTemp(Asked); }
 	/** Whether it has left its place to let another pass, or is on its way back; Home is that place. */
 	bool IsAside(const ACharacter& Unit, FVector& Home) const;
 	/** Where a unit is and faces now: its actor may be behind while it walks here. */
@@ -204,6 +208,8 @@ private:
 	void EndWalk(FUnit& Unit);
 	/** The way to To; false when nothing leads there. */
 	bool FindWay(const ACharacter& Unit, const FVector& To, TArray<FVector>& Path) const;
+	/** The nearest place on the nav mesh where the unit may stand. */
+	bool Project(const FUnit& Unit, const FVector& At, const FVector& Within, FVector& On) const;
 	void SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh);
 	static bool Stands(const FUnit& Unit);
 	/** Each look: who has to make way, and who may go back. */
@@ -228,6 +234,7 @@ private:
 	TMap<const ACharacter*, int32> Slots; // into Units
 	FRTSStepAside Making;
 	TFunction<FRTSStanding(const ACharacter&)> Who;
+	TFunction<FSharedConstNavQueryFilter(const ANavigationData&, int32)> Open;
 	float LookIn = 0.f;                   // seconds to the next look
 	bool bMakeWay = false;
 	TSet<const ACharacter*> Themselves;   // drawn by their own meshes

@@ -26,8 +26,7 @@ namespace
 	constexpr float TryAgain = 1.f;        // seconds after the way was closed
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	// Names asked of every unit in every step: made once, not from text each time.
-	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), RaceUndead(TEXT("undead")),
-		TypeWall(TEXT("wall")), TypeRampart(TEXT("rampart"));
+	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), RaceUndead(TEXT("undead"));
 
 	double Number(const TCHAR* Mechanic, const TCHAR* Name) { return FWarCatalog::Get().Number(Mechanic, Name); }
 	double Cell(const TCHAR* Mechanic, const TCHAR* Table, const FString& Row, int32 Column)
@@ -57,7 +56,11 @@ namespace
 	/** The part of it that one at From strikes: the near side of a building. */
 	FVector Front(const UWarBody& Body, const FVector& From) { return Body.IsA<UWarUnit>() ? Body.Place() : Body.EdgeFrom(From); }
 
-	bool IsWall(const UWarBody& Body) { return Body.Type == TypeWall || Body.Type == TypeRampart; }
+	bool IsWall(const UWarBody& Body)
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+		return Building && !Building->Plan().Wall.IsNone();
+	}
 }
 
 bool UWarCombat::FLead::IsThere() const { return Hero.IsValid() && Hero->IsAlive(); }
@@ -430,6 +433,12 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	}
 	const FState* Mine = Known(Body);
 	const bool bLost = Mine && Mine->Dread == InChaos;
+	if (Unit->Upon())
+	{
+		static const float Level = Number(TEXT("high-ground"), TEXT("level-cm"));
+		Made.bUp = true;
+		Made.Height += Level; // a wall is lower than a hill, but counts as one
+	}
 	Made.Speed = Unit->SpeedPoints();
 	Made.Combat += Unit->MoreCombat;
 	if (bLost)
@@ -619,7 +628,8 @@ void UWarCombat::Land(UWarBody& Body, FState& Mine)
 		static const float Around = Number(TEXT("splash-damage"), TEXT("radius")) * War::Cell;
 		Near(Front(*Target, Body.Place()), Around, [&](UWarBody& Other)
 		{
-			if (&Other != Target && Body.IsEnemyOf(Other)) { Struck.Add(&Other); }
+			const UWarUnit* Unit = Cast<UWarUnit>(&Other);
+			if (&Other != Target && Body.IsEnemyOf(Other) && (!Unit || !Unit->Upon() || By.Arms->bFlies)) { Struck.Add(&Other); }
 		});
 	}
 	for (UWarBody* Each : Struck)
@@ -762,6 +772,10 @@ EWarStep UWarCombat::DoAttack(UWarUnit& Unit, FWarOrder& Order)
 	if (!IsValid(Order.Target) || !CanAttack(Unit, *Order.Target))
 	{
 		return Swing(Unit, Mine) ? EWarStep::Going : EWarStep::Done;
+	}
+	if (Unit.Upon() && !InReach(Unit, *Order.Target) && !Swing(Unit, Mine))
+	{
+		return EWarStep::Done; // it does not leave the wall for that
 	}
 	Fight(Unit, Mine, *Order.Target, true);
 	return EWarStep::Going;
@@ -1002,6 +1016,15 @@ void UWarCombat::Wander(UWarUnit& Unit, FState& Mine)
 
 void UWarCombat::Alone(UWarUnit& Unit, FState& Mine)
 {
+	if (Unit.Upon())
+	{
+		if (Unit.Stance == EWarStance::Magic)
+		{
+			CastByItself(Unit, Mine);
+		}
+		DoHold(Unit); // on a wall all shoot at what they reach
+		return;
+	}
 	const float Cells = NearCells(Fighter(Unit));
 	switch (Unit.Stance)
 	{

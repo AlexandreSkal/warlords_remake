@@ -68,7 +68,7 @@ struct WARLORDSSPIKE_API FWarCost
 
 /** What a unit can be told. The system that owns an order teaches UWarMatch to carry it out. */
 UENUM()
-enum class EWarOrder : uint8 { Move, Attack, AttackMove, Hold, Patrol, Guard, Convert, Work, Build, Repair, Garrison, Cast };
+enum class EWarOrder : uint8 { Move, Attack, AttackMove, Hold, Patrol, Guard, Convert, Work, Build, Repair, Garrison, Cast, Climb };
 
 /** What a unit does without an order. Magic is Standard, and casts by itself. */
 UENUM()
@@ -88,6 +88,10 @@ struct FWarOrder
 	UPROPERTY() float MostSpeed = 0.f;
 	/** Turns of 45 degrees of a building to place. */
 	UPROPERTY() int32 Number = 0;
+	/** A piece of a line of walls: its builder waits for what it costs. */
+	UPROPERTY() bool bWaits = false;
+	/** The player has heard what it waits for. */
+	UPROPERTY() bool bTold = false;
 	/** Set once the unit has begun it. */
 	float Seconds = 0.f;
 };
@@ -105,6 +109,8 @@ struct FWarCommand
 	/** What is wanted for it, in a trade. */
 	UPROPERTY() FName For;
 	UPROPERTY() FVector Place = FVector::ZeroVector;
+	/** The other end of a line of walls that begins at Place. */
+	UPROPERTY() FVector To = FVector::ZeroVector;
 	UPROPERTY() int32 Number = 0;
 	/** The builders finish what they do first (Shift). */
 	UPROPERTY() bool bQueue = false;

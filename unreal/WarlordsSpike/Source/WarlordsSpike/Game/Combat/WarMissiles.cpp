@@ -4,12 +4,24 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarStandIn.h"
+#include "Game/WarUnit.h"
+
+namespace
+{
+	bool IsWalkway(const UWarBody& Body)
+	{
+		const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+		return Building && Building->Plan().Walkway > 0.f;
+	}
+}
 
 FVector FWarShot::At(float Time) const
 {
@@ -93,11 +105,18 @@ bool UWarMissiles::Fly(FWarShot& Shot, const FVector& Start, const FVector& End)
 	const FVector2D Way2D(Way);
 	const double Length = FMath::Max(Way2D.SizeSquared(), 1.0);
 	TArray<TPair<double, UWarBody*>> Met;
+	// Meant for one on a wall it comes from above, over the edge of that wall.
+	const UWarUnit* Up = Cast<UWarUnit>(Shot.Meant.Get());
+	const bool bOver = Up && Up->Upon();
 	Combat->Near((Start + End) / 2.0, FMath::Sqrt(Length) / 2.0, [&](UWarBody& Body)
 	{
 		const double Part = FMath::Clamp((FVector2D(Body.Place() - Start) | Way2D) / Length, 0.0, 1.0);
 		const FVector Point = Start + Way * Part;
 		// Low enough to touch it. A missile that flies through skims the ground all the way.
+		if (bOver && Body.GetSide() == Up->GetSide() && IsWalkway(Body))
+		{
+			return;
+		}
 		if (Body.DistanceTo(Point) <= 0.f && (Shot.Kind->bPierces || Point.Z <= Combat->TopOf(Body)) && MayHit(Shot, Body))
 		{
 			Met.Emplace(Part, &Body);

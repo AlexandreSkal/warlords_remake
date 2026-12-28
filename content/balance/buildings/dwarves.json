@@ -679,11 +679,33 @@
     "resistance": 20
    },
    "footprint": {"width": 2, "depth": 2},
+   "wall": {"of": "stone", "walkway": 210},
    "codes": ["BWG0", "BWG1", "BWG2"],
    "trains": [],
    "researches": [],
    "armyLimit": 0,
-   "notes": "Placed by click and drag. BWG0 is the post, BWG1 and BWG2 the sections along each axis: same price, hits and armor; sections see 15."
+   "notes": "Drawn as a line (T578). BWG0 is the post, BWG1 and BWG2 the sections along each axis: same price, hits and armor; sections see 15 in WBC2. Shooters stand on it: mechanics/wall-shooters. `walkway` is its height in cm."
+  },
+  {
+   "id": "wall-gate",
+   "name": "Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 160},
+   "buildSeconds": 50,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {"width": 4, "depth": 2},
+   "wall": {"of": "stone", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "Ours: WBC2 has no gate. Rules in mechanics/gate."
   },
   {
    "id": "rampart",
@@ -701,10 +723,32 @@
     "resistance": 5
    },
    "footprint": {"width": 2, "depth": 2},
+   "wall": {"of": "wood"},
    "trains": [],
    "researches": [],
    "armyLimit": 0,
-   "notes": "Cheap low wall, from the 1700-byte record Bwra.bui; every race has it. No gate exists in WBC2."
+   "notes": "Cheap low wall, from the 1700-byte record Bwra.bui; every race has it. Drawn as a line (T578). Nobody stands on it."
+  },
+  {
+   "id": "rampart-gate",
+   "name": "Rampart Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {"width": 4, "depth": 2},
+   "wall": {"of": "wood", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "Ours: four times the price of a rampart, as the stone gate is of a wall; hits and armor of the rampart. Rules in mechanics/gate."
   }
  ]
 }

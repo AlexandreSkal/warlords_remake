@@ -161,6 +161,13 @@ namespace
 		Plan.bBase = Raw.TryGetNumberField(TEXT("armyLimitOther"), Plan.ArmyOther);
 		Raw.TryGetBoolField(TEXT("heroBuilds"), Plan.bHeroBuilds);
 		Raw.TryGetNumberField(TEXT("garrison"), Plan.Garrison);
+		const TSharedPtr<FJsonObject>* Wall = nullptr;
+		if (Raw.TryGetObjectField(TEXT("wall"), Wall))
+		{
+			Plan.Wall = FName(*(*Wall)->GetStringField(TEXT("of")));
+			(*Wall)->TryGetBoolField(TEXT("gate"), Plan.bGate);
+			(*Wall)->TryGetNumberField(TEXT("walkway"), Plan.Walkway);
+		}
 		ReadShape(Type, Plan);
 		return Plan;
 	}
