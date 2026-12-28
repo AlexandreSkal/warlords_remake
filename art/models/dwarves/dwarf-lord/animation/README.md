@@ -15,7 +15,7 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 | --- | --- | --- | --- |
 | Walk | `w` | walk | Loop of 24 frames, 0.75 m (75 cm/s). The shoulders turn far with every step and take the poleaxe along. |
 | Jog | `w` | jog | Loop of 15 frames, 1.26 m (201 cm/s). WBC2 has only the walk. |
-| Sprint | own | sprint | Loop of 20 frames, 3.23 m: 387 cm/s: the run of the match, for the Lord (333 cm/s) and for the Hero, who wears his model (up to about 580). |
+| Sprint | own | sprint | Loop of 20 frames, 3.23 m: 387 cm/s: the run of the match, for the Lord (333 cm/s; it fits up to about 580). |
 | Idle | `f`, frame 1 | idle | Poleaxe across the belly in both hands; the breathing is ours. |
 | Attack | `f` | attack | Back past the left shoulder, over the head, hangs behind him, then down in front with a bent back. 45 frames, `hit`: frame 24 (WBC2: 13 of 16). |
 | IdleLean | `a` | idle-lean | Lets the poleaxe slide through his hand until it stands on the ground, leans on it and looks around; played now and then. |

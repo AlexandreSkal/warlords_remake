@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-28T00:18:41Z",
+  "audited": "2026-12-28T01:54:30Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -188,6 +188,33 @@
         {
           "clip": "Sprint",
           "speed": 361
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/DwarfHero/BP_DwarfHeroUnit",
+      "name": "BP_DwarfHeroUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 31,
+      "topBone": "root",
+      "triangles": 5978,
+      "vertices": 6003,
+      "farVertices": 518,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 81
+        },
+        {
+          "clip": "Run",
+          "speed": 434
         }
       ],
       "movingClips": []

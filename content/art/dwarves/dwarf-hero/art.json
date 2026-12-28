@@ -1095,7 +1095,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1139,6 +1139,75 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T02:20:07.814Z",
+          "author": "claude",
+          "note": "In the Unreal game with a body of his own, no longer the Dwarf Lord's: in-game.png beside a Dwarf Runner, a Dwarf Crossbow and the Dwarf Lord; in-match-hud.png: selected; in-match.png: usual distance of the match; in-game-attack.png: against a red Dwarf Hero; in-game-death.png; in-game.mp4 runs, fights and dies (T593)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4028328,
+              "sha256": "80244429ae3b7d582f0a5c9126ad474dc8d5286508fcbe6da1e2795a5f5207d8"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3891427,
+              "sha256": "134a9e0d5ef386f0ce8789bf2d00b62aaadf9a984e4e7c617ddd32111796da09"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3441331,
+              "sha256": "9fe5fc5d776608332c829be1d408b83f95b5d515482add90e8fb9f262fef656f"
+            },
+            {
+              "name": "in-game-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1187474,
+              "sha256": "5c50d1099625b9bedf424a984badf201524b59deb2662ad6dc4a9ddd1edf7a98"
+            },
+            {
+              "name": "in-game-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3484877,
+              "sha256": "4222a0e9ee3fda745fd6f4a2428b7f907078ca2b6e1b1fa33353515ad4008611"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4214567,
+              "sha256": "84b10ea9efe4fa80f1c04359095c09e3c0cfaf1e3dbdea1380b25a8fc7840d42"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/dwarf-hero.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; selected and ordered by clicks to run and to attack in a match; sash and banner take the colour of the player"
+          },
+          "sources": [
+            "model/assembled@v001",
+            "rig/body@v002",
+            "animation/idle@v002",
+            "animation/walk@v002",
+            "animation/run@v002",
+            "animation/attack@v003",
+            "animation/death@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1938,6 +2007,11 @@
     "animation": {
       "done": "2026-12-28T01:45:46.433Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-28T02:20:09.806Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

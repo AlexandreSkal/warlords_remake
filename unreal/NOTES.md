@@ -484,7 +484,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - A machine or beast whose missile starts far from its body (the Catapult, T511; the mouth of the Dragon, T515) has a row in the table `leaves` of
   `content/mechanics/missile-flight.json`: metres in front of its middle and over the ground. Others shoot from 0.7 of their
   height. `top` in its file covers the arm when it swings, or the shadow is dropped.
-- In a file of steps, `around DwarfLord` finds the hero, who has the same Blueprint: put a `dwarf-runner` in the middle.
+- A checkout made before T593 needs `Content/Warlords/DwarfHero` (`export_light_unit.py`, then `import_light_unit.py`): the hero has a body of his own
+  and no longer wears that of the Dwarf Lord. `top` in his file covers the standard, 2.43 m high.
+- In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
+  The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
 - A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,

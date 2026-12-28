@@ -375,7 +375,7 @@ const FSlateBrush* SWarScreen::FaceOf(FName Type) const
 	{
 		return Art->Face(FName(Building)); // a next level nobody drew shows the building
 	}
-	return Own || Type != TEXT("dwarf-hero") ? Own : Art->Picture(TEXT("hero")); // he has the body of the Dwarf Lord, and his face
+	return Own || Type != TEXT("dwarf-hero") ? Own : Art->Picture(TEXT("hero")); // his card has no painting of its own: the picture of the hero plate
 }
 
 TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float Letters)
