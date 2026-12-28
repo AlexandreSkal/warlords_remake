@@ -78,6 +78,23 @@ bool FWarShootersClimbTest::RunTest(const FString&)
 	}
 	{
 		FManned Test;
+		TArray<UWarBuilding*> Aslant;
+		for (int32 Index = 0; Index < 6; ++Index) { Aslant.Add(Test.Buildings.SpawnBuilding(TEXT("wall"), 1, FManned::At(12 + Index, 5 + Index), 0, true)); }
+		TestEqual(TEXT("aslant too, one for every two sections"), Test.Shooters.Places(*Aslant[2]).Num(), 2);
+		UWarUnit* Up = Test.Unit(TEXT("dwarf-crossbow"), 1, FManned::At(12).X, 1600.f);
+		Test.Match->Click(1, {Up}, Aslant[1], Aslant[1]->Place(), false);
+		Test.Until([&] { return Up->Upon() != nullptr; }, 25.f);
+		TestTrue(FString::Printf(TEXT("he stands in the middle of two aslant: %s"), *Up->Place().ToCompactString()), Up->Upon() && FVector::Dist2D(Up->Place(), FManned::At(13.5, 6.5)) < 5.0);
+		Up->Stop();
+		FWarCommand Down;
+		Down.Verb = TEXT("unload");
+		Down.Subject = Aslant[1];
+		TestEqual(TEXT("and comes down"), Test.Match->Command(1, Down), FString());
+		Test.Run(1.f);
+		TestTrue(TEXT("beside it, on the ground"), !Up->Upon() && Up->IsOnMap() && UWarCombat::GroundOf(*Up) < 50.f);
+	}
+	{
+		FManned Test;
 		for (const TCHAR* Type : {TEXT("dwarf-infantry"), TEXT("ballista"), TEXT("griffon")})
 		{
 			TestTrue(FString(Type) + TEXT(" stays below"), !Test.Goes(3, Type)->Upon());

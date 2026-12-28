@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarWalls.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
 #include "Subsystems/WorldSubsystem.h"
@@ -13,7 +14,7 @@ struct FWarWallPlace
 {
 	TArray<UWarBuilding*> Pieces;  // the sections it takes
 	FVector At = FVector::ZeroVector; // on the walkway, under his feet
-	bool bAlongX = true;
+	EWarWallShape Shape = EWarWallShape::AlongX;
 	UWarUnit* Unit = nullptr;      // who has it, or is on his way there inside the wall; null: free
 };
 

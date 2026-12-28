@@ -9,6 +9,7 @@ class UWarUnit;
 struct FWarBuildingPlan;
 struct FWarBuildingType;
 struct FWarPlot;
+enum class EWarWallShape : uint8;
 
 /** Something a building is making. */
 USTRUCT()
@@ -52,6 +53,8 @@ public:
 
 	/** A gate shut by its owner: nobody passes. */
 	UPROPERTY(Replicated) bool bLocked = false;
+	/** Of a piece of a wall, as Show() last found it; it reaches as far as it is seen (EdgeFrom). */
+	EWarWallShape WallShape{};
 
 	/** Units it makes over and over when its queue is empty, in turn. */
 	UPROPERTY(Replicated) TArray<FName> Repeats;

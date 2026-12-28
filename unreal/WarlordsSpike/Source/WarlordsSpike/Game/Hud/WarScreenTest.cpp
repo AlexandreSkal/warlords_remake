@@ -638,6 +638,11 @@ bool FWarScreenWallsTest::RunTest(const FString&)
 			Screen.PressKey(EKeys::R);
 			TestTrue(TEXT("R takes the other corner"), Screen.Placing().Line.Num() == 9 && Screen.Placing().Line[3].At.Equals(FVector(0.f, Y + 600.f, 0.f), 1.0));
 			Screen.PressKey(EKeys::R);
+			TestTrue(TEXT("again: aslant and then straight"), Screen.Placing().Line.Num() == 6 && Screen.Placing().Line[3].At.Equals(FVector(600.f, Y + 600.f, 0.f), 1.0));
+			Screen.PressKey(EKeys::R);
+			TestTrue(TEXT("again: straight and then aslant"), Screen.Placing().Line.Num() == 6 && Screen.Placing().Line[2].At.Equals(FVector(400.f, Y, 0.f), 1.0));
+			Screen.PressKey(EKeys::R);
+			TestTrue(TEXT("and round to the first"), Screen.Placing().Line.Num() == 9 && Screen.Placing().Line[5].At.Equals(FVector(1000.f, Y, 0.f), 1.0));
 			TestFalse(TEXT("with Shift it goes on from there"), Screen.Click(nullptr, FVector(1000.f, Y, 0.f), true));
 			TestEqual(TEXT("six pieces wait"), Smith->Queue().Num(), 6);
 			TestTrue(TEXT("the last without it"), Screen.Click(nullptr, FVector(1000.f, Y - 400.f, 0.f), false));
@@ -652,6 +657,14 @@ bool FWarScreenWallsTest::RunTest(const FString&)
 		Screen.Click(nullptr, FVector(0.f, -3000.f, 0.f), true);
 		Screen.Click(nullptr, FVector(1400.f, -3000.f, 0.f), false);
 		TestEqual(TEXT("eight pieces stand"), Pieces(Test, TEXT("wall")), 8);
+		InHand(Test, TEXT("wall"), bKeys);
+		Screen.Click(nullptr, FVector(0.f, -2000.f, 0.f), true);
+		Screen.PressKey(EKeys::R);
+		Screen.PressKey(EKeys::R);
+		Screen.Click(nullptr, FVector(600.f, -1400.f, 0.f), true);
+		TestEqual(TEXT("four more, aslant"), Pieces(Test, TEXT("wall")), 12);
+		Screen.Click(nullptr, FVector(1000.f, -1800.f, 0.f), false);
+		TestEqual(TEXT("and with Shift it goes on aslant"), Pieces(Test, TEXT("wall")), 14);
 	}
 	return true;
 }
