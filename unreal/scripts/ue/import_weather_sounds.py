@@ -29,6 +29,8 @@ def bring(wav, folder, name):
         raise RuntimeError(f"not imported: {wav}")
     sound.set_editor_property("looping", name in ("light", "storm"))
     sound.set_editor_property("volume", 1.0)  # an older import had put another one here
+    if name not in ("light", "storm"):  # its first moment is there before it is played
+        sound.set_editor_property("loading_behavior", unreal.SoundWaveLoadingBehavior.RETAIN_ON_LOAD)
     eal.save_loaded_asset(sound)
 
 

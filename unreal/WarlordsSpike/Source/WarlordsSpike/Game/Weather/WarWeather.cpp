@@ -179,6 +179,7 @@ void UWarWeather::OnWorldBeginPlay(UWorld& World)
 	{
 		if (Asked == Name(EWarSky(Each))) { SetSky(EWarSky(Each)); }
 	}
+	Load();
 }
 
 const TCHAR* UWarWeather::Name(EWarTime Each)
@@ -343,6 +344,20 @@ void UWarWeather::SetSound(EWarWeatherSound Wanted)
 				Each = nullptr; // PlayRain begins with the others
 			}
 		}
+		Load();
+	}
+}
+
+void UWarWeather::Load()
+{
+	Loaded.Reset();
+	if (Heard == EWarWeatherSound::None || !GetWorld()->GetAudioDeviceRaw())
+	{
+		return;
+	}
+	for (const TCHAR* Each : {TEXT("light"), TEXT("storm"), TEXT("near-1"), TEXT("near-2"), TEXT("near-3"), TEXT("near-4"), TEXT("far-1"), TEXT("far-2"), TEXT("far-3"), TEXT("far-4")})
+	{
+		Loaded.Add(SoundOf(Heard, Each));
 	}
 }
 
@@ -402,6 +417,11 @@ void UWarWeather::Thunder(bool bNear)
 	{
 		if (UAudioComponent* Clap = UGameplayStatics::CreateSound2D(this, Sound, Loud, Dice.FRandRange(0.92f, 1.06f)))
 		{
+			if (Rolling && Rolling->IsPlaying())
+			{
+				Rolling->FadeOut(1.2f, 0.f); // two at once were a muddle
+			}
+			Rolling = Clap;
 			Clap->bIsUISound = false;
 			Clap->Play();
 		}

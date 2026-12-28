@@ -1248,6 +1248,7 @@ timed by itself.
   the music near -26, the storm 5 dB or more under it (T573) (`sound` in `content/effects/weather.json`).
   Measure as the owner hears: a television gives hardly anything below 180 Hz, and thunder that was loud in a full
   recording was not heard at all (T573). `make_weather_sounds.py` measures that way and stops when the mix does not fit.
+  Never hold the peaks of thunder with a quick gain: it crackles (T577); `eased()` changes slowly.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.

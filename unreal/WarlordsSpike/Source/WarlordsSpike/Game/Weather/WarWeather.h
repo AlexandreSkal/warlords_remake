@@ -6,6 +6,7 @@
 
 class ADirectionalLight;
 class UAudioComponent;
+class USoundBase;
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
 class UInstancedStaticMeshComponent;
@@ -99,6 +100,8 @@ private:
 	void ShowRain(float DeltaTime);
 	void PlayRain();
 	void Thunder(bool bNear);
+	/** Brings all sounds of the choice into memory, so that no thunder is read from the disk at its flash. */
+	void Load();
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
@@ -109,6 +112,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> GroundLook;
 	/** Light rain and storm, on and on. */
 	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Loops[2];
+	UPROPERTY(Transient) TArray<TObjectPtr<USoundBase>> Loaded;
+	/** The last thunder: it dies away when the next one comes. */
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> Rolling;
 	/** Thunder on its way here. */
 	struct FClap { double At = 0.0; bool bNear = false; };
 	TArray<FClap> Claps;
