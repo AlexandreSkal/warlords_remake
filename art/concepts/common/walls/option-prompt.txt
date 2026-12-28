@@ -1,0 +1,23 @@
+Use your image generation tool. Make exactly two separate landscape 16:9 images and save them in the current folder as in-game.png and sheet.png (copy the full size originals from where the tool stores them, never shrink them). Make in-game.png first, then sheet.png with in-game.png as a further reference, so that both show the same walls. Look at each result and check it against the PARTS list and the LAYOUT; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the WALLS of a dark, realistic, grown-up fantasy real-time strategy game: a cheap wall of STICKS, a strong wall of STONE, and a GATE in the stone wall.
+
+REFERENCES
+Image 1 (original.png): the walls of the old game, enlarged: square stone post, stone section seen across, stone section seen in depth, and the wall of sticks. This is the DESIGN TO FOLLOW. Its bright green is the team colour: BLUE here.
+Image 2 (guide-game.png): plain blocks seen by the real game camera. Exact camera, framing, LAYOUT and SCALE of in-game.png. The blocks give size and place, not surface. The stiff arms of its dwarves mean nothing.
+Image 3 (guide-sheet.png): the same without people and with the gate closed: layout of sheet.png.
+Image 4 (family.png): approved buildings of the same game, for realism, light, blue paint and wear only. Do not copy their shapes.
+
+LAYOUT (count it): back row, stone, from left to right: square POST, two sections, GATE, two sections, square POST at the corner; from that corner the wall turns away from the camera: two sections and one more square POST. Front row, sticks: square END, four sections, square END. Every line of wall begins and ends with a square block clearly WIDER in depth than the wall between. Pieces join without gaps, as modules that repeat.
+
+SCALE: a dwarf is 1.40 m. Stone wall 2.5 m high, 1.15 m thick; posts 2 x 2 m. Gate 4 m long and 3.5 m high, opening 2.8 m wide and 2.4 m high. Wall of sticks up to 2 m high, its ends 2 x 2 m.
+
+PARTS:
+@PARTS@
+
+@OPTION@
+
+FOR ALL: realistic materials like a photograph of a real place, old and weathered: rain streaks, chips, mud at the foot. Shapes few, big and clear, so that they read from this high camera. Team colour one worn medium blue #2F5FA8, only where the parts say so. No cartoon, no toy look, no letters, no text, no interface, no glowing magic.
+
+in-game.png: camera, framing and layout of image 2. Open grass with trodden mud along the walls and a dirt road through the gate, overcast daylight. The gate stands OPEN, its two leaves folded back behind it; four dwarf warriors in brown wool and blue cloth, as SMALL as in image 2, walk through it, four more stand near the ends. No other building.
+sheet.png: camera and layout of image 3, gate CLOSED, plain pure white background, no ground, no shadow on the ground, no people, flat even light.
