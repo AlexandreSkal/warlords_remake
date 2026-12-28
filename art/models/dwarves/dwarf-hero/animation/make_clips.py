@@ -13,6 +13,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   hammer, hup, hface     the right hand on the hammer, where its head points, where its striking face looks
   slide     how far up the haft from the grip of the rig the right hand holds it (0.35 = where the hammer hangs level)
   arm, wrist   Attack: degrees the captured right arm is taken further down and to the right, and the wrist further down and to the left
+  move      Attack: metres the captured right hand is moved, (forward, left, up): the lower end of the haft passes beside his hip
   spike, sup, sface      the lower end of the standard, where its top points, where the front of the banner looks
   grab      how far up the pole the left hand holds it (0.84 = as in the rig)
   right, left   1 = that hand is on its piece, 0 = free along *u (upper arm) and *f
@@ -39,7 +40,7 @@ BALL, DROP, HOLD = .117, .074, .84                                              
 HANG = dict(lu=(.10, .52, -.85), lf=(.36, .14, -.92), lt=(1, -.2, .2), ru=(.10, .52, -.85), rf=(.36, .14, -.92), rt=(1, -.2, .2))
 # Standing: the standard planted at his left and leaning out, clear of his face; the hammer up at his right
 REST = dict(pelvis=(0, 0, -.014), hips=(0, 0, 0), chest=(0, 2, 0), head=(0, 1, 0), foot_l=(.03, .165, ANKLE, 0), foot_r=(-.04, -.165, ANKLE, 0),
-            hammer=(.09, -.455, .725), hup=(.92, -.08, -.38), hface=(-.38, 0, -.92), slide=(.35,), arm=(0, 0), wrist=(0, 0), spike=(.20, .36, 0), sup=(-.02, .10, 1), sface=(1, .20, 0), grab=(HOLD,), right=(1,), left=(1,),
+            hammer=(.09, -.455, .725), hup=(.92, -.08, -.38), hface=(-.38, 0, -.92), slide=(.35,), arm=(0, 0), wrist=(0, 0), move=(0, 0, 0), spike=(.20, .36, 0), sup=(-.02, .10, 1), sface=(1, .20, 0), grab=(HOLD,), right=(1,), left=(1,),
             er=(-1, .35, -.1), el=(-1, .3, -.2), hdown=(0,), sdown=(0,), shoulders=(0, 0, 0, 0), **HANG)
 
 
@@ -63,8 +64,8 @@ CLIPS = {
     # The run at the speed of the match; WBC2 has only the walk. The standard leans back and streams.
     'Run': dict(loop=True, source='own', mocap=RUN, twist=.35, swing=.5, grip=.25, wind=(0, .6), keys={1: dict(hammer=(.12, -.49, .78), hup=(.98, -.10, -.10), hface=(-.10, 0, -.98), spike=(.33, .27, .15), sup=(-.18, .16, 1)), RUN.frames + 1: dict(hammer=(.12, -.49, .78), hup=(.98, -.10, -.10), hface=(-.10, 0, -.98), spike=(.33, .27, .15), sup=(-.18, .16, 1))}),
     # Sheet f: swings the hammer back over his right shoulder and brings it down in front with a bent back, the hand sliding down the haft as it goes up. The standard stays planted and gives with him.
-    'Attack': dict(loop=False, source='f', act=CHOP, on=(1, 9, 29, 42), hit=24, wind=(2.2, .8), keys={
-        1: {}, 6: dict(slide=(.22,)), 13: dict(slide=(.02,)), 17: dict(slide=(0,)), 24: dict(slide=(0,), arm=(14, 10), wrist=(46, 24)), 26: dict(slide=(0,), arm=(14, 10), wrist=(46, 24)), 32: dict(slide=(.02,), arm=(8, 22), wrist=(15, 8)), 38: dict(slide=(.18,), arm=(0, 14)), 43: {}}),
+    'Attack': dict(loop=False, source='f', act=CHOP, on=(1, 9, 29, 42), free=(25, 35), hit=24, wind=(2.2, .8), keys={
+        1: {}, 17: {}, 20: dict(arm=(6, 4), wrist=(16, 14), move=(0, -.16, 0)), 22: dict(arm=(11, 8), wrist=(34, 38), move=(0, -.34, -.02)), 24: dict(arm=(14, 10), wrist=(46, 26), move=(0, -.40, -.05)), 26: dict(arm=(14, 10), wrist=(46, 26), move=(0, -.40, -.05)), 30: dict(arm=(10, 10), wrist=(30, 26), move=(0, -.36, -.03)), 35: {}, 43: {}}),
     # Sheet d: struck, the hammer leaves his hand, he drops on his knees and falls on his face; the standard topples to his left, front up, and the cloth settles last.
     'Death': dict(loop=False, source='d', settle=28, wind=(2.2, .8), keys={
         1: {},
@@ -169,7 +170,7 @@ def main():
             """Everything but the arms: turns, joints, the values of the keys, the poleaxe and the hands that hold it."""
             k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {}); act, way, go = None, None, 0
             if 'act' in clip: act, way = clip['act'](f); a, b, c, d = clip['on']; ease = lambda t: (lambda t: t * t * (3 - 2 * t))(min(max(t, 0), 1)); go = ease((f - a) / (b - a)) * ease((d - f) / (d - c))
-            k['act'], k['w'] = act, go
+            k['act'], k['w'] = act, go * (1 - ease((f - clip['free'][0]) / (clip['free'][1] - clip['free'][0]))) if act else 0
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             P['pelvis'] = H['pelvis'] + (move['pelvis'] if m else W(*k['pelvis'])) + Vector((0, 0, lift)); R['pelvis'] = turn(*k['hips'])
             for i, b in enumerate(MIDDLE[1:4]): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(k['hips'], k['chest'])))
@@ -228,7 +229,10 @@ def main():
                 for b in SIDE_ARM: R[b] = R[b].to_quaternion().slerp(k['act'][b], w).to_matrix(); R[b] = more @ R[b]
                 R[h] = Matrix.Rotation(math.radians(k['wrist'][1]), 3, 'Z') @ Matrix.Rotation(math.radians(k['wrist'][0]), 3, 'X') @ R[h]; deg = (angle['_r'][f - 1] + 180) % 360 - 180
                 piece = R[h] @ held['_r'].inverted() @ Matrix.Rotation(-math.radians(deg * (1 - w)), 3, 'X')
-                joint = P[u] + R[u] @ (H[l] - H[u]) + R[l] @ (H[h] - H[l]); pieces['_r'] = piece, joint + R[h] @ (Vector(grip['r']['at']) - H[h]) - piece.col[0] * k['slide'][0]
+                la, lb = H[l] - H[u], H[h] - H[l]; knee = P[u] + R[u] @ la; to = knee + R[l] @ lb + W(*k['move'])
+                knee, to, _ = limb(P[u], to, la.length, lb.length, knee - P[u])
+                R[u] = (R[u] @ la).rotation_difference(knee - P[u]).to_matrix() @ R[u]; R[l] = (R[l] @ lb).rotation_difference(to - knee).to_matrix() @ R[l]
+                joint = P[u] + R[u] @ la + R[l] @ lb; pieces['_r'] = piece, joint + R[h] @ (Vector(grip['r']['at']) - H[h]) - piece.col[0] * k['slide'][0]
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()

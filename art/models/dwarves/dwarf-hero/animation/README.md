@@ -24,7 +24,9 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
   motion of the pole and by wind (`wind` of each clip: steady, gust). It is baked into the clips, so Unreal needs no cloth
   simulation; for loops it runs until the end meets the start. The ground, the hand and the pole stop it.
 - The hammer is carried where it balances, 35 cm above the grip of the rig (`slide`), arm hanging, head low in front; in
-  Walk and Run the arm swings with the captured one. In the blow the hand slides down to the grip of the rig (owner, v002).
+  Walk and Run the arm swings with the captured one. The hold stays the same in the blow (owner, v003):
+  `move` keeps the hand out at his right, so that the half metre of haft behind it passes beside his hip, and `free` gives the
+  arm back to the carrying pose sooner than the body.
 - Attack: `CHOP` stretches the captured blow (four frames) to seven, or the arm jumps; `arm` and `wrist` bring the hammer
   straight ahead and lower than the axe at the tree. `Sword_Attack` of the same library turns the chest 180 degrees and would tear out the standard.
 - `RIDE` in `make_clips.py`: the pole follows only a fifth of the turn of the chest, or the banner sweeps over his face.
