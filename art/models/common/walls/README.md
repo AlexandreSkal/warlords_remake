@@ -1,0 +1,38 @@
+# Walls and gates (T592)
+
+The two walls of the approved concept (`common/walls`, `concept/character` v003), made in Blender from code, without Tripo:
+stone that shooters stand on, and logs with roofed blocks. One picture set and one material for each wall.
+
+| File | What it does |
+|---|---|
+| `kit.py` | Every piece, each part twice: with all detail, and with few faces. Also when a part comes during the work. |
+| `look.py` | Pictures of the detailed pieces: the four sides, the game camera. |
+| `make_light.py` | Bakes the detail onto the light parts: `mine_{color,orm,normal}.png`, `<Piece>.glb`, `<Piece>Site.glb`. About 2 min for each wall. |
+| `look_light.py` | Pictures, film, Hub models and card pictures of what the game gets, finished or at any progress. |
+| `make_high.py` | The detailed line as a model for the Hub, in plain colours. |
+
+Textures: CC0 from Poly Haven, as the other common buildings (`~/.cache/warlords-T352/tex`).
+
+## The pieces
+
+2 m of the art for each cell, shown at half in the match. Made along X, the front at -Y, the foot at 0.
+
+- `Post`: the square block at ends, corners, crossings and beside gates; doors at its front and back.
+- `Section`: 4 m between two blocks; the courses are toothed, so that they lock. `Aslant`: 5.66 m, for a wall at 45 degrees.
+- Put on a finished block, for each side: `Steps` up from a straight stone section, `Stub` into an aslant one, `Merlon` where nothing
+  stands. `Brazier` with its fire beside a gate.
+- `Gate`: 8 m with an opening, and two `Leaf` that swing.
+- `<Piece>Site`: the same with scaffold and unfinished courses; the hours of a part are in the second texture coordinates.
+
+There is no crane as on the other sites: a piece is 2 m long and a line has many.
+
+## Into the game
+
+1. `make_light.py -- <textures> <light> stone` and `wood`.
+2. `unreal/scripts/blender/export_walls.py -- <light> WarlordsSpike/SourceArt/Walls`.
+3. Rubble: for `StonePost`, `StoneGate`, `WoodPost` and `WoodGate` a folder of that name with its `SM_<name>.fbx`, then
+   `make_rubble.py -- <folder>`; copy `SM_<name>Rubble.fbx` to `SourceArt/Walls`.
+4. `unreal/scripts/headless.sh "scripts/ue/import_walls.py"`. `Buildings/WarWallLook.cpp` puts the pieces together.
+
+Triangles: a stone block 234, section 158, gate 272; a wooden block 1,679, section 606, gate 148; at most 1,774 on a site.
+The pictures on the cards are `look_light.py ... card,card-gate 512`, made smaller to 256.

@@ -30,7 +30,7 @@ P, M = unreal.MaterialProperty, unreal
 # What is blue on the picture takes the colour of the side and keeps its wear. `worn` is the usual brightness of that paint.
 DYE = """
 float light = dot(Paint, float3(0.3, 0.59, 0.11)), blue = (Paint.b - max(Paint.r, Paint.g)) / (Paint.b + 0.0001);
-return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.75) * 0.36 + 0.006) * min(light / 0.10, 1.6), smoothstep(0.30, 0.50, blue));"""
+return lerp(Paint, (lerp(dot(Team, float3(0.3, 0.59, 0.11)), Team, 0.55) * 0.75 + 0.01) * min(light / 0.10, 1.6), smoothstep(0.30, 0.50, blue));"""
 WORK = f"""
 if (P < Hours.x || P >= Hours.y) return float3(0, 0, -20000);
 float up = 1 - saturate((P - Hours.x) / {FALL});

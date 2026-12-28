@@ -650,6 +650,16 @@ with its three versions by distance. Rebuild:
 - The see-through model is `WarBuildingLook::InHand` with `M_Placing`. A checkout needs
   `scripts/headless.sh scripts/ue/make_placing.py` once; without it only the grid is shown.
 
+### Walls (T592)
+
+The walls are no Blueprint of `RTSBuilding`: `AWarPlainBuilding` puts them together from the pieces in `/Game/Warlords/Walls`.
+How the pieces are made and exported: `art/models/common/walls/README.md`. A checkout with `SourceArt/Walls` needs
+
+    scripts/headless.sh "scripts/ue/import_walls.py"
+
+once, 90 s (`--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
+the pieces plain shapes stand there. Each piece reads its progress and side colour from its custom data, as `RTSBuilding`.
+
 ### What is left of a destroyed building (T452)
 
 `AWarRuins` (`Game/Buildings/WarRuins.h`) takes the look of the building as it stood, breaks it down into the ground behind

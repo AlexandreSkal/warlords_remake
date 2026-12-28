@@ -55,6 +55,7 @@ public:
 	UPROPERTY(Replicated) bool bLocked = false;
 	/** Of a piece of a wall, as Show() last found it; it reaches as far as it is seen (EdgeFrom). */
 	EWarWallShape WallShape{};
+	bool bWallStands = false; // as its neighbours last saw it
 
 	/** Units it makes over and over when its queue is empty, in turn. */
 	UPROPERTY(Replicated) TArray<FName> Repeats;

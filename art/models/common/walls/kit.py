@@ -327,7 +327,7 @@ def steps():
         a, z = 2.0 + .46 * (2 - i), .43 * (i + 1)
         step = part(f"step-{i}", low_box((0, a + .46 - 2.0), (-1.0, 1.0), (0, z), "XyYZ"), lambda: [stone_box((0, a + .46 - 2.0), (y - .33, y + .33), (h, h + .43), uneven=.04) for y in (-.667, 0, .667) for h in [.43 * j for j in range(i + 1)]])
         made.append(Placed(step, move(2.0, 0, WALK)))
-    fill = part("fill", low_box((0, .3), (-DEEP + .035, DEEP - .035), (0, WALK), "yYZ"), lambda: [stone_box((0, .32), (-DEEP + .035, DEEP - .035), (i * .6, (i + 1) * .6), uneven=.03) for i in range(7)])
+    fill = part("fill", low_box((0, .3), (-DEEP + .035, DEEP - .035), (0, WALK - .02), "yYZ"), lambda: [stone_box((0, .32), (-DEEP + .035, DEEP - .035), (i * .6, (i + 1) * .6), uneven=.03) for i in range(7)])
     made.append(Placed(fill, move(2.0)))
     return shell(made), []
 

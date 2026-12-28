@@ -3,6 +3,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarGateAreas.h"
@@ -84,16 +85,64 @@ AWarPlainBuilding::AWarPlainBuilding()
 	Rising->SetupAttachment(GetRootComponent());
 }
 
-void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, EWarWallShape Shape, bool bShut)
+void AWarPlainBuilding::Clear()
 {
-	if (bShut && !Door)
+	for (UStaticMeshComponent* Each : Parts) { Each->DestroyComponent(); }
+	Parts.Reset();
+	Coloured.Reset();
+	bMade = false;
+}
+
+bool AWarPlainBuilding::ShowWall(const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, const FWarWallLook& Look)
+{
+	const bool bNow = Built >= 1.f;
+	if (!bMade || Made != Look || bWhole != bNow)
+	{
+		const TArray<WarWallLook::FPart> Wanted = WarWallLook::PartsOf(Plan, Look, bNow);
+		if (Wanted.IsEmpty())
+		{
+			return false;
+		}
+		Clear();
+		bMade = bModel = true;
+		bWhole = bNow;
+		Made = Look;
+		if (Look.bOnGrid)
+		{
+			Rising->SetWorldRotation(FRotator::ZeroRotator);
+		}
+		for (const WarWallLook::FPart& Each : Wanted)
+		{
+			UStaticMeshComponent* Part = WarBuildingLook::Piece(*this, *Rising, *Each.Mesh);
+			Part->SetRelativeTransform(FTransform(FRotator(0.f, Each.Yaw, 0.f), Each.At, FVector(War::ModelScale())));
+			Part->SetCastShadow(!Each.Mesh->GetName().EndsWith(TEXT("Fire")));
+			Part->RegisterComponent();
+			Parts.Add(Part);
+		}
+	}
+	for (UStaticMeshComponent* Each : Parts)
+	{
+		Each->SetCustomPrimitiveDataFloat(0, FMath::Clamp(Built, 0.f, 1.f)); // as RTSBuilding.cpp gives them
+		Each->SetCustomPrimitiveDataVector3(1, FVector(Colour.R, Colour.G, Colour.B));
+	}
+	return true;
+}
+
+void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLinearColor& Colour, float Built, const FWarWallLook& Look)
+{
+	if (ShowWall(Plan, Colour, Built, Look))
+	{
+		return;
+	}
+	const EWarWallShape Shape = Look.Shape;
+	if (Look.bShut && !Door)
 	{
 		const float Cell = War::BuildCell();
 		Door = WarBuildingLook::Part(*this, *Rising, TEXT("Cube"), FVector::ZeroVector, FVector(0.1f * Plan.Size.X * Cell, 0.86f * Plan.Size.Y * Cell, 430.f * War::ModelScale()), Wood);
 	}
 	if (Door)
 	{
-		Door->SetVisibility(bShut);
+		Door->SetVisibility(Look.bShut);
 	}
 	const FVector Share(1.f, UWarWalls::IsAslant(Shape) ? 1.8f : 1.f, FMath::Clamp(Built, 0.04f, 1.f)); // aslant into the blocks at its ends
 	if (!Rising->GetRelativeScale3D().Equals(Share))
@@ -101,14 +150,11 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 		Rising->SetRelativeScale3D(Share);
 	}
 	const bool bSection = Shape != EWarWallShape::Post;
-	if (bMade && bSection != (Made != EWarWallShape::Post))
+	if (bMade && bSection != (Made.Shape != EWarWallShape::Post))
 	{
-		for (UStaticMeshComponent* Each : Parts) { Each->DestroyComponent(); }
-		Parts.Reset();
-		Coloured.Reset();
-		bMade = false;
+		Clear();
 	}
-	Made = Shape;
+	Made = Look;
 	if (bSection)
 	{
 		Rising->SetWorldRotation(FRotator(0.f, UWarWalls::YawOf(Shape), 0.f)); // it is made along Y
@@ -199,17 +245,23 @@ UClass* WarBuildingLook::ClassOf(FName Type, int32 Level)
 	return ClassOf(Type, Level, Sheet ? StyleOf(Sheet->Race) : FName());
 }
 
-UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour)
+UStaticMeshComponent* WarBuildingLook::Piece(AActor& Actor, USceneComponent& On, UStaticMesh& Mesh)
 {
 	UStaticMeshComponent* Made = NewObject<UStaticMeshComponent>(&Actor);
 	Made->SetMobility(EComponentMobility::Movable);
 	Made->SetCanEverAffectNavigation(false); // before the mesh, or that puts the part in the way of units for good
-	Made->SetStaticMesh(WarStandIn::Shape(Shape));
+	Made->SetStaticMesh(&Mesh);
 	Made->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
 	Made->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	Made->SetCollisionObjectType(ECC_WorldDynamic);
 	Made->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 	Made->SetupAttachment(&On);
+	return Made;
+}
+
+UStaticMeshComponent* WarBuildingLook::Part(AActor& Actor, USceneComponent& On, const TCHAR* Shape, const FVector& Foot, const FVector& Size, const FLinearColor& Colour)
+{
+	UStaticMeshComponent* Made = Piece(Actor, On, *WarStandIn::Shape(Shape));
 	Made->SetRelativeLocation(Foot + FVector(0.f, 0.f, Size.Z * 0.5f));
 	Made->SetRelativeScale3D(Size / 100.f);
 	Made->RegisterComponent();
@@ -318,7 +370,7 @@ AActor* WarBuildingLook::Ghost(const AActor& Of, FName Type, const FLinearColor&
 	else if (AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Made))
 	{
 		const AWarPlainBuilding* Seen = Cast<AWarPlainBuilding>(&Of);
-		Plain->Show(Type, Plan, Colour, Built, Seen ? Seen->Shape() : EWarWallShape::Post);
+		Plain->Show(Type, Plan, Colour, Built, Seen ? Seen->Look() : FWarWallLook());
 	}
 	Made->ForEachComponent<UPrimitiveComponent>(false, [](UPrimitiveComponent* Each)
 	{

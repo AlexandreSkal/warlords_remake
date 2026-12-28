@@ -763,7 +763,7 @@ bool FWarLookTest::RunTest(const FString&)
 		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
 		UWarBuilding* Building = Town.Building(Each.Key, -15000.f + 2400.f * Index++, 0.f);
 		AWarPlainBuilding* Plain = Cast<AWarPlainBuilding>(Building->GetOwner());
-		if (!Plain)
+		if (!Plain || Plain->HasModel())
 		{
 			continue; // it has a model
 		}

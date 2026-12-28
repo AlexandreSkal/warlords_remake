@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarWallLook.h"
 #include "Game/Buildings/WarGateAreas.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -183,6 +184,30 @@ EWarWallShape UWarWalls::ShapeOf(const UWarBuilding& Piece) const
 	}
 	const bool bStraight = Found.Num() == 2 && Found[0] / 2 == Found[1] / 2;
 	return bStraight ? Between(FVector::ZeroVector, FVector(Around[Found[1]].X, Around[Found[1]].Y, 0.0) * Step()) : EWarWallShape::Post;
+}
+
+FWarWallLook UWarWalls::LookOf(const UWarBuilding& Piece) const
+{
+	FWarWallLook Look;
+	Look.Shape = ShapeOf(Piece);
+	Look.bShut = Piece.bLocked;
+	const auto Places = PlacesOf(Piece);
+	if (Piece.Plan().Wall.IsNone() || Piece.Plan().bGate || Places.IsEmpty())
+	{
+		return Look;
+	}
+	Look.bOnGrid = true;
+	for (const FIntPoint& Way : Around)
+	{
+		if (const UWarBuilding* Other = Beside(Piece, Places[0], Way))
+		{
+			const uint8 Bit = 1 << (FMath::RoundToInt(FMath::RadiansToDegrees(FMath::Atan2(double(Way.Y), double(Way.X))) / 45.0) & 7);
+			Look.Beside |= Bit;
+			Look.Gates |= Other->Plan().bGate ? Bit : 0;
+			Look.Sections |= Other->IsFinished() && ShapeOf(*Other) == Between(FVector::ZeroVector, FVector(Way.X, Way.Y, 0.0) * Step()) ? Bit : 0;
+		}
+	}
+	return Look;
 }
 
 bool UWarWalls::IsOpen(const UWarBuilding& Gate)

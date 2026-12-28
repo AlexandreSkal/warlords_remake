@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarWallLook.h"
 #include "Game/WarCatalog.h"
 #include "RTSBuilding.h"
 
@@ -22,6 +23,7 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 {
 	Lasts = FWarCatalog::Get().Number(TEXT("construction"), TEXT("rubble-seconds"));
 	SetLifeSpan(Lasts);
+	TArray<float> First;
 	Building.ForEachComponent<UStaticMeshComponent>(false, [&](const UStaticMeshComponent* Each)
 	{
 		if (!Each->IsVisible() || !Each->GetStaticMesh() || !Each->CastShadow) // its smoke casts none
@@ -40,6 +42,7 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 			Copy->SetMaterial(Slot, Each->GetMaterial(Slot));
 		}
 		const TArray<float>& Data = Each->GetCustomPrimitiveData().Data; // its progress and the colour of its side
+		First = First.IsEmpty() ? Data : First;
 		for (int32 Index = 0; Index < Data.Num(); ++Index)
 		{
 			Copy->SetCustomPrimitiveDataFloat(Index, Data[Index]);
@@ -48,8 +51,12 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 		High = FMath::Max(High, float(Copy->Bounds.GetBox().Max.Z - GetActorLocation().Z));
 	});
 	const ARTSBuilding* Model = Cast<ARTSBuilding>(&Building);
-	UStaticMesh* Walls = Model ? Model->Rubble.Get() : nullptr;
+	UStaticMesh* Walls = Model ? Model->Rubble.Get() : WarWallLook::Rubble(Plan);
 	FVector Size(1.0, 1.0, 0.7); // lower than the pieces fell: a heap, not another tower
+	if (Walls && !Model)
+	{
+		Size *= War::ModelScale(); // a wall is not scaled as a whole
+	}
 	if (!Walls)
 	{
 		// A stand-in, or a model without its own: the broken walls of the Armory, as wide as its footprint.
@@ -69,6 +76,10 @@ void AWarRuins::Begin(const AActor& Building, const FWarBuildingPlan& Plan)
 		{
 			const FLinearColor& Banners = Model->GetBanners();
 			Heap->SetCustomPrimitiveDataVector3(1, FVector(Banners.R, Banners.G, Banners.B)); // as RTSBuilding.cpp gives it
+		}
+		else if (const TArray<float>& Data = First; Data.Num() > 3)
+		{
+			Heap->SetCustomPrimitiveDataVector3(1, FVector(Data[1], Data[2], Data[3])); // a wall
 		}
 		HeapHigh = Walls->GetBoundingBox().Max.Z * Size.Z;
 	}

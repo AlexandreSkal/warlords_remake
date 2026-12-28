@@ -12,6 +12,7 @@ class UWarBuilding;
 class UWarMatch;
 class UWarUnit;
 struct FWarCommand;
+struct FWarWallLook;
 
 /** How a piece of a wall looks: a square block, or a section of a straight line; Up and Down go aslant, along Y as X grows. */
 enum class EWarWallShape : uint8 { Post, AlongX, AlongY, Up, Down };
@@ -35,6 +36,8 @@ public:
 	static bool IsOnGrid(const FVector& At);
 
 	EWarWallShape ShapeOf(const UWarBuilding& Piece) const;
+	/** Its shape and what stands beside it, for its model. */
+	FWarWallLook LookOf(const UWarBuilding& Piece) const;
 	/** The shape of a section between two places. */
 	static EWarWallShape Between(const FVector& One, const FVector& Other);
 	/** What turns something made along Y into that shape, in degrees. */

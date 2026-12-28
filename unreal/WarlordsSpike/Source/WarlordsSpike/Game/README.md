@@ -136,6 +136,8 @@ and any order that would walk brings him down first. Values: `content/mechanics/
 An army sent by an order through a closed wall breaks the nearest piece (`UWarCombat::Breach`).
 Pieces that meet only at a corner join too, when no third does it (T591): the section between is turned and longer
 (`EWarWallShape::Up`, `Down`). Its place on the grid is still 2x2 cells; `EdgeFrom` and `Lay` follow what is seen.
+Their models (T592) are pieces that `WarWallLook` puts together from what stands beside each (`UWarWalls::LookOf`);
+without `/Game/Warlords/Walls` in Content plain shapes stand there. How they are made: `art/models/common/walls/README.md`.
 A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
 after it, the part stays on the nav mesh for good.
 
