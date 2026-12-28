@@ -88,8 +88,54 @@
       "name": "Titan dark elf",
       "file": "extracted/reference-sheets/dark-elves/titan-dark-elf-portrait.png",
       "take": ""
+    },
+    {
+      "id": "h5-dungeon",
+      "group": "Heroes of Might and Magic",
+      "name": "Army of the Dungeon, Heroes V",
+      "file": "media/references/dark-elves/h5-dungeon.webp",
+      "take": "Assassin, minotaur, blood dancer, rider: thin black figures beside heavy beasts. Too naked",
+      "url": "https://store.steampowered.com/app/15170/"
+    },
+    {
+      "id": "h7-city",
+      "group": "Heroes of Might and Magic",
+      "name": "City of the Dungeon, Heroes VII",
+      "file": "media/references/dark-elves/h7-city.webp",
+      "take": "Towers hung in a cave, violet light",
+      "url": "https://store.steampowered.com/app/321960/"
+    },
+    {
+      "id": "mom-dark-elf",
+      "group": "Master of Magic",
+      "name": "Dark Elf, Master of Magic (2022)",
+      "file": "media/references/dark-elves/mom-dark-elf.webp",
+      "take": "Narrow face, white hair, contempt",
+      "url": "https://store.steampowered.com/app/1623070/"
+    },
+    {
+      "id": "bg3-elf-officer",
+      "group": "Baldur's Gate 3",
+      "name": "Blue-grey elf in armour, Baldur's Gate 3",
+      "file": "media/references/dark-elves/bg3-elf-officer.webp",
+      "take": "The skin of the race: cold blue-grey, white hair, amber eyes; armour of thin dark plates with gold edges",
+      "url": "https://store.steampowered.com/app/1086940/"
+    },
+    {
+      "id": "bg3-lantern",
+      "group": "Baldur's Gate 3",
+      "name": "White-haired servant of the shadows, Baldur's Gate 3",
+      "file": "media/references/dark-elves/bg3-lantern.webp",
+      "take": "Half man, half spider: the curse of the deep places in one body",
+      "url": "https://store.steampowered.com/app/1086940/"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "name": "The Dungeon of Heroes V",
+      "url": "https://worthplaying.com/article/2005/9/21/news/27586-heroes-of-might-and-magic-v-dungeon-faction-details-screens/",
+      "take": "The dark elves of the deep, with minotaurs in their army"
+    }
+  ],
   "proofs": []
 }

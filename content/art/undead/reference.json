@@ -102,6 +102,30 @@
       "name": "Titan undead",
       "file": "extracted/reference-sheets/undead/titan-undead-portrait.png",
       "take": ""
+    },
+    {
+      "id": "war-wraith",
+      "group": "Middle-earth games",
+      "name": "Wraith, Shadow of War",
+      "file": "media/references/undead/war-wraith.webp",
+      "take": "A ghost is light and cold, still dressed as what he was",
+      "url": "https://store.steampowered.com/app/356190/"
+    },
+    {
+      "id": "h6-necropolis",
+      "group": "Heroes of Might and Magic",
+      "name": "Necropolis, Heroes VI",
+      "file": "media/references/undead/h6-necropolis.webp",
+      "take": "Black stone with green light inside",
+      "url": "https://store.steampowered.com/app/48220/"
+    },
+    {
+      "id": "bg3-skeleton",
+      "group": "Baldur's Gate 3",
+      "name": "Risen soldier, Baldur's Gate 3",
+      "file": "media/references/undead/bg3-skeleton.webp",
+      "take": "The armour of the living on bare bone; it still has a rank",
+      "url": "https://store.steampowered.com/app/1086940/"
     }
   ],
   "links": [],

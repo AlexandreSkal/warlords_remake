@@ -46,8 +46,30 @@
       "name": "Titan d dwarf",
       "file": "extracted/reference-sheets/dark-dwarves/titan-d-dwarf-portrait.png",
       "take": ""
+    },
+    {
+      "id": "mom-dwarf",
+      "group": "Master of Magic",
+      "name": "Dwarf of the dark plane, Master of Magic (2022)",
+      "file": "media/references/dark-dwarves/mom-dwarf.webp",
+      "take": "A hard old face, hair and beard without colour",
+      "url": "https://store.steampowered.com/app/1623070/"
+    },
+    {
+      "id": "bg3-forge",
+      "group": "Baldur's Gate 3",
+      "name": "The buried forge, Baldur's Gate 3",
+      "file": "media/references/dark-dwarves/bg3-forge.webp",
+      "take": "Where they live: black iron, machines and fire far below the ground, people small beside them",
+      "url": "https://store.steampowered.com/app/1086940/"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "name": "Races of Baldur's Gate 3 (Wargamer)",
+      "url": "https://www.wargamer.com/baldurs-gate-3/races",
+      "take": "The duergar, the grey dwarves of the Underdark"
+    }
+  ],
   "proofs": []
 }

@@ -2,8 +2,8 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "humans",
-  "background": "",
-  "prompt": "",
+  "background": "A poor kingdom of farmers that has been at war for too long. No long life, no magic in the blood, no fortress under a mountain: what the Humans have is many hands, walls, horses and the habit of standing in line.\n\nEveryone was something else first. The pikeman is a peasant with an iron cap; the knight wears the armour of a grandfather and has mortgaged a field for the horse. Rank is seen in how much iron a person carries, never in clean clothes.\n\nNext to the Barbarians they are shorter, tamer and more orderly: a roof, a field, a lord. Next to the elves they are plain and age fast.\n\nWBC2 gives the short fair or cropped hair, the direct look, the footman, the knight and the bearded mage. Gondor and Rohan give mail under worn leather, the heavy cloak and the horse; the Haven of Heroes V gives the ladder of ranks, without its shine.",
+  "prompt": "PEOPLE: a Human of a poor farming kingdom in a dark, grown-up fantasy war game. An invented kingdom, not a real country or century. The most ordinary people of this world, and it must show.\nBODY: 1.70 m, about 7.5 heads, ordinary shoulders; lean and sinewy from field work and little food; hands worn by tools. Never a bodybuilder, never a fashion model. Women work and fight in the same clothes.\nFACE: an ordinary, believable face that you could meet in a village: uneven, a nose once broken, tired eyes with lines round them, chapped lips, a missing or crooked tooth. Skin sunburnt and dirty, any natural tone. Small rounded human ears.\nHAIR: short and practical: cropped, cut round with a knife, or tied up; fair, brown or grey. Men are shaved badly or have a short trimmed beard. Only mages have a long beard. No long wild hair and no paint: that is the Barbarians.\nCLOTHES: what a village makes: coarse wool, raw linen, pale tan leather, wood, straw; mended, patched, with big stitches, frayed hems and dried mud. A soldier adds iron by rank: an iron cap and a padded jacket, then old mail, then dented plate handed down. Iron is plain, grey and scratched.\nTEAM COLOUR: one large worn cloth in blue (#2F5FA8): tabard, hood or cloak. Nothing else is blue. No coat of arms, no letters.\nFEELING: tired, stubborn, decent; afraid and still in line.\nIMAGE: realistic, natural proportions, worn real materials; no cartoon, no shining armour, no gold ornament, no plastic skin, no modern haircut, no text.",
   "images": [
     {
       "id": "wbc2-face-human",
@@ -109,8 +109,97 @@
       "name": "Black mage",
       "file": "extracted/reference-sheets/humans/black-mage-portrait.png",
       "take": ""
+    },
+    {
+      "id": "mordor-ranger",
+      "group": "Middle-earth games",
+      "name": "Ranger of Gondor, Shadow of Mordor",
+      "file": "media/references/humans/mordor-ranger.webp",
+      "take": "Good leather gone old, fur on the collar, one plain ornament repeated",
+      "url": "https://store.steampowered.com/app/241930/"
+    },
+    {
+      "id": "war-ranger",
+      "group": "Middle-earth games",
+      "name": "Captain of Gondor, Shadow of War",
+      "file": "media/references/humans/war-ranger.webp",
+      "take": "Mail under cloth and leather, a cloak with weight; a soldier, not a prince",
+      "url": "https://store.steampowered.com/app/356190/"
+    },
+    {
+      "id": "north-ranger",
+      "group": "Middle-earth games",
+      "name": "Ranger, War in the North",
+      "file": "media/references/humans/north-ranger.webp",
+      "take": "Long coat, hood, bow; earth colours only",
+      "url": "https://store.steampowered.com/app/2523770/"
+    },
+    {
+      "id": "moria-rohan",
+      "group": "Middle-earth games",
+      "name": "Armour of Rohan, Return to Moria",
+      "file": "media/references/humans/moria-rohan.webp",
+      "take": "The horse-lords' helmet and painted shield. A Dwarf wears it there: take the gear only",
+      "url": "https://store.steampowered.com/app/3308250/"
+    },
+    {
+      "id": "h5-haven",
+      "group": "Heroes of Might and Magic",
+      "name": "Knights of the Haven, Heroes V",
+      "file": "media/references/humans/h5-haven.webp",
+      "take": "Rank by armour: footman, squire, knight. Too clean and too bright",
+      "url": "https://store.steampowered.com/app/15170/"
+    },
+    {
+      "id": "olden-town",
+      "group": "Heroes of Might and Magic",
+      "name": "Town, Olden Era",
+      "file": "media/references/humans/olden-town.webp",
+      "take": "Many poor roofs under one white castle",
+      "url": "https://store.steampowered.com/app/3105440/"
+    },
+    {
+      "id": "mom-high-men",
+      "group": "Master of Magic",
+      "name": "High Man, Master of Magic (2022)",
+      "file": "media/references/humans/mom-high-men.webp",
+      "take": "A plain face in a mail hood",
+      "url": "https://store.steampowered.com/app/1623070/"
+    },
+    {
+      "id": "mom-merlin",
+      "group": "Master of Magic",
+      "name": "Wizard, Master of Magic (2022)",
+      "file": "media/references/humans/mom-merlin.webp",
+      "take": "The mage: beard, staff and a robe that moves",
+      "url": "https://store.steampowered.com/app/1623070/"
     }
   ],
   "links": [],
-  "proofs": []
+  "proofs": [
+    {
+      "id": "proof-man",
+      "name": "Man in his prime",
+      "file": "media/references/humans/proof-man-c9b7dfca.webp",
+      "prompt": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
+    },
+    {
+      "id": "proof-woman",
+      "name": "Woman in her prime",
+      "file": "media/references/humans/proof-woman-c9b7dfca.webp",
+      "prompt": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
+    },
+    {
+      "id": "proof-elder",
+      "name": "Elder",
+      "file": "media/references/humans/proof-elder-c9b7dfca.webp",
+      "prompt": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
+    },
+    {
+      "id": "proof-body",
+      "name": "Whole body",
+      "file": "media/references/humans/proof-body-c9b7dfca.webp",
+      "prompt": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
+    }
+  ]
 }

@@ -60,6 +60,22 @@
       "name": "Titan fey",
       "file": "extracted/reference-sheets/fey/titan-fey-portrait.png",
       "take": ""
+    },
+    {
+      "id": "moria-goblins",
+      "group": "Middle-earth games",
+      "name": "Glowing plants, Return to Moria",
+      "file": "media/references/fey/moria-goblins.webp",
+      "take": "Plants as lamps, the only light at night",
+      "url": "https://store.steampowered.com/app/2933130/"
+    },
+    {
+      "id": "olden-grove",
+      "group": "Heroes of Might and Magic",
+      "name": "City of the Grove, Olden Era",
+      "file": "media/references/fey/olden-grove.webp",
+      "take": "A wood that is beautiful and wrong: red leaves, houses that grew, thorns",
+      "url": "https://store.steampowered.com/app/3105440/"
     }
   ],
   "links": [],

@@ -74,6 +74,30 @@
       "name": "Titan wood elf",
       "file": "extracted/reference-sheets/wood-elves/titan-wood-elf-portrait.png",
       "take": ""
+    },
+    {
+      "id": "north-archer",
+      "group": "Middle-earth games",
+      "name": "Archer in a hood, War in the North",
+      "file": "media/references/wood-elves/north-archer.webp",
+      "take": "How bow, quiver, hood and long coat sit on a body. He is a Human",
+      "url": "https://store.steampowered.com/app/2523770/"
+    },
+    {
+      "id": "bg3-druid",
+      "group": "Baldur's Gate 3",
+      "name": "Elf druid, Baldur's Gate 3",
+      "file": "media/references/wood-elves/bg3-druid.webp",
+      "take": "Lined, hard face of someone old; braids, green cloth, woven red leather, leaf brooch",
+      "url": "https://store.steampowered.com/app/1086940/"
+    },
+    {
+      "id": "siege-forest",
+      "group": "Baldur's Gate",
+      "name": "Forest circle, Siege of Dragonspear",
+      "file": "media/references/wood-elves/siege-forest.webp",
+      "take": "Home: a ring under giant roots, green half-light",
+      "url": "https://store.steampowered.com/app/385970/"
     }
   ],
   "links": [],

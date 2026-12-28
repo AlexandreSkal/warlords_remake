@@ -233,10 +233,13 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 ### From a WBC2 unit to our concept (T135)
 
 **Reference first** (owner, 2026-12-28, T602). The page `/races/<race>/reference` of the Hub (`content/art/<race>/reference.json`) has the pictures
-of WBC2, AoE2 and other games, who the people are, and the **base prompt**. Nothing is drawn for a race before the owner approves that prompt:
+of WBC2 and of other fantasy games, who the people are, and the **base prompt**. Nothing is drawn for a race before the owner approves that prompt:
 
-1. `art/pipeline/tools/seed_race_references.py <race>` adds what WBC2 and AoE2 have. Add history and other games (free pictures into
-   `~/Projects/warlords-media/references/<race>/`, else a page in `links`); say in `take` what to use, and what not.
+1. `art/pipeline/tools/seed_race_references.py <race>` adds what WBC2 has. Add other games with a mythical, Tolkien-like world
+   (owner, 2026-12-28, T603): Middle-earth, Heroes of Might and Magic V, Master of Magic, Baldur's Gate. **Not Age of Empires**: its barbarians are
+   peoples of real history. The screenshots on the Steam page of a game are official and easy to get (`store.steampowered.com/api/appdetails?appids=<id>`);
+   crop to the figure, put it into `~/Projects/warlords-media/references/<race>/` with the page in `url`, else only a page in `links`. Say in `take` what
+   to use, and what not. These pictures are for eyes: only the WBC2 sheet is attached to an image prompt.
 2. Write `background` and `prompt`: body, face, hair, clothes, the place of the team colour, feeling, and what it must not look like.
 3. Proofs: `art/concepts/common/race-proofs/draw.sh <race> <man|woman|elder|body> <sheet.png> <folder>`, then `add.py <race> <folder>`.
    Four people from the text alone. If they are not one people, or could be another race, change the text and draw again.

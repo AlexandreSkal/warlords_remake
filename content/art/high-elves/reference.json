@@ -74,6 +74,30 @@
       "name": "Titan high elf",
       "file": "extracted/reference-sheets/high-elves/titan-high-elf-portrait.png",
       "take": ""
+    },
+    {
+      "id": "lotro-elf",
+      "group": "Middle-earth games",
+      "name": "Elf in Rivendell, Lord of the Rings Online",
+      "file": "media/references/high-elves/lotro-elf.webp",
+      "take": "Long coat with thin leaf lines, straight dark hair, autumn garden",
+      "url": "https://store.steampowered.com/app/212500/"
+    },
+    {
+      "id": "north-loremaster",
+      "group": "Middle-earth games",
+      "name": "Elf loremaster, War in the North",
+      "file": "media/references/high-elves/north-loremaster.webp",
+      "take": "Cloth and thin armour in one; a dancer who fights",
+      "url": "https://store.steampowered.com/app/2523770/"
+    },
+    {
+      "id": "mom-high-elf",
+      "group": "Master of Magic",
+      "name": "High Elf, Master of Magic (2022)",
+      "file": "media/references/high-elves/mom-high-elf.webp",
+      "take": "Long narrow face, no beard, cold calm",
+      "url": "https://store.steampowered.com/app/1623070/"
     }
   ],
   "links": [],

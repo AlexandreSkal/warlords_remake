@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Start the reference board of every race with what this machine has of WBC2 and AoE2 (T602).
+"""Start the reference board of every race with what this machine has of WBC2 (T602).
 
     python3 art/pipeline/tools/seed_race_references.py [<race> ...]
 
 Writes content/art/<race>/reference.json, shown at /races/<race>/reference. A board that exists keeps its texts, links,
-proofs, approval and every picture: only missing pictures of the games are added at the end. The faces of WBC2 were
+proofs, approval and every picture: only missing pictures of WBC2 are added at the end. The faces of WBC2 were
 sorted by eye, the game does not tie them to a race.
 """
 import json
@@ -27,20 +27,17 @@ UNITS = {  # race: people and beings that show its look; no machines, no animals
     "minotaurs": "minotaur-king titan-minotaur", "undead": "skeleton zombie wight vampire liche doom-knight slayer-knight titan-undead",
     "daemons": "daemon-queen quasit summoner nightmare titan-daemon",
 }
-AOE2 = {"barbarians": [(38, "Berserk"), (47, "Woad Raider"), (475, "Elite Woad Raider"), (46, "Throwing Axeman"), (50, "Huskarl"), (105, "Tarkan"), (433, "Xianbei Raider")]}
 
 
 def pictures(race):
     for face in FACES[race]:
         name = f"HeroPic{face}" if isinstance(face, int) else face
-        yield {"id": "wbc2-face-" + name.lower(), "group": "WBC2, portraits", "name": f"Hero portrait {face}" if isinstance(face, int) else f"{face.removesuffix('r')} picture",
+        yield {"id": "wbc2-face-" + name.lower(), "group": "WBC2, portraits", "name": f"Hero portrait {face}" if isinstance(face, int) else f"{face.replace('Barbarianr', 'Barbarian')} picture",
                "file": f"extracted/xcr/HeroFaces/{name}.bmp", "take": ""}
     for unit in UNITS[race].split():
         if race == "fey" and unit == "pixie":
             continue
         yield {"id": "wbc2-" + unit, "group": "WBC2, units", "name": unit.replace("-", " ").capitalize(), "file": f"extracted/reference-sheets/{race}/{unit}-portrait.png", "take": ""}
-    for number, name in AOE2.get(race, []):
-        yield {"id": f"aoe2-{number}", "group": "Age of Empires II", "name": name, "file": f"extracted/aoe2/icons/units/{number}.png", "take": ""}
 
 
 for race in sys.argv[1:] or FACES:
