@@ -1,7 +1,7 @@
 ---
 id: T575
 title: Dwarf Hero in high detail
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T575-dwarf-hero-high-model
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept model/body, standard, hammer and headband (VA01) in the Hub, or ask for a change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ New rule of the owner: every hero needs a standard.
 - [x] High detail of body, standard, hammer and head band, compared with the approved views.
 - [x] The rule of the standard is in `unit-standard.json` and `art/pipeline/README.md`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts them; then mark `tripo`.
+- [x] Owner accepted them (2026-12-27); marked `tripo`.
 
 ## Implementer report
 
