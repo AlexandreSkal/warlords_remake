@@ -275,8 +275,8 @@
       "title": "Corpo em T-pose"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -363,8 +363,8 @@
       "title": "Corpo em alta definição"
     },
     "model/weapon": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -404,8 +404,8 @@
       "title": "Machado"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -525,6 +525,16 @@
     "views": {
       "done": "2026-12-28T20:15:58.803Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-28T23:56:17.892Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-28T23:56:17.892Z",
+      "by": "owner",
       "concept": "v001"
     }
   }
