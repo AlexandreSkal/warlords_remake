@@ -101,6 +101,7 @@ for c in ('Idle', 'Attack'): q = data[c][1][:, tip]; q = q[:, q[0, :, 2].argmin(
 for c, (B, V, _) in data.items():                                    # the cloth, seen from the pole
     M = np.array([b['weapon_l'][:3, :3] for b in B]); p = np.array([b['weapon_l'][:3, 3] for b in B]); q = np.einsum('fji,fvj->fvi', M, V[:, cloth] - p[:, None]); swing = np.ptp(q, axis=0).max(); jump = np.linalg.norm(np.diff(q, axis=0), axis=2).max()
     check(swing > .08, f'{c}: the cloth waves, up to {swing * 100:.0f} cm'); check(jump < (.24 if c == 'Death' else .16), f'{c}: no point of the cloth jumps ({jump * 100:.0f} cm a frame at most)')
+along = [(np.array(b['hand_r'])[:3, 3] - b['weapon_r'][:3, 3]) @ b['weapon_r'][:3, 1] for b in data['Attack'][0]]; check(np.ptp(along) < .03, f'Attack: the right hand does not slide on the haft ({np.ptp(along) * 100:.1f} cm)')
 B, V, cuts = data['Attack']; hit = info['Attack']['events']['hit'] - 1; d = axis(V[hit]); tip_ = V[:, head].mean(1); check(-d[1] > .93, f'Attack: the hammer points ahead at the hit, frame {hit + 1} ({np.degrees(np.arccos(-d[1])):.0f} degrees off)')
 check(tip_[8:15, 1].min() > .3 and tip_[hit, 2] < .80, f'Attack: from behind him ({tip_[8:15, 1].max():.2f} m back) to {tip_[hit, 2]:.2f} m above the ground')
 speed = np.linalg.norm(np.diff(tip_, axis=0), axis=1); check(abs(speed.argmax() + 2 - (hit + 1)) <= 2, f'Attack: the hammer is fastest just before the hit (frame {speed.argmax() + 2}, {speed.max() * 24:.0f} m/s)')
