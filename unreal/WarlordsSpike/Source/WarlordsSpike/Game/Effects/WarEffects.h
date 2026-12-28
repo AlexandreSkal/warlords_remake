@@ -12,7 +12,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight };
@@ -26,6 +26,7 @@ enum class EWarBlood : uint8 { Red, Black, Green };
 /** One puff as it is born. A Jet is a whole breath, from its first flame to the last: Speed is its way in cm, Falls how
  * many seconds it pours and Strength its length in parts of the 8 m its film shows. A Billow is a ball of fire that boils and turns to smoke.
  * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed.
+ * A Beam is lightning that stands from At to At + Speed, straight as a rod, for as long as it lives.
  * A Bolt is one flash of lightning from At to At + Speed, on a card Size wide. An Orb is a ball of it, a Glow only its light; an Orb of Strength 2 bursts.
  * A Spark of Strength 2 is blue. The graphics card does the rest until it is gone. */
 struct FWarPuff
@@ -116,6 +117,10 @@ private:
 	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
 	/** The orb round a dying titan; false when it has burst. */
 	bool Grow(FOverload& Each, float DeltaTime);
+	/** The straight lightning of an attack, from the shooter to what it struck. */
+	void Beam(const FVector& From, const FVector& To);
+	/** Nobody there sees it. What began in sight of the player is shown to its end, for the fog falls as soon as his titan is dead. */
+	bool Hidden(const FVector& At) const;
 	/** The arcs and the tail of a ball of lightning in the air. */
 	void Crackle(const FWarShot& Shot, float DeltaTime);
 
@@ -152,6 +157,8 @@ private:
 	TArray<FCrumbling> Crumbles;
 	TArray<FOverload> Overloads;
 	TArray<FFlash> Flashes;
+	TSet<uint32> Witnessed;                          // the balls of a titan the player saw dying
+	bool bWitnessed = false;                         // what is made now belongs to such a death
 	TArray<double> RingEnds;                         // one for each instance of Shocks
 	TMap<uint32, TPair<int32, double>> Balls;        // the shots of lightning in the air: the orb of each, and when that was born
 	TArray<double> PuffBorn;

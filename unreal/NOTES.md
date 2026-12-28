@@ -1224,9 +1224,12 @@ timed by itself.
   A quicker Dragon breathes shorter, as its clip. `FX_LOOK="-650 -190" film_effects.sh <dir> dragon 70 1100` with `LOOK_RES=2560x1440` films the mouth; much nearer the camera stands inside it.
 - Lightning (T582), the Titan of the Dwarves: puffs Orb (a ball with a web of veins), Bolt (one flash on a card from end to end) and Glow, blue
   sparks (Strength 2), and `M_FxShock` (`fx_shock.ush`), which shines on the ground as a stain darkens it: kind Ring opens, kind Creep crawls.
-  Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). One Orb puff flies the whole arc on the
-  graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
+  Missile kinds `lightning` (his attack) and `lightning-ball` (what flies out of him as he dies). The attack is no ball: it flies so fast that it
+  strikes at once, and `Beam` draws one straight puff of kind Beam from the hammer to the target for half a second (a card as long as the way,
+  four strands that tremble). Of `lightning-ball` one Orb puff flies the whole arc on the graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes and
   start, `bursts` in `content/mechanics/death-explosion.json` the second it bursts, which must be the burst frame of the clip.
+- Fog: an effect in the fog is not drawn (`Hidden`), but what began in the player's sight is shown to its end (`Witnessed`). His own Titan's
+  sight ends as he dies, and that hid the whole burst from his player (T582).
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way. The CPU writes it at the start and at the end.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column

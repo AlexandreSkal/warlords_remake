@@ -4,6 +4,14 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 10.5)
+{
+	// Lightning that stands: a card from end to end, turned to the eye. Look.w: its length in metres.
+	float3 way = Speed.xyz, side = cross(normalize(way), View.ViewToTranslatedWorld[2].xyz);
+	side /= max(length(side), 0.05);
+	Look.w = length(way) / 100.0;
+	return Birth.xyz + way * UV.x + side * (UV.y - 0.5) * Shape.y - P;
+}
 if (Shape.w > 9.5)
 {
 	// A ball of fire that boils: its film was taken from this camera, so it always stands upright. It is braked by the air.
