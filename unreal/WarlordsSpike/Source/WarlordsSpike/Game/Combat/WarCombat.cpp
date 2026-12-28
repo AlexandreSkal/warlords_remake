@@ -464,6 +464,22 @@ bool UWarCombat::InReach(const UWarBody& Body, const UWarBody& Target) const
 	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine);
 }
 
+FVector2f UWarCombat::ShotReach(const UWarBody& Body) const
+{
+	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
+	if (!Body.Sheet() || !Body.IsAlive() || !Body.IsOnMap() || (Building && !Building->IsFinished()))
+	{
+		return FVector2f::ZeroVector;
+	}
+	const FWarFighter Mine = Fighter(Body);
+	if (Mine.Damage <= 0 || Mine.Range <= 0 || !Mine.Arms || !Mine.Missile)
+	{
+		return FVector2f::ZeroVector;
+	}
+	const float Edge = Mine.bBuilding ? 0.f : Body.Radius(), Least = WarRules::LeastReach(Mine);
+	return FVector2f(Least > 0.f ? Least + Edge : 0.f, WarRules::Reach(Mine, Mine) + Edge); // against itself: the same height
+}
+
 void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk)
 {
 	Mine.Victim = &Target;

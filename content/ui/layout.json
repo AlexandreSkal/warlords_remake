@@ -835,6 +835,11 @@
       "where": "Anywhere"
     },
     {
+      "key": "F8",
+      "action": "For development: show or hide how far units and towers shoot; also in the panel of F10",
+      "where": "Anywhere"
+    },
+    {
       "key": "Arrows",
       "action": "Move the camera (also the screen edge)",
       "where": "Anywhere"

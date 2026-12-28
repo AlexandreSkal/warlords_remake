@@ -1,6 +1,7 @@
 #include "Game/Hud/WarScreen.h"
 
 #include "Game/Effects/WarEffects.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/WarTiming.h"
@@ -14,6 +15,7 @@
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -288,6 +290,7 @@ void AWarScreen::Refresh()
 			}
 		}
 	}
+	LookForRings();
 	if (OwnHero.IsValid())
 	{
 		NowHero = WarHud::Hero(Now, *OwnHero);
@@ -513,6 +516,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		return Level != nullptr;
 	}
 	if (Key == EKeys::F10) { OpenTry(!bTry); return true; }
+	if (Key == EKeys::F8) { ShowRanges(!bRanges); return true; }
 	if (bTry)
 	{
 		if (Key == EKeys::F7) { NextCamera(); return true; }
@@ -589,7 +593,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
-			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
+			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F8, EKeys::F10, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
 		{
@@ -994,6 +998,77 @@ float AWarScreen::ShownRadius(const UWarBody& Body) const
 {
 	const UWarEconomy& Rules = *GetWorld()->GetSubsystem<UWarEconomy>();
 	return bRadius && Body.GetSide() == Side() && Body.IsOnMap() && Rules.CanConvert(Body) ? Rules.Reach(Body) : 0.f;
+}
+
+float AWarScreen::TakenPart(const UWarBody& Body) const
+{
+	float Part = -1.f;
+	if (const TArray<TWeakObjectPtr<UWarBody>>* Takers = Taken.Find(&Body))
+	{
+		for (const TWeakObjectPtr<UWarBody>& Each : *Takers)
+		{
+			Part = Each.IsValid() && Each->IsAlive() && Each->IsConverting() && Each->GetSide() != Body.GetSide() ? FMath::Max(Part, Each->Converting) : Part;
+		}
+	}
+	return Part;
+}
+
+void AWarScreen::ShowRanges(bool bShow)
+{
+	bRanges = bShow;
+	Refresh();
+}
+
+float AWarScreen::ShownRange(const UWarBody& Body) const
+{
+	const FVector2f* Shot = Shots.Find(&Body);
+	return Shot && Body.IsAlive() && Body.IsOnMap() ? Shot->Y : 0.f;
+}
+
+void AWarScreen::LookForRings()
+{
+	const UWarEconomy& Rules = *GetWorld()->GetSubsystem<UWarEconomy>();
+	const UWarCombat& Combat = *GetWorld()->GetSubsystem<UWarCombat>();
+	const UWarSight& Sight = *GetWorld()->GetSubsystem<UWarSight>();
+	Taken.Reset();
+	Shots.Reset();
+	for (UWarBody* Body : Match()->Bodies())
+	{
+		if (!IsValid(Body) || !Body->IsAlive())
+		{
+			continue;
+		}
+		if (Body->IsConverting())
+		{
+			const bool bOwn = Body->GetSide() == Side(), bSeen = bOwn || Sight.Sees(Side(), *Body);
+			for (UWarBody* Each : Rules.InReach(*Body))
+			{
+				// Who loses something of his knows it, even when he does not see the one who takes it.
+				if (Each->GetSide() == Side() || (bSeen && (bOwn ? Sight.Shows(Side(), *Each) : Sight.Sees(Side(), *Each))))
+				{
+					Taken.FindOrAdd(Each).Add(Body);
+				}
+			}
+		}
+		if (bRanges && Sight.Sees(Side(), *Body))
+		{
+			if (const FVector2f Shot = Combat.ShotReach(*Body); Shot.Y > 0.f)
+			{
+				Shots.Add(Body, Shot);
+			}
+		}
+	}
+	const TArray<UWarBody*> Chosen = Selection();
+	if (Chosen.ContainsByPredicate([this](const UWarBody* Each) { return Shots.Contains(Each); }))
+	{
+		for (auto Each = Shots.CreateIterator(); Each; ++Each)
+		{
+			if (!Chosen.Contains(Each.Key().Get()))
+			{
+				Each.RemoveCurrent();
+			}
+		}
+	}
 }
 
 void AWarScreen::RecallGroup(int32 Slot)
