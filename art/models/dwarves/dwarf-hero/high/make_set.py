@@ -1,9 +1,9 @@
-"""The high detail pieces of the Dwarf Hero together, in metres, front +X, soles at 0 (T575).
+"""The high detail or light pieces of the Dwarf Hero together, in metres, front +X, soles at 0 (T575).
 
-    blender -b --factory-startup -P make_set.py -- <folder of the *-high.glb> <out.glb> [head]
+    blender -b --factory-startup -P make_set.py -- <folder of the *-high.glb> <out.glb> [head] [light]
 
 The head band sits on his head; standard and hammer stand beside him, only to see their size;
-`head` leaves them out.
+`head` leaves them out. `light` takes the *-light.glb (T579).
 """
 import math
 import sys
@@ -18,7 +18,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
 def bring(piece, matrix=Matrix()):
-    bpy.ops.import_scene.gltf(filepath=f"{folder}/{piece}-high.glb")
+    bpy.ops.import_scene.gltf(filepath=f"{folder}/{piece}-{'light' if 'light' in only else 'high'}.glb")
     o = next(o for o in bpy.context.selected_objects if o.type == "MESH")
     world = o.matrix_world.copy()
     o.parent = None
@@ -36,7 +36,8 @@ span = [(min(p[i] for p in brow), max(p[i] for p in brow)) for i in (0, 1)]
 print("HEAD under the band: deep %.3f wide %.3f" % tuple(b - a for a, b in span))
 turn = Matrix.Rotation(math.pi / 2, 4, "Z")  # the solids look to -Y
 bring("headband", Matrix.Translation((sum(span[0]) / 2, sum(span[1]) / 2, BAND)) @ Matrix.Diagonal((*FIT, 1, 1)) @ turn)
-if not only:
+if "head" not in only:
     bring("standard", Matrix.Translation((0, 1.45, 0)) @ turn)
     bring("hammer", Matrix.Translation((0, -1.15, 0)) @ turn)
-bpy.ops.export_scene.gltf(filepath=out, export_format="GLB")
+bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_tangents="light" in only)
+print("SET triangles", sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons))
