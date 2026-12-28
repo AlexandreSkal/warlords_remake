@@ -31,7 +31,7 @@ namespace
 
 TSharedRef<SWidget> SWarScreen::SoundPanel()
 {
-	const auto Button = [this](FWords Text, TFunction<void()> Do, FShown Lit = nullptr) { return SNew(SBox).HeightOverride(40.f)[PlainButton(MoveTemp(Text), 18.f, MoveTemp(Do), MoveTemp(Lit))]; };
+	const auto Button = [this](FWords Text, TFunction<void()> Do, FShown Lit = nullptr) { return SNew(SBox).HeightOverride(36.f)[PlainButton(MoveTemp(Text), 18.f, MoveTemp(Do), MoveTemp(Lit))]; };
 	const TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
 	for (int32 Index = 0; Index < int32(EWarVolume::Count); ++Index)
 	{
@@ -48,7 +48,7 @@ TSharedRef<SWidget> SWarScreen::SoundPanel()
 			+ SHorizontalBox::Slot()[Words([this, Kind] { return FString(Screen->SoundRow() == Kind ? TEXT("> ") : TEXT("")) + War::Name(Kind); }, 18.f, Colour)]
 			+ SHorizontalBox::Slot().AutoWidth()[Words([Kind] { return War::Volume(Kind) ? FString::FromInt(War::Volume(Kind)) : FString(TEXT("off")); }, 18.f, Colour)]
 		];
-		Rows->AddSlot().AutoHeight().Padding(0.f, 2.f, 0.f, 12.f)
+		Rows->AddSlot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)
 		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(44.f)[Button([] { return FString(TEXT("-")); }, [Change] { Change(-Step); })]]

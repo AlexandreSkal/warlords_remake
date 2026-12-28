@@ -37,6 +37,9 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FWarOnShotStart, const FWarShot&);
 /** A missile is over, struck or not; where it was then. */
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnShotEnd, const FWarShot&, const FVector& /*At*/);
 
+/** A missile struck this body, hurt or not. */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnShotStruck, const FWarShot&, const UWarBody&);
+
 /** The missiles in the air: where they fly, whom they meet, how they look. */
 UCLASS()
 class WARLORDSSPIKE_API UWarMissiles : public UTickableWorldSubsystem
@@ -50,6 +53,7 @@ public:
 	FWarOnShotStart OnStart;
 	const TArray<FWarShot>& InTheAir() const { return Shots; }
 	FWarOnShotEnd OnEnd;
+	FWarOnShotStruck OnStruck;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;

@@ -17,6 +17,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Sound/WarClash.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/Voice/WarVoices.h"
@@ -151,6 +152,7 @@ void AWarScreen::BeginPlay()
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
 	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
 	GetWorld()->GetSubsystem<UWarMusic>()->Listen(*Mine);
+	GetWorld()->GetSubsystem<UWarClash>()->Listen(*Mine);
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
 	{
 		Drawings = FWarScreenArt::Load(Pictures);
@@ -1476,6 +1478,7 @@ void AWarScreen::SetVolume(EWarVolume Kind, int32 Percent)
 
 void AWarScreen::HearVolume(EWarVolume Kind)
 {
+	if (Kind == EWarVolume::Attacks) { GetWorld()->GetSubsystem<UWarClash>()->Try(); }
 	if (Kind == EWarVolume::Rain) { Weather().TryRain(); }
 	if (Kind == EWarVolume::Thunder) { Weather().TryThunder(); }
 	if (Kind == EWarVolume::Voices)

@@ -1270,6 +1270,11 @@ timed by itself.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.
+- Sounds of attacks (T589: those of WBC2), once in each checkout: `python3 scripts/make_attack_sounds.py`, then
+  `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_attack_sounds.py`. Without them a fight is silent. Which sound
+  whom, how loud and how many at once: `content/effects/attack-sounds.json`, without a build.
+  `scripts/check_voices.sh --attack <out-dir>` records a battle and measures it (`ARMY=500`; `ATTACK_ONLY=1` without
+  music and voices): 500 against 500 near -26 dB, music near -31, no sample cut.
 - Music (T557: the recordings of WBC2, from `game-files/wbc2/Music/`), once in each checkout: `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_music.py`.
   Without it the game has no music. F2 and F3 no longer change the
   view mode of the engine: in the panel of F9 (T584, volumes) they are the next piece, and music on or off.

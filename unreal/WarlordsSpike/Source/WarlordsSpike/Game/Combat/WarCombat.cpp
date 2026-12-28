@@ -671,6 +671,7 @@ void UWarCombat::Land(UWarBody& Body, FState& Mine)
 	{
 		return;
 	}
+	OnBlow.Broadcast(Body, *Target);
 	TArray<UWarBody*> Struck = {Target};
 	if (By.Arms->bSplashes)
 	{

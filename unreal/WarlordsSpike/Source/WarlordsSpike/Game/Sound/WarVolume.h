@@ -7,7 +7,7 @@
  * line here and one in the table of WarVolume.cpp: the panel and what is kept
  * follow. Who plays it multiplies its own loudness by War::Loudness.
  */
-enum class EWarVolume : uint8 { All, Music, Voices, Rain, Thunder, Count };
+enum class EWarVolume : uint8 { All, Music, Voices, Attacks, Rain, Thunder, Count };
 
 namespace War
 {
