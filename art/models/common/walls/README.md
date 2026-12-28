@@ -34,5 +34,5 @@ There is no crane as on the other sites: a piece is 2 m long and a line has many
    `make_rubble.py -- <folder>`; copy `SM_<name>Rubble.fbx` to `SourceArt/Walls`.
 4. `unreal/scripts/headless.sh "scripts/ue/import_walls.py"`. `Buildings/WarWallLook.cpp` puts the pieces together.
 
-Triangles: a stone block 234, section 158, gate 272; a wooden block 1,679, section 606, gate 148; at most 1,774 on a site.
+Triangles: a stone block 234, section 158, gate 280; a wooden block 1,679, section 606, gate 148; at most 1,774 on a site.
 The pictures on the cards are `look_light.py ... card,card-gate 512`, made smaller to 256.
