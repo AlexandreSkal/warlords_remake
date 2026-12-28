@@ -1,0 +1,6 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Do nothing else.
+
+It is another portrait for the same body of a hero in a dark, grown-up fantasy strategy game: the player chooses which face his hero has.
+portrait.png is the finished first portrait of this body. KEEP exactly: clothes, armour, headgear, the kind of hair and beard and their length, framing, size of the head, carved stone wall, warm light from one side and cold from the other, rich oil painting technique. CHANGE the person: clearly another dwarf, not the same face older or younger.
+WHO: @WHO@
+Turn the head a little differently from portrait.png. Eyes on the viewer. A real grown-up dwarf: broad face, heavy bones, weathered skin; not cartoon, not a pretty model. No beard on a woman. No weapon, no hand, no knotwork, no frame, letters, text, number or signature.
