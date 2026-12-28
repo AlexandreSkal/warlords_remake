@@ -38,7 +38,7 @@ namespace
 			for (int32 X = 0; X < Count; ++X) { Made.Add(Piece(X, Y, Type, Side)); }
 			return Made;
 		}
-		FString Draw(const TArray<UWarUnit*>& Units, const FVector& From, const FVector& To, FName Type = Stone, bool bOther = false)
+		FString Draw(const TArray<UWarUnit*>& Units, const FVector& From, const FVector& To, FName Type = Stone, int32 Bend = 0)
 		{
 			FWarCommand Command;
 			Command.Verb = TEXT("wall");
@@ -46,7 +46,7 @@ namespace
 			Command.Units = TArray<TObjectPtr<UWarBody>>(Units);
 			Command.Place = From;
 			Command.To = To;
-			Command.Number = bOther;
+			Command.Number = Bend;
 			return Match->Command(1, Command);
 		}
 		/** Finished pieces and sites of a side. */
@@ -60,14 +60,14 @@ namespace
 			}
 			return Found;
 		}
-		/** P for a block, X and Y for a section along that axis. */
+		/** P for a block, X and Y for a section along that axis, U and D for one aslant: up and down along Y as X grows. */
 		FString Shapes(const TArray<UWarBuilding*>& Of) const
 		{
 			FString Made;
 			for (const UWarBuilding* Each : Of)
 			{
 				const EWarWallShape Shape = Walls->ShapeOf(*Each);
-				Made += Shape == EWarWallShape::Post ? TEXT("P") : Shape == EWarWallShape::AlongX ? TEXT("X") : TEXT("Y");
+				Made += Shape == EWarWallShape::Post ? TEXT("P") : Shape == EWarWallShape::AlongX ? TEXT("X") : Shape == EWarWallShape::AlongY ? TEXT("Y") : Shape == EWarWallShape::Up ? TEXT("U") : TEXT("D");
 			}
 			return Made;
 		}
@@ -124,17 +124,48 @@ bool FWarWallShapeTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarWallAslantTest, "Buildings.Walls.Aslant")
+bool FWarWallAslantTest::RunTest(const FString&)
+{
+	FWalled Test;
+	const TArray<UWarBuilding*> Up = {Test.Piece(0, 0), Test.Piece(1, 1), Test.Piece(2, 2), Test.Piece(3, 3)};
+	TestEqual(TEXT("pieces that meet at a corner are one wall"), Test.Shapes(Up), FString(TEXT("PUUP")));
+	TestEqual(TEXT("the other way too"), Test.Shapes({Test.Piece(10, 5), Test.Piece(11, 4), Test.Piece(12, 3)}), FString(TEXT("PDP")));
+	TestEqual(TEXT("it hangs together"), Test.Walls->Joined(*Up[0]).Num(), 4);
+	const TArray<TArray<UWarBuilding*>> Runs = Test.Walls->Runs(Up);
+	TestTrue(TEXT("its sections are one run"), Runs.Num() == 1 && Runs[0].Num() == 2 && Runs[0][0] == Up[1]);
+	FBox Box(ForceInit);
+	Up[1]->GetOwner()->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Each) { Box += Each->Bounds.GetBox(); });
+	TestTrue(TEXT("a section reaches both its neighbours"), Box.GetSize().X >= UWarWalls::Step() * 1.3 && Box.GetSize().Y >= UWarWalls::Step() * 1.3);
+
+	UWarBuilding* Side = Test.Piece(2, 1);
+	TestEqual(TEXT("round a corner nothing goes aslant"), Test.Shapes({Up[0], Up[1], Side, Up[2], Up[3]}), FString(TEXT("PPPPP")));
+	Side->Hurt(Side->Hits, nullptr);
+	TestEqual(TEXT("until that corner falls"), Test.Shapes(Up), FString(TEXT("PUUP")));
+	const TArray<UWarBuilding*> Bent = {Up[2], Up[3], Test.Piece(4, 3), Test.Piece(5, 3)};
+	TestEqual(TEXT("a bend is a block"), Test.Shapes(Bent), FString(TEXT("UPXP")));
+	TestEqual(TEXT("a gate over it takes no aslant section away"), Test.Walls->Replaced(1, Gate, FWalled::At(1, 1.5), 0).Num(), 0);
+
+	UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, -600.f, 3000.f);
+	TestEqual(TEXT("a line aslant is built"), Test.Draw({Smith}, FWalled::At(0, 20), FWalled::At(3, 17), Wood, 2), FString());
+	TestTrue(TEXT("of four pieces"), Test.Until([&] { return Test.Standing(true).Num() == 6 + 3 + 4 && !Smith->Now(); }, 120.f) > 0.f);
+	return true;
+}
+
 WAR_TEST(FWarWallLineTest, "Buildings.Walls.Line")
 bool FWarWallLineTest::RunTest(const FString&)
 {
-	const auto Line = [](const FVector& To, bool bOther = false)
+	const auto Line = [](const FVector& To, int32 Bend = 0)
 	{
-		return FString::JoinBy(UWarWalls::Line(FWalled::At(1, 1), To, bOther), TEXT(" "), [](const FVector& Each) { return FString::Printf(TEXT("%d,%d"), FMath::RoundToInt32(Each.X / UWarWalls::Step()), FMath::RoundToInt32(Each.Y / UWarWalls::Step())); });
+		return FString::JoinBy(UWarWalls::Line(FWalled::At(1, 1), To, Bend), TEXT(" "), [](const FVector& Each) { return FString::Printf(TEXT("%d,%d"), FMath::RoundToInt32(Each.X / UWarWalls::Step()), FMath::RoundToInt32(Each.Y / UWarWalls::Step())); });
 	};
 	TestEqual(TEXT("one"), Line(FWalled::At(1.2, 0.9)), FString(TEXT("1,1")));
 	TestEqual(TEXT("straight"), Line(FWalled::At(-1, 1)), FString(TEXT("1,1 0,1 -1,1")));
 	TestEqual(TEXT("the longer way first"), Line(FWalled::At(4, 2)), FString(TEXT("1,1 2,1 3,1 4,1 4,2")));
-	TestEqual(TEXT("or the other"), Line(FWalled::At(4, 2), true), FString(TEXT("1,1 1,2 2,2 3,2 4,2")));
+	TestEqual(TEXT("or the other"), Line(FWalled::At(4, 2), 1), FString(TEXT("1,1 1,2 2,2 3,2 4,2")));
+	TestEqual(TEXT("aslant and then straight"), Line(FWalled::At(5, 3), 2), FString(TEXT("1,1 2,2 3,3 4,3 5,3")));
+	TestEqual(TEXT("straight and then aslant"), Line(FWalled::At(5, -1), 3), FString(TEXT("1,1 2,1 3,1 4,0 5,-1")));
+	TestEqual(TEXT("aslant only"), Line(FWalled::At(-1, 3), 2), FString(TEXT("1,1 0,2 -1,3")));
 
 	FWalled Test;
 	Test.Match->Side(1)->Stock = {60, 0, 0, 120};
@@ -263,28 +294,29 @@ bool FWarGatePassTest::RunTest(const FString&)
 WAR_TEST(FWarBreachTest, "Buildings.Walls.Breach")
 bool FWarBreachTest::RunTest(const FString&)
 {
-	for (const bool bVictim : {false, true})
+	for (const int32 Round : {0, 1, 2})
 	{
+		const bool bVictim = Round > 0, bAslant = Round == 2;
 		FWalled Test;
 		UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
 		Nav->OnNavigationBoundsUpdated(Test.World->SpawnActor<AWarTestNavBounds>());
 		TArray<UWarBuilding*> Wall;
-		for (int32 X = -16; X <= 16; ++X) { Wall.Add(Test.Piece(X, 0, Stone, 2)); Wall.Last()->Hits = 60.f; }
+		for (int32 X = -16; X <= 16; ++X) { Wall.Add(Test.Piece(X, bAslant ? X : 0, Stone, 2)); Wall.Last()->Hits = 60.f; }
 		UWarUnit* Farmer = Test.Unit(TEXT("dwarven-smith"), 2, 0.f, 900.f);
 		Farmer->Stance = EWarStance::StandGround;
 		Test.Run(1.f);
 		Test.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
 		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, -900.f);
-		UWarUnit* Idle = Test.Unit(TEXT("dwarf-infantry"), 1, -700.f, -200.f);
+		UWarUnit* Idle = Test.Unit(TEXT("dwarf-infantry"), 1, -700.f, bAslant ? -950.f : -200.f); // on the side of the attacker
 		FWarOrder Go;
 		Go.Kind = bVictim ? EWarOrder::Attack : EWarOrder::AttackMove;
 		Go.Target = bVictim ? Farmer : nullptr;
 		Go.Place = FVector(300.f, 900.f, 0.f);
 		Test.Match->Order(1, {Axe}, Go, false);
-		const float Took = Test.Until([&] { return Axe->Place().Y > 300.0; }, 90.f);
+		const float Took = Test.Until([&] { return Axe->Place().Y > (bAslant ? Axe->Place().X + 300.0 : 300.0); }, 90.f);
 		const int32 Fallen = 33 - Test.Standing(true, 2).Num();
-		TestTrue(FString::Printf(TEXT("%s: through the wall in %.0f s, %d pieces fell, at %s"), bVictim ? TEXT("attack") : TEXT("advance"), Took, Fallen, *Axe->Place().ToCompactString()), Took > 0.f && Fallen >= 1 && Fallen <= 3);
-		TestTrue(TEXT("one without an order leaves the wall beside it alone"), Idle->IsAlive() && Wall[12]->Hits >= 60.f && Wall[13]->Hits >= 60.f);
+		TestTrue(FString::Printf(TEXT("%s: through the wall in %.0f s, %d pieces fell, at %s"), bAslant ? TEXT("aslant") : bVictim ? TEXT("attack") : TEXT("advance"), Took, Fallen, *Axe->Place().ToCompactString()), Took > 0.f && Fallen >= 1 && Fallen <= 3);
+		TestTrue(TEXT("one without an order leaves the wall beside it alone"), Idle->IsAlive() && Wall[12]->Hits >= 60.f && Wall[bAslant ? 11 : 13]->Hits >= 60.f);
 	}
 	return true;
 }

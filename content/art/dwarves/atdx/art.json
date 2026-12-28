@@ -2191,6 +2191,53 @@
             "rig/body@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-28T02:07:01.862Z",
+          "author": "claude",
+          "note": "The Titan in Unreal with the straight beam of lightning and the death of balls and rings (T582, second round).",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3155965,
+              "sha256": "c2a97afcafb62f51e70d4b9870db3abc19ac3d5d2789f12e6d5507f6a09e5a94"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1576959,
+              "sha256": "dbe4318baeed9ba21c9a869f5ecb7174addb20194ce2772f1474a2116f5ca319"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1793617,
+              "sha256": "dc56ea197aa6c759dbec238b336fafa2213db8e2ef279ea9c19530c52bab4ff8"
+            },
+            {
+              "name": "in-game-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1513310,
+              "sha256": "97d6de9d15f4821e79b1477b07b216899a11149d36e5d44ab6a9b698d2e1ba5f"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "L_Match with fog of war, and the effects scenes titan and titan-death; game camera"
+          },
+          "verdict": null,
+          "sources": [
+            "vfx/attack@v002",
+            "rig/body@v002"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Assembled"
@@ -2746,6 +2793,67 @@
             "animation/death@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-28T02:07:01.218Z",
+          "author": "claude",
+          "note": "Attack: one straight beam of lightning from the hammer to the target, as WBC2 draws it, with only faint stray bolts (attack.mp4 in a match, attack-close.mp4 near). Death (death.mp4, match-death.mp4): the orb bursts, ten balls of lightning fly out, burst on the ground and open rings; each does 150 damage less armor within 4 cells.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1547133,
+              "sha256": "517db48173a5177ab20d63c1aaed6dc0aa1a647f404b5caf0a82ad36f76898a7"
+            },
+            {
+              "name": "death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3155965,
+              "sha256": "c2a97afcafb62f51e70d4b9870db3abc19ac3d5d2789f12e6d5507f6a09e5a94"
+            },
+            {
+              "name": "attack-close.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1109262,
+              "sha256": "57a2725e431c0f82f9ac3866ef5a32a5c24421b0d1ea196714105dee35466d5e"
+            },
+            {
+              "name": "match-death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2158680,
+              "sha256": "116270cd6c8b04271561f5413b9cdbc4724bb9d5a2830e00aba8736b4e1fcb1f"
+            },
+            {
+              "name": "attack-close.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1576959,
+              "sha256": "dbe4318baeed9ba21c9a869f5ecb7174addb20194ce2772f1474a2116f5ca319"
+            },
+            {
+              "name": "death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1513310,
+              "sha256": "97d6de9d15f4821e79b1477b07b216899a11149d36e5d44ab6a9b698d2e1ba5f"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "L_Match with fog of war, and the effects scenes titan and titan-death; game camera"
+          },
+          "verdict": null,
+          "sources": [
+            "animation/attack@v001",
+            "animation/death@v003"
+          ],
+          "code": "VA02"
         }
       ]
     },
