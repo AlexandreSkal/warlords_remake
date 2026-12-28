@@ -27,7 +27,7 @@ function icon(record) {
 export function destinations(race) {
   const url = '/races/' + race.id;
   return el('div', { class: 'catalog-links' }, link('Buildings', url + '/buildings'),
-    link('Units', url + '/units'), link('Tech tree', url + '/tech-tree'));
+    link('Units', url + '/units'), link('Tech tree', url + '/tech-tree'), link('Reference', url + '/reference'));
 }
 
 export async function getRace(id) {

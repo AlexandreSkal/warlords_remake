@@ -14,6 +14,7 @@
 //   node hub/server/art-cli.js step <race> <unit> [<step> [done|undo]] [--author a]   (no step lists the ten art steps)
 //   node hub/server/art-cli.js step <race> <building> --level N   (what a level above the first still needs; nothing to mark)
 //   node hub/server/art-cli.js style <race>   (how the race looks and the approved pictures to attach)
+//   node hub/server/art-cli.js prompt <race> [--draft]   (the base prompt of the race, only when the owner approved it; --draft gives it anyway)
 //   node hub/server/art-cli.js codes <race> <unit>   (the VA01 ids people use, with their slot@vNNN; fills the missing ones)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
@@ -23,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { addFile, approveVersion, codeVersions, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep, titleSlot, updateArt } from './art.js';
 import { artSteps } from './art-steps.js';
 import { loadRaceStyle } from './race-style.js';
+import { loadReferenceBoard } from './race-reference.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
 const content = resolve(process.env.HUB_CONTENT_DIR || join(hub, '../content'));
@@ -113,6 +115,12 @@ try {
       ...(style.buildingStyles ? ['', 'Building styles, attach only buildings of the one you work in', ...style.buildingStyles.map(entry => '- ' + entry.id + ', ' + entry.name + ': ' + entry.summary)] : []),
       '', 'Approved units, attach as style references',
       ...references.flatMap(unit => unit.images.map(image => '- ' + unit.name + (unit.style ? ', ' + unit.style : '') + ' ' + unit.version + ': ' + join(content, image.path)))].join('\n'));
+  } else if (command === 'prompt') {
+    const [race] = args;
+    const { approved, board } = await loadReferenceBoard({ content }, race);
+    if (!board.prompt) throw new Error('No base prompt for ' + race + ': write it on /races/' + race + '/reference first.');
+    if (!approved && !Object.hasOwn(options, 'draft')) throw new Error('The base prompt of ' + race + ' is not approved by the owner: /races/' + race + '/reference. Use --draft only for proofs.');
+    console.log(board.prompt);
   } else if (command === 'codes') {
     const [race, unit] = args;
     const { art, given } = await codeVersions(content, { race, unit });
@@ -129,7 +137,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, codes, validate.');
+    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, prompt, codes, validate.');
   }
 } catch (error) {
   console.error(error.message);

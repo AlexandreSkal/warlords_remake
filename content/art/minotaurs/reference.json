@@ -1,0 +1,46 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "minotaurs",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-minotaur",
+      "group": "WBC2, portraits",
+      "name": "Minotau picture",
+      "file": "extracted/xcr/HeroFaces/Minotaur.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic10",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 10",
+      "file": "extracted/xcr/HeroFaces/HeroPic10.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic41",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 41",
+      "file": "extracted/xcr/HeroFaces/HeroPic41.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-minotaur-king",
+      "group": "WBC2, units",
+      "name": "Minotaur king",
+      "file": "extracted/reference-sheets/minotaurs/minotaur-king-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-minotaur",
+      "group": "WBC2, units",
+      "name": "Titan minotaur",
+      "file": "extracted/reference-sheets/minotaurs/titan-minotaur-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

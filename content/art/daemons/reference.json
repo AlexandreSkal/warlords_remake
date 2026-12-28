@@ -1,0 +1,74 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "daemons",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-daemon",
+      "group": "WBC2, portraits",
+      "name": "Daemon picture",
+      "file": "extracted/xcr/HeroFaces/Daemon.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic28",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 28",
+      "file": "extracted/xcr/HeroFaces/HeroPic28.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic34",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 34",
+      "file": "extracted/xcr/HeroFaces/HeroPic34.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic35",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 35",
+      "file": "extracted/xcr/HeroFaces/HeroPic35.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-daemon-queen",
+      "group": "WBC2, units",
+      "name": "Daemon queen",
+      "file": "extracted/reference-sheets/daemons/daemon-queen-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-quasit",
+      "group": "WBC2, units",
+      "name": "Quasit",
+      "file": "extracted/reference-sheets/daemons/quasit-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-summoner",
+      "group": "WBC2, units",
+      "name": "Summoner",
+      "file": "extracted/reference-sheets/daemons/summoner-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-nightmare",
+      "group": "WBC2, units",
+      "name": "Nightmare",
+      "file": "extracted/reference-sheets/daemons/nightmare-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-daemon",
+      "group": "WBC2, units",
+      "name": "Titan daemon",
+      "file": "extracted/reference-sheets/daemons/titan-daemon-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

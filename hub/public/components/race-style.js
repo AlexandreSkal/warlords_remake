@@ -15,6 +15,7 @@ export async function raceStylePanel(race) {
   const { style, references } = data;
   const facts = (entries, field) => el('dl', {}, entries.map(entry => el('div', {}, el('dt', {}, entry.name), el('dd', {}, entry[field]))));
   return block(
+    el('p', {}, link('Reference and base prompt', '/races/' + race + '/reference')),
     el('p', {}, style.summary), el('p', { class: 'muted' }, style.basis),
     el('h3', {}, 'Approved units to follow'),
     references.length ? el('div', { class: 'race-style-references' }, references.map(unit => el('div', {},

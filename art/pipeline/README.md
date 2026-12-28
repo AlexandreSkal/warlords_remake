@@ -232,6 +232,18 @@ Folder `art/concepts/<race>/<unit-id>/vNNN/`.
 
 ### From a WBC2 unit to our concept (T135)
 
+**Reference first** (owner, 2026-12-28, T602). The page `/races/<race>/reference` of the Hub (`content/art/<race>/reference.json`) has the pictures
+of WBC2, AoE2 and other games, who the people are, and the **base prompt**. Nothing is drawn for a race before the owner approves that prompt:
+
+1. `art/pipeline/tools/seed_race_references.py <race>` adds what WBC2 and AoE2 have. Add history and other games (free pictures into
+   `~/Projects/warlords-media/references/<race>/`, else a page in `links`); say in `take` what to use, and what not.
+2. Write `background` and `prompt`: body, face, hair, clothes, the place of the team colour, feeling, and what it must not look like.
+3. Proofs: `art/concepts/common/race-proofs/draw.sh <race> <man|woman|elder|body> <sheet.png> <folder>`, then `add.py <race> <folder>`.
+   Four people from the text alone. If they are not one people, or could be another race, change the text and draw again.
+4. The owner approves or edits it on the page. A change of the prompt takes the approval away.
+5. Every prompt of a concept, body or portrait starts with the output of `node hub/server/art-cli.js prompt <race>`, whole and unchanged; it stops when
+   the prompt is not approved. After it come the unit, the pose and the picture. What a unit must break is said there, with the reason.
+
 **Faces: every race looks like its own people** (owner, 2026-12-28, T601). The Dwarf heroes came out as short humans because the
 style of the race said nothing about the build of a face. Before the first concept or portrait of a race, `content/art/<race>/style.json` needs:
 
@@ -245,25 +257,9 @@ every prompt with a face; count the heads (height divided by the head) in the T-
 beside a human one. A body picture gives clothes and pose, but an image model pulls every face back to a human: say it in the prompt again.
 Example: `art/concepts/dwarves/hero-looks/dwarf-faces/`.
 
-The WBC2 portraits, `reverse-engineering/extracted/xcr/HeroFaces/`, sorted by eye (the game does not tie them to a race); there are more by race
-name (`Orc.bmp`) and by class:
+The WBC2 portraits of each race, sorted by eye, are on its reference page.
 
-| Race | `HeroPic<n>.bmp` |
-|---|---|
-| Dwarves | 0, 14, 27, 30, 31, 32, 33 |
-| Dark Dwarves | `DarkDwarf.bmp`, 31 |
-| Humans | 8, 15, 21, 22, 24 |
-| Barbarians | 2, 3, 25, 29 |
-| High Elves | 5, 12, 20 |
-| Wood Elves | 9, 13, 38 |
-| Dark Elves | 6, 11, 16, 19 |
-| Fey | 26, 36 |
-| Orcs | 7, 17, 42 |
-| Minotaurs | 10, 41 |
-| Undead | 4, 18, 37, 39, 40 |
-| Daemons | 28, 34, 35 |
-
-Order: race style guide → `character` → owner approval → body, gear, views.
+Order: reference and base prompt → race style guide → `character` → owner approval → body, gear, views.
 Generate nothing below `character` before the owner approves it.
 
 The owner reviews everything in the Hub on port 5173 (owner, 2026-12-22).

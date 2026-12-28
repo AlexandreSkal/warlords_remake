@@ -1,0 +1,81 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "wood-elves",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-woodelf",
+      "group": "WBC2, portraits",
+      "name": "WoodElf picture",
+      "file": "extracted/xcr/HeroFaces/WoodElf.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic9",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 9",
+      "file": "extracted/xcr/HeroFaces/HeroPic9.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic13",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 13",
+      "file": "extracted/xcr/HeroFaces/HeroPic13.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic38",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 38",
+      "file": "extracted/xcr/HeroFaces/HeroPic38.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-forestguard",
+      "group": "WBC2, units",
+      "name": "Forestguard",
+      "file": "extracted/reference-sheets/wood-elves/forestguard-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-gladewarden",
+      "group": "WBC2, units",
+      "name": "Gladewarden",
+      "file": "extracted/reference-sheets/wood-elves/gladewarden-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-woodrider",
+      "group": "WBC2, units",
+      "name": "Woodrider",
+      "file": "extracted/reference-sheets/wood-elves/woodrider-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-druid",
+      "group": "WBC2, units",
+      "name": "Druid",
+      "file": "extracted/reference-sheets/wood-elves/druid-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dryad",
+      "group": "WBC2, units",
+      "name": "Dryad",
+      "file": "extracted/reference-sheets/wood-elves/dryad-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-wood-elf",
+      "group": "WBC2, units",
+      "name": "Titan wood elf",
+      "file": "extracted/reference-sheets/wood-elves/titan-wood-elf-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}

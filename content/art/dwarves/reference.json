@@ -1,0 +1,164 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "dwarves",
+  "background": "Masons and smiths under the mountain, poor and hardened by war. Whatever they wear was quarried, forged or riveted at home and has been used for years. They are slow to trust, slow to forget, and proud of work well done.\n\nA dwarf is a people of its own and not a short human: heavier bones, a broader face, a beard that is a history of its owner, with braids and iron rings for rank. The women have the same bones and the same pride.\n\nWBC2 gives the build of the head and the mass of the beard; The Hobbit films the proportions, five heads tall.",
+  "prompt": "PEOPLE: a Dwarf, mountain mason, smith and soldier in a dark, grown-up fantasy war game. A people of its own, clearly not a short human.\nBODY: 1.40 m, five heads tall and never more; barrel body, wide shoulders about half of the height, belt low, short thick arms and legs, broad strong hands, big boots; heavy and strong, not a bodybuilder.\nHEAD: Broad and heavy, set low between the shoulders with hardly any neck. The skull keeps its natural height and forehead: a pressed, flat head is an ogre, not a dwarf.\nFACE: Strong brow ridge, thick eyebrows; deep-set, clever, living eyes that can be seen well. Nose: broad, fleshy, with a wide bridge, often broken; big, but a real nose and never a clown's. Very broad cheekbones, full ruddy cheeks, massive square jaw. Ears: a little large and thick, longer with age; close to the head, round, never pointed. Skin: weathered and worn: soot, burst veins, scars, small burns. Every skin colour.\nBEARD of a man: a dense mass, wider than the face, with a heavy moustache; it hides the neck. Never trimmed. Braids and iron rings show rank.\nWOMEN: the same heavy bones, brow, nose and jaw, but still a woman; short fine hair in front of the ears, no full beard; ears half under the hair.\nCLOTHES: cracked leather, rough matted wool, dark worn iron with large rivets; heavy, hanging, frayed. One large worn cloth in blue (#2F5FA8), the colour of the team: nothing else is blue. No knotwork, no filigree, no shiny metal, no skulls.\nFEELING: hard, tired, dignified, with wit.\nIMAGE: realistic, painted or photographed from life; not cartoon, not an ogre, an ape or a gnome, no clown nose, no text.",
+  "images": [
+    {
+      "id": "wbc2-face-dwarf",
+      "group": "WBC2, portraits",
+      "name": "Dwarf picture",
+      "file": "extracted/xcr/HeroFaces/Dwarf.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic0",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 0",
+      "file": "extracted/xcr/HeroFaces/HeroPic0.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic14",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 14",
+      "file": "extracted/xcr/HeroFaces/HeroPic14.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic27",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 27",
+      "file": "extracted/xcr/HeroFaces/HeroPic27.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic30",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 30",
+      "file": "extracted/xcr/HeroFaces/HeroPic30.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic31",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 31",
+      "file": "extracted/xcr/HeroFaces/HeroPic31.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic32",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 32",
+      "file": "extracted/xcr/HeroFaces/HeroPic32.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-face-heropic33",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 33",
+      "file": "extracted/xcr/HeroFaces/HeroPic33.bmp",
+      "take": "Broad skull, strong brow, mass of beard"
+    },
+    {
+      "id": "wbc2-dwarf-infantry",
+      "group": "WBC2, units",
+      "name": "Dwarf infantry",
+      "file": "extracted/reference-sheets/dwarves/dwarf-infantry-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dwarf-berserker",
+      "group": "WBC2, units",
+      "name": "Dwarf berserker",
+      "file": "extracted/reference-sheets/dwarves/dwarf-berserker-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dwarf-crossbow",
+      "group": "WBC2, units",
+      "name": "Dwarf crossbow",
+      "file": "extracted/reference-sheets/dwarves/dwarf-crossbow-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dwarf-lord",
+      "group": "WBC2, units",
+      "name": "Dwarf lord",
+      "file": "extracted/reference-sheets/dwarves/dwarf-lord-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dwarf-runner",
+      "group": "WBC2, units",
+      "name": "Dwarf runner",
+      "file": "extracted/reference-sheets/dwarves/dwarf-runner-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dwarven-smith",
+      "group": "WBC2, units",
+      "name": "Dwarven smith",
+      "file": "extracted/reference-sheets/dwarves/dwarven-smith-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-runelord",
+      "group": "WBC2, units",
+      "name": "Runelord",
+      "file": "extracted/reference-sheets/dwarves/runelord-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-dwarf",
+      "group": "WBC2, units",
+      "name": "Titan dwarf",
+      "file": "extracted/reference-sheets/dwarves/titan-dwarf-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [
+    {
+      "name": "The Hobbit films (Weta)",
+      "url": "https://collider.com/richard-taylor-the-hobbit-interview",
+      "take": "Five heads tall instead of eight, wide head with ears that stand out, low belt, larger hands and feet; a silhouette of his own for each dwarf"
+    },
+    {
+      "name": "The Rings of Power",
+      "url": "https://www.syfy.com/syfy-wire/lotr-rings-of-power-prosthetics-orcs-adar-dwarf-women-beards",
+      "take": "A sizeable nose that stays a real one, long ears for the old, women with a little fine facial hair"
+    },
+    {
+      "name": "Trudvang miniature",
+      "url": "https://80.lv/articles/sculpting-trudvang-dwarf-miniature-in-zbrush",
+      "take": "Large round nose and small eyes; legs set apart at the hips so that a short body can move"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "proof-man",
+      "name": "Man in his prime",
+      "file": "media/references/dwarves/proof-man-1541ce0e.webp",
+      "prompt": "1541ce0ec4686548a220bfec7576b6801c4049c8e667e9a8715be3470f5a63fd"
+    },
+    {
+      "id": "proof-woman",
+      "name": "Woman in her prime",
+      "file": "media/references/dwarves/proof-woman-1541ce0e.webp",
+      "prompt": "1541ce0ec4686548a220bfec7576b6801c4049c8e667e9a8715be3470f5a63fd"
+    },
+    {
+      "id": "proof-elder",
+      "name": "Elder",
+      "file": "media/references/dwarves/proof-elder-1541ce0e.webp",
+      "prompt": "1541ce0ec4686548a220bfec7576b6801c4049c8e667e9a8715be3470f5a63fd"
+    },
+    {
+      "id": "proof-body",
+      "name": "Whole body",
+      "file": "media/references/dwarves/proof-body-1541ce0e.webp",
+      "prompt": "1541ce0ec4686548a220bfec7576b6801c4049c8e667e9a8715be3470f5a63fd"
+    }
+  ]
+}

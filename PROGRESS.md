@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T602 in review (2026-12-28), waits for the owner: each race has a reference page, `/races/<race>/reference`: WBC2, AoE2 and other pictures, who the people are and the base prompt that every picture of the race starts with, once the owner approves it. Written with proofs for the Barbarians and the Dwarves; the other ten have only the pictures.
 - T601 in review (2026-12-28), waits for the owner: the style of a race now has a face guide and its sources (`face`, `sources`; "Faces" in `art/pipeline/README.md`), filled for the Dwarves; eleven hero portraits drawn again with it (v002). Humans, Daemons and Minotaurs still need theirs: write it before their next concept.
 - T600 in review (2026-12-28), waits for the owner: the Axe Woman and the Rune Elder with dwarf proportions and faces; views accepted, 3D models v002, high and light, 5,981 and 5,980 triangles with weapon and standard. Next: skeleton, then clips. Not seen in Unreal.
 - T599 closed (2026-12-28): the 3D bodies made from the first views were refused as too human (`model/body` and `model/light` v001, replaced after T600); the weapons, the way to make light models (`art/models/dwarves/hero-bodies/`) and the new portrait of the Young Champion stay.

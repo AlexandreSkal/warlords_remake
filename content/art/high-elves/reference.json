@@ -1,0 +1,81 @@
+{
+  "format": "warlords-race-reference",
+  "version": 1,
+  "race": "high-elves",
+  "background": "",
+  "prompt": "",
+  "images": [
+    {
+      "id": "wbc2-face-highelf",
+      "group": "WBC2, portraits",
+      "name": "HighElf picture",
+      "file": "extracted/xcr/HeroFaces/HighElf.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic5",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 5",
+      "file": "extracted/xcr/HeroFaces/HeroPic5.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic12",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 12",
+      "file": "extracted/xcr/HeroFaces/HeroPic12.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-face-heropic20",
+      "group": "WBC2, portraits",
+      "name": "Hero portrait 20",
+      "file": "extracted/xcr/HeroFaces/HeroPic20.bmp",
+      "take": ""
+    },
+    {
+      "id": "wbc2-longbow",
+      "group": "WBC2, units",
+      "name": "Longbow",
+      "file": "extracted/reference-sheets/high-elves/longbow-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-moonguard",
+      "group": "WBC2, units",
+      "name": "Moonguard",
+      "file": "extracted/reference-sheets/high-elves/moonguard-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-mystic",
+      "group": "WBC2, units",
+      "name": "Mystic",
+      "file": "extracted/reference-sheets/high-elves/mystic-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-iceguard",
+      "group": "WBC2, units",
+      "name": "Iceguard",
+      "file": "extracted/reference-sheets/high-elves/iceguard-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-dragon-knight",
+      "group": "WBC2, units",
+      "name": "Dragon knight",
+      "file": "extracted/reference-sheets/high-elves/dragon-knight-portrait.png",
+      "take": ""
+    },
+    {
+      "id": "wbc2-titan-high-elf",
+      "group": "WBC2, units",
+      "name": "Titan high elf",
+      "file": "extracted/reference-sheets/high-elves/titan-high-elf-portrait.png",
+      "take": ""
+    }
+  ],
+  "links": [],
+  "proofs": []
+}
