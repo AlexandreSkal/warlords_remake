@@ -1,7 +1,7 @@
 ---
 id: T565
 title: The Titan (Dwarf) dies in an orb of lightning that bursts
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T565-titan-orb-death
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at animation/death VA03 of the Titan in the Hub and accept it or say what to change.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ lightning that bursts, because the attack of the Titan will be lightning.
 - [x] The clip fits the orb: it lifts the throne, the men go down, all is gone after the burst; `verify.py` passes on the six clips and FBX.
 - [x] The film shows the orb growing, drawing in and bursting, from the game camera and from the side.
 - [x] In the Hub as `animation/death` v003, for review.
-- [ ] Owner accepts it.
+- [x] Owner accepted it (2026-12-27, in chat).
 
 ## Implementer report
 
