@@ -1,0 +1,6 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Do nothing else.
+
+It is a portrait a player can choose for the leader of the Dwarves in a dark, grown-up fantasy strategy game. It stands small on the panel of the match (100 pixels) and large on the hero page.
+WHO: @WHO@
+style.png is a finished picture of the same game: take its technique, rich oil painting with crisp shapes, realistic materials, dramatic light and deep colours, never its subject. body.png, when there, shows the same person: keep face, hair, beard, headgear and clothes.
+LAYOUT: head and shoulders, the face fills about half of the height, turned slightly to one side, eyes on the viewer, a clear strong expression. Behind: a dark carved stone wall with plain geometric relief, softer and darker than the face, warm forge light from one side and cold light from the other. No weapon and no hand before the face. A real grown-up dwarf: broad face, heavy bones, weathered skin; not cartoon, not a pretty model. No frame, border, letters, text, number or signature.

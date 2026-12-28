@@ -1,0 +1,130 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "hero-bodies",
+  "name": "Dwarf Hero: bodies",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.012Z",
+          "author": "claude",
+          "note": "Front, back and game camera; weapon for one hand in the right, the standard in the left (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2343975,
+              "sha256": "6a56f30c687bb60f2565d60f97e0ce3426bc0811e3f39765814853992cd3f80e"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Knotwork on the hem and sleeves, which the race style forbids; to be removed in the final concept"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Ancião das Runas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.056Z",
+          "author": "claude",
+          "note": "Front, back and game camera; weapon for one hand in the right, the standard in the left (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2207837,
+              "sha256": "3457e3319864bb10d7d0ad478feb8eda3ee2bb937fe9f49f54b9d8cd23e16860"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Guerreira do Machado"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.104Z",
+          "author": "claude",
+          "note": "Front, back and game camera; weapon for one hand in the right, the standard in the left (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2127499,
+              "sha256": "4b54e6ea3fd8d7fe5b71b5841fbd1fd9c53d74873599c11b8d46ac5ea9508970"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Mestre da Forja"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.149Z",
+          "author": "claude",
+          "note": "Front, back and game camera; weapon for one hand in the right, the standard in the left (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2325550,
+              "sha256": "0131afd213d343383c1c10f4d420f311bd0eddbd6c75051a00df632e5e9b7328"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "code": "VD01"
+        }
+      ],
+      "title": "Caçador da Montanha"
+    }
+  }
+}

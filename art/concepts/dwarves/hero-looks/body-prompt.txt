@@ -1,0 +1,12 @@
+Use your image generation tool to make ONE picture, landscape about 16:9, and save it in this folder as out.png (copy the full size original from where the tool stores it). Look at it once and check it against the text; if a named part is missing, or there are extra weapons or hands, make it once more. Do nothing else.
+
+SUBJECT: one of the bodies a player can choose for the leader of the Dwarves in a dark, realistic, grown-up fantasy real-time strategy game.
+@BODY@
+
+REFERENCES
+hero.png: the approved present hero of the same people. Take from it only realism, light, height, natural proportions (about 5.2 heads tall, broad, 1.50 m) and the way he holds the standard. The new body is ANOTHER person with other clothes: never copy the golden collar, the bald head or the hammer.
+standard.png: the standard of the Dwarves. The new body holds exactly this one in the LEFT hand: yoke, two bars, blue fan-shaped banner with hammer-axe and five stars, wooden pole.
+
+FOR ALL: photographed reality, worn heavy materials, cracked leather, matted wool, dark iron, natural size of head and hands. One worn medium blue #2F5FA8 as team colour, only on the banner and on the cloth named above. The right hand holds one weapon for ONE hand; the left holds only the standard. Clear big shapes: the outline must be known at once from far above, beside the bald armoured hero of hero.png. No skulls, no cartoon, no shine, no bare midriff, no letters, no text.
+
+LAYOUT: the same person three times side by side, same clothes and gear, not touching, whole figure and whole banner in the frame with margin, plain pure white background, no ground, no shadow, flat even light: (1) strict front at eye level; (2) strict back at eye level; (3) from the front, seen by a camera pitched 38 degrees down, as in the game.

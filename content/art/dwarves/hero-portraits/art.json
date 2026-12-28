@@ -1,0 +1,226 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "dwarves",
+  "unit": "hero-portraits",
+  "name": "Dwarf Hero: portraits",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.194Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889766,
+              "sha256": "5b68d746cc2bbbdfbf9f3414037fdd6611f9facbcfab322240678c78342610b1"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Guerreiro"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.240Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2003373,
+              "sha256": "d626f53fb5a7b49d55cf6557081bc3ab467586a68818408e41d099ed4a791d65"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VB01"
+        }
+      ],
+      "title": "Ancião das Runas"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.282Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918392,
+              "sha256": "282a821e198f63d3a7f170d5df33ac346be45f80a1106f71568537d2b92f5564"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Guerreira do Machado"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.326Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1881088,
+              "sha256": "4211344e62030fed9fbd0daaeab774568bd5e405dc375565d0606bcc65488006"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VD01"
+        }
+      ],
+      "title": "Mestre da Forja"
+    },
+    "concept/option-e": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.372Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1937831,
+              "sha256": "e6dafb0b6f7eca47e2bd30df54eab9d10ed2b4714390a27a2e6483c8f98b4621"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VE01"
+        }
+      ],
+      "title": "Caçador da Montanha"
+    },
+    "concept/option-f": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.416Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1854255,
+              "sha256": "59e53a3ae200498351ad438488a013d35412c4cd7c614e636065c00a6ce10bf7"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VF01"
+        }
+      ],
+      "title": "Rainha das Minas"
+    },
+    "concept/option-g": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.461Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1973520,
+              "sha256": "b14189619a747eef81f7ee7440b36197e2838665984aee72c06f9bfd6f8fbeca"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VG01"
+        }
+      ],
+      "title": "Jovem Capitã"
+    },
+    "concept/option-h": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:59:58.504Z",
+          "author": "claude",
+          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2006910,
+              "sha256": "63b428955d4daa644a81534d0308d1256c91fe1d741fe9e4aa06c56dff5e05e7"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VH01"
+        }
+      ],
+      "title": "Veterano Caolho"
+    }
+  }
+}
