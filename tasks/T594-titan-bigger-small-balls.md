@@ -27,7 +27,7 @@ smaller, as in WBC2. The Titan is too small beside his building: make him bigger
 - [x] The balls are as big beside a dwarf as in WBC2; rings and damage unchanged
 - [x] The Titan is as many times a dwarf soldier as in WBC2; feet, missile, body and orb follow his size
 - [x] Pictures and films in the Hub, in review
-- [ ] Imported and tested in the primary checkout
+- [x] Imported and tested in the primary checkout
 
 ## Implementer report
 
@@ -40,5 +40,6 @@ smaller, as in WBC2. The Titan is too small beside his building: make him bigger
 ## Validation results
 
 `Combat.Rules.Missile` failed first on the place of the hammer, then passed.
+In the primary checkout after the merge: 217 of 217 `Warlords.Game` and 346 of 346 Hub tests pass.
 
 ## Review
