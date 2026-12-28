@@ -1031,6 +1031,50 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:59.015Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 124806,
+              "sha256": "56d287742ab986cdcca049a6a399e0ec1b9fc669bdd45ad329e7f652edc8d5d4"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 119854,
+              "sha256": "5c2bab2682b59531fa316c780c84a4b08434bd38bf5d11c8333a25d8a6a03980"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/aaeg",
+              "clip": "walk",
+              "at": 0,
+              "turn": 215,
+              "up": 15,
+              "id": "eagle",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

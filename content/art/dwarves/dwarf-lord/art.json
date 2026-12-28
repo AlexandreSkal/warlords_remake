@@ -1678,6 +1678,50 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:53.033Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 161975,
+              "sha256": "8c89fb14afba0c09f42ea254fbf6d5f2143b0d23ca3762290ba01f8e6cb240aa"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 272626,
+              "sha256": "54a88d13f38b4e0779245952af17077b3c41d7821cccb85043e81291359a38d7"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/dwarf-lord",
+              "clip": "idle",
+              "at": 0,
+              "turn": 268,
+              "up": 8,
+              "id": "dwarf-lord",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

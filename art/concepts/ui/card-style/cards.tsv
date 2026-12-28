@@ -6,3 +6,21 @@ runner	content/ui/pictures/dwarf-runner.png content/art/dwarves/dwarf-runner/con
 infantry	content/ui/pictures/dwarf-infantry.png content/art/dwarves/dwarf-infantry/concept/character/v006/character-front.png	The Dwarf Infantry with axe and tall blue shield.
 crossbow	content/ui/pictures/dwarf-crossbow.png content/art/dwarves/dwarf-crossbow/concept/character/v003/character-front.png	The Dwarf Crossbow with his wide blue hat and heavy crossbow.
 berserker	content/ui/pictures/dwarf-berserker.png content/art/dwarves/dwarf-berserker/concept/character/v002/character-front.png	The Dwarf Berserker in a sealed spiked helmet, a curved blade on each forearm; no face is seen.
+smith	content/ui/pictures/dwarven-smith.png content/art/dwarves/dwarven-smith/concept/character/v003/character-front.png	The Dwarven Smith, the builder: leather apron, goggles on the brow, a hammer in each hand.
+runelord	content/ui/pictures/runelord.png content/art/dwarves/runelord/concept/character/v003/character-front.png	The RuneLord, an old dwarf with a long braided grey beard and his tall rune staff.
+ballista	content/ui/pictures/ballista.png content/art/dwarves/ballista/concept/character/v001/in-game.png	The Ballista, a four-wheeled bolt thrower without a crew. The machine is seen whole and large.
+ram	content/ui/pictures/battering-ram.png content/art/dwarves/asba/concept/character/v001/in-game.png	The Battering Ram on six wheels with a horned beast head, without a crew. The machine is seen whole and large, the head toward us.
+catapult	content/ui/pictures/catapult.png content/art/dwarves/asca/concept/character/v001/in-game.png	The Catapult, without a crew. The machine is seen whole and large.
+griffon	content/ui/pictures/griffon.png content/art/dwarves/aari/concept/character/v001/in-game.png	The Griffon in flight, without a rider, seen whole and large.
+eagle	content/ui/pictures/eagle.png content/art/dwarves/aaeg/concept/character/v001/in-game.png	The Eagle in flight, seen whole and large.
+dragon	content/ui/pictures/dragon.png content/art/dwarves/aadr/concept/character/v001/in-game.png	The red Dragon in flight, without a rider, seen whole and large.
+citadel	content/ui/pictures/citadel.png content/art/dwarves/citadel-wbc2/concept/character/v001/in-game.png	The Citadel of the Dwarves: exactly this building, seen whole and large, nobody near it.
+armory	content/ui/pictures/armory.png content/art/dwarves/armory/concept/character/v001/in-game.png	The Armory of the Dwarves: exactly this building, seen whole and large, nobody near it.
+foundry	content/ui/pictures/foundry.png content/art/dwarves/foundry/concept/character/v001/in-game.png	The Foundry of the Dwarves, with its great wheel: exactly this building, seen whole and large, nobody near it.
+workshop	content/ui/pictures/workshop.png content/art/dwarves/workshop/concept/character/v001/in-game.png	The Workshop of the Dwarves, with two tall iron chimneys: exactly this building, seen whole and large, nobody near it.
+trading-post	content/ui/pictures/trading-post.png content/art/dwarves/trading-post/concept/character/v001/in-game.png	The Trading Post of the Dwarves, two wings around a yard with goods: exactly this building, seen whole and large, nobody near it.
+brewery	content/ui/pictures/brewery.png content/art/dwarves/brewery/concept/character/v001/in-game.png	The Brewery of the Dwarves: exactly this building, seen whole and large, nobody near it.
+eyrie	content/ui/pictures/eyrie.png content/art/dwarves/eyrie/concept/character/v001/in-game.png	The Eyrie of the Dwarves, a rock with a great nest of eggs on top: exactly this building, seen whole and large, nobody near it.
+college	content/ui/pictures/college.png content/art/dwarves/college/concept/character/v001/in-game.png	The College of the Dwarves, a slender tower: exactly this building, seen whole and large, nobody near it.
+tower	content/ui/pictures/tower.png content/art/dwarves/tower-dwarf/concept/character/v001/in-game.png	The Dwarven Tower: exactly this building, seen whole and large, nobody near it.
+mortar	content/ui/pictures/mortar.png content/art/dwarves/mortar/concept/character/v001/in-game.png	The Mortar, a huge fixed gun with a spiked mouth on a wooden bed: exactly this building, seen whole and large, nobody near it.

@@ -387,7 +387,19 @@ TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float
 	return SNew(SOverlay).Visibility(EVisibility::HitTestInvisible)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
-			ShownWhen([Now] { return Now() != nullptr; }, SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image_Lambda(Now)])
+			ShownWhen([this, Now] { return Now() && !Art->Covers(Now()); }, SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image_Lambda(Now)])
+		]
+		+ SOverlay::Slot()
+		[
+			// A painting is seen whole; where the room is wider, its edges go on.
+			ShownWhen([this, Now] { return Art->Covers(Now()); }, SNew(SOverlay)
+				+ SOverlay::Slot()
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot()[SNew(SImage).Image_Lambda([this, Now] { return Art->Strip(Now(), 0); })]
+					+ SHorizontalBox::Slot()[SNew(SImage).Image_Lambda([this, Now] { return Art->Strip(Now(), 1); })]
+				]
+				+ SOverlay::Slot()[SNew(SScaleBox).Stretch(EStretch::ScaleToFit).VAlign(VAlign_Top)[SNew(SImage).Image_Lambda(Now)]])
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[

@@ -1686,6 +1686,50 @@
           "code": "VB01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:51.019Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 159003,
+              "sha256": "4f57064af16360fb1cced84ba4ce9f9e008e1fe009bfa2d2b57d1c3c0f9efc3e"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 238720,
+              "sha256": "50eb2c80c6f9335efcbe322f58b6bd16dc363a5ddcb1a139907f79d02d83ad2b"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/dwarf-crossbow",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 8,
+              "id": "dwarf-crossbow",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

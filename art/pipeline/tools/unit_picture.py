@@ -137,7 +137,11 @@ def main():
     unknown = [each for each in asked if each not in recipes['pictures']]
     if unknown:
         raise SystemExit(f'not in pictures.json: {", ".join(unknown)}')
-    for each in asked or recipes['pictures']:
+    # A painted one (T587) is not drawn over; --try still shows its model.
+    painted = [each for each in asked if recipes['pictures'][each].get('painted') and not trying]
+    if painted:
+        raise SystemExit(f'painted, see "The picture on the cards" in art/pipeline/README.md: {", ".join(painted)}')
+    for each in asked or [name for name, recipe in recipes['pictures'].items() if not recipe.get('painted')]:
         recipe = recipes['pictures'][each]
         targets = [(trying / f'{each}-{turn:03}.png', turn) for turn in range(0, 360, 45)] if trying else [(FOLDER / f'{each}.png', recipe['turn'])]
         draw(recipe, recipes['size'], targets, model)

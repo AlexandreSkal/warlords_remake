@@ -1666,6 +1666,50 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T01:07:56.912Z",
+          "author": "claude",
+          "note": "Painted, with the place of its class (T587)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 160214,
+              "sha256": "800ed32fce5d9eafa58618a452cd6d7ce34ad2fb3ab2bc9d16111829bef27254"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 278878,
+              "sha256": "40c6ce95c30f1f437c236b08f8faa14268affb87908252ec403ead0d34a394c1"
+            }
+          ],
+          "tool": {
+            "provider": "Codex ImageGen",
+            "picture": {
+              "art": "dwarves/asba",
+              "clip": "idle",
+              "at": 0,
+              "turn": 212,
+              "up": 22,
+              "id": "battering-ram",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
