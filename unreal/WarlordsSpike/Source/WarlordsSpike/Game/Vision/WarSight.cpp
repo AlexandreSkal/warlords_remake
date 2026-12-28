@@ -330,7 +330,7 @@ TArray<int32> UWarSight::Under(const UWarBody& Body) const
 	TArray<int32> Cells;
 	const FVector At = Body.Place();
 	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
-	const float Reach = Building ? Building->Plan().Size.GetMax() * War::BuildCell() * 0.5f : Body.Radius();
+	const float Reach = Building ? Building->Plan().Size.GetMax() * War::BuildCell() * (Building->Turns() & 1 ? UE_INV_SQRT_2 : 0.5f) : Body.Radius(); // aslant to its corners
 	for (float X = At.X - Reach + War::Cell * 0.5f; X < At.X + Reach; X += War::Cell)
 	{
 		for (float Y = At.Y - Reach + War::Cell * 0.5f; Y < At.Y + Reach; Y += War::Cell)
