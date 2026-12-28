@@ -291,6 +291,61 @@
         }
       ],
       "title": "Machado"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:22:37.723Z",
+          "author": "claude",
+          "note": "Body and weapon apart, 5,981 triangles with the standard of the Dwarf Hero (T599)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2061800,
+              "sha256": "a9a8d739a3bae7b7cfc9a2144d65c6d10ceb57f14c514fb92b3bd7f5948b9237"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2666297,
+              "sha256": "8d2a24ec16246ad9b63721a10acb1efa0c2b7fea4b0b637e16aff3a858792cd5"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18198596,
+              "sha256": "3fefd94be3809f2ff378c5de251ce2334da9180535df8ef627047cf74a7cafec"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3703452,
+              "sha256": "c9de294c3f2f38a9ceaa18c275f7af53accc984e64bc04a99fb3bedffb34a482"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/weapon@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Modelo leve"
     }
   },
   "steps": {

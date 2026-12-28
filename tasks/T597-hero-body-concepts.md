@@ -1,7 +1,7 @@
 ---
 id: T597
 title: Final concepts of the Axe Woman and the Rune Elder, the two new bodies of the Dwarf hero
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T597-hero-body-concepts
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Approve concept/character of both bodies in the Hub, or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal

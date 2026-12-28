@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles>
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -17,10 +17,11 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../dwarf-infantry/light'))
 from bake import _pixels, bake_from_high, export, load_high, unwrap
 
-src, out, piece, target = sys.argv[sys.argv.index('--') + 1:]
+src, out, piece, target, *top = sys.argv[sys.argv.index('--') + 1:]
+top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
 HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
-TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .92
+TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
 os.makedirs(out, exist_ok=True)
 high = load_high(src)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6); bpy.ops.object.mode_set(mode='OBJECT')
@@ -49,7 +50,7 @@ def biggest(bm):
 bm = bmesh.new(); bm.from_mesh(low.data); biggest(bm)
 z = [v.co.z for v in bm.verts]; bottom, H = min(z), max(z) - min(z); rel = lambda v: (v.co.z - bottom) / H
 if body:
-    cloth = [v for v in bm.verts if .06 < rel(v) < .79 and abs(v.co.y) < .37]
+    cloth = [v for v in bm.verts if .06 < rel(v) < top and abs(v.co.y) < .37]
     for _ in range(5): bmesh.ops.smooth_vert(bm, verts=cloth, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 bm.to_mesh(low.data); bm.free()
 
@@ -86,6 +87,7 @@ bm = bmesh.new(); bm.from_mesh(low.data); bmesh.ops.dissolve_degenerate(bm, dist
 bmesh.ops.join_triangles(bm, faces=bm.faces, angle_face_threshold=.35, angle_shape_threshold=.6)
 print('open edges', sum(len(e.link_faces) == 1 for e in bm.edges), 'edges of more than two faces', sum(len(e.link_faces) > 2 for e in bm.edges))
 bm.to_mesh(low.data); bm.free()
+if low.data.validate(verbose=False): print('repaired: faces that lay on each other')
 size = 2048 if body else 1024
 unwrap(low, 60, .003 if body else .006)
 bake_from_high(high, low, out, size, .014, .035, angle=66)
