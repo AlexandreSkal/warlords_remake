@@ -299,6 +299,8 @@ Fixes after the owner's first Play test (2026-12-22,
 - Scene: `scripts/assets/fetch_test_buildings.sh` (CC0),
   `scripts/blender/test_buildings.py`, `scripts/ue/setup_camera_test.py`.
   It also raises the exposure of Dark Plains by 1 stop.
+- Tests in parts at the same time, right after an import, can fail once with `LogFileManager: Error moving file ... CachedAssetRegistry`: they
+  fight for one cache file. Read the log; such a part passes when it runs again (T586).
 - Checks: `scripts/build_and_test.sh` (editor closed), then in the open
   editor `scripts/check_camera_keys.py`, `scripts/check_camera_list.py`
   (real clicks on the list; a floating Content Browser window blocks them)
