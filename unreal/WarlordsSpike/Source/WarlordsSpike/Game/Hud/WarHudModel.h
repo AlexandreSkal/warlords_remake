@@ -212,6 +212,10 @@ namespace WarHud
 	inline constexpr float PageWide = 534.f;
 	inline constexpr float CardGap = 5.f;
 	inline constexpr float CardEdge = 17.f;
+	/** The words about the card under the mouse always have this room, their name and four lines, however many they are: a
+	 *  page that grew and shrank with them jumped from card to card (T574). And the edge at both sides of them. */
+	inline constexpr float AboutHigh = 114.f;
+	inline constexpr float AboutEdge = 14.f;
 	/** Prices stand on a card in this order: in one row, or two and two when one is too long for a page of so many cards.
 	 *  The row of one of them, none for what it does not cost; and how wide a row is, about. */
 	inline constexpr EWarResource PriceOrder[] = {EWarResource::Gold, EWarResource::Metal, EWarResource::Stone, EWarResource::Crystal};
