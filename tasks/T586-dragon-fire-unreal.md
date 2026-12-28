@@ -51,7 +51,7 @@ looked 41 degrees lower than the jet goes. Rules of the work: `art/pipeline/vfx.
   cache file of the engine (`CachedAssetRegistry`), not in the game; those parts passed when run again. Hub 345.
 - Cost: `time_battle.sh` with 100 a side is not slower than before, `Effects` stays at about 0.02 ms. No Dragon is in that battle; the cost of
   many Dragons at once was not measured.
-- Two seconds of fire hide much of the group that burns; the Dragon strikes again after 0.85 s. If the owner finds it too much, `burst` in
+- The burst hides much of the group that burns for about half a second; the Dragon strikes again after 0.85 s. If the owner finds it too much, `burst` in
   `content/effects/settings.json` makes it smaller.
 
 ## Review
