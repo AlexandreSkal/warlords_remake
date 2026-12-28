@@ -27,7 +27,7 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 
 ## For steps 9 and 10
 
-In Unreal since T546 (`unreal/units/firebat.json`), at 0.65 of the size of the blend since T560 (`size` there; span 1.87 m, same height of flight), without the fire of the attack and of the burst.
+In Unreal since T546 (`unreal/units/firebat.json`), at 0.585 of the size of the blend since T560 (`size` there; span 1.69 m, same height of flight), without the fire of the attack and of the burst.
 
 - `fire` frame 12: the ball leaves the mouth, about 0.5 m in front and 1.4 m up at the size of the game. `hit` frame 15 is the damage.
 - After `burst` the clip holds the body 4 m under the ground, so it is gone even if the game does not hide it. Start the

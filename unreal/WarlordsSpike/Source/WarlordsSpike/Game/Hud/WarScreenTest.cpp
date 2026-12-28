@@ -11,6 +11,7 @@
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/WarCameraPawn.h"
+#include "Materials/Material.h"
 #include "Misc/ScopeExit.h"
 #include "Game/WarPlayerController.h"
 #include "RTSBuilding.h"
@@ -156,7 +157,7 @@ bool FWarScreenBuildTest::RunTest(const FString&)
 	Screen.Press(TEXT("build"));
 	Screen.Pick(TEXT("citadel"));
 	Screen.PressKey(EKeys::R);
-	TestTrue(TEXT("Shift goes on"), !Screen.Click(nullptr, FVector(3030.f, 40.f, 0.f), true));
+	TestTrue(TEXT("Shift goes on"), !Screen.Click(nullptr, FVector(3020.f, 20.f, 0.f), true));
 	if (TestTrue(TEXT("a place command"), Test.Last(TEXT("place"), TEXT("citadel"))))
 	{
 		const FWarCommand& Asked = Test.Asked.Last();
@@ -828,6 +829,53 @@ bool FWarScreenRadiusTest::RunTest(const FString&)
 	Test.Screen->PressKey(EKeys::C);
 	Test.Screen->PressKey(EKeys::R);
 	TestTrue(TEXT("with a building in hand R turns it"), Test.Screen->Placing().Turns == 1 && !Test.Screen->IsRadiusOn());
+	for (int32 Turn = 2; Turn < 8; ++Turn) { Test.Screen->PressKey(EKeys::R); }
+	TestEqual(TEXT("by 45 degrees each time"), Test.Screen->Placing().Turns, 7);
+	Test.Screen->PressKey(EKeys::R);
+	TestEqual(TEXT("eight are all the way round"), Test.Screen->Placing().Turns, 0);
+	return true;
+}
+
+WAR_TEST(FWarScreenInHandTest, "Hud.Screen.InHand")
+bool FWarScreenInHandTest::RunTest(const FString&)
+{
+	// T569: the building in hand is seen on the grid, by key and by card.
+	if (!LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Warlords/Buildings/M_Placing.M_Placing"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		AddWarning(TEXT("no M_Placing in Content: the building in hand is not tested"));
+		return true;
+	}
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		Test.Player->Select({Test.Unit(TEXT("dwarven-smith"), 1, 0.f, 0.f)});
+		bKeys ? (void)Screen.PressKey(EKeys::B) : Screen.Press(TEXT("build"));
+		bKeys ? (void)Screen.PressKey(EKeys::C) : Screen.Pick(TEXT("citadel"));
+		TestNull(TEXT("nothing before the mouse is over the land"), Screen.PlacingModel());
+		const int32 Bodies = Test.Match->Bodies().Num();
+		Screen.Hover(FVector(3000.f, 0.f, 0.f));
+		const AActor* Model = Screen.PlacingModel();
+		if (!TestNotNull(TEXT("then its model"), Model))
+		{
+			return false;
+		}
+		TestTrue(TEXT("where it would stand"), Model->GetActorLocation().Equals(Screen.Placing().At, 0.1) && FVector2D(Model->GetActorLocation()).Equals(FVector2D(3000.0, 0.0), 0.1));
+		TestEqual(TEXT("it is no body of the match"), Test.Match->Bodies().Num(), Bodies);
+		int32 Solid = 0, Other = 0;
+		Model->ForEachComponent<UPrimitiveComponent>(false, [&](const UPrimitiveComponent* Each)
+		{
+			Solid += Each->GetCollisionEnabled() != ECollisionEnabled::NoCollision;
+			for (int32 Slot = 0; Slot < Each->GetNumMaterials(); ++Slot) { Other += Each->GetMaterial(Slot)->GetMaterial()->GetName() != TEXT("M_Placing"); }
+		});
+		TestTrue(TEXT("see-through, and in nobody's way"), Solid == 0 && Other == 0);
+		Screen.PressKey(EKeys::R);
+		TestTrue(TEXT("it turns by 45 degrees"), Screen.PlacingModel() == Model && FMath::IsNearlyEqual(Model->GetActorRotation().Yaw, 45.0, 0.01));
+		Screen.Hover(FVector(5000.f, 1000.f, 0.f));
+		TestTrue(TEXT("and follows the mouse"), Screen.PlacingModel() == Model && FVector2D(Model->GetActorLocation()).Equals(FVector2D(5000.0, 1000.0), 0.1));
+		Test.Player->EndMode();
+		TestNull(TEXT("put away, it is gone"), Screen.PlacingModel());
+	}
 	return true;
 }
 

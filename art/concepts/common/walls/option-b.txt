@@ -1,0 +1,13 @@
+1. Post - KEEP: square block, 4 thick square merlons a side, chipped by hammer.
+2. Sections - KEEP: 2 thick merlons on each long side, a walkway between them.
+3. Parapet - ADAPT: pale overhanging lip on heavy square stone corbels.
+4. Body - ADAPT: grey-brown mountain stone in large, uneven dwarven blocks, darker than the top, iron clamps at the corners of the posts.
+5. Shield - ADAPT: same places and arched niche; a dark iron shield with a flat black anvil.
+6. Band - ADAPT: same place; a band of forged iron painted worn BLUE, chipped, with a few large rivets.
+7. Fires - ADAPT: one iron brazier with a real fire on the middle of each post; none on sections.
+8. Sticks - ADAPT: a real palisade of thin rough logs, bark on, side by side, each sharpened to a pale point, uneven heights, tied with hemp rope to one rail behind; some slanted stakes in front. Clearly poor, quick and cheap.
+9. Ties - ADAPT: wraps of worn BLUE cloth on the rope, one or two a section.
+10. Square end of the sticks (new) - the same sharpened logs set in a square, thicker and higher at its four corners, two rope-tied rails, a BLUE cloth around it.
+11. Gate (new) - two square stone jambs higher than the wall with merlons, a heavy lintel stone between them with the iron anvil shield in the middle, two leaves of dark oak with thick riveted iron plates.
+@
+THIS OPTION is "Our style": the design of the old game built by the dwarves of our game, mountain masons and smiths, poor and hardened by war.

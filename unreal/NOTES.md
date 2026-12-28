@@ -635,6 +635,17 @@ with its three versions by distance. Rebuild:
   so the build updates the other checkout and leaves yours old.
 - No builders yet: they come with the light model of the Dwarven Smith.
 
+### Placing a building (T569)
+
+- Between buildings the whole box of a footprint counts (`FWarPlot`), not its solid cells, with two numbers in
+  `content/balance/buildings/`: `over`, cells the finished model reaches past its box, and `room`, cells where the works for
+  its next level stand (crane, stock). `room` is free again at the last level. `Buildings.Works` measures both on the meshes:
+  after importing a new building or level, correct the numbers until it passes.
+- `Turns` are of 45 degrees everywhere (`War::Turned`). Aslant a building snaps to half cells, so that walls can join.
+- The see-through model is `WarBuildingLook::InHand` with `M_Placing`. A checkout needs
+  `scripts/headless.sh scripts/ue/make_placing.py` once; without it only the grid is shown.
+- The site of a **new** building (crane, scaffolding) may still pass its box for as long as it is built; nothing reserves that.
+
 ### What is left of a destroyed building (T452)
 
 `AWarRuins` (`Game/Buildings/WarRuins.h`) takes the look of the building as it stood, breaks it down into the ground behind
@@ -1234,7 +1245,9 @@ timed by itself.
 - Sounds of rain and thunder (T547), once in each checkout: `python3 scripts/make_weather_sounds.py`, then
   `UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_weather_sounds.py`. Without them the weather is silent.
   To hear a match without a person, record it as `scripts/check_voices.sh` does. Unit voices are near -18 dB;
-  keep the storm near -26 and thunder below the voices' peaks (`sound` in `content/effects/weather.json`).
+  the music near -26, the storm 5 dB or more under it (T573) (`sound` in `content/effects/weather.json`).
+  Measure as the owner hears: a television gives hardly anything below 180 Hz, and thunder that was loud in a full
+  recording was not heard at all (T573). `make_weather_sounds.py` measures that way and stops when the mix does not fit.
   They are free recordings since T558 (`content/effects/weather-sounds.json`); noise of our own looped after 17 s and
   tired the ear. Freesound, BigSoundBank and OpenGameArt forbid agents in robots.txt: the Internet Archive
   (radio aporee, public domain mark), Wikimedia Commons and nps.gov do not.

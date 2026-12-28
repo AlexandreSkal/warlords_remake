@@ -14,22 +14,22 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at model/assembled v004 (VA04) of the Firebat in the Hub and say whether the size is right.
+owner_action: Look at model/assembled v005 (VA05) of the Firebat in the Hub and say whether the size is right.
 ---
 
 ## Goal
 
-Owner, from the Hub (2026-12-27), about VA03: "faca os morcegos menor".
+Owner, from the Hub (2026-12-27), about VA03: "faca os morcegos menor". In chat, about VA04 (0.65, span 1.87 m): "menor ainda uns 10%".
 
 ## Acceptance checks
 
-- [x] Smaller in the match: 0.65, span 1.87 m instead of 2.88; the Eagle has 2.60
-- [x] Same height of flight, speed and frame of the blow; body for clicks and room made smaller with it (radius 40, was 60)
+- [x] Smaller in the match: 0.585, span 1.69 m instead of 2.88; the Eagle has 2.60
+- [x] Same height of flight, speed and frame of the blow; body for clicks and room made smaller with it (radius 36, was 60)
 - [x] Inside the standard, audit without a warning
 - [x] Selected by a click and sent by a click to attack, in a match
 - [x] Pictures and a film of a match in the Hub, in review
 - [x] Imported (assets copied from the worktree) and tested in the primary checkout
-- [ ] Owner approves `model/assembled` v004; then mark `audit`
+- [ ] Owner approves `model/assembled` v005; then mark `audit`
 
 ## Implementer report
 
@@ -40,10 +40,12 @@ Owner, from the Hub (2026-12-27), about VA03: "faca os morcegos menor".
 
 ## Validation results
 
-Unreal mesh 187.5 cm wide (was 288.5), 5,026 triangles, 288 points far away, 18 bones. In the worktree: `Warlords.Game.Combat`
+Unreal mesh 168.8 cm wide (VA04 187.5) (was 288.5), 5,026 triangles, 288 points far away, 18 bones. In the worktree: `Warlords.Game.Combat`
 passes, 344 of 344 Hub tests.
 
-In the primary checkout after the merge: built, 185 of 185 `Warlords.Game`, 344 of 344 Hub tests, a Firebat selected by a click in a match.
+In the primary checkout after the merge of VA04: built, 185 of 185 `Warlords.Game`, 344 of 344 Hub tests, a Firebat selected by a click in a match.
+After the merge of VA05: the same 185 and 344 pass. The click in a match and the audit of VA05 ran only in the worktree, with the same
+assets byte for byte, because the owner's game was open; its row in `unreal-units.json` did not change.
 
 ## Review
 
