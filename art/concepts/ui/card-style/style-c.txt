@@ -1,0 +1,2 @@
+anchor: content/ui/pictures/dwarf-lord.png
+Style: a picture of a realistic 3D game model, as style.png: whole figure from head to feet, standing, seen at the height of the chest, matte worn materials, muted colours, soft even studio light, no scenery. The background is one flat pure magenta (#ff00ff) from edge to edge, with no shadow or light on it, and no magenta on the figure.
