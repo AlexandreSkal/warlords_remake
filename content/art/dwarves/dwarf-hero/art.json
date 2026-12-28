@@ -1000,8 +1000,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1118,6 +1118,11 @@
     "tripo": {
       "done": "2026-12-28T00:36:40.538Z",
       "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-28T00:49:10.757Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

@@ -1,7 +1,7 @@
 ---
 id: T579
 title: Light model of the Dwarf Hero
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T579-dwarf-hero-light-model
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/light VA01 of the Dwarf Hero in the Hub and accept it or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ Owner request in the chat (2026-12-27): the light model of the Dwarf Hero (art s
 - [x] Compared by eye with the high models, close up and at game size.
 - [x] The faults noted in T575 are put right (plate, steel, sash, brow, size of the head band).
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted it; `light` marked.
+- [x] Owner accepted it (2026-12-27); `light` marked.
 
 ## Implementer report
 
