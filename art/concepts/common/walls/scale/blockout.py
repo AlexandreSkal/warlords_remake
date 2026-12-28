@@ -10,6 +10,7 @@ guide-sheet.png (closed gate, on white).
 Second round, after the owner's pictures of 2026-12-27: guide-manned.png and guide-manned-sheet.png. The stone wall is 1.5 m
 thick with a walkway at 2.1 m and one crossbow for every two sections, a door at the foot of the posts; a post stands on
 each side of a gate, so the opening is 3.4 m; the wooden wall is a closed palisade with a gate of its own.
+guide-slots.png: a selected line, one field for every two sections (4 m): green is free, red has a shooter.
 """
 import math
 import random
@@ -34,7 +35,7 @@ def material(name, color):
 
 
 M = {k: material(k, c) for k, c in {"stone": (.2, .18, .16), "top": (.42, .35, .27), "wood": (.2, .1, .045), "stick": (.25, .13, .06),
-                                    "blue": (.03, .11, .4), "fire": (.9, .4, .03), "ground": (.13, .15, .07)}.items()}
+                                    "blue": (.03, .11, .4), "fire": (.9, .4, .03), "ground": (.13, .15, .07), "free": (.02, .75, .08), "taken": (.85, .02, .02)}.items()}
 
 
 CUBES = {}
@@ -280,15 +281,35 @@ def manned(opened):
     leaves(0, f, 1.8, opened, 2.3)
 
 
+def slots():
+    """One line of eight sections, a corner and four more: six fields, three taken."""
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    y = -1.0
+    tall_post(-9, y)
+    tall_post(9, y)
+    for i in range(8):
+        walk(-7 + 2 * i, y)
+    for i in range(4):
+        walk(9, y + 2 + 2 * i, "y")
+    tall_post(9, y + 10)
+    for i, mat in enumerate(("taken", "free", "taken", "free")):
+        x = -6 + 4 * i
+        box(mat, (x - 1.9, y - .52, 2.1), (x + 1.9, y + .52, 2.16))
+    for i, mat in enumerate(("taken", "free")):
+        box(mat, (8.48, y + 3 + 4 * i - 1.9, 2.1), (9.52, y + 3 + 4 * i + 1.9, 2.16))
+
+
 WALKERS = [(-.7, -.4), (.5, .3), (-.3, 1.6), (.8, 2.6), (5.6, -2.0), (5.8, -4.6), (-9, -.5), (-4, .2)]
 TOP = 2.1
 CROWD = [(-6, 3, TOP), (6, 3, TOP), (9, 6, TOP), (-.6, 1.0, 0), (.6, 2.4, 0), (9.3, 1.0, 0), (-.5, -5.8, 0), (.5, -4.0, 0), (10.8, -5.4, 0), (-8, .6, 0)]
-for name, build, opened, people in (("guide-game", lambda: scene(4, True), True, WALKERS), ("guide-game-8m", lambda: scene(8, True), True, WALKERS),
+MANNED = [(-6, -1, TOP), (2, -1, TOP), (9, 2, TOP), (-9.6, -3.4, 0), (-7.8, -4.4, 0)]
+for name, build, opened, people in (("guide-slots", slots, True, MANNED), ("guide-game", lambda: scene(4, True), True, WALKERS), ("guide-game-8m", lambda: scene(8, True), True, WALKERS),
                                     ("guide-sheet", lambda: scene(4, False), False, []), ("guide-manned", lambda: manned(True), True, CROWD),
                                     ("guide-manned-sheet", lambda: manned(False), False, [])):
     if ONLY and name not in ONLY:
         continue
-    GROUND = 31.0 if "manned" in name else 24.0
+    GROUND = 31.0 if "manned" in name or name == "guide-slots" else 24.0
     build()
     light()
     if opened:

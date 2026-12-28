@@ -1,7 +1,7 @@
 ---
 id: T570
 title: Walls of sticks and stone, and a gate of 4 cells - concepts and rules
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T570-walls-and-gate
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Pick the wooden wall (VB02 or VB03) and confirm the rules for shooters in the chat
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -41,7 +41,7 @@ started from a Hub button.
 ## Acceptance checks
 
 - [x] Three options in the Hub at `common/walls`, for review.
-- [ ] The rules the owner decided are written here before the code starts.
+- [x] The rules the owner decided are written here before the code starts.
 
 ## Second round (owner, 2026-12-27)
 
@@ -51,7 +51,7 @@ wooden one between the other two, and shooters on the wall, which WBC2 has not: 
 top, and can be killed there like any unit; only one for every so much wall, so that it does not get too strong.
 Both walls have a gate. A square block stands at ends, corners and on both sides of a gate, so an opening of 3.4 m fits.
 
-## Proposed rules (to be confirmed by the owner)
+## Rules (accepted by the owner, 2026-12-27; wooden wall: VB03)
 
 1. Stone wall only. One shooter for every two sections (4 m of wall); units with a missile, no machines.
 2. Right click on the wall: he walks to the nearest door and comes out on top at the free place nearest to the click. O brings
@@ -61,7 +61,10 @@ Both walls have a gate. A square block stands at ends, corners and on both sides
 4. Missiles, fliers and siege engines can hit him, hand weapons cannot; they must break the wall.
 5. If his section falls he comes down with it and loses 30 hits, as in a tower (`mechanics/garrison`, `fall-damage`).
 6. Shift line: first click sets the start, the line follows the mouse with Shift held, the second click builds it.
-   Each piece is its own job, paid when its work begins, as in WBC2. Not answered yet.
+   Each piece is its own job, paid when its work begins, as in WBC2.
+7. (Owner) While a wall is selected its places are seen: one field on the walkway for every two sections, green while free,
+   red with a shooter in it. Proposed by the agent: they show too while the mouse, with shooters selected, is over the wall.
+   Picture: `slots.png` of the final concept.
 
 ## Implementer report
 
@@ -69,3 +72,7 @@ Three options drawn by Codex on the scale guide and checked by eye against the p
 are right in all; the camera-side merlons of the straight sections are missing in all. No independent reviewer ran.
 
 Second round: two pictures (`manned-*.txt`, `make_manned.sh`, scale `guide-manned.png`), stored as `concept/character` v001 and v002.
+
+Final concept: `concept/character` v003 (`final-prompt.py`, `make_final.sh`, scale `guide-slots.png`). T569 is merged: the code can start.
+
+Approved by the owner in the chat, 2026-12-27. He wants the code first, with stand-ins in place of the models.
