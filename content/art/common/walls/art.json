@@ -535,8 +535,16 @@
     },
     "model/body": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-28T23:55:40.191Z",
+          "note": "nao sei se foi algum bug mas esse ta bem diferente do light, ta meio feio os blocos so confere",
+          "from": "v001",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",
