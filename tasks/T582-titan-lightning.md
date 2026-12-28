@@ -66,4 +66,8 @@ spread on the way; he never saw the balls of the death; and yes, the death does 
 exist, so before the change they did not compile. Filmed three times in the game camera and tuned.
 After the merge, in the primary checkout: 199 of 199 `Warlords.Game` and 344 of 344 Hub tests pass.
 
+Second round: `Effects.TitanInFog` failed first (0 of 11 marks of the burst), then passed. Filmed in `L_Match` with fog: the beams of two Titans, and an enemy
+one dying, twice. The player's own Titan dying in the fog is proved by the test, not on film. In the primary checkout after the merge: 211 of 211
+`Warlords.Game` and 346 of 346 Hub tests pass.
+
 ## Review
