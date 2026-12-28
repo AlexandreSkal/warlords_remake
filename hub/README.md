@@ -343,6 +343,10 @@ same building in another style is art of its own (`citadel` and `citadel-wbc2`),
 steps and approvals never mix. The Building style dropdown is on `/production/art`, the art page
 of a building, `/races/<race>/buildings` and the page of a building; the browser remembers the
 choice and `?style=<id>` sets it. A style without art for that building offers to start it.
+
+Bodies of a hero (T598): `heroBodies` of `content/art/<race>/style.json` lists the bodies a player can choose, each art of its
+own, and the portraits of each (option slots of `hero-portraits`). The art page of a body has the Hero body dropdown and shows
+its portraits. Code: `server/hero-bodies.js`, `public/components/hero-bodies.js`.
 `GET /api/art-styles` lists the styles of every race, `/api/art-styles/<race>/<id>` the ones of a
 building with its art in each. `styleNotes` in `server/art-flow.js` tells a run the style.
 

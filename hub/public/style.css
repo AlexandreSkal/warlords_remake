@@ -629,6 +629,10 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .style-picker select { min-width: min(100%, 16rem); }
 .style-picker p { flex-basis: 100%; margin: 0; max-width: 75ch; }
 .style-picker p:empty { display: none; }
+.hero-portraits { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.hero-portraits li { margin: 0; width: 8rem; }
+.hero-portraits a { display: grid; gap: .3rem; }
+.hero-portraits img { width: 8rem; height: 8rem; object-fit: cover; border-radius: .35rem; }
 .building-art { display: grid; gap: .5rem; margin-top: .6rem; }
 .building-art a { display: grid; gap: .3rem; }
 .building-art img { width: 100%; max-height: 11rem; object-fit: contain; }
