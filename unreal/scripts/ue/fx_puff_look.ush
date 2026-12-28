@@ -1,5 +1,5 @@
 // What a puff looks like (T280): Look is age 0-1, kind (0 fire, 1 smoke,
-// 2 dust, 3 blood, 4 spark, 5 jet, 6 lick), seed. Returns colour times opacity; Opacity
+// 2 dust, 3 blood, 4 spark, 5 jet, 6 lick, 7 billow), seed, end of a jet. Returns colour times opacity; Opacity
 // covers what is behind, so light may add up without covering.
 struct FFx
 {
@@ -24,31 +24,55 @@ struct FFx
 		c = lerp(c, float3(1.7, 0.52, 0.06), saturate(t * 2.3 - 0.8));
 		return lerp(c, float3(3.2, 1.6, 0.4), saturate(t * 2.6 - 1.75));
 	}
+	// Thick fire seen on its skin: nearly black in the creases, deep red, orange, and pale only where it bulges hot (T586).
+	float3 Skin(float light, float heat)
+	{
+		float t = light * lerp(0.75, 1.1, heat);
+		float3 c = lerp(float3(0.03, 0.005, 0.002), float3(0.6, 0.05, 0.005), saturate(t * 3.6));
+		c = lerp(c, float3(1.9, 0.36, 0.02), saturate(t * 2.6 - 0.65));
+		c = lerp(c, float3(3.1, 1.05, 0.08), saturate(t * 2.6 - 1.4));
+		return lerp(c, float3(4.6, 2.5, 0.45), saturate(t * 4.0 - 3.05));
+	}
 	float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
 } fx;
 Opacity = 0.0;
 float age = Look.x, seed = Look.z * 61.0;
 int kind = int(Look.y + 0.5);
+if (kind == 5)
+{
+	// Strength: how much of the 8 m of the film this way has. Front and end are torn into strips along the way.
+	float2 at = float2(UV.x * Strength, UV.y);
+	float strip = fx.Noise(float2(at.x * 9.0 - Look.z * 0.35, UV.y * 17.0)) * 0.7 + fx.Noise(float2(at.x * 24.0, UV.y * 41.0)) * 0.3;
+	float front = (age - UV.x) * Strength * 8.0, end = (UV.x - Look.w) * Strength * 8.0; // metres
+	float there = saturate(front * 3.0 - strip * 1.6) * saturate(end * 1.1 - strip * 1.5 + 1.5 * step(Look.w, 0.0));
+	if (there <= 0.0) return 0.0;
+	float n = floor(frac(Look.z / 32.0) * 32.0);
+	// Tongues that lick off its edge, quicker and finer than the film can show.
+	float lick = fx.Noise(float2(at.x * 26.0 - Look.z * 0.75, UV.y * 9.0)) - 0.5 + (fx.Noise(float2(at.x * 60.0 - Look.z * 1.6, UV.y * 15.0)) - 0.5) * 0.6;
+	float2 uv = float2(clamp(at.x + lick * 0.012, 0.006, 0.99), saturate(1.0 - UV.y + lick * 0.14 * saturate(at.x * 8.0)));
+	float3 gas = Texture2DSample(Jets, JetsSampler, (float2(fmod(n, 4.0), floor(n / 4.0)) + uv) / float2(4.0, 8.0)).rgb;
+	there *= saturate((0.3 + at.x * 5.0 - abs(UV.y * 2.0 - 1.0)) * 6.0); // at the lips nothing beside it, where the sheet bleeds
+	there *= saturate(Room / lerp(3.0, 25.0, saturate(at.x * 5.0))); // between the jaws there is little room
+	float light = gas.r * there, seen = saturate(light * 5.0);
+	Opacity = saturate(seen * 0.9);
+	return fx.Skin(light, gas.g) * Glow * seen;
+}
 if (age <= 0.0 || age >= 1.0) return 0.0;
+if (kind == 7)
+{
+	float first = Look.z >= 4.0 ? 32.0 : 0.0, at = min(age * 31.0, 30.99), n = floor(at);
+	float3 gas = fx.Film(Billows, BillowsSampler, float2(UV.x, 1.0 - UV.y), first + n, first + n + 1.0, at - n);
+	float fade = saturate(Room / 22.0) * saturate((1.0 - age) * 4.0);
+	Opacity = saturate(gas.b * 1.15) * fade;
+	return (fx.Skin(gas.r * lerp(0.9, 0.75, age), gas.g) * Glow * saturate(gas.r * 6.0) + Smoke * saturate(1.0 - gas.r * 4.0)) * Opacity;
+}
 if (kind >= 5)
 {
 	float3 gas;
 	float fade;
-	if (kind == 5)
-	{
-		// Strength below 1: it only keeps a breath going, so it comes in open, without the round front of a new one.
-		bool more = Strength < 0.99;
-		float at = min(more ? lerp(10.0, 31.0, age) : age * 31.0, 30.99), n = floor(at), first = frac(Look.z * 13.0) > 0.5 ? 32.0 : 0.0;
-		gas = fx.Film(Jets, JetsSampler, float2(UV.x, 1.0 - UV.y), first + n, first + n + 1.0, at - n);
-		gas.r *= lerp(0.5, 1.0, saturate(at / 14.0)); // the round front of a young jet would be a pale disc
-		fade = saturate(age * (more ? 3.0 : 6.0)) * saturate((1.0 - age) * 4.0) * smoothstep(0.0, 0.1, UV.x); // no ball at the lips when it is born
-	}
-	else
-	{
-		float first = Look.z >= 4.0 ? 32.0 : 0.0, at = frac(Look.z) * 32.0, n = min(floor(at), 31.0);
-		gas = fx.Film(Licks, LicksSampler, float2(UV.x, 1.0 - UV.y), first + n, first + fmod(n + 1.0, 32.0), at - n);
-		fade = saturate(age * 7.0) * saturate((1.0 - age) * 3.0) * smoothstep(0.03, 0.3, UV.y + (fx.Noise(float2(UV.x * 5.0, seed)) - 0.5) * 0.2); // no flat foot
-	}
+	float first = Look.z >= 4.0 ? 32.0 : 0.0, at = frac(Look.z) * 32.0, n = min(floor(at), 31.0);
+	gas = fx.Film(Licks, LicksSampler, float2(UV.x, 1.0 - UV.y), first + n, first + fmod(n + 1.0, 32.0), at - n);
+	fade = saturate(age * 7.0) * saturate((1.0 - age) * 3.0) * smoothstep(0.03, 0.3, UV.y + (fx.Noise(float2(UV.x * 5.0, seed)) - 0.5) * 0.2); // no flat foot
 	fade *= saturate(Room / 30.0) * Strength;
 	float light = pow(gas.r, 1.43) * fade;
 	float seen = saturate(light * 2.4), soot = gas.b * fade * 0.8;

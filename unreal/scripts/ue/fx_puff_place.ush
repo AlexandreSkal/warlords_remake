@@ -1,9 +1,20 @@
 // Where a corner of a puff is now (T280). The CPU gives birth to a puff once;
-// this moves it until it is gone. Outputs: offset, Look (age 0-1, kind, seed).
+// this moves it until it is gone. Outputs: offset, Look (age 0-1, kind, seed, and for a jet where its end is).
 float age = (Time - Birth.w) / max(Speed.w, 0.01);
-Look = float3(age, Shape.w, Seed.x);
+Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 6.5)
+{
+	// A ball of fire that boils: its film was taken from this camera, so it always stands upright. It is braked by the air.
+	Look.z = frac(Seed.x * 7.31) + (frac(Seed.x * 13.0) > 0.5 ? 4.0 : 0.0);
+	float3 on = Birth.xyz + Speed.xyz * (1.0 - exp(-2.5 * t)) * 0.4;
+	float s, c;
+	sincos((frac(Seed.x * 3.7) - 0.5) * 0.9, s, c);
+	float2 q = (UV - 0.5) * float2(frac(Seed.x * 3.0) > 0.5 ? 1.0 : -1.0, 1.0);
+	q = float2(q.x * c - q.y * s, q.x * s + q.y * c) * lerp(Shape.y, Shape.z, 1.0 - (1.0 - age) * (1.0 - age));
+	return on + View.ViewToTranslatedWorld[0].xyz * q.x + View.ViewToTranslatedWorld[1].xyz * q.y - P;
+}
 if (Shape.w > 5.5)
 {
 	// A flame that climbs from its foot, upright in the world. Look.z: where its film is, and 4 more for the second film.
@@ -14,12 +25,16 @@ if (Shape.w > 5.5)
 }
 if (Shape.w > 4.5)
 {
-	// A breath: its film lies along the way from the mouth, turned to the eye.
-	float3 along = normalize(Speed.xyz);
+	// A breath: its film lies along the way from the mouth, turned to the eye. Its front flies at the speed of the missile, and when the
+	// mouth stops the end flies after it. Look.x and Look.w: both, in parts of the way; Look.z: where in the 32 pictures of its film it is.
+	float way = length(Speed.xyz);
+	Look.x = t * 2600.0 / way;
+	Look.w = (t - Shape.x) * 2600.0 / way;
+	Look.z = frac(Seed.x * 7.31) * 32.0 + t * 45.0;
+	float3 along = Speed.xyz / way;
 	float3 across = cross(along, View.ViewToTranslatedWorld[2].xyz);
 	across /= max(length(across), 0.05);
-	float3 mouth = Birth.xyz + float3(0, 0, Shape.x * smoothstep(0.2, 0.5, age));
-	return mouth + (Birth.xyz + Speed.xyz - mouth) * UV.x + across * (UV.y - 0.5) * (frac(Seed.x * 7.0) > 0.5 ? 1.0 : -1.0) * Shape.y - P;
+	return Birth.xyz + Speed.xyz * UV.x + across * (UV.y - 0.5) * (frac(Seed.x * 7.0) > 0.5 ? 1.0 : -1.0) * Shape.y - P;
 }
 bool thrown = Shape.w > 2.5 || Seed.y > 1.0; // drops, sparks and clods are not braked by the air
 float3 way = thrown ? Speed.xyz * t : Speed.xyz * (1.0 - exp(-2.0 * t)) * 0.5;

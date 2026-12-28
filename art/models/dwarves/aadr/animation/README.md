@@ -1,6 +1,6 @@
 # Dragon, clips (T510)
 
-Art step 8. Files are in the Hub under `animation/*` (all VA01). In place, 24 fps. It never stands:
+Art step 8. Files are in the Hub under `animation/*` (all VA01; Attack VA02, T586). In place, 24 fps. It never stands:
 **the height is in the clips** (`pelvis` 2 m above its rest place, as the Eagle).
 
 ```
@@ -15,7 +15,7 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 | Idle | 96, loop | Two slow shallow beats of 2 s, the second softer; banks a little, looks round, the tail sways | `Aadr.rle`: the same shallow glide |
 | Walk | 72, loop | Easy flight, `flySpeed` 400 cm/s | none, between the two |
 | Run | 52, loop | Deep beats: a high V, then the wings hang with drooping tips; `flySpeed` 580 cm/s, balance speed 14 is 571 | `AADRw.RLE` |
-| Attack | 44 | Wings back and high while it draws breath, then thrown ahead, open to the enemy; the neck goes down, the mouth opens and sweeps a little; one beat to recover | `AADRf.RLE`; the open mouth and the sweep are ours |
+| Attack | 44 | Wings back and high while it draws breath, then thrown ahead, open to the enemy; neck and head come down onto the line of the fire and hold still there with the mouth wide open; one beat to recover | `AADRf.RLE`; the open mouth is ours |
 | Death | 66 | Struck, rears up and roars, tips to its right, falls with the wings streaming up, one small bounce, the wings come down last. `land`: frame 30, for dust and sound | `AADRd.RLE`: only a cloud of pieces; the fall is ours |
 
 - No clip could be reused: no other unit in the Hub had these bones. The method and scripts are the Eagle's
@@ -26,10 +26,11 @@ python3 versus.py <checkout with reverse-engineering/extracted> <renders> Attack
 
 ## For steps 9 and 10
 
-- **The fire is not in the clips.** Effect at the mouth (bones `head` and `jaw`), along -Y of `head`, 34 to 43 degrees down:
-  `fire` frame 18 starts it, `hit` frame 21 is the damage, `fireEnd` frame 32 stops it.
-- In Unreal (T525) a cone of fire leaves on frame 18, from the mouth, 1.3 m in front and 2.4 m up (table `leaves` of
-  `content/mechanics/missile-flight.json`), pours for 0.55 s and does the damage when its front arrives (`UWarEffects::Pour`). At Speed 14 a blow lasts 0.85 s, so the clip plays
+- **The fire is not in the clips, but the head is made for it (T586).** From frame 17 to 37 `hold()` in `make_clips.py` turns `neck_01`, `neck_02` and
+  `head` so that the mouth looks along the jet, to a target 8 m ahead, and its corner stays within 12 cm of one place, 1.02 m in front and 2.67 m
+  up. That place is `leaves` in `content/mechanics/missile-flight.json`: change the two together; `verify.py` measures both. `fire` frame 18
+  starts it, `fireEnd` frame 37 stops it.
+- In Unreal the fire leaves on frame 18, pours for 0.37 s and does the damage when its front arrives (`UWarEffects::Pour`). At Speed 14 a blow lasts 0.85 s, so the clip plays
   at about twice its speed. The next breath follows 0.3 s after the last.
 - Take the speeds from `flySpeed` in `clips.json` (`fly_speeds`, see `unreal/units/eagle.json`). Life bar and click area go up to it.
 - In Run the wing tips come down to about 0.7 m over the floor.

@@ -57,10 +57,13 @@ if me_['loop']:
     inner, seam = (max(bend(i, b) for i in r for b in B[0]) for r in (range(1, k - 1), (0, k - 1))); check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f})')
     tip = C[:, of('wing_l') & (co0[:, 0] > 2.6), 2].mean(1) - at('wing_l_01')[:, 2]; print(f'     {c}: wing tip {tip.min():.2f} to {tip.max():.2f} m over the shoulder')
 if c == 'Attack':
-    e = me_['events']; check(gap(idle, B[0]) < 1e-3 and gap(idle, B[-1]) < 1e-3, 'Attack: starts and ends on Idle frame 1'); aim = np.array([-b['head'][:3, 1] for b in B]); down = np.degrees(np.arcsin(-aim[:, 2])); way = np.degrees(np.arctan2(aim[:, 0], -aim[:, 1]))
+    e = me_['events']; check(gap(idle, B[0]) < 1e-3 and gap(idle, B[-1]) < 1e-3, 'Attack: starts and ends on Idle frame 1')
     open_ = np.array([np.degrees(np.arccos(np.clip((np.trace(b['head'][:3, :3].T @ b['jaw'][:3, :3]) - 1) / 2, -1, 1))) for b in B]); r = slice(e['fire'] - 1, e['fireEnd'])
     check(open_[r].min() > 22 and open_[0] < 1 and open_[-1] < 1, f'Attack: the mouth is open {open_[r].min():.0f} to {open_[r].max():.0f} degrees from frame {e["fire"]} to {e["fireEnd"]}, shut at both ends')
-    check(12 < down[r].min() and down[r].max() < 45 and abs(way[r]).max() < 20, f'Attack: the breath goes {down[r].min():.0f} to {down[r].max():.0f} degrees down and at most {abs(way[r]).max():.0f} to the side')
+# The jet of the game runs from the corner of the mouth to the target: the open mouth must look along it and stay (T586).
+    low_ = np.array([d.value for d in me.attributes['jaw'].data]) == 1; tip = [np.flatnonzero(k)[co0[k, 1].argmin()] for k in (low_, ~low_)]; corner = at('jaw'); lips = C[:, tip].mean(1); unit = lambda v: v / np.linalg.norm(v, axis=1)[:, None]
+    off = np.degrees(np.arccos(np.clip((unit(lips - corner) * unit(np.array((0, -8, .35)) - corner)).sum(1), -1, 1))); stay = np.ptp(corner[r], axis=0).max(); check(off[r].max() < 5, f'Attack: the mouth looks along the jet, at most {off[r].max():.0f} degrees off it')
+    check(stay < .15, f'Attack: the corner of the mouth stays within {stay * 100:.0f} cm while the fire pours, at {-corner[r][:, 1].mean():.2f} m in front and {corner[r][:, 2].mean():.2f} up')
     tips = C[:, of('wing_l', 'wing_r') & (abs(co0[:, 0]) > 2.6), 1].mean(1); print(f'     Attack: wing tips farthest back at frame {tips.argmax() + 1}, farthest ahead at frame {tips.argmin() + 1}; mouth at {at("jaw")[e["hit"] - 1].round(2)}')
     check(e['fire'] <= tips.argmin() + 1 <= e['fireEnd'] and tips.argmax() + 1 < e['fire'], 'Attack: wings back before the fire, ahead during it')
 if c == 'Death':

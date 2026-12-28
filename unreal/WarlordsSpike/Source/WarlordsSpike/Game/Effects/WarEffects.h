@@ -12,7 +12,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Billow };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
@@ -20,7 +20,8 @@ enum class EWarStain : uint8 { Blood, Scorch, Dent, Light };
 /** The colour of what a body bleeds; the materials know it by its number. */
 enum class EWarBlood : uint8 { Red, Black, Green };
 
-/** One puff as it is born. A Jet is a whole breath: Speed is its way in cm and Falls how far its mouth goes up.
+/** One puff as it is born. A Jet is a whole breath, from its first flame to the last: Speed is its way in cm, Falls how
+ * many seconds it pours and Strength its length in parts of the 8 m its film shows. A Billow is a ball of fire that boils and turns to smoke.
  * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed. The graphics card does the rest until it is gone. */
 struct FWarPuff
 {
@@ -53,6 +54,10 @@ public:
 	int32 Trails() const;
 	/** Mouths that pour fire now. */
 	int32 Jets() const { return Breaths.Num(); }
+	/** How long a breath leaves the mouth. */
+	float PourSeconds() const { return BreathSeconds; }
+	/** How wide it bursts on the ground, in cm. */
+	float BurstWidth() const { return BreathWidth; }
 	EWarBlood BloodOf(const UWarBody& Body) const;
 
 	/** What the player chose: 0 none, 1 some, 2 much. */
@@ -85,11 +90,11 @@ public:
 private:
 	struct FLine { FVector From, To; double Born = 0.0, Ends = 0.0; float Seconds = 0.f, Top = 0.f, Width = 0.f, Tail = 0.f; };
 	struct FLying { EWarStain Kind; double Ends = 0.0; };
-	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Owed = 0.f, Rolls = 0.f, Smokes = 0.f, Marked = 0.f; int32 Jets = 0; };
+	struct FBreath { FVector From, To, End; TWeakObjectPtr<UWarBody> By; bool bOwned = false; double Began = 0.0; float Seconds = 0.f, Flight = 0.f, Owed = 0.f, Rolls = 0.f, Smokes = 0.f, Marked = 0.f; int32 Jets = 0, Balls = 0; };
 	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
 	/** A lamp that shines on what stands around a breath. */
-	void Shine(const FVector& At, float Strength);
+	void Shine(const FVector& At, float Strength, float Reach = 900.f);
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
@@ -123,6 +128,6 @@ private:
 	TArray<FCrumbling> Crumbles;
 	TSet<FName> DryTags, DryRaces, DryUnits;
 	int32 NextPuff = 0, NextStain = 0, NextLine = 0, MostStains = 0, MostFallen = 0;
-	float BreathSeconds = 0.f, BreathWidth = 0.f, MouthRises = 0.f, BreathLight = 0.f;
+	float BreathSeconds = 0.f, BreathWidth = 0.f, JetWidth = 0.f, BreathLight = 0.f;
 	float StainSeconds = 0.f, FadeSeconds = 0.f, LieSeconds = 0.f;
 };

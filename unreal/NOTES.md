@@ -1207,11 +1207,17 @@ timed by itself.
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
   multiplies the colour of the ground, so it keeps the light. It also colours what lies in the
   box, such as the hand of a body.
-- Breath of the Dragon (T525): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it. Fire (T536) is films of burning gas,
-  simulated by `scripts/blender/make_fire.py` and laid on sheets by `pack_fire.py`: kind Jet is one whole breath on a card from the mouth to
-  the target (`content/effects/fire-jet.png`), kind Lick a flame that turns for ever, for bodies and ground (`fire-lick.png`). The sheets hold
-  light, heat and soot; the colour comes from the heat, in `Burn` of `fx_puff_look.ush`. They never stream, or they are blurred. Length, width and the rise of the
-  mouth: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number, not a bone.
+- Breath of the Dragon (T525, new fire T586): missile kind `breath` in `missile-flight.json`; `UWarEffects::Pour` draws it. Fire is films of
+  burning gas, simulated by `scripts/blender/make_fire.py` and laid on sheets by `pack_fire.py`; the sheets hold light, heat and cover, the
+  colour comes from the heat in `fx_puff_look.ush`. They never stream, or they are blurred. Three kinds:
+  - Jet (`content/effects/fire-jet.png`): one card from the throat to the target. The shader moves its front and, when the mouth stops, its
+    end, both at 2600 cm/s as the missile.
+  - Billow (`fire-billow.png`): one ball that boils and burns out, taken from the angle of the game camera. Some 18 make the burst.
+  - Lick (`fire-lick.png`): a flame that turns for ever, for bodies and ground (T536).
+
+  Seconds, widths and light: `breath` in `content/effects/settings.json`. The bones move only on the graphics card, so the mouth is a number
+  (`leaves` in `missile-flight.json`), and the clip holds the head there while it breathes (`art/models/dwarves/aadr/animation/README.md`).
+  A quicker Dragon breathes shorter, as its clip. `FX_LOOK="-650 -190" film_effects.sh <dir> dragon 70 1100` with `LOOK_RES=2560x1440` films the mouth; much nearer the camera stands inside it.
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way. The CPU writes it at the start and at the end.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column

@@ -132,13 +132,13 @@
       "units": ["dwarves/aadr"],
       "tells": "The danger is a line, not a point.",
       "ours": [
-        "A jet of burning gas out of the mouth of the Dragon: dark red at the edge, amber, pale only in its heart. It opens into a cone, leaves smoke, small flames and black earth. Who is hit goes on burning, in flames that climb the body.",
-        "The fire is a film of real gas simulated in Blender, not drawn clouds (T536). In a match every breath of the Dragon looks like this; in the film the dwarves only stand there."
+        "A thin, dense jet out of the throat of the Dragon, in line with its head. Where it strikes it bursts into balls of fire that boil and roll on, with dark creases and black smoke, and leaves small flames and black earth. Who is hit goes on burning, in flames that climb the body.",
+        "Jet and balls are films of real gas simulated in Blender (T586). The head holds still while it breathes, and the jet stops before the mouth shuts. In a match every breath of the Dragon looks like this; in the film the dwarves only stand there."
       ],
       "clips": [
         {
           "file": "breath",
-          "label": "New fire (T536): the Dragon against a group of dwarves"
+          "label": "New fire (T586): the Dragon against a group of dwarves, from near, at the mouth and in the game camera"
         },
         {
           "file": "breath-before",
