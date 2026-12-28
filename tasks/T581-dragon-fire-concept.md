@@ -1,7 +1,7 @@
 ---
 id: T581
 title: The fire of the Dragon - concept of a new effect that fits its mouth
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T581-dragon-fire-concept
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at VFX, Concept (VA01) of the Dragon in the Hub and approve it or leave a note
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ correctly, in the right measures of its mouth. Only pictures, `vfx/concept`.
 - [x] The mouth of the real model measured in the attack clip
 - [x] `sheet.png` (six moments at one scale), `in-game.png` and `mouth.png` in the Hub, linked to the approved concept
 - [x] The burst is not wider than what it hurts (about 4.3 m; the breath hurts within 3 m around)
-- [ ] The owner approves the concept
+- [x] The owner approves the concept
 
 ## Implementer report
 
