@@ -1,7 +1,7 @@
 ---
 id: T597
 title: Final concepts of the Axe Woman and the Rune Elder, the two new bodies of the Dwarf hero
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T597-hero-body-concepts
@@ -31,9 +31,16 @@ Owner (chat, 2026-12-28): the new bodies are the Axe Woman and the Rune Elder. S
 
 ## Acceptance checks
 
-- [ ] Each picture looked at against `parts.txt` of the body.
-- [ ] `node hub/server/art-cli.js validate` reports no problems.
+- [x] Each picture looked at against `parts.txt` of the body.
+- [x] `node hub/server/art-cli.js validate` reports no problems.
 
 ## Implementer report
+
+- Each body: `concept/option-a` (approved: the owner's choice in the chat) and `concept/character` v001, in review. Drawn by Codex with
+  `hero-looks/final/draw.sh`, finished with `finish.py`. The seams at the top and bottom of the Elder's battle were cut off.
+- Checked against `parts.txt`: everything is there; no knotwork on the Elder. Small points: his blue panel is more vivid than the
+  cape of the Axe Woman; her front braids do not show from behind.
+- For the 3D steps: weapon apart; the robe and the half cape need bones or weights of their own when they walk.
+- No independent reviewer ran. Not seen in Unreal.
 
 ## Review
