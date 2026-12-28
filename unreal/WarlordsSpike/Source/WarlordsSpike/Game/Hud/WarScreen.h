@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Music/WarMusic.h"
+#include "Game/Sound/WarVolume.h"
 #include "Game/WarPlayerController.h"
 #include "Game/Weather/WarWeather.h"
 #include "WarScreen.generated.h"
@@ -174,6 +175,15 @@ public:
 	/** The panel to try sizes (T530): it lies beside the view, and the match goes on. */
 	bool IsTryOpen() const { return bTry && !bMenu && !ShowsEnd(); }
 	void OpenTry(bool bOpen);
+	/** The panel of the sounds (T584): beside the view as well, and over the start menu. */
+	bool IsSoundOpen() const { return bSound && !bMenu && !ShowsEnd(); }
+	void OpenSound(bool bOpen);
+	/** The slider the arrow keys move. */
+	EWarVolume SoundRow() const { return NowSound; }
+	/** Heard at once; the last step of a change lets a sound of that kind be heard with HearVolume. */
+	void SetVolume(EWarVolume Kind, int32 Percent);
+	void HearVolume(EWarVolume Kind);
+	void ResetVolumes();
 	/** Degrees the cameras look down, in the order of SetCamera. */
 	TArray<int32> Cameras() const;
 	int32 Camera() const;
@@ -228,6 +238,7 @@ private:
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
 	bool PressStartKey(const FKey& Key);
+	bool PressSoundKey(const FKey& Key);
 	void ReadKeys();
 	void ReadRally();
 	void LookAtMatch();
@@ -291,6 +302,8 @@ private:
 	int32 NowSpeed = 0;
 	bool bMenu = false;
 	bool bTry = false;
+	bool bSound = false;
+	EWarVolume NowSound = EWarVolume::All;
 	FString SaveNews;
 	bool bHadMode = false; // at the end of the last frame
 	bool bShowFull = false;

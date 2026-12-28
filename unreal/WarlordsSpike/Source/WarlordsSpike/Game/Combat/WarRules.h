@@ -19,6 +19,16 @@ struct FWarMissileKind
 	int32 Around = 0;  // a breath: how many beside the one it hits it burns at most
 };
 
+/** What a type throws around itself when it dies, from content/mechanics/death-explosion.json. */
+struct FWarDeathBurst
+{
+	const FWarMissileKind* Missile = nullptr;
+	float Seconds = 0.f;      // from its death to the burst of its clip
+	int32 Damage = 0;         // of one blast, before the armor
+	float Radius = 0.f;       // cm from where a blast lands to the edge of a body
+	TArray<FVector2D> Places; // cm from the unit
+};
+
 /** How a type fights, read once from its sheet and its rules. */
 struct FWarArms
 {
@@ -35,6 +45,7 @@ struct FWarArms
 	bool bSplashes = false;
 	bool bFlies = false;
 	bool bDwarfOnFoot = false;
+	TSharedPtr<const FWarDeathBurst> Death; // null: it just dies
 	FName Dread;             // terror, fear, awe or chaos it spreads
 	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
 

@@ -36,6 +36,8 @@ public:
 
 	/** Whether a line is being said now. */
 	bool IsSpeaking() const;
+	/** Of the next line. */
+	float Loudness() const;
 
 	/** A line that was not imported, for a test. Its name is that of the file, such as select-1. */
 	void Teach(FName Voice, FName Line, float Seconds);

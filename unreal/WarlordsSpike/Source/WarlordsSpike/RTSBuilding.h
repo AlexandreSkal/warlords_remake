@@ -90,6 +90,13 @@ public:
 	void SetBanners(const FLinearColor& Colour);
 	const FLinearColor& GetBanners() const { return Banners; }
 
+	/**
+	 * How far, in cm of the model from its middle, its works may reach to +X, -X, +Y and -Y; 0 is without end. What
+	 * would stand farther out is not shown, nor a crane that does not fit whole.
+	 */
+	void SetFree(const FVector4f& Reach) { Free = Reach; }
+	const FVector4f& GetFree() const { return Free; }
+
 	/** Its lamps and what glows in it. */
 	void SetFire(bool bBurns);
 
@@ -117,6 +124,7 @@ private:
 	void HangLamps();
 
 	bool bFire = true;
+	FVector4f Free = FVector4f(0.f, 0.f, 0.f, 0.f);
 	float RaisedTo = 0.f; // where the work stands by the rules
 	float RaiseSeconds = 1.f;
 

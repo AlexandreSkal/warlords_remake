@@ -161,23 +161,38 @@ bool FWarPlaceTest::RunTest(const FString&)
 WAR_TEST(FWarRoomTest, "Buildings.Room")
 bool FWarRoomTest::RunTest(const FString&)
 {
-	// T569: the works for the next level of a Citadel stand beside it, 4 cells to each side.
+	// T585: a base takes the ground of its cells and no more. Its works stay clear of who stands beside it.
 	FTown Town;
 	const float Cell = War::BuildCell();
 	const auto Why = [&](FName Type, float X, float Y) { return Town.Buildings->WhyNotPlace(1, Type, FVector(X, Y, 0.f) * Cell, 0); };
 	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
+	TestTrue(TEXT("alone its works go as far as they like"), Citadel->FreeForWorks() == FVector4f(0.f, 0.f, 0.f, 0.f));
 	for (const float Side : {-1.f, 1.f})
 	{
-		TestTrue(TEXT("an Armory beside it would stand in its works"), Why(TEXT("armory"), 0.f, Side * 7.f).Contains(TEXT("Citadel needs room")));
-		TestTrue(TEXT("also with only a cell of it"), Why(TEXT("armory"), 0.f, Side * 10.f).Contains(TEXT("Citadel needs room")));
-		TestEqual(TEXT("past them it may"), Why(TEXT("armory"), 0.f, Side * 11.f), FString());
+		TestEqual(TEXT("wall to wall beside it"), Why(TEXT("armory"), 0.f, Side * 7.f), FString());
+		TestTrue(TEXT("not a cell nearer"), Why(TEXT("armory"), 0.f, Side * 6.f).Contains(TEXT("way")));
 	}
-	Citadel->Level = 5;
-	TestEqual(TEXT("no level is left: wall to wall"), Why(TEXT("armory"), 0.f, 7.f), FString());
+	Town.Building(TEXT("armory"), 0.f, 8.f * Cell);
+	UWarBuilding* Behind = Town.Building(TEXT("armory"), -9.f * Cell, 0.f);
+	const FVector4f Free = Citadel->FreeForWorks() / Cell;
+	TestTrue(FString::Printf(TEXT("then to where the neighbours begin: %s"), *Free.ToString()), Free.Equals(FVector4f(0.f, 6.f, 5.f, 0.f), 0.01f));
+	Behind->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("a fallen one leaves its side free"), Citadel->FreeForWorks().Y, 0.f);
+	const UWarBuilding* Aslant = Town.Buildings->SpawnBuilding(TEXT("citadel"), 1, FVector(0.f, -40.f * Cell, 0.f), 2, true);
+	Town.Buildings->SpawnBuilding(TEXT("wall"), 1, FVector(0.f, -34.f * Cell, 0.f), 0, true);
+	TestTrue(TEXT("as it looks itself: turned, +Y of the land is before it"), FMath::IsNearlyEqual(Aslant->FreeForWorks().X / Cell, 5.f, 0.01f) && Aslant->FreeForWorks().Z == 0.f);
+	Town.World->GetSubsystem<UWarEconomy>()->SpawnMine(EWarResource::Gold, 1, FVector(0.f, -48.f * Cell, 0.f));
+	TestTrue(TEXT("a mine counts too"), Aslant->FreeForWorks().Y > 4.f * Cell && Aslant->FreeForWorks().Y < 8.f * Cell);
+	if (ARTSBuilding* Model = Cast<ARTSBuilding>(Citadel->GetOwner()))
+	{
+		Town.Do(TEXT("upgrade"), Citadel);
+		Town.Run(1.f);
+		TestTrue(TEXT("its model is told, in its own cm"), FMath::IsNearlyEqual(Model->GetFree().Z, 5.f * Cell / War::ModelScale(), 1.f));
+		const TArray<float>& Told = CastChecked<UStaticMeshComponent>(Model->GetRootComponent())->GetCustomPrimitiveData().Data;
+		TestTrue(TEXT("and its material"), Told.Num() > 8 && Told[7] == Model->GetFree().Z);
+	}
 
 	Town.Building(TEXT("armory"), 0.f, 40.f * Cell);
-	TestTrue(TEXT("a new Citadel asks the same of what stands there"), Why(TEXT("citadel"), 0.f, 47.f).Contains(TEXT("Citadel needs room")));
-	TestEqual(TEXT("and gets it farther away"), Why(TEXT("citadel"), 0.f, 51.f), FString());
 	TestTrue(TEXT("a corner its shape leaves open is not for another building"), Why(TEXT("armory"), 5.f, 45.f).Contains(TEXT("way")));
 	TestEqual(TEXT("corner to corner is"), Why(TEXT("armory"), 6.f, 46.f), FString());
 
@@ -190,7 +205,7 @@ bool FWarRoomTest::RunTest(const FString&)
 WAR_TEST(FWarWorksTest, "Buildings.Works")
 bool FWarWorksTest::RunTest(const FString&)
 {
-	// T569: what is seen of a level, and of the work for it, stays on the ground that is kept free.
+	// T569: what is seen of a finished level stays on the ground that is closed to others.
 	constexpr double Over = 25.0; // cm of cloth and clay past a cell
 	int32 Seen = 0;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
@@ -199,25 +214,18 @@ bool FWarWorksTest::RunTest(const FString&)
 		for (int32 Level = 1; Level <= Plan.Levels.Num(); ++Level)
 		{
 			const ARTSBuilding* Look = Cast<ARTSBuilding>(WarBuildingLook::ClassOf(Each.Key, Level)->GetDefaultObject());
-			const auto Fits = [&](const TCHAR* What, const UStaticMesh* Mesh, bool bRoom)
+			if (!Look || !Look->Finished)
 			{
-				if (Mesh)
-				{
-					FBox Box = Mesh->GetBoundingBox(); // without what is added for pieces that move
-					Box.Max -= Mesh->GetPositiveBoundsExtension();
-					Box.Min += Mesh->GetNegativeBoundsExtension();
-					const FWarPlot Plot = Plan.Plot(FVector::ZeroVector, 0, 1, bRoom);
-					const FBox2D Ground(Plot.Middle - Plot.Half - FVector2D(Over), Plot.Middle + Plot.Half + FVector2D(Over));
-					const FVector2D Low = FVector2D(Box.Min) * War::ModelScale(), High = FVector2D(Box.Max) * War::ModelScale();
-					TestTrue(FString::Printf(TEXT("%s %d, %s: %s to %s"), *Each.Key.ToString(), Level, What, *Low.ToString(), *High.ToString()), Ground.IsInside(FBox2D(Low, High)));
-					++Seen;
-				}
-			};
-			if (Look)
-			{
-				Fits(TEXT("finished"), Look->Finished, false);
-				Fits(TEXT("its work"), Level > 1 ? Look->FromBelow.Get() : nullptr, true);
+				continue;
 			}
+			FBox Box = Look->Finished->GetBoundingBox(); // without what is added for pieces that move
+			Box.Max -= Look->Finished->GetPositiveBoundsExtension();
+			Box.Min += Look->Finished->GetNegativeBoundsExtension();
+			const FWarPlot Plot = Plan.Plot(FVector::ZeroVector, 0);
+			const FBox2D Ground(Plot.Middle - Plot.Half - FVector2D(Over), Plot.Middle + Plot.Half + FVector2D(Over));
+			const FVector2D Low = FVector2D(Box.Min) * War::ModelScale(), High = FVector2D(Box.Max) * War::ModelScale();
+			TestTrue(FString::Printf(TEXT("%s %d: %s to %s"), *Each.Key.ToString(), Level, *Low.ToString(), *High.ToString()), Ground.IsInside(FBox2D(Low, High)));
+			++Seen;
 		}
 	}
 	if (!Seen)

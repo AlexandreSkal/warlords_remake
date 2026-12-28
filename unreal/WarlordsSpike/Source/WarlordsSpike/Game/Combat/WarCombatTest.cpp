@@ -315,6 +315,34 @@ bool FWarCombatBreathTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatTitanDeathTest, "Combat.TitanDeath")
+bool FWarCombatTitanDeathTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	const FName Type(TEXT("dwarf-infantry"));
+	UWarUnit* Titan = Test.Unit(TEXT("titan-dwarf"), 2, 0.f, 0.f);
+	// Two of the ten places of the rule, 5 cells and 7 cells away, and one nobody throws to.
+	UWarUnit* Enemy = Test.Dummy(Type, 1, -1000.f, 1000.f);
+	UWarUnit* Friend = Test.Dummy(Type, 2, 1400.f, 800.f);
+	UWarUnit* Far = Test.Dummy(Type, 1, 5000.f, 0.f);
+	TMap<UWarBody*, float> Lost;
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { Lost.FindOrAdd(&Body) += Amount; });
+	Titan->Hurt(100000.f, nullptr);
+	Lost.Reset();
+	TestEqual(TEXT("ten blasts are on their way"), Test.Missiles.InTheAir().Num(), 10);
+	Test.Run(1.f);
+	TestTrue(TEXT("nobody is hurt before he bursts"), Lost.IsEmpty());
+	Test.Run(4.f);
+	TestEqual(TEXT("all have landed"), Test.Missiles.InTheAir().Num(), 0);
+	const float Whole = WarRules::Through(150, Test.Combat.Fighter(*Enemy).Armor[int32(EWarDamage::Magic)]);
+	TestEqual(TEXT("an enemy where one lands takes its damage once"), Lost.FindRef(Enemy), Whole);
+	TestEqual(TEXT("so does one of his own side"), Lost.FindRef(Friend), Whole);
+	TestFalse(TEXT("nobody out of their reach"), Lost.Contains(Far));
+	Enemy->Hurt(1000000.f, nullptr);
+	TestEqual(TEXT("a soldier throws nothing"), Test.Missiles.InTheAir().Num(), 0);
+	return true;
+}
+
 WAR_TEST(FWarCombatMissileTest, "Combat.Missiles")
 bool FWarCombatMissileTest::RunTest(const FString&)
 {

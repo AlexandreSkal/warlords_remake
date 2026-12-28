@@ -83,6 +83,30 @@ namespace
 		return FString();
 	}
 
+	/** Null when no missile is named for it: its clip would not burst. */
+	TSharedPtr<const FWarDeathBurst> DeathBurst(const FString& Unit)
+	{
+		const FWarCatalog& Values = FWarCatalog::Get();
+		const FName Mechanic(TEXT("death-explosion"));
+		const FWarTable* Bursts = Values.Table(Mechanic, TEXT("bursts"));
+		const FWarTable* Places = Values.Table(Mechanic, TEXT("places"));
+		const FWarMissileKind* Kind = FTables::Get().Kind(FName(*Word(TEXT("death-explosion"), TEXT("bursts"), Unit)));
+		if (!Bursts || !Places || !Kind)
+		{
+			return nullptr;
+		}
+		const TSharedRef<FWarDeathBurst> Made = MakeShared<FWarDeathBurst>();
+		Made->Missile = Kind;
+		Made->Seconds = Bursts->At(Unit, 2);
+		Made->Damage = FMath::RoundToInt32(Values.Number(Mechanic, TEXT("damage")));
+		Made->Radius = Values.Number(Mechanic, TEXT("radius")) * War::Cell;
+		for (const TArray<FString>& Row : Places->Rows)
+		{
+			Made->Places.Emplace(FCString::Atof(*Row[0]) * War::Cell, FCString::Atof(*Row[1]) * War::Cell);
+		}
+		return Made;
+	}
+
 	FWarArms Read(const FWarSheet& Sheet)
 	{
 		const FTables& Tables = FTables::Get();
@@ -144,6 +168,10 @@ namespace
 				FString Effect = TEXT("terror");
 				Params->TryGetStringField(TEXT("effect"), Effect);
 				Arms.Dread = FName(*Effect);
+			}
+			else if (Mechanic == TEXT("death-explosion"))
+			{
+				Arms.Death = DeathBurst(Id);
 			}
 			Arms.bIgnoresArmor |= Mechanic == TEXT("ignore-armor");
 			Arms.bResistsMissiles |= Mechanic == TEXT("missile-resistance");

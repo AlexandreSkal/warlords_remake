@@ -187,6 +187,28 @@
         "westeros": "A dragon sets a building on fire in the trailer."
       }
     },
+    "lightning": {
+      "name": "Lightning of the Titan",
+      "state": "made",
+      "units": ["dwarves/atdx"],
+      "tells": "Who struck, and when he dies: get away from him, friends too.",
+      "ours": [
+        "Attack: a ball of lightning leaps from the hammer of the king with a bolt behind it, bursts on its target and creeps over the ground.",
+        "Death: the orb grows round him and bursts; nothing of him flies off. Ten balls of lightning fly out in arcs, and each opens a ring of lightning where it comes down.",
+        "The ring is as wide as what it hurts: 4 cells. The ten places are those of WBC2."
+      ],
+      "clips": [
+        {
+          "file": "titan-death",
+          "label": "Death: the orb, ten balls and their rings"
+        },
+        {
+          "file": "titan",
+          "label": "Attack on a group of dwarves, by the rules"
+        }
+      ],
+      "games": {}
+    },
     "magic": {
       "name": "Spells and hero abilities",
       "state": "idea",
