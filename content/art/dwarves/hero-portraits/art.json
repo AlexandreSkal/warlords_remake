@@ -7,8 +7,8 @@
   "kind": "screen",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -34,8 +34,8 @@
       "title": "Guerreiro"
     },
     "concept/option-b": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -61,8 +61,8 @@
       "title": "Ancião das Runas"
     },
     "concept/option-c": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -87,140 +87,275 @@
       ],
       "title": "Guerreira do Machado"
     },
-    "concept/option-d": {
+    "concept/option-i": {
       "approved": null,
       "status": "review",
       "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-28T19:59:58.326Z",
+          "created": "2026-12-28T20:05:52.230Z",
           "author": "claude",
-          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "note": "Another face for the body of option-a (T595)",
           "basedOn": null,
           "files": [
             {
               "name": "portrait.png",
               "kind": "image",
               "store": "content",
-              "size": 1881088,
-              "sha256": "4211344e62030fed9fbd0daaeab774568bd5e405dc375565d0606bcc65488006"
+              "size": 1850983,
+              "sha256": "ef244d71ce42fefbfe3bd6fdbb130bbb9ffea7505e75ae618e0e75b8d69a93c9"
             }
           ],
           "tool": null,
           "verdict": null,
-          "code": "VD01"
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VI01"
         }
       ],
-      "title": "Mestre da Forja"
+      "title": "Guerreiro: Jovem Campeão"
     },
-    "concept/option-e": {
+    "concept/option-j": {
       "approved": null,
       "status": "review",
       "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-28T19:59:58.372Z",
+          "created": "2026-12-28T20:05:52.276Z",
           "author": "claude",
-          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "note": "Another face for the body of option-a (T595)",
           "basedOn": null,
           "files": [
             {
               "name": "portrait.png",
               "kind": "image",
               "store": "content",
-              "size": 1937831,
-              "sha256": "e6dafb0b6f7eca47e2bd30df54eab9d10ed2b4714390a27a2e6483c8f98b4621"
+              "size": 1896882,
+              "sha256": "ed004c69c8f040b5fe09d4b3a774fb13b7783bc4148aabd495091791ed076714"
             }
           ],
           "tool": null,
           "verdict": null,
-          "code": "VE01"
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VJ01"
         }
       ],
-      "title": "Caçador da Montanha"
+      "title": "Guerreiro: Velho Comandante"
     },
-    "concept/option-f": {
+    "concept/option-k": {
       "approved": null,
       "status": "review",
       "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-28T19:59:58.416Z",
+          "created": "2026-12-28T20:05:52.320Z",
           "author": "claude",
-          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "note": "Another face for the body of option-a (T595)",
           "basedOn": null,
           "files": [
             {
               "name": "portrait.png",
               "kind": "image",
               "store": "content",
-              "size": 1854255,
-              "sha256": "59e53a3ae200498351ad438488a013d35412c4cd7c614e636065c00a6ce10bf7"
+              "size": 1796316,
+              "sha256": "61326b9c215ac7e45a854a0b463badb84a1953ec1e59ced63c67d9f9abfdaff0"
             }
           ],
           "tool": null,
           "verdict": null,
-          "code": "VF01"
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VK01"
         }
       ],
-      "title": "Rainha das Minas"
+      "title": "Guerreiro: Quebra-Ossos"
     },
-    "concept/option-g": {
+    "concept/option-l": {
       "approved": null,
       "status": "review",
       "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-28T19:59:58.461Z",
+          "created": "2026-12-28T20:05:52.363Z",
           "author": "claude",
-          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "note": "Another face for the body of option-b (T595)",
           "basedOn": null,
           "files": [
             {
               "name": "portrait.png",
               "kind": "image",
               "store": "content",
-              "size": 1973520,
-              "sha256": "b14189619a747eef81f7ee7440b36197e2838665984aee72c06f9bfd6f8fbeca"
+              "size": 1978512,
+              "sha256": "79ef91f66a0b1c8d03a900b3c7c7c4fc7beaa0024717ef9f8198b08ca89702d7"
             }
           ],
           "tool": null,
           "verdict": null,
-          "code": "VG01"
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VL01"
         }
       ],
-      "title": "Jovem Capitã"
+      "title": "Ancião: Vidente Cego"
     },
-    "concept/option-h": {
+    "concept/option-m": {
       "approved": null,
       "status": "review",
       "requests": [],
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-28T19:59:58.504Z",
+          "created": "2026-12-28T20:05:52.408Z",
           "author": "claude",
-          "note": "Portrait to choose from, in the style of the cards (T595)",
+          "note": "Another face for the body of option-b (T595)",
           "basedOn": null,
           "files": [
             {
               "name": "portrait.png",
               "kind": "image",
               "store": "content",
-              "size": 2006910,
-              "sha256": "63b428955d4daa644a81534d0308d1256c91fe1d741fe9e4aa06c56dff5e05e7"
+              "size": 1907051,
+              "sha256": "e902ad8e5e99906f98afff20a06954866a2aa18e6f999a7f9a46dfe03faa9be2"
             }
           ],
           "tool": null,
           "verdict": null,
-          "code": "VH01"
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VM01"
         }
       ],
-      "title": "Veterano Caolho"
+      "title": "Ancião: Guardião das Runas"
+    },
+    "concept/option-n": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:05:52.453Z",
+          "author": "claude",
+          "note": "Another face for the body of option-b (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2002971,
+              "sha256": "1ec32381b1c85138644c301a8c41dc779d9cca828016c3aa8532f0311e5d7f44"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-b@v001"
+          ],
+          "code": "VN01"
+        }
+      ],
+      "title": "Ancião: Sábio Severo"
+    },
+    "concept/option-o": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:05:52.499Z",
+          "author": "claude",
+          "note": "Another face for the body of option-c (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1840098,
+              "sha256": "bc401fc12f69cbc8b95a18f528dbef0c231f905cadcda38099b42a31af9b6817"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VO01"
+        }
+      ],
+      "title": "Guerreira: Jovem Lâmina"
+    },
+    "concept/option-p": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:05:52.549Z",
+          "author": "claude",
+          "note": "Another face for the body of option-c (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1875225,
+              "sha256": "491ad9ad7fae13c4a792bd6c4e95269ecb845125b9a8b0933a59bcabfe2a6cb9"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VP01"
+        }
+      ],
+      "title": "Guerreira: Matriarca"
+    },
+    "concept/option-q": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T20:05:52.596Z",
+          "author": "claude",
+          "note": "Another face for the body of option-c (T595)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1808242,
+              "sha256": "aa90714984f9f2ca12cffda05c00335df9f991a03ee32f8d5e0868d3032d7adb"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VQ01"
+        }
+      ],
+      "title": "Guerreira: Filha da Forja"
     }
   }
 }
