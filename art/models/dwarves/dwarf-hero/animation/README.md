@@ -34,3 +34,6 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 - Not made: sheet `a` (looks around) and sheet `s` (raises the hammer to cast; the game has no hero spells yet).
 - The timing is ours: the duration of a WBC2 frame was not found.
 - `-vs-wbc2` films hold WBC2 art: media folder only, never git.
+- In Unreal (T593): Walk 81 and Run 434 cm/s as imported, so Run plays at 0.97 for his 421. A group goes at the pace of its slowest:
+  beside infantry (333) Run plays at 0.77, beside siege and the Runelord (286) at 0.66 and beside Berserkers (250) at 0.58, a slow run
+  under the 0.75 of the standard. The feet do not slide. A jog of about 270 cm/s would close the gap; Walk only plays under about 190.

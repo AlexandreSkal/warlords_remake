@@ -34,9 +34,7 @@ UClass* WarStandIn::UnitClass(FName Type)
 	{
 		return Kept;
 	}
-	// The hero borrows the Dwarf Lord's model until he has his own (T248, 16).
-	const FString Model = Type == TEXT("dwarf-hero") ? TEXT("dwarf-lord") : Type.ToString();
-	const FString File = FPaths::ProjectDir() / TEXT("../units") / Model + TEXT(".json");
+	const FString File = FPaths::ProjectDir() / TEXT("../units") / Type.ToString() + TEXT(".json");
 	FString Text;
 	TSharedPtr<FJsonObject> Json;
 	if (FPaths::FileExists(File) && FFileHelper::LoadFileToString(Text, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json)

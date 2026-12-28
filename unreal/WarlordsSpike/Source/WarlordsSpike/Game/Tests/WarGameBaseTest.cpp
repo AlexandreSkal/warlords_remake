@@ -4,6 +4,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
 #include "Game/WarPlayerController.h"
+#include "Game/WarStandIn.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -394,6 +395,8 @@ bool FWarColoursTest::RunTest(const FString&)
 		const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
 		TestTrue(FString::Printf(TEXT("%s of the second side wears red"), Type), Clips && Clips->GetCloth().Equals(Red->Cloth) && Clips->GetCloth().R > 2.f * Clips->GetCloth().B);
 	}
+	UClass* Hero = WarStandIn::UnitClass(TEXT("dwarf-hero"));
+	TestEqual(TEXT("the Dwarf Hero has a body of his own"), Hero ? Hero->GetName() : FString(), FString(TEXT("BP_DwarfHeroUnit_C")));
 	return true;
 }
 
