@@ -1,7 +1,7 @@
 ---
 id: T572
 title: Dwarf Hero T-pose, pieces and views
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T572-dwarf-hero-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: accept body, standard, hammer and head band with their views in the Hub, or ask for a change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ gear, each piece alone and the four sides of each. Steps `gear` and `views`.
 - [x] `concept/body` in T-pose without gear; `standard`, `hammer` and `headband` alone; 2048 px, white.
 - [x] Four sides of each in `views/`; `check_views.py` passes.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted them; then mark `gear` and `views`.
+- [x] Owner accepted them (2026-12-27); marked `gear` and `views`.
 
 ## Implementer report
 

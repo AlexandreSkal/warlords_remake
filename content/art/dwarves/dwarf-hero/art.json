@@ -413,8 +413,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -452,8 +452,8 @@
       "title": "Corpo em T-pose"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -512,8 +512,8 @@
       "title": "Corpo em T-pose"
     },
     "concept/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -551,8 +551,8 @@
       "title": "Estandarte"
     },
     "views/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -611,8 +611,8 @@
       "title": "Estandarte"
     },
     "concept/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -650,8 +650,8 @@
       "title": "Martelo de guerra"
     },
     "views/hammer": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -710,8 +710,8 @@
       "title": "Martelo de guerra"
     },
     "concept/headband": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -749,8 +749,8 @@
       "title": "Faixa de aço"
     },
     "views/headband": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -818,6 +818,16 @@
     "concept": {
       "done": "2026-12-28T00:03:39.460Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-28T00:19:46.011Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-28T00:19:46.079Z",
+      "by": "agent",
       "concept": "v001"
     }
   }
