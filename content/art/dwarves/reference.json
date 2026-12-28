@@ -116,6 +116,46 @@
       "name": "Titan dwarf",
       "file": "extracted/reference-sheets/dwarves/titan-dwarf-portrait.png",
       "take": ""
+    },
+    {
+      "id": "moria-axe",
+      "group": "Middle-earth games",
+      "name": "Dwarf with an axe, Return to Moria",
+      "file": "media/references/dwarves/moria-axe.webp",
+      "take": "Beard in thick braids with rings; dark plate with wear on the edges",
+      "url": "https://store.steampowered.com/app/2933130/"
+    },
+    {
+      "id": "moria-lord",
+      "group": "Middle-earth games",
+      "name": "Dwarf on the stairs, Return to Moria",
+      "file": "media/references/dwarves/moria-lord.webp",
+      "take": "The whole body: short legs, big hands and boots, beard to the belt",
+      "url": "https://store.steampowered.com/app/2933130/"
+    },
+    {
+      "id": "north-champion",
+      "group": "Middle-earth games",
+      "name": "Dwarf champion, War in the North",
+      "file": "media/references/dwarves/north-champion.webp",
+      "take": "Wide and low stance; layers of mail, leather and plate that were really worn",
+      "url": "https://store.steampowered.com/app/2523770/"
+    },
+    {
+      "id": "h5-spearman",
+      "group": "Heroes of Might and Magic",
+      "name": "Spear thrower, Hammers of Fate",
+      "file": "media/references/dwarves/h5-spearman.webp",
+      "take": "Bald head, forked beard, spears in a basket: one clear silhouette. Too cartoonish in the face",
+      "url": "https://store.steampowered.com/app/15380/"
+    },
+    {
+      "id": "h5-mammoth",
+      "group": "Heroes of Might and Magic",
+      "name": "Rune mage on a mammoth, Hammers of Fate",
+      "file": "media/references/dwarves/h5-mammoth.webp",
+      "take": "A people of the snow; the beast as big as a house",
+      "url": "https://store.steampowered.com/app/15380/"
     }
   ],
   "links": [

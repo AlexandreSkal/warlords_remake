@@ -2,13 +2,13 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "minotaurs",
-  "background": "",
-  "prompt": "",
+  "background": "A free people of herders in dry, high hills. They are old, older than the kingdoms below, and remember every road and every insult. They speak little, slowly, and do what they said.\n\nThe herd is everything: hide, wool, horn, rope and food come from it, and a minotaur would no more hurt a cow than a person would a cousin. Bronze they take or trade; what they own is big, simple and mended for generations. War is the anger of a patient animal: it takes long to come, and then nothing stops it.\n\nIn other worlds the minotaur is a slave or a guard in a maze. Here he is nobody's: no chains, no collar, no master.\n\nWBC2 gives the bull's head low between the shoulders, the thick muzzle, the wide horns and the great axe. Baldur's Gate 3 gives the real animal: weight, hair and hide. Heroes V gives the hooves and the shaggy legs.",
+  "prompt": "PEOPLE: a Minotaur, herder and warrior of dry highlands in a dark, grown-up fantasy war game. A thinking being with the head of a real bull, not a man in a mask and not a monster.\nBODY: 2.10 m to the top of the skull, horns above it; about 7 heads tall; very wide high shoulders, a neck as thick as the head, a hump of mane behind it; a heavy working bull with a thick waist and some fat, not a bodybuilder. Legs straight like a man's, knees forward, big cloven hooves, no tail. Human hands with five thick fingers.\nHEAD: the head of a real highland bull at its natural size, carried low and forward: long broad muzzle, wet dark nose, wide-set nostrils, ears of cattle that hang sideways under the horns. No human nose, lips or chin.\nEYES: dark, brown, wet and calm, at the sides of the skull, with heavy lids: this is where the person is seen. No glow, no red.\nHORNS: thick at the root, set wide, pale with dark tips, old chips and cracks; each one has its own curve. Longer in the old.\nCOAT: short coarse hair over the whole body, from dark brown to dun, black or grey; shaggy dark mane on head, neck, shoulders and shins, matted in big clumps. Grey muzzle in the old.\nWOMEN: the same bull-like strength, a narrower and longer head, thinner horns that rise like a lyre, finer mane in thick braids; body covered with felt and hide.\nCLOTHES: few and heavy: raw hide, thick matted wool, felt, horn, bone buckles, hemp rope, a little old dark bronze. No iron, no mail, no plate, no chains, no nose ring.\nTEAM COLOUR: one large felt cloth in blue (#2F5FA8) over a shoulder or round the body. Nothing else is blue.\nWEAPON: huge, blunt and simple: a dull bronze axe or a hammer on a rough beam.\nFEELING: slow, heavy, proud, patient; dangerous when it ends.\nIMAGE: realistic like a photograph of an animal, natural hair, worn real materials; no cartoon, no skulls, no runes, no text.",
   "images": [
     {
       "id": "wbc2-face-minotaur",
       "group": "WBC2, portraits",
-      "name": "Minotau picture",
+      "name": "Minotaur picture",
       "file": "extracted/xcr/HeroFaces/Minotaur.bmp",
       "take": ""
     },
@@ -39,8 +39,49 @@
       "name": "Titan minotaur",
       "file": "extracted/reference-sheets/minotaurs/titan-minotaur-portrait.png",
       "take": ""
+    },
+    {
+      "id": "h5-minotaur",
+      "group": "Heroes of Might and Magic",
+      "name": "Minotaur of the Dungeon, Heroes V",
+      "file": "media/references/minotaurs/h5-minotaur.webp",
+      "take": "Hooves, shaggy legs, two axes. There he is a slave in chains; ours is free, and is not green",
+      "url": "https://store.steampowered.com/app/15170/"
+    },
+    {
+      "id": "bg3-minotaur",
+      "group": "Baldur's Gate 3",
+      "name": "Minotaur, Baldur's Gate 3",
+      "file": "media/references/minotaurs/bg3-minotaur.webp",
+      "take": "A real bull's head on a heavy body, wide horns, short coat of hair, hide round the hips. The best one",
+      "url": "https://store.steampowered.com/app/1086940/"
     }
   ],
   "links": [],
-  "proofs": []
+  "proofs": [
+    {
+      "id": "proof-man",
+      "name": "Man in his prime",
+      "file": "media/references/minotaurs/proof-man-54d6368e.webp",
+      "prompt": "54d6368e3a5be5a85cd4ea147617ca1d4b07d45869fb81284ccca9cb126adebe"
+    },
+    {
+      "id": "proof-woman",
+      "name": "Woman in her prime",
+      "file": "media/references/minotaurs/proof-woman-54d6368e.webp",
+      "prompt": "54d6368e3a5be5a85cd4ea147617ca1d4b07d45869fb81284ccca9cb126adebe"
+    },
+    {
+      "id": "proof-elder",
+      "name": "Elder",
+      "file": "media/references/minotaurs/proof-elder-54d6368e.webp",
+      "prompt": "54d6368e3a5be5a85cd4ea147617ca1d4b07d45869fb81284ccca9cb126adebe"
+    },
+    {
+      "id": "proof-body",
+      "name": "Whole body",
+      "file": "media/references/minotaurs/proof-body-54d6368e.webp",
+      "prompt": "54d6368e3a5be5a85cd4ea147617ca1d4b07d45869fb81284ccca9cb126adebe"
+    }
+  ]
 }

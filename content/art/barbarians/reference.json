@@ -2,7 +2,7 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "barbarians",
-  "background": "Free clans of riders on a cold, windy plain without cities. They follow the herds, hunt with the spear and settle a quarrel with it too. A camp is taken down in a morning; what a person owns is on the body or on the horse.\n\nThey fight half naked because fear is the first weapon: before a battle the clan paints itself, and the paint says whose side a warrior is on. Teeth and claws are worn by the one who killed the beast. Bronze and gold come from raids and are worn as trophies; iron is for blades only.\n\nNext to the Humans they are taller, harder and prouder: no farmer, no uniform, nothing clean or straight. Next to the Orcs they are people: beautiful, clever, with songs and laws of their own.\n\nWBC2 gives the paint, the blue-black hair, the mohawk, the fang necklace, the spear and the horse. The Picts give the painted body, the Scythians the riders. It is an invented people: no dress, feathers or signs of a people that lives today.",
+  "background": "Free clans of riders on a cold, windy plain without cities. They follow the herds, hunt with the spear and settle a quarrel with it too. A camp is taken down in a morning; what a person owns is on the body or on the horse.\n\nThey fight half naked because fear is the first weapon: before a battle the clan paints itself, and the paint says whose side a warrior is on. Teeth and claws are worn by the one who killed the beast. Bronze and gold come from raids and are worn as trophies; iron is for blades only.\n\nNext to the Humans they are taller, harder and prouder: no farmer, no uniform, nothing clean or straight. Next to the Orcs they are people: beautiful, clever, with songs and laws of their own.\n\nWBC2 gives the paint, the blue-black hair, the mohawk, the fang necklace, the spear and the horse. The Dunlendings of Middle-earth give the grievance: hill folk driven from their land, who want it back. Heroes V and Master of Magic give the loaded saddle, the furs and the rage. The Picts give the painted body, the Scythians the riders. It is an invented people: no dress, feathers or signs of a people that lives today.",
   "prompt": "PEOPLE: a Barbarian of the high plains, from an invented people of riders and hunters in a dark, grown-up fantasy war game. Not a Viking, not a Roman, not a Native American, not a prehistoric man.\nBODY: tall, 1.85 m, about 7.5 heads; long strong limbs, wide shoulders, sinewy and heavy like a wrestler who rides and runs all day; real muscles with old scars, never a bodybuilder. Women are as tall, strong and scarred as the men.\nFACE: a handsome, hard human face: long and bony, high wide cheekbones, straight strong nose, deep-set bright eyes with a direct, fearless look, heavy straight eyebrows, wide jaw. Skin burnt by sun and wind, any natural tone, creased early round the eyes. Men are clean-shaven or stubbled, never a full beard: that is the Dwarves.\nHAIR: thick, rough, never combed; blue-black or dark brown; long and loose in the wind, or a tall mohawk, or a shaved head with one long tail. Bone, leather and bronze rings in it.\nWAR PAINT, the sign of the race: broad flat hand-made strokes of worn blue (#2F5FA8) over face, chest and arms, two to four big shapes that read from far away; dry, cracked and rubbed off at the edges like real clay paint. No fine lines, spirals, knotwork, runes or letters. It is the colour of the team: nothing else is blue.\nCLOTHES: little and heavy: raw fur over one shoulder, thick scarred hide, coarse brown wool, wraps of fur round shins and wrists; a necklace of big fangs. One piece of dented old bronze or gold from a raid, worn as a trophy. No plate armour, no mail, no horned helmet, no feathers, no clean cloth.\nFEELING: proud, wild, awake; dignity, never a brute or a fool.\nIMAGE: realistic, natural proportions, worn real materials, no cartoon, no plastic skin, no modern haircut, no text.",
   "images": [
     {
@@ -83,53 +83,20 @@
       "take": "Bronze helmet with a crest as a trophy"
     },
     {
-      "id": "aoe2-38",
-      "group": "Age of Empires II",
-      "name": "Berserk",
-      "file": "extracted/aoe2/icons/units/38.png",
-      "take": "What we do not want: Viking, horned helmet, red beard"
+      "id": "h5-rider",
+      "group": "Heroes of Might and Magic",
+      "name": "Rider of the steppe clans, Tribes of the East",
+      "file": "media/references/barbarians/h5-rider.webp",
+      "take": "A house on a saddle: furs, rolled blankets, bags, a skull on the banner pole. He is an Orc there: take the gear, not the body",
+      "url": "https://store.steampowered.com/app/15370/"
     },
     {
-      "id": "aoe2-47",
-      "group": "Age of Empires II",
-      "name": "Woad Raider",
-      "file": "extracted/aoe2/icons/units/47.png",
-      "take": "Painted, bare to the waist, runs into the fight"
-    },
-    {
-      "id": "aoe2-475",
-      "group": "Age of Empires II",
-      "name": "Elite Woad Raider",
-      "file": "extracted/aoe2/icons/units/475.png",
-      "take": "Bronze and gold on a bare body"
-    },
-    {
-      "id": "aoe2-46",
-      "group": "Age of Empires II",
-      "name": "Throwing Axeman",
-      "file": "extracted/aoe2/icons/units/46.png",
-      "take": "Not ours: a beard and mail"
-    },
-    {
-      "id": "aoe2-50",
-      "group": "Age of Empires II",
-      "name": "Huskarl",
-      "file": "extracted/aoe2/icons/units/50.png",
-      "take": "Not ours: too much armour"
-    },
-    {
-      "id": "aoe2-105",
-      "group": "Age of Empires II",
-      "name": "Tarkan",
-      "file": "extracted/aoe2/icons/units/105.png",
-      "take": "Rider in hide and fur"
-    },
-    {
-      "id": "aoe2-433",
-      "group": "Age of Empires II",
-      "name": "Xianbei Raider",
-      "file": "extracted/aoe2/icons/units/433.png",
-      "take": "Light rider, topknot"
+      "id": "mom-barbarian",
+      "group": "Master of Magic",
+      "name": "Barbarian, Master of Magic (2022)",
+      "file": "media/references/barbarians/mom-barbarian.webp",
+      "take": "The rage and the heavy fur over a bare chest. Not the red beard: that reads as a Dwarf or a Viking",
+      "url": "https://store.steampowered.com/app/1623070/"
     },
     {
       "id": "pictish-warrior",
@@ -149,6 +116,16 @@
     }
   ],
   "links": [
+    {
+      "name": "Dunlendings, The War of the Rohirrim (Weta Workshop)",
+      "url": "https://wetaworkshopdesignstudio.artstation.com/projects/2BQE4y",
+      "take": "Rugged hill folk driven out of their land by the horse-lords: a people with a grievance, not savages"
+    },
+    {
+      "name": "Barbarians of Master of Magic",
+      "url": "https://masterofmagic.fandom.com/wiki/Barbarian",
+      "take": "Small bands of hunters and herders; berserkers and axe throwers"
+    },
     {
       "name": "A tattooed Viking made in 3D (80.lv)",
       "url": "https://80.lv/articles/breakdown-fierce-tattooed-viking-created-in-3d",

@@ -2,8 +2,8 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "daemons",
-  "background": "",
-  "prompt": "",
+  "background": "Nobody has seen where they come from; the summoner only opens the door. They are not the devil of a church and do not tempt or bargain. They are a kind of animal that thinks, that has eaten other worlds bare and has now found this one.\n\nThey rule the air. The strong lead and the weak are food, so each one shows what it has survived: scars, broken spurs, horn that grew back crooked. They make nothing. The old gold they wear belonged to peoples that are gone.\n\nNext to the Orcs they are no tribe with a home and songs. Next to the Undead they are hot, alive and hungry.\n\nWBC2 gives the red hide, the bone that grows out of the skull, the needle teeth and the bat wings. The Inferno of Heroes gives the mass and the burnt land; Middle-earth gives the rule that a demon is a shape in the dark first and a face second.",
+  "prompt": "PEOPLE: a Daemon, a thinking beast from another world in a dark, grown-up fantasy war game. A real animal that nobody has seen before; not a cartoon devil, not a red man with horns, not a dragon.\nBODY: 2.60 m, about 8 heads tall with a small head and hardly any neck; very broad shoulders, thick arms and thighs, narrower waist; shins that widen to big clawed feet; long hands with dark claws. No tail.\nWINGS: bat wings from the back, together twice as wide as the body is tall, thick at the bones, thin and torn at the edges, one large claw at each top joint.\nHEAD: a big, heavy, horrible skull with hide stretched so thin over it that the bone shapes show: deep hollow temples and cheeks, a brow like a shelf, two torn slits for a nose, a short blunt muzzle, a jaw too wide for the skull. No lips: the gums are bare and long, thin, uneven needle teeth stand in them, dark at the root. The mouth hangs a little open or is clenched, corners DOWN; it never smiles or grins. No hair, no outer ears. Not a lizard, not a dinosaur, not a snake.\nEYES: small, sunk in black hollows far under the brow, wet dark amber with a small pupil: old, clever and hungry; no glow.\nBONE: what WBC2 shows first: olive-grey bone grows out of the head through torn, scarred skin, as a ridge over brow and cheekbones and as horns. Horns are thick at the root, ribbed, chipped and crooked, never the same twice: short broken stumps on a common warrior, a great heavy crown of them on heroes, queens, summoners and elders. More spurs on jaw, shoulders and elbows. Only the great flying beast, the unit called Daemon, has no horns.\nSKIN: thick hide of a real animal, dull dark brick red (#AF4A37) going to brown-black on skull, back and hands; dry, creased, scarred, thin and tight over bone; no smooth or shiny red. No cracks with light, no flames, no slime, no gore.\nFEMALES: as large and as hard; narrower skull, longer horns swept back, chest plated with bone and hide; no human beauty.\nCLOTHES: almost none and no armour: a heavy belt of old gold (#A27C41) from a dead people, dark worn leather, a short frayed cloth round the hips.\nTEAM COLOUR: worn blue paint (#2F5FA8) on the wing skin, both sides, and the blue of the hip cloth. Nothing else is blue.\nFEELING: a predator that thinks; you are food and it knows your name. Frightening without any pose.\nIMAGE: realistic like a photograph of a large animal, natural light on real skin; no cartoon, no neon, no runes, no text.",
   "images": [
     {
       "id": "wbc2-face-daemon",
@@ -67,8 +67,57 @@
       "name": "Titan daemon",
       "file": "extracted/reference-sheets/daemons/titan-daemon-portrait.png",
       "take": ""
+    },
+    {
+      "id": "h6-prince",
+      "group": "Heroes of Might and Magic",
+      "name": "Prince of Hate, Heroes VI",
+      "file": "media/references/daemons/h6-prince.webp",
+      "take": "Mass, horns and tail; heat inside the skin. Too much fire for us",
+      "url": "https://store.steampowered.com/app/48220/"
+    },
+    {
+      "id": "h5-inferno",
+      "group": "Heroes of Might and Magic",
+      "name": "Inferno, Heroes V",
+      "file": "media/references/daemons/h5-inferno.webp",
+      "take": "Their land: dry rock, ash, a black tower",
+      "url": "https://store.steampowered.com/app/15170/"
+    },
+    {
+      "id": "bg3-tiefling",
+      "group": "Baldur's Gate 3",
+      "name": "Horned warrior, Baldur's Gate 3",
+      "file": "media/references/daemons/bg3-tiefling.webp",
+      "take": "How horns, red skin and scars sit on a face that thinks. Too human for a Daemon",
+      "url": "https://store.steampowered.com/app/1086940/"
     }
   ],
   "links": [],
-  "proofs": []
+  "proofs": [
+    {
+      "id": "proof-man",
+      "name": "Man in his prime",
+      "file": "media/references/daemons/proof-man-81d324d2.webp",
+      "prompt": "81d324d29f46ad42316952754478052679c73be4e7bed00aa5bcd9eb3042da8b"
+    },
+    {
+      "id": "proof-woman",
+      "name": "Woman in her prime",
+      "file": "media/references/daemons/proof-woman-81d324d2.webp",
+      "prompt": "81d324d29f46ad42316952754478052679c73be4e7bed00aa5bcd9eb3042da8b"
+    },
+    {
+      "id": "proof-elder",
+      "name": "Elder",
+      "file": "media/references/daemons/proof-elder-81d324d2.webp",
+      "prompt": "81d324d29f46ad42316952754478052679c73be4e7bed00aa5bcd9eb3042da8b"
+    },
+    {
+      "id": "proof-body",
+      "name": "Whole body",
+      "file": "media/references/daemons/proof-body-81d324d2.webp",
+      "prompt": "81d324d29f46ad42316952754478052679c73be4e7bed00aa5bcd9eb3042da8b"
+    }
+  ]
 }

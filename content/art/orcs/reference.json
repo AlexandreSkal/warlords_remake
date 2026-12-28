@@ -95,6 +95,62 @@
       "name": "Titan orc",
       "file": "extracted/reference-sheets/orcs/titan-orc-portrait.png",
       "take": ""
+    },
+    {
+      "id": "mordor-uruk",
+      "group": "Middle-earth games",
+      "name": "Uruk, Shadow of Mordor",
+      "file": "media/references/orcs/mordor-uruk.webp",
+      "take": "Each one is a person: scars, burnt skin, bad teeth, iron nailed on leather",
+      "url": "https://store.steampowered.com/app/241930/"
+    },
+    {
+      "id": "war-uruks",
+      "group": "Middle-earth games",
+      "name": "Uruks and an olog, Shadow of War",
+      "file": "media/references/orcs/war-uruks.webp",
+      "take": "Different sizes in one army; gear made of anything",
+      "url": "https://store.steampowered.com/app/356190/"
+    },
+    {
+      "id": "war-siege",
+      "group": "Middle-earth games",
+      "name": "Siege, Shadow of War",
+      "file": "media/references/orcs/war-siege.webp",
+      "take": "War machines, beasts and banners of the horde",
+      "url": "https://store.steampowered.com/app/356190/"
+    },
+    {
+      "id": "moria-goblin-pair",
+      "group": "Middle-earth games",
+      "name": "Goblins, Return to Moria",
+      "file": "media/references/orcs/moria-goblin-pair.webp",
+      "take": "The small ones: thin, long arms, big ears, quick",
+      "url": "https://store.steampowered.com/app/2933130/"
+    },
+    {
+      "id": "north-troll",
+      "group": "Middle-earth games",
+      "name": "Troll, War in the North",
+      "file": "media/references/orcs/north-troll.webp",
+      "take": "Heavy belly, small eyes, skin like stone",
+      "url": "https://store.steampowered.com/app/2523770/"
+    },
+    {
+      "id": "h5-orc-rider",
+      "group": "Heroes of Might and Magic",
+      "name": "Rider, Tribes of the East",
+      "file": "media/references/orcs/h5-orc-rider.webp",
+      "take": "Free tribes, not slaves: bone, skull banner, furs",
+      "url": "https://store.steampowered.com/app/15370/"
+    },
+    {
+      "id": "mom-orc",
+      "group": "Master of Magic",
+      "name": "Orc, Master of Magic (2022)",
+      "file": "media/references/orcs/mom-orc.webp",
+      "take": "Low brow, tusks, wide ears. Too red",
+      "url": "https://store.steampowered.com/app/1623070/"
     }
   ],
   "links": [],
