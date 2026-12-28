@@ -10,6 +10,9 @@ class UWarBody;
 class UWarMissiles;
 class UWarUnit;
 
+/** A blow arrives, well aimed or not, before it hurts. */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnBlow, const UWarBody& /*By*/, const UWarBody& /*Target*/);
+
 /**
  * Fighting: the orders Attack, AttackMove, Hold, Patrol, Guard and Cast, what
  * units and towers do by themselves, blows and shots, fear, the hero's hold on
@@ -48,6 +51,8 @@ public:
 	FVector2f ShotReach(const UWarBody& Body) const;
 	/** No edge of it is farther than this from its middle, in cm. */
 	static float Reach(const UWarBody& Body);
+
+	FWarOnBlow OnBlow;
 
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;

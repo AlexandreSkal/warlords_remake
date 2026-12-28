@@ -76,6 +76,7 @@ bool UWarMissiles::MayHit(const FWarShot& Shot, const UWarBody& Body) const
 void UWarMissiles::Strike(FWarShot& Shot, UWarBody& Body, float Share)
 {
 	Shot.Struck.Add(&Body);
+	OnStruck.Broadcast(Shot, Body);
 	const int32 Damage = WarRules::ShotDamage(Shot.By, Combat->Fighter(Body));
 	if (Damage > 0)
 	{
