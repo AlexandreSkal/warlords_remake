@@ -1,7 +1,7 @@
 ---
 id: T605
 title: High detail walls with their real shapes and materials
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T605-walls-high-textured
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/body VB02 of the Walls and Gate in the Hub and approve it or ask for another
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -49,3 +49,4 @@ model, the light model and the game were made another way and were right.
 ## Review
 
 Own review only; no independent critic ran.
+The owner approved VB02 on 2026-12-28.
