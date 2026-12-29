@@ -1,0 +1,111 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "thrall",
+  "name": "Thrall",
+  "unitId": "thrall",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.429Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093236,
+              "sha256": "b05c0d2d0398a0fccd5ee32e8aa41814f0de5bdb1bf9f2ba6662ec9f896ec995"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2870007,
+              "sha256": "9d95ec1d03b6f9dc79d6163b8bb9b49fe289c46a2034e03c8118907fe936125b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every WBC2 part; hands, sandals and the long flap behind agree in the three views"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Braços e Pano Azul"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.554Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1592901,
+              "sha256": "952ca3eec77b549d1ffaadca8e0d8f3f281db13c795f8106ac9d74b5684f29e3"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093236,
+              "sha256": "b05c0d2d0398a0fccd5ee32e8aa41814f0de5bdb1bf9f2ba6662ec9f896ec995"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2870007,
+              "sha256": "9d95ec1d03b6f9dc79d6163b8bb9b49fe289c46a2034e03c8118907fe936125b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:02.731Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:02.777Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

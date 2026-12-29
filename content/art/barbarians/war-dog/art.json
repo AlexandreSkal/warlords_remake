@@ -1,0 +1,111 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "war-dog",
+  "name": "War Dog",
+  "unitId": "war-dog",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:03.724Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2796932,
+              "sha256": "3602eb5ecd17cfb1663ea2730e4168da57360263f1b4313b31fe1ac18960369c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2715392,
+              "sha256": "d0e030320c46ba4b35c3420e07ca5e57154e0252e3253630a16d00cce5146add"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second drawing: plates blue enough to read from far away, the row ends in the middle of the back"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Fera Malhada de Placas Azuis"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:03.851Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2386014,
+              "sha256": "88c255abfa259f00bba292b88f98656a074871325f4158f01fb0f1079cfaf586"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2796932,
+              "sha256": "3602eb5ecd17cfb1663ea2730e4168da57360263f1b4313b31fe1ac18960369c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2715392,
+              "sha256": "d0e030320c46ba4b35c3420e07ca5e57154e0252e3253630a16d00cce5146add"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:04.027Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:04.079Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

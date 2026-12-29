@@ -1,0 +1,111 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "titan-barbarian",
+  "name": "Titan (Barbarian)",
+  "unitId": "titan-barbarian",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:04.164Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3099121,
+              "sha256": "2d849af09c9d99439036912158ab70d04c3489800e34466c1b6423414a2d8add"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2779510,
+              "sha256": "e4de37fad60b9492566962d33188a1667b45634a0e1fa9cc96c145b86405bc59"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Third drawing: two blue bands on every wing, one on the tail, in all three views"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Elmo de Ouro e Cavalo Alado"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:04.292Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723553,
+              "sha256": "de39c521fc966dc54b00dc0fb7f59f9afd030a4ea8f30d5b643870c22162395c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3099121,
+              "sha256": "2d849af09c9d99439036912158ab70d04c3489800e34466c1b6423414a2d8add"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2779510,
+              "sha256": "e4de37fad60b9492566962d33188a1667b45634a0e1fa9cc96c145b86405bc59"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:04.468Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:04.518Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}
