@@ -96,12 +96,12 @@ export function createUpgrades({ content, media, reference }) {
     return items.length && await onCards(art) ? summary(items.map(item => withArt(item, art))) : null;
   }
 
-  // Every building of every race with upgrades, with art or without.
-  async function overview() {
+  // Every building of every race with upgrades, or of `only` one, with art or without.
+  async function overview(only = null) {
     const [loaded, records] = await Promise.all([load(), json(join(reference, 'buildings.json'), [])]);
     const names = new Map(records.map(({ code, name }) => [String(code).toLowerCase(), String(name).replace(/ \d+$/, '')]));
     const races = [];
-    for (const race of new Set(loaded.rows.map(row => row.race))) {
+    for (const race of new Set(loaded.rows.map(row => row.race).filter(race => !only || race === only))) {
       const buildings = [];
       const all = (await raceArt(content, race)).filter(art => art.kind === 'building');
       for (const code of new Set(loaded.rows.filter(row => row.race === race && row.building).map(row => row.building.toLowerCase()))) {
