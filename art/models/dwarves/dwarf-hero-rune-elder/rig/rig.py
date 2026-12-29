@@ -90,7 +90,7 @@ if '--show' in sys.argv:                                         # paint the gro
     nt = me.materials[0].node_tree; a = nt.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'groups'
     nt.links.new(a.outputs[0], next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Base Color']); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'show.blend')); sys.exit()
 
-print('BANNER vertices', banner.add(rig, o, grip, piece=1, hold=-grip['standard']['butt']))
+print('BANNER vertices', banner.add_cloth(rig, o, grip, piece=1, hold=-grip['standard']['butt']))
 world = rod.matrix_world.copy(); rod.parent = rig; rod.parent_type = 'BONE'; rod.parent_bone = 'weapon_r'; bpy.context.view_layer.update(); rod.matrix_world = world
 
 if os.path.abspath(src) != os.path.abspath(out): shutil.copy(os.path.join(src, 'grip.json'), out)

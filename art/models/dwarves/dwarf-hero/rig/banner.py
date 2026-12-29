@@ -21,9 +21,9 @@ def frame(grip, hold=HOLD):
     return Matrix.Translation(g['at']) @ Matrix((x, -front, up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -hold))
 
 
-def add(rig, o, grip, piece=3, hold=HOLD):
-    """The six bones and their weights, for the mesh o whose attribute `part` is `piece` on the standard; the other hero bodies use it too (T604)."""
-    M = frame(grip, hold); g = grip['standard']; me = o.data
+def add_cloth(rig, o, grip, piece=3, hold=HOLD):
+    """Add the six bones to the rig and weight the cloth of the standard to them; piece: its number in the attribute `part`; hold: height of the hand on the pole. Also used by the other hero bodies (T606)."""
+    me = o.data; M = frame(grip, hold); g = grip['standard']
     bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for name, at in PLACE.items():
         e = rig.data.edit_bones.new(name); e.head = M @ Vector(at); e.tail = e.head + Vector(g['front']) * .08; e.align_roll(Vector(g['edge'])); e.parent = rig.data.edit_bones['tail_01' if name == 'tail_02' else 'weapon_l']; e.use_connect = False
@@ -59,13 +59,13 @@ def add(rig, o, grip, piece=3, hold=HOLD):
 def main():
     src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'dwarf-hero.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
-    rig, o = bpy.data.objects['Armature'], bpy.data.objects['DwarfHero']; cloth, tail = add(rig, o, grip)
+    rig, o = bpy.data.objects['Armature'], bpy.data.objects['DwarfHero']; cloth, loose = add_cloth(rig, o, grip)
     if os.path.abspath(src) != os.path.abspath(out): shutil.copy(os.path.join(src, 'grip.json'), out)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'dwarf-hero.blend'), compress=True); bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'dwarf-hero.glb'), export_format='GLB', export_animations=False, export_tangents=True)
     bpy.ops.export_scene.fbx(filepath=os.path.join(out, 'SK_DwarfHero.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False,
                              use_armature_deform_only=False, mesh_smooth_type='FACE', bake_anim=False, path_mode='COPY', embed_textures=True)
-    print('BANNER', cloth, 'vertices, loose end', tail, ',', len(rig.data.bones), 'bones')
+    print('BANNER', cloth, 'vertices, loose end', loose, ',', len(rig.data.bones), 'bones')
 
 
 if __name__ == '__main__': main()
