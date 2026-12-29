@@ -506,8 +506,8 @@
       "title": "Modelo leve"
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -689,8 +689,8 @@
       "title": "Personagem montada"
     },
     "rig/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -928,8 +928,8 @@
       "title": "Esqueleto"
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1047,8 +1047,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1166,8 +1166,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1271,8 +1271,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1390,8 +1390,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1507,6 +1507,77 @@
           "code": "VA02"
         }
       ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:38:45.527Z",
+          "author": "claude",
+          "note": "She lifts the standard, waves it to her right and to her left and plants it again, after WBC2 sheet c; repeats while she converts, 72 frames (T614)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 696369,
+              "sha256": "15294a225fe89f005ac4aedb9d288c27d8246722c19bf1f1b5166981a53f2d8f"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 799487,
+              "sha256": "eb98883cc4f46fad9703ec9d903b25f548e6023b1bf6a560d6194adeaf5e1f79"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 612139,
+              "sha256": "555e26fa8a595358858febecef3e64ba9d840f2e1c08b94e196665d5ac643368"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1543920,
+              "sha256": "7f44ebe637b0742e432f034c65407edebdfc8af6e8109a249c107be3681ed182"
+            },
+            {
+              "name": "A_AxeWoman_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 423980,
+              "sha256": "a3c7118a05222007ee201084eb47eb8fef2e604d3db223c0f8a4845937ea9efa"
+            },
+            {
+              "name": "axe-woman-clips.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14965549,
+              "sha256": "6ec6112afcd9fcbf1f2ab101e4ed2f025bcc9706421791d351684c965581ebd9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py and cape_sim.py, dwarf-hero/animation/banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: hand on the pole, nothing cut, the loop closes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Convert"
     }
   },
   "steps": {
