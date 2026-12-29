@@ -1,12 +1,12 @@
 # The larger Etheria (T618)
 
 A proposal: the campaign map of WBC2 rebuilt as real terrain and larger. Its mountains stay the frame; the land inside them doubles in
-length, with new shores and isles in the inner sea, more rivers and a climate for each civilization round its castle. 116 provinces,
-49 new. Everything is made by script; nothing heavy is in git.
+length, with new shores and isles in the inner sea, more rivers and a climate for each civilization round its castle. 117 provinces,
+50 new. Everything is made by script; nothing heavy is in git.
 Hub: `/game/ui`, "Map of Etheria", option C. Files: `~/Projects/warlords-media/world/etheria/inside/`.
 The first proposal (options A and B, new land outside the mountains) is in git at `8509e572`; the owner turned it down.
 
-- `plan.py`: the plan, to edit: realms and their climate, coasts, chains, rivers, woods, lakes, volcanoes, and the name, realm and idea
+- `plan.py`: the plan, to edit: realms and their climate, coasts, isles that are moved, chains, rivers, woods, lakes, volcanoes, and the name, realm and idea
   of each new province. It writes `world.json`. All points are pixels of the flat WBC2 map, from 0 to 1536.
 - `stretch.py`: where a point of the old map lies on the world, and back.
 - `climates.py`: colours, rock, snow and trees of each climate.

@@ -15,10 +15,9 @@ import numpy as np
 from scipy import ndimage as nd
 
 sys.path.insert(0, str(Path(__file__).parent))
-import plane
 import stretch
 from climates import CLIMATES
-from world import OLD, load_plan
+from world import OLD, load_old, load_plan
 
 CASTLES = {"Bane's Citadel": "snow", "Ohtar": "horn", "Khaz-Tor": "coal", "Siria": "farm", "Firewoods": "feywild", "Kor": "badland", "Silvermyr": "greenwood",
            "Yrm": "dusk", "Lunarion": "silver", "Daros": "savanna", "Sundered Isle": "burnt", "Drak-Dum": "moor"}
@@ -27,10 +26,10 @@ BEHIND = (0, 7, 8, 17, 30, 31, 46, 66)                            # provinces of
 
 def main(folder, campaign):
     plan, failed = load_plan(), []
-    old, terrain = np.load(folder / "maps.npz"), np.load(folder / "terrain.npz")
+    (old, places), terrain = load_old(folder, plan, campaign), np.load(folder / "terrain.npz")
     province, height = terrain["province"], terrain["height"]
     names = {row["id"]: row["name"] for row in json.loads(campaign.read_text())}
-    points = {row["id"]: stretch.to_world(*(part * OLD for part in plane.to_map(row["x"], row["y"]))) for row in json.loads(campaign.read_text())}
+    points = {number: stretch.to_world(*place) for number, place in places.items()}
     names |= {100 + i: place["name"] for i, place in enumerate(plan["provinces"])}
 
     def check(good, text):
@@ -76,7 +75,7 @@ def main(folder, campaign):
     for number in range(100, 100 + len(plan["provinces"])):
         labels, count = nd.label(province == number)
         sizes = np.sort(np.bincount(labels.ravel())[1:])[::-1]
-        isles = names[number] in ("Corsair Isles", "Pearl Isles")
+        isles = names[number] in ("Wisp Isles", "Pearl Isles")
         if not count or (not isles and sizes[0] < 0.9 * sizes.sum()):
             check(False, f"{names[number]} is in pieces {sizes[:4]}")
         smallest = min(smallest, (names[number], int(sizes.sum())), key=lambda item: item[1])
