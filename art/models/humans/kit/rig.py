@@ -1,0 +1,122 @@
+"""Put the shared humanoid skeleton in a joined Human and weight it (T607, method of the Peasant, T303).
+
+blender -b --python-exit-code 1 -P rig.py -- <unit> <dir with <unit>-joined.blend> <out dir> [--show]
+Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; joints and bands from ../<unit>/rig/unit.py.
+Cloth below the belt follows both thighs, mixed over the middle. The piece in the right hand has a bone of its own,
+`weapon_r` under `hand_r`: +Y to its head, +Z to its flat side (as the RuneLord, T218). --show paints the groups.
+"""
+import json, os, runpy, shutil, sys
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools'), os.path.join(HERE, '../../dwarves/dwarf-infantry/light')]
+from humanoid_rig import build_armature, BONES
+from bake import _pixels
+
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']
+os.makedirs(out, exist_ok=True)
+bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '-joined.blend'))
+o = bpy.data.objects[N]; me = o.data; n = len(me.vertices)
+co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
+
+
+def middle(axis, at, keep, width=.03):
+    k = skin & keep & (abs(co[:, axis] - at) < width); assert k.sum() > 5, (axis, at); return (co[k].min(0) + co[k].max(0)) / 2
+
+
+leg, arm = (lambda z: middle(2, z, (X > .02) & (X < .3))), (lambda x: middle(0, x, Z > 1.2))
+knee, ankle, el, wr = leg(Q['knee']), leg(Q['ankle']), arm(Q['elbow']), arm(Q['wrist'])
+T = U['trunk']; J = {**T, 'lowerarm_l': (Q['el'], el[1] + .004, el[2]), 'hand_l': (Q['wr'], wr[1] - .004, wr[2]), 'calf_l': (knee[0], knee[1] - .006, Q['knee']), 'foot_l': (ankle[0], ankle[1] + .006, .100), 'ball_l': (ankle[0] + .012, -.090, .030)}
+Z0 = {k: v[2] for k, v in T.items()}
+print('JOINTS', {k: tuple(round(float(c), 3) for c in v) for k, v in J.items()})
+rig = build_armature(J)
+
+names = [b['name'] for b in BONES]; ix = {k: i for i, k in enumerate(names)}
+def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def chain(t, keys):
+    r = np.zeros((n, len(names)))
+    for k, a, b in keys: r[:, ix[k]] += (ramp(t, *a) if a else 1.) * (1 - ramp(t, *b) if b else 1.)
+    return r
+def only(**k):
+    r = np.zeros((n, len(names)))
+    for b, w in k.items(): r[:, ix[b]] = w
+    return r
+
+
+def band(a, w=.055): return (Z0[a] - w, Z0[a] + w)
+S1, S2, S3, NK, HD = band('spine_01'), band('spine_02'), band('spine_03'), band('neck_01', .025), band('head', .030)
+W = chain(Z, [('pelvis', None, S1), ('spine_01', S1, S2), ('spine_02', S2, S3), ('spine_03', S3, NK), ('neck_01', NK, HD), ('head', HD, None)])
+W[skin & (Z > Z0['head'] + .03)] = only(head=1.)[0]
+chin = skin & (Z > Z0['neck_01'] + .035) & (abs(X) < .15) & ((Y < -.035) | (np.hypot(X, Y - .03) > .085)); W[chin] = only(head=1.)[0]        # chin, and what hangs from cap or hood
+# mean colour round every vertex: blue wool, ochre trousers
+px = _pixels(bpy.data.images[unit.replace('-', '_') + '_color']); size = px.shape[0]; rgb = np.zeros((n, 3)); cnt = np.zeros(n); uv = me.uv_layers[0].data
+for p in me.polygons:
+    q = [np.array(uv[l].uv) for l in p.loop_indices]; c = np.mean(q, axis=0)
+    for l, u in zip(p.loop_indices, q):
+        i = me.loops[l].vertex_index
+        for t in (.3, .5, .7): w = u * t + c * (1 - t); rgb[i] += px[int(w[1] * size) % size, int(w[0] * size) % size, :3]; cnt[i] += 1
+rgb /= cnt[:, None]; edges = np.array([e.vertices[:] for e in me.edges])
+def around(f):
+    s, c = np.zeros(n), np.zeros(n)
+    for a, b in ((0, 1), (1, 0)): np.add.at(s, edges[:, a], f[edges[:, b]]); np.add.at(c, edges[:, a], 1)
+    return s / np.maximum(c, 1)
+no = np.array([v.normal for v in me.vertices])
+
+# --- arms: skin and top of the sleeve with the bone; low cloth stays partly with the chest ------------------------------
+ARM_LOW, SLACK, END = U['low_sleeve'], U['slack'], U['sleeve_end']; A, B = J['lowerarm_l'][0], J['hand_l'][0]                                       # the cloth below this height is loose; how much of it stays with the chest
+sleeve = skin & (Z > 1.10) & (abs(X) > .15) & (abs(X) < END)
+for s, q in ((1, 'l'), (-1, 'r')):
+    d = X * s; w = chain(d, [('spine_03', None, (.085, .165)), ('clavicle_' + q, (.085, .165), (.150, .235)), ('upperarm_' + q, (.150, .235), (A - .030, A + .035)), ('lowerarm_' + q, (A - .030, A + .035), (B - .025, B + .010)), ('hand_' + q, (B - .025, B + .010), None)])
+    cloth = sleeve & (d > 0) & (d < END)
+    slack = np.where(cloth, SLACK * ramp(-Z, -ARM_LOW, -(ARM_LOW - .13)), 0)[:, None]; w = w * (1 - slack) + only(spine_03=1.) * slack
+    low = ramp(Z, 1.08, 1.22); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, .17, .22)))[:, None]; free = (skin & (Z > 1.0) & (Z < 1.45))[:, None]
+    W = np.where(free, W * (1 - on) + w * on, W)
+
+# --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
+T, C, A = (np.array(J[k]) for k in ('thigh_l', 'calf_l', 'foot_l'))
+HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
+for i in np.flatnonzero(skin & (Z >= LOW) & (Z < .86)):          # trousers inside the tunic: they look away from the axis of the leg and have cloth in front of them
+    s = 1 if X[i] > 0 else -1; t = (Z[i] - C[2]) / (T[2] - C[2]); a = C + (T - C) * t; d = Vector((X[i] - s * a[0], Y[i] - a[1], 0)); r = d.length; d.normalize()
+    hit = tree.ray_cast(Vector(co[i]) + d * .004, d, .16)[0]; legs[i] = np.dot(d, no[i]) > .1 and r < .15 and (hit is not None or (r < .118 and ochre[i] and Z[i] < HEM + .02))
+for _ in range(2): a = around(legs * 1.); legs = skin & ((Z < LOW) | ((Z < .86) & ((legs & (a > .3)) | (a > .8))))
+cloth = skin & (Z < WAIST) & ~legs
+for i in np.flatnonzero(legs & (Z > HEM - .01)):                       # nobody sees the trousers in there: thinner, so that a step does not push them through the cloth
+    s = 1 if X[i] > 0 else -1; a = C + (T - C) * (Z[i] - C[2]) / (T[2] - C[2]); k = 1 - .30 * float(ramp(Z[i], HEM - .01, HEM + .08)); me.vertices[i].co = (s * a[0] + (X[i] - s * a[0]) * k, a[1] + (Y[i] - a[1]) * k, Z[i])
+for s, q in ((1, 'l'), (-1, 'r')):
+    own = legs & (X * s >= 0); w = chain(-Z, [('pelvis', None, (-.95, -.80)), ('thigh_' + q, (-.95, -.80), (-Q['knee'] - .055, -Q['knee'] + .055)), ('calf_' + q, (-Q['knee'] - .055, -Q['knee'] + .055), (-.155, -.085)), ('foot_' + q, (-.155, -.085), None)])
+    toe = (ramp(-Y, .055, .115) * (Z < .12))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W)
+t = ramp(-Z, -WAIST + .02, -HEM) * .97; r = ramp(X, -.085, .085)
+W = np.where(cloth[:, None], W * (1 - t[:, None]) + only(thigh_l=r, thigh_r=1 - r) * t[:, None], W)
+stiff = legs & (Z < .3)
+for _ in range(3):
+    m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(stiff[:, None], W, .5 * W + .5 * m)
+for s, q in ((1, 'l'), (-1, 'r')): W[X * s > B + .010] = only(**{'hand_' + q: 1.})[0]
+W[part == 1] = 0; W[part == 1, 0] = 1
+low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
+o.vertex_groups.clear()
+for i, k in enumerate(names):
+    g = o.vertex_groups.new(name=k)
+    for v in np.flatnonzero(W[:, i] * (part == 0)): g.add([int(v)], float(W[v, i]), 'REPLACE')
+o.vertex_groups.new(name='weapon_r').add([int(v) for v in np.flatnonzero(part == 1)], 1., 'REPLACE')
+at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 trousers and boots, 3 skirt: for verify.py
+for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
+g = json.load(open(os.path.join(src, 'grip.json')))['staff']; bpy.ops.object.mode_set(mode='EDIT')
+e = rig.data.edit_bones.new('weapon_r'); e.head = Vector(g['at']); e.tail = e.head + Vector(g['up']) * .08; e.align_roll(Vector(g['front'])); e.parent = rig.data.edit_bones['hand_r']; e.use_connect = False
+bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
+print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))
+if '--show' in sys.argv:
+    vc = me.color_attributes.new('groups', 'FLOAT_COLOR', 'POINT')
+    for i in range(n): vc.data[i].color = (1, .1, .1, 1) if sleeve[i] else (.1, 1, .1, 1) if legs[i] else (.1, .2, 1, 1) if cloth[i] else (.6, .6, .6, 1)
+    nt = me.materials[0].node_tree; a = nt.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'groups'
+    nt.links.new(a.outputs[0], next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Base Color']); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'show.blend')); sys.exit()
+
+bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.context.scene.unit_settings.system = 'METRIC'; bpy.context.scene.render.fps = 24
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '.blend'), compress=True)
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '.glb'), export_format='GLB', export_animations=False)
+bpy.ops.export_scene.fbx(filepath=os.path.join(out, f'SK_{N}.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False,
+                         use_armature_deform_only=False, mesh_smooth_type='FACE', bake_anim=False, path_mode='COPY', embed_textures=True)
+print('RIGGED', len(rig.data.bones), 'bones')
+if os.path.abspath(src) != os.path.abspath(out): shutil.copy(os.path.join(src, 'grip.json'), out)

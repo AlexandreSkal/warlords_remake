@@ -512,6 +512,475 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:16.067Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, right hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2700488,
+              "sha256": "ff739cd147c825e2ed7951ba7c6ed316cae38a1e4cd407b80b8d92c701094227"
+            },
+            {
+              "name": "pikeman-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10496208,
+              "sha256": "c32d2433efc4660178c131cef701891065e454aa89154c44d648359cdffc7c8b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:16.266Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and weapon_r, 24 bones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 663064,
+              "sha256": "0f2f57e0f8ecff526f5e774917b5de979c62a47a293306e86fdb869426671d6f"
+            },
+            {
+              "name": "pikeman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10517572,
+              "sha256": "5f8d09cac823d76da2f36cd69bb869ed3775163af9a5117f7a3827dd748acf52"
+            },
+            {
+              "name": "SK_Pikeman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9237436,
+              "sha256": "18d111cc985abdbd75128f121e36fa390dcef4b5258044dfbac8dc333d39cd11"
+            },
+            {
+              "name": "pikeman.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10206339,
+              "sha256": "1f917ed3b8f8abcfbdd63f76a0d9583151fb440987004b3e7188f2f9206a577a"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 795,
+              "sha256": "f0d2f527265d66a79155727c863b32d9665f87a84079f2a7d940fdc262d060b0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:16.711Z",
+          "author": "claude",
+          "note": "Marches with the pike slanting up in both hands, after sheet w; 122 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371696,
+              "sha256": "5fdbc0668da4344f2e1b299e9497ece92257e0e3587b4723a7b837c7798e8fff"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 299494,
+              "sha256": "24a326139cfb673bc054bdea21aa95ad307a340dfcd895899eeb616b92b13651"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 736978,
+              "sha256": "b78e147c7aebd54d7289b8769708b5ae7472b08b29b6e0d2dc0255a2f750d7b3"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 874856,
+              "sha256": "54c9a425016f9ace465f1346efdd7e3ac2fe76f221304e7f731d346617e041ac"
+            },
+            {
+              "name": "A_Pikeman_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218188,
+              "sha256": "b3464f113eee27fe7457beaa546df8ee6be4ad20692b42a9ca272aef878a40ca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:17.030Z",
+          "author": "claude",
+          "note": "The way to move in the match, 378 cm/s played at 1.17; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 379209,
+              "sha256": "4f98db3d8e0c7b008243b37bcc5423f41313602fcd94158e0cfe1219ef688918"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 358503,
+              "sha256": "c420dbd67b9fb29d26ff51c6f0bb13fbf534a9773e13e7cae8b59c482504bb6a"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 873056,
+              "sha256": "4edd343c2132978b11d4e89a06090981cf0430b1026b8bcf7b65d18b4973e146"
+            },
+            {
+              "name": "A_Pikeman_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 203340,
+              "sha256": "152413377ae2e5f995ff56a6682e0ae422d450589db42b4075007015168a82a4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:17.309Z",
+          "author": "claude",
+          "note": "The pike level at his hip in both hands, as WBC2 holds him; the breathing is ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 323179,
+              "sha256": "90c936804728dff455428ce43d4e4c3479f523a1696ee7b5b80dc5ae902736c6"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 125476,
+              "sha256": "558a26e1fba82cc2c9e7cd576707cc45759ca6f412bb8cb2b993cf1446e3c549"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 886120,
+              "sha256": "a3349f0ee62ae1dd89b35fb8c2a91f35ddc182103099c4b8067319924b25bbb0"
+            },
+            {
+              "name": "A_Pikeman_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 282540,
+              "sha256": "948f997c54e1f185517cc943ea16ebaf4897be6c76265dc4982acfc875dfb032"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:17.579Z",
+          "author": "claude",
+          "note": "Lifts the pike to his shoulder, long step with the right foot and thrust; hits on frame 18 of 36",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398787,
+              "sha256": "b9797504c8669425b8abd2095c0d05f0527cd894ab6ae701e194aaa2337496cb"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 372674,
+              "sha256": "bebb66148cc2c35199c8994957ca349ed7dc8de2e2a5e38cc271bec1681b4cbb"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 780552,
+              "sha256": "ca4e66601128951c5cc56ceedacb65bb2fc307163ca7f20fb0d8a0115835a897"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 877888,
+              "sha256": "b3a286ef4670f4319c5d5db413c96af713d7a32b9457a57ad505e145d62a6279"
+            },
+            {
+              "name": "A_Pikeman_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229420,
+              "sha256": "a44de4982be06ebba08b3b7b2f03242b37f383e9145f485d59a1f40d236eae5a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-guard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:17.903Z",
+          "author": "claude",
+          "note": "Sets the foot of the pike on the ground and looks to both sides; WBC2 twirls the pike here",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleGuard-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 320943,
+              "sha256": "42a0f74f32b02f5c160fec43a03787c317a490215e73eae4e24949661b91f789"
+            },
+            {
+              "name": "IdleGuard.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 334098,
+              "sha256": "d88de569e03fed1c8f6d5d273b643d6240c0c0257025e63319b1b3ad233ac097"
+            },
+            {
+              "name": "IdleGuard-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 636127,
+              "sha256": "c8198f037bb66f416576c4255003377af39c98b81c0c13bc7692e9585936ccac"
+            },
+            {
+              "name": "IdleGuard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 893032,
+              "sha256": "b9bd7d609836409e9d7575421c13a922f9e2d0d9c8c7b7c2048a50c4e8882e6e"
+            },
+            {
+              "name": "A_Pikeman_IdleGuard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 331724,
+              "sha256": "d4a7f3b9227ff9aab1cd616c83a35fc12a5726b1e3af935a8041f99faf7dfb34"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:30:18.236Z",
+          "author": "claude",
+          "note": "Doubles over, staggers back and falls on his back; the pike drops beside him, the blade ahead",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 319545,
+              "sha256": "93219f3d7bc00a659e1af422bee159211ba64925c9214bcd685f5150864c8ed5"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 555965,
+              "sha256": "1957e23ce0a2202b06bf9c4addc50dc563dc95dc0a9316364449ff81f37e6221"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 951210,
+              "sha256": "398ada2e8df0413b660d758bb0cb37d228da091bb1431279f04f266f044389b9"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 883076,
+              "sha256": "a0eb4efff3e5c0d30001f77cf6b54d9ff3c6b3efad0425a83bfb9fe89f12fb11"
+            },
+            {
+              "name": "A_Pikeman_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 245548,
+              "sha256": "2cfda330d0546d7457a65d910c66be942c2e04d56a8e981e27d5c1459cc68068"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -542,6 +1011,16 @@
     },
     "light": {
       "done": "2026-12-29T00:21:41.326Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-29T00:30:16.655Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T00:30:18.559Z",
       "by": "claude",
       "concept": "v001"
     }
