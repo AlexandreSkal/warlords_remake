@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose the Barbarian, A or C (v003), on /production/art/ui/card-pictures
+owner_action: Look at the new Barbarian King (v004) on /production/art/ui/card-pictures or in the tech tree of the Barbarians
 ---
 
 ## Goal
@@ -50,3 +50,11 @@ picture, and all upgrade cards of the Barbarians in the style of the Dwarves; tw
 - v003: A, the pose of WBC2; C, on guard with both hands on the spear. B (walking, spear on the shoulder) failed twice with a
   plain service error and was left. The tip of the spear touches the upper edge on both: give it air on the chosen one.
 - Five requests, no credits. The other upgrades were drawn meanwhile in T625, with the refused King in place.
+
+## Fourth round
+
+- The owner approved A. C is broken: shield strapped at the elbow, bracer on the elbow too; I had missed it. Look at every joint and
+  strap of a drawing before proposing it.
+- `card_air.py` gave A 170 pixels of sky and the end of the spear; it is the card of the Barbarian in `content/ui/pictures/`.
+- Barbarian King, as the owner described: long hair, no beard, face paint of the spear thrower. An edit of our own painting
+  (`upgrades/barbarian-king-prompt-2.txt`), so only the head changed. It takes the place of the old one (`PBAR`). No credits.

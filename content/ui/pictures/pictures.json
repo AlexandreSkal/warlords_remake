@@ -320,6 +320,10 @@
     "titan-human": {
       "art": "humans/titan-human",
       "painted": true
+    },
+    "barbarian": {
+      "art": "barbarians/barbarian",
+      "painted": true
     }
   }
 }

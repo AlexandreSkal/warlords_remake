@@ -284,6 +284,34 @@
             "result": "pass",
             "reason": "Same mountain, warm light, framing and brush work as the Dwarf Crossbow and the human Squire; the tip of the spear touches the upper edge"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-29T20:23:10.204Z",
+          "author": "claude",
+          "note": "Lanceiro A, aprovado, com espaço acima da lança; Rei com cabelo comprido, sem barba e pintura no rosto",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "barbarian.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 201132,
+              "sha256": "d66bae6a60500fab0ad0623ac4186f98d52f3f006d32121527e7193943b10880"
+            },
+            {
+              "name": "barbarian-king.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 397038,
+              "sha256": "10e84b9ebca7debf41490a5b3b5cbf275f9eb2b028eb75c14c0e09ee585ee12b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": null
         }
       ],
       "title": "Bárbaro lanceiro: amostras"
