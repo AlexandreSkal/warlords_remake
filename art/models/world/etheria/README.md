@@ -30,6 +30,6 @@ uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 - The world is 200 units wide. Heights are about ten times too large, as on a relief map.
 - `height.png`: 3072x3072, 16 bits, 0 is -2 and 65535 is +8 units, the sea is at 0. Unreal was not tried.
 - It is the campaign map. The battlefields of the provinces are other maps and do not exist yet.
-- Option B, first round: the finish of Tripo Studio (GPT Image 2.5, image page, free pictures): our render goes in as image 1, "exact geography"; prompts in
+- Options B (first round) and D: the finish of Tripo Studio (GPT Image 2.5, image page, free pictures): our render goes in as image 1, "exact geography"; prompts in
   `tripo/` of the media folder. It keeps the land and adds dunes, surf and clouds, but it is a picture: small details differ from the 3D.
   The same account is used by other sessions: find your picture by its prompt.
