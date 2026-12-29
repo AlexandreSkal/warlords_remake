@@ -367,6 +367,47 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T20:20:20.877Z",
+          "author": "claude",
+          "note": "Pose A, approved by the owner (T623); air added above the spear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 150398,
+              "sha256": "961bf413cb6fdaeb1c1e8d20ad3268dfdcc949237bfc2f238901750d5545fed8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 168780,
+              "sha256": "c2830dabb3e7a574a4b97a59530738411dbed0240e8082abd3fa3ddedfdbaf02"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "picture": {
+              "id": "barbarian",
+              "art": "barbarians/barbarian",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
