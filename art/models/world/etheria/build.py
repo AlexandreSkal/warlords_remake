@@ -21,7 +21,7 @@ SIDE = 200.0
 # name: (looks at, in pixels of the map of WBC2; from which bearing and how steep; how far; lens in degrees)
 VIEWS = {
     "hero": ((768, 850), 180, 62, 500, 36), "undead": ((700, 235), 190, 30, 62, 45), "daemons": ((640, 1480), 200, 32, 60, 45),
-    "fey": ((440, 1040), 165, 36, 72, 45), "silver": ((760, 600), 185, 34, 64, 45), "woods": ((1010, 690), 195, 34, 58, 45), "elves": ((640, 900), 185, 34, 66, 45), "humans": ((1080, 960), 200, 32, 62, 45),
+    "fey": ((440, 1040), 165, 36, 72, 45), "high-elves": ((760, 600), 185, 34, 64, 45), "woods": ((1010, 690), 195, 34, 58, 45), "elves": ((640, 900), 185, 34, 66, 45), "humans": ((1080, 960), 200, 32, 62, 45),
     "minotaurs": ((1180, 330), 195, 30, 62, 45), "barbarians": ((290, 1330), 150, 32, 58, 45), "dwarves": ((985, 1330), 195, 32, 58, 45),
     "orcs": ((1370, 860), 235, 32, 66, 45), "coal": ((390, 560), 160, 32, 58, 45), "plague": ((1270, 1400), 205, 32, 54, 45),
 }
@@ -194,7 +194,7 @@ def forest(folder):
             "violet": blobs("violet", leaf_material("fey", (0.050, 0.110, 0.120), (0.290, 0.075, 0.330)), crown),
             "dusk": blobs("dusk", leaf_material("dusky", (0.014, 0.018, 0.026), (0.060, 0.034, 0.078)), crown),
             "gold": blobs("gold", leaf_material("dry", (0.105, 0.085, 0.020), (0.220, 0.130, 0.030)), crown),
-            "silver": blobs("silver", leaf_material("birch", (0.130, 0.165, 0.150), (0.360, 0.410, 0.400)), crown),
+            "yellow": blobs("yellow", leaf_material("golden", (0.230, 0.150, 0.012), (0.440, 0.300, 0.028)), crown),
             "dead": bare(leaf_material("bark", (0.022, 0.017, 0.014), (0.060, 0.046, 0.036)))}
     kinds = [made[name] for name in LEAVES]
     for number, kind in enumerate(kinds):

@@ -6,15 +6,15 @@ from pathlib import Path
 REALMS = {
     "undead": ("Undead", "snow", "Dead white plains and frozen rivers round Bane's Citadel.", [1, 2, 3, 12, 14]),
     "frost-tribes": ("Barbarians", "taiga", "Cold steppe and dark pines behind the mountains.", [0]),
-    "high-elves": ("High Elves", "silver", "Cool silver meadows, birches and first snow, up to the isle of the Moon King.", [13, 15, 25, 26, 27, 41]),
+    "high-elves": ("High Elves", "golden", "Bright woods, golden trees among the green, up to the isle of the Moon King.", [13, 15, 25, 26, 27, 41]),
     "minotaurs": ("Minotaurs", "horn", "Ochre highland, dry grass and red earth trampled by herds.", [4, 5, 6, 7, 16]),
     "white-mountains": (None, "alpine", "The roof of Etheria.", [28]),
     "dark-dwarves": ("Dark Dwarves", "coal", "Strip-mined, black with coal and slag.", [9, 10, 11, 23, 24]),
     "fey": ("Fey", "feywild", "Woods in colours no other land has, wet and full of light; the great isle and the broken isles south of it.", [20, 22, 37, 50]),
     "barbarians": ("Barbarians", "savanna", "Dry grass, thorn and red earth round Daros.", [35, 36, 48, 65]),
     "burning-lands": ("Barbarians", "desert", "Desert behind the western mountains.", [8, 66]),
-    "dark-elves": ("Dark Elves", "dusk", "Dim violet moor and black woods; the sun hardly comes through.", [21, 38, 40]),
-    "wood-elves": ("Wood Elves", "greenwood", "Old deep forest and clear rivers.", [32, 33, 39, 42]),
+    "dark-elves": ("Dark Elves", "dusk", "Dim violet moor and black woods round a deep green heart; the sun hardly comes through.", [21, 38, 39, 40]),
+    "wood-elves": ("Wood Elves", "greenwood", "Old deep forest and clear rivers.", [32, 33, 42]),
     "humans": ("Humans", "farm", "Mild green fields, the best farmland of Etheria.", [18, 19, 43, 44, 54, 55, 56, 57, 58, 61]),
     "orcs": ("Orcs", "badland", "Dust, bare hills and burnt grass on both sides of The Wall.", [17, 29, 30, 31, 45, 49]),
     "dwarves": ("Dwarves", "moor", "Heather and grey rock over the old halls.", [34, 47, 52, 53, 59, 60, 62, 63]),
@@ -22,6 +22,8 @@ REALMS = {
     "plague": ("Undead", "swamp", "Fever swamps of Lord Antharg.", [46]),
     "daemons": ("Daemons", "burnt", "Charred ground, lava and poisoned marsh round the Black Portal.", [51]),
 }
+# Provinces of WBC2 whose climate is not that of their realm: the green heart of the isle of the Dark Elves.
+CLIMATES = {21: "deepwood", 40: "deepwood"}
 # New land in the inner sea and on its shores. "into" gives it to a province of WBC2.
 LANDS = [
     ("frozen-shore", [[(570,160),(590,100),(645,75),(700,42),(780,36),(850,56),(930,44),(985,72),(975,110),(950,150),(880,145),(800,165),(700,155)]], None),
@@ -99,7 +101,10 @@ VOLCANOES = [((640,1535), 105, 4.2), ((770,1500), 55, 2.3), ((520,1475), 40, 1.6
 LAKES = [[(429,985),(446,980),(451,1002),(434,1007)], [(270,1435),(290,1430),(292,1448),(272,1450)], [(1130,330),(1165,320),(1175,345),(1140,355)], [(560,1040),(585,1030),(592,1055),(568,1062)],
          [(1225,1390),(1250,1385),(1252,1415),(1230,1418)], [(1290,1480),(1315,1478),(1315,1500),(1295,1503)], [(770,90),(800,85),(805,108),(778,110)], [(500,1555),(520,1548),(525,1570),(505,1575)],
          [(930,600),(960,592),(968,615),(940,622)], [(1040,1150),(1062,1146),(1064,1165),(1044,1168)], [(1450,850),(1475,845),(1478,880),(1455,885)], [(150,1000),(165,995),(168,1012),(152,1015)]]
-WOODS = [[(375,898),(439,892),(460,925),(448,964),(391,953)], [(401,1002),(467,980),(477,1024),(444,1074),(410,1057)], [(562,535),(618,518),(647,546),(632,590),(581,601)], [(684,529),(750,524),(760,562),(703,575)],
+WOODS = [[(595, 898), (647, 887), (689, 909), (684, 964), (632, 980), (590, 958)], [(684, 942), (741, 925), (769, 975), (732, 1013), (689, 997)], [(618, 975), (675, 986), (670, 1030), (614, 1019)], [(524, 573), (581, 557), (609, 595), (562, 617), (524, 606)],
+         [(647, 478), (722, 448), (769, 466), (769, 529), (684, 540)], [(817, 484), (873, 478), (887, 535), (826, 546)], [(736, 546), (812, 535), (835, 573), (769, 562)], [(901, 562), (958, 546), (972, 606), (920, 617)],
+         [(547, 661), (599, 645), (618, 683), (590, 705), (552, 705)], [(656, 661), (708, 672), (722, 705), (684, 705)], [(741, 672), (798, 661), (812, 749), (779, 727)],
+         [(375,898),(439,892),(460,925),(448,964),(391,953)], [(401,1002),(467,980),(477,1024),(444,1074),(410,1057)], [(562,535),(618,518),(647,546),(632,590),(581,601)], [(684,529),(750,524),(760,562),(703,575)],
          [(769,454),(817,466),(821,518),(783,529)], [(864,529),(920,518),(930,584),(887,584)], [(949,562),(1005,573),(996,628),(953,617)], [(741,639),(779,628),(812,683),(802,733),(769,705)], [(661,628),(684,612),(689,661),(665,672)],
          [(916,623),(968,612),(1034,628),(1024,672),(949,678),(916,661)], [(1019,694),(1071,672),(1119,705),(1100,760),(1034,766)], [(939,744),(1015,738),(1024,793),(958,799)], [(1062,623),(1147,628),(1137,678),(1076,667)],
          [(909,694),(944,689),(949,744),(916,749)], [(699,804),(741,793),(722,865),(684,881),(665,859)],
@@ -125,6 +130,7 @@ def main():
         "format": "etheria-expansion", "version": 2, "status": "proposal",
         "about": "Written by plan.py. WBC2's map grows inside its own mountains. Points are pixels of the flat WBC2 map; stretch.py puts them on the world.",
         "realms": [{"id": key, "race": race, "climate": climate, "about": about, "provinces": old} for key, (race, climate, about, old) in REALMS.items()],
+        "climates": [{"province": number, "climate": climate} for number, climate in CLIMATES.items()],
         "lands": [{"id": key, "coast": coast, **({} if into is None else {"into": into})} for key, coast, into in LANDS],
         "provinces": [{"name": name, **({"from": where} if isinstance(where, int) else {"land": where}), "at": at, "realm": realm,
                        **({"climate": climate} if climate else {}), "idea": idea} for name, where, at, realm, climate, idea in PROVINCES],
