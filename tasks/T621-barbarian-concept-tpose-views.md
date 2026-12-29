@@ -1,7 +1,7 @@
 ---
 id: T621
 title: Concept, T-pose and views of the Barbarian
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T621-barbarian-concept-tpose-views
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the T-pose and the four views of the Barbarian; approve the base prompt on /races/barbarians/reference
 ---
 
