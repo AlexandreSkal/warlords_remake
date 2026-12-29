@@ -125,6 +125,139 @@
         }
       ],
       "title": "Moderna: Manto Curto"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.439Z",
+          "author": "claude",
+          "note": "Strict front, empty hands. The battle is that of the option: same design",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1271815,
+              "sha256": "ab58b4cb721d0d8666b702ad5bcc38839f41bfc6e5ec58b968d32921c892d14b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2594295,
+              "sha256": "9d45bfeda8d20adbb062ccfa9a4e4f7cb6ba63b13b8f8862d3f33229eedb974e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.740Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268846,
+              "sha256": "e147bdf1409d0bfa7cffe8de49a043230bb6a8ba20277ed5922f29d81bc57995"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.880Z",
+          "author": "claude",
+          "note": "Right side: the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268846,
+              "sha256": "e147bdf1409d0bfa7cffe8de49a043230bb6a8ba20277ed5922f29d81bc57995"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780986,
+              "sha256": "bbaa3c5adf7a9c096edba86b43ef0cf8c26d29ed674b433af095cd1ab1fba7af"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1164708,
+              "sha256": "054854a5f5eb181084f9e253a162f940ca9e2473ce643de3671a3c53752b91a2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780907,
+              "sha256": "3a713d37b700826601e8bf1d658a6eb4ee977d78d73119a5abbbcf0c57a2a025"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -132,6 +265,21 @@
       "done": "2026-12-29T00:14:15.926Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T00:21:44.667Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T00:21:45.316Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T00:21:45.408Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

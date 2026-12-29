@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [blue=RRGGBB]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -17,11 +17,14 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../dwarf-infantry/light'))
 from bake import _pixels, bake_from_high, export, load_high, unwrap
 
-src, out, piece, target, *top = sys.argv[sys.argv.index('--') + 1:]
+args = sys.argv[sys.argv.index('--') + 1:]
+blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
+src, out, piece, target, *top = [a for a in args if not a.startswith('blue=')]
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
 HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
 TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
+if blue_of: TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
 os.makedirs(out, exist_ok=True)
 high = load_high(src)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6); bpy.ops.object.mode_set(mode='OBJECT')

@@ -125,6 +125,393 @@
         }
       ],
       "title": "Moderna: Capuz Azul"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:15:19.960Z",
+          "author": "claude",
+          "note": "Strict front, empty hands. The battle is that of the option: same design",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1391134,
+              "sha256": "157c8c2e0b56625f36651fbbb5bab214776cce9e26574ff30f2dfc855b7c03dc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2479078,
+              "sha256": "f301947f3e48078af111a0675a68b1950756d4272061e84f944f91d6f91c13c2"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:15:20.231Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1305154,
+              "sha256": "636e06c120f95bcf4d8551ade0d1570fef7765b7ca3ce69e86d7cd39e55686ef"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:15:20.362Z",
+          "author": "claude",
+          "note": "Right side: the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1305154,
+              "sha256": "636e06c120f95bcf4d8551ade0d1570fef7765b7ca3ce69e86d7cd39e55686ef"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 709086,
+              "sha256": "b86c45383e724f9f1c39392833f512f4ec6c7f7e48cb1ba57ecfa2e932535bb2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1186035,
+              "sha256": "2b2113ad7643e051b4cc527114765367dbc37bd2a979e734a1dc6e1e29cad94c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 708155,
+              "sha256": "ac34d9a7ddb5ea3de5b5b3e20a785e9ebfc6cf8ff4f2b3a4bf612d8303bb8beb"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/pike": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:39.543Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-pike.png",
+              "kind": "image",
+              "store": "content",
+              "size": 110687,
+              "sha256": "aa73259bd83498a0a541569f35ccb40dce438c5fe9a1e70c56a61e5f66560978"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/pikeman/light/make_pike.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "2.6 m, leaf blade, socket, iron foot as in parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/pike": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:39.633Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 302502,
+              "sha256": "5f2cb74c79e732f9edc20fd0d2cc40042e6e57add9d64e7abed2777ece1dd5dc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 284681,
+              "sha256": "7bebaae8eb770e45be480588fb5f0e80b3bb8afea95542c0d9dd1c2f9f85fd09"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 302785,
+              "sha256": "895c5b80cffca16445c1872080ce85c6c28337ab54a624c90dbee20bc94902dd"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 284269,
+              "sha256": "86acdd76c4717152b14cb628073081aa80192923ae5c5efa49d442c064f5874d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/pikeman/light/make_pike.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Rendered from the solid"
+          },
+          "sources": [
+            "concept/pike@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:39.998Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 43961096,
+              "sha256": "ef9d6fb6dbc38df46f4233aeafcd3a9426b026327b3d97e5d5e90f915b5c3f55"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1296142,
+              "sha256": "cfa4e0c54ad4b87d63c8432af7acf469fb37244f95057fb42eb7715e4c5df9ab"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1206456,
+              "sha256": "456ed27bf08908ae2be3c0b39875a03abadf6c9edf06598aedc6cc213181ce37"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1275477,
+              "sha256": "d65a4218b846c5677d4fa5ffb3d5136d6ee1668f4b931b7f3eca771c38f4d881"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1281211,
+              "sha256": "506e126224349e8d5ac94ef383665b182b34861a183c4fe888b0dd13f4926fca"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "HD v3.5",
+            "task": "01a2bf27-1d10-7c6d-b2ee-66715cd4d888"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shape as the four views; 1.45 million triangles"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/pike": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:40.467Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pike-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 131900,
+              "sha256": "42b6602e9eb1f7df2d82659d222a05b84b5e2531d0d68c87473cb31a968ba881"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/pikeman/light/make_pike.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Solid"
+          },
+          "sources": [
+            "views/pike@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:40.531Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16725072,
+              "sha256": "317171bbaa5221b47c7af55d60e8942ad975cb376e5cc28f70276bba9308499f"
+            },
+            {
+              "name": "pike-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 757656,
+              "sha256": "c537e88c05f27c1791b2197ab3cf41720fa8ceb4624dfb3422d2b287de25cba2"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1294020,
+              "sha256": "b2523053cc739d712a41ce7c6044adc060ba13e985d16e43f20452f915cebbeb"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1273636,
+              "sha256": "1c66b8756f166035cd79aa5ffe1ff3a7bce411d9da80fdbc04d7eefe99cc8d0b"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1281403,
+              "sha256": "857c0a8ab84b982700823a09fdb4b25ca49b0d293e13054b93e9da5b0092343f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,700 body + 240 pike = 5,940 triangles, no open edges"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/pike@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -132,6 +519,31 @@
       "done": "2026-12-29T00:11:02.292Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T00:15:20.166Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T00:15:23.711Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T00:15:23.768Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T00:21:41.252Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T00:21:41.326Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }
