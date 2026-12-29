@@ -1531,6 +1531,42 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:56.037Z",
+          "author": "hub",
+          "note": "From animation/idle v002",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 75254,
+              "sha256": "5b790cbf336816ed40ae78f8313c04f7bba70f5487447ccd4476908ad1b4a482"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "pikeman",
+              "art": "humans/pikeman",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

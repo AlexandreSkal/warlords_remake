@@ -483,6 +483,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
+  `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A machine or beast whose missile starts far from its body (the Catapult, T511; the mouth of the Dragon, T515) has a row in the table `leaves` of
@@ -676,6 +677,17 @@ dust (`UWarEffects::Crumble`) and leaves `SM_<Name>Rubble`, its own broken walls
 `--no-rods` leaves out thin things, as weapon racks, which would turn into lumps (Workshop). Made before the import, it comes in with it.
 Do both for every new building or level, after its import; without its own it leaves that of the Armory, as stand-ins do.
 Under a minute each; the same name gives the same ruin.
+
+## Buildings of the Humans (T607)
+
+Solids written by script, no Tripo: `art/models/humans/buildings/`. All of them share one set of pictures (`HumanBuildings`), so one material.
+
+1. `textures.py` (Poly Haven, CC0, and our lion) makes the pictures, `work.py` builds a solid, its work and its rubble from `designs.py` and `kit.py`.
+2. `export.py -- unreal <building> <level> ...` writes `SourceArt/<Name>`; its first lines say how. Then `import_building.py`, as for any building.
+3. `verify_move.py` checks the work, `film.py` and `show.py` draw it for the Hub, `art/concepts/humans/buildings/publish.sh` puts all of it there.
+
+A checkout needs the folders `ArcheryRange` to `Tower`, `Palace2` to `Palace5` and `HumanBuildings` in `Content/Warlords`, the units `Pikeman`, `Squire`,
+`WhiteMage`, `RedMage`, `BlackMage`, and `make_effects.py` for the magic of the mages. Without them `Warlords.Game.Humans` fails.
 
 ## Mines: the Ore Mine (T381)
 

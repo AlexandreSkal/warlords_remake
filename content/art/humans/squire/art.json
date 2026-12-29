@@ -1116,6 +1116,42 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:01.509Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 78522,
+              "sha256": "2f9b06a9a64271217e6530f543ff7777661dd2f6df94740803fe67826333df19"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "squire",
+              "art": "humans/squire",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

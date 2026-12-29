@@ -895,6 +895,285 @@
           "code": "VA01"
         }
       ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:38:21.223Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 111290,
+              "sha256": "5a085a02fc1a24dc6d0287e4ec74983ee8afe76b745aa7e4ec4b052f5da295b1"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 57410,
+              "sha256": "b8bfc46082e9c6b74813099a53d00478860c3523e549bd267768fcef78261f51"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 187906,
+              "sha256": "54e5a8ec7f5fcedc285c4075cac8a4cf334ddbb8548b1bfbefa76063b6099657"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 96660,
+              "sha256": "fb990bb55c8e82057f9e4d8cab548c75c415a4ca98790b2af049522b097ce4cb"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 186328,
+              "sha256": "a999ab6b47d35657b06d03da8fc72a65921a5351eb9a0c2b88d6277e215d3799"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 95488,
+              "sha256": "9eef36237ec12a8835cc4194eece65250c38637c00eea7d4678b1bb9789be602"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 188674,
+              "sha256": "421867ea48d5b9b766c47ebb89d969eb8579986c4e6984c658f54aaf76008f88"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 97248,
+              "sha256": "f40ae356c2d765e6e340a8bbc3e47dc323ca7b483181c0cfe2903e717829fda6"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 110922,
+              "sha256": "3cb1d44fd2a4d4a2853ad53bdd899fdac34de409be8c174ae9b1b2718590b1ed"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 57994,
+              "sha256": "87eb43e16b3b7d0f74f3081e46319d7d904f94a715e42945e8949ecc2d371612"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 164610,
+              "sha256": "2679f93b64e252e24f39e88e3cbf02132cd7ae4ffc7db673f7afd716885906a9"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 89044,
+              "sha256": "4363ed05888c83076957f7c2497a903e553b77fa20f4bb3ae1e65735e5995560"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 164354,
+              "sha256": "feeb9598ad9323c3ed20e904ba55ae7d701d25130f9b787fe67c83c080fea2af"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 85530,
+              "sha256": "42093a4acd5a7d6a340146173fb14e0810797ecc8e298c6da7c78610c5f7dc94"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 225642,
+              "sha256": "8b1c72bce504731e3a3407888e862724cd066d112bff9d853a6e0d2ab47a21d1"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 115994,
+              "sha256": "2228775cc0a13d766aa10400944f4382b78633974813fe8d5539991b97391315"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 382978,
+              "sha256": "67613c2632ff187726d0cee75fad7a6065a73ed6884b900adb207a9e1774e8c2"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 196842,
+              "sha256": "50c3c82f72fdc7f1bda9461b40394ffb6abf97649b7c89abc0dd11dd5d070be2"
+            },
+            {
+              "name": "conversion.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 324354,
+              "sha256": "62fecc487376f9190660c433e194dac24fa642912d43238b172eb8a3f2d5c421"
+            },
+            {
+              "name": "conversion-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 168720,
+              "sha256": "054e53b25e2d6864e9926d7c8c5d2a91cb17341e1ff88aca628601caf3f13d1c"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:04.945Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 76609,
+              "sha256": "6717e39c0c32faed637e60eaa17e4bb8f59b6f13d5c9f4ac4809039e651ea98f"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "black-mage",
+              "art": "humans/black-mage",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:01:44.016Z",
+          "author": "claude",
+          "note": "violet light with two winding strands and a soft burst. All three mages by the rules of the match; what misses bursts beside the target",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 16859847,
+              "sha256": "31712c59b3098fb7319ac39b1ac1e7eb26a1b67b79c261f4b6294d3ac4392da7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850081,
+              "sha256": "f705bbdc2f33452074054aa3dedc71c18083975efbdd9fc6731f63b4044dc576"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "warlords.Effect mages; unreal/scripts/film_effects.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen in the camera of the match; the one it hits can still be read"
+          }
+        }
+      ],
+      "title": "Magia"
+    },
+    "vfx/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:01:44.178Z",
+          "author": "claude",
+          "note": "violet light with two winding strands and a soft burst. All three mages by the rules of the match; what misses bursts beside the target",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 516618,
+              "sha256": "ebc4e8cf8983851a74d1e234ff8cf4fb9af9ef922127162d9ccc8217f1923cea"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850081,
+              "sha256": "f705bbdc2f33452074054aa3dedc71c18083975efbdd9fc6731f63b4044dc576"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "warlords.Effect mages; unreal/scripts/film_effects.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen in the camera of the match; the one it hits can still be read"
+          }
+        }
+      ],
+      "title": "Magia"
     }
   },
   "steps": {

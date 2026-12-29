@@ -206,6 +206,86 @@
     "titan-dwarf": {
       "art": "dwarves/atdx",
       "painted": true
+    },
+    "pikeman": {
+      "art": "humans/pikeman",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
+    },
+    "squire": {
+      "art": "humans/squire",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
+    },
+    "white-mage": {
+      "art": "humans/white-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
+    },
+    "red-mage": {
+      "art": "humans/red-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
+    },
+    "black-mage": {
+      "art": "humans/black-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
+    },
+    "palace": {
+      "art": "humans/palace",
+      "turn": 285,
+      "up": 32
+    },
+    "barracks": {
+      "art": "humans/barracks",
+      "turn": 285,
+      "up": 32
+    },
+    "smithy": {
+      "art": "humans/smithy",
+      "turn": 285,
+      "up": 32
+    },
+    "stable": {
+      "art": "humans/stable",
+      "turn": 285,
+      "up": 32
+    },
+    "archery-range": {
+      "art": "humans/archery-range",
+      "turn": 285,
+      "up": 32
+    },
+    "market": {
+      "art": "humans/market",
+      "turn": 285,
+      "up": 32
+    },
+    "cathedral": {
+      "art": "humans/cathedral",
+      "turn": 285,
+      "up": 32
+    },
+    "library": {
+      "art": "humans/library",
+      "turn": 285,
+      "up": 32
+    },
+    "human-tower": {
+      "art": "humans/human-tower",
+      "turn": 285,
+      "up": 32
     }
   }
 }
