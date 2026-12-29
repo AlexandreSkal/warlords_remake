@@ -15,15 +15,15 @@ HOLD, TOP, KNOT, TAIL = .84, 2.15, 1.36, (1.31, .90)              # heights on t
 PLACE = {'banner_01': (0, -.05, 1.90), 'banner_02': (0, -.05, 1.63), 'banner_l': (.13, -.03, 1.88), 'banner_r': (-.13, -.03, 1.88), 'tail_01': (.038, -.020, 1.31), 'tail_02': (.066, -.025, 1.11)}      # own metres of the piece: x to his left, front -y
 
 
-def frame(grip):
+def frame(grip, hold=HOLD):
     """Matrix from the piece's own metres (upright on 0, front -Y) to the place in the hand."""
     g = grip['standard']; up, front = Vector(g['front']), Vector(g['edge']); x = up.cross(front)
-    return Matrix.Translation(g['at']) @ Matrix((x, -front, up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -HOLD))
+    return Matrix.Translation(g['at']) @ Matrix((x, -front, up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -hold))
 
 
-def add_cloth(rig, o, grip, piece=3):
-    """Add the six bones to the rig and weight the cloth of the standard to them; piece: its number in the attribute `part`. Also used by the other hero bodies (T606)."""
-    me = o.data; M = frame(grip); g = grip['standard']
+def add_cloth(rig, o, grip, piece=3, hold=HOLD):
+    """Add the six bones to the rig and weight the cloth of the standard to them; piece: its number in the attribute `part`; hold: height of the hand on the pole. Also used by the other hero bodies (T606)."""
+    me = o.data; M = frame(grip, hold); g = grip['standard']
     bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for name, at in PLACE.items():
         e = rig.data.edit_bones.new(name); e.head = M @ Vector(at); e.tail = e.head + Vector(g['front']) * .08; e.align_roll(Vector(g['edge'])); e.parent = rig.data.edit_bones['tail_01' if name == 'tail_02' else 'weapon_l']; e.use_connect = False
