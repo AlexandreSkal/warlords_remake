@@ -1404,7 +1404,18 @@ bool FWarScreenPanelsTest::RunTest(const FString&)
 	Art->Wear(TEXT("dwarves"), Kept);
 	TestEqual(TEXT("nothing is read twice"), Kept.Num(), Read);
 
+	// The Humans have panels and a hero of their own; the Dwarves keep theirs.
+	TestTrue(TEXT("the Dwarf in the panels of the Dwarves"), Art->IsHero(TEXT("dwarf-hero")) && !Art->IsHero(TEXT("human-hero")));
+	UObject* DwarfBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	Art->Wear(TEXT("humans"), Kept);
+	for (const TCHAR* Name : Panels)
+	{
+		TestTrue(FString::Printf(TEXT("%s of the Humans"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Image && !Shown.Contains(Brushes[Name]->GetResourceObject()));
+	}
+	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("human-hero")) && !Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() != DwarfBody);
+
 	Art->Wear(TEXT("minotaurs"), Kept); // none yet
+	TestTrue(TEXT("a race without pictures has the Dwarf"), Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() == DwarfBody);
 	for (const TCHAR* Name : Panels)
 	{
 		TestTrue(FString::Printf(TEXT("%s is plain again for a race without pictures"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Box && !Shown.Contains(Brushes[Name]->GetResourceObject()));

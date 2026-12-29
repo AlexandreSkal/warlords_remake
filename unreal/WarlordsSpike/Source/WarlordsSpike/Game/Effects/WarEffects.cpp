@@ -735,7 +735,9 @@ void UWarEffects::Weave(const FWarShot& Shot, float DeltaTime)
 		for (const float Turn : {0.f, UE_PI})
 		{
 			const FVector Out = Across * FMath::Cos(Time * 26.f + Turn) + Up * FMath::Sin(Time * 26.f + Turn);
-			Piece(At + Out * 15.f, Out * 34.f + Aside(10.f), FMath::FRandRange(0.3f, 0.55f), 22.f, 7.f, 0.6f);
+			// Uneven, or they read as strings of beads.
+			Piece(At + Out * FMath::FRandRange(11.f, 18.f) + Way * FMath::FRandRange(-6.f, 6.f), Out * 34.f + Aside(24.f), FMath::Square(FMath::FRandRange(0.36f, 0.76f)),
+				FMath::FRandRange(12.f, 32.f), 5.f, FMath::FRandRange(0.35f, 0.75f));
 		}
 	}
 }
