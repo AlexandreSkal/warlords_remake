@@ -1,0 +1,409 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "hud-panels",
+  "name": "Humans: panel backgrounds",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:58:09.218Z",
+          "author": "claude",
+          "note": "The pale stone of the Palace, a round gate between columns with gilded heads and the rearing lion of the banners",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482967,
+              "sha256": "7923f602ec3deb22edb32ea90fccea3c55f2f365dab0d77de8c1bc0addd53924"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 483515,
+              "sha256": "7846be37bafe39f425e66c214832becc954138d3b9446f19d79bb24095ffc224"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 496420,
+              "sha256": "5f7bd3a1ff3ec6272c9019d979aa92fb67d50544e79498accd9e454d0926490e"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 500800,
+              "sha256": "eb19bc8f52a17b6921a30794d1ea33531331e44786c26737c9b155ab6b146dbf"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 504052,
+              "sha256": "2e237c6074b5ddbf9d19eb516d8a23b7aee78c5645e5fba1b84b9f6bb199e342"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 486696,
+              "sha256": "1a5828bcf6fbc6c7c07ce43a544c006dacb77c26ef5aafb4ace59aff7616428b"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 503928,
+              "sha256": "98c2cc997092d1f2267f218b90f2ddac71626bcf94a3b19ac16a84ec213012ad"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/concepts/ui/hud/relief.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at in all seven states; no text spills, words lie on the dark side"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Leão no portal"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:58:09.581Z",
+          "author": "claude",
+          "note": "The same gate with the round window of the Cathedral, stone tracery and blue glass",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 483634,
+              "sha256": "2e21f04d8d60aded5bff4edfa2963abbb4f3f3851714a01d2d08d14a2811ef3d"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 484328,
+              "sha256": "a5864040927c2fb9f554ad2400e596e417aa83515c8396c3a14d07874917399c"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 498141,
+              "sha256": "54839972adce4533612d2672e3bcb2065eb308bdd7c5d54461fb3671f965dbd3"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 502215,
+              "sha256": "455a41c047fa91df6d826d82ad0b41914c8b9422805e2697cbc72fd700e1258a"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 505806,
+              "sha256": "e30f8a90d43708e159b569b7fc1ae4191012809f082b55943228b1beb28b638b"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 488301,
+              "sha256": "3e7223b5eb0f7edceda5ca77dadbec33a86d739837170cec1a74e4a37968881d"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 505482,
+              "sha256": "86a58e939eae5f4a591daf3168e190bd2fbd2e70501434a61fee4789ffce3f15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/concepts/ui/hud/relief.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at in all seven states; no text spills, words lie on the dark side"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Rosácea da catedral"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:58:09.930Z",
+          "author": "claude",
+          "note": "The same gate with a blue banner; its blue would stay when a player has another colour, so A was chosen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482178,
+              "sha256": "4cc2aa93cfd9dd8089e15de28d0d710a631e217498db2980a51fba6ecbfdec4a"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482331,
+              "sha256": "84f6571ebac8124a6f101c4d8d96c4bc32f8fecdf3e2b670dc4dea6505719f48"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 495060,
+              "sha256": "346e069ebd18755f189a935b80c3a2f75325c2e99e7e30e3222ca6c4f6300b0f"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 499527,
+              "sha256": "1c537318c4d7cc259d60c509113bcf93f8df5ef04fdb16deab12adcbf04db50c"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 502420,
+              "sha256": "60a9d8fe392ca4e6761a866d9d1e752d9c74fd30f942545b5723c6ba3ca5f417"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 485323,
+              "sha256": "a5ffb8e39449f508c37982e184ff6b4556f443073609a80c7588bab23d2fc548"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 499686,
+              "sha256": "d9ee4d7f26f91a400048788b3aa3494679c77cd1787da96c64487b63f71d8d28"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/concepts/ui/hud/relief.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at in all seven states; no text spills, words lie on the dark side"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Estandarte"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:58:10.307Z",
+          "author": "claude",
+          "note": "Option A. The mock-up shows cards of the Dwarves as stand-ins; the match shows those of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482967,
+              "sha256": "7923f602ec3deb22edb32ea90fccea3c55f2f365dab0d77de8c1bc0addd53924"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 483515,
+              "sha256": "7846be37bafe39f425e66c214832becc954138d3b9446f19d79bb24095ffc224"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 496420,
+              "sha256": "5f7bd3a1ff3ec6272c9019d979aa92fb67d50544e79498accd9e454d0926490e"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 500800,
+              "sha256": "eb19bc8f52a17b6921a30794d1ea33531331e44786c26737c9b155ab6b146dbf"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 504052,
+              "sha256": "2e237c6074b5ddbf9d19eb516d8a23b7aee78c5645e5fba1b84b9f6bb199e342"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 486696,
+              "sha256": "1a5828bcf6fbc6c7c07ce43a544c006dacb77c26ef5aafb4ace59aff7616428b"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 503928,
+              "sha256": "98c2cc997092d1f2267f218b90f2ddac71626bcf94a3b19ac16a84ec213012ad"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/concepts/ui/hud/relief.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at in all seven states; no text spills, words lie on the dark side"
+          }
+        }
+      ],
+      "title": "Humanos: conceito final"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:58:10.805Z",
+          "author": "claude",
+          "note": "The panels of a Human player in a match on L_Match at 1920x1080, stone 20% darker than in the design so that words read better, with the hero from his approved concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 800885,
+              "sha256": "4ffb18d010387875dab45ee4a5d61805b129874dc3cf8b253a1d1860954ffe1a"
+            },
+            {
+              "name": "in-match-army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 752164,
+              "sha256": "492aa2c27cddf242a3556891d6fd1437d3431d223afa2efc587acbf8b5407f81"
+            },
+            {
+              "name": "in-match-citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 756197,
+              "sha256": "cc2a0a0a16e24f88f666b206a1721d9424c1f3ce837d394f56967d165f6049c6"
+            },
+            {
+              "name": "in-match-citadel-page.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 760843,
+              "sha256": "394fb8bf2628cefec125e249be5d1d6b45f22c6b894705e1985b9ac698d8ce6d"
+            },
+            {
+              "name": "in-match-armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 741423,
+              "sha256": "63e160f1745f17feef3c75c7682ceeb877dae7b96c4083bfdc90068de444ca6e"
+            },
+            {
+              "name": "in-match-build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 761290,
+              "sha256": "9a8b4853a9cc3e82a51ece445fabcb72d9a037cfe156f5239c1de03de9cd2f65"
+            },
+            {
+              "name": "in-match-trade.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 779128,
+              "sha256": "e586c4abde33ddc7762e9351ef4fc98cd6a66b916967442096a23a4cf2c37b52"
+            },
+            {
+              "name": "in-match-hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 702460,
+              "sha256": "7869291f4b37711aa46f5660951f0d3b86c1f4f59c0e4fe2052d2df234b382ed"
+            }
+          ],
+          "tool": null,
+          "verdict": {
+            "result": "pass",
+            "reason": "Every page opened by key or click; words read"
+          }
+        }
+      ],
+      "title": "In the match"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T12:58:10.261Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:58:10.666Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-29T12:58:11.967Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T12:58:12.045Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

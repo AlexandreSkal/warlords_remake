@@ -72,7 +72,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon|titan|titan-death> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|mages|stone|breath|dragon|titan|titan-death> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -164,6 +164,19 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		Match->Begin();
 		Scene.Later(1.f, [=] { Scene.Throw(Fire, From, To); });
 		Scene.Later(1.f + FVector::Dist2D(From, To) / Fire.Speed, [=] { Scene.Scorch(To, 170.f, 1); });
+	}
+	else if (Args[0] == TEXT("mages")) // White, Red and Black Mage throw by the rules (T607)
+	{
+		const FName Mages[] = {TEXT("white-mage"), TEXT("red-mage"), TEXT("black-mage")};
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			const float Y = (Index - 1) * 330.f;
+			UWarUnit* Mage = Scene.Unit(Mages[Index], 1, -420.f, Y, 0.f);
+			UWarUnit* Target = Scene.Unit(Infantry, 2, 330.f, Y, 180.f);
+			Target->Hits = Target->MaxHits = 100000.f;
+			Mage->Stance = Target->Stance = EWarStance::StandGround;
+		}
+		Match->Begin();
 	}
 	else if (Args[0] == TEXT("stone"))
 	{

@@ -3,6 +3,8 @@
 #include "Game/WarTiming.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -14,7 +16,6 @@
 namespace
 {
 	constexpr float Door = 60.f;        // cm from the edge of a mine where a builder goes in
-	const FName Base = TEXT("citadel"); // of the Dwarves, the only race so far
 	const FName MineFile = TEXT("mine");
 	const FName WorkerFile = TEXT("mine-worker");
 	const FName ConvertFile = TEXT("conversion");
@@ -134,7 +135,7 @@ void UWarEconomy::Initialize(FSubsystemCollectionBase& Collection)
 		UWarBuilding* Building = Cast<UWarBuilding>(Command.Subject);
 		if (!Building || Building->GetSide() != Side.Number || !CanConvert(*Building))
 		{
-			return TEXT("Only your finished Citadel converts");
+			return TEXT("Only your finished ") + UWarBuildings::BaseOf(Side.Race) + TEXT(" converts");
 		}
 		if (!Building->Queue.IsEmpty() || Building->IsConverting())
 		{
@@ -207,7 +208,7 @@ int32 UWarEconomy::StockLimit(int32 Side) const
 	for (const UWarBody* Body : Match->Bodies())
 	{
 		const UWarBuilding* Building = Cast<UWarBuilding>(Body);
-		if (Building && Building->Type == Base && Building->GetSide() == Side && Building->IsAlive() && Building->IsFinished())
+		if (Building && Building->Plan().bBase && Building->GetSide() == Side && Building->IsAlive() && Building->IsFinished())
 		{
 			Best = FMath::Max(Best, Building->Level);
 		}
@@ -326,7 +327,7 @@ bool UWarEconomy::CanConvert(const UWarBody& Body) const
 		return Unit->IsAlive() && (Unit->Has(TEXT("hero")) || Unit->Has(TEXT("general")));
 	}
 	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
-	return Building && Building->Type == Base && Building->IsAlive() && Building->IsFinished();
+	return Building && Building->Plan().bBase && Building->IsAlive() && Building->IsFinished();
 }
 
 float UWarEconomy::Reach(const UWarBody& Converter) const

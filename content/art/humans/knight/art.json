@@ -125,6 +125,484 @@
         }
       ],
       "title": "Blue cloth over the chain"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.423Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1599694,
+              "sha256": "fafc225f097beea29d91e50518d558481035e781357d4b2dd9119592c69c22bd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2604117,
+              "sha256": "60655abd9482a520fe0a93aeae4fd1a7e3943b819df65d452989fc6e795330a2"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.999Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1431602,
+              "sha256": "1f7217d71ae8e2c238b1f43430bf4436839dcf81e06b8812abe4288e06dfa4d0"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.088Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1431602,
+              "sha256": "1f7217d71ae8e2c238b1f43430bf4436839dcf81e06b8812abe4288e06dfa4d0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 872036,
+              "sha256": "a21836afcaca069c66794d0c94cd3705b228eb7ba0df760d3ad64fdb319da7c9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1382457,
+              "sha256": "5fe513651953966b89137b6e0f23c25c03d435ac77e881565dfa3ab4f468f72a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 596330,
+              "sha256": "657c41621d8354fb863a8a728656bd910f9ef36c8640adfc6e710563591e11db"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.329Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2054035,
+              "sha256": "aae50429b8cb340afc205d4c85453a22c3a51a9c2b1861a1e18837fa3d6ce2bd"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Horse with its gear"
+    },
+    "views/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.433Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1611133,
+              "sha256": "f531d155ae971fcd5fa5ccf3bf1e4988d5bfd5d4b47b66882137907a18219e38"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2054035,
+              "sha256": "aae50429b8cb340afc205d4c85453a22c3a51a9c2b1861a1e18837fa3d6ce2bd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1620767,
+              "sha256": "c1ef14c84626e8f9d316f8e1407bbb9dc1011c640104b561c098ee62745dc5fb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1706547,
+              "sha256": "fc5fc6ba55a68d56dd39a37e252120164dfdb5a9f6bc17d850f68e23988f1297"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Horse with its gear"
+    },
+    "concept/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.674Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sword.png",
+              "kind": "image",
+              "store": "content",
+              "size": 681462,
+              "sha256": "4e40607f1e6a682734c27a98bd31d47c7034ff59840d0e8dfbe90c1d5f9e6ea7"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sword"
+    },
+    "concept/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.765Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 939593,
+              "sha256": "69012eed538224cc619042746c072b4aa287c7a341d43b4383f8d0ebe326cddc"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Shield"
+    },
+    "views/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.856Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 939593,
+              "sha256": "69012eed538224cc619042746c072b4aa287c7a341d43b4383f8d0ebe326cddc"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1426283,
+              "sha256": "04592b8a0632acd95a7d85037e03410de734b57788a03fd23d6d2fe87357399f"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Shield"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:38:20.995Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 62166,
+              "sha256": "aa6029cc7f7d40179e01802603fd2e88e5af953750dbc9cb4069f5570d1cab31"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 35662,
+              "sha256": "ee9e69193dee220fd42e1ffb8efc4bf085c3823c098497d65031ba9670b9fc7f"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 75692,
+              "sha256": "4e14cc173b4f2f3e4047f47e899c8b4724c4cd95974f5cee98b0c5e67c621dca"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37966,
+              "sha256": "ec84f1a8a8d66245c0d0d27920149cab384f0a48ab58d95ad89f7a3b7e0abb44"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 96598,
+              "sha256": "ed2be57e9faf2b5d547e578341204cf98355e5457525ac6c187bb861e545c152"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 49678,
+              "sha256": "383c5a2f56ae19329b88e4329c08b6db403258cf6256c9e8ca49dffcdd52dd4c"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 109910,
+              "sha256": "f3bf149b5279065979250b6d1af057d8e80a604400c55d2afb4a49f8a0503500"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 55182,
+              "sha256": "46a2a8cd84f17e21ac1b7c4a4a8b1406710b2e08f7b9b41aec61bfd145f6d144"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100438,
+              "sha256": "2275c27171c91904117e05228960e2baf051c40d3a14065741f1421e05593eb4"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 51726,
+              "sha256": "e9a61690d2ccbb1436a115430c4f4fd1f9a8f64f18b3daf8366c2698d09cd626"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 136022,
+              "sha256": "c877b3c50814e08a62d33dacc42216f4faf20c1757922dec9cc0f6f266d84f02"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69502,
+              "sha256": "5d64a3b85d787562f05f1b71c5297c2f841be60cb2f795e7018b3fb1ef41dea9"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 185174,
+              "sha256": "2139dc1bc9e000997ef05b1e1fe34b222dfb478293a7e06cfe205c9fd8abaeff"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94606,
+              "sha256": "c21eeaf4fb4e1e39f1574843d455eed8660204a097184bd4bd91c13f320ea38c"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 160598,
+              "sha256": "e3b627d3a748630a47f1e89aeb08ada9c10b8d0e3418154e59f971eab952a053"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 81934,
+              "sha256": "bdae17c722c5404f76a7fcf462915aadf256ea54c85f331e430659738dfed6e0"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   },
   "steps": {
@@ -132,6 +610,21 @@
       "done": "2026-12-29T00:50:10.279Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:24:27.570Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T12:24:28.997Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T12:24:29.049Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

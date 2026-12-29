@@ -84,9 +84,9 @@ namespace
 		return Id.ToString();
 	}
 
-	FString NeedsBase(int32 Level)
+	FString NeedsBase(FName Race, int32 Level)
 	{
-		return Level > 1 ? FString::Printf(TEXT("Needs a level %d Citadel"), Level) : FString(TEXT("Needs a Citadel"));
+		return TEXT("Needs a ") + (Level > 1 ? FString::Printf(TEXT("level %d "), Level) : FString()) + UWarBuildings::BaseOf(Race);
 	}
 }
 
@@ -348,7 +348,7 @@ FString UWarBuildings::WhyNotBuild(int32 Number, FName Type, bool bPrice) const
 	const bool bUnlocked = Side->Has(EWarCheat::Unlocked);
 	if (!bUnlocked && BaseLevel(Number) < First.BaseLevel)
 	{
-		return NeedsBase(First.BaseLevel);
+		return NeedsBase(Side->Race, First.BaseLevel);
 	}
 	for (const FName Id : Sheet->Requires)
 	{
@@ -761,7 +761,7 @@ FString UWarBuildings::WhyNot(const UWarBuilding& Building, const FWarOffer& Off
 			return (FWarCatalog::Get().Building(Id) ? TEXT("Needs a ") : TEXT("Needs ")) + NameOf(Id);
 		}
 	}
-	return BaseLevel(Side->Number) < Offer.BaseLevel ? NeedsBase(Offer.BaseLevel) : FString();
+	return BaseLevel(Side->Number) < Offer.BaseLevel ? NeedsBase(Side->Race, Offer.BaseLevel) : FString();
 }
 
 FString UWarBuildings::WhyNotTrain(const UWarBuilding& Building, FName What) const
@@ -854,7 +854,7 @@ FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
 		return TEXT("In work already");
 	}
 	const FWarBuildingLevel& Next = Building.Plan().At(Building.Level + 1);
-	return !Side->Has(EWarCheat::Unlocked) && BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Next.BaseLevel) : Lacks(*Side, Price(Side->Number, Next.Cost));
+	return !Side->Has(EWarCheat::Unlocked) && BaseLevel(Side->Number) < Next.BaseLevel ? NeedsBase(Side->Race, Next.BaseLevel) : Lacks(*Side, Price(Side->Number, Next.Cost));
 }
 
 FWarCost UWarBuildings::RepairPrice(const UWarBuilding& Building, bool bFast) const
@@ -1123,6 +1123,18 @@ void UWarBuildings::OnSideChanged(UWarBody& Body, int32 Was)
 }
 
 // ---------------------------------------------------------------- The side
+
+FString UWarBuildings::BaseOf(FName Race)
+{
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		if (Each.Value.Race == Race && FWarBuildingPlan::Of(Each.Key).bBase)
+		{
+			return Each.Value.Name;
+		}
+	}
+	return TEXT("main building");
+}
 
 int32 UWarBuildings::BaseLevel(int32 Side) const
 {

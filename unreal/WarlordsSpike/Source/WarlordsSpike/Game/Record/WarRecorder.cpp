@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
@@ -406,7 +407,7 @@ void UWarRecorder::Sample()
 			else if (const UWarBuilding* Building = Cast<UWarBuilding>(Body))
 			{
 				Buildings += Building->IsFinished() ? 1 : 0;
-				Citadel = Building->Type == TEXT("citadel") && Building->IsFinished() ? FMath::Max(Citadel, Building->Level) : Citadel;
+				Citadel = Building->Plan().bBase && Building->IsFinished() ? FMath::Max(Citadel, Building->Level) : Citadel;
 			}
 			else if (Body->IsA<UWarMine>())
 			{

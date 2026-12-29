@@ -22,7 +22,7 @@ The rules of a match. The server decides; clients see what is replicated.
   of the units their turn in each part, as `UWarCombat::Turn` does (T368).
 - `Effects/`: `UWarEffects` draws blood, fire, dust and stains when a body is hurt or
   dies or a shot lands. Only for show. `warlords.Blood 0|1|2`; `warlords.Effect blood` (or
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`) stages one. The
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `breath`) stages one. The
   figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
 - A destroyed building leaves an `AWarRuins` (`Buildings/WarRuins.h`): it falls in and its own broken walls stay for a
   while. Only for show; the building itself is dead for the rules at once.
@@ -61,7 +61,11 @@ The rules of a match. The server decides; clients see what is replicated.
   the screen by name (`SWarScreen::Find`), so no step holds their places.
   The pages over the orders (cards, trade) are in `SWarScreenPages.cpp`.
   The panels look as those of the civilization of the player (T554): `FWarScreenArt::Wear` changes what the brushes show,
-  from `content/ui/art/panels/<race>/`; `Framed` and `SWarBacking` draw them. Without a set they are plain.
+  from `content/ui/art/panels/<race>/`; `Framed` and `SWarBacking` draw them. Without a set they are plain. A race with a `body.png`
+  there has its own hero on the plate and in the sheet (`IsHero`, T607); the others show the Dwarf.
+- Races (T607): the player's comes from `?Race=humans` or `race` of a layout in `content/test-layouts.json`; without it, Dwarves. A race can be
+  played when `content/balance/buildings/<race>.json` exists: its Keep, builder, tower, researches and trade come from there and from
+  `content/mechanics/`. A building or unit without a model is a plain figure. The computer plays only Dwarves. Tests: `Tests/WarHumansTest.cpp`.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of

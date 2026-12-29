@@ -7,7 +7,7 @@ reviewer: claude
 branch: claude/T607-humans-autonomous-flow
 depends_on: [T602, T603]
 area: [art, gameplay, data]
-scope: [content/art/humans/**, art/concepts/humans/**, art/models/humans/**, content/balance/buildings/humans.json, content/ui/pictures/**, content/ui/art/panels/humans/**, unreal/units/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/**, agents/profiles/claude-manual.md, tasks/T607-humans-autonomous-flow.md, PROGRESS.md]
+scope: [content/art/humans/**, art/concepts/humans/**, art/models/humans/**, content/balance/buildings/humans.json, content/ui/**, content/mechanics/**, content/mechanics-map/**, content/test-layouts.json, content/effects/**, content/art/unreal-units.json, art/concepts/ui/**, art/pipeline/tools/**, unreal/scripts/**, unreal/NOTES.md, AGENTS.md, unreal/units/**, unreal/WarlordsSpike/Source/WarlordsSpike/Game/**, agents/profiles/claude-manual.md, tasks/T607-humans-autonomous-flow.md, PROGRESS.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
@@ -36,18 +36,19 @@ there are any, pictures.
 | Item | WBC2 | State |
 |---|---|---|
 | Peasant | AHBX | in the game, approved by the owner |
-| Pikeman | AHIX | 9 of 10 steps, in Unreal; missing: seen in the game, card |
-| Squire | AHMX | the same |
-| White Mage | AHGW | the same, and his missile |
-| Red, Black Mage | AHGR, AHGB | to do: the body of the White Mage in other robes |
-| Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | option A approved; need Tripo credits and a horse skeleton |
-| Pegasus | AAPE | horse and wings |
-| Titan | ATHX | 4 of 10 steps: views approved and uploaded; needs Tripo credits |
+| Pikeman, Squire | AHIX, AHMX | 10 of 10 steps, in the game |
+| White, Red, Black Mage | AHGW, AHGR, AHGB | 10 of 10 steps, in the game; magic in white, fire and violet (`vfx/attack`) |
+| Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | 4 of 10: options, concept, parts, views. Next needs Tripo, then a horse skeleton |
+| Pegasus, Titan, Hero | AAPE, ATHX, – | 4 of 10, the same. The Titan's views are already uploaded |
 | Catapult, Eagle | ASCA, AAEG | shared, made with the Dwarves |
-| Palace (5 levels), Barracks, Smithy, Stables, Archery Range, Market, Eyrie, Cathedral, Library, Tower | BKP0-4, BABA, BPSM, BPSB, BPAC, BPMA, BAE0, BPCA, BPLI, BWTC | |
-| Walls | BWG0-2, BWRA | shared, `common/walls` |
-| Panels, cards, upgrades, voices | | |
-| Playable in Unreal | | `content/balance/buildings/` has only the Dwarves |
+| Palace (5 levels), Smithy, Library | BKP0-4, BPSM, BPLI | 8 of 8 steps, in the game |
+| Barracks, Stables, Archery Range, Market, Cathedral, Tower | BABA, BPSB, BPAC, BPMA, BPCA, BWTC | in the game with all their art; the steps stay open until the drawn options B and C exist |
+| Eyrie, walls | BAE0, BWG0-2, BWRA | shared |
+| Panels of the match | | `hud-panels`, 4 of 4 steps, in the game |
+| Voices | | all eleven units; the Hero has no lines in WBC2 |
+| Cards | | from the 3D models; the paintings are still to draw |
+| Upgrades | | drawn, except Palace levels 2 to 5, which show the 3D Palace |
+| Playable in Unreal | | yes: "Play the Humans" in the start menu, or `?Race=humans`; the computer still plays Dwarves |
 
 ## Approved by the agent
 
@@ -62,13 +63,27 @@ there are any, pictures.
 | 2026-12-28 | Pikeman, Squire, White Mage: voice v001, 25 lines | -18 LUFS, no clipping, each follows its WBC2 line (0.99 or more); measured, not heard by a person |
 | 2026-12-28 | Titan: option A, concept, body, views | closest to WBC2 |
 | 2026-12-28 | Mercenary, Knight, Knight Lord: option A | closest to WBC2 |
+| 2026-12-29 | Red and Black Mage: every step | the body of the White Mage in their own robes; same checks |
+| 2026-12-29 | Riders, Pegasus, Hero: options, concept, parts, views | closest to WBC2; same person from every side |
+| 2026-12-29 | Palace, Smithy, Library: every step; the other six buildings: solid, work, light model, film, picture in the game | beside the WBC2 sprite; work checked by `verify_move.py`; built by key and by button in `Warlords.Game.Humans` |
+| 2026-12-29 | Voices of the other units | 64 lines, each follows its WBC2 line (0.98 or more); measured, not heard by a person |
+| 2026-12-29 | Magic of the mages, `vfx/concept` and `vfx/attack` | filmed in the game camera; the one it hits can still be read |
+| 2026-12-29 | Panels, `hud-panels`: option A, the lion | the blue banner would stay blue for a player of another colour; every page opened in a match |
 
 ## Open
 
-- Tripo has no credits left (`insufficient_balance`): Titan, riders and every building wait for the owner.
+- Tripo has no credits left (`insufficient_balance`): the bodies of Mercenary, Knight, Knight Lord, Pegasus, Titan and Hero wait for the owner. Buildings do not need it.
+- The image quota of Codex ran out on 2026-12-29 (this task used it, and the Codex coordinator shares it). Still to draw: options B and C of
+  Market, Archery Range and Tower, B of Stables, the in-game picture of Barracks B and C, Cathedral C and Stables C; then
+  `art/concepts/humans/buildings/options.sh` closes the steps. The 24 `human-*` rows of `art/concepts/ui/card-style/cards.tsv` and Palace levels 2 to 5.
+- Researches whose rule we do not have (`waits` in `content/balance/buildings/humans.json`) are not offered.
+- The computer cannot play Humans.
 - `art/pipeline/tools/join_unit.py` gave faces to some parts 1/50 of their texture (the first Pikeman lost his face). Mended in
   `charts()`. Dwarfs joined with it before were not checked.
 
 ## Implementer report
+
+2026-12-29. `Warlords.Game`: 226 tests pass. Hub: 369 unit and 232 browser tests pass. `art-cli validate`: 64 units, no problems. The start menu was
+played with true clicks (`play_match.sh --menu`). No independent critic looked at any of it, and no person has played it or heard the voices.
 
 ## Review

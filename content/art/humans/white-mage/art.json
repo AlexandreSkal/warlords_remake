@@ -1053,6 +1053,120 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:02.688Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 80403,
+              "sha256": "b98427aa86d64d857f0dbb992e2966057515fff753d11df7051e460a6739d900"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "white-mage",
+              "art": "humans/white-mage",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:01:43.698Z",
+          "author": "claude",
+          "note": "pale gold light with two winding strands and a soft burst. All three mages by the rules of the match; what misses bursts beside the target",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 16859847,
+              "sha256": "31712c59b3098fb7319ac39b1ac1e7eb26a1b67b79c261f4b6294d3ac4392da7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850081,
+              "sha256": "f705bbdc2f33452074054aa3dedc71c18083975efbdd9fc6731f63b4044dc576"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "warlords.Effect mages; unreal/scripts/film_effects.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen in the camera of the match; the one it hits can still be read"
+          }
+        }
+      ],
+      "title": "Magia"
+    },
+    "vfx/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:01:43.866Z",
+          "author": "claude",
+          "note": "pale gold light with two winding strands and a soft burst. All three mages by the rules of the match; what misses bursts beside the target",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 516618,
+              "sha256": "ebc4e8cf8983851a74d1e234ff8cf4fb9af9ef922127162d9ccc8217f1923cea"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850081,
+              "sha256": "f705bbdc2f33452074054aa3dedc71c18083975efbdd9fc6731f63b4044dc576"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "warlords.Effect mages; unreal/scripts/film_effects.sh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Seen in the camera of the match; the one it hits can still be read"
+          }
+        }
+      ],
+      "title": "Magia"
     }
   },
   "steps": {
@@ -1098,6 +1212,11 @@
     },
     "unreal": {
       "done": "2026-12-29T01:12:01.192Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-29T12:37:46.093Z",
       "by": "claude",
       "concept": "v001"
     }

@@ -148,7 +148,11 @@ namespace
 		{
 			for (const TSharedPtr<FJsonValue>& Each : *List)
 			{
-				Plan.Researches.Add(ReadOffer(*Each->AsObject(), TEXT("id")));
+				bool bWaits = false; // the match has no effect for it yet, so nobody shall pay for it
+				if (!Each->AsObject()->TryGetBoolField(TEXT("waits"), bWaits) || !bWaits)
+				{
+					Plan.Researches.Add(ReadOffer(*Each->AsObject(), TEXT("id")));
+				}
 			}
 		}
 		Plan.bBase = Raw.TryGetNumberField(TEXT("armyLimitOther"), Plan.ArmyOther);

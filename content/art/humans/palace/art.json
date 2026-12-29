@@ -1,0 +1,1750 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "palace",
+  "name": "Palace",
+  "kind": "building",
+  "unitId": "bkp0",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.045Z",
+          "author": "claude",
+          "note": "The original in real materials, as a solid; in-game.png is the real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3038807,
+              "sha256": "cdd7cbd70d12ee8f5d5842566f6af9d529ad75efd3a3b26b01e2893d308ae514"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3752516,
+              "sha256": "f3f2ff34009720c60659646035ef60aed6733da6d72d6c769e8a2fb4af5061e3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Templo de Pátio Aberto"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.231Z",
+          "author": "claude",
+          "note": "In the materials of the village of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2333928,
+              "sha256": "48e3deda9bb77e502d3c6499fc62b6bc21c6e3df47d5ead808bd420c1178c5fd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3236695,
+              "sha256": "582f2b6b8fd744d1f3eea25b02b3b43dfcabc7904fb489e7ab34fbf31e6fefd8"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Salão de Vila com Colunas de Freixo"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.346Z",
+          "author": "claude",
+          "note": "The same design as it would be drawn today",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2156812,
+              "sha256": "24f81ed20a08885263f8c786d6d8ee69f5738654514bd062bc87c1bf395dadec"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3142966,
+              "sha256": "1989ac462d78833adf6963d167c733b724c43b86406100e414773fe62dc8fa8b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Cúria de Pedra e Chumbo"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.539Z",
+          "author": "claude",
+          "note": "Option A without changes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3038807,
+              "sha256": "cdd7cbd70d12ee8f5d5842566f6af9d529ad75efd3a3b26b01e2893d308ae514"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3752516,
+              "sha256": "f3f2ff34009720c60659646035ef60aed6733da6d72d6c769e8a2fb4af5061e3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Palace: conceito final"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.851Z",
+          "author": "claude",
+          "note": "Straight on; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1811287,
+              "sha256": "0f208c893c80db3d01ffa672baaf85b6f64c85396869034425e9855ca9c808bb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809615,
+              "sha256": "cd5e166fc500eb6ad8cfe8dc84de646a90467f0d59a77fdcd1550b91c3f1e17d"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1770259,
+              "sha256": "e95bc557361b7747158c993076da50d3c91a20d5e090824c3a52b4db8c87a2e2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844524,
+              "sha256": "d6fce67fdd3b9b0f45c60edfc7272e302758ae01ee0b7d6a8b71a32425f46fdd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:22.145Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2823929,
+              "sha256": "3e22a63017f8411237c78b3b4a3f1f83920d00907602a85054b40fe4e51ffab7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2544153,
+              "sha256": "6bbe5e32372b8a2f17e0b5c49f4ed88b9b39f836bd363b07c3a9af5b43b22b07"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:22.398Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1578847,
+              "sha256": "2c8e7975f7462047e4dc273753ba1a8419f4a76121728916e68b44309eceab34"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1592223,
+              "sha256": "afae5d8f1cce701e9745cd66808af922860428a722175320087ec55a198c3834"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1548162,
+              "sha256": "9c37701852b3aaa363074c59c094a263b252a2bebe8ff6fb308e1cea417fe18a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1615159,
+              "sha256": "cb831ffb89467c9f377e2989c61b709617d1c40e14cafa0f2fdf69b94e537117"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.604Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2815908,
+              "sha256": "7590970c1cfa02d804ed0d2a8dd5f2473c66bf7f698dfbeeebb46ae205f62816"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2577487,
+              "sha256": "11fd035ceb79ac829defeba45fc0724ed78641076677f6354c739d49de32d45d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.812Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1732504,
+              "sha256": "801fbbd794b39dc221907312854bbaa79d1c9bd9b78aabd792411421f68a345e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1792166,
+              "sha256": "53674406552c9046b50777860db74f59a9e97ecb81eeec64cc2b5833ca59a20c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1694344,
+              "sha256": "a1d82ccd70376850eae80be2194cadf5c0c9e2c575829761eb7c17bb7ecf595a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844102,
+              "sha256": "79bc9380099fbfb7ab8373a6273073ce9c4c7ee2015710709e7b7e9216eae90d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.254Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889451,
+              "sha256": "a85cdd7a7ac725eaa99557badc02253c9224bed2d044f93234cf21c82776978d"
+            },
+            {
+              "name": "palace-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8814436,
+              "sha256": "490425b9edce134069d74fac6fa3f2e6a3773d63e81f6edabe695fcefd776491"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Palace: sólido"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.561Z",
+          "author": "claude",
+          "note": "5832 triangles, one shared picture set for all the buildings of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2758343,
+              "sha256": "28a0a7bd0d0cc613c9bf7659e416b82c53ab4a9baca9f03466e08f06cc14baa3"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1889740,
+              "sha256": "970942f4dc77169331e3f02b08969a043e03106aa125a2258333af4c59c52223"
+            },
+            {
+              "name": "palace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6288548,
+              "sha256": "971c88638e8c8a3baa7334d2642ddf19f740c5408cd2777d8ee5e7a54a218b77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Palace pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.811Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2544153,
+              "sha256": "6bbe5e32372b8a2f17e0b5c49f4ed88b9b39f836bd363b07c3a9af5b43b22b07"
+            },
+            {
+              "name": "palace-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7163480,
+              "sha256": "d0901edc1dae8a2df671176d5cf4057da14b88ee9819034dc5649899163fe249"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.984Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2577487,
+              "sha256": "11fd035ceb79ac829defeba45fc0724ed78641076677f6354c739d49de32d45d"
+            },
+            {
+              "name": "palace-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8233532,
+              "sha256": "69f33ff7474816ca19a31fce85eb966433eae070d1c7a3397de3779d481035c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:25.224Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 736901,
+              "sha256": "5e2036c1d1d89c6a9c50d52f34b84fd8f1c5c0a1d8c3420f8b5d39e4bce39066"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:25.400Z",
+          "author": "claude",
+          "note": "In a match of the Humans, beside their units; built by key and by button in Warlords.Game.Humans.Screen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3752516,
+              "sha256": "f3f2ff34009720c60659646035ef60aed6733da6d72d6c769e8a2fb4af5061e3"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "No jogo"
+    },
+    "concept/level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:25.572Z",
+          "author": "claude",
+          "note": "A second storey with a gabled roof closes the court (BKP1)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3121644,
+              "sha256": "1665e34dbd4e9a2f952d2b49b0b257b316ade8dec37951e0597f53a06381611d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3859871,
+              "sha256": "1add66973360eb0f1bf8281363ef100e5deb4d3becc0ebceda3e8074f5469abb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 2"
+    },
+    "views/level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:25.757Z",
+          "author": "claude",
+          "note": "A second storey with a gabled roof closes the court",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1906497,
+              "sha256": "b8b875616da1237eeb1bb27076a6afd2fd4a4b3fa4a1e1dbb642ef037946630a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943105,
+              "sha256": "a855ec4b49c4f22b81740aa4cc79dccd2366b0c28099626fd61d4627dc9938c3"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1846129,
+              "sha256": "afec5b253b4740fa3f87b7af5edf40293105ce7335a59d5ef6de41cd22031533"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1991786,
+              "sha256": "3b93c1642d8f9ef00dff3ec386d1a4a487a592ec45e9d31bddd7cf906d3faa3f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 2: quatro lados"
+    },
+    "model/level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.063Z",
+          "author": "claude",
+          "note": "A second storey with a gabled roof closes the court",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1896557,
+              "sha256": "a9f9f6532759f4839e376000e0efee242bd64fe6eb56d1b18cfe603748d3e2e3"
+            },
+            {
+              "name": "palace-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8920680,
+              "sha256": "cf740e92006fdd8b666cb912aef4f9b5dce62b2b83c5e2dd66ef8cb1af7acf46"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 2: sólido"
+    },
+    "model/level-2-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.242Z",
+          "author": "claude",
+          "note": "A second storey with a gabled roof closes the court",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2725917,
+              "sha256": "1548b50f7a876df88e75155aa0464bdd494fb23c89e9da4ec2683ba6756390c2"
+            },
+            {
+              "name": "palace-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6303436,
+              "sha256": "629e50b22881fa42770e27071862a1fbf7029ff0b4661514fb2c27f09092fe8e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 2 pronto para o jogo"
+    },
+    "animation/level-2-upgrade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.421Z",
+          "author": "claude",
+          "note": "From the level below: walls stay, the new part goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-upgrade-half.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2547952,
+              "sha256": "bbd6ea9918c98e819ca2287dd66652c5ffab309384426a5216c158f7532dc4b1"
+            },
+            {
+              "name": "level-2-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 487577,
+              "sha256": "8856d369b2cdfc79b3610a0d52ec1ca1987b38eaa05acdcffbaa048162aabc54"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Subida para o nível 2"
+    },
+    "model/level-2-assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.584Z",
+          "author": "claude",
+          "note": "In a match of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3859871,
+              "sha256": "1add66973360eb0f1bf8281363ef100e5deb4d3becc0ebceda3e8074f5469abb"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 2 no jogo"
+    },
+    "concept/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.696Z",
+          "author": "claude",
+          "note": "A main block with a pyramid roof and flying buttresses (BKP2)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3013815,
+              "sha256": "b6d0dd247f1c1700881f9e607ffa99f8ddc3c6717d0df520a91b3168e8349319"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3945296,
+              "sha256": "0327cd9e8be6f2b650e336ecc18964d2cddbbffe9819c987700310bd16dfd850"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 3"
+    },
+    "views/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:26.879Z",
+          "author": "claude",
+          "note": "A main block with a pyramid roof and flying buttresses",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1993789,
+              "sha256": "6cfd3a178246e42645163f09c42a0ef2399728716aedd17fc7f9ccf02a7c9bf1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1933599,
+              "sha256": "96ca287ff5101c8965d6ccc22fc64ae072347efc9984c53967d200a81f26e40a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1931408,
+              "sha256": "9fd6632b5bfe62bdc4bd9cd2239e3673180eb0e7fdae11c4e6219afb7011ed33"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1982445,
+              "sha256": "82bbcb8af3ef3945a2c05c19b2224acac7ede9a96e55a1d07162b68d3f5f40b1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 3: quatro lados"
+    },
+    "model/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.170Z",
+          "author": "claude",
+          "note": "A main block with a pyramid roof and flying buttresses",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1807606,
+              "sha256": "957dc073dd384dfe95ae6b750a6e9edf5629295394dc62e363eab2bd46cc5b26"
+            },
+            {
+              "name": "palace-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9249136,
+              "sha256": "2cbf64e2918c10622363ad701324a46924eca640370f053934f3aa9f4ad55190"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 3: sólido"
+    },
+    "model/level-3-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.342Z",
+          "author": "claude",
+          "note": "A main block with a pyramid roof and flying buttresses",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2546748,
+              "sha256": "9c8f9ca4b6ec0cfc34a6fb92351474b1d1fac3448c30a6495e3e65b2c2afdb59"
+            },
+            {
+              "name": "palace-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6524116,
+              "sha256": "64ea395b32b7397e93dc66ffdf34b6910e5f08013abdfd56493471ef4176a2f5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 3 pronto para o jogo"
+    },
+    "animation/level-3-upgrade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.518Z",
+          "author": "claude",
+          "note": "From the level below: walls stay, the new part goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-upgrade-half.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2552771,
+              "sha256": "829d181f3d854da0e1837299b2e38195b01591aef60b188d085235cc6964750e"
+            },
+            {
+              "name": "level-3-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 528263,
+              "sha256": "23b65b036b3c04b1fd51501c4f8ad0e50a222ef38cffb070173cea57f05d3561"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Subida para o nível 3"
+    },
+    "model/level-3-assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.683Z",
+          "author": "claude",
+          "note": "In a match of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3945296,
+              "sha256": "0327cd9e8be6f2b650e336ecc18964d2cddbbffe9819c987700310bd16dfd850"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 3 no jogo"
+    },
+    "concept/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.788Z",
+          "author": "claude",
+          "note": "The golden dome on its drum (BKP3)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2982932,
+              "sha256": "bc8922af5248ce6317e61f1355ae283eb8d3ebcc2454301eda4b6eff7b592e48"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3988279,
+              "sha256": "90247bd181b48ec71ad7151b99f00cf64c42898c61e434618d9b6d9e7d148446"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 4"
+    },
+    "views/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:27.967Z",
+          "author": "claude",
+          "note": "The golden dome on its drum",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1902489,
+              "sha256": "4fe7c1e21254f0b9873ef32f3c194e6be03f8cae0e21447778514ead2dff1a28"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1859668,
+              "sha256": "86e2351c1ef29f6efecedcd11e0a0dbee8100771f31a9d29eaadebf6104b8190"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1856465,
+              "sha256": "e163ce91bc361db345fd6183fb1691ca87dbc405093f6dd20212ad1a7315bd66"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1897707,
+              "sha256": "78aa3a9e559fa2596bebea2acab0f3025b6486a261052fed6834cbea4f62b473"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 4: quatro lados"
+    },
+    "model/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:28.263Z",
+          "author": "claude",
+          "note": "The golden dome on its drum",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1788021,
+              "sha256": "9da39eb483ed41d20ddd0fd10243140c7666197481155ebb0ab026776605e4c5"
+            },
+            {
+              "name": "palace-level-4-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9429364,
+              "sha256": "c29550ce818cd89c3a3798b99b0d83efe86488c85800ae3f2fa768baab17d34f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 4: sólido"
+    },
+    "model/level-4-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:28.434Z",
+          "author": "claude",
+          "note": "The golden dome on its drum",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2502640,
+              "sha256": "0fc80fd47022abb3d4b47edf459d6146f3b15d47fbababe7156a3e05f16b7206"
+            },
+            {
+              "name": "palace-level-4-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6653144,
+              "sha256": "9e09825d8a5a4453cbcdc150f03923d3062e0148884d979481e084e6add84388"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 4 pronto para o jogo"
+    },
+    "animation/level-4-upgrade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:28.615Z",
+          "author": "claude",
+          "note": "From the level below: walls stay, the new part goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-upgrade-half.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2504551,
+              "sha256": "625907912dcb6fb25ef47a70b2fb9e1cd5e20c71cccc5bd7ba7ef0e2a385497e"
+            },
+            {
+              "name": "level-4-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 299354,
+              "sha256": "6aef0325dd3b4a0102caef54434dc798c45011e49f802b050d9019ccadc1688e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Subida para o nível 4"
+    },
+    "model/level-4-assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:28.788Z",
+          "author": "claude",
+          "note": "In a match of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3988279,
+              "sha256": "90247bd181b48ec71ad7151b99f00cf64c42898c61e434618d9b6d9e7d148446"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 4 no jogo"
+    },
+    "concept/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:28.901Z",
+          "author": "claude",
+          "note": "Four corner towers with golden lanterns (BKP4)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3134568,
+              "sha256": "fbc77614fb5569e39ea397f33d3b4c1c77bd1e84120f7a47b2f72bc83f0e6c87"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3997722,
+              "sha256": "56bfb80fbddad98fd9e81fa53a4edbb1de9211c3a42d55a17ef15a6393a0e17a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 5"
+    },
+    "views/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:29.079Z",
+          "author": "claude",
+          "note": "Four corner towers with golden lanterns",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1968628,
+              "sha256": "169645c101b54fa1c51e17ef8ba6da55f38c27186fd66c4d523ef0e49f177881"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1902699,
+              "sha256": "91bb069b75be939e279397da9307ad9b3cf0fdb0c5316df4738b705f2490ebe5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1913260,
+              "sha256": "a3f6d6f4eb92f198958eded54c3b1000ad8d5a534172e07fedcec9c3b08354ce"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1946440,
+              "sha256": "bb7a60ae9539a33e19e8c72afda4057ddfa1e191fb2e1ce51b19d343b7db8476"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 5: quatro lados"
+    },
+    "model/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:29.387Z",
+          "author": "claude",
+          "note": "Four corner towers with golden lanterns",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1834706,
+              "sha256": "0e701bf577508c617c73e33f9342ccdc1c515287d2a47ea19b37c3c806198754"
+            },
+            {
+              "name": "palace-level-5-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9727996,
+              "sha256": "293b1acd64bb1aa4547a382d6183a8ffbdeda4b1e0f270894380b357d8a49af5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 5: sólido"
+    },
+    "model/level-5-light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:29.558Z",
+          "author": "claude",
+          "note": "Four corner towers with golden lanterns",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2548359,
+              "sha256": "0e0fa5d5156ad7350c028564c004d27e6ce0ab0e62b10c262acc33ec35a3e486"
+            },
+            {
+              "name": "palace-level-5-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6724076,
+              "sha256": "de5891c27b06d0eff47cc146cb14c495eae3b9f09f7c92498844528876001c30"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 5 pronto para o jogo"
+    },
+    "animation/level-5-upgrade": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:29.731Z",
+          "author": "claude",
+          "note": "From the level below: walls stay, the new part goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-upgrade-half.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2477098,
+              "sha256": "2351b5c5f95b02ddb2e746f26655a361f808562dfb219ab29acaf3e513146630"
+            },
+            {
+              "name": "level-5-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 325030,
+              "sha256": "4cf50a555ec0882f3cddd1b490c02a24fc585faf8ef664396ffb9b12d402753e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Subida para o nível 5"
+    },
+    "model/level-5-assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:29.904Z",
+          "author": "claude",
+          "note": "In a match of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3997722,
+              "sha256": "56bfb80fbddad98fd9e81fa53a4edbb1de9211c3a42d55a17ef15a6393a0e17a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Nível 5 no jogo"
+    },
+    "upgrade/palace-guard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:46.570Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 166397,
+              "sha256": "3d6dd7e4767437f4a341ed340d2aeee4c8626f02bff1172797d49834e8923b6a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 201822,
+              "sha256": "cb82146cd242dd8500722be9b586b509683ad036e53d116e96f998f85ffd966e"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "palace-guard",
+              "code": "PPGU"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Guard"
+    },
+    "upgrade/royal-guard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:46.864Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 176332,
+              "sha256": "827d0e6d7a28a3992b4b4b08a2e6d550735313f27e83a56c0fcb39992ac6997a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 267254,
+              "sha256": "6b4e0aff2340aa51f06a9ef0ff0652a25fb12ed6a232300a2ff5ffd3ca448ab7"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "royal-guard",
+              "code": "PRGU"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Royal Guard"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:06.117Z",
+          "author": "hub",
+          "note": "From model/light v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 130379,
+              "sha256": "c56a5381c8b0029ef6a131971fbce68040ab279800924035e8a7164966d92997"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "palace",
+              "art": "humans/palace",
+              "turn": 285,
+              "up": 32
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T12:40:20.479Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:40:20.745Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T12:40:21.171Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-29T12:40:24.138Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T12:40:24.463Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T12:40:25.169Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T12:40:25.339Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T12:40:25.521Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+Use your image generation tool. Make exactly two separate landscape images and save them in the current folder as sheet.png and in-game.png (copy the full size originals from where the tool stores them, never shrink them). Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same building. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the @NAME@ OF THE HUMANS, a building of a settled farming kingdom, for a dark, realistic, grown-up fantasy real-time strategy game.
+
+REFERENCES
+Image 1 (original.png): the original building of the old game, enlarged. This is the DESIGN TO FOLLOW: whoever knows the old game must recognise it at once. Its bright green is the team colour: BLUE here.
+Image 2 (solid.png): the same building as a plain solid: front at eye level, front from above, back from above. Exact proportions, number and position of the parts, and the layout of sheet.png.
+Image 3 (battle.png): the real game, with this solid. Exact camera, framing and SCALE of in-game.png, and the soldiers to show there.
+
+PARTS of the original:
+@PARTS@
+
+THIS OPTION, @TITLE@: keep every part marked ID, the outline and the place of every part. What changes: @OPTION@.
+
+FOR ALL: realistic materials like a photograph of a real old building used for years: rain streaks, dust, soot, chips, mud at the foot. Wear follows use and weather, no crackle pattern over everything. Team colour one worn medium blue #2F5FA8, only on the parts named above; nothing else is blue. No cartoon, no toy look, no filigree, no letters, no text, no glowing magic.
+
+sheet.png: three views of the same building side by side, same scale, laid out as in image 2, not touching, everything in frame with margin, plain pure white background, no ground, no people, flat even light, no text: (1) front at eye level, (2) front from the game camera, 38 degrees down, (3) back from the same camera.
+in-game.png: 16:9, the game seen by the camera of image 3 with the same framing: the building at the same place and of the same size on the screen, wide grass around it, overcast daylight, the same human soldiers at about the same places and of the same size. No other building, no interface, no text, no health bars.

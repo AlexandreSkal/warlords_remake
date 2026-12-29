@@ -77,6 +77,8 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `art/concepts/forest-tower/tripo/`: building references sorted by input mode, with separate inspection views.
 - `art/concepts/common/solid.py`: materials and shapes for Blender solids of the common buildings, used first by the Gold Mine (T342).
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
+- `art/models/humans/buildings/`: the buildings of the Humans as Blender solids written by script, without Tripo (T607); their concepts and the
+  scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.

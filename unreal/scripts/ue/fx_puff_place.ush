@@ -4,6 +4,15 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 11.5)
+{
+	// A wisp of magic, braked by the air; it turns slowly and stands a little before the body it strikes.
+	float3 on = Birth.xyz + Speed.xyz * (1.0 - exp(-4.0 * t)) * 0.25 - float3(0, 0, 0.5 * Shape.x * t * t) - normalize(View.ViewToTranslatedWorld[2].xyz) * 20.0;
+	float s, c;
+	sincos(Seed.x * 6.283 + age * (Seed.x - 0.5) * 3.0, s, c);
+	float2 q = float2((UV.x - 0.5) * c - (UV.y - 0.5) * s, (UV.x - 0.5) * s + (UV.y - 0.5) * c) * lerp(Shape.y, Shape.z, 1.0 - (1.0 - age) * (1.0 - age));
+	return on + View.ViewToTranslatedWorld[0].xyz * q.x + View.ViewToTranslatedWorld[1].xyz * q.y - P;
+}
 if (Shape.w > 10.5)
 {
 	// Lightning that stands: a card from end to end, turned to the eye. Look.w: its length in metres.

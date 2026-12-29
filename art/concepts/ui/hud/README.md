@@ -35,7 +35,10 @@ What is behind the panels, one set for each civilization, in the Hub as `content
   `large_sandstone_blocks_01` and `cracked_concrete_wall` of Poly Haven (CC0), 2k, saved as `<name>-<map>.jpg`
   (Diffuse and Displacement).
 
-In the game (T554): copy the shades of `panels-<race>.css` to `content/ui/make_panel_art.py` (its metal colours go to `METAL`,
+- Humans (T607): the same script with a look in front of the scene, `humans-lion/sheet` (chosen), `humans-rose/...`, `humans-cloth/...`; the folder of
+  textures also needs `lion.png` of `art/models/humans/buildings/`. The cards of the mock-up stay those of the Dwarves, as stand-ins.
+
+In the game (T554): copy the shades of `panels-<race>.css` to `content/ui/make_panel_art.py` (its metal colours go to `METAL`, its hero to `HERO`, a pale stone is darkened in `LIGHT`,
 its shades to `SHADES`), render `game-sheet` 860x772, for the hero sheet of the match has no bag, and run
 `python3 content/ui/make_panel_art.py <race>`. The match then shows them to a player of that race, with no change in the
 code: each file of `content/ui/art/panels/<race>/` replaces the plain picture of its name, and what is missing stays plain.

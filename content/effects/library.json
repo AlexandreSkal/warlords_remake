@@ -91,7 +91,8 @@
     "fireball": {
       "name": "Fireball",
       "state": "made",
-      "units": ["dwarves/runelord"],
+      "units": ["dwarves/runelord",
+        "humans/red-mage"],
       "tells": "Who threw it, where it lands and how wide it burns.",
       "ours": [
         "A ball of flame with a trail of sparks and smoke, a burst, light on the ground and a burnt mark.",
@@ -205,6 +206,26 @@
         {
           "file": "titan",
           "label": "Attack on a group of dwarves, by the rules"
+        }
+      ],
+      "games": {}
+    },
+    "mages": {
+      "name": "Magic of the mages",
+      "state": "made",
+      "units": [
+        "humans/white-mage",
+        "humans/black-mage"
+      ],
+      "tells": "Which mage threw it, and whom it hit.",
+      "ours": [
+        "A bright heart flies from the hand to the target and leaves two threads of light that wind round each other: pale gold from the White Mage, violet from the Black Mage. The Red Mage throws the fireball.",
+        "A soft burst with a ring and sparks on the one it hits, never wider than the unit, and a glow on the ground."
+      ],
+      "clips": [
+        {
+          "file": "mages",
+          "label": "Black, Red and White Mage against three dwarves, by the rules of the match"
         }
       ],
       "games": {}

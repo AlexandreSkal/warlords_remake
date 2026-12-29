@@ -38,7 +38,8 @@ public:
 };
 
 /**
- * Dwarves against Dwarves: the player is side 1, the computer side 2. Each
+ * The player is side 1, the computer side 2. The computer plays the Dwarves, the
+ * player them or, with ?Race=humans, another race (T607). Each
  * begins with a hero, a builder, 300 of each resource and, unless the map says
  * no, three towers (T248, 16 and 28).
  */
@@ -52,7 +53,7 @@ public:
 	virtual void StartPlay() override;
 
 	/** Puts a side on the map with what it begins with. The players come first: a computer without a Hero gets one made after theirs. */
-	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr, FName Level = NAME_None);
+	static void Found(UWarMatch& Match, int32 Side, const FVector& At, bool bComputer, const FWarHero* Hero = nullptr, FName Level = NAME_None, FName Race = NAME_None);
 	/** Gives the side its finished towers, at random places around At where they fit. */
 	static void PlaceTowers(UWarMatch& Match, int32 Side, const FVector& At);
 

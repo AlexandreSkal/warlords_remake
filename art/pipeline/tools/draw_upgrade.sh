@@ -13,7 +13,7 @@ magick "$original" -background '#ff00ff' -flatten -filter Lanczos -resize 768x76
 cd "$work"
 timeout 600 codex exec --skip-git-repo-check -s workspace-write -C "$work" -i original.png - < prompt.txt > log.txt 2>&1 || true
 if [ -s out.png ]; then mkdir -p "$(dirname "$out")"; cp out.png "$out"; exit 0; fi
-if grep -q usage_limit_reached log.txt; then
+if grep -q "usage_limit_reached\|hit your usage limit" log.txt; then
   echo "image limit reached, back in $(grep -o 'resets_in_seconds[^0-9]*[0-9]*' log.txt | grep -o '[0-9]*$' | head -1) s" >&2; exit 75
 fi
 tail -5 log.txt >&2; exit 1

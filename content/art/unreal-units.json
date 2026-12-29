@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-29T01:18:36Z",
+  "audited": "2026-12-29T12:37:18Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -53,6 +53,33 @@
         {
           "clip": "Run",
           "speed": 285
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/BlackMage/BP_BlackMageUnit",
+      "name": "BP_BlackMageUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5084,
+      "vertices": 4599,
+      "farVertices": 405,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 356
         }
       ],
       "movingClips": []
@@ -512,6 +539,33 @@
         {
           "clip": "Run",
           "speed": 394
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/RedMage/BP_RedMageUnit",
+      "name": "BP_RedMageUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5084,
+      "vertices": 4599,
+      "farVertices": 405,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 444,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 356
         }
       ],
       "movingClips": []

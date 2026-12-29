@@ -21,7 +21,15 @@
         ["college", "dwarves"],
         ["eyrie", "dwarves"],
         ["tower", "dwarves"],
-        ["mortar", "dwarves"]
+        ["mortar", "dwarves"],
+        ["palace", "humans"],
+        ["barracks", "humans"],
+        ["smithy", "humans"],
+        ["stable", "humans"],
+        ["cathedral", "humans"],
+        ["library", "humans"],
+        ["human-eyrie", "humans"],
+        ["human-tower", "humans"]
       ]
     }
   ],
