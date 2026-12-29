@@ -212,6 +212,40 @@
             "result": "pass",
             "reason": "Same painting technique, light and scale as the cards of the Dwarves; clear at 64 pixels"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T14:31:52.093Z",
+          "author": "claude",
+          "note": "Left to right: WBC2 original, new card, Dwarf Crossbow. The owner refused the Barbarian of v001: it looked pasted on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "original-new-dwarf.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 213927,
+              "sha256": "6889c12559da96c0e4c5ce4fc6d7e53cfaaf23a6a3213647d5d2221a504b03ca"
+            },
+            {
+              "name": "barbarian-2.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 332461,
+              "sha256": "91849500589a875f612ada07e445a166c700a75942de12a4178cc657741f3c38"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pose of the WBC2 icon, painted light, place of the archers; the man stands in the scene"
+          },
+          "sources": [
+            "concept/barbarians@v001"
+          ]
         }
       ],
       "title": "Bárbaros: duas amostras"

@@ -1,13 +1,19 @@
-ONE square picture. It stands on a card of a fantasy strategy game, in one row with cards of units, buildings and improvements. All of them must look like the work of one artist: same technique, same light, same palette.
+ONE square picture: a new PAINTING, made from nothing on an empty canvas. It stands on a card of a fantasy strategy game, in one row with images 3 and 4, and must look like the work of the same painter.
 
 REFERENCES
-Image 1 is the SUBJECT, the approved Barbarian: keep the man, his face, hair, muscles, clothes, weapon, shield and paint exactly. Blue war paint: a broad stroke across the eyes, and the RIGHT half of his chest, belly and shoulder (on the left of the picture); the other half is bare skin. Fang necklace, gold band on his left upper arm, loincloth of red-brown scaled hide with a leather belt.
-Images 2, 3 and 4 are finished cards of the same set: take their painting technique, light and framing, never their subjects or places.
+Image 1, small and blurred, is the original of this warrior in an old strategy game. It gives the POSE and the side he is seen from.
+Image 2 is the DESIGN sheet of the same man: it tells only what he looks like and wears. Never copy its figure, its stiff front pose, its flat studio light or its photographic skin. Paint him anew, as he would look standing in this place.
+Image 3 is a finished card of the same class: the same kind of place, cold light, colours, framing and brush work, seen from another spot. Never its person.
+Image 4 is a finished card of the same painter: how he paints skin, muscles, movement and warm edges of light. Never its person or place.
 
-STYLE: a classic painted fantasy illustration, exactly the technique of images 2 to 4: rich oil painting, crisp shapes, visible brush work, realistic materials, dramatic light, deep colours. Never a photograph, never a 3D render.
+THE MAN: a strong, heavily muscled barbarian of about thirty, bony hard face, thick black hair to the nape. Worn blue war paint: a broad stroke across the eyes, and all of the RIGHT half of his chest, belly and shoulder (his own right); the other half is bare skin. Necklace of big fangs, gold band on the left upper arm, loincloth of red-brown scaled hide with a leather belt. A long spear with a large head of pale chipped STONE in his right hand; on his left forearm a tall narrow shield of dark hide with a thick pale fur edge and an ivory fang at each end.
 
-SUBJECT AND POSE: seen from the knees up, he fills the height, body turned a little, weight forward, a hard direct look at us, ready to fight. The long spear in his right hand, held slanting so that its large pale STONE head is whole inside the picture beside his head, on the left. The tall narrow shield of dark hide with its thick pale fur edge and ivory fang points on his left arm, on the right of the picture.
+POSE: as in image 1: his body is turned three quarters to the right of the picture, his weight on one leg, his head turned further, looking hard past us to the right. His right hand holds the upright spear beside him at the left of the picture, its stone head whole inside the picture. The shield hangs on his left arm, seen partly from its edge, so that it looks narrow and turned away.
 
-PLACE: the gate yard of a stronghold cut into one huge crag of rough rock, thick posts of raw timber lashed with rope, red and orange light of great open fires, deep brown shadow; main colour ember red. He stands before the rough gate in the rock, one open fire low at each side behind him. The place fills the whole square; it is simple, softer and clearly darker than he is, two or three large shapes and nothing small. The fire light touches the edges of his body; the blue stays blue.
+HE BELONGS TO THE PLACE: cold pale light of the sky from the upper left models his body, one side of him lies in deep blue-grey shadow, the shield throws its shadow on him, the snow throws a little light up from below, cold air and drifting snow pass before and behind him, wind moves his hair and the fur. The edges of his shadow side melt into the dark behind. Never a figure cut out and set before a background.
 
-It is seen as small as 60 pixels: a strong shape of one subject, clear contrast with the background, no tiny details. Leave the low fifth quiet. No frame, border, text, number, circle or signature. No other people.
+PLACE: a high mountain pass with snow and dark rock under a pale cold sky, dark peaks behind; main colour ice blue-grey. Simple, soft, clearly darker than he is, two or three large shapes.
+
+TECHNIQUE: classic painted fantasy illustration in oil, exactly as images 3 and 4: broad visible brush strokes, simplified forms, painted skin without pores, rich shadows. Never a photograph, never a 3D render.
+
+It is seen as small as 60 pixels: a strong clear shape. Seen from the knees up, he fills the height. The low fifth is quiet. No frame, border, text, number or signature. No other people.
