@@ -507,7 +507,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -565,13 +565,69 @@
             "model/light@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T00:24:18.701Z",
+          "author": "claude",
+          "note": "Her hair is cut free from the steel cap of the right shoulder; the rest as in v001. Body and standard 5,542 triangles, axe 440 (T609)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1997675,
+              "sha256": "ad34d60a0c7e7d55d1a7211d4d8287b52afee115c7846553b5fc29856aea8ecd"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4027201,
+              "sha256": "904eab7243d3858b0cba6f6e649117c3efd3c5fbb1a417122cb0f09df23f7c48"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15011668,
+              "sha256": "60d4ca3ab8cd9891f87c6585b9e6f2dfa834a243cd965cfca961d8ed16d6d0e2"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938588,
+              "sha256": "b16d3aa6b440eb86c37ce634d3dc3035e947cca220d11b9331256d63f455baed"
+            },
+            {
+              "name": "axe-woman-joined.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14313872,
+              "sha256": "adf93810698863888daa73e4147665ae9b40302cb56febc5811273697e559614"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as v001"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Personagem montada"
     },
     "rig/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -650,9 +706,394 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T00:24:19.266Z",
+          "author": "claude",
+          "note": "The clips showed two faults of v001: hair stretched from the shoulder cap and boots tore when she kneels. Both mended; same 34 bones (T609)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2383047,
+              "sha256": "023b11e52e2d1bf1e17e765a8959e8012054b8be0a74c6aa8c3adf5bd4a4387d"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 628734,
+              "sha256": "f08b84447d85391c8861f724ee6c9358a53a41b2ca7ca276eed59b4a159bd7b0"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 385853,
+              "sha256": "9c08424093142e80d476ace143fcc1a9f82f8429231c9e2647b18bd7458a5156"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15011668,
+              "sha256": "60d4ca3ab8cd9891f87c6585b9e6f2dfa834a243cd965cfca961d8ed16d6d0e2"
+            },
+            {
+              "name": "SK_AxeWoman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9687260,
+              "sha256": "dd8d64bc651a9162938fafe563a60aa48e2b0b81e4fef57fede9cc7838e2ef8c"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938588,
+              "sha256": "b16d3aa6b440eb86c37ce634d3dc3035e947cca220d11b9331256d63f455baed"
+            },
+            {
+              "name": "axe-woman.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14358900,
+              "sha256": "fe12574ade371168120830a91df0712bb9167db4ef9a78ceb81be209dbb8834c"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1133,
+              "sha256": "5710127be273b974d9b93673db83a39558abc332df9e734656769fa9da1c4436"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Esqueleto"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:24:20.230Z",
+          "author": "claude",
+          "note": "Standing with the standard on the ground and the axe hanging at her side, breathing; banner and half cape move in a light wind, 72-frame loop (T609)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 803747,
+              "sha256": "be557bbb5a3f49952bc96d3f5583d3cecb8a8d15e79e7fad5775323438a693f0"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 568879,
+              "sha256": "c8d1b38878cdd78bdb8d87494cee2547d457373bb431fa46bafd767cdab886b8"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1544596,
+              "sha256": "e4ebdc1fb7203a9b2a4ba82994a6da0c10329e43fb465fbc783aebbb2485cbd0"
+            },
+            {
+              "name": "A_AxeWoman_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 422188,
+              "sha256": "36529e8fd02189e32b6f2a586d817d5a063ef9d67966e501351ab20b780b30f9"
+            },
+            {
+              "name": "axe-woman-clips.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14791204,
+              "sha256": "2d13d5d38e42f2b0fb54fe55475418e758c6015b1d9ae0a832298ad509504228"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py, banner_sim.py and cape_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:24:20.680Z",
+          "author": "claude",
+          "note": "Heavy walk of 24 frames, 72 cm/s, captured motion, the standard carried upright (T609)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 934586,
+              "sha256": "4a494dfbef26f0b0a87711e860bb504fa5530f01b5ad6098455205a6a79d28a4"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 927710,
+              "sha256": "e1ec0f71b4de1fb29bddcd4f096cbc3f07b167a4787880b738815153320351bd"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1385050,
+              "sha256": "8edc10ebb7ca322002bfa80e212b545f4d7af33eb62a49a9259a7c0f3b8a6230"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1520300,
+              "sha256": "73107e39982211f9a634cd262d8d7b5260795a141a6cfa42fdd7b76c8b292b5b"
+            },
+            {
+              "name": "A_AxeWoman_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 293948,
+              "sha256": "5990a4027f9126b613e4f06d06d7b98b7a3ef8563703e8e2528e8c8b2dccc084"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py, banner_sim.py and cape_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet move with the ground"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:24:21.437Z",
+          "author": "claude",
+          "note": "Run of 18 frames, 417 cm/s, captured motion, for the 421 cm/s of the match (plays at 1.01); WBC2 has only the walk (T609)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 944434,
+              "sha256": "061ffa30ccde84fe21ee22fa009fdd8d333c5360f37b08b50a03d99f8919ce6d"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 927450,
+              "sha256": "b5d69d3f730b1941b9b66bb01a846e0726d610ddd436005b4febf065403bc81f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1516964,
+              "sha256": "10df7ebb3f9d995ea6aae6c291a42f92f68ebd3c8042a524a8470bfb9caf55c1"
+            },
+            {
+              "name": "A_AxeWoman_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273164,
+              "sha256": "fd6c8671f724eb586cb320279aba28143a2aeaeefff4bee4727df36fdcd1f173"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py, banner_sim.py and cape_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: feet slip 1.7 cm a frame at most"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:24:22.147Z",
+          "author": "claude",
+          "note": "Captured one-handed blow over the shoulder with the standard planted; the hand keeps its hold on the haft. 43 frames, hits on frame 24 (T609)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 790603,
+              "sha256": "de0fc98d77311ae45752064b2ee732deddab16b0f2b96930248115a86431660d"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1043976,
+              "sha256": "7cad42348f96f509ee7a73525c03f2ad993e7922509038e0afb73ab1cb676b0d"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1332088,
+              "sha256": "1d992c881477654d3cf04be6b620b482e304e09bd4426511a4e2cb427afd1704"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1529932,
+              "sha256": "daa3f3db13848129d094286fc71c604068d68457ae9d57d48ac6804a6ab0c908"
+            },
+            {
+              "name": "A_AxeWoman_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 337868,
+              "sha256": "2b608fd0b1311067cc7f471e0d4868269c5882c3b6cf8cd48a0ccc408e05d57d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py, banner_sim.py and cape_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: the hand slides 0 cm. In the wind-up the banner hides her face from the front left"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:24:22.693Z",
+          "author": "claude",
+          "note": "Axe and standard leave her hands, she drops on her knees and falls on her face. 52 frames, hold the last (T609)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 519686,
+              "sha256": "8f521cc79b3d99b24756fad534704b4921f408f542d1c2a034ce500a78731e07"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1045652,
+              "sha256": "a6cefdc320206b1e50ca179aeda1679b79aba27c684471de4cb925c203e761d7"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1297727,
+              "sha256": "a78a9c0c0938a9356824e4445b97a1cd454a8018579d34aaf38a45d36e379b80"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1538748,
+              "sha256": "18f82260c854c907b77c810984087f0b4506e065a469c2e4b27bfe8a100a4556"
+            },
+            {
+              "name": "A_AxeWoman_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 352028,
+              "sha256": "253b0319d77171692e37348e2013fe4d360db58ff5de48d940484fb80ae927db"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py, banner_sim.py and cape_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; axe and standard lie apart from her"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
