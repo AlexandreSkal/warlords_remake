@@ -27,7 +27,7 @@ show.ground()
 p = show.moment(d, crane, .8)[0][..., :3].reshape(-1, 3)
 low, high = p.min(0), p.max(0)
 high[2] = max(high[2], crane.HEAD, show.moment(d, crane, 1)[0][..., 2].max())
-show.camera(sc, low, high, 38, 0, 1120, 800)
+show.camera(sc, low, high, 38, 0, 1120, 800, close=.84)
 for i in range(first, last):
     t = min(1, i / (count - 16))  # it stands finished at the end
     ob = show.mesh(*show.moment(d, crane, t if t < 1 else 1.5), mat)

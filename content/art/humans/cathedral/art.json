@@ -1,0 +1,856 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "cathedral",
+  "name": "Cathedral",
+  "kind": "building",
+  "unitId": "bpca",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:30.110Z",
+          "author": "claude",
+          "note": "The original in real materials, as a solid; in-game.png is the real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2684000,
+              "sha256": "d022fde325f292f0b932bcc983071610113e4c56325cded98ce8f83ac4b27d27"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3821315,
+              "sha256": "8067d2969735ee660b3697156b1eedd64e3df968e1e865477aad12b057442371"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Nave de Costelas Douradas"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:30.281Z",
+          "author": "claude",
+          "note": "In the materials of the village of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1782523,
+              "sha256": "546c005dbb5f8ef31d990d3435691c984521ec6e0304aad13849c84be1f66644"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3092293,
+              "sha256": "c9ef0668ae504ed09f513dcb2eda25f9620e27a0940ffb8c47a2a0221d008cb6"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Igreja de Vila"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:30.392Z",
+          "author": "claude",
+          "note": "Option A without changes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2684000,
+              "sha256": "d022fde325f292f0b932bcc983071610113e4c56325cded98ce8f83ac4b27d27"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3821315,
+              "sha256": "8067d2969735ee660b3697156b1eedd64e3df968e1e865477aad12b057442371"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Cathedral: conceito final"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:30.567Z",
+          "author": "claude",
+          "note": "Straight on; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1653928,
+              "sha256": "c84abb5dacdb87b20135fe361b7c8e8edce8cad37c512f9761651c2f4fd84cdf"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1686345,
+              "sha256": "f0decac2b9771624a1b37d8fc3e994d84605552e9944949a493c6745ec996fbd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1627366,
+              "sha256": "eac140efb1a547b0d0f49845cf674b13624a0c63b2fda10a0befb82b35d8244b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1711730,
+              "sha256": "22e0c1415b2e9e8fec3411a3061dd8f9caa9550123b26b443b754f451e0255e2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:31.789Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561690,
+              "sha256": "f528a009b0fc6c9f9408178834f4b98a6f06c8ff62ff28f36b5f6035044e8b6d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2347648,
+              "sha256": "7d097536f4d48e67c047a371594b0e279f21765914dd3f45ff56ad0449ac9b63"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:31.978Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1587750,
+              "sha256": "7da48dc0eb06ce177df663a1be0458d06aff4edc57f24b1ad4a9e2341f0a9c1f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1573006,
+              "sha256": "dd63a3884928f85011c0a5c460bb01738f998074adaa239fc41e231028043139"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1564577,
+              "sha256": "7ae6f0d1e5225d4021cca4e64a633cf9f6908911a98512f10f9452409b486834"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1592716,
+              "sha256": "76d287d45491aeabfe1edf4f365b7b853bb3d84ea4c61d9e4fe46d22cb4f1c89"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:33.194Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2638822,
+              "sha256": "4f4bbd8b44b3748ebf125eb311907348dc457f1715aadc805510c5b98cf74c4c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2368339,
+              "sha256": "34fff7d284a70acc2ee6099154792011466430a94e3b63e44dd7cc91baaea002"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:33.379Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1705925,
+              "sha256": "4f27e23ba741af1337adbadb20bd02870eb6dff39917b0ddf7a0ca58010160ca"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1665617,
+              "sha256": "9c6de398e6bd0445166700a6ac78641fafb09ed7683171237193bbf5c98c5f0f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1666640,
+              "sha256": "4c0836926dae9f595e1b0cee83a77501cb5cff8f8b6b43ddb64ad6c205977b32"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1696131,
+              "sha256": "193224d41600db67cdcb7274006933ce9339e4fa799bf7db96b58e4242adbae7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:33.719Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702095,
+              "sha256": "43de5bafe9e34bd96b763cb5097c36cd24757df6b4fd9304fac79b434fe3be96"
+            },
+            {
+              "name": "cathedral-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8036256,
+              "sha256": "0997b419fe183a7f706c8adbafb56bae843e72f660f6c93120bae0b347938c51"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Cathedral: sólido"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:33.933Z",
+          "author": "claude",
+          "note": "2285 triangles, one shared picture set for all the buildings of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2361625,
+              "sha256": "0a78d7b743a6323890915b46066ef05b38226c523230205d7c89b19e2d76a655"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1706190,
+              "sha256": "e3a9d480e4c21dd0974d215731cb1e7a6970e8b6bd5ddd8ddf042b029fab51e8"
+            },
+            {
+              "name": "cathedral-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5799060,
+              "sha256": "151ad8fd080f4f8e33d170cc8c15c19b76b6f3689b2074942d902e06470a6d2a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Cathedral pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:34.187Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2347648,
+              "sha256": "7d097536f4d48e67c047a371594b0e279f21765914dd3f45ff56ad0449ac9b63"
+            },
+            {
+              "name": "cathedral-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6569544,
+              "sha256": "38df4ad602ff56fae78d7b69a14070327e4e2a8153c16a0d910f52dd63a799ae"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:34.380Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2368339,
+              "sha256": "34fff7d284a70acc2ee6099154792011466430a94e3b63e44dd7cc91baaea002"
+            },
+            {
+              "name": "cathedral-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6725620,
+              "sha256": "db14b922a53cc24b2c390443424b13bc6b49b516b3a2dc9a3f1c6670c727c92f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:34.565Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 409791,
+              "sha256": "73dcad693d1d256fbbd261390ec42e4d63c8647b9e69f3051dab467a02088c02"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:34.677Z",
+          "author": "claude",
+          "note": "In a match of the Humans, beside their units; built by key and by button in Warlords.Game.Humans.Screen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3821315,
+              "sha256": "8067d2969735ee660b3697156b1eedd64e3df968e1e865477aad12b057442371"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "No jogo"
+    },
+    "upgrade/grand-paladin": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:47.685Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 163469,
+              "sha256": "ca62181b2557d4ef83b2135438a73c3ebdbefdfb1b8f2967f3cd1d5fa4704cfb"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 159208,
+              "sha256": "a792d36188bcf427b4fdfdd632c9a3cdd7cb850f317611e378e055a7ae54474f"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "grand-paladin",
+              "code": "PGRA"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Grand Paladin"
+    },
+    "upgrade/holy-relic": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:48.031Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 172894,
+              "sha256": "d0b05ccec53f6bf04c8e65eb03ae041f59bc65d5f039cfb613ea099f7340a78f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 229224,
+              "sha256": "280919221b4979c6da93a5757c8ce27b5329e949345bb7a1b7c57ff7e51efec5"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "holy-relic",
+              "code": "PHOC"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Holy Relic"
+    },
+    "upgrade/holy-word": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:48.342Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 154487,
+              "sha256": "7ba523a4152af431147779e5c8e343cba6c694f7554d4fb7377a74f792c516c9"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 210560,
+              "sha256": "7ee5b7a252598af9de93b61519a26c1b24e00a823cba8908ab1e162fb94da381"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "holy-word",
+              "code": "PHOL"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Holy Word"
+    },
+    "upgrade/knightly-order": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:48.701Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 178319,
+              "sha256": "534e473a7714caaeb5243f44b842518a5759127ef11ac3e7e9d882a4722bff02"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 234130,
+              "sha256": "fe66993211ef1d6949f1043d308144380b8a951c2357ad109c428d10ee0148c5"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "knightly-order",
+              "code": "PKNI"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Knightly Order"
+    },
+    "upgrade/paladin": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:49.123Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 171516,
+              "sha256": "ee3497475be358ed56fd1b29cbb04f97cab9644839731b0628fa76e4e7a187d1"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 249888,
+              "sha256": "a4763c948cc383e590d5fad138876baa12d63e22f6d4d3e77e92dffb3da3bba9"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "paladin",
+              "code": "PPAL"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Paladin"
+    },
+    "upgrade/rites-of-dawn": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:49.493Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 146229,
+              "sha256": "d8d3f93cbe2d80034cd91a6bd1e735949fd1b51ce93e2d750ffd69549053f47b"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 123604,
+              "sha256": "c49f95490826940fbd6a0b8b4956cde6e77e1a1d098106126bf61ed4cb068a5d"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "rites-of-dawn",
+              "code": "PROD"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Rites of Dawn"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:17.508Z",
+          "author": "hub",
+          "note": "From model/light v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 90625,
+              "sha256": "abdf1d05bf26072fe651dbb614c4ba4e11b0589eeb5b7ae0b20a4282efa8f2b6"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "cathedral",
+              "art": "humans/cathedral",
+              "turn": 285,
+              "up": 32
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  }
+}

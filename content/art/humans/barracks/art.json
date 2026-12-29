@@ -1,0 +1,588 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "barracks",
+  "name": "Barracks",
+  "kind": "building",
+  "unitId": "baba",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.044Z",
+          "author": "claude",
+          "note": "The original in real materials, as a solid; in-game.png is the real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2923087,
+              "sha256": "1af13c81d5ac4a760138b1a52184106f81936750462f6409db9f508aacdfdec5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3815285,
+              "sha256": "0fc84167a9e24b730c0cf39abd8728ca6c3e1964770fbe61867c3959a7b25ad2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Fortim de Oito Telhados"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.233Z",
+          "author": "claude",
+          "note": "Option A without changes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2923087,
+              "sha256": "1af13c81d5ac4a760138b1a52184106f81936750462f6409db9f508aacdfdec5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3815285,
+              "sha256": "0fc84167a9e24b730c0cf39abd8728ca6c3e1964770fbe61867c3959a7b25ad2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Barracks: conceito final"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.414Z",
+          "author": "claude",
+          "note": "Straight on; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1826833,
+              "sha256": "684852ffd10d1efcbac3a1349becf51d0a88438cf20d2dcf97eb77ae867d6ff0"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1767818,
+              "sha256": "1550256095415f525e728a989a3095a649e29b96344a474b71cf6a4523b08ff4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1761234,
+              "sha256": "4856c5f37d9c1d633bd7a3e6978fffda47eeec74f4d1fe602e5dad63dfc4550d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1822867,
+              "sha256": "301ea35173ba5adb6d8b91d37419e319b89a23e0eda903d00255378f26a11113"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.660Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2737339,
+              "sha256": "0152835a532e8d9f2f4124573a4ea95660c2821155bae15c93637419c15ab4e2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2574366,
+              "sha256": "215eb2bd48653a0e25b9a5a91da8366d4497061eb8a234af434ebdd086eab3dd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.849Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1567258,
+              "sha256": "12d6d406e8407b19d28c81a380ee7f4ab509320900b4e4f2e01651d057eb1fb5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1581718,
+              "sha256": "778f91bee149e3adf754c339c9be84baef6d2e87d2759d88629db73e5536bccf"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1547651,
+              "sha256": "b995fee6aca12beb97132ea8d50c7c19f651e36dda283e0ac02f90aebc84ee18"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1599268,
+              "sha256": "3d3360ed67c7f01f67cf1f93d3d643346033f863f183321814011a6532da7ff4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.078Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2785759,
+              "sha256": "fc798347105a260adc4726b81a7cebd25fcf9e07f9a93b3af501a82345fc0c30"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2564709,
+              "sha256": "a76471a3a28f51742801258c414c33b88beb5f5804d675d758483b021b9e35bb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.275Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1667146,
+              "sha256": "3c3656dcfb5e758b3adfa021a317abeed239e100fc16f34ed53daa2dfc501243"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1657425,
+              "sha256": "27da578ba45262cb48e3daa62782eeca36c039b2ca10d32346b60ff96d51dd55"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1622344,
+              "sha256": "6b8b36b6b8bad8cd329b44f94060db848f5a54028d4641d6bd4cbdf3fb3e9f1e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1683122,
+              "sha256": "7648c9498ec1972add8ed71cb09ad7645041d1b4e9bbf462b361b574e7a45716"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.625Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1858867,
+              "sha256": "85409b20e9f712533d4d570f0f7915fa47fc5d3bdffdea70901d761ab7051fb0"
+            },
+            {
+              "name": "barracks-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8375304,
+              "sha256": "d2f4e58ad93d5474e5c5253e7588de782039b599a93d325a8f9c1b4582eb4d62"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Barracks: sólido"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.843Z",
+          "author": "claude",
+          "note": "3212 triangles, one shared picture set for all the buildings of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2669893,
+              "sha256": "7ebb3c6b0f5d479fd0115025928acbc7b2765663aa3a3914c7ebd24fd94a406b"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1825830,
+              "sha256": "666ae8088aeb237f8a92780e177f14aec64a4684fc7baffd8d448a201b3f5250"
+            },
+            {
+              "name": "barracks-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5926984,
+              "sha256": "545472880f4369d6e7ebf92edbfd33f263ade058fb5a7ca5ef03e4d021d302e8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Barracks pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.094Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2574366,
+              "sha256": "215eb2bd48653a0e25b9a5a91da8366d4497061eb8a234af434ebdd086eab3dd"
+            },
+            {
+              "name": "barracks-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6462040,
+              "sha256": "e1a4f029c843baf5588c6866610c570de25532b1c6fe17f3fb85f13e30937d9e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.299Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2564709,
+              "sha256": "a76471a3a28f51742801258c414c33b88beb5f5804d675d758483b021b9e35bb"
+            },
+            {
+              "name": "barracks-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7398092,
+              "sha256": "eecaf1f9ec3a728c082c6122bf9a35ec3ca10884c9dc476dcf0dc6c11ae68094"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.504Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 926679,
+              "sha256": "7207cdcf3602191993794608161186b98f96bc0bb7ec0679e1cd79a243cb9cbd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.631Z",
+          "author": "claude",
+          "note": "In a match of the Humans, beside their units; built by key and by button in Warlords.Game.Humans.Screen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3815285,
+              "sha256": "0fc84167a9e24b730c0cf39abd8728ca6c3e1964770fbe61867c3959a7b25ad2"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "No jogo"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:07.246Z",
+          "author": "hub",
+          "note": "From model/light v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 127683,
+              "sha256": "904e5b0fbaca1bef2dfe10c93aa9d858eda6946d6d537cdcfc72672937c0b78d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "barracks",
+              "art": "humans/barracks",
+              "turn": 285,
+              "up": 32
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  }
+}

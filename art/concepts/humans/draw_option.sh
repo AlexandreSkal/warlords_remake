@@ -17,5 +17,5 @@ print(text.replace("@OPTION@", parts[x]).replace("@PEOPLE@", os.environ["PEOPLE"
 P
 (cd "$w"; timeout 1500 codex exec --skip-git-repo-check -s workspace-write -C "$w" -i original.png -i peasant.png -i battle.png - < prompt.txt > log.txt 2>&1) || true
 [ ! -s "$w/in-game.png" ] || { echo "$w"; exit 0; }
-! grep -q usage_limit_reached "$w/log.txt" || { echo "image limit" >&2; exit 75; }
+! grep -q "usage_limit_reached\|hit your usage limit" "$w/log.txt" || { echo "image limit" >&2; exit 75; }
 tail -5 "$w/log.txt" >&2; exit 1

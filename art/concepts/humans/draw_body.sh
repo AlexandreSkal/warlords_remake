@@ -15,7 +15,7 @@ for key in ("SUBJECT", "PARTS", "GEAR", "LEAVE"): text = text.replace("@" + key 
 print(text)
 P
   (cd "$dir"; timeout 900 codex exec --skip-git-repo-check -s workspace-write -C "$dir" "${args[@]}" - < prompt.txt > log.txt 2>&1) || true
-  [ -s "$dir/out.png" ] || { grep -q usage_limit_reached "$dir/log.txt" && { echo "image limit" >&2; exit 75; }; tail -5 "$dir/log.txt" >&2; return 1; }
+  [ -s "$dir/out.png" ] || { grep -q "usage_limit_reached\|hit your usage limit" "$dir/log.txt" && { echo "image limit" >&2; exit 75; }; tail -5 "$dir/log.txt" >&2; return 1; }
   cp "$dir/out.png" "$w/$name.png"; echo "$w/$name.png"
 }
 draw front "$w/view-0.png" "$w/view-1.png" "$p/concept/character/v001/character-front.png"

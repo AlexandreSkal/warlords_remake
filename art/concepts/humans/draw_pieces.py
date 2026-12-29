@@ -108,7 +108,7 @@ def run(unit, name, refs, text, folder, done):
                 shutil.copy(d / "out.png", folder / f"{name}.png")
                 print("DRAWN", unit, name, flush=True)
             else:
-                if "usage_limit_reached" in (d / "log.txt").read_text():
+                if any(w in (d / "log.txt").read_text() for w in ("usage_limit_reached", "hit your usage limit")):
                     LIMIT.set()
                 print("FAILED", unit, name, flush=True)
     done[name].set()
