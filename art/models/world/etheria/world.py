@@ -27,6 +27,22 @@ def load_plan():
     return json.loads(Path(__file__).with_name("world.json").read_text())
 
 
+def load_old(folder, plan, campaign):
+    """The maps of WBC2 and where its names stand, with the isles moved that the plan moves."""
+    old = {name: value.copy() for name, value in np.load(folder / "maps.npz").items()}
+    places = {row["id"]: [part * OLD for part in plane.to_map(row["x"], row["y"])] for row in json.loads(campaign.read_text())}
+    for move in plan["moves"]:
+        right, down = move["by"]
+        isles = nd.binary_dilation((old["province"] == move["province"]) & ~old["sea"], iterations=3)
+        there = np.roll(isles, (down, right), (0, 1))
+        for name, value in old.items():
+            taken = np.roll(value, (down, right), (0, 1))[there]
+            value[isles] = {"sea": True, "province": 255}.get(name, 0) if name not in ("colour", "hidden") else value[isles]
+            value[there] = taken
+        places[move["province"]] = [places[move["province"]][0] + right, places[move["province"]][1] + down]
+    return old, places
+
+
 def polygons(shapes):
     image = Image.new("L", (N, N))
     for shape in shapes:
@@ -48,7 +64,8 @@ def lines(chains):
 
 
 def main(folder, campaign):
-    plan, old = load_plan(), np.load(folder / "maps.npz")
+    plan = load_plan()
+    old, label = load_old(folder, plan, campaign)
     rows, columns = np.mgrid[0:N, 0:N].astype(np.float32)
     bend = [46 * noise(N, 1 / 10, seed, 6, 0.58) for seed in (41, 42)]          # for what is drawn with straight lines
     soft = [11 * noise(N, 1 / 24, seed, 5, 0.6) for seed in (51, 52)]           # old coasts only get finer bays
@@ -94,8 +111,6 @@ def main(folder, campaign):
         x, y = stretch.to_world(x, y)
         return np.hypot(columns + wobble[0] - x, rows + wobble[1] - y)
 
-    rowsets = json.loads(campaign.read_text())
-    label = {row["id"]: tuple(part * OLD for part in plane.to_map(row["x"], row["y"])) for row in rowsets}
     best = np.full((N, N), np.inf, np.float32)
     names = [item["id"] for item in plan["lands"]]
     for number, item in enumerate(plan["lands"]):
@@ -132,8 +147,10 @@ def main(folder, campaign):
             climate_of[number] = CLIMATES.index(realm["climate"])
     for number, place in enumerate(plan["provinces"]):
         climate_of[100 + number] = CLIMATES.index(place.get("climate", realm_of[place["realm"]]["climate"]))
+    near = nd.distance_transform_edt(sea, return_distances=False, return_indices=True)      # a climate does not cross a strait
+    shore = full[near[0], near[1]]
     drift = [40 * noise(N, 1 / 8, seed, 6, 0.65) for seed in (46, 47)]
-    kind = nd.map_coordinates(climate_of[full], [rows + drift[0], columns + drift[1]], order=0, mode="nearest")[::4, ::4]
+    kind = nd.map_coordinates(climate_of[shore], [rows + drift[0], columns + drift[1]], order=0, mode="nearest")[::4, ::4]
     climate = np.stack([nd.gaussian_filter((kind == number).astype(np.float32), 7) for number in range(len(CLIMATES))], -1)
 
     mountain = np.maximum(lay(old["mountain"], blur=3), bent(lines(plan["chains"]), 9)) * land
