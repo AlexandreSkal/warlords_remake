@@ -260,8 +260,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -974,6 +974,69 @@
               "store": "media",
               "size": 241244,
               "sha256": "b34b6e34844226b2ba5f74fdcbec6adc8b14b50414cf4c63e29741dd509a3b58"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:14:27.232Z",
+          "author": "claude",
+          "note": "Legs apart, he sweeps the right hand twice from his side up across the chest to the left one, after sheet c",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 367907,
+              "sha256": "fe711560d5129d78bd8961bbf852727d4ecdd3fd8786dbc39441c35415b73e26"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 395043,
+              "sha256": "52271947f66d2078cf4c7511741a03bb81cf69d467d76b35e6c6ec6200a868ff"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 800533,
+              "sha256": "08cf7036c621c45fcce9f0c4c640257a061a0a223ade333eb125cd5fbae4065f"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 886100,
+              "sha256": "ff550049d6dc7bf3ec6be31c0266224343b088bc265551cfb6c1527d199ae198"
+            },
+            {
+              "name": "A_WhiteMage_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 301884,
+              "sha256": "81bbc2b9b283f7f417d242e011a9e5ba84a21f9ffc9051811f280a3c30ac2a2f"
             }
           ],
           "tool": {

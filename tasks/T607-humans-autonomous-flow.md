@@ -36,7 +36,7 @@ there are any, pictures.
 | Item | WBC2 | State |
 |---|---|---|
 | Peasant | AHBX | in the game, approved by the owner |
-| Pikeman | AHIX | 9 of 10 steps, in Unreal; missing: seen in the game, voice, card |
+| Pikeman | AHIX | 9 of 10 steps, in Unreal; missing: seen in the game, card |
 | Squire | AHMX | the same |
 | White Mage | AHGW | the same, and his missile |
 | Red, Black Mage | AHGR, AHGB | to do: the body of the White Mage in other robes |
@@ -58,7 +58,8 @@ there are any, pictures.
 | 2026-12-28 | Squire and White Mage `concept/option-a` v001 | closest to WBC2, every part there; in the Squire's battle one dwarf wears a plume by mistake, only a backdrop |
 | 2026-12-28 | Pikeman, Squire, White Mage: concept, parts, views | same person and same parts as option A from every side |
 | 2026-12-28 | Pikeman, Squire, White Mage: models, rig | inside the limits (5,084 to 5,869 triangles); `kit/verify.py` passes; less than 1% of the surface with thin texture |
-| 2026-12-28 | Pikeman, Squire, White Mage: six clips each | seen beside the WBC2 sheets; `kit/verify.py` passes; a gait fits the balance speed |
+| 2026-12-28 | Pikeman, Squire, White Mage: six clips each, and `convert` of the White Mage | seen beside the WBC2 sheets; `kit/verify.py` passes; a gait fits the balance speed |
+| 2026-12-28 | Pikeman, Squire, White Mage: voice v001, 25 lines | -18 LUFS, no clipping, each follows its WBC2 line (0.99 or more); measured, not heard by a person |
 | 2026-12-28 | Titan: option A, concept, body, views | closest to WBC2 |
 | 2026-12-28 | Mercenary, Knight, Knight Lord: option A | closest to WBC2 |
 

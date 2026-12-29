@@ -4,3 +4,4 @@ Idle: He breathes, one hand before the belly, after the standing frame
 Attack: He hunches over his hands, gathers the light, rises and pushes it at the enemy with both arms, after sheet f. The light leaves his hands at frame 21 of 42
 IdleBeard: He strokes his beard and thinks, after sheet a
 Death: Struck, he throws up his hands, sinks to his knees and falls on his face, after sheet d
+Convert: Legs apart, he sweeps the right hand twice from his side up across the chest to the left one, after sheet c

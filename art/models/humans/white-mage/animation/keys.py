@@ -25,6 +25,10 @@ PUSH = dict(pelvis=(.045, 0, -.060), hips=(0, 6, 0), chest=(0, 8, 0), head=(0, 2
 FACE = dict(pelvis=(.30, 0, -.810), hips=(4, 90, 0), chest=(2, 2, 0), head=(26, 76, 0), foot_l=(-.560, .15, .12, 132), foot_r=(-.555, -.15, .12, 132),
             lu=(.62, .75, -.20), lf=(.90, -.30, -.05), lt=(0, -1, .1), ru=(.55, -.80, -.20), rf=(.92, .30, -.04), rt=(0, 1, .1), shoulders=(0, 0, 10, 10))
 BEARD = dict(lu=(.36, .34, -.86), lf=(.44, -.42, .79), lt=(-.6, -.5, .2))
+# He converts a building: the right arm low and out, then across the chest to where the left hand waits
+OPEN = dict(pelvis=(-.010, -.030, -.055), hips=(-8, 4, 0), chest=(-14, 8, 0), head=(-4, 4, 0), lu=(.10, .62, -.78), lf=(.62, .10, -.55), lt=(.2, -.6, .7), ru=(-.10, -.74, -.66), rf=(.42, -.62, -.40), rt=(.5, .4, .7), shoulders=(0, 0, 2, 4), bend=(6, 30), **WIDE)
+CAST = dict(pelvis=(.030, .035, -.060), hips=(12, 4, 0), chest=(20, 6, 0), head=(14, 2, 0), lu=(.42, .62, -.60), lf=(.86, .10, .44), lt=(-.3, -.7, .5), ru=(.80, -.02, -.34), rf=(.72, .62, .30), rt=(-.2, .1, 1), shoulders=(4, 14, 3, 4), bend=(34, 34), **WIDE)
+SWEEP = dict(pelvis=(.010, 0, -.075), hips=(2, 6, 0), chest=(2, 14, 0), head=(4, 10, 0), lu=(.28, .56, -.74), lf=(.86, -.02, .02), lt=(0, -.8, .6), ru=(.42, -.52, -.74), rf=(.94, .06, -.12), rt=(.1, .5, .8), shoulders=(2, 8, 2, 2), bend=(20, 24), **WIDE)
 CLIPS = {
     # Sheet w: he strides, the arms swing. Motion captured.
     'Walk': dict(loop=True, source='w', mocap=WALK, drop=.020, swing=0, keys={1: {}, WALK.frames + 1: {}}),
@@ -45,6 +49,11 @@ CLIPS = {
     'IdleBeard': dict(loop=False, source='a', keys={
         1: {}, 12: {**BEARD, 'head': (3, 6, 0)}, 22: {**BEARD, 'chest': (0, 8, 0), 'head': (4, 12, 0), 'lf': (.50, -.42, .72)}, 32: {**BEARD, 'head': (5, 7, 2)},
         42: {**BEARD, 'chest': (0, 8, 0), 'head': (4, 13, 1), 'lf': (.52, -.42, .70)}, 54: {**BEARD, 'chest': (4, 6, 0), 'head': (16, 5, 0)}, 72: {}}),
+    # Sheet c: legs apart, he sweeps the right hand twice from his side up across the chest, the left one lifted to meet it. Plays over and over.
+    'Convert': dict(loop=False, source='c', keys={
+        1: {}, 5: dict(pelvis=(-.010, 0, -.045), foot_l=(.120, .127, .145, -5), foot_r=(-.105, -.135, ANKLE, 0), chest=(-6, 9, 0), ru=(-.06, -.62, -.78), rf=(.48, -.30, -.68), rt=(.6, .5, .5)),
+        11: OPEN, 17: SWEEP, 23: CAST, 28: {**CAST, 'chest': (22, 5, 0), 'rf': (.70, .60, .38)}, 34: SWEEP, 40: OPEN, 44: {**OPEN, 'chest': (-16, 9, 0)}, 50: SWEEP, 56: CAST, 62: {**CAST, 'chest': (22, 5, 0), 'rf': (.70, .60, .38)}, 68: SWEEP,
+        74: dict(pelvis=(-.005, 0, -.035), foot_l=(.120, .127, .135, -4), foot_r=(-.105, -.135, ANKLE, 0), chest=(0, 8, 0), lu=(.20, .48, -.84), lf=(.80, -.12, -.34), ru=(.10, -.48, -.87), rf=(.68, .10, -.68), rt=(.6, .6, .4), bend=(6, 8)), 80: {}}),
     # Sheet d: struck, he throws up his hands, sinks to his knees and falls on his face.
     'Death': dict(loop=False, source='d', settle=30, keys={
         1: {},

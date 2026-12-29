@@ -18,7 +18,7 @@ def shoulder(side):
 
 
 U = dict(
-    wbc2='AHGW', stands=2, sheets={'w': 20, 'f': 19, 'a': 21, 'd': 27},          # frames of each WBC2 sheet
+    wbc2='AHGW', stands=2, sheets={'w': 20, 'f': 19, 'a': 21, 'd': 27, 'c': 37},          # frames of each WBC2 sheet
     name='WhiteMage', slug='white-mage', height=1.75, piece=None, robe=.72,
     thumb=lambda c: c.y < -.045 and c.x < .760,
     hands={q: dict(wrist=.700, knuckle=.765, mid=.020, r=.080, slant=6, most=32, thumb=(0, 0), thumb_root=(.690, -.040), cuts=(.020,), start=(.690, .720)) for q in 'lr'},
