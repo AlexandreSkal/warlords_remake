@@ -623,6 +623,13 @@ Only the building of the style the match shows (`gameStyle`) has them.
 5. `node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing>` puts it on every step that shares it, as `upgrade/<id>`
    in the art of the building, and into `content/ui/pictures/<race>/<id>.png`. The game shows it from the next match on.
 
+**A race whose buildings have no art yet** (T625) has its pictures in the library, `content/ui/upgrade-drawings/`: 365 cards of WBC2
+are only 133 pictures, and one drawing serves every race that has the same one. Before drawing for a race run `upgrade-cli.js list <race>`:
+what another race has is there already. `node hub/server/upgrade-cli.js share <race> <CODE> <drawing>` puts a new one on the cards of
+all of them (it compares the WBC2 pictures, not the codes: Summon Mana has two pictures); `<race>/<building>/upgrade/<slot>` in place of
+the file takes a drawing that exists. The picture of the building's own art always wins. In `drawings.tsv` such a building has its WBC2 code.
+Where the WBC2 picture shows naked people, describe them dressed and do not attach the original (Training, Berserker, Gladiators).
+
 A next level without a picture shows the building, a research its initials. Never add the WBC2 picture itself.
 
 The levels of the Citadel and the messengers no longer follow the WBC2 picture (owner, 2026-12-27, T590): they show our building at

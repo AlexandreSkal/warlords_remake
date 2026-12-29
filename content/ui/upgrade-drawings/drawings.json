@@ -1,0 +1,572 @@
+{
+  "format": "warlords-upgrade-drawings",
+  "version": 1,
+  "drawings": {
+    "dwarves-bae1": {
+      "title": "Eyrie Level 2",
+      "from": "dwarves/eyrie/upgrade/to-level-2/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "BAE1"
+        ],
+        "dwarves": [
+          "BAE1"
+        ],
+        "undead": [
+          "BAE1"
+        ],
+        "barbarians": [
+          "BAE1"
+        ],
+        "minotaurs": [
+          "BAE1"
+        ],
+        "orcs": [
+          "BAE1"
+        ],
+        "high-elves": [
+          "BAE1"
+        ],
+        "wood-elves": [
+          "BAE1"
+        ],
+        "dark-elves": [
+          "BAE1"
+        ],
+        "fey": [
+          "BAE1"
+        ],
+        "dark-dwarves": [
+          "BAE1"
+        ],
+        "daemons": [
+          "BAE1"
+        ]
+      }
+    },
+    "dwarves-pib0": {
+      "title": "Income (I)",
+      "from": "dwarves/trading-post/upgrade/income-1/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PIB0"
+        ],
+        "dwarves": [
+          "PIB0"
+        ],
+        "barbarians": [
+          "PIB0"
+        ],
+        "high-elves": [
+          "PIB0"
+        ],
+        "fey": [
+          "PIB0"
+        ],
+        "dark-dwarves": [
+          "PIB0"
+        ]
+      }
+    },
+    "dwarves-ptra": {
+      "title": "Trade",
+      "from": "dwarves/trading-post/upgrade/trade/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PTRA"
+        ],
+        "dwarves": [
+          "PTRA"
+        ],
+        "barbarians": [
+          "PTRA"
+        ],
+        "high-elves": [
+          "PTRA"
+        ],
+        "wood-elves": [
+          "PTRA"
+        ],
+        "dark-dwarves": [
+          "PTRA"
+        ]
+      }
+    },
+    "dwarves-pwe0": {
+      "title": "Weaponsmith (I)",
+      "from": "dwarves/foundry/upgrade/weaponsmith-1/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PWE0"
+        ],
+        "dwarves": [
+          "PWE0"
+        ],
+        "undead": [
+          "PWE0"
+        ],
+        "dark-dwarves": [
+          "PWE0"
+        ]
+      }
+    },
+    "dwarves-par0": {
+      "title": "Armorer (I)",
+      "from": "dwarves/foundry/upgrade/armorer-1/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PAR0"
+        ],
+        "dwarves": [
+          "PAR0"
+        ],
+        "dark-dwarves": [
+          "PAR0"
+        ]
+      }
+    },
+    "dwarves-pmit": {
+      "title": "Mithril",
+      "from": "dwarves/foundry/upgrade/mithril/v001/drawing.webp",
+      "uses": {
+        "dwarves": [
+          "PMIT"
+        ],
+        "dark-dwarves": [
+          "PMIT"
+        ]
+      }
+    },
+    "dwarves-pfle": {
+      "title": "Fletcher",
+      "from": "dwarves/workshop/upgrade/fletcher/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PFLE"
+        ],
+        "dwarves": [
+          "PFLE"
+        ],
+        "high-elves": [
+          "PFLE"
+        ],
+        "wood-elves": [
+          "PFLE"
+        ],
+        "dark-elves": [
+          "PFLE"
+        ]
+      }
+    },
+    "dwarves-pbow": {
+      "title": "Bowyer",
+      "from": "dwarves/workshop/upgrade/bowyer/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PBOW"
+        ],
+        "dwarves": [
+          "PBOW"
+        ],
+        "high-elves": [
+          "PBOW"
+        ],
+        "wood-elves": [
+          "PBOW"
+        ],
+        "dark-elves": [
+          "PBOW"
+        ]
+      }
+    },
+    "dwarves-psie": {
+      "title": "Siegecraft",
+      "from": "dwarves/college/upgrade/siegecraft/v001/drawing.webp",
+      "uses": {
+        "dwarves": [
+          "PSIE"
+        ],
+        "dark-dwarves": [
+          "PSIE"
+        ]
+      }
+    },
+    "dwarves-peng": {
+      "title": "Engineering",
+      "from": "dwarves/college/upgrade/engineering/v001/drawing.webp",
+      "uses": {
+        "dwarves": [
+          "PENG"
+        ],
+        "dark-dwarves": [
+          "PSPP"
+        ]
+      }
+    },
+    "dwarves-pdru": {
+      "title": "Dwarven Brew",
+      "from": "dwarves/brewery/upgrade/dwarven-brew/v001/drawing.webp",
+      "uses": {
+        "dwarves": [
+          "PDRU"
+        ],
+        "minotaurs": [
+          "PDRU"
+        ]
+      }
+    },
+    "dwarves-pmo0": {
+      "title": "Morale (I)",
+      "from": "dwarves/brewery/upgrade/morale-1/v001/drawing.webp",
+      "uses": {
+        "dwarves": [
+          "PMO0"
+        ],
+        "minotaurs": [
+          "PMO0"
+        ],
+        "wood-elves": [
+          "PMO0"
+        ]
+      }
+    },
+    "humans-pfla": {
+      "title": "Flaming Arrows",
+      "from": "humans/archery-range/upgrade/flaming-arrows/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PFLA"
+        ],
+        "high-elves": [
+          "PFLA"
+        ],
+        "wood-elves": [
+          "PFLA"
+        ],
+        "dark-elves": [
+          "PFLA"
+        ]
+      }
+    },
+    "humans-phoc": {
+      "title": "Holy Relic",
+      "from": "humans/cathedral/upgrade/holy-relic/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PHOC"
+        ],
+        "high-elves": [
+          "PHOC"
+        ]
+      }
+    },
+    "humans-phol": {
+      "title": "Holy Word",
+      "from": "humans/cathedral/upgrade/holy-word/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PHOL"
+        ],
+        "high-elves": [
+          "PHOL"
+        ]
+      }
+    },
+    "humans-prod": {
+      "title": "Rites of Dawn",
+      "from": "humans/cathedral/upgrade/rites-of-dawn/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PROD"
+        ],
+        "high-elves": [
+          "PROD"
+        ]
+      }
+    },
+    "humans-parr": {
+      "title": "Arcane Research",
+      "from": "humans/library/upgrade/arcane-research/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PARR"
+        ],
+        "undead": [
+          "PARR"
+        ]
+      }
+    },
+    "humans-pspr": {
+      "title": "Spell Research",
+      "from": "humans/library/upgrade/spell-research/v001/drawing.webp",
+      "uses": {
+        "humans": [
+          "PSPR"
+        ],
+        "undead": [
+          "PSPR"
+        ]
+      }
+    },
+    "undead-bku1": {
+      "title": "Deathspire Level 2",
+      "file": "undead-bku1.webp",
+      "uses": {
+        "undead": [
+          "BKU1"
+        ]
+      }
+    },
+    "barbarians-bkb1": {
+      "title": "Fortress Level 2",
+      "file": "barbarians-bkb1.webp",
+      "uses": {
+        "barbarians": [
+          "BKB1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pra0": {
+      "title": "Eagle Eye (I)",
+      "file": "barbarians-pra0.webp",
+      "uses": {
+        "barbarians": [
+          "PRA0"
+        ],
+        "minotaurs": [
+          "PRA0"
+        ],
+        "orcs": [
+          "PRA0"
+        ],
+        "wood-elves": [
+          "PRA0"
+        ],
+        "fey": [
+          "PRA0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pmr0": {
+      "title": "Summon Mana (I)",
+      "file": "barbarians-pmr0.webp",
+      "uses": {
+        "undead": [
+          "PMR0"
+        ],
+        "barbarians": [
+          "PMR0"
+        ],
+        "minotaurs": [
+          "PMR0"
+        ],
+        "dark-elves": [
+          "PMR0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-phom": {
+      "title": "Horsemaster",
+      "file": "barbarians-phom.webp",
+      "uses": {
+        "barbarians": [
+          "PHOM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-phor": {
+      "title": "Horse Lord",
+      "file": "barbarians-phor.webp",
+      "uses": {
+        "barbarians": [
+          "PHOR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-prea": {
+      "title": "Rearing",
+      "file": "barbarians-prea.webp",
+      "uses": {
+        "barbarians": [
+          "PREA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-ptrm": {
+      "title": "Trampling",
+      "file": "barbarians-ptrm.webp",
+      "uses": {
+        "barbarians": [
+          "PTRM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-phun": {
+      "title": "Hunting",
+      "file": "barbarians-phun.webp",
+      "uses": {
+        "barbarians": [
+          "PHUN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pmag": {
+      "title": "Magical Tattoos",
+      "file": "barbarians-pmag.webp",
+      "uses": {
+        "barbarians": [
+          "PMAG"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pspe": {
+      "title": "Spear of Ank",
+      "file": "barbarians-pspe.webp",
+      "uses": {
+        "barbarians": [
+          "PSPE"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-ptrn": {
+      "title": "Training",
+      "file": "barbarians-ptrn.webp",
+      "uses": {
+        "barbarians": [
+          "PTRN"
+        ],
+        "minotaurs": [
+          "PTRN"
+        ],
+        "orcs": [
+          "PTRN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pgla": {
+      "title": "Gladiators",
+      "file": "barbarians-pgla.webp",
+      "uses": {
+        "barbarians": [
+          "PGLA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pjih": {
+      "title": "Bloodlust",
+      "file": "barbarians-pjih.webp",
+      "uses": {
+        "barbarians": [
+          "PJIH"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-ptrk": {
+      "title": "Tracking",
+      "file": "barbarians-ptrk.webp",
+      "uses": {
+        "barbarians": [
+          "PTRK"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pfan": {
+      "title": "Berserker",
+      "file": "barbarians-pfan.webp",
+      "uses": {
+        "barbarians": [
+          "PFAN"
+        ],
+        "minotaurs": [
+          "PFAN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-pbar": {
+      "title": "Barbarian King",
+      "file": "barbarians-pbar.webp",
+      "uses": {
+        "barbarians": [
+          "PBAR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "barbarians-phd0": {
+      "title": "Horde (I)",
+      "file": "barbarians-phd0.webp",
+      "uses": {
+        "barbarians": [
+          "PHD0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    }
+  }
+}

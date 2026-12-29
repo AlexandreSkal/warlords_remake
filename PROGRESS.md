@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T625 in review (2026-12-29), waits for the owner: all 38 upgrade cards of the Barbarians have a picture, 17 new drawings (16 here, the King of T623) and Eyrie, Income and Trade from the Dwarves. A library, `content/ui/upgrade-drawings/`, puts one drawing on every race with the same WBC2 picture. Drawn on the page of Tripo Studio, no credits. Not reviewed by an independent critic.
 - T624 complete (2026-12-29): the tech tree of every race and the page of a building in the Hub show our picture of each level, in each style, and the upgrades, beside the WBC2 originals. What is not drawn yet shows only the original. Not reviewed by an independent critic.
 - T623 in review (2026-12-29), waits for the owner: two samples of the cards of the Barbarians in the style of the Dwarves, at `/production/art/ui/card-pictures`. After the approval: 16 new drawings for the other upgrades. Not reviewed by an independent critic.
 - T622 and T621 approved by the owner (2026-12-29): Barbarian with sheet, T-pose, spear, shield and views, 4 of 10 art steps; the base prompt of the Barbarians too. Next: high detail models in Tripo (`tripo`), look at the credits first.
