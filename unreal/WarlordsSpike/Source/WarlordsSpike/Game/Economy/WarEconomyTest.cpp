@@ -9,6 +9,7 @@
 #include "Engine/CollisionProfile.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
 #include "NavigationPath.h"
+#include "RTSCameraComponent.h"
 #include "RTSUnitClips.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -318,6 +319,9 @@ bool FWarConvertClipTest::RunTest(const FString&)
 	Test.Tell(EWarOrder::Convert, Hero);
 	Test.Run(1.f);
 	TestTrue(TEXT("he waves his standard on and on while he converts"), Hero->IsConverting() && Clips->Action == Clips->Convert && Clips->bActionLoops);
+	const float Ahead = GetDefault<URTSCameraComponent>()->HomeYaw + 180.f;
+	const auto Off = [&] { return FMath::Abs(FMath::FindDeltaAngleDegrees(Hero->GetOwner()->GetActorRotation().Yaw, Ahead)); };
+	TestTrue(TEXT("with his face to the player, as in WBC2"), Off() < 1.f);
 	Hero->Hurt(1.f, nullptr);
 	Test.Run(0.2f);
 	TestTrue(TEXT("a blow ends it"), !Hero->IsConverting() && !Clips->Action);
@@ -335,9 +339,10 @@ bool FWarConvertClipTest::RunTest(const FString&)
 
 	Clips->Convert = nullptr;
 	Test.Mine(EWarResource::Stone, 3, War::Neutral, 1200.f, 900.f);
+	Hero->GetOwner()->SetActorRotation(FRotator(0.f, Ahead + 90.f, 0.f));
 	Test.Tell(EWarOrder::Convert, Hero);
 	Test.Run(1.f);
-	TestTrue(TEXT("one without the clip stands"), Hero->IsConverting() && !Clips->Action);
+	TestTrue(TEXT("one without the clip stands as he stood"), Hero->IsConverting() && !Clips->Action && Off() > 89.f);
 	return true;
 }
 

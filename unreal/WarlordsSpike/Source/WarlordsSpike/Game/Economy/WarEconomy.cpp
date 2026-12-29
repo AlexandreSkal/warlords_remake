@@ -8,6 +8,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "RTSCameraComponent.h"
 #include "RTSUnitClips.h"
 
 namespace
@@ -112,8 +113,11 @@ void UWarEconomy::Initialize(FSubsystemCollectionBase& Collection)
 		}
 		Unit.Halt();
 		Unit.Converting = 0.f;
-		if (const URTSUnitClips* Clips = Unit.Clips())
+		const URTSUnitClips* Clips = Unit.Clips();
+		if (Clips && Clips->Convert)
 		{
+			// To the player, who sees the wave from the front: WBC2 draws it in this one direction.
+			Unit.Face(Unit.Place() - FRotator(0.f, GetDefault<URTSCameraComponent>()->HomeYaw, 0.f).Vector() * War::Cell);
 			Unit.Act(Clips->Convert, true); // UWarUnit::Finish ends it with the order
 		}
 		Order.What = Begun;
