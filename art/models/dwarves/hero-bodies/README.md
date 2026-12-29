@@ -23,4 +23,5 @@ blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix>
 - For the rig: her half cape and the skirt of his robe need bones or careful weights when they walk; braids lie on the chest;
   his wide sleeves hang under the forearms. The circlet is part of his head.
 - Bodies are `v002` in the Hub, five heads tall. `v001` was refused: it looked human. The weapons are still `v001`.
-- Known: a faint worn patch low on the blue panel of the Elder.
+- The Rune Elder is joined and rigged (T604): `../dwarf-hero-rune-elder/rig/`.
+- Known: a faint worn patch low on the blue panel of the Elder; gone in the joined model.

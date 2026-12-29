@@ -23,13 +23,14 @@ def weld(o):
     bpy.ops.mesh.remove_doubles(threshold=1e-5, use_sharp_edge_from_normals=True); bpy.ops.object.mode_set(mode='OBJECT')
 
 
-def bend_hand(body, side, is_thumb, wrist, knuckle, mid, r, slant, most, thumb, thumb_root, cuts, start):
+def bend_hand(body, side, is_thumb, wrist, knuckle, mid, r, slant, most, thumb, thumb_root, cuts, start, finger=None):
     """Fold the fingers round a bar under the palm; returns the line of the bar.
 
     is_thumb(point) for the left hand (mirrored for the right); wrist: x where the hand begins to move;
     knuckle, mid: place of the bar, x and y; slant: degrees the bar runs from thumb side to finger side;
     most: largest turn of the finger tips; thumb: (fold, swing) in degrees about thumb_root (x, y);
-    cuts: extra edges across the fingers; start: x range where the thumb starts to turn.
+    cuts: extra edges across the fingers; start: x range where the thumb starts to turn;
+    finger: (height of the underside, half the thickness) of the fingers, when the palm is much thicker and they would close beside the bar.
     """
     s = 1 if side == 'l' else -1; a = math.radians(slant)
     bar = Vector((s * math.sin(a), -math.cos(a), 0)); away = Vector((s * math.cos(a), math.sin(a), 0)); at = Vector((s * knuckle, mid, 0))
@@ -37,6 +38,7 @@ def bend_hand(body, side, is_thumb, wrist, knuckle, mid, r, slant, most, thumb, 
     me = body.data; bm = bmesh.new(); bm.from_mesh(me)
     tips = [v.co.z for v in bm.verts if v.co.x * s > knuckle + .02 and not thumbs(v.co)]
     palm, half = min(tips), (np.percentile(tips, 95) - min(tips)) / 2
+    if finger: palm, half = finger
     for k in cuts:
         near = [f for f in bm.faces if all(v.co.x * s > wrist for v in f.verts) and not all(thumbs(v.co) for v in f.verts)]
         bmesh.ops.bisect_plane(bm, geom=list({g for f in near for g in [f, *f.edges, *f.verts]}), plane_co=at + away * k, plane_no=away, dist=.004)
