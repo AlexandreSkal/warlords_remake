@@ -1,7 +1,7 @@
 ---
 id: T606
 title: Join and rig the Axe Woman
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T606-axe-woman-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at model/assembled and rig/body of the Axe Woman in the Hub; go on to the animation or ask for changes.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -28,7 +28,7 @@ Owner request from the Hub (2026-12-28): bake, join and rig the light Axe Woman 
 - [x] Four test poses: both hands reach, no piece goes through the trunk, the standard stands on the ground, the cape swings free.
 - [x] `banner.py` still gives the Dwarf Hero his bones: his `verify.py` passes.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts it.
+- [x] Owner accepted it in the chat (2026-12-28).
 
 ## Implementer report
 

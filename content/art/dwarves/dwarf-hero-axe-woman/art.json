@@ -506,8 +506,8 @@
       "title": "Modelo leve"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -570,8 +570,8 @@
       "title": "Personagem montada"
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -683,6 +683,11 @@
     },
     "light": {
       "done": "2026-12-28T23:56:17.892Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-29T00:08:20.686Z",
       "by": "owner",
       "concept": "v001"
     }
