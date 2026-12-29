@@ -185,6 +185,188 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.286Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 953929,
+              "sha256": "b28234f2f1b3e0c661bfb6ca32010a6464c61a875209ce45ca91472a8c6d037f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline as the approved sheet (4.37 long to 1 wide), fur, fangs, forearm strap and grip"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.329Z",
+          "author": "claude",
+          "note": "Right side is the left one mirrored: the shield is alike on both sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 953929,
+              "sha256": "b28234f2f1b3e0c661bfb6ca32010a6464c61a875209ce45ca91472a8c6d037f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 562006,
+              "sha256": "da8ee8ce54a3a78c1fe9235e1b6d5ec093011f6b887f1f900d4c856fc31c77ff"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 948022,
+              "sha256": "1a78f9dd714f9dbc09028991b21f1f86e93305a122c185c239bd1e838eb2ffc9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 563319,
+              "sha256": "942950145bbd1e34ebbbfa91e4f1f25b6ece883408f7b48f5596c24d78771cb5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline as the approved sheet (4.37 long to 1 wide), fur, fangs, forearm strap and grip"
+          },
+          "sources": [
+            "concept/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.509Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-spear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188668,
+              "sha256": "3695127ec20992de310a2af8df52160347c91bc774a0c37253cf3521a843f00c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head, leather binding, proportions of the approved sheet (18.2 long to 1 wide)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.551Z",
+          "author": "claude",
+          "note": "Made thinner by scale to the proportions of the sheet; back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188668,
+              "sha256": "3695127ec20992de310a2af8df52160347c91bc774a0c37253cf3521a843f00c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152797,
+              "sha256": "22f7444514d8ce6fbb197b58cf458c056beaf0ec8dd105470ff781b97d96172a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188800,
+              "sha256": "63f9a6bdaf23c5a28fc979cebea8726ea1cc073bec11ba43770423d0e672f638"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152683,
+              "sha256": "ebcfab26c7c3ef581c8844c0adfdec88018506c486b491de899403bca1e001bf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head, leather binding, proportions of the approved sheet (18.2 long to 1 wide)"
+          },
+          "sources": [
+            "concept/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
