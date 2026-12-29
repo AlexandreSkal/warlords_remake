@@ -11,3 +11,5 @@ From `extracted/reference-sheets/barbarians/reaver.png`. What the small picture 
 - a thick cuff of brown fur under each knee, below it dark hide boots bound crosswise with straps
 
 Ours, not in the original: an apron of raw hide under the belt and cords round the thighs. Plain blue trousers became modern jeans twice.
+
+The axe head is as long from blade tip to blade tip as his torso (owner, 2026-12-29: bigger).
