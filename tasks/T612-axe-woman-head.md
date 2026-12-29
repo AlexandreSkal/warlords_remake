@@ -1,7 +1,7 @@
 ---
 id: T612
 title: Smaller head for the Axe Woman
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T612-axe-woman-head
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: See the Axe Woman with the smaller head in the Hub (beside-other-dwarfs.png of model/assembled v003) and approve it, the skeleton v003 and the five clips v002.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -27,7 +27,7 @@ Owner request in the chat (2026-12-28): before Unreal, make her head a little sm
 - [x] Nothing that the larger hair hid shows on the shoulders.
 - [x] `rig/verify.py` and `animation/verify.py` pass, FBX included; the five clips made again on the new body.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted head, skeleton and clips.
+- [x] Owner accepted head, skeleton and clips in the chat (2026-12-28).
 
 ## Implementer report
 

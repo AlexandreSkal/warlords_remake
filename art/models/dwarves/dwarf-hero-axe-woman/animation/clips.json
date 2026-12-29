@@ -90,6 +90,48 @@
    "Universal Animation Library 2, Quaternius, CC0 1.0, https://quaternius.com/packs/universalanimationlibrary2.html, TreeChopping_Loop"
   ]
  },
+ "Convert": {
+  "frames": [
+   1,
+   73
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "c",
+  "wbc2Frames": [
+   1,
+   4,
+   7,
+   10,
+   12,
+   15,
+   18,
+   21,
+   24,
+   26,
+   27,
+   29,
+   31,
+   33,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   44,
+   46,
+   47,
+   49,
+   52,
+   56,
+   59,
+   63,
+   66,
+   70,
+   73
+  ]
+ },
  "Death": {
   "frames": [
    1,
