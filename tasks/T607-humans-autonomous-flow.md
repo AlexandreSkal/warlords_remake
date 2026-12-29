@@ -39,7 +39,7 @@ there are any, pictures.
 | Pikeman, Squire | AHIX, AHMX | 10 of 10 steps, in the game |
 | White, Red, Black Mage | AHGW, AHGR, AHGB | 10 of 10 steps, in the game; magic in white, fire and violet (`vfx/attack`) |
 | Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | 4 of 10: options, concept, parts, views. Next needs Tripo, then a horse skeleton |
-| Pegasus, Titan, Hero | AAPE, ATHX, AHHE | 4 of 10, the same. The Titan's views are already uploaded |
+| Pegasus, Titan, Hero | AAPE, ATHX, – | 4 of 10, the same. The Titan's views are already uploaded |
 | Catapult, Eagle | ASCA, AAEG | shared, made with the Dwarves |
 | Palace (5 levels), Smithy, Library | BKP0-4, BPSM, BPLI | 8 of 8 steps, in the game |
 | Barracks, Stables, Archery Range, Market, Cathedral, Tower | BABA, BPSB, BPAC, BPMA, BPCA, BWTC | in the game with all their art; the steps stay open until the drawn options B and C exist |
@@ -76,7 +76,7 @@ there are any, pictures.
 - The image quota of Codex ran out on 2026-12-29 (this task used it, and the Codex coordinator shares it). Still to draw: options B and C of
   Market, Archery Range and Tower, B of Stables, the in-game picture of Barracks B and C, Cathedral C and Stables C; then
   `art/concepts/humans/buildings/options.sh` closes the steps. The 24 `human-*` rows of `art/concepts/ui/card-style/cards.tsv` and Palace levels 2 to 5.
-- Researches whose rule we do not have (marked as waiting in `content/mechanics/research.json`) are not offered.
+- Researches whose rule we do not have (`waits` in `content/balance/buildings/humans.json`) are not offered.
 - The computer cannot play Humans.
 - `art/pipeline/tools/join_unit.py` gave faces to some parts 1/50 of their texture (the first Pikeman lost his face). Mended in
   `charts()`. Dwarfs joined with it before were not checked.
