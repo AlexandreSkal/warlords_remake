@@ -33,5 +33,11 @@
     "crystal": 200,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    }
+  ],
   "notes": "WBC2 baseline from AFGX (game record; manual for view, build time and army points). Manual: Converts buildings. Attacks multiple enemies at once. Casts Scare spell."
 }

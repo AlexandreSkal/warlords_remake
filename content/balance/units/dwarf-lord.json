@@ -35,6 +35,10 @@
   },
   "rules": [
     {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    },
+    {
       "mechanic": "missile-resistance",
       "note": "WBC2 program (T250)."
     },

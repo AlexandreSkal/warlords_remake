@@ -33,5 +33,11 @@
     "crystal": 150,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    }
+  ],
   "notes": "WBC2 baseline from AKGX (game record; manual for view, build time and army points). Manual: Converts buildings. Casts Invisibility spell."
 }
