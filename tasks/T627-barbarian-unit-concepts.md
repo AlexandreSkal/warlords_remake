@@ -41,7 +41,7 @@ Barbarian; the agent looks at them, criticises and approves them itself; at the 
 | Unit | Drawings of the sheet | Refused on the way | Small faults left, only in the battle picture |
 |---|---|---|---|
 | Thrall | 1 | - | a third man half hidden behind the log; bodies slimmer than on the sheet |
-| Reaver | 3 | modern jeans, twice | the spiked ball is too small, the shaft short |
+| Reaver | 3 | modern jeans, twice | - (drawn again in v002) |
 | Rider | 1 | battle: an arm that ended in fur | from behind the gold band is on the right arm |
 | War Dog | 2 | too little blue, row of plates too long | - |
 | Titan | 3 | one or two blue bands from view to view | some spear throwers without a spear |
@@ -51,6 +51,10 @@ Barbarian; the agent looks at them, criticises and approves them itself; at the 
 - Each unit has `concept/option-a` and `concept/character` approved, steps `options` and `concept` done (2 of 10).
 - `art/concepts/barbarians/<unit>/`: parts, prompts and corrections; `write_prompts.py` made the first prompts, `cut_sheets.py` the
   files of the Hub (they run in `~/Projects/warlords-media/barbarians-concepts/`, where the big drawings are).
-- 17 free pictures, no credits: 97 of 100 used on the account. One reference got stuck while loading; nothing was sent then.
+- 19 free pictures, no credits: 99 of 100 used on the account after the second round. One reference got stuck while loading; nothing was sent then.
 - Checks: every sheet and battle looked at, doubtful places enlarged; `art-cli.js validate`; the art tests of the Hub. No independent
   reviewer ran.
+
+## Second round
+
+- Owner: a bigger axe for the Reaver. v002: the head nearly twice as large, as in WBC2, and a battle with the new weapon.

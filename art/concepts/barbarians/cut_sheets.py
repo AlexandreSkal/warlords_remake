@@ -1,8 +1,8 @@
 # From the big drawings to the files of the Hub: sheet 2560 wide, battle 1672 wide, and the first view alone on a white square
 import os; from PIL import Image,ImageDraw,ImageFilter
 M=os.path.dirname(os.path.abspath(__file__))
-seed={'thrall':(330,340),'reaver':(340,500),'rider':(250,600),'war-dog':(400,400),'titan-barbarian':(220,600)}  # a point on the first view, on a picture 1800 wide
-pick={'thrall':'','reaver':'-3','rider':'','war-dog':'-2','titan-barbarian':'-3'}
+seed={'thrall':(330,340),'reaver':(400,420),'rider':(250,600),'war-dog':(400,400),'titan-barbarian':(220,600)}  # a point on the first view, on a picture 1800 wide
+pick={'thrall':'','reaver':'-4','rider':'','war-dog':'-2','titan-barbarian':'-3'}
 for u,v in pick.items():
     im=Image.open(f'{M}/{u}-sheet{v}.jpg').convert('RGB'); d=f'{M}/hub/{u}'; os.makedirs(d,exist_ok=True)
     im.resize((2560,1460),Image.LANCZOS).save(d+'/sheet.png')

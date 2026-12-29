@@ -7,7 +7,7 @@
   "unitId": "reaver",
   "slots": {
     "concept/option-a": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -42,12 +42,44 @@
             "reason": "Third drawing: the first two had modern jeans. Mane, V paint and double weapon as in WBC2"
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T21:55:04.481Z",
+          "author": "claude",
+          "note": "Machado maior, pedido do dono (2026-12-29)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2558309,
+              "sha256": "c74ac0a51b586d79466131e40c6e2f9dbcb3ebe9023fcd1b0f78202c93cbc0ef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653314,
+              "sha256": "4d8b89690d8ff2edae1a00eb968f026979aa862363f0380b894a15c5420bde2d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Axe head nearly twice as large, the same in the three views; the rest unchanged"
+          },
+          "code": "VA03"
         }
       ],
       "title": "Fiel: Juba e Arma Dupla"
     },
     "concept/character": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -92,6 +124,48 @@
             "concept/option-a@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T21:55:04.603Z",
+          "author": "claude",
+          "note": "Machado maior, pedido do dono (2026-12-29)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1973923,
+              "sha256": "9c8fc1e547cf5f966d2318eec5479a40c217ffc48e71381fb626bb47f8ddaaa7"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2558309,
+              "sha256": "c74ac0a51b586d79466131e40c6e2f9dbcb3ebe9023fcd1b0f78202c93cbc0ef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653314,
+              "sha256": "4d8b89690d8ff2edae1a00eb968f026979aa862363f0380b894a15c5420bde2d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the new sheet, cut out"
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA04"
         }
       ]
     }
