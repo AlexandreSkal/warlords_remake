@@ -6,7 +6,8 @@ the standard. Writes axe-woman-joined.blend; the vertex attribute `part` marks t
 The object WarAxe has its origin where the hand closes, haft +Z to the head, blade +X ("Sockets" in art/pipeline/README.md).
 grip.json has the line of both hafts. --shape stops before the bake.
 The half cape and the coat grew together where they touch: free_cape() cuts them apart, so that it can swing.
-The vertex attribute `cape` is 1 on the cape.
+free_hair() does the same between her hair and the steel cap on her shoulder.
+The vertex attributes `cape` and `hair` are 1 there (`hair`: skin and leather too, it only counts beside the cap).
 """
 import json, os, sys
 import bpy, bmesh
@@ -39,6 +40,42 @@ body, axe, standard = bring('body', 'body'), bring('weapon', 'WarAxe'), bring('s
 upright(body, ju.rot(-90, 'Z'), 1.5); upright(axe, ju.rot(90, 'Z') @ ju.rot(-90, 'X'), LONG)      # the axe stands on 0, head up, blade +X
 c = ju.points(axe); c = c[c[:, 2] < .35]; mid = (c.min(0) + c.max(0)) / 2; axe.data.transform(Matrix.Translation((-mid[0], -mid[1], 0)))     # haft on the axis
 print('triangles', {o.name: ju.count(o) for o in (body, axe, standard)}, 'haft', (c.max(0) - c.min(0))[:2].round(3))
+
+
+def free_hair():
+    """Her hair and the steel cap on her right shoulder touch in the T-pose and grew together: cut them apart. Each side is closed by itself."""
+    me = body.data; img = next(i for i in bpy.data.images if i.name.startswith('body') and 'color' in i.name); px = _pixels(img); size = px.shape[0]
+    me.attributes.new('hair', 'INT', 'POINT'); bm = bmesh.new(); bm.from_mesh(me); H = bm.verts.layers.int['hair']; uvs = bm.loops.layers.uv.active; before = {e for e in bm.edges if len(e.link_faces) == 1}; warm = {}
+    for f in bm.faces:
+        q = [l[uvs].uv for l in f.loops]; w = np.random.default_rng(f.index).dirichlet(np.ones(len(q)), 24); u = (w @ np.array(q) * size).astype(int) % size; c = px[u[:, 1], u[:, 0], :3]; warm[f] = float((c[:, 0] > c[:, 2] * 1.6).mean()) > .5
+    for _ in range(3):                                           # the leather rim of the cap is warm too, but small
+        share = {f: (lambda t: sum(l for l, k in t if k) / max(sum(l for l, _ in t), 1e-9))([(e.calc_length(), warm[g]) for e in f.edges for g in e.link_faces if g != f]) for f in bm.faces}; warm = {f: share[f] > (.34 if warm[f] else .66) for f in bm.faces}
+    near = lambda c: -.36 < c.x < -.135 and 1.10 < c.z < 1.30
+    border = [e for e in bm.edges if len(e.link_faces) == 2 and warm[e.link_faces[0]] != warm[e.link_faces[1]] and all(near(v.co) for v in e.verts)]
+    bmesh.ops.split_edges(bm, edges=border); new = []
+    for v in bm.verts: v[H] = sum(warm.get(f, False) for f in v.link_faces) * 2 > len(v.link_faces)
+    for side in (True, False):
+        rim = [e for e in bm.edges if len(e.link_faces) == 1 and e not in before and warm.get(e.link_faces[0]) == side]; links = {}
+        for e in rim:
+            for p, q in (e.verts, reversed(e.verts)): links.setdefault(p, []).append(q)
+        while any(links.values()):                               # rings, or chains from one end of the cut to the other, closed by a straight edge
+            path = [next((v for v in links if len(links[v]) == 1), next(v for v in links if links[v]))]
+            while links[path[-1]]: v = path[-1]; w = links[v].pop(); links[w].remove(v); path.append(w)
+            ring = path[:-1] if path[0] == path[-1] else path; ring = list(dict.fromkeys(ring))
+            for t in tessellate_polygon([[v.co for v in ring]]) if len(ring) > 2 else ():
+                if len(set(t)) == 3 and not bm.faces.get([ring[j] for j in t]): f = bm.faces.new([ring[j] for j in t]); new.append((f, side))
+    rim = [e for e in bm.edges if len(e.link_faces) == 1 and e not in before]      # what is left where two chains met
+    if rim: new += [(f, sum(v[H] for v in f.verts) * 2 > len(f.verts)) for f in bmesh.ops.triangulate(bm, faces=bmesh.ops.holes_fill(bm, edges=rim, sides=0)['faces'])['faces']]
+    rim = {e for e in bm.edges if len(e.link_faces) == 1 and e not in before}; loose = [f for f in bm.faces if sum(e in rim for e in f.edges) == 2]
+    new = [n for n in new if n[0] not in loose]; bmesh.ops.delete(bm, geom=loose, context='FACES')      # a flap that hangs on an edge which already has both its faces
+    flat = lambda f: abs(sum(a[uvs].uv.cross(b[uvs].uv) for a, b in zip(f.loops, [*f.loops][1:] + [f.loops[0]]))) / 2; own = {f for f, _ in new}; zone = lambda f: near(f.calc_center_median())
+    dense = float(np.median([np.sqrt(flat(f) / f.calc_area()) for f in bm.faces if f not in own and f.calc_area() > 1e-5])); spot = {}
+    for k in (True, False): g = max((f for f in bm.faces if f not in own and warm.get(f) == k and zone(f)), key=flat); spot[k] = sum((l[uvs].uv for l in g.loops), Vector((0, 0))) / len(g.loops)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for i, (f, k) in enumerate(new):
+        c = f.calc_center_median(); x = (f.verts[1].co - f.verts[0].co).normalized(); y = f.normal.cross(x)
+        for l in f.loops: l[uvs].uv = spot[k] + Vector(((l.vert.co - c).dot(x), (l.vert.co - c).dot(y))) * .05 * dense + Vector((i % 7, i // 7)) * 1e-5
+    print('hair: split', len(border), 'edges, closed with', len(new), '; still open', sum(len(e.link_faces) == 1 and e not in before for e in bm.edges)); bm.to_mesh(me); bm.free(); me.update()
 
 
 def free_cape():
@@ -87,6 +124,7 @@ def free_cape():
     print('cape', len(cape), 'faces; split', len(border), 'edges, closed with', len(new), '; still open', sum(len(e.link_faces) == 1 and e not in before for e in bm.edges), 'mixed', sum(len({v[L] for v in f.verts}) > 1 for f in bm.faces)); bm.to_mesh(me); bm.free(); me.update()
 
 
+free_hair()
 free_cape()
 
 # --- hands, measured on the left one: palm to x 0.74, fingers to 0.845, the thumb beside them ----------------------------------
