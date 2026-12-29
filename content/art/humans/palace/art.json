@@ -1738,6 +1738,166 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "upgrade/to-level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:42:43.893Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152966,
+              "sha256": "a35e350d2aa20ce568a1d18ab873d77e181e651a82c1b2263afae06539fef81f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 78072,
+              "sha256": "c27bb133f76af4690792dc88c9a0d6ab83aa59da0797a5f3786d07ef92a19d8e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-2",
+              "code": "BKP1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Level 2"
+    },
+    "upgrade/to-level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:42:44.250Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152767,
+              "sha256": "ee53794023f9af59634dc97551ad968e7c889d2e6e1f01a71e58a8a9d78c383d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 77002,
+              "sha256": "538632b6bba6f7182a67f091198b08aa3f56d3101d6e21fdaabd7dc9508bb690"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-3",
+              "code": "BKP2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Level 3"
+    },
+    "upgrade/to-level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:42:44.648Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156578,
+              "sha256": "c2e252c050ba826d632cd3effb8abc4ca15aad5a6703a4f96621dd1b0bcfd0e3"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 78188,
+              "sha256": "148d5a99b119a0ce7d1d1275ea7ec3680a811d4aa713c51dc6d0f7a9944a857c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-4",
+              "code": "BKP3"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Level 4"
+    },
+    "upgrade/to-level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:42:45.011Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 159325,
+              "sha256": "a4f532fd150774973615098bd9d49708ffab89b844d9bcbb7f93fa42b419819f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 79748,
+              "sha256": "d708c076c1248de1d75d12e658a4c4dc24df8e9e1f7e39f934b218be052de35c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-5",
+              "code": "BKP4"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Palace Level 5"
     }
   },
   "steps": {

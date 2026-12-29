@@ -567,6 +567,1236 @@
         "provider": "tripo-studio",
         "model": "GPT Image 2.5"
       }
+    },
+    "high-elves-bke1": {
+      "title": "White Tower Level 2",
+      "file": "high-elves-bke1.webp",
+      "uses": {
+        "high-elves": [
+          "BKE1"
+        ],
+        "wood-elves": [
+          "BKW1"
+        ],
+        "dark-elves": [
+          "BKT1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-pme0": {
+      "title": "Meditation",
+      "file": "high-elves-pme0.webp",
+      "uses": {
+        "high-elves": [
+          "PME0"
+        ],
+        "wood-elves": [
+          "PME0"
+        ],
+        "dark-elves": [
+          "PME0"
+        ],
+        "fey": [
+          "PMR0"
+        ],
+        "daemons": [
+          "PMR0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-bas1": {
+      "title": "Summoning Tower Level 2",
+      "file": "daemons-bas1.webp",
+      "uses": {
+        "daemons": [
+          "BAS1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-bkv1": {
+      "title": "Doomspire Level 2",
+      "file": "daemons-bkv1.webp",
+      "uses": {
+        "daemons": [
+          "BKV1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pbin": {
+      "title": "Binding",
+      "file": "daemons-pbin.webp",
+      "uses": {
+        "daemons": [
+          "PBIN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pbrd": {
+      "title": "Brood",
+      "file": "daemons-pbrd.webp",
+      "uses": {
+        "daemons": [
+          "PBRD"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pcth": {
+      "title": "Might of Ctharos",
+      "file": "daemons-pcth.webp",
+      "uses": {
+        "daemons": [
+          "PCTH"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pdbt": {
+      "title": "Doombat",
+      "file": "daemons-pdbt.webp",
+      "uses": {
+        "daemons": [
+          "PDBT"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pds0": {
+      "title": "Daemonic Sight",
+      "file": "daemons-pds0.webp",
+      "uses": {
+        "daemons": [
+          "PDS0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pdwi": {
+      "title": "Dark Wind",
+      "file": "daemons-pdwi.webp",
+      "uses": {
+        "daemons": [
+          "PDWI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pga0": {
+      "title": "Gate",
+      "file": "daemons-pga0.webp",
+      "uses": {
+        "daemons": [
+          "PGA0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-phl0": {
+      "title": "Hard Labor",
+      "file": "daemons-phl0.webp",
+      "uses": {
+        "daemons": [
+          "PHL0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pifu": {
+      "title": "Infernal Fury",
+      "file": "daemons-pifu.webp",
+      "uses": {
+        "daemons": [
+          "PIFU"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pin0": {
+      "title": "Intangibility",
+      "file": "daemons-pin0.webp",
+      "uses": {
+        "daemons": [
+          "PIN0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-pscl": {
+      "title": "Stormcall",
+      "file": "daemons-pscl.webp",
+      "uses": {
+        "daemons": [
+          "PSCL"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "daemons-psu0": {
+      "title": "Summoning",
+      "file": "daemons-psu0.webp",
+      "uses": {
+        "daemons": [
+          "PSU0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-bka1": {
+      "title": "Furnace Level 2",
+      "file": "dark-dwarves-bka1.webp",
+      "uses": {
+        "dark-dwarves": [
+          "BKA1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-paf0": {
+      "title": "Alchemist Fire",
+      "file": "dark-dwarves-paf0.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PAF0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pas0": {
+      "title": "Ancestral Spirit",
+      "file": "dark-dwarves-pas0.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PAS0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pbro": {
+      "title": "Bronze General",
+      "file": "dark-dwarves-pbro.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PBRO"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pepo": {
+      "title": "Earthpower",
+      "file": "dark-dwarves-pepo.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PEPO"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pfor": {
+      "title": "Forge",
+      "file": "dark-dwarves-pfor.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PFOR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pfp0": {
+      "title": "Forgotten Power",
+      "file": "dark-dwarves-pfp0.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PFP0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-piro": {
+      "title": "Iron Fist",
+      "file": "dark-dwarves-piro.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PIRO"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-psht": {
+      "title": "Shatter",
+      "file": "dark-dwarves-psht.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PSHT"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-dwarves-pwyv": {
+      "title": "Golden Wyvern",
+      "file": "dark-dwarves-pwyv.webp",
+      "uses": {
+        "dark-dwarves": [
+          "PWYV"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-pblp": {
+      "title": "Blood Potion",
+      "file": "dark-elves-pblp.webp",
+      "uses": {
+        "dark-elves": [
+          "PBLP"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-pdao": {
+      "title": "The Dark Order",
+      "file": "dark-elves-pdao.webp",
+      "uses": {
+        "dark-elves": [
+          "PDAO"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-pdar": {
+      "title": "Darkbolt",
+      "file": "dark-elves-pdar.webp",
+      "uses": {
+        "dark-elves": [
+          "PDAR"
+        ],
+        "daemons": [
+          "BWL1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-pre0": {
+      "title": "Black Ward",
+      "file": "dark-elves-pre0.webp",
+      "uses": {
+        "dark-elves": [
+          "PRE0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-psac": {
+      "title": "Sacrifice",
+      "file": "dark-elves-psac.webp",
+      "uses": {
+        "dark-elves": [
+          "PSAC"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-pso0": {
+      "title": "Sorcery",
+      "file": "dark-elves-pso0.webp",
+      "uses": {
+        "dark-elves": [
+          "PSO0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "dark-elves-rmor": {
+      "title": "Rune of Mortos",
+      "file": "dark-elves-rmor.webp",
+      "uses": {
+        "dark-elves": [
+          "RMOR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-bkf1": {
+      "title": "Dreamhold Level 2",
+      "file": "fey-bkf1.webp",
+      "uses": {
+        "fey": [
+          "BKF1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-pfbl": {
+      "title": "Faerie Blade",
+      "file": "fey-pfbl.webp",
+      "uses": {
+        "fey": [
+          "PFBL"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-pffi": {
+      "title": "Faerie Fire",
+      "file": "fey-pffi.webp",
+      "uses": {
+        "fey": [
+          "PFFI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-pfkn": {
+      "title": "Knights of Faerie",
+      "file": "fey-pfkn.webp",
+      "uses": {
+        "fey": [
+          "PFKN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-pfsi": {
+      "title": "Faerie Sight",
+      "file": "fey-pfsi.webp",
+      "uses": {
+        "fey": [
+          "PFSI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-plo0": {
+      "title": "Lore",
+      "file": "fey-plo0.webp",
+      "uses": {
+        "fey": [
+          "PLO0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-ppa0": {
+      "title": "Panoply",
+      "file": "fey-ppa0.webp",
+      "uses": {
+        "fey": [
+          "PPA0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "fey-pze0": {
+      "title": "Zephyr",
+      "file": "fey-pze0.webp",
+      "uses": {
+        "fey": [
+          "PZE0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-pdk0": {
+      "title": "Knights of the Bronze Dragon",
+      "file": "high-elves-pdk0.webp",
+      "uses": {
+        "high-elves": [
+          "PDK0",
+          "PDK1",
+          "PDK2"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-pdwa": {
+      "title": "Dragon Warriors",
+      "file": "high-elves-pdwa.webp",
+      "uses": {
+        "high-elves": [
+          "PDWA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-pelc": {
+      "title": "Elcor's Balm",
+      "file": "high-elves-pelc.webp",
+      "uses": {
+        "high-elves": [
+          "PELC"
+        ],
+        "wood-elves": [
+          "PELC"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-prg0": {
+      "title": "Healing",
+      "file": "high-elves-prg0.webp",
+      "uses": {
+        "high-elves": [
+          "PRG0"
+        ],
+        "wood-elves": [
+          "PRG0"
+        ],
+        "fey": [
+          "PME0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-puni": {
+      "title": "The Alicorn",
+      "file": "high-elves-puni.webp",
+      "uses": {
+        "high-elves": [
+          "PUNI"
+        ],
+        "fey": [
+          "PUNI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-pwsp": {
+      "title": "Ancient Wisp",
+      "file": "high-elves-pwsp.webp",
+      "uses": {
+        "high-elves": [
+          "PWSP"
+        ],
+        "wood-elves": [
+          "PWSP"
+        ],
+        "dark-elves": [
+          "PWSP"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-rani": {
+      "title": "Rune of Animos",
+      "file": "high-elves-rani.webp",
+      "uses": {
+        "high-elves": [
+          "RANI"
+        ],
+        "wood-elves": [
+          "RANI"
+        ],
+        "dark-elves": [
+          "RANI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-rcie": {
+      "title": "Rune of Cielos",
+      "file": "high-elves-rcie.webp",
+      "uses": {
+        "high-elves": [
+          "RCIE"
+        ],
+        "wood-elves": [
+          "RCIE"
+        ],
+        "dark-elves": [
+          "RCIE"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-rman": {
+      "title": "Rune of Manos",
+      "file": "high-elves-rman.webp",
+      "uses": {
+        "high-elves": [
+          "RMAN"
+        ],
+        "wood-elves": [
+          "RMAN"
+        ],
+        "dark-elves": [
+          "RMAN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "high-elves-rviv": {
+      "title": "Rune of Vivos",
+      "file": "high-elves-rviv.webp",
+      "uses": {
+        "high-elves": [
+          "RVIV"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-bkh1": {
+      "title": "Ziggurat Level 2",
+      "file": "minotaurs-bkh1.webp",
+      "uses": {
+        "minotaurs": [
+          "BKH1"
+        ],
+        "orcs": [
+          "BKO1"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-pfar": {
+      "title": "Farseeing",
+      "file": "minotaurs-pfar.webp",
+      "uses": {
+        "minotaurs": [
+          "PFAR"
+        ],
+        "wood-elves": [
+          "PFAR"
+        ],
+        "fey": [
+          "PFAR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-phan": {
+      "title": "Hand of Sartek",
+      "file": "minotaurs-phan.webp",
+      "uses": {
+        "minotaurs": [
+          "PHAN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-pir0": {
+      "title": "Iron Clad Horns",
+      "file": "minotaurs-pir0.webp",
+      "uses": {
+        "minotaurs": [
+          "PIR0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-prsa": {
+      "title": "Rage of Sartek",
+      "file": "minotaurs-prsa.webp",
+      "uses": {
+        "minotaurs": [
+          "PRSA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-psh0": {
+      "title": "Shield of Sartek",
+      "file": "minotaurs-psh0.webp",
+      "uses": {
+        "minotaurs": [
+          "PSH0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-psha": {
+      "title": "Shaman",
+      "file": "minotaurs-psha.webp",
+      "uses": {
+        "minotaurs": [
+          "PSHA"
+        ],
+        "orcs": [
+          "PSHA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-pspi": {
+      "title": "Spirit of Sartek",
+      "file": "minotaurs-pspi.webp",
+      "uses": {
+        "minotaurs": [
+          "PSPI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-ptha": {
+      "title": "Star of Sartek",
+      "file": "minotaurs-ptha.webp",
+      "uses": {
+        "minotaurs": [
+          "PTHA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "minotaurs-pwin": {
+      "title": "Wind of Sartek",
+      "file": "minotaurs-pwin.webp",
+      "uses": {
+        "minotaurs": [
+          "PWIN"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pcow": {
+      "title": "Cowards!",
+      "file": "orcs-pcow.webp",
+      "uses": {
+        "orcs": [
+          "PCOW"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pgia": {
+      "title": "Giantlord",
+      "file": "orcs-pgia.webp",
+      "uses": {
+        "orcs": [
+          "PGIA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-phag": {
+      "title": "Harpy Hag",
+      "file": "orcs-phag.webp",
+      "uses": {
+        "orcs": [
+          "PHAG"
+        ],
+        "dark-elves": [
+          "PHAG"
+        ],
+        "daemons": [
+          "PHAG"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pnop": {
+      "title": "No Pain!",
+      "file": "orcs-pnop.webp",
+      "uses": {
+        "orcs": [
+          "PNOP"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pogr": {
+      "title": "Ogrelord",
+      "file": "orcs-pogr.webp",
+      "uses": {
+        "orcs": [
+          "POGR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-prab": {
+      "title": "Rabies",
+      "file": "orcs-prab.webp",
+      "uses": {
+        "orcs": [
+          "PRAB"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pthu": {
+      "title": "Thump",
+      "file": "orcs-pthu.webp",
+      "uses": {
+        "orcs": [
+          "PTHU"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "orcs-pwf0": {
+      "title": "Wolfpack",
+      "file": "orcs-pwf0.webp",
+      "uses": {
+        "orcs": [
+          "PWF0"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pant": {
+      "title": "Dark Mithril",
+      "file": "undead-pant.webp",
+      "uses": {
+        "undead": [
+          "PANT"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pbur": {
+      "title": "Burial",
+      "file": "undead-pbur.webp",
+      "uses": {
+        "undead": [
+          "PBUR"
+        ],
+        "dark-elves": [
+          "PBUR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pdkc": {
+      "title": "Dark Citadel",
+      "file": "undead-pdkc.webp",
+      "uses": {
+        "undead": [
+          "PDKC"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pdkl": {
+      "title": "Dark Lord",
+      "file": "undead-pdkl.webp",
+      "uses": {
+        "undead": [
+          "PDKL"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pfal": {
+      "title": "Fallen Knight",
+      "file": "undead-pfal.webp",
+      "uses": {
+        "undead": [
+          "PFAL"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-phau": {
+      "title": "Haunting",
+      "file": "undead-phau.webp",
+      "uses": {
+        "undead": [
+          "PHAU"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-plkg": {
+      "title": "Liche King",
+      "file": "undead-plkg.webp",
+      "uses": {
+        "undead": [
+          "PLKG"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pslh": {
+      "title": "Slavehorde",
+      "file": "undead-pslh.webp",
+      "uses": {
+        "undead": [
+          "PSLH"
+        ],
+        "orcs": [
+          "PSLH"
+        ],
+        "dark-elves": [
+          "PSLH"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-psta": {
+      "title": "Staff of Damnation",
+      "file": "undead-psta.webp",
+      "uses": {
+        "undead": [
+          "PSTA"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-ptom": {
+      "title": "Tombguard",
+      "file": "undead-ptom.webp",
+      "uses": {
+        "undead": [
+          "PTOM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-ptor": {
+      "title": "Torture",
+      "file": "undead-ptor.webp",
+      "uses": {
+        "undead": [
+          "PTOR"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pvam": {
+      "title": "Vampire Bats",
+      "file": "undead-pvam.webp",
+      "uses": {
+        "undead": [
+          "PVAM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pwai": {
+      "title": "Wailing",
+      "file": "undead-pwai.webp",
+      "uses": {
+        "undead": [
+          "PWAI"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "undead-pzom": {
+      "title": "Feast of Garok",
+      "file": "undead-pzom.webp",
+      "uses": {
+        "undead": [
+          "PZOM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "wood-elves-pbom": {
+      "title": "Bowmaster",
+      "file": "wood-elves-pbom.webp",
+      "uses": {
+        "wood-elves": [
+          "PBOM"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "wood-elves-pirb": {
+      "title": "Barkskin",
+      "file": "wood-elves-pirb.webp",
+      "uses": {
+        "wood-elves": [
+          "PIRB"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "wood-elves-pmig": {
+      "title": "Mighty Oaks",
+      "file": "wood-elves-pmig.webp",
+      "uses": {
+        "wood-elves": [
+          "PMIG"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "wood-elves-ptho": {
+      "title": "Thorns",
+      "file": "wood-elves-ptho.webp",
+      "uses": {
+        "wood-elves": [
+          "PTHO"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
+    },
+    "wood-elves-rarb": {
+      "title": "Rune of Arbos",
+      "file": "wood-elves-rarb.webp",
+      "uses": {
+        "wood-elves": [
+          "RARB"
+        ]
+      },
+      "tool": {
+        "provider": "tripo-studio",
+        "model": "GPT Image 2.5"
+      }
     }
   }
 }

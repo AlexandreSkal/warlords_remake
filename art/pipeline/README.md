@@ -630,6 +630,10 @@ all of them (it compares the WBC2 pictures, not the codes: Summon Mana has two p
 the file takes a drawing that exists. The picture of the building's own art always wins. In `drawings.tsv` such a building has its WBC2 code.
 Where the WBC2 picture shows naked people, describe them dressed and do not attach the original (Training, Berserker, Gladiators).
 
+**Four cards in one drawing** (T626): on the page of Tripo Studio one free picture of 1024 pixels gave four cards of 512, as faithful as one
+by one, and the match shows 256. Prompt and tool to cut them at the real seam: `art/concepts/common/upgrades/`. `drawings.tsv` of the
+race that comes first has the text of what races share.
+
 A next level without a picture shows the building, a research its initials. Never add the WBC2 picture itself.
 
 The levels of the Citadel and the messengers no longer follow the WBC2 picture (owner, 2026-12-27, T590): they show our building at
