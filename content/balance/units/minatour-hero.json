@@ -36,5 +36,11 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "WBC2: has the converting animation (sheet c) and voice line."
+    }
+  ],
   "notes": "WBC2 baseline from ABHX (game record; manual for view, build time and army points). No WBC2 manual row. Attributes: WBC2 reference card (T266). Unreal works out his skills, hits, combat, damage and speed from them (mechanics/hero-skills), not from the stats here, which are the placeholder of the game record."
 }

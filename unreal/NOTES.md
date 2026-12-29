@@ -458,8 +458,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   plays the unit's own clips. With `warlords.GpuUnits 0` such a unit stands
   in its T-pose, because nothing animates it on the CPU.
 - All light units share one material, `Units/M_LightUnit`.
-- `idle_extra`, `attack`, `death` and `get_up` in the unit's file name its
-  other clips (T180); a unit without one simply does not play it.
+- `idle_extra`, `attack`, `convert`, `death` and `get_up` in the unit's file name its
+  other clips (T180); a unit without one simply does not play it. `convert` plays on and on
+  while a hero or general converts; he turns to the camera for it, as in WBC2 (T608).
+  A checkout made before T608 needs the Dwarf Hero exported and imported again.
 - `move` and `move_fast` name the walk and the run (T189). The game plays the
   one whose own speed is nearest to the unit's, and keeps it up to 10% past
   the middle so that it does not flicker. `gpu_units.py` measures both speeds;

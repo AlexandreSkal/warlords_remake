@@ -33,5 +33,11 @@
     "crystal": 0,
     "stone": 150
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    }
+  ],
   "notes": "WBC2 baseline from AOGX (game record; manual for view, build time and army points). Manual: Converts buildings. Causes Fear. Does splash damage."
 }
