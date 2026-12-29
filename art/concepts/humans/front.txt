@@ -1,0 +1,8 @@
+Use your image generation tool. Make exactly one square image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at it and check it against the PARTS; if one is missing or wrong, make it once more. Do nothing else.
+SUBJECT: the master concept, for a 3D game model, of this unit of a dark, realistic, grown-up strategy game, WITHOUT what it carries: both hands EMPTY. @SUBJECT@
+Image 1: the approved design, front. Redraw EXACTLY this person: same face, clothes, shapes, places, proportions and colours, only sharper and with more real detail. Leave out: @GEAR@
+Image 2: the same person from the game camera: decides where image 1 is not clear.
+Image 3: an approved person of the same people: standard for framing, stance, relaxed half open empty hands, natural lean build and photographed realism. Never copy his face or clothes.
+PARTS: @PARTS@
+POSE: strict front at eye level, standing straight and symmetrical, looking at the camera, feet shoulder width apart, arms hanging about 30 degrees away from the body so that white shows between arm and trunk. About 7.5 heads tall, natural lean build, not a bodybuilder.
+FRAME: one figure only, whole, 88 % of the height of the frame, plain pure white background, no ground, no shadow, flat even light, orthographic look, no text. Calm surfaces: no cracks, no speckles. Blue is a worn medium blue #2F5FA8.

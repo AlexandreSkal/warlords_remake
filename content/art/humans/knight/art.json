@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "knight",
+  "name": "Knight",
+  "unitId": "knight",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:09.870Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1429073,
+              "sha256": "b16f8a75e6cbaa0985da0951a544cfd66cbd038b2ab2ff39f4d737e42f188073"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2604117,
+              "sha256": "60655abd9482a520fe0a93aeae4fd1a7e3943b819df65d452989fc6e795330a2"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Sword on the shoulder, plate and chain barding"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.003Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1751054,
+              "sha256": "b7d2a59b604e040621a44067a0c5513d6ccaa85c09e4ea406fe46427a575e86b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2930893,
+              "sha256": "e3ee445c33b3fcb4315468830f00f6291eb7cc02a9c39c1d1b5af29099e2643d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Sword upright, bound straps"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.113Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1885542,
+              "sha256": "86a60de30fc401f9c77849b34705fc3f47fac45446f910bc097aa7b43e6e2556"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2548830,
+              "sha256": "950f2b9a62341bcb25af5e63996d3da56a65ced358c5498e00e24eb4358f1175"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Blue cloth over the chain"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:50:10.279Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

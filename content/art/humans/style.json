@@ -13,6 +13,23 @@
     { "name": "Face", "value": "Tired, sunburnt, dirty; not handsome like a model" },
     { "name": "Hair", "value": "Shaved, stubble or short trimmed beard; hair in big clear clumps" }
   ],
+  "face": [
+    {"name": "Test", "value": "Cover the clothes and hair: an ordinary, tired person of a village. If it could be a hero of a film, a model or a wild Barbarian, draw it again"},
+    {"name": "Head", "value": "Natural size, about 7.5 heads tall, on a neck that can be seen; narrower than a Barbarian's"},
+    {"name": "Brow and eyes", "value": "Plain low brow, thin uneven eyebrows; tired eyes with lines round them, direct look"},
+    {"name": "Nose", "value": "Ordinary, a little crooked, often broken once; never broad and fleshy like a dwarf's"},
+    {"name": "Cheeks and jaw", "value": "Lean, a little hollow cheeks, narrow ordinary jaw; chapped lips, a crooked or missing tooth"},
+    {"name": "Ears", "value": "Small, round, close to the head"},
+    {"name": "Skin", "value": "Sunburnt on nose and cheeks, dirt in the lines, any natural tone; no paint"},
+    {"name": "Hair", "value": "Cropped or cut round with a knife, fair, brown or grey; badly shaved or a short trimmed beard. Only mages have a long beard"},
+    {"name": "Women", "value": "The same tired, uneven faces and the same work clothes; no make-up"}
+  ],
+  "sources": [
+    {"name": "WBC2, human portraits", "file": "reverse-engineering/extracted/xcr/HeroFaces/Human.bmp", "take": "The first source: short fair or cropped hair, direct look"},
+    {"name": "WBC2, human units", "file": "reverse-engineering/extracted/reference-sheets/humans/", "take": "Design of each unit; the mages have the long beard"},
+    {"name": "Ranger of Gondor, Shadow of Mordor", "url": "https://store.steampowered.com/app/241930/", "take": "Worn leather, a face that has slept outside"},
+    {"name": "High Man, Master of Magic (2022)", "url": "https://store.steampowered.com/app/1623070/", "take": "A plain face in a mail hood"}
+  ],
   "palette": [
     { "name": "Team colour", "hex": "#2F5FA8", "use": "One large worn cloth, easy to spot from above and behind; nothing else is blue" },
     { "name": "Pale tan leather", "hex": "#8B6442", "use": "Jerkins, belts, straps" },

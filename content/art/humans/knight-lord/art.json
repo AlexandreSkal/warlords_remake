@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "knight-lord",
+  "name": "Knight Lord",
+  "unitId": "knight-lord",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.389Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1239978,
+              "sha256": "e304cf4c53cf8494358f2c68dcf55037d2ee6a7d47fe81615e62dd220a3e7202"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2749338,
+              "sha256": "2131cf1ec90ac9def97ba8c652cf7e79dd4f42785e5c407dc77608506abbd1a9"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Plated neck, sword upright"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.517Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1322531,
+              "sha256": "5af49c52d943530e35aefe945ded8bf9586ed3b48d9da9345ba98e8a8e46699c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2587539,
+              "sha256": "fd1eb9fbffb6e2341bd4c6c16b656fd41521bd567a50915c5c6f09a37527d037"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Heavier rings on the neck"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.626Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1295550,
+              "sha256": "c5eafbf679d21025cd28db3c40600805d5e80e23be03df3cf5c7dd04e972242f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2628099,
+              "sha256": "fc6d2b7b0b14d47282407e564b78bf448e08ccf09398e2f34e60a58a4aa1431f"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Blue cloth over the back"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:50:10.783Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

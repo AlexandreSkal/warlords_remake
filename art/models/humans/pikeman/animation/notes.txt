@@ -1,0 +1,6 @@
+Walk: Marches with the pike slanting up in both hands, after sheet w; 122 cm/s, for when he is slowed
+Run: The way to move in the match, 378 cm/s played at 1.17; WBC2 has only the walk
+Idle: The pike level at his hip in both hands, as WBC2 holds him; the breathing is ours
+Attack: Lifts the pike to his shoulder, long step with the right foot and thrust; hits on frame 18 of 36
+IdleGuard: Sets the foot of the pike on the ground and looks to both sides; WBC2 twirls the pike here
+Death: Doubles over, staggers back and falls on his back; the pike drops beside him, the blade ahead

@@ -201,5 +201,9 @@
       "file": "media/references/humans/proof-body-c9b7dfca.webp",
       "prompt": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
     }
-  ]
+  ],
+  "approved": {
+    "date": "2026-12-28",
+    "hash": "c9b7dfca9bf8908d66419258da36b77ddf7bfd1dac8e9f5edb810d859776eb42"
+  }
 }

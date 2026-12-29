@@ -95,29 +95,46 @@ def charts(o, bend=.5, least=8):
     Faces join the neighbouring piece while they look within `bend` (cosine) of its mean direction; pieces under `least` faces go to a neighbour.
     """
     bm = bmesh.new(); bm.from_mesh(o.data); bm.normal_update(); bm.faces.ensure_lookup_table(); own = [-1] * len(bm.faces); mean = []
-    for seed in sorted(bm.faces, key=lambda f: -f.calc_area()):
-        if own[seed.index] >= 0: continue
-        c = len(mean); mean.append(Vector()); heap = [(0, seed.index)]
-        while heap:
-            _, i = heapq.heappop(heap); f = bm.faces[i]
-            if own[i] >= 0 or (mean[c].length and f.normal.dot(mean[c].normalized()) < bend): continue
-            own[i] = c; mean[c] += f.normal * f.calc_area()
-            for e in f.edges:
-                for g in e.link_faces:
-                    if own[g.index] < 0: heapq.heappush(heap, (1 - g.normal.dot(mean[c].normalized()), g.index))
-    for _ in range(4):
-        size = collections.Counter(own)
-        for c in [c for c, k in size.items() if k < least]:
-            fs = [f for f in bm.faces if own[f.index] == c]; near = collections.Counter()
-            for f in fs:
+
+    def grow(faces, bend):
+        free = {f.index for f in faces}
+        for seed in sorted(faces, key=lambda f: -f.calc_area()):
+            if seed.index not in free: continue
+            c = len(mean); mean.append(Vector()); heap = [(0, seed.index)]
+            while heap:
+                _, i = heapq.heappop(heap); f = bm.faces[i]
+                if i not in free or (mean[c].length and f.normal.dot(mean[c].normalized()) < bend): continue
+                free.discard(i); own[i] = c; mean[c] += f.normal * f.calc_area()
                 for e in f.edges:
                     for g in e.link_faces:
-                        if own[g.index] != c and mean[own[g.index]].normalized().dot(f.normal) > .15: near[own[g.index]] += e.calc_length()
-            if near:
-                for f in fs: own[f.index] = near.most_common(1)[0][0]
-    for e in bm.edges: e.seam = len({own[f.index] for f in e.link_faces}) != 1 or len(e.link_faces) != 2
-    bm.to_mesh(o.data); bm.free(); print('UV charts', len(set(own)))
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.unwrap(method='ANGLE_BASED', margin=.001); bpy.ops.object.mode_set(mode='OBJECT')
+                        if g.index in free: heapq.heappush(heap, (1 - g.normal.dot(mean[c].normalized()), g.index))
+
+    def unwrap():
+        for _ in range(4):
+            size = collections.Counter(own)
+            for c in [c for c, k in size.items() if k < least]:
+                fs = [f for f in bm.faces if own[f.index] == c]; near = collections.Counter()
+                for f in fs:
+                    for e in f.edges:
+                        for g in e.link_faces:
+                            if own[g.index] != c and mean[own[g.index]].normalized().dot(f.normal) > .15: near[own[g.index]] += e.calc_length()
+                if near:
+                    for f in fs: own[f.index] = near.most_common(1)[0][0]
+        for e in bm.edges: e.seam = len({own[f.index] for f in e.link_faces}) != 1 or len(e.link_faces) != 2
+        bm.to_mesh(o.data); print('UV charts', len(set(own)))
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.unwrap(method='ANGLE_BASED', margin=.001); bpy.ops.object.mode_set(mode='OBJECT')
+
+    grow(list(bm.faces), bend); unwrap()
+    for tighter in (.7, .82, .9):                                # a piece that bends round the body can open with some of its faces squeezed to nothing: cut it smaller (T607)
+        d, area = density(o), np.array([p.area for p in o.data.polygons]); which = np.array(own); bad = []
+        for c in set(own):
+            k = which == c; low = d[k] < np.median(d[k]) / 3
+            if area[k][low].sum() > max(.02 * area[k].sum(), 2e-4): bad.append(c)
+        if not bad: break
+        print('squeezed UV charts', len(bad))
+        for c in bad: grow([f for f in bm.faces if which[f.index] == c], tighter)
+        unwrap()
+    bm.free()
     for _ in range(3):                                           # faces that fold onto others get their own place
         bad = folded(o); print('folded faces', len(bad))
         if not bad: break
@@ -125,6 +142,14 @@ def charts(o, bend=.5, least=8):
         for p in o.data.polygons: p.select = p.index in bad
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.uv.smart_project(angle_limit=math.radians(30), island_margin=.003)
         bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=.003, rotate=False); bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def density(o):
+    """Length in the active UV layer for each metre, one number for each face."""
+    uv = o.data.uv_layers.active.data; out = []
+    for p in o.data.polygons:
+        q = [uv[l].uv for l in p.loop_indices]; a = abs(sum(q[i].cross(q[(i + 1) % len(q)]) for i in range(len(q)))) / 2; out.append(math.sqrt(a / max(p.area, 1e-10)))
+    return np.array(out)
 
 
 def folded(o, n=1024):

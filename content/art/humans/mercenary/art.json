@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "mercenary",
+  "name": "Mercenary",
+  "unitId": "mercenary",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:09.362Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1234748,
+              "sha256": "1f3a00d23ce5c7b251a95311556b20b6cf03c04e5d932f52eda9483f7ac28bdb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2651872,
+              "sha256": "cae30682ca312d5dcc6018c2376054f3a78f98978d5ff619ccbc1bc305a55190"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Side to the enemy, cloak and torn blue barding"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:09.480Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1181771,
+              "sha256": "25dd96f6823c1c25352674131c2496bb7241309baf0a6eb260faeec19e4520a3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2518514,
+              "sha256": "ff18e7d3708b5c9650c87e65acd20b69306ceae257d80bb9cb9e639b28da57ab"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Facing ahead, cloak spread"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:09.599Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1135474,
+              "sha256": "597cad44ac8c401298ac1f407c3467be2adf76c1013d3265160fa58e7176bc76"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653303,
+              "sha256": "62c6dd4fc3ac153e799699c096b93c9683db0cfbce849846156e9c7bddca904a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Facing ahead, darker cloth"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:50:09.760Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

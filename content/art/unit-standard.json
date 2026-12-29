@@ -54,6 +54,11 @@
     "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
     "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit": "dwarves/dwarf-berserker",
     "/Game/Warlords/Minotaur/BP_MinotaurUnit": "minotaurs/minotaur",
-    "/Game/Warlords/Peasant/BP_PeasantUnit": "humans/peasant"
+    "/Game/Warlords/Peasant/BP_PeasantUnit": "humans/peasant",
+    "/Game/Warlords/Pikeman/BP_PikemanUnit": "humans/pikeman",
+    "/Game/Warlords/Squire/BP_SquireUnit": "humans/squire",
+    "/Game/Warlords/WhiteMage/BP_WhiteMageUnit": "humans/white-mage",
+    "/Game/Warlords/RedMage/BP_RedMageUnit": "humans/red-mage",
+    "/Game/Warlords/BlackMage/BP_BlackMageUnit": "humans/black-mage"
   }
 }

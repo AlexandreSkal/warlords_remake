@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -17,12 +17,16 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../dwarf-infantry/light'))
 from bake import _pixels, bake_from_high, export, load_high, unwrap
 
-src, out, piece, target, *top = sys.argv[sys.argv.index('--') + 1:]
+args = sys.argv[sys.argv.index('--') + 1:]
+blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
+start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from='))]
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
 HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
 TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
+if blue_of: TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
 os.makedirs(out, exist_ok=True)
 high = load_high(src)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6); bpy.ops.object.mode_set(mode='OBJECT')
@@ -51,7 +55,7 @@ def biggest(bm):
 bm = bmesh.new(); bm.from_mesh(low.data); biggest(bm)
 z = [v.co.z for v in bm.verts]; bottom, H = min(z), max(z) - min(z); rel = lambda v: (v.co.z - bottom) / H
 if body:
-    cloth = [v for v in bm.verts if .06 < rel(v) < top and abs(v.co.y) < .37]
+    cloth = [v for v in bm.verts if start < rel(v) < top and abs(v.co.y) < .37]
     for _ in range(5): bmesh.ops.smooth_vert(bm, verts=cloth, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 bm.to_mesh(low.data); bm.free()
 
