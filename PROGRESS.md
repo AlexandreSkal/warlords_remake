@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T604 in review (2026-12-28), waits for the owner: the Rune Elder is joined and has bones, `model/assembled` and `rig/body` v001 (VA01 of each): shared skeleton, 31 bones, 5,952 triangles with standard and rod, four test poses. The rod is a mesh of its own on `weapon_r`. Next: clips. Open: the Unreal import knows only units of one mesh, so a loose weapon must be added there before step 9. Not seen in Unreal. Not reviewed by an independent critic.
 - T603 in review (2026-12-28), waits for the owner: the reference pages use fantasy games (Middle-earth, Heroes, Master of Magic, Baldur's Gate) and no longer Age of Empires II; Humans, Minotaurs and Daemons have background, base prompt and proofs too. Seven races still have only pictures.
 - T602 in review (2026-12-28), waits for the owner: each race has a reference page, `/races/<race>/reference`: WBC2 and other pictures, who the people are and the base prompt that every picture of the race starts with, once the owner approves it. Written with proofs for the Barbarians and the Dwarves; the other ten have only the pictures.
 - T601 in review (2026-12-28), waits for the owner: the style of a race now has a face guide and its sources (`face`, `sources`; "Faces" in `art/pipeline/README.md`), filled for the Dwarves; eleven hero portraits drawn again with it (v002). Humans, Daemons and Minotaurs still need theirs: write it before their next concept.
