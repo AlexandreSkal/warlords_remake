@@ -1095,7 +1095,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "review",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1966,6 +1966,106 @@
           "code": "VA02"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:30:29.564Z",
+          "author": "hub",
+          "note": "From animation/idle v002",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 89952,
+              "sha256": "ac907f5a2f23f88771f428a9d4f105b883261a12439f38414a7e427cfc4ea602"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "dwarf-hero",
+              "art": "dwarves/dwarf-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "animation/convert": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:10.999Z",
+          "author": "claude",
+          "note": "He lifts the standard, waves it to his right and to his left and plants it again, after WBC2 sheet c; repeats while he converts (T608)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691573,
+              "sha256": "b83c43cad87c2c43b11eab6496429970641c8fe34d8a7d52b93e75542271199c"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 797295,
+              "sha256": "b5626a21acdb2f217db944e011135d03c6f1d3f38b957f42f265c7b89e193ec9"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 606837,
+              "sha256": "9d9888e47f99440b0480e81ddc150d0f5730f0e3b0adab40e0082bf15b68bb7c"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1099128,
+              "sha256": "9ee694b82d7f6db010577897375720609b3480c21181cb2bc9061347226ed8f1"
+            },
+            {
+              "name": "A_DwarfHero_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 388284,
+              "sha256": "bd7c9834bd5e8714eac625daaf5eab57adf42546d4472017dd8d483e8af9f002"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero/animation/make_clips.py and banner_sim.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes: hand on the pole, nothing cut, the loop closes"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Convert"
     }
   },
   "steps": {
@@ -2012,6 +2112,11 @@
     "unreal": {
       "done": "2026-12-28T02:20:09.806Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T19:30:22.405Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

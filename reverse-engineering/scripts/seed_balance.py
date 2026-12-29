@@ -85,6 +85,11 @@ RULES = {
              rule("devour-souls", "Manual: Can devour Souls to gain mana.")],
 }
 
+# Who takes over buildings (T608): the codes with a sheet `c` in GamePicts.xcr, the same as those with a voice line
+# "Conversion" (test_seed_balance.py). 14 generals and the Phoenix, as in the manual, then the 12 heroes.
+CONVERTERS = ("AAGX", "ABGX", "ADGX", "AEGX", "AFGX", "AHGB", "AHGR", "AHGW", "AKGX", "AMGX", "AOGX", "AUGX", "AVGX", "AWGX", "AAPH",
+              "AAHX", "ABHX", "ADHX", "AEHX", "AFHX", "AHHX", "AKHX", "AMHX", "AOHX", "AUHX", "AVHX", "AWHX")
+
 # Units without a matched manual row whose identity is only a candidate.
 CANDIDATES = {
     "AVDX": "Unverified candidate for the manual's Salamander (notes/units.md).",
@@ -169,8 +174,11 @@ def sheet(unit, unit_id):
     document["damageType"] = unit["damage_type"]
     document["armor"] = {kind: unit["armor_" + kind] for kind in DAMAGE_TYPES}
     document["cost"] = {kind: unit["cost_" + kind] for kind in ("gold", "metal", "crystal", "stone")}
-    if unit["code"] in RULES:
-        document["rules"] = RULES[unit["code"]]
+    rules = RULES.get(unit["code"], [])
+    if unit["code"] in CONVERTERS and not any(entry["mechanic"] == "conversion" for entry in rules):
+        rules = [rule("conversion", "Manual: Converts buildings." if manual else "WBC2: has the converting animation (sheet c) and voice line."), *rules]
+    if rules:
+        document["rules"] = rules
     notes = ["WBC2 baseline from " + unit["code"] + " (game record; manual for view, build time and army points)."]
     special = (manual or {}).get("special", "").strip()
     if special and special != "-":

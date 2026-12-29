@@ -36,5 +36,11 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "WBC2: has the converting animation (sheet c) and voice line."
+    }
+  ],
   "notes": "WBC2 baseline from AHHX (game record; manual for view, build time and army points). No WBC2 manual row. Prototype (T101): hits, combat, damage and damage type of a level 1 Human hero as observed in a WBC2 skirmish (record: 20 hits, combat 2, damage 10, piercing, speed 6); speed 11 keeps the pace of 13 the game used. Attributes: WBC2 reference card (T266). Unreal works out his skills, hits, combat, damage and speed from them (mechanics/hero-skills), not from the stats here, which are the placeholder of the game record."
 }

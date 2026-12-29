@@ -65,11 +65,11 @@ for c, (B, V, cuts) in data.items():
         ns = [n for n in B[0] if n != 'weapon_r' and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if n != 'weapon_r')
     check(worst[0] < 55, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
-for c in (*GAITS, 'Idle'):
+for c in (*GAITS, 'Idle', 'Convert'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
     check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f} cm)')
-for c in ('Attack', 'IdleLean'): check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
+for c in ('Attack', 'IdleLean', 'Convert'): check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 
 
@@ -90,7 +90,7 @@ check(*pace.fitting(own, pace.of_unit('dwarf-lord')))
 g = np.array(rig.data.bones['weapon_r'].head_local); ahead = bind['weapon_r'][:, 1]; along = (co0 - g) @ ahead; head, butt = np.flatnonzero(wood & (along > .45)), np.flatnonzero(wood & (along < -.70))
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
 near = max(data['Idle'][2][0, 4:]); say = lambda n, a: f'{n[a[0] - 1:a[1]].max() * 100:.1f} cm'
-held = {'Walk': [(1, 25)] * 2, 'Jog': [(1, 16)] * 2, 'Idle': [(1, 61)] * 2, 'Attack': [(1, 45)] * 2, 'IdleLean': [(1, 8), (1, 76)], 'Death': [(1, 4)] * 2}
+held = {'Walk': [(1, 25)] * 2, 'Jog': [(1, 16)] * 2, 'Idle': [(1, 61)] * 2, 'Attack': [(1, 45)] * 2, 'IdleLean': [(1, 8), (1, 76)], 'Convert': [(1, 2), (1, 73)], 'Death': [(1, 4)] * 2}
 for c, spans in held.items():
     for s, (a, b), n in zip(('left', 'right'), spans, data[c][2][:, 4:].T): check(n[a - 1:b].max() < near + .02, f'{c}: {s} hand on the haft, frames {a}-{b} (palm at most {n[a - 1:b].max() * 100:.1f} cm from it, standing {near * 100:.1f})')
 B, V, cuts = data['Attack']; hit = info['Attack']['events']['hit'] - 1; d = axis(V[hit]); tip = V[:, head].mean(1); check(-d[1] > .93, f'Attack: the poleaxe points ahead at the hit, frame {hit + 1} ({np.degrees(np.arccos(-d[1])):.0f} degrees off)')
@@ -99,6 +99,9 @@ speed = np.linalg.norm(np.diff(tip, axis=0), axis=1); check(abs(speed.argmax() +
 p = V[17:33]
 for s in 'lr': q = p[:, main == f'ball_{s}']; slide = np.ptp(q[:, :, :2], axis=0).max(); check(slide < .03, f'Attack: foot_{s} stays during the blow ({slide * 100:.1f} cm)')
 B, V, _ = data['IdleLean']; z = V[19:51][:, wood, 2].min(1); q = V[19:51][:, butt].mean(1); check(np.abs(z).max() < .005 and np.ptp(q[:, :2], axis=0).max() < .02, f'IdleLean: the poleaxe stands still on the ground, frames 20-51 ({np.ptp(q[:, :2], axis=0).max() * 100:.1f} cm)')
+B, V, _ = data['Convert']; d = np.array([axis(v) for v in V]); lean = np.degrees(np.arctan2(d[:, 0], d[:, 2])); high = V[:, head, 2].max(1)      # lean: + to his left
+check(lean.min() < -35 and abs(lean[20]) < 12 and abs(lean[46]) < 12, f'Convert: the poleaxe stands upright on frames 21 and 47 and leans {-lean.min():.0f} degrees to his right between them (frame {lean.argmin() + 1}); its top reaches {high.max():.2f} m')
+for s in 'lr': q = V[:, main == f'ball_{s}']; slide = np.ptp(q[:, :, :2], axis=0).max(); check(slide < .03, f'Convert: foot_{s} stays ({slide * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < .35 and high < .50, f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
 ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .05 and np.abs(V[-1] - V[-5]).max() < .005, f'Death: both ends of the poleaxe lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 print('     Attack cuts', [(i + 1, int(c)) for i, c in enumerate(data['Attack'][2][:, 0]) if c]); print('     Death, last frame, lowest point of each part:', {n: round(float(V[-1][(main == n) & skin, 2].min()) * 100, 1) for n in sorted(set(main[skin]))})

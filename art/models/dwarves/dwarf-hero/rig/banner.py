@@ -15,22 +15,21 @@ HOLD, TOP, KNOT, TAIL = .84, 2.15, 1.36, (1.31, .90)              # heights on t
 PLACE = {'banner_01': (0, -.05, 1.90), 'banner_02': (0, -.05, 1.63), 'banner_l': (.13, -.03, 1.88), 'banner_r': (-.13, -.03, 1.88), 'tail_01': (.038, -.020, 1.31), 'tail_02': (.066, -.025, 1.11)}      # own metres of the piece: x to his left, front -y
 
 
-def frame(grip):
+def frame(grip, hold=HOLD):
     """Matrix from the piece's own metres (upright on 0, front -Y) to the place in the hand."""
     g = grip['standard']; up, front = Vector(g['front']), Vector(g['edge']); x = up.cross(front)
-    return Matrix.Translation(g['at']) @ Matrix((x, -front, up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -HOLD))
+    return Matrix.Translation(g['at']) @ Matrix((x, -front, up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -hold))
 
 
-def main():
-    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'dwarf-hero.blend')); grip = json.load(open(os.path.join(src, 'grip.json'))); M = frame(grip); g = grip['standard']
-    rig, o = bpy.data.objects['Armature'], bpy.data.objects['DwarfHero']; me = o.data
+def add_cloth(rig, o, grip, piece=3, hold=HOLD):
+    """Add the six bones to the rig and weight the cloth of the standard to them; piece: its number in the attribute `part`; hold: height of the hand on the pole. Also used by the other hero bodies (T606)."""
+    me = o.data; M = frame(grip, hold); g = grip['standard']
     bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for name, at in PLACE.items():
         e = rig.data.edit_bones.new(name); e.head = M @ Vector(at); e.tail = e.head + Vector(g['front']) * .08; e.align_roll(Vector(g['edge'])); e.parent = rig.data.edit_bones['tail_01' if name == 'tail_02' else 'weapon_l']; e.use_connect = False
     bpy.ops.object.mode_set(mode='OBJECT')
     # loose shapes of the standard, by their boxes
-    part = [d.value for d in me.attributes['part'].data]; near = {i: set() for i, k in enumerate(part) if k == 3}; own = {i: M.inverted() @ me.vertices[i].co for i in near}
+    part = [d.value for d in me.attributes['part'].data]; near = {i: set() for i, k in enumerate(part) if k == piece}; own = {i: M.inverted() @ me.vertices[i].co for i in near}
     for e in me.edges:
         a, b = e.vertices
         if a in near and b in near: near[a].add(b); near[b].add(a)
@@ -54,12 +53,19 @@ def main():
         put(i, {'banner_01': mid * up, 'banner_02': mid * low, 'banner_l' if x > 0 else 'banner_r': side})
     for i in tail[0]:
         t = (TAIL[0] - own[i].z) / (TAIL[0] - TAIL[1]); a, b = ramp(t, -.02, .16), ramp(t, .36, .64); put(i, {'tail_01': a * (1 - b), 'tail_02': a * b})
+    return len(banner[0]), len(tail[0])
+
+
+def main():
+    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'dwarf-hero.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
+    rig, o = bpy.data.objects['Armature'], bpy.data.objects['DwarfHero']; cloth, loose = add_cloth(rig, o, grip)
     if os.path.abspath(src) != os.path.abspath(out): shutil.copy(os.path.join(src, 'grip.json'), out)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'dwarf-hero.blend'), compress=True); bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'dwarf-hero.glb'), export_format='GLB', export_animations=False, export_tangents=True)
     bpy.ops.export_scene.fbx(filepath=os.path.join(out, 'SK_DwarfHero.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False,
                              use_armature_deform_only=False, mesh_smooth_type='FACE', bake_anim=False, path_mode='COPY', embed_textures=True)
-    print('BANNER', len(banner[0]), 'vertices, loose end', len(tail[0]), ',', len(rig.data.bones), 'bones')
+    print('BANNER', cloth, 'vertices, loose end', loose, ',', len(rig.data.bones), 'bones')
 
 
 if __name__ == '__main__': main()

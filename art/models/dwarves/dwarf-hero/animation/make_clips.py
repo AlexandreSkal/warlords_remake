@@ -49,6 +49,11 @@ def heel(forward, left, pitch):
     a = math.radians(pitch); return forward + BALL - (BALL * math.cos(a) - DROP * math.sin(a)), left, ANKLE - DROP + BALL * math.sin(a) + DROP * math.cos(a), pitch
 
 
+def raised(hand, up):
+    """The standard off the ground, by the place of the hand that holds it and where its top points."""
+    n = math.sqrt(sum(x * x for x in up)); return dict(spike=tuple(h - HOLD * x / n for h, x in zip(hand, up)), sup=up)
+
+
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=24, reach=1.12, sway=1.3, lift=1.7, head=3); WALK.start = WALK.n * 5 / 6
 RUN = Mocap(LEG, 'long-run', frames=18, reach=.88, roll=1.24, bob=.75, start=3, head=5, upright=8, calm=.45)       # the speed of the match, faster than the Lord: his Speed grows with his level
 # The blow is captured too: a man felling a tree with one hand, his feet planted. From frame 9 of the capture he pulls back, on frames 23 to 27, stretched here to seven, he strikes.
@@ -66,6 +71,17 @@ CLIPS = {
     # Sheet f: swings the hammer back over his right shoulder and brings it down in front with a bent back, the hand sliding down the haft as it goes up. The standard stays planted and gives with him.
     'Attack': dict(loop=False, source='f', act=CHOP, on=(1, 9, 29, 42), free=(25, 35), hit=24, wind=(2.2, .8), keys={
         1: {}, 17: {}, 20: dict(arm=(6, 4), wrist=(16, 14), move=(0, -.16, 0)), 22: dict(arm=(11, 8), wrist=(34, 38), move=(0, -.34, -.02)), 24: dict(arm=(14, 10), wrist=(46, 26), move=(0, -.40, -.05)), 26: dict(arm=(14, 10), wrist=(46, 26), move=(0, -.40, -.05)), 30: dict(arm=(10, 10), wrist=(30, 26), move=(0, -.36, -.03)), 35: {}, 43: {}}),
+    # Sheet c: he converts. He lifts the standard off the ground, leans it over his head to his right, sweeps it across to his left at arm's length and plants it again; it repeats as long as he converts.
+    'Convert': dict(loop=True, source='c', wind=(2.2, .8), keys={
+        1: {}, 6: dict(pelvis=(.005, .012, -.045), hips=(0, 4, 0), chest=(-4, 5, 2), head=(4, 3, 0), spike=(.21, .37, .01), sup=(0, .12, 1), shoulders=(4, 0, -3, 0)),
+        15: dict(pelvis=(0, .006, -.012), hips=(0, -1, 0), chest=(2, -4, -2), head=(3, -6, 0), **raised((.22, .43, 1.41), (.02, -.10, 1)), shoulders=(4, 0, 16, 0), el=(-.4, 1, -.5)),
+        24: dict(pelvis=(0, -.030, -.020), hips=(-3, -1, 3), chest=(-6, -4, 5), head=(-4, -6, 2), hammer=(.09, -.455, .765), **raised((.25, .43, 1.45), (.05, -.60, .80)), shoulders=(8, 0, 22, 0), el=(-.2, 1, -.4)),
+        29: dict(pelvis=(0, -.030, -.022), hips=(-3, -1, 3), chest=(-6, -4, 5), head=(-4, -5, 2), hammer=(.09, -.455, .765), **raised((.25, .42, 1.45), (.05, -.64, .77)), shoulders=(8, 0, 22, 0), el=(-.2, 1, -.4)),
+        35: dict(pelvis=(0, .010, -.022), hips=(1, 0, 0), chest=(4, -2, -1), head=(3, -4, 0), **raised((.25, .50, 1.38), (-.06, .04, 1)), shoulders=(4, 0, 16, 0), el=(-.4, 1, -.5)),
+        42: dict(pelvis=(0, .040, -.030), hips=(4, 1, -3), chest=(9, 0, -6), head=(9, -2, -2), **raised((.25, .54, 1.22), (-.27, .60, .78)), shoulders=(-2, 0, 8, 0), el=(-.6, .6, -.6)),
+        49: dict(pelvis=(0, .042, -.032), hips=(4, 1, -3), chest=(9, 1, -6), head=(8, -1, -2), **raised((.25, .54, 1.17), (-.30, .65, .73)), shoulders=(-2, 0, 6, 0), el=(-.6, .6, -.6)),
+        59: dict(pelvis=(0, .016, -.026), hips=(1, 1, -1), chest=(3, 3, -2), head=(3, 2, 0), **raised((.21, .49, .97), (-.12, .26, 1)), shoulders=(0, 0, 3, 0), el=(-.9, .4, -.3)),
+        66: dict(pelvis=(0, .004, -.032), hips=(0, 1, 0), chest=(0, 4, 0), head=(0, 2, 0)), 73: {}}),
     # Sheet d: struck, the hammer leaves his hand, he drops on his knees and falls on his face; the standard topples to his left, front up, and the cloth settles last.
     'Death': dict(loop=False, source='d', settle=28, wind=(2.2, .8), keys={
         1: {},
@@ -277,9 +293,10 @@ def main():
                 if b in prev and q.dot(prev[b]) < 0: q.negate()
                 prev[b] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
         turned = max(abs(np.diff(angle[s])).max() for s, _ in SIDES); print('CLIP', name, last, worst, f'hands turn round the haft {turned:.0f} deg a frame at most')
-        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'stand': 1, 'own': 0}[clip['source']]
+        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'c': 31, 'stand': 1, 'own': 0}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
         if name == 'Attack': x = [1, 3, 6, 8, 11, 15, 19, 21, 24, 27, 30, 33, 35, 37, 40, 42]; info[name].update(wbc2Frames=x, events={'hit': clip['hit']})
+        if name == 'Convert': info[name]['wbc2Frames'] = [round(float(np.interp(i, (1, 9, 12, 15, 20, 24, 31), (1, 24, 29, 35, 42, 49, 73)))) for i in range(1, 32)]
         if name == 'Death': info[name]['wbc2Frames'] = [1, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19, 20, 21, 23, 26, 29]
         if 'act' in clip: info[name]['motion'] = [d['credit'] for d in clip['act'].d]
         if source: info[name].update(motion=[d['credit'] for d in source.d], strideMetres=round(source.stride, 3))

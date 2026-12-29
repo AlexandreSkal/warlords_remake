@@ -276,7 +276,7 @@
     },
     "model/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -358,6 +358,52 @@
             "views/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T00:46:14.361Z",
+          "author": "claude",
+          "note": "Proportions of the first Dwarf Hero: smaller head, higher shoulders and belt, narrower and flatter; same face and clothes (T613)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2825489,
+              "sha256": "8d1c90ffa19ef3695e9aabd6d4aa93a65f669b2462a67d7296b7eea690fa23ed"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1175299,
+              "sha256": "7905bea06cc9cb8edfd8b2493badf3c4231da1af4efb5d94983678d53b1ce5c3"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4348961,
+              "sha256": "3a538033334d677f4949300bb8e839ad40e62dad3e399d2f48cbd33610d1e9d9"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 38783752,
+              "sha256": "e8e77e3bc9af6d5ed4ae34f809d042f91c398071c1ea3f7787c7d2a9d4f8f8ee"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/dwarf-hero-rune-elder/high/hero_shape.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em alta definição"
@@ -405,7 +451,7 @@
     },
     "model/light": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -501,9 +547,305 @@
             "model/weapon@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T00:46:14.796Z",
+          "author": "claude",
+          "note": "From the new proportions; the rod is the same (T613)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1152054,
+              "sha256": "1a8c2ec1b61efa3df0fe85f128a0472db46eb20edd0824b91f602521ae6d3cee"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3975723,
+              "sha256": "1e86088668cbd57a40fdb61d304dc8804c88c5ef33694b06be8d4a878afb2845"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15659156,
+              "sha256": "944f131ef27125c55cf55422624b9980c35fca9142826270d0eb80101bffec5a"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/weapon@v001"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Modelo leve"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:01:18.843Z",
+          "author": "claude",
+          "note": "Body and standard one mesh, the rod apart in his right hand; 5,952 triangles together (T604)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3162969,
+              "sha256": "45fdcc240409537e2b1f7749e7472c9603a0adb08d533965b3a497b9c9b096fe"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5802066,
+              "sha256": "d4a347b5e070c7774416ccc1375b8ad1bf3277dbfd6e6e75ff2002d1fb6082ca"
+            },
+            {
+              "name": "elder-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14640464,
+              "sha256": "58ae7b24a53397127411789122657b1b4ef014e2fb6db1c382c727935eb55c9b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/dwarf-hero-rune-elder/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T00:46:15.127Z",
+          "author": "claude",
+          "note": "Proportions of the first Dwarf Hero; body and standard one mesh, the rod apart; 5,914 triangles together (T613)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3038293,
+              "sha256": "5a1f7e0cf31378ba12a92f910f906af7b502c8c412448abbec611f9b365f0870"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2825489,
+              "sha256": "8d1c90ffa19ef3695e9aabd6d4aa93a65f669b2462a67d7296b7eea690fa23ed"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5644000,
+              "sha256": "3c0529c2f8e15681a063874072a4395f689918be07b030a7bff60c3050911b0e"
+            },
+            {
+              "name": "elder-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14158236,
+              "sha256": "d25e29a27bb72631c0bdc2fdffdea2ac7b6cb219a1f432d009bbbd0390c6fe1d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/dwarf-hero-rune-elder/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Modelo montado"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:01:19.220Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, one bone each for rod and standard and six for its cloth, 31 bones; tested on guard, raised, strike and stride (T604)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4682602,
+              "sha256": "3074881768c8e0669232b4b726496fd4a2cca090493b34f66bff63822519859e"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 832708,
+              "sha256": "eb245f7b0ac7cf119775ecff3c0bbbaafde2ff663cce4c4241e622c923736c18"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 133752,
+              "sha256": "559e147e64efbc1d546365e313d56c0c3af78686abd2db12a9275f9122c3c9a0"
+            },
+            {
+              "name": "rune-elder.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14800624,
+              "sha256": "11633fa95de57b6fd118c814c10342621ab8e3cff10fffb53884750ed539a039"
+            },
+            {
+              "name": "SK_RuneElder.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9268780,
+              "sha256": "588df87c092e4f6dceba0ca7f0e37b45b275c9c787677d02c0e3934c515dcf1e"
+            },
+            {
+              "name": "SM_RuneRod.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 3166652,
+              "sha256": "538f49978913095ad5492707d1517c228d63c82a7ad7ab4a9e8495b97d00a33d"
+            },
+            {
+              "name": "rune-elder.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14099142,
+              "sha256": "aa826770aa21ebb506800e62eedb4c8ab23390ced51774702a21a57d42d5a175"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1139,
+              "sha256": "8033cffa1467f9083078a69d02f5eb421576852c82fb543ac0e858fbcdec450d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/dwarf-hero-rune-elder/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T00:46:15.435Z",
+          "author": "claude",
+          "note": "New proportions on the shared skeleton, 31 bones; tested on guard, raised, strike and stride (T613)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4448730,
+              "sha256": "66c47f2b1b3585cc7af824a4b1fbffacf3d885b87452b5e2f6cb3c4879ab2dfe"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 794115,
+              "sha256": "acf500ee59d61e61152a458f6a85aad8713f943624f9bd80c0ee4fc4f85eab2b"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 131165,
+              "sha256": "f99d462e0e8b5a736970e5969d2c277aec503a169a4c263b39cec122bb4ffe5f"
+            },
+            {
+              "name": "rune-elder.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14446784,
+              "sha256": "4ada9edf4967800c4f3dce5ee0a229d21d86bd60951eea999c638dc7e7d14484"
+            },
+            {
+              "name": "SK_RuneElder.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8986156,
+              "sha256": "8a36598969cee36f8b819a32bacf7f7f3cf68e42fad0054f0ffce6c9a3b7b35f"
+            },
+            {
+              "name": "SM_RuneRod.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 3166652,
+              "sha256": "7c99d9e944a8f680a7118b9e5622fe548d967b4b1d69f6e0c1ab3b0d06c87ded"
+            },
+            {
+              "name": "rune-elder.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13768188,
+              "sha256": "ce59346189c6d71d3193f9a9f97eb6759a03905fd45e0a5f243bcb0629d658dc"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1139,
+              "sha256": "b6898d3ca796791787f77beea284a711376529f2a62f3a47371088c1fd3989d2"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "script": "art/models/dwarves/dwarf-hero-rune-elder/rig/rig.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Corpo com esqueleto"
     }
   },
   "steps": {

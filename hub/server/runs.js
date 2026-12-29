@@ -10,7 +10,7 @@ import { promisify } from 'node:util';
 import { conceptOf, levelOf, levelsOf, levelText } from '../public/building-levels.js';
 import { acceptedBy, buildPrompt, isOption, isScreen, levelFlows, stages, usable } from './art-flow.js';
 import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion } from './art.js';
-import { standardFor } from './art-steps.js';
+import { standardFor, stepProgress } from './art-steps.js';
 import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
 import { loadEffects } from './effects.js';
@@ -289,12 +289,14 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
       }
       for (const number of [level, ...along.map(entry => entry.level)]) art = await accept(art, input.stage, number);
     }
-    const levels = levelsOf(standardFor(await loadStandards(content), art), art);
+    const standard = standardFor(await loadStandards(content), art);
+    const levels = levelsOf(standard, art);
+    const converting = standard && stepProgress(standard, art).converting;
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
     // The upgrades of a building are drawn along with its concept (T553).
     if (track === 'art' && isBuilding(art) && order.stage === 'concept' && !order.redo && level === 1 && (await upgrades?.stateOf(art))?.state === 'todo') order.upgrades = upgradesAlong(art);
-    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style }));
+    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style, converting }));
     return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : track === 'upgrades' ? ' · Upgrades' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
       ...(track === 'vfx' ? { track, alone } : track === 'upgrades' ? { track } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });

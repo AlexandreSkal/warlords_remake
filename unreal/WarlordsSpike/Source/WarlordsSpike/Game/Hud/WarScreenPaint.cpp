@@ -8,6 +8,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarWalls.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Hud/WarScreenArt.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -19,8 +20,8 @@
 #include "GameFramework/Character.h"
 
 // What AWarScreen draws over the world: hits, the building in hand, the
-// rally point, how far the side converts, what is being converted, how far
-// those on the map shoot, and where orders lead.
+// rally point, how far the side converts, what is being converted and how much
+// of it is done, how far those on the map shoot, and where orders lead.
 
 namespace
 {
@@ -125,6 +126,7 @@ void AWarScreen::DrawHUD()
 	PaintWallPlaces(Scale);
 	InHand.Line.IsEmpty() ? PaintPlacing(Scale) : PaintLine(Scale);
 	PaintBars(Scale);
+	PaintConverting(Scale);
 }
 
 void AWarScreen::PaintBars(float Scale)
@@ -155,6 +157,36 @@ void AWarScreen::PaintBars(float Scale)
 		Tile(Corner - FVector2D(1.0, 1.0), Size + FVector2D(2.0, 2.0), FLinearColor(0.01f, 0.005f, 0.f));
 		const FLinearColor& Colour = Body->GetSide() == Side() ? OwnHits : Body->GetSide() == War::Neutral ? NobodysHits : EnemyHits;
 		Tile(Corner, FVector2D(Size.X * FMath::Clamp(Body->Hits / Body->MaxHits, 0.f, 1.f), Size.Y), Colour);
+	}
+}
+
+void AWarScreen::PaintConverting(float Scale)
+{
+	for (const UWarBody* Body : Match()->Bodies())
+	{
+		const FString Text = IsValid(Body) ? ConvertingText(*Body) : FString();
+		FVector2D At;
+		if (Text.IsEmpty() || !OnCanvas(Body->Place() + FVector(0.f, 0.f, Body->GetOwner()->GetSimpleCollisionHalfHeight() + 40.f), At))
+		{
+			continue;
+		}
+		// Above the bar of hits, in the colours of the rings on the ground: gold for the player's work, red for a rival's.
+		const FLinearColor Colour = ColourOf(Body->GetSide() == Side() ? EWarOrder::Convert : EWarOrder::Attack);
+		const FVector2D Size = FVector2D(64.0, 7.0) * Scale;
+		const FVector2D Corner(FMath::RoundToDouble(At.X - Size.X * 0.5), FMath::RoundToDouble(At.Y - Size.Y - 12.0 * Scale));
+		const auto Tile = [&](const FVector2D& From, const FVector2D& Wide, const FLinearColor& With)
+		{
+			FCanvasTileItem Item(From, Wide, With);
+			Item.BlendMode = SE_BLEND_Opaque;
+			Canvas->DrawItem(Item);
+		};
+		Tile(Corner - FVector2D(1.0, 1.0), Size + FVector2D(2.0, 2.0), FLinearColor(0.01f, 0.005f, 0.f));
+		Tile(Corner, FVector2D(Size.X * FMath::Clamp(Body->Converting, 0.f, 1.f), Size.Y), Colour);
+		FCanvasTextItem Words(FVector2D::ZeroVector, FText::FromString(Text), FWarScreenArt::Font(22.f * Scale, true), Colour);
+		Words.Font = GEngine->GetSmallFont(); // the canvas draws nothing without one, though it takes the letters of ours
+		Words.bCentreX = true;
+		Words.bOutlined = true;
+		Canvas->DrawItem(Words, FVector2D(FMath::RoundToDouble(At.X), Corner.Y - 28.0 * Scale));
 	}
 }
 
