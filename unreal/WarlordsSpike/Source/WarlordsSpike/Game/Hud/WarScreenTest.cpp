@@ -1169,6 +1169,48 @@ bool FWarScreenTakenTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenConvertingTest, "Hud.Screen.Converting")
+bool FWarScreenConvertingTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Convert = [&] { bKeys ? (void)Screen.PressKey(EKeys::C, true) : Screen.Press(TEXT("convert")); };
+		UWarUnit* Lord = Test.Unit(TEXT("dwarf-lord"), 1, 0.f, -9000.f);
+		UWarUnit* Soldier = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
+		UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+		Test.Mine(EWarResource::Gold, 1, War::Neutral, 1200.f, 0.f);
+		FWarOrder Walk;
+		Walk.Place = FVector(0.f, 9000.f, 0.f);
+		Test.Match->Order(1, {Soldier}, Walk, false);
+
+		// The Lord, first of the group, has nothing around him: the hero has.
+		Test.Player->Select({Lord, Soldier, Hero});
+		TestTrue(TEXT("nothing over his head before"), Screen.ConvertingText(*Hero).IsEmpty());
+		Convert();
+		TestTrue(TEXT("who has something in reach converts"), Hero->Doing(EWarOrder::Convert));
+		TestTrue(TEXT("the others go on"), Soldier->Doing(EWarOrder::Move) && !Lord->Doing(EWarOrder::Convert));
+		Test.Run(8.f);
+		const float Part = Hero->Converting;
+		TestTrue(TEXT("it is on its way"), Part > 0.2f && Part < 0.3f);
+		TestEqual(TEXT("and says how far"), Screen.ConvertingText(*Hero), FString::Printf(TEXT("%d%%"), FMath::FloorToInt32(Part * 100.f)));
+
+		Convert();
+		Test.Run(0.2f);
+		TestTrue(TEXT("asked again, it does not begin anew"), Hero->Converting >= Part);
+
+		Hero->Converting = 0.f;
+		TestEqual(TEXT("from the first moment"), Screen.ConvertingText(*Hero), FString(TEXT("0%")));
+		Hero->Converting = 0.999f;
+		TestEqual(TEXT("100 only when it is done"), Screen.ConvertingText(*Hero), FString(TEXT("99%")));
+		Hero->Hurt(1.f, nullptr);
+		TestTrue(TEXT("it goes when a blow breaks it off"), Screen.ConvertingText(*Hero).IsEmpty());
+		TestTrue(TEXT("nothing over the others"), Screen.ConvertingText(*Lord).IsEmpty() && Screen.ConvertingText(*Soldier).IsEmpty());
+	}
+	return true;
+}
+
 WAR_TEST(FWarScreenRangesTest, "Hud.Screen.Ranges")
 bool FWarScreenRangesTest::RunTest(const FString&)
 {
