@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "white-mage",
+  "name": "White Mage",
+  "unitId": "white-mage",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.053Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1325774,
+              "sha256": "34204b5f569dbb2e9d001bbdf249f0bc49ace77d3d41fdad5b407b9077401698"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2490387,
+              "sha256": "cc8e4995bcb45db6b3087e2e899309168bff90f3af429f2a8ec101a82aca292d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Gola de Couro"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.278Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1293086,
+              "sha256": "b13fb83adf14b2bc4b25553f3838d175c8a5ff92a937581b8a51b9f44250e697"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2617339,
+              "sha256": "09fc4d0da0bf15dc048c772b51ccda5942fc3fc49034c458719f599e9c4bcbd3"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Lã Remendada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.534Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1853803,
+              "sha256": "b43e404d2f3a69b2f229ae746df505a606ac0800636db9a671bfc0f266c49f47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2637720,
+              "sha256": "bb177195b9e447c5806522846a92ffff1cca7e90744fc92b1c185eb9adfd6f4d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Ombros Largos"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:14:15.905Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

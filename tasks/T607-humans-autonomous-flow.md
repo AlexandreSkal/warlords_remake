@@ -54,6 +54,7 @@ there are any, pictures.
 |---|---|---|
 | 2026-12-28 | Base prompt of the race (T603) | four proofs are one people, plain and poor, and could not be the Barbarians |
 | 2026-12-28 | Pikeman `concept/option-a` v001 | the closest to WBC2, as the owner asked; every part of `wbc2-details.md` is there |
+| 2026-12-28 | Squire and White Mage `concept/option-a` v001 | closest to WBC2, every part there; in the Squire's battle one dwarf wears a plume by mistake, only a backdrop |
 
 ## Open
 

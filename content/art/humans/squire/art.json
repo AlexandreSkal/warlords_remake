@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "squire",
+  "name": "Squire",
+  "unitId": "squire",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.078Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1283747,
+              "sha256": "ded534b380a3bcbb3e81fbd8a74fa5534a3ea5a5748f57513013e47e73794750"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2594295,
+              "sha256": "9d45bfeda8d20adbb062ccfa9a4e4f7cb6ba63b13b8f8862d3f33229eedb974e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Gorro de Pluma"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.276Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1254587,
+              "sha256": "8c2103868a87bf71967a3c4c51e058e7077f32b3a0cd689b163df5ed0ac8c8e4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2517821,
+              "sha256": "d988b0f7081ea276cdaf1946de030057124f455a53b635b348f222546b233a7a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Arqueiro da Aldeia"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.586Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1276995,
+              "sha256": "b06db2b9c0e10c2c6c0a7bd202cbf5fcf5aba7944a717d6249ebbce89e57bd38"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539362,
+              "sha256": "ec34e04f5df62cc8f4fd9d43b362db219df3b415d536f38f210e9846a666e906"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Manto Curto"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:14:15.926Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}
