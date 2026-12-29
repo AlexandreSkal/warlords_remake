@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at /game/ui, Map of Etheria, option C; say if the shape of the lands, the climates and the names go on
+owner_action: Look at /game/ui, Map of Etheria, options C (3D) and D (finish); say if the shape of the lands, the climates and the names go on
 ---
 
 ## Goal
@@ -46,7 +46,9 @@ Second round (option C), the one to look at:
   `plan.py` writes `world.json`: 116 provinces, 49 new, 24 of them cut from large old ones. `climates.py`: 17 climates, by realm.
 - `verify.py` passes: 97.8 % of the old land is still land; land inside the mountains is 5.3 times what it was in map pixels, behind them 2.5;
   35 % of the old inner sea is new land; the 12 castles stand in the climate of their race; all 116 provinces can be reached.
-- Heavy files in `~/Projects/warlords-media/world/etheria/inside/`. No finish by Tripo this time: first the owner says if the shape is right.
+- Heavy files in `~/Projects/warlords-media/world/etheria/inside/`. Option D is the world picture of option C
+  finished in Tripo Studio, asked for by the owner: one free picture (77 to 78 of 100), credits unchanged (42); prompt in `inside/tripo/`.
+  Compared by eye, laid over the render: the inner coasts match, the far north-west coast lies slightly further out.
 - Open: not seen in Unreal; `verify.py` was changed after the new terrain, not before; the lands behind the mountains still have
   long, fairly straight outer coasts, as the edge of the paper of WBC2.
 

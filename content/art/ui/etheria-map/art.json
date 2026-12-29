@@ -264,6 +264,36 @@
         }
       ],
       "title": "Crescido por dentro, 3D"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T20:11:19.400Z",
+          "author": "claude",
+          "note": "Option C finished in Tripo Studio (GPT Image 2.5, free picture). Same geography; a picture, not 3D.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-tripo.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3679719,
+              "sha256": "867f6e540475207c7696f917f9d1b8d7a07735d96f91c5eed9953ffd51a8e19e"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VD01"
+        }
+      ],
+      "title": "Crescido por dentro, acabamento Tripo"
     }
   }
 }
