@@ -1324,7 +1324,7 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
 	}
 	TestTrue(TEXT("paintings cover their card"), Art->Covers(Art->Face(TEXT("citadel"))) && Art->Covers(Art->Face(TEXT("dwarf-lord"))) && Art->Covers(Art->Face(TEXT("dwarves/mithril"))));
-	TestFalse(TEXT("a 3D model is seen whole"), Art->Covers(Art->Face(TEXT("peasant"))));
+	TestFalse(TEXT("a 3D model is seen whole"), Art->Covers(Art->Face(TEXT("daemon"))));
 	// What is drawn for the upgrades of a race is found by the name its cards ask for (T553). The Hub says what is missing.
 	TSet<FName> Asked;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
