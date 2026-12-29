@@ -131,6 +131,7 @@ caption { text-align: left; padding: .4rem .8rem; color: var(--muted); }
 .task-action { color: var(--accent); font-weight: 600; }
 .task-error { color: #ffad9f; border: 1px solid currentColor; border-radius: .3rem; padding: .1em .35em; }
 #closed-tasks summary { cursor: pointer; font-family: Georgia, serif; font-size: 1.4rem; }
+.race-design > summary { cursor: pointer; font-family: Georgia, serif; font-size: 1.2rem; }
 .markdown { max-width: 75ch; overflow-wrap: anywhere; }
 .markdown pre { padding: .75rem; border: 1px solid var(--border); }
 .knowledge-draft { display: inline-block; margin: 0; padding: .15rem .5rem; border: 1px solid currentColor; border-radius: .35rem; }

@@ -1,4 +1,4 @@
-import { getRace, catalogGrid, destinations, regenerate } from './races.js';
+import { getRace, hasDesign, catalogGrid, destinations, regenerate } from './races.js';
 import { api } from '../api.js';
 import { display, el, empty, link, list, main } from '../dom.js';
 import { asyncPanel } from '../components/panel.js';
@@ -109,7 +109,7 @@ export default async function render({ race }) {
   const data = await api('/api/content');
   const owner = data.races.find(record => record.id === race);
   const catalog = await getRace(race);
-  if (!owner) {
+  if (!owner || (catalog && !hasDesign(data, race))) {
     if (!catalog) {
       const { races } = await api('/api/navigation');
       const record = races.find(item => item.id === race);

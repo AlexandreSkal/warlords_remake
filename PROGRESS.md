@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T619 complete (2026-12-28): the Humans page and tech tree in the Hub are like those of the other races (Buildings, Units, Tech tree, Reference); their old design draft is closed at the end of the page. Not reviewed by an independent critic.
 - T615 in review (2026-12-28), waits for the owner: the Dwarf Lord lifts his poleaxe in one hand and swings it to his right and back while he converts, `animation/convert` v001 (VA01), in the Unreal game too. Not reviewed by an independent critic.
 - T613 in review (2026-12-28), waits for the owner: the Rune Elder with the proportions of the first Dwarf Hero (smaller head, higher shoulders and belt, narrower), same face and clothes: `model/body` and `model/light` v003 (VA03), `model/assembled` and `rig/body` v002 (VA02), 5,914 triangles, 31 bones, four test poses. These replace the versions of T604. Next: clips. Open: a loose weapon mesh in the Unreal import before step 9. Not seen in Unreal. Not reviewed by an independent critic.
 - T614 in review (2026-12-28), waits for the owner: the Axe Woman raises and waves her standard while she converts, `animation/convert` v001 (VA01); her last clip. Next: Unreal, where she was not seen yet. Not reviewed by an independent critic.
