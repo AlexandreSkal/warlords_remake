@@ -167,5 +167,9 @@
       "file": "media/references/barbarians/proof-body-e68d46d1.webp",
       "prompt": "e68d46d16e5ea9b54ce8a48c2d326f2c58b600b8f335ab7378cf5b8f2b4bfe93"
     }
-  ]
+  ],
+  "approved": {
+    "date": "2026-12-29",
+    "hash": "5cf739f961928f8377d3ed8aca8ea989389a8b582c099d3eb1144481b65e83c5"
+  }
 }

@@ -1,7 +1,7 @@
 ---
 id: T622
 title: Spear and shield of the Barbarian apart from the body
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T622-barbarian-spear-shield
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the spear and the shield of the Barbarian
 ---
 

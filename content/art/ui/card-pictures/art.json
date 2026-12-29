@@ -169,6 +169,52 @@
         }
       ],
       "title": "Pintura com cena por classe"
+    },
+    "concept/barbarians": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:20:29.197Z",
+          "author": "claude",
+          "note": "Two samples for the owner: the unit card of the Barbarian and the upgrade Barbarian King",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "side-by-side.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 244490,
+              "sha256": "c0ef19e6123eb4e11f338b1042b1378b620ad2db258afbbe8191b42c9f303284"
+            },
+            {
+              "name": "barbarian.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 370026,
+              "sha256": "73f7d37bb46127e02096ba540ff59d83466d62a8e320a5166c74bf3bbdcf2184"
+            },
+            {
+              "name": "barbarian-king.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 454452,
+              "sha256": "09c5af1a22887053a069b3c3e4e155595f0e2aee404f00421b7ce3805ada95f9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same painting technique, light and scale as the cards of the Dwarves; clear at 64 pixels"
+          }
+        }
+      ],
+      "title": "Bárbaros: duas amostras"
     }
   },
   "steps": {
