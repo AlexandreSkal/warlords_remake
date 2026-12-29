@@ -54,3 +54,26 @@ test('the upgrades of a building are drawn from its flow and seen together (T553
   await expect(page.getByRole('region', { name: 'BPOO' })).toContainText('They come when you start this building');
   await expect(page.getByRole('button', { name: 'Draw the missing pictures' })).toHaveCount(0);
 });
+
+test('the tech tree and the page of a building show its levels and upgrades, ours beside WBC2 (T624)', async ({ page, request, hub }) => {
+  const icon = 'icons/upgrades/minotaurs/PEYE.png';
+  const reference = join(hub.content, '../catalog');
+  await writeFile(join(reference, 'upgrades.json'), JSON.stringify([{ race: 'minotaurs', code: 'PEYE', name: 'Keen Eyes', building: 'BAE0', number: null, drawing: 'PEYE', icon }]));
+  await mkdir(dirname(join(reference, icon)), { recursive: true });
+  await writeFile(join(reference, icon), dot);
+  expect((await request.post('/api/art', { data: { race: 'minotaurs', unit: 'eyrie', name: 'Eyrie', kind: 'building', unitId: 'bae0' } })).ok()).toBe(true);
+  const upload = (slot, name) => request.post('/api/art/minotaurs/eyrie/' + slot + '/files?name=' + name, { headers: { 'Content-Type': 'application/octet-stream' }, data: dot });
+  for (const [slot, name] of [['concept/character', 'sheet.png'], ['upgrade/keen-eyes', 'card.png']]) expect((await upload(slot, name)).ok()).toBe(true);
+  for (const path of ['tech-tree', 'buildings/bae0']) {
+    await page.goto('/races/minotaurs/' + path);
+    const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Eyrie' }) });
+    const loaded = image => expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+    await expect(card.getByRole('img', { name: /^Eyrie, Ours/ })).toHaveAttribute('src', /concept\/character\/v001\/sheet\.png$/);
+    await expect(card.getByText('Not approved yet')).toBeVisible();
+    await expect(card.getByRole('img', { name: 'Keen Eyes', exact: true })).toHaveAttribute('src', /upgrade\/keen-eyes\/v001\/card\.png$/);
+    const original = card.getByRole('img', { name: 'Keen Eyes, WBC2 original' });
+    await original.scrollIntoViewIfNeeded();
+    await loaded(original);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});

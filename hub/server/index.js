@@ -13,6 +13,7 @@ import {
 import { onUpdateRequested, selectUpdateBatch } from './update-hook.js';
 import { referenceKey } from './reference-keys.js';
 import { deriveTier } from './schema/index.js';
+import { buildingEvolution } from './building-evolution.js';
 import { buildingAsset, techTreeRoute } from './tech-tree.js';
 import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
@@ -607,6 +608,8 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         if (!file.startsWith(sheetRoot + sep)) return json(response, 404, { error: 'Reference sheet not found' });
         return await serve(response, file, 'image/png');
       }
+      const evolution = /^\/api\/building-evolution\/([a-z0-9-]+)$/.exec(pathname);
+      if (evolution) return json(response, 200, await buildingEvolution({ content, upgrades }, evolution[1]));
       if (pathname === '/api/upgrades') return json(response, 200, await upgrades.overview());
       const card = /^\/ui-pictures\/((?:[a-z0-9-]+\/)?[a-z0-9-]+\.png)$/.exec(pathname);
       if (card) return await serve(response, join(content, 'ui/pictures', card[1]), 'image/png');

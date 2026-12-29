@@ -176,7 +176,9 @@ audio { max-width: 100%; }
 .building-levels figure { margin: 0; }
 .building-levels img { display: block; width: 100%; height: 8rem; object-fit: contain; background: var(--backdrop); border-radius: .35rem; }
 .building-levels figcaption > * { display: block; }
-.catalog-grows { grid-column: 1 / -1; }
+.catalog-grows, .catalog-record:has(.building-evolution) { grid-column: 1 / -1; }
+.building-evolution h4 { margin: .9rem 0 .3rem; }
+.building-levels-ours img:not(.original) { object-fit: cover; }
 .catalog-links, .catalog-relation { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .catalog-relation .catalog-icon { width: 2rem; height: 2rem; }
 .catalog-record { align-content: start; overflow-wrap: anywhere; }

@@ -140,6 +140,8 @@ draws it again. `/production/upgrades` shows those of a whole civilization, with
 missing. Code: `server/upgrades.js`, `server/upgrade-publish.js`; from the command line
 `node hub/server/upgrade-cli.js list <race>`. The list needs `extracted/upgrades.json` ("Rebuild" in
 `reverse-engineering/README.md`). How they are drawn: "The pictures of the upgrades" in `art/pipeline/README.md`.
+The tech tree of a race and the page of a building show them too, with our picture of every level in each style beside
+the WBC2 ones (T624): `server/building-evolution.js`, `public/components/building-evolution.js`.
 
 On the owner's PC the service sets `HUB_PAIRING=off` (owner, 2026-12-23): any
 device on the home network may press the buttons, with no code. Whoever can open

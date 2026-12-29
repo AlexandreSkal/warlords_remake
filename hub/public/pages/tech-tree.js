@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { display, el, empty, link, list, main } from '../dom.js';
 import { asyncPanel } from '../components/panel.js';
 import { missing } from '../components/page.js';
+import { evolutionPart, loadEvolution } from '../components/building-evolution.js';
 
 const types = { building: 'Building', research: 'Research', unit: 'Unit', hero: 'Hero gate' };
 
@@ -105,6 +106,12 @@ function referencePanel(race) {
   }, 'Could not load WBC2 tech tree data.');
 }
 
+// Every building with its levels and upgrades, ours beside those of WBC2 (T624).
+async function evolutionGrid(catalog) {
+  const evolution = await loadEvolution(catalog.id);
+  return catalogGrid(catalog, 'buildings', record => evolutionPart(catalog.id, record, evolution));
+}
+
 export default async function render({ race }) {
   const data = await api('/api/content');
   const owner = data.races.find(record => record.id === race);
@@ -119,7 +126,7 @@ export default async function render({ race }) {
       return;
     }
     document.title = catalog.name + ' tech tree';
-    main.append(el('h1', {}, document.title), destinations(catalog), catalogGrid(catalog, 'buildings'));
+    main.append(el('h1', {}, document.title), destinations(catalog), await evolutionGrid(catalog));
     return;
   }
   document.title = owner.name + ' tech tree · Warlords Hub';
@@ -129,5 +136,5 @@ export default async function render({ race }) {
       return nodes.length ? treeView(nodes) : empty('No building levels or units recorded in content/races/' + race + '/.');
     }, 'Could not load the tech tree.'),
     referencePanel(owner.name));
-  if (catalog?.buildings.length) main.append(catalogGrid(catalog, 'buildings'));
+  if (catalog?.buildings.length) main.append(await evolutionGrid(catalog));
 }
