@@ -246,9 +246,47 @@
           "sources": [
             "concept/barbarians@v001"
           ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T18:02:58.270Z",
+          "author": "claude",
+          "note": "Bárbaro lanceiro, 3a rodada: pose A (original do WBC2) e pose C (de guarda), ao lado do besteiro anão e do escudeiro humano",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "a-c-dwarf-human.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 408702,
+              "sha256": "f5dbeba47e5f2afb050c8cc91202ff08c3fc79314b66533bfb65306b8e9ad955"
+            },
+            {
+              "name": "barbarian-a.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 272602,
+              "sha256": "36f7d83ef74135c69304452172a7c1f830b4c04cb6e14c26a95a43ec2a638397"
+            },
+            {
+              "name": "barbarian-c.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 248309,
+              "sha256": "556e285f4292bd2911b957ccc765855b85ccecd376bb701f2ddec907e1e76f30"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same mountain, warm light, framing and brush work as the Dwarf Crossbow and the human Squire; the tip of the spear touches the upper edge"
+          }
         }
       ],
-      "title": "Bárbaros: duas amostras"
+      "title": "Bárbaro lanceiro: amostras"
     }
   },
   "steps": {

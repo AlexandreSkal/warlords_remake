@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the second Barbarian (v002) and at the Barbarian King (v001) on /production/art/ui/card-pictures; if they are good, the other cards are drawn the same way
+owner_action: Choose the Barbarian, A or C (v003), on /production/art/ui/card-pictures
 ---
 
 ## Goal
@@ -41,3 +41,12 @@ picture, and all upgrade cards of the Barbarians in the style of the Dwarves; tw
   balance), not infantry, so the fire yard was the wrong place.
 - v002: pose from the WBC2 icon (`ABIX`), the concept only as a design sheet, the Dwarf Crossbow as card of the class.
 - A second one, about to throw, was refused by the safety filter of the model and not tried again. 22 of 100 free pictures used.
+
+## Third round
+
+- Owner: draw again, look at the cards of the Humans and the Dwarves, improve; only the spear thrower. The Barbarian King is refused.
+- Missing against the set: warm low sun on the subject, one dark simple mountain, a larger figure seen from below, gear close to the body.
+  The references are now the Dwarf Crossbow and the human Squire first, then the design sheet; the prompt is `card-prompt.txt` (pose A).
+- v003: A, the pose of WBC2; C, on guard with both hands on the spear. B (walking, spear on the shoulder) failed twice with a
+  plain service error and was left. The tip of the spear touches the upper edge on both: give it air on the chosen one.
+- Five requests, no credits. The other upgrades were drawn meanwhile in T625, with the refused King in place.
