@@ -38,8 +38,8 @@ def pose(name): poses.apply(rig, poses.make(rig, GRIP, name, BONES)[0], BONES); 
 if kind == 'sheet':
     for v in ((40, 38), (-140, 38), (0, 4), (90, 4), (180, 4), (0, 89)): shot(*v, 2.7, (0, -.2, .85))
 elif kind == 'closeups':
-    pose('guard'); shot(-12, 6, .62, (0, 0, 1.27)); shot(160, 30, 1.1, (0, .05, 1.0)); shot(20, 15, .55, (.50, -.22, .82)); shot(-30, 15, .55, (-.50, -.22, .84))
-    pose('raised'); shot(-20, 10, .9, (-.35, 0, 1.2)); pose('stride'); shot(60, 8, 1.2, (0, 0, .45)); shot(150, 12, 1.2, (0, 0, .45)); pose('strike'); shot(-60, 25, 1.2, (-.1, -.1, 1.0))
+    pose('guard'); shot(-12, 6, .56, (0, 0, 1.33)); shot(160, 30, 1.0, (0, .05, 1.1)); shot(20, 15, .5, (.40, -.20, .87)); shot(-30, 15, .5, (-.42, -.24, .92))
+    pose('raised'); shot(-20, 10, .85, (-.32, 0, 1.3)); pose('stride'); shot(60, 8, 1.2, (0, 0, .5)); shot(150, 12, 1.2, (0, 0, .5)); pose('strike'); shot(-60, 25, 1.2, (-.1, -.1, 1.05))
 elif kind == 'poses':
     for name in [only] if only else poses.POSES:
         at = pose(name)
