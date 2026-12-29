@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T606 in review (2026-12-28), waits for the owner: the Axe Woman has her skeleton, `model/assembled` and `rig/body` v001 (VA01): body and standard in one mesh, the axe a mesh of its own, 5,957 triangles together, 34 bones, three of them for her half cape, now free from the coat. Next: her clips. Not seen in Unreal. Not reviewed by an independent critic.
 - T603 in review (2026-12-28), waits for the owner: the reference pages use fantasy games (Middle-earth, Heroes, Master of Magic, Baldur's Gate) and no longer Age of Empires II; Humans, Minotaurs and Daemons have background, base prompt and proofs too. Seven races still have only pictures.
 - T602 in review (2026-12-28), waits for the owner: each race has a reference page, `/races/<race>/reference`: WBC2 and other pictures, who the people are and the base prompt that every picture of the race starts with, once the owner approves it. Written with proofs for the Barbarians and the Dwarves; the other ten have only the pictures.
 - T601 in review (2026-12-28), waits for the owner: the style of a race now has a face guide and its sources (`face`, `sources`; "Faces" in `art/pipeline/README.md`), filled for the Dwarves; eleven hero portraits drawn again with it (v002). Humans, Daemons and Minotaurs still need theirs: write it before their next concept.
