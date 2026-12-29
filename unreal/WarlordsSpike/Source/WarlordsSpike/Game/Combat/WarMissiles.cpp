@@ -236,8 +236,7 @@ UInstancedStaticMeshComponent* UWarMissiles::Look(FName Kind)
 	Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Part->SetCastShadow(false);
 	Part->RegisterComponent();
-	WarStandIn::Paint(*Part, bShaft ? FLinearColor(0.35f, 0.25f, 0.12f) : Kind == TEXT("fire") ? FLinearColor(1.f, 0.25f, 0.02f)
-		: Kind == TEXT("magic") ? FLinearColor(0.2f, 0.5f, 1.f) : FLinearColor(0.2f, 0.19f, 0.18f));
+	WarStandIn::Paint(*Part, bShaft ? FLinearColor(0.35f, 0.25f, 0.12f) : Kind == TEXT("fire") ? FLinearColor(1.f, 0.25f, 0.02f) : FLinearColor(0.2f, 0.19f, 0.18f));
 	return Looks.Add(Kind, Part);
 }
 
@@ -253,10 +252,10 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue;
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
-		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
+		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
 		if (Drawn.Contains(Shot.Kind->Id))
 		{
-			continue; // by UWarEffects, as flames and as lightning
+			continue; // by UWarEffects, as flames, magic and lightning
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

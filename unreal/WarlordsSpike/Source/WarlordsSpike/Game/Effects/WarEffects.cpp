@@ -135,6 +135,14 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	};
 	Colours(TEXT("black"), EWarBlood::Black);
 	Colours(TEXT("green"), EWarBlood::Green);
+	const auto Magics = [&](const TCHAR* Name, EWarMagic Colour)
+	{
+		TArray<FString> Found;
+		Json->GetObjectField(TEXT("magic"))->TryGetStringArrayField(Name, Found);
+		for (const FString& Each : Found) { MagicOfUnit.Add(FName(Each), Colour); }
+	};
+	Magics(TEXT("white"), EWarMagic::White);
+	Magics(TEXT("black"), EWarMagic::Black);
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
 	{
@@ -465,6 +473,10 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		Ground.Z = Shot.To.Z;
 		Blaze(Ground, Shot.Kind->bBursts ? 1.f : 0.6f);
 	}
+	else if (Kind == TEXT("magic"))
+	{
+		Flare(At, Shot.By.Sheet ? MagicOf(Shot.By.Sheet->Id) : EWarMagic::Blue);
+	}
 	else if (Kind == TEXT("stone") || Kind == TEXT("rock"))
 	{
 		FVector Ground = At;
@@ -688,6 +700,83 @@ void UWarEffects::Strike(const FVector& At, float Size, float Ring)
 			Puff(New);
 		}
 	}
+}
+
+EWarMagic UWarEffects::MagicOf(FName Type) const
+{
+	const EWarMagic* Own = MagicOfUnit.Find(Type);
+	return Own ? *Own : EWarMagic::Blue;
+}
+
+void UWarEffects::Weave(const FWarShot& Shot, float DeltaTime)
+{
+	const EWarMagic Colour = Shot.By.Sheet ? MagicOf(Shot.By.Sheet->Id) : EWarMagic::Blue;
+	const auto Piece = [&](const FVector& At, const FVector& Speed, float Seconds, float Size, float Grown, float Strength)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Magic;
+		New.At = At;
+		New.Speed = Speed;
+		New.Seconds = Seconds;
+		New.Size = Size;
+		New.Grown = Grown;
+		New.Strength = float(Colour) + Strength;
+		Puff(New);
+	};
+	const FVector Way = (Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f)).GetSafeNormal();
+	const FVector Across = FVector::CrossProduct(Way, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Across, Way);
+	const float Gap = 9.f / FMath::Max(Shot.Kind->Speed, 1.f); // close enough to be one tail
+	for (float Back = FMath::FRand() * Gap; Back < DeltaTime; Back += Gap)
+	{
+		const float Time = FMath::Max(Shot.Seen - Back, 0.f);
+		const FVector At = Shot.At(Time);
+		Piece(At, FVector::ZeroVector, 0.14f, 58.f, 26.f, 0.9f);
+		// Two strands that wind round its way and come apart behind it.
+		for (const float Turn : {0.f, UE_PI})
+		{
+			const FVector Out = Across * FMath::Cos(Time * 26.f + Turn) + Up * FMath::Sin(Time * 26.f + Turn);
+			Piece(At + Out * 15.f, Out * 34.f + Aside(10.f), FMath::FRandRange(0.3f, 0.55f), 22.f, 7.f, 0.6f);
+		}
+	}
+}
+
+void UWarEffects::Flare(const FVector& At, EWarMagic Colour, float Size)
+{
+	const auto Many = [&](int32 Count, TFunctionRef<void(FWarPuff&)> Shape)
+	{
+		for (; Count > 0; --Count)
+		{
+			FWarPuff New;
+			New.Kind = EWarPuff::Magic;
+			New.At = At;
+			New.Strength = 0.8f;
+			Shape(New);
+			New.Strength += float(Colour);
+			Puff(New);
+		}
+	};
+	Many(1, [&](FWarPuff& New) { New.Seconds = 0.28f; New.Size = 90.f * Size; New.Grown = 230.f * Size; New.Strength = 0.95f; });
+	Many(16, [&](FWarPuff& New) // wisps that fly apart and curl up
+	{
+		const FVector Out = Aside(1.f);
+		New.At += Out * 14.f * Size;
+		New.Speed = Out * FMath::FRandRange(120.f, 330.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(-30.f, 170.f) * Size);
+		New.Falls = -60.f;
+		New.Seconds = FMath::FRandRange(0.3f, 0.7f);
+		New.Size = 48.f * Size;
+		New.Grown = FMath::FRandRange(14.f, 80.f) * Size;
+	});
+	Many(12, [&](FWarPuff& New) // motes that stay in the air for a moment
+	{
+		New.At += Aside(45.f * Size, FMath::FRandRange(-40.f, 40.f) * Size);
+		New.Speed = Aside(26.f, FMath::FRandRange(30.f, 110.f));
+		New.Seconds = FMath::FRandRange(0.7f, 1.3f);
+		New.Size = FMath::FRandRange(7.f, 15.f) * Size;
+		New.Grown = 3.f;
+		New.Strength = 0.95f;
+	});
+	const FLinearColor Lights[] = {Blue, FLinearColor(1.f, 0.85f, 0.55f), FLinearColor(0.5f, 0.16f, 1.f)};
+	Flashes.Add({At + FVector(0.f, 0.f, 40.f), Now(), 0.4f, 0.55f * Size, Lights[int32(Colour)]});
 }
 
 void UWarEffects::Crackle(const FWarShot& Shot, float DeltaTime)
@@ -979,7 +1068,7 @@ void UWarEffects::Shine(const FVector& At, float Strength, const FLinearColor& C
 	Lamp->SetWorldLocation(At);
 	Lamp->SetAttenuationRadius(Reach);
 	Lamp->SetLightColor(Colour);
-	Lamp->SetIntensity((Colour == Blue ? BlueLight : BreathLight) * Strength);
+	Lamp->SetIntensity((Colour == FLinearColor(1.f, 0.36f, 0.08f) ? BreathLight : BlueLight) * Strength);
 	Lamp->SetVisibility(true);
 }
 
@@ -1006,6 +1095,11 @@ void UWarEffects::Tick(float DeltaTime)
 		if (Shot.Kind->Id == LightningBall)
 		{
 			Crackle(Shot, DeltaTime);
+			continue;
+		}
+		if (Shot.Kind->Id == TEXT("magic"))
+		{
+			Weave(Shot, DeltaTime);
 			continue;
 		}
 		if (!bFire && !bStone)
@@ -1062,7 +1156,7 @@ void UWarEffects::Tick(float DeltaTime)
 	for (int32 Index = Flashes.Num() - 1; Index >= 0; --Index) // the newest first: there are few lamps
 	{
 		const FFlash& Each = Flashes[Index];
-		Shine(Each.At, Each.Strength * FMath::Square(1.f - float(Now() - Each.Born) / Each.Seconds), Blue);
+		Shine(Each.At, Each.Strength * FMath::Square(1.f - float(Now() - Each.Born) / Each.Seconds), Each.Colour);
 	}
 	for (int32 Index = LampsLit; Index < Lamps.Num(); ++Index)
 	{

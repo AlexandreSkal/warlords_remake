@@ -1220,7 +1220,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `stone`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1243,6 +1243,9 @@ timed by itself.
   strikes at once, and `Beam` draws one straight puff of kind Beam from the hammer to the target for half a second (a card as long as the way,
   four strands that tremble). Of `lightning-ball` one Orb puff flies the whole arc on the graphics card; `Crackle` adds its arcs and tail. `Grow` is the orb round him: `lightning` in `content/effects/settings.json` has its sizes, that of the flying balls (`ball`, radius in cm) and
   start, `bursts` in `content/mechanics/death-explosion.json` the second it bursts, which must be the burst frame of the clip.
+- Magic (T607), the missile `magic` of the White and the Black Mage: puffs of kind Magic, a soft light with a bright heart. `Weave` draws the
+  heart and two strands that wind round its way, `Flare` the burst on the target. The colour goes by who throws it: `magic` in
+  `content/effects/settings.json` lists the units of the white and of the black one, any other is blue. Scene `mages`: all three mages by the rules.
 - Fog: an effect in the fog is not drawn (`Hidden`), but what began in the player's sight is shown to its end (`Witnessed`). His own Titan's
   sight ends as he dies, and that hid the whole burst from his player (T582).
 - Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the

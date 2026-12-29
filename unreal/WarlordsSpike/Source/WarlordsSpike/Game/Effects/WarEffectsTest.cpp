@@ -89,6 +89,29 @@ bool FWarEffectsFireTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarEffectsMagicTest, "Effects.Magic")
+bool FWarEffectsMagicTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	TestTrue(TEXT("each mage has his colour"), Test.Effects.MagicOf(TEXT("white-mage")) == EWarMagic::White && Test.Effects.MagicOf(TEXT("black-mage")) == EWarMagic::Black
+		&& Test.Effects.MagicOf(TEXT("archmage")) == EWarMagic::Blue);
+	const FWarSheet* Mage = FWarCatalog::Get().Unit(TEXT("white-mage"));
+	FWarShot Shot;
+	Shot.Kind = FWarArms::Of(*Mage).Missile;
+	TestTrue(TEXT("he throws magic"), Shot.Kind && Shot.Kind->Id == TEXT("magic"));
+	Shot.By.Sheet = Mage;
+	Shot.From = FVector(0.f, 5000.f, 150.f);
+	Shot.To = Shot.From + FVector(Shot.Kind->Speed * 0.5f, 0.f, -60.f);
+	Shot.bHarmless = true;
+	Test.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	Test.Run(0.3f);
+	TestEqual(TEXT("no flash while it flies"), Test.Effects.Lights(), 0);
+	Test.Run(0.35f);
+	TestEqual(TEXT("one where it strikes"), Test.Effects.Lights(), 1);
+	TestEqual(TEXT("it burns no ground"), Test.Scorched(), 0);
+	return true;
+}
+
 WAR_TEST(FWarEffectsBreathTest, "Effects.Breath")
 bool FWarEffectsBreathTest::RunTest(const FString&)
 {
