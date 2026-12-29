@@ -552,6 +552,47 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:28:16.891Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156965,
+              "sha256": "644c59f2586e12fa4f2e84c0fe38d660f724df07bd170466b52f017b6d5e186a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 230572,
+              "sha256": "fe83dd4285ef3aa172b21cd0bc5cae3cd8a4489e260e1fa9af4d08dd42d0889d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "id": "mercenary",
+              "art": "humans/mercenary",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

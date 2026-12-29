@@ -590,7 +590,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -615,6 +615,41 @@
               "art": "humans/stable",
               "turn": 285,
               "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:18.629Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 140054,
+              "sha256": "5786cc1fdc685d30ff890ef631483459b529de4890730f2f6f52cd6cf3bf8c0d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 249762,
+              "sha256": "11e089dee288334c554af950dca28bc476f58f431fd4fc88caf445ec6699ce0a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/stable",
+              "turn": 285,
+              "up": 32,
+              "id": "stable",
+              "painted": true
             }
           },
           "verdict": null

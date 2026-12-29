@@ -41,12 +41,12 @@ there are any, pictures.
 | Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | 4 of 10: options, concept, parts, views. Next needs Tripo, then a horse skeleton |
 | Pegasus, Titan, Hero | AAPE, ATHX, – | 4 of 10, the same. The Titan's views are already uploaded |
 | Catapult, Eagle | ASCA, AAEG | shared, made with the Dwarves |
-| Palace (5 levels), Smithy, Library | BKP0-4, BPSM, BPLI | 8 of 8 steps, in the game |
-| Barracks, Stables, Archery Range, Market, Cathedral, Tower | BABA, BPSB, BPAC, BPMA, BPCA, BWTC | in the game with all their art; the steps stay open until the drawn options B and C exist |
+| Palace (5 levels), Barracks, Smithy, Archery Range, Cathedral, Library | BKP0-4, BABA, BPSM, BPAC, BPCA, BPLI | 8 of 8 steps, in the game |
+| Stables, Market, Tower | BPSB, BPMA, BWTC | in the game with all their art; the steps stay open until the drawn options B and C are complete |
 | Eyrie, walls | BAE0, BWG0-2, BWRA | shared |
 | Panels of the match | | `hud-panels`, 4 of 4 steps, in the game |
 | Voices | | all eleven units; the Hero has no lines in WBC2 |
-| Cards | | from the 3D models; the paintings are still to draw |
+| Cards | | painted for all eleven units and eight buildings, in the game; the Tower still shows its 3D model |
 | Upgrades | | drawn, except Palace levels 2 to 5, which show the 3D Palace |
 | Playable in Unreal | | yes: "Play the Humans" in the start menu, or `?Race=humans`; the computer still plays Dwarves |
 
@@ -69,13 +69,16 @@ there are any, pictures.
 | 2026-12-29 | Voices of the other units | 64 lines, each follows its WBC2 line (0.98 or more); measured, not heard by a person |
 | 2026-12-29 | Magic of the mages, `vfx/concept` and `vfx/attack` | filmed in the game camera; the one it hits can still be read |
 | 2026-12-29 | Panels, `hud-panels`: option A, the lion | the blue banner would stay blue for a player of another colour; every page opened in a match |
+| 2026-12-29 | Barracks, Archery Range, Cathedral: options B and C drawn, every step closed on option A | same building and parts, seen in the picture of the match |
+| 2026-12-29 | Painted cards of eleven units and eight buildings | same person or building as the concept, the place of their class; read in the match |
 
 ## Open
 
 - Tripo has no credits left (`insufficient_balance`): the bodies of Mercenary, Knight, Knight Lord, Pegasus, Titan and Hero wait for the owner. Buildings do not need it.
-- The image quota of Codex ran out on 2026-12-29 (this task used it, and the Codex coordinator shares it). Still to draw: options B and C of
-  Market, Archery Range and Tower, B of Stables, the in-game picture of Barracks B and C, Cathedral C and Stables C; then
-  `art/concepts/humans/buildings/options.sh` closes the steps. The 24 `human-*` rows of `art/concepts/ui/card-style/cards.tsv` and Palace levels 2 to 5.
+- The image quota of Codex is a daily one and ran out again on 2026-12-29 at 14:28; back at 21:01. The Codex coordinator shares it. Still to draw:
+  Stables B (sheet and in-game) and the in-game picture of Stables C, Market C and Tower C, then `art/concepts/humans/buildings/options.sh` closes
+  the steps; the cards `human-tower` and `human-palace-2` to `-5`; four portraits of the Hero (`art/concepts/humans/hero-portraits/`: the first
+  try looked beaten and ill, the prompt now asks for a leader).
 - Researches whose rule we do not have (`waits` in `content/balance/buildings/humans.json`) are not offered.
 - The computer cannot play Humans.
 - `art/pipeline/tools/join_unit.py` gave faces to some parts 1/50 of their texture (the first Pikeman lost his face). Mended in

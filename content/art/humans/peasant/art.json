@@ -1254,6 +1254,51 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:28:17.328Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 166775,
+              "sha256": "3db7b6ba758ddc8d5b2f33e673fadc0ebd402f3765eaa4b30b5bdd5425c6df55"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 231192,
+              "sha256": "2a3eb7b013c1118f75902cdf59700f21861b81fc9ec1256084bd1cda90670e2e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/peasant",
+              "clip": "idle",
+              "at": 0,
+              "turn": 290,
+              "up": 8,
+              "id": "peasant",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

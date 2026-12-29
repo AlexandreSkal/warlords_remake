@@ -1,0 +1,8 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Look at it: if the face could be that of a film hero or a fashion model, make it once more. Do nothing else.
+
+A portrait a player can choose for the leader of the HUMANS in a dark, grown-up fantasy strategy game. It stands small on the panel of the match (100 pixels) and large on the hero page.
+WHO: @WHO@
+body.png shows the clothes of every portrait of this hero: keep the simple iron helmet with its band, nose guard and blue plume, the mail collar, the dented plates on the shoulders and the worn blue sash. The face is that of WHO.
+style.png is a finished portrait of the same game, of another people: take its technique, rich oil painting with crisp shapes, real skin and worn materials, its framing and its light; never its person, beard or armour.
+HOW THIS PEOPLE LOOK: @RACE@
+LAYOUT: head and shoulders, the face fills about half of the height, turned slightly to one side, eyes on the viewer, a clear strong expression; the whole helmet is in the picture, the plume may touch the edge. Behind: the pale stone of a human palace in shadow, a round arch, darker and softer than the face; warm candle light from one side and cold daylight from the other. A real living person painted from life. HE LEADS AN ARMY: upright, level gaze, firm closed mouth, calm authority; tired by war but strong and healthy, someone soldiers would follow. Not sad, not ill, not frightened, not a beggar, no open or bleeding lips, no caricature: plain and uneven, yet dignified. No weapon, no hand, no coat of arms, no frame, letters, text, number or signature.

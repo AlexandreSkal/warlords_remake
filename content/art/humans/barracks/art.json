@@ -552,7 +552,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -580,9 +580,166 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:15.824Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 133383,
+              "sha256": "3319ff5bc148dc0f7e8cd2be9927f83f3af61c5f5f360f0b16a248152073ccf8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 209484,
+              "sha256": "5895d16763dd0063ff806ec80175aa5f70dc6be180213c8ef08b26945e9a71d1"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/barracks",
+              "turn": 285,
+              "up": 32,
+              "id": "barracks",
+              "painted": true
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:00.435Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2381763,
+              "sha256": "191ef8887b536f46a87a48cdd23b75e7cc74b58a15ad079fda37fff148f07e88"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3309539,
+              "sha256": "76bccefd0d3e5654cd9f3c1e2fe827171aac433f0fd1577a7544cd063522a00b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Paliçada de Freixo e Reboco"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:00.541Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2287733,
+              "sha256": "fc1c03c77e0154b7642e8322abc4025d913906a006b9c0c5fc968ccde3e5e21e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3040237,
+              "sha256": "4562a575ce8da8f9ed92529858111d1088be2213dd2f6268cddf6f3c05c5aef5"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Quartel de Pátio com Guaritas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T17:30:00.647Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T17:30:00.698Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T17:30:00.749Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-29T17:30:00.801Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T17:30:00.851Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T17:30:00.900Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T17:30:00.949Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T17:30:00.997Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

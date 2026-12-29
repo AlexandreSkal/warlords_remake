@@ -704,7 +704,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -729,6 +729,41 @@
               "art": "humans/market",
               "turn": 285,
               "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:16.676Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 136080,
+              "sha256": "03b6575f0860b08bc82ca9a1549ffc98cab01171a9e267acc8a9b10394e4d231"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 204922,
+              "sha256": "ad34e2923cdad603e7fa3affe66c1479b27a8e71a504e741cc6d5abead6d81e1"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/market",
+              "turn": 285,
+              "up": 32,
+              "id": "market",
+              "painted": true
             }
           },
           "verdict": null

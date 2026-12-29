@@ -423,6 +423,47 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:28:18.847Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 153693,
+              "sha256": "a80e7c6b986eac94c72b843d14e37d0f4db5cf56e670b8de2a48a1f48ea7819a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 204302,
+              "sha256": "7fef461cd36e25f2ebb2c211413d5af133ac10ba8ca95c7aa4616aa246d7db0c"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "id": "titan-human",
+              "art": "humans/titan-human",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

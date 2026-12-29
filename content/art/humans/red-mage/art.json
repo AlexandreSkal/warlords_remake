@@ -1063,7 +1063,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1090,6 +1090,43 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:17.982Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 135521,
+              "sha256": "b99d14f971b536275b9043d277dcf87730632428332237ff4a64b86163c49090"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 174890,
+              "sha256": "4c9483890d8ef76d5a27463c94072f1df39fe14f14a187002d0a89d0e4f16643"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/red-mage",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "red-mage",
+              "painted": true
             }
           },
           "verdict": null

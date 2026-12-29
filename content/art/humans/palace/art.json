@@ -1672,7 +1672,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1697,6 +1697,41 @@
               "art": "humans/palace",
               "turn": 285,
               "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:17.108Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 142613,
+              "sha256": "71c3bf1e57f407f00c9a3bb3040d69cd95a84424665b4f72d9496b2e546ca5c0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 251256,
+              "sha256": "8e1127ca8d4d08405cb6233beadaff709951e451a1e8a52c4ead7f724b68e0e7"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/palace",
+              "turn": 285,
+              "up": 32,
+              "id": "palace",
+              "painted": true
             }
           },
           "verdict": null

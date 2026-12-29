@@ -784,7 +784,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -809,6 +809,41 @@
               "art": "humans/smithy",
               "turn": 285,
               "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:18.194Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 128961,
+              "sha256": "9f8c3cb8d3cb108ba451a44318fdf997b5ec1f7225545ef5a7e2431a51266094"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 198804,
+              "sha256": "98c7830ff047899b76e6a2dbcdf6ec19dbc72b7af132779a55baaaeba3a9917e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/smithy",
+              "turn": 285,
+              "up": 32,
+              "id": "smithy",
+              "painted": true
             }
           },
           "verdict": null
