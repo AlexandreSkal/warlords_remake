@@ -11,10 +11,10 @@ scope: [content/art/ui/card-pictures/**, content/art/barbarians/**, art/concepts
 validation: [manual]
 critics: []
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the two samples on /production/art/ui/card-pictures; if they are good, the other cards are drawn the same way
+owner_action: Look at the second Barbarian (v002) and at the Barbarian King (v001) on /production/art/ui/card-pictures; if they are good, the other cards are drawn the same way
 ---
 
 ## Goal
@@ -33,3 +33,11 @@ picture, and all upgrade cards of the Barbarians in the style of the Dwarves; tw
   same WBC2 picture as the Dwarves, so their paintings can be used again: 16 new ones.
 - The buildings that sell these upgrades have no art yet, so the pictures have no Flow to live in: decide where they go first.
 - No independent reviewer ran.
+
+## Second round
+
+- The owner refused the first Barbarian: pasted before a background, artificial. Two causes: the strict front of the concept was
+  the first picture, so it was copied (the Dwarves had a 3D model in a pose); and a spear thrower is an archer (`missile` in the
+  balance), not infantry, so the fire yard was the wrong place.
+- v002: pose from the WBC2 icon (`ABIX`), the concept only as a design sheet, the Dwarf Crossbow as card of the class.
+- A second one, about to throw, was refused by the safety filter of the model and not tried again. 22 of 100 free pictures used.
