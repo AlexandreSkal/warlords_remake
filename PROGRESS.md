@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T618 in review (2026-12-29), waits for the owner: a larger Etheria, a proposal at `/game/ui`, "Map of Etheria": the 67 provinces of WBC2 untouched in the middle and 51 new ones in nine lands round them, as 3D terrain made by script (option A) and with a finish by Tripo Studio (option B). Names, races and stage ideas are in `art/models/world/etheria/world.json`. Next, after the approval: province data for the game, then the campaign screen in Unreal from `height.png`. Not seen in Unreal. Not reviewed by an independent critic.
 - T624 complete (2026-12-29): the tech tree of every race and the page of a building in the Hub show our picture of each level, in each style, and the upgrades, beside the WBC2 originals. What is not drawn yet shows only the original. Not reviewed by an independent critic.
 - T623 in review (2026-12-29), waits for the owner: two samples of the cards of the Barbarians in the style of the Dwarves, at `/production/art/ui/card-pictures`. After the approval: 16 new drawings for the other upgrades. Not reviewed by an independent critic.
 - T622 and T621 approved by the owner (2026-12-29): Barbarian with sheet, T-pose, spear, shield and views, 4 of 10 art steps; the base prompt of the Barbarians too. Next: high detail models in Tripo (`tripo`), look at the credits first.

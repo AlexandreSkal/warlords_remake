@@ -1,0 +1,144 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "ui",
+  "unit": "etheria-map",
+  "name": "Map of Etheria",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:58:56.192Z",
+          "author": "claude",
+          "note": "The 67 provinces of WBC2 in the middle, untouched, and 51 new ones round them (gold names in provinces). Real 3D terrain in Blender, with a height map for Unreal. centre is the camera of the WBC2 screen.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 394921,
+              "sha256": "393fbbb455014d7da45ec00ee25b8db63a36ea67b64199fa6de5d88d536c1943"
+            },
+            {
+              "name": "above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 888827,
+              "sha256": "52b061281e5eac23cce7ed16efb7de6c5852b6126d372a321fd39e199b7d2cea"
+            },
+            {
+              "name": "centre.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 698310,
+              "sha256": "2db1fd66561324d4458536d0656415465cb24e26171be4a8677ec6a7734c0be8"
+            },
+            {
+              "name": "provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1107534,
+              "sha256": "6b85dab9899b8d7ae88d1f8f673f5cd4d1bc690a9c542e777bf87597fb62c71b"
+            },
+            {
+              "name": "near-south.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 565703,
+              "sha256": "58c0c3fdbcf7734868a2a7186a0e6f4ed18e13d8bfb7e433c7fcb786cfa1944f"
+            },
+            {
+              "name": "near-west.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 430752,
+              "sha256": "18414f65ec7b8affb6c061af2064b1fe155ac738f859fda7f5d6676644cdf76f"
+            },
+            {
+              "name": "near-east.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 405155,
+              "sha256": "8321e311af7b37dcc6cef29f7f81dd76cd1b5479325212e545ca89f4d54749a9"
+            },
+            {
+              "name": "near-marches.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 555738,
+              "sha256": "3ef703caf98e806e7e80b3009df1bd7005d8c72f03d4358b068da78e45154e78"
+            },
+            {
+              "name": "near-north.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 213272,
+              "sha256": "27f91cbd8cfe10d91666173c2754d9dc451745581f7ae67526348e13291dee83"
+            },
+            {
+              "name": "near-heart.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 606943,
+              "sha256": "08b62f26b1ecae0a9d3c705625a21b0ba6e327a342761f2f4a640da5dc20c5e1"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Terreno 3D"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:58:56.673Z",
+          "author": "claude",
+          "note": "The same land, finished by GPT Image 2.5 in Tripo Studio from the renders of option A. A picture, not a model: the look to aim at, or the picture of the campaign screen.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 711085,
+              "sha256": "c1d16d9bd88a26558a6fa6984fc712e6aaef16d83926277e90c12d609c91ace3"
+            },
+            {
+              "name": "above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 539991,
+              "sha256": "f03aec6e31e74a4e25966d5b9e7fc80310a0814b8fb75871c6c07c29725fdeea"
+            },
+            {
+              "name": "centre.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 749174,
+              "sha256": "0fdd040c4640009d240a16eaad1cf2c66ba41baf7d2eb11219c8113b8bc489c3"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VB01"
+        }
+      ],
+      "title": "Acabamento Tripo"
+    }
+  }
+}
