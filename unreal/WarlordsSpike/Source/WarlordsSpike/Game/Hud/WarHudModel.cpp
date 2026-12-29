@@ -472,9 +472,12 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
 			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
 		}
-		if (UWarUnit* const* Converter = Own.FindByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); }))
+		const TArray<UWarUnit*> Converters = Own.FilterByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); });
+		if (!Converters.IsEmpty())
 		{
-			AddConvert(**Converter, TEXT(""));
+			// The button tells of one who has something to take, whoever is first in the group.
+			UWarUnit* const* Near = Converters.FindByPredicate([&](const UWarUnit* Unit) { return !Economy(Match).InReach(*Unit).IsEmpty(); });
+			AddConvert(Near ? **Near : *Converters[0], TEXT(""));
 		}
 		if (Own.ContainsByPredicate([](const UWarUnit* Unit) { return IsCaster(*Unit); }))
 		{

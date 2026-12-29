@@ -155,6 +155,8 @@ public:
 	float ShownRadius(const UWarBody& Body) const;
 	/** How far the conversion of a mine or building is, 0 to 1, by whoever is farthest on; below 0 when nobody takes it (T576). */
 	float TakenPart(const UWarBody& Body) const;
+	/** What stands over who converts: how much of it is done, as "43%"; empty when it does not, or is not seen (T610). */
+	FString ConvertingText(const UWarBody& Body) const;
 	/** For development: rings as far as those on the map shoot; of a selection that shoots only its own (T576). */
 	bool AreRangesOn() const { return bRanges; }
 	void ShowRanges(bool bShow);
@@ -276,6 +278,8 @@ private:
 	void PaintRally(float Scale);
 	/** While Shift is held: the way of the selected units through all their orders. */
 	void PaintRoutes(float Scale);
+	/** Over the head of who converts: how much of it is done, as a bar and a number. */
+	void PaintConverting(float Scale);
 	/** How far each of the side converts, how far those shown shoot, and what is being converted. */
 	void PaintRings(float Scale);
 	/** Works out who shoots and what is being converted. */
