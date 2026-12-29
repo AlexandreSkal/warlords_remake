@@ -99,6 +99,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   `pictures/`: units and buildings on the cards, painted with one place for each class (T587) or from their 3D models (T533); "The picture on the cards" in `art/pipeline/README.md`.
   `pictures/<race>/`: the upgrades of a building, WBC2's painted again without an approval first (T553); "The pictures of the
   upgrades" in `art/pipeline/README.md`, page `/production/upgrades`, `node hub/server/upgrade-cli.js list <race>`.
+  `upgrade-drawings/`: the drawings races share, for buildings without art yet (T625).
 - `unreal/`: Unreal Engine 5.9 project (`WarlordsSpike/`), its scripts and
   captures; read `unreal/NOTES.md` first. `Content/` and `SourceArt/` are not
   in git: the scripts rebuild them. `unreal/units/*.json`: one light unit each,

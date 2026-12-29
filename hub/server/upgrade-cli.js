@@ -5,13 +5,15 @@
 //   node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing> [--only] [--author a] [--note n] [--tool '{"provider":"..."}']
 //       a square drawing without a number; puts it on every step that shares it and into the game;
 //       --only: on this step alone
+//   node hub/server/upgrade-cli.js share <race> <CODE> <drawing | race/building/upgrade/slot> [--title t] [--races a,b] [--tool ...]
+//       for buildings without art (T625): one drawing on the cards of every race with the same WBC2 picture as CODE
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { reference, upgrades } from './picture-setup.js';
 
 const text = { type: 'string' };
-const { values, positionals: [command, race, unit, slot, file] } = parseArgs({ allowPositionals: true, options: { author: text, note: text, tool: text, json: { type: 'boolean' }, only: { type: 'boolean' } } });
+const { values, positionals: [command, race, unit, slot, file] } = parseArgs({ allowPositionals: true, options: { author: text, note: text, tool: text, json: { type: 'boolean' }, only: { type: 'boolean' }, title: text, races: text } });
 try {
   if (command === 'list' && race) {
     const found = (await upgrades.overview()).races.find(entry => entry.id === race);
@@ -30,7 +32,11 @@ try {
   } else if (command === 'add' && file) {
     const done = await upgrades.add({ race, unit, slot, drawing: await readFile(file), only: values.only, author: values.author, note: values.note, tool: values.tool ? JSON.parse(values.tool) : {} });
     for (const entry of done) console.log(entry.slot + ' ' + entry.version + ' -> content/ui/pictures/' + race + '/' + entry.id + '.png');
-  } else throw new Error('Usage: upgrade-cli.js list <race> [<building>] [--json] | add <race> <building> <slot> <drawing>');
+  } else if (command === 'share' && slot) {
+    const from = /^[a-z0-9-]+\/[a-z0-9-]+\/upgrade\/[a-z0-9-]+$/.test(slot) ? slot : null;
+    const done = await upgrades.share({ race, code: unit, from, drawing: from ? null : await readFile(slot), title: values.title, races: values.races?.split(','), tool: values.tool ? JSON.parse(values.tool) : {} });
+    console.log(unit + ': ' + done.map(entry => entry.race + '/' + entry.id).join(' '));
+  } else throw new Error('Usage: upgrade-cli.js list <race> [<building>] [--json] | add <race> <building> <slot> <drawing> | share <race> <CODE> <drawing | race/building/upgrade/slot>');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
