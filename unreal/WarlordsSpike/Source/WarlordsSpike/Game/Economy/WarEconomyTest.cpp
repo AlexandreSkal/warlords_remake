@@ -1,3 +1,4 @@
+#include "Animation/AnimSequence.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
@@ -8,6 +9,7 @@
 #include "Engine/CollisionProfile.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
 #include "NavigationPath.h"
+#include "RTSUnitClips.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -296,6 +298,46 @@ bool FWarConvertStopTest::RunTest(const FString&)
 	TestFalse(TEXT("the dead convert nothing"), Hero->IsConverting());
 	Test.Run(35.f);
 	TestEqual(TEXT("so it stays"), Mine->GetSide(), 2);
+	return true;
+}
+
+WAR_TEST(FWarConvertClipTest, "Economy.ConvertClip")
+bool FWarConvertClipTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+	UWarMine* Mine = Test.Mine(EWarResource::Gold, 3, War::Neutral, 1200.f, 0.f);
+	URTSUnitClips* Clips = Hero->Clips();
+	if (!Clips)
+	{
+		Clips = NewObject<URTSUnitClips>(Hero->GetOwner()); // a plain figure, in a checkout without the art
+		Clips->Idle = NewObject<UAnimSequence>();
+	}
+	Clips->Convert = Clips->Idle; // any clip will do
+
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(1.f);
+	TestTrue(TEXT("he waves his standard on and on while he converts"), Hero->IsConverting() && Clips->Action == Clips->Convert && Clips->bActionLoops);
+	Hero->Hurt(1.f, nullptr);
+	Test.Run(0.2f);
+	TestTrue(TEXT("a blow ends it"), !Hero->IsConverting() && !Clips->Action);
+
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(1.f);
+	FWarOrder Move;
+	Move.Place = Hero->Place() + FVector(-500.f, 0.f, 0.f);
+	Test.Match->Order(1, {Hero}, Move, false);
+	TestTrue(TEXT("so does another order"), !Clips->Action);
+
+	Test.Tell(EWarOrder::Convert, Hero, Mine);
+	Test.Run(40.f);
+	TestTrue(TEXT("and the end of the conversion"), Mine->GetSide() == 1 && !Clips->Action);
+
+	Clips->Convert = nullptr;
+	Test.Mine(EWarResource::Stone, 3, War::Neutral, 1200.f, 900.f);
+	Test.Tell(EWarOrder::Convert, Hero);
+	Test.Run(1.f);
+	TestTrue(TEXT("one without the clip stands"), Hero->IsConverting() && !Clips->Action);
 	return true;
 }
 

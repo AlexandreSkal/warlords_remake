@@ -8,6 +8,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "RTSUnitClips.h"
 
 namespace
 {
@@ -111,6 +112,10 @@ void UWarEconomy::Initialize(FSubsystemCollectionBase& Collection)
 		}
 		Unit.Halt();
 		Unit.Converting = 0.f;
+		if (const URTSUnitClips* Clips = Unit.Clips())
+		{
+			Unit.Act(Clips->Convert, true); // UWarUnit::Finish ends it with the order
+		}
 		Order.What = Begun;
 		return EWarStep::Going;
 	});
