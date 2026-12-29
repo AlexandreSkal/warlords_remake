@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-28T19:36:50Z",
+  "audited": "2026-12-29T00:35:30Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -485,6 +485,33 @@
         {
           "clip": "Run",
           "speed": 421
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Pikeman/BP_PikemanUnit",
+      "name": "BP_PikemanUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5943,
+      "vertices": 4530,
+      "farVertices": 414,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 444,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 124
+        },
+        {
+          "clip": "Run",
+          "speed": 394
         }
       ],
       "movingClips": []

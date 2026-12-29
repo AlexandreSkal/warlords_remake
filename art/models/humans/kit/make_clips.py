@@ -16,6 +16,9 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   slide     how far above the right hand the left one is; palm: where the left palm looks
   loose     1 = the staff left the right hand: hold, up and rune go on for the staff alone, the arm
             follows ru and rf, its thumb towards rt
+  Main hand: `hand` in unit.py, r if not there; er, ru, rf, rt belong to it and el, lu, lf, lt to the other one.
+  draw, nock, arrow, tip   (a bow) how far behind the bow the other hand is; 1 = the string is in it; 1 = the arrow is in it,
+            else in the quiver; where the arrow points before it lies on the bow
   drop      (clip) lowers the hips of a captured walk, so that the straight leg still reaches the ground
   floor     1 = the staff touches the ground with its lowest point
   shoulders left forward, right forward, left up, right up
@@ -32,7 +35,8 @@ from humanoid_rig import BONES
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(HERE, '..', unit, 'animation/keys.py'))
-FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], C['REST'], C['CLIPS']
+FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), **C['REST']}, C['CLIPS']
+M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 SIDES = (('_l', 1), ('_r', -1))
 MIDDLE = ('pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head')
@@ -65,8 +69,8 @@ def main():
     share = lambda v, *k: sum(g.weight for g in v.groups if names[g.group].startswith(k))
     trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 for v in mesh.data.vertices])
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
-    g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip['l']; info = {}
-    home = Vector(g['at']); own = rig.data.bones['weapon_r'].matrix_local.to_3x3(); wood = [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1]          # the staff, seen from the right hand
+    g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip[F[1]]; info = {}
+    home = Vector(g['at']); own = rig.data.bones['weapon' + M].matrix_local.to_3x3(); wood = [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1 and share(v, 'weapon') > .5]          # the staff, seen from the right hand
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
 
     def body():
@@ -95,9 +99,9 @@ def main():
         keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; source, soles, lifts, prev, worst = clip.get('mocap'), {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
         aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
-        free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, 1, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm_l', 'lu'), ('lowerarm_l', 'lf'))}
-        fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, -1, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm_r', 'ru'), ('lowerarm_r', 'rf'))}
-        wrist = lambda m: m['upperarm_r'] @ (H['lowerarm_r'] - H['upperarm_r']) + m['lowerarm_r'] @ (H['hand_r'] - H['lowerarm_r'])      # the captured one, seen from the shoulder
+        free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, -O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + F, 'lu'), ('lowerarm' + F, 'lf'))}
+        fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + M, 'ru'), ('lowerarm' + M, 'rf'))}
+        wrist = lambda m: m['upperarm' + M] @ (H['lowerarm' + M] - H['upperarm' + M]) + m['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M])      # the captured one, seen from the shoulder
         middle = sum((wrist(source(f)[0]) for f in range(1, last)), Vector()) / (last - 1) if source else None
 
         def solve(f, lift=0):
@@ -125,15 +129,15 @@ def main():
                 y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold = P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold - H['spine_03']) + (wrist(m) - middle) * clip['swing']; piece = Matrix.Rotation(.35 * yaw, 3, 'Z') @ piece
             low = min((piece @ v).z for v in wood) + hold.z; touch = min(max(k['floor'][0], 0), 1)
             hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it
-            miss = arm(R, P, '_r', piece @ staff0, g['at'], hold, W(*k['er'])); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
+            miss = arm(R, P, M, piece @ staff0, g['at'], hold, W(*k['er'])); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
             if loose:                                                            # the arm goes its own way
                 for b, t in fallen.items(): R[b] = R[b].to_quaternion().slerp(t(f).to_quaternion(), loose).to_matrix()
-                R['hand_r'] = R['hand_r'].to_quaternion().slerp(R['lowerarm_r'].to_quaternion(), loose).to_matrix()
-            if m: R.update({b: m[b].to_matrix() for b in ('upperarm_l', 'lowerarm_l')}); R['hand_l'] = m['lowerarm_l'].slerp(m['hand_l'], .4).to_matrix()
-            else: R.update({b: t(f) for b, t in free.items()}); R['hand_l'] = R['lowerarm_l']
+                R['hand' + M] = R['hand' + M].to_quaternion().slerp(R['lowerarm' + M].to_quaternion(), loose).to_matrix()
+            if m: R.update({b: m[b].to_matrix() for b in ('upperarm' + F, 'lowerarm' + F)}); R['hand' + F] = m['lowerarm' + F].slerp(m['hand' + F], .4).to_matrix()
+            else: R.update({b: t(f) for b, t in free.items()}); R['hand' + F] = R['lowerarm' + F]
             if left:                                                             # thumb to the head of the staff
-                U = piece.col[0].copy(); held = {}; hand = basis(U, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
-                far = arm(held, P, '_l', hand, l['at'], hold + U * k['slide'][0], W(*k['el']))
+                up_ = piece.col[0].copy(); held = {}; hand = basis(up_, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
+                far = arm(held, P, F, hand, l['at'], hold + up_ * k['slide'][0] - piece.col[1] * k['draw'][0], W(*k['el']))
                 for b in held: R[b] = R[b].to_quaternion().slerp(held[b].to_quaternion(), left).to_matrix()
                 if left == 1: worst['l'] = max(worst.get('l', (0, 0)), (far[0], f)); worst['wl'] = max(worst.get('wl', (0, 0)), (far[1], f))
             if not loose: worst['r'] = max(worst.get('r', (0, 0)), (miss[0], f)); worst['wr'] = max(worst.get('wr', (0, 0)), (miss[1], f))
@@ -142,11 +146,22 @@ def main():
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
                 if n in prev and q.dot(prev[n]) < 0: q.negate()
                 prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
-            grip_at = P['upperarm_r'] + R['upperarm_r'] @ (H['lowerarm_r'] - H['upperarm_r']) + R['lowerarm_r'] @ (H['hand_r'] - H['lowerarm_r']) + R['hand_r'] @ (home - H['hand_r'])
-            p = rig.pose.bones['weapon_r']; q = (own.inverted() @ R['hand_r'].inverted() @ (piece @ staff0) @ own).to_quaternion(); at = own.inverted() @ R['hand_r'].inverted() @ (hold - grip_at)
+            grip_at = P['upperarm' + M] + R['upperarm' + M] @ (H['lowerarm' + M] - H['upperarm' + M]) + R['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M]) + R['hand' + M] @ (home - H['hand' + M])
+            p = rig.pose.bones['weapon' + M]; q = (own.inverted() @ R['hand' + M].inverted() @ (piece @ staff0) @ own).to_quaternion(); at = own.inverted() @ R['hand' + M].inverted() @ (hold - grip_at)
             if not loose: q, at = Quaternion(), Vector()                         # fixed in the hand
-            if 'weapon_r' in prev and q.dot(prev['weapon_r']) < 0: q.negate()
-            prev['weapon_r'] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
+            if 'weapon' + M in prev and q.dot(prev['weapon' + M]) < 0: q.negate()
+            prev['weapon' + M] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
+            if BOW:
+                point = P['upperarm' + F] + R['upperarm' + F] @ (H['lowerarm' + F] - H['upperarm' + F]) + R['lowerarm' + F] @ (H['hand' + F] - H['lowerarm' + F]) + R['hand' + F] @ (Vector(l['at']) - H['hand' + F]); pulled = k['nock'][0] > .5
+                turned = piece @ staff0; rest_s = rig.data.bones['string'].matrix_local.to_3x3(); p = rig.pose.bones['string']; p.rotation_quaternion = Quaternion()
+                p.location = rest_s.inverted() @ turned.inverted() @ (point - (hold + turned @ (H['string'] - home))) if pulled else Vector()
+                p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
+                p = rig.pose.bones['arrow']; own_a = rig.data.bones['arrow'].matrix_local.to_3x3(); S = R['spine_03']
+                if k['arrow'][0] > .5:                                           # in the fingers, its head over the hand on the bow, or along tip
+                    to_ = hold + piece.col[0] * U['bow']['shelf'] - point if pulled else W(*k['tip']); d = basis(to_, piece.col[0] if abs(to_.normalized().dot(piece.col[0])) < .9 else W(0, 1, 0)) @ basis(own_a.col[1], own_a.col[2]).inverted()
+                    p.rotation_quaternion = (own_a.inverted() @ S.inverted() @ d @ own_a).to_quaternion(); p.location = own_a.inverted() @ S.inverted() @ (point - (P['spine_03'] + S @ (H['arrow'] - H['spine_03'])))
+                else: p.rotation_quaternion = Quaternion(); p.location = Vector()
+                p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
             p = rig.pose.bones['pelvis']; p.location = rest['pelvis'].inverted() @ (P['pelvis'] - H['pelvis']); p.keyframe_insert('location', frame=f)
 
         if source:                                                               # soles on the ground: down when that foot carries him, never below

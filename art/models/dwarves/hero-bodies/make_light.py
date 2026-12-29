@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [blue=RRGGBB]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [blue=RRGGBB] [from=.06]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -19,7 +19,8 @@ from bake import _pixels, bake_from_high, export, load_high, unwrap
 
 args = sys.argv[sys.argv.index('--') + 1:]
 blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
-src, out, piece, target, *top = [a for a in args if not a.startswith('blue=')]
+start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from='))]
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
 HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
@@ -53,7 +54,7 @@ def biggest(bm):
 bm = bmesh.new(); bm.from_mesh(low.data); biggest(bm)
 z = [v.co.z for v in bm.verts]; bottom, H = min(z), max(z) - min(z); rel = lambda v: (v.co.z - bottom) / H
 if body:
-    cloth = [v for v in bm.verts if .06 < rel(v) < top and abs(v.co.y) < .37]
+    cloth = [v for v in bm.verts if start < rel(v) < top and abs(v.co.y) < .37]
     for _ in range(5): bmesh.ops.smooth_vert(bm, verts=cloth, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 bm.to_mesh(low.data); bm.free()
 

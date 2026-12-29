@@ -1,0 +1,137 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "titan-human",
+  "name": "Titan (Human)",
+  "unitId": "titan-human",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:10.891Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1073695,
+              "sha256": "bb03ee40cd82e401eb7f7284ec51ec0def8cdc17159d7415b672edd1edad46cc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2633288,
+              "sha256": "25390f848522f7e97a8df87244b657768548cc9796a748c2285da9f260ec285b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Short cape, sash at the side"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:11.001Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1201535,
+              "sha256": "12db0c59db5a21711394e72e8615e2d8516676179d30cc85ff4ae25de569d759"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2772611,
+              "sha256": "8fdf9b11ea0b3529f0c610d8c06bd73fb756b34bf66bd28e6791f54d9f325e99"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Long front sash"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:50:11.116Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1191810,
+              "sha256": "4696920f8ddfb2e7d9c4c60a2dc3047420f4cb0d77abd713d9fd9c065ab50e45"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2906657,
+              "sha256": "405dc0d4f715b1eaa281feeaec5564ac8d9a39ca313ffca61dab7f516e6dd005"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Long cape, broad sash"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:50:11.275Z",
+      "by": "claude",
+      "concept": null
+    }
+  }
+}

@@ -3,7 +3,8 @@
 blender -b --python-exit-code 1 -P rig.py -- <unit> <dir with <unit>-joined.blend> <out dir> [--show]
 Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; joints and bands from ../<unit>/rig/unit.py.
 Cloth below the belt follows both thighs, mixed over the middle. The piece in the right hand has a bone of its own,
-`weapon_r` under `hand_r`: +Y to its head, +Z to its flat side (as the RuneLord, T218). --show paints the groups.
+`weapon_r` under `hand_r`: +Y to its head, +Z to its flat side (as the RuneLord, T218). A bow (`bow` in unit.py) is `weapon_l` and has
+two more: `string`, the middle of its string, and `arrow`, which waits in the quiver on `spine_03`. --show paints the groups.
 """
 import json, os, runpy, shutil, sys
 import bpy
@@ -15,7 +16,7 @@ sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools'), os.path.join(HERE
 from humanoid_rig import build_armature, BONES
 from bake import _pixels
 
-unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']; MAIN = U.get('hand', 'r')
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '-joined.blend'))
 o = bpy.data.objects[N]; me = o.data; n = len(me.vertices)
@@ -76,13 +77,13 @@ for s, q in ((1, 'l'), (-1, 'r')):
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
 T, C, A = (np.array(J[k]) for k in ('thigh_l', 'calf_l', 'foot_l'))
-HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
-for i in np.flatnonzero(skin & (Z >= LOW) & (Z < .86)):          # trousers inside the tunic: they look away from the axis of the leg and have cloth in front of them
+HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW) if 'legs' not in U else skin & U['legs'](X, Y, Z); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
+for i in np.flatnonzero(skin & (Z >= LOW) & (Z < .86)) if 'legs' not in U else ():          # trousers inside the tunic: they look away from the axis of the leg and have cloth in front of them
     s = 1 if X[i] > 0 else -1; t = (Z[i] - C[2]) / (T[2] - C[2]); a = C + (T - C) * t; d = Vector((X[i] - s * a[0], Y[i] - a[1], 0)); r = d.length; d.normalize()
     hit = tree.ray_cast(Vector(co[i]) + d * .004, d, .16)[0]; legs[i] = np.dot(d, no[i]) > .1 and r < .15 and (hit is not None or (r < .118 and ochre[i] and Z[i] < HEM + .02))
-for _ in range(2): a = around(legs * 1.); legs = skin & ((Z < LOW) | ((Z < .86) & ((legs & (a > .3)) | (a > .8))))
+for _ in range(2 if 'legs' not in U else 0): a = around(legs * 1.); legs = skin & ((Z < LOW) | ((Z < .86) & ((legs & (a > .3)) | (a > .8))))
 cloth = skin & (Z < WAIST) & ~legs
-for i in np.flatnonzero(legs & (Z > HEM - .01)):                       # nobody sees the trousers in there: thinner, so that a step does not push them through the cloth
+for i in np.flatnonzero(legs & (Z > HEM - .01)) if 'legs' not in U else ():                       # nobody sees the trousers in there: thinner, so that a step does not push them through the cloth
     s = 1 if X[i] > 0 else -1; a = C + (T - C) * (Z[i] - C[2]) / (T[2] - C[2]); k = 1 - .30 * float(ramp(Z[i], HEM - .01, HEM + .08)); me.vertices[i].co = (s * a[0] + (X[i] - s * a[0]) * k, a[1] + (Y[i] - a[1]) * k, Z[i])
 for s, q in ((1, 'l'), (-1, 'r')):
     own = legs & (X * s >= 0); w = chain(-Z, [('pelvis', None, (-.95, -.80)), ('thigh_' + q, (-.95, -.80), (-Q['knee'] - .055, -Q['knee'] + .055)), ('calf_' + q, (-Q['knee'] - .055, -Q['knee'] + .055), (-.155, -.085)), ('foot_' + q, (-.155, -.085), None)])
@@ -92,18 +93,42 @@ W = np.where(cloth[:, None], W * (1 - t[:, None]) + only(thigh_l=r, thigh_r=1 - 
 stiff = legs & (Z < .3)
 for _ in range(3):
     m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(stiff[:, None], W, .5 * W + .5 * m)
+if 'fork' in U:                                                                  # wide trousers that hang between the legs: softer from one thigh to the other
+    fork = legs & (Z > U['fork'][0]) & (abs(X) < U['fork'][1])
+    for _ in range(4): W = np.where(fork[:, None], .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 for s, q in ((1, 'l'), (-1, 'r')): W[X * s > B + .010] = only(**{'hand_' + q: 1.})[0]
+for mask, bone in U.get('rigid', []): W[skin & mask(X, Y, Z)] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
 W[part == 1] = 0; W[part == 1, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()
 for i, k in enumerate(names):
     g = o.vertex_groups.new(name=k)
     for v in np.flatnonzero(W[:, i] * (part == 0)): g.add([int(v)], float(W[v, i]), 'REPLACE')
-o.vertex_groups.new(name='weapon_r').add([int(v) for v in np.flatnonzero(part == 1)], 1., 'REPLACE')
+kind = np.zeros(n, int); g = json.load(open(os.path.join(src, 'grip.json')))['staff']; frame = np.array([g['front'], np.cross(g['up'], g['front']), g['up']])
+if 'bow' in U:                                                   # 1 string, 2 its middle, 3 arrow: found by the shape of the loose pieces
+    own = (co - np.array(g['at'])) @ frame.T; label = np.arange(n); e1 = edges[(part[edges] == 1).all(1)]
+    while True:
+        low = np.minimum(label[e1[:, 0]], label[e1[:, 1]]); new = label.copy(); np.minimum.at(new, e1[:, 0], low); np.minimum.at(new, e1[:, 1], low)
+        if (new == label).all(): break
+        label = new
+    shelf, brace = U['bow']['shelf'], U['bow']['brace']
+    for l in np.unique(label[part == 1]):
+        k = label == l; size, mid = np.ptp(own[k], axis=0), (own[k].min(0) + own[k].max(0)) / 2
+        if size[2] > 1 and size[1] < .012: kind[k] = 1
+        elif size[2] < .05 and abs(mid[2] - shelf) < .012: kind[k] = 3
+    kind[(kind == 1) & (abs(own[:, 2] - shelf) < .02)] = 2; print('bow', [int((kind == i).sum()) for i in range(4)])
+    a, b = (np.array(p) for p in U['bow']['quiver']); d = (b - a) / np.linalg.norm(b - a); side = np.cross(d, (0, 1, 0)); side /= np.linalg.norm(side)
+    q = own[kind == 3] - (-brace, 0, shelf); co[kind == 3] = a + q @ np.array([d, np.cross(side, d), side])
+    for i in np.flatnonzero(kind == 3): me.vertices[i].co = co[i]
+    nock = np.array(g['at']) + np.array([-brace, 0, shelf]) @ frame
+for name, k in (('weapon_' + MAIN, part * (kind != 2) * (kind != 3)), ('string', kind == 2), ('arrow', kind == 3)):
+    if k.any(): o.vertex_groups.new(name=name).add([int(v) for v in np.flatnonzero(k)], 1., 'REPLACE')
 at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 trousers and boots, 3 skirt: for verify.py
 for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
-g = json.load(open(os.path.join(src, 'grip.json')))['staff']; bpy.ops.object.mode_set(mode='EDIT')
-e = rig.data.edit_bones.new('weapon_r'); e.head = Vector(g['at']); e.tail = e.head + Vector(g['up']) * .08; e.align_roll(Vector(g['front'])); e.parent = rig.data.edit_bones['hand_r']; e.use_connect = False
+bpy.ops.object.mode_set(mode='EDIT')
+def extra(name, at, up, front, parent): e = rig.data.edit_bones.new(name); e.head = Vector(at); e.tail = e.head + Vector(up) * .08; e.align_roll(Vector(front)); e.parent = rig.data.edit_bones[parent]; e.use_connect = False
+extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
+if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))
 if '--show' in sys.argv:

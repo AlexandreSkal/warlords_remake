@@ -1,8 +1,8 @@
 """Join the light body of a Human and what he holds in one mesh with one texture set (T607, method of the Peasant, T303).
 
 blender -b --python-exit-code 1 -P join.py -- <unit> <dir with the *-light.glb> <out dir> [--draft] [--shape]
-The measures are in ../<unit>/rig/unit.py. Metres, facing -Y, T-pose, no finger bones: the right hand is closed round
-the piece, the left one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
+The measures are in ../<unit>/rig/unit.py. Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
+the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
 the vertex attribute `part` marks 0 body, 1 piece. --draft bakes small pictures, --shape stops before the texture.
 """
 import json, os, runpy, sys
@@ -47,7 +47,7 @@ def thumb_over(side, stretch):
 
 
 for q, k in U['over'].items(): thumb_over(q, k)
-g = GRIP['r']; up = Vector(g['along']); front = Vector(g['away'])               # own axes: +Z head, +X flat side, where the fingers point
+g = GRIP[U.get('hand', 'r')]; up = Vector(g['along']); front = Vector(g['away'])               # own axes: +Z head, +X flat side, where the fingers point
 piece.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -U['hold'])))
 GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U['tall'] - U['hold'], 'foot': -U['hold']}
 
@@ -58,6 +58,8 @@ if U.get('fold'):                                                               
 o = ju.join([body, piece], U['name'])
 if '--shape' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'shape.blend')); sys.exit()
 z, x = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: part == 0 and c.z > z and abs(c.x) < x and c.y < -.01, layout=ju.charts)
+d, area = ju.density(o), np.array([q.area for q in o.data.polygons]); thin = area[d < np.median(d) / 3].sum() / area.sum()
+print(f'surface with too little texture {thin:.2%}'); assert thin < .01, 'part of the texture is squeezed'
 json.dump(GRIP, open(os.path.join(out, 'grip.json'), 'w'), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True)
 bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '-joined.glb'), export_format='GLB', export_tangents=True)
