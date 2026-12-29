@@ -262,7 +262,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Order Convert for units, command convert for the Citadel; the button and Ctrl+C belong to the screen (T256). A right click walks until the target is in reach. While he converts the Dwarf Hero turns to the player and waves his standard, clip Convert (T608); the Dwarf Lord has no such clip yet and stands."
+        "note": "Order Convert for units, command convert for the Citadel; the button and Ctrl+C belong to the screen (T256). In a group those with something in reach convert and the others go on; asked again, one who is at it does not begin anew; a bar and a percentage over the head tell how far it is (T610). A right click walks until the target is in reach. While he converts the Dwarf Hero turns to the player and waves his standard, clip Convert (T608); the Dwarf Lord has no such clip yet and stands."
       }
     },
     {
