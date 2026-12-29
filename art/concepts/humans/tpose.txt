@@ -1,0 +1,6 @@
+Use your image generation tool. Make exactly one SQUARE image, at the largest size the tool allows, and save the full size original in the current folder as out.png. Look at it; if pose or a part is wrong, make it once more. Do nothing else.
+Body for a 3D game model: the exact person of image 1, in the T-POSE and framing of image 2 (image 2 gives ONLY pose and framing: never its face, hair or clothes).
+Everything worn in image 1 stays the same in shape, place, size and colour. PARTS: @PARTS@
+LEAVE OUT whatever is carried: @GEAR@ @LEAVE@
+T-POSE: arms straight out horizontally to both sides at shoulder height. Hands EMPTY, open, flat, palms DOWN, four fingers straight and together but outlined, thumb separated and pointing to the front, natural size. Clear gap between sleeves and trunk. Legs apart with a clear gap of white between them, feet shoulder width apart, both boots fully visible.
+STRICT FRONT VIEW, camera at chest height, orthographic look, symmetrical, head level. Whole figure with both hands inside the frame, arm span 88 percent of the frame width. One figure only. Plain pure white background, no floor, no shadow, no text, soft neutral even light. Photographed realism with worn materials; calm surfaces, NO crackle, veins, speckle or mottled pattern. Blue is a worn medium blue #2F5FA8.
