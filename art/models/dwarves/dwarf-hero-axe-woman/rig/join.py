@@ -1,7 +1,7 @@
 """Join the light body and the standard of the Axe Woman in one mesh with one texture set; her axe stays a mesh of its own (T606, method of T583).
 
 blender -b --factory-startup --python-exit-code 1 -P join.py -- <dir with body-, weapon- and standard-light.glb> <out dir> [--shape]
-Metres, 1.50 m tall, facing -Y, T-pose. No finger bones: both hands are closed, the right one round the axe, the left one round
+Metres, 1.44 m tall (1.50 before small_head()), facing -Y, T-pose. No finger bones: both hands are closed, the right one round the axe, the left one round
 the standard. Writes axe-woman-joined.blend; the vertex attribute `part` marks the pieces of the body mesh: 0 body, 1 standard.
 The object WarAxe has its origin where the hand closes, haft +Z to the head, blade +X ("Sockets" in art/pipeline/README.md).
 grip.json has the line of both hafts. --shape stops before the bake.
@@ -20,6 +20,7 @@ from bake import _pixels
 
 R = .0245                                                        # radius of both hafts in the hands; 0.033 and 0.029 in model/light, too thick for her fingers
 HOLD = {'axe': .17, 'standard': .84}                             # height of the hand on each piece, from its lower end
+HEAD, NECK = .82, (0, .030, 1.150)                              # size of her head, and the point it shrinks to
 LONG = .80                                                       # length of the axe
 src, out, *more = sys.argv[sys.argv.index('--') + 1:]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -124,8 +125,21 @@ def free_cape():
     print('cape', len(cape), 'faces; split', len(border), 'edges, closed with', len(new), '; still open', sum(len(e.link_faces) == 1 and e not in before for e in bm.edges), 'mixed', sum(len({v[L] for v in f.verts}) > 1 for f in bm.faces)); bm.to_mesh(me); bm.free(); me.update()
 
 
+def small_head():
+    """The head at HEAD of its size, from the bottom of the neck (owner, T612): 5.2 heads tall like the other dwarfs, 4.4 before.
+    The body keeps its size, so she gets shorter. Collar and braids follow less and less downwards, cap and cape less and
+    less outwards: their inner rims stay close to the hair, which hides where they were cut."""
+    me = body.data; H, L = me.attributes['hair'].data, me.attributes['cape'].data; ramp = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(min(max((x - a) / (b - a), 0), 1)); at = Vector(NECK)
+    for i, v in enumerate(me.vertices):
+        c = v.co
+        worn = L[i].value or (c.x < -.135 and c.z < 1.30 and not H[i].value); side = 1 - ramp(abs(c.x), .15, .36)
+        k = ramp(c.z, .98, 1.17) * (side if worn else 1 - (1 - side) * (1 - ramp(c.z, 1.14, 1.22))); v.co = c.lerp(at + (c - at) * HEAD, k)
+    me.update(); print('HEAD', HEAD, 'tall', round(max(v.co.z for v in me.vertices), 3))
+
+
 free_hair()
 free_cape()
+small_head()
 
 # --- hands, measured on the left one: palm to x 0.74, fingers to 0.845, the thumb beside them ----------------------------------
 thumb = lambda c: c.y < (-.030 if c.x < .690 else -.0145) and c.x < .78

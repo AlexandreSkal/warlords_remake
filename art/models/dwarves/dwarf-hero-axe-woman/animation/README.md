@@ -1,11 +1,11 @@
-# Axe Woman, clips (T609)
+# Axe Woman, clips (T609, T612)
 
 Art step 8, on the shared skeleton plus `weapon_r` (axe), `weapon_l` (standard), six bones for the banner and three for the half
 cape. The scripts come from the Dwarf Hero (T588), whose notes hold here too: `../../dwarf-hero/animation/README.md`. The files are in
 the Hub under `animation/*`. All clips are in place, 24 fps.
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <rig v002 dir> <out dir> [<clip> ...]
+blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <rig v003 dir> <out dir> [<clip> ...]
 blender -b --factory-startup --python-exit-code 1 -P export.py     -- <out dir>
 blender -b --factory-startup --python-exit-code 1 -P verify.py     -- <out dir> <out dir>/A_AxeWoman_*.fbx
 blender -b <out dir>/axe-woman-clips.blend -P render.py -- <renders dir> <clip> -90,30 -45,30 45,30

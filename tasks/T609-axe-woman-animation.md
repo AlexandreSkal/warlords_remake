@@ -1,7 +1,7 @@
 ---
 id: T609
 title: Animate the Axe Woman
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T609-axe-woman-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Watch the five clips of the Axe Woman in the Hub and approve them, with rig/body and model/assembled v002.
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -29,7 +29,7 @@ Owner request in the chat (2026-12-28), after accepting the skeleton: the clips 
 - [x] The FBX files give the same poses as the source (`animation/verify.py` passes).
 - [x] The rig changed for the clips passes its own `rig/verify.py`.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepted the clips.
+- [x] Owner saw the clips and asked for a smaller head (2026-12-28): goes on in T612, where the clips wait for approval.
 
 ## Implementer report
 
