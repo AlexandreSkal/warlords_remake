@@ -91,6 +91,19 @@ CLIPS = {
         58: dict(chest=(-6, 5, 0), hips=(-2, 1, 0), head=(-8, 9, 0), hold=(.355, -.300, .97), up=(-.01, .16, 1), edge=(0, -1, .16), r=(-.10,), l=(.16,), left=(0,), er=(-.5, .8, -.5), lu=(.45, .50, -.74), lf=(.84, .10, -.10), lt=(0, -.3, 1), shoulders=(6, 18, 0, 5)),
         67: dict(chest=(-3, 4, 0), hips=(-1, 1, 0), head=(-6, 8, 0), hold=(.335, -.255, .86), up=(.10, .62, .78), edge=(0, -.78, .62), r=(-.40,), l=(.02,), shoulders=(10, 12, 0, 2)),
         76: {}}),
+    # Sheet c, while he converts (T615): the left hand lets go, the right one lifts the poleaxe upright before his chest, leans it far to his right, holds, and brings it back over the middle and down.
+    'Convert': dict(loop=True, source='c', keys={
+        1: {},
+        8: dict(chest=(1, 3, 0), head=(4, 2, 0), hold=(.31, -.17, .85), up=(.14, .80, .58), edge=(0, -.58, .80), left=(0,), lu=(.25, .50, -.82), lf=(.62, .16, -.76), shoulders=(4, 14, 0, 2)),
+        15: dict(chest=(4, 2, 0), head=(6, -1, 0), hold=(.36, -.07, .95), up=(.12, .40, .91), edge=(.10, -.91, .40), left=(0,), er=(-.4, .9, -.2), shoulders=(2, 20, 0, 5)),
+        21: dict(chest=(2, 1, 0), head=(0, -3, 0), hold=(.38, -.13, 1.03), up=(.10, .02, 1), edge=(.25, -1, 0), left=(0,), er=(-.3, 1, -.1), shoulders=(2, 20, 0, 8)),
+        28: dict(pelvis=(0, -.008, -.016), chest=(-6, 0, 2), head=(-10, -2, 0), hold=(.34, -.32, 1.03), up=(.06, -.46, .89), edge=(.55, -.80, -.40), left=(0,), er=(-.3, 1, -.2), shoulders=(4, 14, 0, 8)),
+        37: dict(pelvis=(0, -.014, -.020), chest=(-10, 0, 4), head=(-20, -2, 0), hold=(.30, -.43, 1.00), up=(.04, -.72, .70), edge=(.65, -.60, -.60), left=(0,), er=(-.4, 1, -.3), shoulders=(4, 10, 2, 8)),
+        41: dict(pelvis=(0, -.010, -.018), chest=(-8, 0, 3), head=(-16, -2, 0), hold=(.32, -.38, 1.01), up=(.05, -.62, .78), edge=(.60, -.70, -.50), left=(0,), er=(-.4, 1, -.3), shoulders=(4, 12, 2, 8)),
+        47: dict(chest=(2, 1, 0), head=(0, -2, 0), hold=(.38, -.13, 1.03), up=(.10, .02, 1), edge=(.25, -1, 0), left=(0,), er=(-.3, 1, -.1), shoulders=(2, 20, 0, 8)),
+        54: dict(chest=(6, 2, 0), head=(12, -1, 0), hold=(.36, -.05, .95), up=(.12, .55, .82), edge=(.08, -.82, .55), left=(0,), er=(-.4, .9, -.2), shoulders=(2, 22, 0, 5)),
+        64: dict(chest=(2, 3, 0), head=(7, 1, 0), hold=(.31, -.17, .84), up=(.12, .84, .50), edge=(0, -.50, .84), left=(0,), lu=(.25, .50, -.82), lf=(.62, .16, -.76), shoulders=(5, 14, 0, 2)),
+        73: {}}),
     # Sheet d: struck, his arms fly up and the poleaxe leaves them, he drops on his knees, leans back and falls on his face. The poleaxe lands flat in front of him.
     'Death': dict(loop=False, source='d', settle=28, keys={
         1: {},
@@ -261,7 +274,7 @@ def main():
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 key(f, lifts.get(f, 0))
         turned = max(abs(np.diff(angle[s])).max() for s, _ in SIDES); print('CLIP', name, last, worst, f'hands turn round the haft {turned:.0f} deg a frame at most')
-        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'stand': 1, 'own': 0}[clip['source']]
+        n = {'w': 16, 'f': 16, 'a': 16, 'd': 16, 'c': 32, 'stand': 1, 'own': 0}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
         if name == 'Attack': x = [1, 3, 5, 7, 9, 11, 13, 15, 17, 18, 20, 22, 24, 26, 34, 39]; info[name].update(wbc2Frames=x, events={'hit': clip['hit']})
         if name == 'Death': info[name]['wbc2Frames'] = [1, 4, 6, 8, 10, 12, 15, 17, 20, 24, 27, 29, 32, 35, 38, 41]
