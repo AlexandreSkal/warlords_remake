@@ -141,8 +141,8 @@
       "title": "Acabamento Tripo"
     },
     "concept/option-c": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -465,8 +465,8 @@
       "title": "Crescido por dentro, 3D"
     },
     "concept/option-d": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

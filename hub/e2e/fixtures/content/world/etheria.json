@@ -1,0 +1,116 @@
+{
+  "format": "warlords-campaign",
+  "version": 1,
+  "status": "proposal",
+  "name": "Etheria",
+  "goals": {
+    "conquer": "Destroy every enemy",
+    "treasure": "Find the prize with the hero"
+  },
+  "realms": [
+    {
+      "id": "north",
+      "race": "Humans",
+      "about": "Green."
+    }
+  ],
+  "provinces": [
+    {
+      "id": "siria",
+      "number": 0,
+      "name": "Siria",
+      "realm": "north",
+      "race": "Humans",
+      "owner": "Humans",
+      "capital": true,
+      "tribute": 1,
+      "bonus": {
+        "type": 5,
+        "value": 0,
+        "text": "Improves Health regeneration"
+      },
+      "stage": {
+        "goal": "conquer",
+        "idea": "Take the hill.",
+        "rules": [],
+        "victory": []
+      },
+      "climate": "farm",
+      "at": [
+        0.25,
+        0.5
+      ],
+      "size": 30.0,
+      "land": [
+        "southfield"
+      ],
+      "sea": [
+        "coldmere"
+      ]
+    },
+    {
+      "id": "coldmere",
+      "number": 100,
+      "name": "Coldmere",
+      "realm": "north",
+      "race": "Undead",
+      "owner": null,
+      "capital": false,
+      "tribute": 1,
+      "bonus": {
+        "type": 5,
+        "value": 0,
+        "text": "Improves Health regeneration"
+      },
+      "stage": {
+        "goal": "treasure",
+        "idea": "Dig the fleet out of the ice.",
+        "rules": [],
+        "victory": []
+      },
+      "climate": "snow",
+      "at": [
+        0.75,
+        0.25
+      ],
+      "size": 30.0,
+      "land": [],
+      "sea": [
+        "siria"
+      ]
+    },
+    {
+      "id": "southfield",
+      "number": 2,
+      "name": "Southfield",
+      "realm": "north",
+      "race": "Humans",
+      "owner": null,
+      "capital": false,
+      "tribute": 1,
+      "bonus": {
+        "type": 5,
+        "value": 0,
+        "text": "Improves Health regeneration"
+      },
+      "stage": {
+        "goal": "conquer",
+        "idea": "Rich farms, no walls.",
+        "rules": [
+          "No walls may be built"
+        ],
+        "victory": []
+      },
+      "climate": "farm",
+      "at": [
+        0.75,
+        0.75
+      ],
+      "size": 30.0,
+      "land": [
+        "siria"
+      ],
+      "sea": []
+    }
+  ]
+}

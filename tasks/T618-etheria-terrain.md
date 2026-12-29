@@ -1,7 +1,7 @@
 ---
 id: T618
 title: Propose a larger Etheria, with the land of WBC2 in the middle, as 3D terrain
-status: review
+status: done
 implementer: claude      # session opened by the owner, 2026-12-28 and 2026-12-29
 reviewer: claude
 branch: claude/T618-etheria-terrain
@@ -13,8 +13,8 @@ critics: [critic-gameplay]
 max_attempts: 4
 attempts: 4
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at /game/ui, Map of Etheria, options C (3D) and D (finish), both v003; say if the shape of the lands, the climates and the names go on
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -36,7 +36,7 @@ swamp for the Daemons, drier parts). A globe was considered and dropped by the o
 ## Acceptance checks
 
 - [x] `verify.py`: old land is where it was, every province old and new is one stage that can be reached.
-- [ ] The owner sees the proposal in the Hub.
+- [x] The owner sees the proposal in the Hub. Approved on 2026-12-29 (fourth round, options C and D v003).
 
 ## Implementer report
 

@@ -66,7 +66,8 @@ export default async function renderWorld({ world: page }) {
   const data = await api('/api/content');
   if (!page) {
     heading('World', 'content/world/');
-    main.append(list([link('World map', '/world/campaign'), link('Etheria (WBC2 campaign map)', '/world/etheria'), link('Neutrals', '/world/neutral')]),
+    main.append(list([link('World map', '/world/campaign'), link('Provinces of Etheria', '/world/provinces'),
+      link('Etheria (WBC2 campaign map)', '/world/etheria'), link('Neutrals', '/world/neutral')]),
       data.worlds.length ? cards(data.worlds, world => '/world/' + world.id) : empty('No worlds in content/world/ yet.'));
     return;
   }
