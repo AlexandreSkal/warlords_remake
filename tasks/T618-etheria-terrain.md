@@ -11,10 +11,10 @@ scope: [art/models/world/**, content/art/ui/etheria-map/**, tasks/T618-*, PROGRE
 validation: [unit, manual]
 critics: [critic-gameplay]
 max_attempts: 2
-attempts: 0
+attempts: 2
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at /game/ui, Map of Etheria; say if the lands, their size and the names go on
+owner_action: Look at /game/ui, Map of Etheria, option C; say if the shape of the lands, the climates and the names go on
 ---
 
 ## Goal
@@ -25,7 +25,11 @@ last browser tab open in Orca.
 
 ## Requirements
 
-1. The 67 provinces of WBC2 keep their shape and place; new land only outside the old map.
+Owner, 2026-12-29, second round: new land outside the mountains is too obvious. The mountains stay the frame and the map grows inside
+them, with rivers, organic borders and climates that fit each civilization round its castle (snow for the Undead, burnt land and
+swamp for the Daemons, drier parts). A globe was considered and dropped by the owner: nobody sees how near the end of the map is.
+
+1. The 67 provinces of WBC2 are all there, in their places relative to each other; new land inside the mountains (second round).
 2. Real 3D terrain from the picture of the original, not a painting: height map for Unreal and a Blender scene.
 3. The proposal in the Hub, as review: the whole map, the provinces, views from near.
 
@@ -35,6 +39,18 @@ last browser tab open in Orca.
 - [ ] The owner sees the proposal in the Hub.
 
 ## Implementer report
+
+Second round (option C), the one to look at:
+
+- `stretch.py` lays the old map on the world: the chains move out and keep about their width, what they enclose doubles in length.
+  `plan.py` writes `world.json`: 116 provinces, 49 new, 24 of them cut from large old ones. `climates.py`: 17 climates, by realm.
+- `verify.py` passes: 97.8 % of the old land is still land; land inside the mountains is 5.3 times what it was in map pixels, behind them 2.5;
+  35 % of the old inner sea is new land; the 12 castles stand in the climate of their race; all 116 provinces can be reached.
+- Heavy files in `~/Projects/warlords-media/world/etheria/inside/`. No finish by Tripo this time: first the owner says if the shape is right.
+- Open: not seen in Unreal; `verify.py` was changed after the new terrain, not before; the lands behind the mountains still have
+  long, fairly straight outer coasts, as the edge of the paper of WBC2.
+
+First round (options A and B), replaced by the second:
 
 - `art/models/world/etheria/`: scripts, plan (`world.json`) and `README.md`. 118 provinces: 67 of WBC2, 51 new in nine lands.
 - `verify.py` passes: 99.49 % of the old map agrees with the WBC2 picture (coast, lakes, rivers), every name of WBC2 stands on its

@@ -80,7 +80,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `art/models/humans/buildings/`: the buildings of the Humans as Blender solids written by script, without Tripo (T607); their concepts and the
   scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
-- `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 with new lands round it (T618, a proposal); plan in `world.json`.
+- `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 grown inside its own mountains (T618, a proposal); plan in `plan.py`.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369). `gameStyle` there is the one the match shows (T419).

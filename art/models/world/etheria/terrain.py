@@ -3,7 +3,7 @@
 # ///
 """Raise the land of Etheria from the maps of world.py: uv run terrain.py <folder with world.npz> [--again, to keep the last erosion]
 
-Writes terrain.npz (3072x3072, north up, the world is 200 units wide, the map of WBC2 100 of them, the sea is at 0) and height.png, 16 bits, for Unreal.
+Writes terrain.npz (3072x3072, north up, the world is 200 units wide, the sea is at 0) and height.png, 16 bits, for Unreal.
 """
 import ctypes
 import json
@@ -15,13 +15,17 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
+sys.path.insert(0, str(Path(__file__).parent))
+import stretch
+from climates import CLIMATES
+
 SIDE, N = 200.0, 3072
 PEAK = 2.9                       # height of the highest chain: about ten times too high for its width, as on a relief map
 HEIGHT_RANGE = (-2.0, 8.0)       # what 0 and 65535 mean in height.png
 
 
 def noise(n, scale, seed, octaves=5, gain=0.5):
-    """Smooth noise of about -1 to 1; scale is the size of the largest shape, in parts of the old map."""
+    """Smooth noise of about -1 to 1; scale is the size of the largest shape, in parts of half the world."""
     scale = scale * 100 / SIDE
     rng = np.random.default_rng(seed)
     total, weight = np.zeros((n, n), np.float32), 0.0
@@ -94,6 +98,10 @@ def main(folder, again=False):
     ridges = resize(maps["relief"], N).clip(-2, 2)
     water = (sea > 0) | (lakes > 0) | (rivers > 0)
 
+    def climate(**shares):
+        return sum(share * resize(maps["climate"][..., CLIMATES.index(name)], N) for name, share in shares.items())
+
+
     # The chains rise; low hills everywhere else.
     hills = np.clip(noise(N, 1 / 14, 7, 5) * 0.5 + 0.45, 0.06, 2)
     uplift = chain ** 1.1 * np.clip(1 + 0.9 * ridges + 0.4 * noise(N, 1 / 35, 9), 0.15, 2.8) + 0.08 * hills
@@ -115,12 +123,12 @@ def main(folder, again=False):
         if erode(n, steps, SIDE / n, 0.05, k * 1.2, 3.0, creep, 0.12, height, np.ascontiguousarray(up, np.float32) * 0.75,
                  np.ascontiguousarray(fixed, np.uint8), flow, 7):
             raise SystemExit("erode: out of memory")
-        if n == 768:                                            # in the new lands the water itself says where the rivers run
-            wet = np.maximum(maps["biome"][..., 0], maps["biome"][..., 2])
-            stream = (resize(flow, N) > 14 + 90 * wet) & (resize(height, N) < 0.5) & maps["outside"]
+        if n == 768:                                            # the water itself says where the smaller rivers run
+            dry = climate(desert=1, savanna=0.5, badland=0.5, burnt=0.5, snow=0.2)
+            stream = (resize(flow, N) > 15 + 90 * dry) & (resize(height, N) < 0.5)
             labels, _ = nd.label(stream, np.ones((3, 3)))
             stream &= np.bincount(labels.ravel())[labels] > 700        # no loose pieces of river
-            rivers = np.maximum(rivers, distance(stream, 2.5) - 0.02 + ragged * 0.02)
+            rivers = np.maximum(rivers, distance(stream, 2.5) + 0.05 + ragged * 0.02)
             water |= rivers > 0
         print(n, "highest", round(float(height.max()), 2), "99 %", round(float(np.percentile(height, 99)), 2))
     np.savez(kept, height=height, flow=flow, rivers=rivers)
@@ -129,13 +137,13 @@ def main(folder, again=False):
     height = nd.gaussian_filter(height, 1.0) + high * (0.07 * noise(N, 1 / 110, 23, 4, 0.6) - 0.07 * np.abs(noise(N, 1 / 70, 24, 4, 0.55)))
     height *= PEAK / np.percentile(height[chain > 0.6], 99.5)
 
-    dry = maps["biome"][..., 0] * (1 - smoothstep(0.02, 0.2, chain))
+    dry = climate(desert=1, savanna=0.35) * (1 - smoothstep(0.02, 0.2, chain))
     dunes = np.sin((columns * 0.9 + rows * 0.35) * SIDE / N * 5 + noise(N, 1 / 12, 13) * 6)
     height += dry * (0.022 * dunes * np.clip(noise(N, 1 / 9, 19) + 0.3, 0, 1) + 0.04 * noise(N, 1 / 30, 15)) * ~water
     # Volcanoes: a cone with gullies and a crater.
     lava = np.zeros((N, N), np.float32)
     for cone in plan["volcanoes"]:
-        x, y = cone["at"][0] - plan["canvas"]["left"], cone["at"][1] - plan["canvas"]["top"]
+        x, y = stretch.to_world(*cone["at"])
         away = np.hypot(columns - x, rows - y) / cone["radius"]
         around = np.arctan2(rows - y, columns - x)
         gully = 1 + 0.035 * np.sin(around * 17 + 9 * noise(N, 1 / 16, 27))  * smoothstep(0.1, 0.5, away) + 0.16 * noise(N, 1 / 24, 28)
@@ -152,10 +160,10 @@ def main(folder, again=False):
     height = np.where((rivers > 0) & (sea <= 0) & (lakes <= 0), 0.03 - 0.12 * np.clip(rivers * 4, 0, 1), height)
     height = height.astype(np.float32)
 
-    forest = distance(maps["forest"], 2) + ragged * 0.12
+    forest = distance(maps["forest"], 2) + ragged * 0.45
     np.savez(folder / "terrain.npz", height=height, sea=sea.astype(np.float32), lakes=lakes.astype(np.float32),
              rivers=rivers.astype(np.float32), forest=forest.astype(np.float32), chain=chain.astype(np.float32),
-             flow=flow, lava=lava, biome=maps["biome"], province=maps["province"])
+             flow=flow, lava=lava, climate=maps["climate"], province=maps["province"])
     low, high = HEIGHT_RANGE
     Image.fromarray(((height - low) / (high - low)).clip(0, 1).__mul__(65535).astype(np.uint16)).save(folder / "height.png")
 

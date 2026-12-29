@@ -1,7 +1,7 @@
 """The world of Etheria as a Blender scene: blender -b --python build.py -- <folder> [--views hero,top] [--samples 64] [--width 1920] [--save]
 
 Reads terrain.npz, ground.png, water.png, foam.png, lava.png and trees.npz; writes <view>.png and, with --save, etheria.blend.
-One unit is 1/100 of the width of the old map. North is +y.
+The world is 200 units wide. North is +y.
 """
 import argparse
 import math
@@ -14,14 +14,16 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 import plane
+import stretch
+from climates import LEAVES
 
 SIDE = 200.0
-OLD = (0.0, 100 - (640 + 768) / 3072 * SIDE)              # middle of the old map
-# name: (looks at x, y, z; from which bearing and how steep; how far; lens in degrees)
+# name: (looks at, in pixels of the map of WBC2; from which bearing and how steep; how far; lens in degrees)
 VIEWS = {
-    "hero": ((0, -4, 0), 180, 62, 478, 36), "central": ((OLD[0] + 6, OLD[1] - 4, 0), 180, 46, 100, 45),
-    "north": ((8, 78, 1), 200, 28, 66, 45), "west": ((-68, 26, 1), 150, 30, 62, 45), "south": ((-2, -78, 1), 205, 28, 50, 45),
-    "east": ((72, 62, 1), 215, 30, 66, 45), "marches": ((66, -52, 0), 190, 32, 56, 45), "heart": ((24, 6, 0), 195, 28, 42, 45),
+    "hero": ((768, 850), 180, 62, 500, 36), "undead": ((700, 235), 190, 30, 62, 45), "daemons": ((640, 1480), 200, 32, 60, 45),
+    "fey": ((330, 880), 130, 32, 58, 45), "elves": ((640, 900), 185, 34, 66, 45), "humans": ((1080, 960), 200, 32, 62, 45),
+    "minotaurs": ((1180, 330), 195, 30, 62, 45), "barbarians": ((290, 1330), 150, 32, 58, 45), "dwarves": ((985, 1330), 195, 32, 58, 45),
+    "orcs": ((1370, 860), 235, 32, 66, 45), "coal": ((390, 560), 160, 32, 58, 45), "plague": ((1270, 1400), 205, 32, 54, 45),
 }
 
 
@@ -154,6 +156,19 @@ def conifer(material):
     return shape("conifer", points, faces, material)
 
 
+def bare(material):
+    """A tree without leaves: a trunk and a few branches, as thin spikes."""
+    rng, points, faces = np.random.default_rng(4), [], []
+    for number in range(7):
+        low = Vector((0, 0, 0 if number == 0 else rng.uniform(0.06, 0.17)))
+        turn, reach = number * 2.4, 0.01 if number == 0 else rng.uniform(0.06, 0.11)
+        tip = low + Vector((reach * math.cos(turn), reach * math.sin(turn), 0.27 if number == 0 else rng.uniform(0.05, 0.11)))
+        start, thick = len(points), 0.016 if number == 0 else 0.010
+        points += [tuple(low + Vector((thick * math.cos(i * 2.094), thick * math.sin(i * 2.094), 0))) for i in range(3)] + [tuple(tip)]
+        faces += [(start + i, start + (i + 1) % 3, start + 3) for i in range(3)]
+    return shape("bare", points, faces, material)
+
+
 def blobs(name, material, places):
     import bmesh
     rng, mesh = np.random.default_rng(2), bmesh.new()
@@ -171,11 +186,16 @@ def blobs(name, material, places):
 
 def forest(folder):
     trees = np.load(folder / "trees.npz")
-    kinds = [blobs("round", leaf_material("leaves", (0.018, 0.045, 0.010), (0.075, 0.105, 0.022)),
-                   [(0, 0, .15, .085, .95), (.05, .02, .11, .06, .9), (-.04, .04, .12, .062, .9), (0, -.05, .10, .058, .9)]),
-             conifer(leaf_material("needles", (0.010, 0.030, 0.014), (0.032, 0.062, 0.026))),
-             blobs("jungle", leaf_material("palms", (0.020, 0.065, 0.010), (0.095, 0.150, 0.020)),
-                   [(0, 0, .26, .105, .45), (.05, .03, .20, .07, .6), (-.05, -.03, .17, .07, .6)])]
+    crown = [(0, 0, .15, .085, .95), (.05, .02, .11, .06, .9), (-.04, .04, .12, .062, .9), (0, -.05, .10, .058, .9)]
+    palm = [(0, 0, .26, .105, .45), (.05, .03, .20, .07, .6), (-.05, -.03, .17, .07, .6)]
+    made = {"round": blobs("round", leaf_material("leaves", (0.018, 0.045, 0.010), (0.075, 0.105, 0.022)), crown),
+            "conifer": conifer(leaf_material("needles", (0.010, 0.030, 0.014), (0.032, 0.062, 0.026))),
+            "palm": blobs("palm", leaf_material("palms", (0.020, 0.065, 0.010), (0.095, 0.150, 0.020)), palm),
+            "violet": blobs("violet", leaf_material("fey", (0.030, 0.110, 0.095), (0.210, 0.075, 0.230)), crown),
+            "dusk": blobs("dusk", leaf_material("dusky", (0.014, 0.018, 0.026), (0.060, 0.034, 0.078)), crown),
+            "gold": blobs("gold", leaf_material("dry", (0.105, 0.085, 0.020), (0.220, 0.130, 0.030)), crown),
+            "dead": bare(leaf_material("bark", (0.022, 0.017, 0.014), (0.060, 0.046, 0.036)))}
+    kinds = [made[name] for name in LEAVES]
     for number, kind in enumerate(kinds):
         chosen = trees["kind"] == number
         cloud = bpy.data.meshes.new(f"trees-{number}")
@@ -224,10 +244,10 @@ def aim(scene, name, width):
         scene.render.resolution_x = scene.render.resolution_y = width
         return
     data.type, data.sensor_fit = "PERSP", "HORIZONTAL"
-    if name == "old":                                       # the camera of the WBC2 screen, over the old map
+    if name == "old":                                       # the camera of the WBC2 screen, over the whole world
         eye = plane.camera()
         x, y, z = eye["position"]
-        scene.camera.location = (OLD[0] + x * 100, OLD[1] + y * 100, z * 100)
+        scene.camera.location = (x * SIDE, y * SIDE, z * SIDE)
         scene.camera.rotation_euler = (math.pi / 2 - eye["pitch"], 0, 0)
         data.angle, data.shift_x = math.radians(eye["fov"]), eye["shift_x"]
         scene.render.resolution_x, scene.render.resolution_y = width, width * 3 // 4
@@ -235,7 +255,8 @@ def aim(scene, name, width):
     target, bearing, steep, away, lens = VIEWS[name]
     turn, tilt = math.radians(bearing), math.radians(steep)
     offset = Vector((math.sin(turn) * math.cos(tilt), math.cos(turn) * math.cos(tilt), math.sin(tilt))) * away
-    scene.camera.location = Vector(target) + offset
+    x, y = stretch.to_world(*target)
+    scene.camera.location = Vector((x / stretch.SIZE * SIDE - SIDE / 2, SIDE / 2 - y / stretch.SIZE * SIDE, 0.5)) + offset
     scene.camera.rotation_euler = (-offset).to_track_quat("-Z", "Y").to_euler()
     data.angle = math.radians(lens)
     scene.render.resolution_x, scene.render.resolution_y = width, width * 9 // 16
