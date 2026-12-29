@@ -535,14 +535,14 @@
     },
     "model/body": {
       "approved": null,
-      "status": "retake",
+      "status": "review",
       "requests": [
         {
           "id": "r001",
           "created": "2026-12-28T23:55:40.191Z",
           "note": "nao sei se foi algum bug mas esse ta bem diferente do light, ta meio feio os blocos so confere",
           "from": "v001",
-          "closedBy": null
+          "closedBy": "v002"
         }
       ],
       "versions": [
@@ -587,6 +587,49 @@
             "views/body@v001"
           ],
           "code": "VB01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T00:04:46.698Z",
+          "author": "claude",
+          "note": "v001 was a fault of the export: worn shapes and materials were lost. Now the real ones: 608,930 triangles of stone, 604,288 of wood. In the picture, from the viewer of the Hub: this one above, the light one below, for each wall",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "high-and-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1858123,
+              "sha256": "3d9d295c59934f336bcf495642a634a31e562e164ff1061286cbaf6ff011e935"
+            },
+            {
+              "name": "walls-stone-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16089224,
+              "sha256": "f9b39eabfe38a1a4e6866b8315f3ed1af2a438543b892c05757bbcd46121a152"
+            },
+            {
+              "name": "walls-wood-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14958244,
+              "sha256": "c8f4b5e00681623cbcd66c0ad1bec9ace55057d23772392e53a84e00591412eb"
+            }
+          ],
+          "tool": {
+            "provider": "Blender script",
+            "model": "make_high.py",
+            "settings": "art/models/common/walls/"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same shapes, stones and colours as the light model in the viewer of the Hub; no holes"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VB02"
         }
       ]
     },
