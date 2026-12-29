@@ -1,7 +1,7 @@
 ---
 id: T592
 title: The four sides and the 3D models of the walls, in the game
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T592-wall-models
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at common/walls in the Hub, then draw both walls and a gate in a match; approve or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -46,3 +46,5 @@ Owner, 2026-12-27: "preço ok, pode seguir com as vistas e os modelos 3D". The w
 ## Review
 
 Self-review by Claude; no independent reviewer ran.
+
+The owner approved `model/assembled` VB01 on 2026-12-28.
