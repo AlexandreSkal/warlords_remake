@@ -1,7 +1,7 @@
 ---
 id: T608
 title: Units that convert raise their standard, and the art flow knows who converts
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T608-convert-animation
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at animation/convert v001 of the Dwarf Hero in the Hub and accept it or say what to change
+waiting_on:
+owner_action:
 ---
 
 ## Goal

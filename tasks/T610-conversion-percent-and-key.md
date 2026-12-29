@@ -1,7 +1,7 @@
 ---
 id: T610
 title: The percentage of a conversion over the head, and Ctrl+C in a group
-status: review
+status: done
 implementer: claude
 reviewer: codex
 branch: claude/T610-conversion-percent-and-key
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Convert a mine with Ctrl+C, alone and in a group; if the key still fails, say what was selected and what the message says.
+waiting_on:
+owner_action:
 ---
 
 ## Goal

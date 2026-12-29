@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 import join_unit as ju
 from bake import _pixels
 
-R = .0265                                                        # radius of both hafts in the hands; 0.032 and 0.029 in model/light
-HOLD = {'rod': .175, 'standard': .79}                            # height of the hand on each piece, from its lower end; higher, the loose end of the banner lies on his fingers
+R = .0245                                                        # radius of both hafts in the hands; 0.032 and 0.029 in model/light
+HOLD = {'rod': .165, 'standard': .84}                            # height of the hand on each piece, from its lower end
 ROD, TEAM = .80, np.array([0x2F, 0x5F, 0xA8]) / 255 * .8         # length of the rod; blue of the race, as in make_light.py
 src, out, *more = sys.argv[sys.argv.index('--') + 1:]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,15 +52,21 @@ clean_panel()
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices], [tuple(p.vertices) for p in body.data.polygons]); moved = 0
 for v in body.data.vertices:
     c = v.co
-    if abs(c.x) < .125 and .20 < c.z < .60 and c.y < -.15 and tree.ray_cast(c + Vector((0, -.002, 0)), Vector((0, -1, 0)))[0]: c.y += .015 * min((.60 - c.z) / .10, 1); moved += 1
-print('robe behind the panel', moved)
+    if abs(c.x) < .107 and .21 < c.z < .69 and c.y < -.125 and tree.ray_cast(c + Vector((0, -.002, 0)), Vector((0, -1, 0)))[0]: c.y += .015 * min((.69 - c.z) / .10, 1); moved += 1
+lining = 0
+for v in body.data.vertices:                                     # and 1.2 cm between the robe and its lining behind, above the hem
+    c = v.co; ray = Vector((c.x, c.y, 0)).normalized()
+    if c.y > .05 and .205 < c.z < .42:
+        hit = tree.ray_cast(c + ray * .003, ray)
+        if hit[0] and hit[3] < .08: v.co = c - ray * .012; lining += 1
+print('robe behind the panel', moved, 'lining', lining)
 
-# --- hands, measured on the left one: palm to x 0.765, fingers to 0.878, the thumb beside them ---------------------------------
-thumb = lambda c: c.y < -.049 and c.x < .81 and not (.755 < c.x < .782 and c.z > .985)
-HAND = dict(is_thumb=thumb, wrist=.668, knuckle=.728, mid=.018, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.700, -.055), start=(.675, .715), cuts=(.004, .034, .066, .100), finger=(.966, .020))
+# --- hands, measured on the left one: palm to x 0.72, fingers to 0.813, the thumb beside them ---------------------------------
+thumb = lambda c: c.y < -.040 and c.x < .748 and not (.716 < c.x < .748 and c.z > 1.105 and c.y > -.050)
+HAND = dict(is_thumb=thumb, wrist=.636, knuckle=.687, mid=.014, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.660, -.046), start=(.643, .676), cuts=(.004, .030, .058, .086), finger=(1.088, .017))
 for v in body.data.vertices:                                     # finger tips rounder: the corners at both sides would stand out of the fist as spikes
-    c = v.co; t = min(max((abs(c.x) - .79) / .07, 0), 1)
-    if t and not thumb(Vector((abs(c.x), c.y, c.z))): c.y += (.017 - c.y) * .28 * t
+    c = v.co; t = min(max((abs(c.x) - .74) / .06, 0), 1)
+    if t and not thumb(Vector((abs(c.x), c.y, c.z))): c.y += (.014 - c.y) * .28 * t
 GRIP = {s: ju.bend_hand(body, s, **HAND) for s in 'rl'}
 
 
