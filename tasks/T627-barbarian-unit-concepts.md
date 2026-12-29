@@ -58,3 +58,4 @@ Barbarian; the agent looks at them, criticises and approves them itself; at the 
 ## Second round
 
 - Owner: a bigger axe for the Reaver. v002: the head nearly twice as large, as in WBC2, and a battle with the new weapon.
+- The owner accepted it (2026-12-29); T-pose and views follow in T630. The other four still wait for the owner.
