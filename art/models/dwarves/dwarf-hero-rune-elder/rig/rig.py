@@ -6,9 +6,10 @@ the Dwarf Hero: `weapon_r` for the rod, `weapon_l` for the standard, six for its
 own on `weapon_r`, so that it can change: SK_RuneElder.fbx has the body and the standard, SM_RuneRod.fbx the rod alone.
 """
 import json, os, shutil, sys
-import bpy
+import bmesh, bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../../dwarf-infantry/light'), os.path.join(HERE, '../../dwarf-hero/rig')]
 from humanoid_rig import build_armature, BONES
@@ -18,13 +19,20 @@ import banner
 src, out = sys.argv[sys.argv.index('--') + 1:][:2]
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'elder-joined.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
-o = bpy.data.objects['RuneElder']; rod = bpy.data.objects['RuneRod']; me = o.data; n = len(me.vertices)
+o = bpy.data.objects['RuneElder']; rod = bpy.data.objects['RuneRod']; me = o.data
+# three edges inside the robe join parts that go apart in a step: a point in the middle of each, which later moves as the mean of its ends
+SPLIT = [((.079, .136, .265), (-.001, .147, .285)), ((-.197, -.118, .281), (-.218, -.081, .244)), ((.027, -.176, .270), (-.090, -.151, .272))]
+bm = bmesh.new(); bm.from_mesh(me); near = lambda p: min(bm.verts, key=lambda v: (v.co - p).length); spots = []
+for pair in SPLIT:
+    a, b = (near(Vector(p)) for p in pair); e = bm.edges.get((a, b)); assert e and (a.co - Vector(pair[0])).length < .002, pair
+    spots.append([(a.co + b.co) / 2, a.co.copy(), b.co.copy()]); bmesh.ops.subdivide_edges(bm, edges=[e], cuts=1); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+bm.verts.index_update(); ends = [[near(p).index for p in x] for x in spots]; assert all(len(set(x)) == 3 for x in ends); bm.to_mesh(me); bm.free(); n = len(me.vertices)
 co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
 
 # joints: the legs stand in the boots, hips and knees are hidden by the robe; the sleeves are wide, the arm runs in their upper half
-J = {'pelvis': (0, -.005, .700), 'spine_01': (0, -.005, .780), 'spine_02': (0, .000, .880), 'spine_03': (0, .012, .990), 'neck_01': (0, .025, 1.170), 'head': (0, .010, 1.235),
-     'clavicle_l': (.050, .028, 1.120), 'upperarm_l': (.225, .030, 1.085), 'lowerarm_l': (.440, .025, 1.030), 'hand_l': (.655, .010, .995),
-     'thigh_l': (.130, -.005, .620), 'calf_l': (.180, -.005, .345), 'foot_l': (.190, .010, .105), 'ball_l': (.196, -.120, .031)}
+J = {'pelvis': (0, -.004, .803), 'spine_01': (0, -.004, .892), 'spine_02': (0, .000, .996), 'spine_03': (0, .010, 1.109), 'neck_01': (0, .015, 1.261), 'head': (0, .000, 1.312),
+     'clavicle_l': (.040, .015, 1.215), 'upperarm_l': (.190, .015, 1.187), 'lowerarm_l': (.404, .018, 1.144), 'hand_l': (.628, .008, 1.112),
+     'thigh_l': (.111, -.004, .710), 'calf_l': (.154, -.004, .389), 'foot_l': (.163, .008, .114), 'ball_l': (.168, -.099, .034)}
 rig = build_armature(J)
 bpy.ops.object.mode_set(mode='EDIT')
 for name, hand, piece in (('weapon_r', 'hand_r', 'rod'), ('weapon_l', 'hand_l', 'standard')):
@@ -48,34 +56,42 @@ def around(f):
     return s / np.maximum(c, 1)
 
 
-TRUNK = [('pelvis', None, (.70, .80)), ('spine_01', (.70, .80), (.80, .89)), ('spine_02', (.80, .89), (.89, .98))]
-W = chain(Z, TRUNK + [('spine_03', (.89, .98), (1.17, 1.21)), ('neck_01', (1.17, 1.21), (1.21, 1.26)), ('head', (1.21, 1.26), None)])
-back = chain(Z, TRUNK + [('spine_03', (.89, .98), None)])
+TRUNK = [('pelvis', None, (.803, .913)), ('spine_01', (.803, .913), (.913, 1.006)), ('spine_02', (.913, 1.006), (1.006, 1.099))]
+W = chain(Z, TRUNK + [('spine_03', (1.006, 1.099), (1.261, 1.294)), ('neck_01', (1.261, 1.294), (1.294, 1.330)), ('head', (1.294, 1.330), None)])
+back = chain(Z, TRUNK + [('spine_03', (1.006, 1.099), None)])
 # beard, braids and mane: with the head above, lying on the chest and on the fur below
-front = (abs(X) < .185) & (Y < -.17) & (Z > .775); braid = (abs(X) > .075) & (abs(X) < .185) & (Y < -.225) & (Z > .70) & (Z < 1.10)
-beard = skin & ((front & (Z > 1.02)) | braid | ((abs(X) < .185) & (Y < -.10) & (Z > 1.13))); mane = skin & (Y > -.10) & (Z > 1.10) & (np.hypot(X / .20, (Y - .06) / .20) < 1.05) | skin & (abs(X) < .24) & (Y > -.17) & (Z > 1.22)
-hair = beard | mane; share = np.where(beard, ramp(Z, .98, 1.16), ramp(Z, 1.10, 1.27))[:, None]
-W = np.where(hair[:, None], back * (1 - share) + only(head=1.) * share, W); W[skin & (Z > 1.30)] = only(head=1.)[0]
+front = (abs(X) < .155) & (Y < -.141) & (Z > .887); braid = (abs(X) > .064) & (abs(X) < .158) & (Y < -.187) & (Z > .803) & (Z < 1.204)
+beard = skin & ((front & (Z > 1.136)) | braid | ((abs(X) < .145) & (Y < -.090) & (Z > 1.229))); mane = skin & (Y > -.090) & (Z > 1.204) & (np.hypot(X / .155, (Y - .030) / .155) < 1.05) | skin & (abs(X) < .180) & (Y > -.145) & (Z > 1.301)
+hair = beard | mane; share = np.where(beard, ramp(Z, 1.099, 1.253), ramp(Z, 1.204, 1.337))[:, None]
+W = np.where(hair[:, None], back * (1 - share) + only(head=1.) * share, W); W[skin & (Z > 1.358)] = only(head=1.)[0]
 for s, q in ((1, 'l'), (-1, 'r')):                               # arms; the fur lies on the shoulders and gives half to the arm
-    d = X * s; w = chain(d, [('spine_03', None, (.11, .20)), ('clavicle_' + q, (.11, .20), (.19, .30)), ('upperarm_' + q, (.19, .30), (.385, .50)), ('lowerarm_' + q, (.385, .50), (.645, .665)), ('hand_' + q, (.645, .665), None)])
-    low = ramp(Z, .90, 1.03); on = (ramp(d, .12, .22) * (low + (1 - low) * ramp(d, .27, .39)))[:, None]; free = (~hair & (Z > .80))[:, None]
+    d = X * s; w = chain(d, [('spine_03', None, (.094, .171)), ('clavicle_' + q, (.094, .171), (.155, .245)), ('upperarm_' + q, (.155, .245), (.346, .468)), ('lowerarm_' + q, (.346, .468), (.619, .636)), ('hand_' + q, (.619, .636), None)])
+    low = ramp(Z, 1.017, 1.144); on = (ramp(d, .103, .188) * (low + (1 - low) * ramp(d, .231, .352)))[:, None]; free = (~hair & (Z > .913))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
-    cuff = (skin & (d > .55) & (d < .675) & ((Z < .945) | (np.hypot((Y - .01) / .085, (Z - .99) / .047) > 1.12)))[:, None]; W = np.where(cuff, only(**{'lowerarm_' + q: 1.}), W)      # the mouth of the sleeve never turns with the hand
+    cuff = (skin & (d > .52) & (d < .644) & ((Z < 1.063) | (np.hypot((Y - .003) / .072, (Z - 1.110) / .042) > 1.12)))[:, None]; W = np.where(cuff, only(**{'lowerarm_' + q: 1.}), W)      # the mouth of the sleeve never turns with the hand
 # boots, and the short legs up to the ceiling inside the robe
 legs = np.zeros(n, bool)
 for s, q in ((1, 'l'), (-1, 'r')):
-    d = X * s; own = skin & (d > .03) & ((Z < .145) | ((Z < .335) & (np.hypot((d - .188) / .118, (Y + .005) / .130) < 1.0)))
-    w = chain(-Z, [('thigh_' + q, None, (-.40, -.31)), ('calf_' + q, (-.40, -.31), (-.150, -.090)), ('foot_' + q, (-.150, -.090), None)])
-    toe = (ramp(-Y, .075, .145) * (Z < .12))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W); legs |= own
+    d = X * s; own = skin & (d > .026) & ((Z < .157) | ((Z < .377) & (np.hypot((d - .161) / .101, (Y + .004) / .108) < 1.0)))
+    w = chain(-Z, [('thigh_' + q, None, (-.453, -.349)), ('calf_' + q, (-.453, -.349), (-.163, -.098)), ('foot_' + q, (-.163, -.098), None)])
+    toe = (ramp(-Y, .062, .120) * (Z < .13))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W); legs |= own
 # the robe goes with both thighs, more at its hem; below the knees a little with the shins, or a bent leg comes out behind
-robe = skin & (Z < .735) & ~legs; t = ramp(-Z, -.73, -.45) * .88; r = ramp(X, -.15, .15); shin = ramp(-Z, -.40, -.18) * .30 * ramp(Y, -.02, .18)
+robe = skin & (Z < .843) & ~legs; t = ramp(-Z, -.838, -.511) * .88; r = ramp(X, -.190, .190); shin = ramp(-Z, -.420, -.195) * .80 * ramp(Y, -.010, .090)
 W = np.where(robe[:, None], only(pelvis=1 - t, thigh_l=t * r * (1 - shin), thigh_r=t * (1 - r) * (1 - shin), calf_l=t * r * shin, calf_r=t * (1 - r) * shin), W)
-stiff = legs & (Z < .25) | (skin & (abs(X) > .60))
+stiff = legs & (Z < .278) | (skin & (abs(X) > .573))
 for _ in range(5):
     m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(stiff[:, None], W, .5 * W + .5 * m)
+# the lining of the robe moves as the cloth over it, or it comes through at the hem
+tree = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(p.vertices) for p in me.polygons]); faces = [list(p.vertices) for p in me.polygons]; cloth = W.copy(); lining = np.zeros(n, bool)
+for v in np.flatnonzero(robe & (Z < .46)):
+    ray = Vector((X[v], Y[v], 0)).normalized(); hit, _, f, far = tree.ray_cast(Vector(co[v]) + ray * .003, ray)
+    if hit is None or far > .16 or not robe[faces[f]].all(): continue
+    near = 1 / (np.linalg.norm(co[faces[f]] - np.array(hit), axis=1) + 1e-4); k = 1 - ramp(far, .05, .16); W[v] = cloth[v] * (1 - k) + k * (cloth[faces[f]] * near[:, None]).sum(0) / near.sum(); lining[v] = True
+for m, a, b in ends: W[m] = (W[a] + W[b]) / 2
+print('lining', int(lining.sum()), 'split', len(ends))
 # belt, buckle and stone plate do not bend: the plate lies on the chest between the braids
-plate = skin & (abs(X) < .085) & (Y < -.235) & (Z > .81) & (Z < 1.00); W[plate] = W[plate].mean(0)
-for s, q in ((1, 'l'), (-1, 'r')): W[skin & (X * s > .675)] = only(**{'hand_' + q: 1.})[0]
+plate = skin & (abs(X) < .073) & (Y < -.195) & (Z > .923) & (Z < 1.118); W[plate] = W[plate].mean(0)
+for s, q in ((1, 'l'), (-1, 'r')): W[skin & (X * s > .644)] = only(**{'hand_' + q: 1.})[0]
 W[part == 1] = only(weapon_l=1.)[0]
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()

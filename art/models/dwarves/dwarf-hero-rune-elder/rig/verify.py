@@ -65,8 +65,9 @@ for name in poses.POSES:
     check(all(i['wrist'] <= 75 for i in info.values()), f'{name}: wrists bend at most 75 degrees')
     check(all(abs(i['reach missing']) < .02 for i in info.values()), f'{name}: both hands reach')
 
+high = np.ptp(co[:, 2])
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(src, 'SK_RuneElder.fbx'))
-rig, o = common('fbx'); check(1.49 < o.dimensions.z < 1.51, f'fbx: {o.dimensions.z:.2f} m high in metres')
+rig, o = common('fbx'); check(abs(o.dimensions.z - high) < .005, f'fbx: {o.dimensions.z:.2f} m high in metres with the standard, as in the blend')
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(src, 'SM_RuneRod.fbx'))
-r = [x for x in bpy.data.objects if x.type == 'MESH']; q = np.array([r[0].matrix_world @ v.co for v in r[0].data.vertices]); check(len(r) == 1 and abs(np.ptp(q[:, 2]) - .80) < .005 and abs(q[:, 2].min() + .175) < .005, 'fbx of the rod: 0.80 m, upright, its origin 17.5 cm above its lower end')
+r = [x for x in bpy.data.objects if x.type == 'MESH']; q = np.array([r[0].matrix_world @ v.co for v in r[0].data.vertices]); check(len(r) == 1 and abs(np.ptp(q[:, 2]) - .80) < .005 and abs(q[:, 2].min() + .165) < .005, 'fbx of the rod: 0.80 m, upright, its origin 16.5 cm above its lower end')
 print('RESULT', 'FAILED' if bad else 'passed'); sys.exit(bool(bad))

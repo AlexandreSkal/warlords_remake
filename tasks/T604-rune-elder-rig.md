@@ -1,7 +1,7 @@
 ---
 id: T604
 title: Join and rig the Rune Elder
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T604-rune-elder-rig
@@ -12,9 +12,7 @@ validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 1
-needs_owner_approval: true
-waiting_on: owner
-owner_action: Accept or refuse model/assembled and rig/body of the Rune Elder in the Hub, before the clips
+needs_owner_approval: false
 ---
 
 ## Goal
@@ -28,7 +26,7 @@ Owner request, by the button of the Hub (2026-12-28): bake, join and rig the lig
 - [x] Four test poses: both hands reach, nothing goes through robe or head, the standard stands on the ground, the boots stay under the robe.
 - [x] `banner.py`, now also a function, gives the Dwarf Hero the same bones and weights as his approved `rig/body` v002.
 - [x] `node hub/server/art-cli.js validate` reports no problems.
-- [ ] Owner accepts it; then `blender` is marked.
+- [x] The owner asked for other proportions: replaced by T613.
 
 ## Implementer report
 

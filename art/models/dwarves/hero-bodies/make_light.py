@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 from bake import _pixels, bake_from_high, export, load_high, unwrap
 
 src, out, piece, target, *top = sys.argv[sys.argv.index('--') + 1:]
+fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
 HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
@@ -90,7 +91,24 @@ bm.to_mesh(low.data); bm.free()
 if low.data.validate(verbose=False): print('repaired: faces that lay on each other')
 size = 2048 if body else 1024
 unwrap(low, 60, .003 if body else .006)
+PICTURES = '_color', '_normal', '_orm'
+picture = lambda k: next(i for i in bpy.data.images if i.name.endswith(k))
+far = {}
+if fur:  # rays from farther out, or they start below the fur and paint the cloth on it; elsewhere they would blur eyes and mouth
+    bake_from_high(high, low, out, size, .030, .051, angle=66); far = {k: _pixels(picture(k)) for k in PICTURES}
+    for i in [i for i in bpy.data.images if i.name.startswith(low.name)]: bpy.data.images.remove(i)
 bake_from_high(high, low, out, size, .014, .035, angle=66)
+if fur:
+    here = np.zeros((size, size), bool); uv = low.data.uv_layers.active.data; low.data.calc_loop_triangles(); count = 0
+    for t in low.data.loop_triangles:
+        c = np.mean([low.data.vertices[i].co for i in t.vertices], 0)
+        if not (fur[0] < (c[2] - bottom) / H < fur[1] and abs(c[1]) > .105): continue
+        q = np.array([uv[i].uv for i in t.loops]) * size; x0, y0 = np.maximum(np.floor(q.min(0)).astype(int) - 3, 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 3, size); count += 1
+        gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); inside = np.ones(gx.shape, bool); e = np.roll(q, -1, 0) - q; turn = np.sign(e[0, 0] * e[1, 1] - e[0, 1] * e[1, 0])
+        for k in range(3): inside &= turn * (e[k, 0] * (gy - q[k, 1]) - e[k, 1] * (gx - q[k, 0])) > -2 * np.hypot(*e[k])  # two texels of margin
+        here[y0:y1, x0:x1] |= inside
+    for k in PICTURES: i = picture(k); a = _pixels(i); a[here] = far[k][here]; i.pixels.foreach_set(a.ravel()); i.update(); i.pack()
+    print('fur baked from farther out:', count, 'triangles')
 
 img = next(i for i in bpy.data.images if i.name.endswith('_color')); a = _pixels(img); c = a[..., :3].copy()
 blue = np.clip((c[..., 2] - np.maximum(c[..., 0], c[..., 1]) * 1.25) / .06, 0, 1); sure = blue > .9
