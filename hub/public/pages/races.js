@@ -35,6 +35,13 @@ export async function getRace(id) {
   return races.find(race => race.id === id);
 }
 
+// A design with buildings has its own race page and tree. Without them it is only a draft, and
+// the race looks like the others (T619).
+export function hasDesign({ races, buildings }, id) {
+  const race = races.find(record => record.id === id);
+  return Boolean(race && buildings.some(item => item.race === id || (!item.race && race.sharedBuildings?.includes(item.id))));
+}
+
 // `ours` is what the page adds at the end of a card.
 export function recordCard(race, kind, record, ours = null) {
   const building = kind === 'buildings';
