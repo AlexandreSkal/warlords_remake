@@ -139,6 +139,131 @@
         }
       ],
       "title": "Acabamento Tripo"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:48:39.392Z",
+          "author": "claude",
+          "note": "Second round (owner, 2026-12-29): the mountains of WBC2 are the frame and the land grows inside them; more rivers; a climate for each civilization round its castle. 116 provinces, 49 new.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1045976,
+              "sha256": "962d87bc20ab2d9334973094fa8c27e2680ca6064cc6723047ff1834198c75c7"
+            },
+            {
+              "name": "02-provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 2201076,
+              "sha256": "53085bdd88fdfed7f2c8ffbb826d386cf6884439c8e9178a817d2b7ef0f7bf07"
+            },
+            {
+              "name": "03-above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1828438,
+              "sha256": "56e76e1eed85bc877bf10f29b7306477b6b33c22eb3ca0e9251da3d9d5e3cc88"
+            },
+            {
+              "name": "04-steep.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 741104,
+              "sha256": "80d83e3e9aa90a434077551fb9134c2334f6df50192c3c3584b5962ced93716b"
+            },
+            {
+              "name": "05-near-undead.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 376933,
+              "sha256": "aa6506f007f69dbf6838917bb91af2ab24dc99273be8777d82ef190335f76ddb"
+            },
+            {
+              "name": "06-near-daemons.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 432784,
+              "sha256": "dbaf69eace9216b8d2d7bcba3407920fc6363f31ddcb806a1b9f8e90017f3aef"
+            },
+            {
+              "name": "07-near-fey.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 561736,
+              "sha256": "6725395d9109d47552bfd76aefd546ed6ccc91fd4c7d2c446af07ff015db0dfc"
+            },
+            {
+              "name": "08-near-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 536120,
+              "sha256": "5641db703ee90e5ce61ad64c03e5f8dc6e511426e4ae6cd60430c01826642091"
+            },
+            {
+              "name": "09-near-humans.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 817724,
+              "sha256": "4d2f89ced1e33e6d63246b24ea7d71fab61da0b949aa5356ec8f3231387de125"
+            },
+            {
+              "name": "10-near-minotaurs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 527787,
+              "sha256": "728a4bd6c80c683a5b598e5875afbc16545da26d952989e37ac51f2dbc15bae4"
+            },
+            {
+              "name": "11-near-barbarians.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 473749,
+              "sha256": "d6d943bcba602e8c57b4fb10c27eb2d797dd8872a7a92df747731ef12b2ba505"
+            },
+            {
+              "name": "12-near-dwarves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 650195,
+              "sha256": "3d3354b1b099da45f29f313030acddd7d058276abe6cef26f27ad7f85bb4e6e9"
+            },
+            {
+              "name": "13-near-orcs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 469245,
+              "sha256": "6b5e5dab85247dcb905fdb97aa22a167ce4ea185a3f8815ddf86712c0cf51341"
+            },
+            {
+              "name": "14-near-coal.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 561291,
+              "sha256": "96f256ab653d1033ec8894872acee0f5e88edfde0ceedc4e384ab3275200c160"
+            },
+            {
+              "name": "15-near-plague.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 521940,
+              "sha256": "700b4f189acfa74d0f38f3f79b361413d4a31d6c84d4ac6958e3010f572e9ab0"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Crescido por dentro, 3D"
     }
   }
 }
