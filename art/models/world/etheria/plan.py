@@ -122,7 +122,12 @@ RIVERS = [[(1120,690),(1040,703),(985,688),(930,668),(885,700),(850,722)], [(250
 MOVES = {50: (-8, -22)}
 SEA_ROUTES = [("Glasswater", "Rhyllmyr"), ("Glasswater", "Lunarion"), ("Pearl Isles", "Lunarion"), ("Pearl Isles", "Aurora Isle"), ("Aurora Isle", "Silvermyr"), ("Pearl Isles", "Yrm"),
               ("Raven Moor", "Glimmerwood"), ("Twilight Isle", "Firewoods"), ("Widow's Bay", "Goldgrass"), ("Wisp Isles", "Dragon's Maze"), ("Wisp Isles", "Nightmire"), ("Queen's Bower", "Dragon's Maze"),
-              ("Wisp Isles", "Sundered Isle"), ("Lionmane", "Cinder Fields"), ("Black Glass Coast", "Stonewake"), ("Anvil Cape", "Mirefen"), ("Zhur", "The Borderlands")]
+              ("Wisp Isles", "Sundered Isle"), ("Lionmane", "Cinder Fields"), ("Black Glass Coast", "Stonewake"), ("Anvil Cape", "Mirefen"), ("Zhur", "The Borderlands"),
+              # Isles whose shores nearly touch on the picture: a crossing, not a border.
+              ("Glasswater", "Pearl Isles"), ("Lunarion", "Aurora Isle"), ("Queen's Bower", "Northern Diraq"),
+              # Crossings of WBC2 that are still there.
+              ("Twilight Isle", "Yrm"), ("Rhyllmyr", "Lunarion"), ("Solhaven", "Lunarion"), ("Solhaven", "Silvermyr"), ("Silvermyr", "Bay of Storms"), ("Guardia", "Selentia"),
+              ("Diraqine Empire", "Dragon's Maze"), ("Dragon's Maze", "Malbec"), ("Sundered Isle", "Malbec"), ("Sundered Isle", "Doomwood"), ("Zhur", "Malbec")]
 
 
 def main():

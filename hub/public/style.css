@@ -196,7 +196,7 @@ audio { max-width: 100%; }
 .etheria-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0.5rem 0; }
 .etheria { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: 1rem; align-items: start; }
 @media (max-width: 900px) { .etheria { grid-template-columns: 1fr; } }
-.etheria-map { position: relative; max-width: 800px; }
+.etheria-map { position: relative; max-width: 1100px; }
 .etheria-map img, .etheria-overlay { display: block; width: 100%; height: auto; }
 .etheria-overlay { position: absolute; inset: 0; }
 .etheria-details dl > div { margin: 0.4rem 0; }
@@ -205,6 +205,10 @@ audio { max-width: 100%; }
 .etheria-neighbours, .etheria-legend ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
 .etheria-legend li { display: flex; align-items: center; gap: 0.3rem; }
 .etheria-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; }
+.etheria-stages { overflow-x: auto; }
+.etheria-stages table { width: 100%; border-collapse: collapse; }
+.etheria-stages :is(th, td) { padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #8884; }
+.etheria-stages td:nth-child(2) { white-space: nowrap; }
 
 /* Reference: WBC2 > UI (T115). */
 .ui-shot { position: relative; margin-block: .5rem; }

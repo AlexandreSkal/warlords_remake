@@ -1,7 +1,7 @@
 import { validateLayout } from '../ui-layout.js';
 
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-const reservedWorldIds = new Set(['campaign', 'neutral']);
+const reservedWorldIds = new Set(['campaign', 'neutral', 'etheria', 'provinces']);
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const buildingLevel = /^([a-z0-9]+(?:-[a-z0-9]+)*)@([1-9][0-9]*)$/;
 const list = value => Array.isArray(value) ? value : [];

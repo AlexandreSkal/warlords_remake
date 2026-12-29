@@ -18,7 +18,8 @@ import { buildingAsset, techTreeRoute } from './tech-tree.js';
 import { validateRoute } from './validate-route.js';
 import { heroMagicRoute } from './hero-magic.js';
 import { productionRoute } from './update-status.js';
-import { worldRoute } from './world-route.js';
+import { campaignPath } from './schema/campaign.js';
+import { loadProvinces, worldRoute } from './world-route.js';
 import { comparisonsRoute } from './comparisons.js';
 import { decisionsRoute } from './decisions.js';
 import { historyRoute } from './history.js';
@@ -127,7 +128,8 @@ async function validTarget(target, loadedContent, loadRows = referenceRows, load
   const editable = editablePath(target.path) &&
     await readContentFile(content, target.path).then(file => file.document, () => null);
   const effects = target.path === effectsPath ? await loadEffects(content).catch(() => null) : null;
-  const record = effects || (editable !== null && typeof editable === 'object' ? editable : null) ||
+  const campaign = target.path === campaignPath ? await loadProvinces(content).catch(() => null) : null;
+  const record = effects || campaign || (editable !== null && typeof editable === 'object' ? editable : null) ||
     Object.values(data).flat().find(item => item.path === target.path) ||
     (owner ? await raceHero(owner) : null);
   if (record) {
@@ -552,7 +554,7 @@ createServer({ requireHostHeader: false }, async (request, response) => {
         return report ? json(response, 200, { ...report, building }) : json(response, 404, { error: 'No unit standard.' });
       }
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
-      if (pathname === '/api/world/neutrals' || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);
+      if (['/api/world/neutrals', '/api/world/provinces'].includes(pathname) || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);
       if (pathname === '/api/content') return json(response, 200, await hubContent(searchParams.has('dashboard')));
       if (/^\/api\/tech-tree(?:\/reference)?$/.test(pathname) || (pathname.startsWith('/model-assets/') && buildingAsset.test(pathname.slice('/model-assets/'.length)))) return await techTreeRoute(response, pathname, searchParams, { content, reference, serve, json });
       if (pathname === '/api/pending-changes') return await pendingChangesRoute(response, content, json);

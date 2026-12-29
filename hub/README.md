@@ -199,6 +199,7 @@ and hyphens for entity IDs. Edits appear on the next page load.
 | `races/<race>/buildings/<building>/building.json` | Race building with a `levels` array |
 | `buildings/shared/<building>/building.json` | Shared building with a `levels` array |
 | `world/world.json` | `name`, `description`, `regions` (home race, adjacency, benefit, and map for each region), `victory.rule` set to `control-all` |
+| `world/etheria.json` | the provinces of the campaign map (T628), page `/world/provinces`: owner, race that defends it, `land` and `sea` neighbours (both ways), bonus, tribute, `stage` (goal, idea); checked by `server/schema/campaign.js` |
 | `world/maps/<map>/map.json` | Named battle map for a region |
 
 Export standard glTF 2.0 from Blender without optional geometry or texture

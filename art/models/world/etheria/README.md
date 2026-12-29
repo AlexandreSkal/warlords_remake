@@ -1,6 +1,6 @@
 # The larger Etheria (T618)
 
-A proposal: the campaign map of WBC2 rebuilt as real terrain and larger. Its mountains stay the frame; the land inside them doubles in
+The campaign map of WBC2 rebuilt as real terrain and larger. Its mountains stay the frame; the land inside them doubles in
 length, with new shores and isles in the inner sea, more rivers and a climate for each civilization round its castle. 117 provinces,
 50 new. Everything is made by script; nothing heavy is in git.
 Hub: `/game/ui`, "Map of Etheria", option C. Files: `~/Projects/warlords-media/world/etheria/inside/`.
@@ -11,7 +11,8 @@ The first proposal (options A and B, new land outside the mountains) is in git a
 - `stretch.py`: where a point of the old map lies on the world, and back.
 - `climates.py`: colours, rock, snow and trees of each climate.
 
-Names and ideas are ours and wait for the owner; none is in the game.
+The map was approved by the owner on 2026-12-29. The provinces are data now (T628): `content/world/etheria.json`, edited there; the names and
+ideas in `plan.py` were only its beginning. Approved picture: `tripo/tripo-inside-v3.png`. None is in the game yet.
 
 ```
 W=~/.cache/warlords-T618; X=reverse-engineering/extracted          # any folder; X only in the primary checkout
@@ -21,6 +22,7 @@ uv run world.py $W $X/campaign.json    # old map stretched, new lands, provinces
 uv run terrain.py $W             # erosion by rivers (erode.c), volcanoes, height.png                    60 s
 uv run paint.py $W               # colours by climate, water, trees                                      20 s
 uv run verify.py $W $X/campaign.json
+uv run provinces.py $W <approved picture>   # the map fields of content/world/etheria.json, its map.jpg and regions.png    5 s
 blender -b --python build.py -- $W --views old,top,undead --samples 48 --save     # Cycles on the processor, up to 1 min a view
 uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 ```
