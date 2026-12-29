@@ -19,6 +19,8 @@ of the works (`T_<Name>Works_*`) are only for a building that has them.
 `--look` only remakes the materials, `--meshes` leaves the pictures as they are,
 `--raise` only brings in that work for a building that is here already, `--rubble` only SM_<Name>Rubble, what is left of
 it when it is destroyed (blender/make_rubble.py, T452).
+`pictures`: the name of a folder of SourceArt whose pictures several buildings share (T607, HumanBuildings); they come in
+once, and again with `--pictures`.
 A building over the limits of content/art/building-standard.json is refused."""
 import json
 import os
@@ -35,6 +37,8 @@ NAME = next((a for a in sys.argv[1:] if not a.startswith("--")), "Citadel")
 ROOT, SHARED = f"/Game/Warlords/{NAME}", "/Game/Warlords/Buildings"
 SRC = os.path.join(matgraph.source_dir(), NAME)
 INFO = json.load(open(os.path.join(SRC, "building.json")))
+PICTURES = INFO.get("pictures", NAME)  # whose colours, normals and so on it shows
+PICTURE_ROOT, PICTURE_SRC = f"/Game/Warlords/{PICTURES}", os.path.join(matgraph.source_dir(), PICTURES)
 LIMITS = json.load(open(os.path.join(HERE, "..", "..", "..", "content", "art", "building-standard.json")))["limits"]
 SCREENS = [1.0, 0.35, 0.12]
 WHEEL = 2.3  # m from the middle of the wheel of a crane to its end
@@ -143,7 +147,7 @@ DYE = dye()
 MARK = {False: 1, True: 4} if "side" in INFO else None  # the pair (kind, shade) of a finished house and of a site
 
 
-def surface(path, textures, code, inputs, name=NAME, own=None):
+def surface(path, textures, code, inputs, name=PICTURES, own=None):
     """Colour times tone, normal, ORM, glow that flickers, and a move of the points. own: what is of the side takes its colour."""
     m = matgraph.material(path)
     m.set_editor_property("two_sided", inputs)  # an unfinished dome is seen from inside
@@ -152,7 +156,7 @@ def surface(path, textures, code, inputs, name=NAME, own=None):
     tone = g.node(M.MaterialExpressionVertexColor)
     mark = g.node(M.MaterialExpressionTextureCoordinate, coordinate_index=MARK[inputs]) if MARK else None
     color, normal, orm = (g.tex(textures[f"T_{name}_{k}"], param=k) for k in ("color", "normal", "orm"))
-    own = name == NAME if own is None else own
+    own = name == PICTURES if own is None else own
     team = g.vector("TeamColor", (0.05, 0.15, 0.8))  # RTSBuilding.cpp always gives it
     team.set_editor_property("use_custom_primitive_data", True)
     team.set_editor_property("primitive_data_index", 1)
@@ -330,14 +334,14 @@ def materials(textures):
     return house, site, surface(f"{ROOT}/M_{NAME}Works", textures, SITE.replace(SWAY, "float3 Move = 0;"), True, f"{NAME}Works")
 
 
-FILES = {f"T_{who}_{k}": size for who, sizes in ((NAME, (4096, 4096, 2048, 2048)), (f"{NAME}Works", (2048, 2048, 1024)))
-         for k, size in zip(("color", "normal", "orm", "glow"), sizes) if os.path.exists(os.path.join(SRC, f"T_{who}_{k}.png"))}
+FILES = {f"T_{who}_{k}": size for who, sizes in ((PICTURES, (4096, 4096, 2048, 2048)), (f"{NAME}Works", (2048, 2048, 1024)))
+         for k, size in zip(("color", "normal", "orm", "glow"), sizes) if os.path.exists(os.path.join(PICTURE_SRC, f"T_{who}_{k}.png"))}
 
 
 def build():
     kinds = {"color": "color", "normal": "normal_gl", "orm": "mask", "glow": "color"}
-    known = "--meshes" in sys.argv
-    textures = {k: eal.load_asset(f"{ROOT}/{k}") for k in FILES} if known else matgraph.import_textures({k: (os.path.join(SRC, f"{k}.png"), kinds[k.rsplit("_", 1)[1]]) for k in FILES}, ROOT)
+    known = "--meshes" in sys.argv or PICTURES != NAME and "--pictures" not in sys.argv and all(eal.does_asset_exist(f"{PICTURE_ROOT}/{k}") for k in FILES)
+    textures = {k: eal.load_asset(f"{PICTURE_ROOT}/{k}") for k in FILES} if known else matgraph.import_textures({k: (os.path.join(PICTURE_SRC, f"{k}.png"), kinds[k.rsplit("_", 1)[1]]) for k in FILES}, PICTURE_ROOT)
     for key, size in FILES.items() if not known else ():
         textures[key].set_editor_property("max_texture_size", size)
         eal.save_loaded_asset(textures[key])
@@ -352,7 +356,7 @@ def build():
     made = [(finished, (house,))] + ([(site, on_site)] if site else [])
     if "smoke" in INFO:
         puffs = read_mesh(f"SM_{NAME}Smoke")
-        made.append((puffs, (smoke(f"{SHARED}/M_ChimneySmoke"),)))
+        made.append((puffs, (smoke(f"{SHARED}/M_ChimneySmoke" if PICTURES == NAME else f"{ROOT}/M_{NAME}Smoke"),)))
     for mesh, use in made:
         slots = mesh.get_editor_property("static_materials")
         names = [str(one.get_editor_property("material_slot_name")) for one in slots]
@@ -386,7 +390,7 @@ def build():
 
 
 if "--look" in sys.argv:
-    materials({k: eal.load_asset(f"{ROOT}/{k}") for k in FILES})
+    materials({k: eal.load_asset(f"{PICTURE_ROOT}/{k}") for k in FILES})
     raising()
 elif "--raise" in sys.argv:
     set_mesh("from_below", raising())
