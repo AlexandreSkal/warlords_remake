@@ -1,0 +1,952 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "red-mage",
+  "name": "Red Mage",
+  "unitId": "red-mage",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:07.243Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1341011,
+              "sha256": "1444f6dc3126b616bd5e2098731aeec2db6d66c3840f07daca8a2806579f1c59"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2496400,
+              "sha256": "8b7c0058352f2722022d3b704f95fc9891cf921072ef353b34c52e83b73ccf1d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Manto Vermelho"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:07.343Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1330589,
+              "sha256": "c09664aa5b0e00700d39d0d7593fff03f1e8a76f965f754c43a16ad6a6527b9a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2443093,
+              "sha256": "d7945031669896d5126bcf11e5194fb3278dc68cca80ece09110fe5cd8639f0b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Barra Chamuscada"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:07.450Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1299382,
+              "sha256": "b12decf00948cef8676a0b6141351a1415d5c5bdba1dd0ae0505debcf3fbf016"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2412499,
+              "sha256": "d0608f70dd95146becc481d05393b4cda1b5e470a547b0daf7275504e3570237"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Ombros Longos"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:35:56.969Z",
+          "author": "claude",
+          "note": "Strict front, empty hands. The battle is that of the option: same design",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1672645,
+              "sha256": "79d2e4e2158c5a2ad266a67f825d6f4b4bfd5a07ca244b31877db256511e65fd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2496400,
+              "sha256": "8b7c0058352f2722022d3b704f95fc9891cf921072ef353b34c52e83b73ccf1d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:35:57.253Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1749982,
+              "sha256": "e42e9d4e5f12a8ef71504c01225550d6a853b9e506ba4819348bbbb793524363"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:35:57.377Z",
+          "author": "claude",
+          "note": "Right side: the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1749982,
+              "sha256": "e42e9d4e5f12a8ef71504c01225550d6a853b9e506ba4819348bbbb793524363"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1093798,
+              "sha256": "c0fcbe8116cc2536564a060778ff3b68faea481645c1874246c62525bd2c790a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1727374,
+              "sha256": "5e6cbcc6636f1b2934ea6df8a4203c5289af872605256d7d9a77b5d56cae829b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1099890,
+              "sha256": "cb2a49d8bad0feb19b4f7c72fada1136cd12781e636e9654384e298d04323f7a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:39.974Z",
+          "author": "claude",
+          "note": "The high body of the White Mage: the three mages share one body, as in WBC2. The red robe is dyed on the picture of the light model, so no Tripo credit was spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 57035044,
+              "sha256": "7b1da8b4d3e1b9801f1ca3c32d8064c4c7eeba15d956cd8c9ccf7bbc18158fba"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/white-mage/recolour.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:40.210Z",
+          "author": "claude",
+          "note": "The light White Mage with his wool dyed red: 5,084 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8745372,
+              "sha256": "aeeda543589346ce1650e15cac851a805489fc29308ec73fcc4d5eb5429a1f1c"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1219973,
+              "sha256": "6eb8d4052a5d9e1ca911fdef2aa2b6bea94ae297422ce8d93488bf81c62b9092"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1152864,
+              "sha256": "ea9b882c7b372ee5cd4a3072700a9bb463e28dcc40ef991cecaf133557e698e9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1217766,
+              "sha256": "380973759341e191a33ccdcc594e416ddc8fb0a324e3db83021f537efacc3cd1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1150022,
+              "sha256": "dff88b706b52f61b8358b046945101dfd2a1e60499bb4b3d6084de4ac2c44e2f"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1201464,
+              "sha256": "4f639c3770e7ee49eb72009560ac8d21f6f6ffb26599f628848015a04718db30"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/white-mage/recolour.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at from every side"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:41.328Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231520,
+              "sha256": "8b3d7db990f2f3731c39f52f6a2d1a35381b9a8854d7532faaa0403857c26fb1"
+            },
+            {
+              "name": "red-mage-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8745372,
+              "sha256": "aeeda543589346ce1650e15cac851a805489fc29308ec73fcc4d5eb5429a1f1c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:41.493Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 471614,
+              "sha256": "585263bc4c363a6928c5d8458a98b5f47960cfe372c42c90b8d53d009378a948"
+            },
+            {
+              "name": "red-mage.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8850312,
+              "sha256": "4bedb88bec292d4bf5cff090568f8dc7df21a5c821b79f7b3d10d812d98e77af"
+            },
+            {
+              "name": "SK_RedMage.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7497148,
+              "sha256": "373a897a98600192cb16d8d5da9b3bfdc173859f9f6d85451039d962988507e0"
+            },
+            {
+              "name": "red-mage.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8561714,
+              "sha256": "aeb989aabff55d7a1fa24ec4839537cffb9e26bcc7839ab2d5ef4409d900ca9e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 791,
+              "sha256": "b34454861694ef843d398c43f7c3a8a64f6b267f0fb49b53a35f7daeca6988e2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:41.908Z",
+          "author": "claude",
+          "note": "He strides and the arms swing, after sheet w. Motion captured (CMU)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 355212,
+              "sha256": "c4b3f829772d854b4762d4e6fe739e5d479661449f7276d16100a1c4a1f119bd"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 254966,
+              "sha256": "6ac0b5505854534247606698af7a7f4618c00d52c7781eb1a9c5f3e14795a98d"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 520579,
+              "sha256": "c807117d5961ce3ed41421e7326b0a5e2c800ce5018b7cbbe85373aac05669d9"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 833556,
+              "sha256": "c131a7a8a18e91c6adb51809e6d0e2eba231b71380149e75dfc61af6515c4546"
+            },
+            {
+              "name": "A_RedMage_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214252,
+              "sha256": "9b0cb94a4316ac8b5b0496cdf4f2d2c5d96f7f4c4ffc11d3ec7e906a240da058"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:42.199Z",
+          "author": "claude",
+          "note": "His way to move at the balance speed of 444 cm/s. Motion captured (CMU)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375951,
+              "sha256": "82201efb81827f61be4f5104d908f0bb99e08a0565e7d164034f897c8e87e831"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 394703,
+              "sha256": "6401e4b9a6edfe51156f44438b6c24bde23d1c86e9cfd119d144ed8d2f8b3183"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 830104,
+              "sha256": "cdabeb90df206755c307fce348ef6213fac665e5595bd40cea1c604fb04d5401"
+            },
+            {
+              "name": "A_RedMage_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195676,
+              "sha256": "aeb3bee2c8e41f1b13012e4a79f17dc596d7a297ee2ed1bfa86d924e3afc9434"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:42.449Z",
+          "author": "claude",
+          "note": "He breathes, one hand before the belly, after the standing frame",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294455,
+              "sha256": "b73b0a95b1a77afbc479c1334f9753bedd9aeecb38b4156bfb10eaab6e5d8e5f"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 118440,
+              "sha256": "66cc6dafdfc521f1cf4d6afbc037c27460db1d507c12460fae11c5ab540f99bc"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 840744,
+              "sha256": "7b61106849818484b15c15bff54dc5de1cc2a4e964af203278be01e7c63387fc"
+            },
+            {
+              "name": "A_RedMage_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 270076,
+              "sha256": "ef50ce9c60fa5b66e32b73628429863d25a37789ba64991e101d8bf4ae581cbf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:42.699Z",
+          "author": "claude",
+          "note": "He hunches over his hands, gathers the fire, rises and pushes it at the enemy with both arms, after sheet f. The fire leaves his hands at frame 21 of 42",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 353983,
+              "sha256": "cb86df3daf8d506980c9c9c475dbf6d122927b7bb1994531bf9ba297e84e3238"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 325294,
+              "sha256": "9d95bee8932986c2e2d17fb27719db938c288f9d98d86a39ccb5647a6126ed1a"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 754226,
+              "sha256": "bcbb40bada76946412f726a2e65c2494403b54a8b18d5f33e805cdc645374fba"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 837024,
+              "sha256": "8c4fe9a020eac97642ba72e99ab732c8aabc4e8f989d1c0d7c759dd267d88a35"
+            },
+            {
+              "name": "A_RedMage_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229980,
+              "sha256": "663f576f80add5a470457cf566eaf4bcddba1262dc0b477627934ad2cb350ab7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-beard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:42.999Z",
+          "author": "claude",
+          "note": "He strokes his beard and thinks, after sheet a",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleBeard-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 235072,
+              "sha256": "0ce99ef962f52615fb040ab89fa1e2128904c9331d7305510e7d7176a8bc46c1"
+            },
+            {
+              "name": "IdleBeard.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 140149,
+              "sha256": "fa9f4da2a0d37c6bdef3e171deb48aa1a3be7bb03ea232374f62c87b5e8dfc41"
+            },
+            {
+              "name": "IdleBeard-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 415771,
+              "sha256": "186e3bc9371b30fe2ff1fac33bfd6501cdc8fd9f1acf6181f48866c92d96a87c"
+            },
+            {
+              "name": "IdleBeard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 832760,
+              "sha256": "edc4a769d7a2579c9b23c7b168fc653978b27eb1a1b362ce89dbb9355c7e7afb"
+            },
+            {
+              "name": "A_RedMage_IdleBeard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271724,
+              "sha256": "1590cf26f8e294bd05c65433c1bf5548bedd2ff14bb8e660d4960ec0de41aa0e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:43.308Z",
+          "author": "claude",
+          "note": "Struck, he throws up his hands, sinks to his knees and falls on his face, after sheet d",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309683,
+              "sha256": "5fa3bc1b12a631b712ec43a521510416814c907777ae14b78085a9fc624ea370"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 457838,
+              "sha256": "e314dfe42f14e669401b9151dc17ca638f5f66bb521e7b8ece0ea00ba1e5e9b7"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1464866,
+              "sha256": "0eaa98cdde0eea7d6403711b53f4fa8bc4b30539be8759da8fa4fa71ebb71999"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 840560,
+              "sha256": "27ebc56857e09b31d011ef87ddaf973a142ff6398b65196abe7546208b04d8a2"
+            },
+            {
+              "name": "A_RedMage_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 241244,
+              "sha256": "d450afab189bc181fec64192aff051314826548f8ac4438dc99c4347918fe6a2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:36:43.620Z",
+          "author": "claude",
+          "note": "Legs apart, he sweeps the right hand twice from his side up across the chest to the left one, after sheet c",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 361119,
+              "sha256": "616abef42e568848d4bdca33226ec85e2a93b5a922b6195618d6ba634f422ffb"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 380272,
+              "sha256": "97aeb48c8082c801a3127e8add0c7afa24af0f516deca97df367ade3d3887aa9"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 776310,
+              "sha256": "ff00c139295b7ef6353d2e432611cb93884a7f57d93541cb1e2788123724e749"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 849840,
+              "sha256": "0e24024409b7f9bf4c8d351d0f833d6fd04163dae74726fc204189b0f9e1eb06"
+            },
+            {
+              "name": "A_RedMage_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 301884,
+              "sha256": "32bd6bf225796183be47695ac136dc2ccd4d38d236d7f8f4481e1222f559c948"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T12:23:07.601Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:35:57.180Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T12:36:39.866Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T12:36:39.925Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T12:36:40.159Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T12:36:40.569Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-29T12:36:41.852Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T12:36:43.946Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-29T12:37:45.870Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-29T12:37:46.147Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

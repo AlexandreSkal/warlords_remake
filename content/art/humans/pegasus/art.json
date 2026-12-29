@@ -1,0 +1,292 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "pegasus",
+  "name": "Pegasus",
+  "unitId": "pegasus",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:08.144Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1006174,
+              "sha256": "fa299b9151a5f7323986d1b4588fcf05666e6693fbc663cf5dfd31accccc3b90"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2833648,
+              "sha256": "07ca6eb2911ea2f7690c6b06e287af58a5b944f72b9d5b0b444e9c6314b65eed"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Asas de Terra"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:08.240Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1210008,
+              "sha256": "9a2fbe22437689b2b0c62694577dd9fd86164945f91cb0519707bcb4c1e7382f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2602985,
+              "sha256": "4ab9538577b13149cb20be604ce1f8c89bc5d9efb490838ea2b6c969b445766b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Duas Faixas"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:23:08.332Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929782,
+              "sha256": "096f7fafa7273ea29ed704e1b35430e14973609eabcede16ddfbb67338ca5111"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2630383,
+              "sha256": "870ce5309aa5a62ccea7b5004f503f7ef1c87179a0a9978217fc25ae9e836cc4"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Uma Faixa Azul"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.421Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1550258,
+              "sha256": "af73f1ee2b07a615a1220ee6349ad06585a39d18082892fa52a44dfebc6da275"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2833648,
+              "sha256": "07ca6eb2911ea2f7690c6b06e287af58a5b944f72b9d5b0b444e9c6314b65eed"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.896Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1550258,
+              "sha256": "af73f1ee2b07a615a1220ee6349ad06585a39d18082892fa52a44dfebc6da275"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.991Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1550258,
+              "sha256": "af73f1ee2b07a615a1220ee6349ad06585a39d18082892fa52a44dfebc6da275"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1557136,
+              "sha256": "5cf3219034672dcba61a817a0db7806c51f95d883de6eeb8f641768954c1d28c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1513266,
+              "sha256": "060b8b1fb725e179c6f2a97d77134a68ccc975441ad1fafe0aa8c604b6cf9b3e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1276826,
+              "sha256": "d16aeba32c6574a0669696f585cbda552449b1253b3104ad0ec0d52a8f92238b"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1530176,
+              "sha256": "0a3b7de11f7968a94054bc6796f2783ccbdd33024625f0674b21dffdb715b2ff"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T12:23:08.468Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:24:27.573Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T12:24:28.293Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T12:24:28.355Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

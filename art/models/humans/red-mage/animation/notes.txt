@@ -1,0 +1,7 @@
+Walk: He strides and the arms swing, after sheet w. Motion captured (CMU)
+Run: His way to move at the balance speed of 444 cm/s. Motion captured (CMU)
+Idle: He breathes, one hand before the belly, after the standing frame
+Attack: He hunches over his hands, gathers the fire, rises and pushes it at the enemy with both arms, after sheet f. The fire leaves his hands at frame 21 of 42
+IdleBeard: He strokes his beard and thinks, after sheet a
+Death: Struck, he throws up his hands, sinks to his knees and falls on his face, after sheet d
+Convert: Legs apart, he sweeps the right hand twice from his side up across the chest to the left one, after sheet c

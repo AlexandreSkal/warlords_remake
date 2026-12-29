@@ -125,6 +125,268 @@
         }
       ],
       "title": "Facing ahead, darker cloth"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:27.422Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1419962,
+              "sha256": "53ab74e82518fb3d4047f3ddbf61a83142b7991412d15dc2158eb770ae446edd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2651872,
+              "sha256": "cae30682ca312d5dcc6018c2376054f3a78f98978d5ff619ccbc1bc305a55190"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.096Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640488,
+              "sha256": "1c10256c522693753a7527d00857d64ea72b07c0e66a0d28f5408bc304c09e05"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.190Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640488,
+              "sha256": "1c10256c522693753a7527d00857d64ea72b07c0e66a0d28f5408bc304c09e05"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367703,
+              "sha256": "95bacc51de3812e975b6c0b8b8b68efb672ba4e35dedf0698e36fd2b175fdbfa"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1615186,
+              "sha256": "2d648a14549f13aef220fb3d5f837aba4aa6cdc019670c8b484fefc6f7a54edc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1050601,
+              "sha256": "000cdaaf93d2d720ed7c5689b84bbde3fbbd8a816b442b8f963948cb292a4eee"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.443Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1772723,
+              "sha256": "0a3f88bc4f232bb51cf160eb93c07f8312b51510fb1df44ed03d2abfc8f18791"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Horse with its gear"
+    },
+    "views/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.536Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1424693,
+              "sha256": "2d8d1ce762c216ac3d12e5400db4d43d07003a7986eedc5f2c044377a0388e3c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1772723,
+              "sha256": "0a3f88bc4f232bb51cf160eb93c07f8312b51510fb1df44ed03d2abfc8f18791"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1393196,
+              "sha256": "e860eaf27b5aa827c60fc859fdb17d33c23bb7eb2f2d8ee7148aa0edcd941ff6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1458722,
+              "sha256": "c88229a27ad5aeac63e14564c64ae02b9d247290498f579fbb2c401fa4db50f8"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Horse with its gear"
+    },
+    "concept/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:24:28.777Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sword.png",
+              "kind": "image",
+              "store": "content",
+              "size": 685209,
+              "sha256": "524ffdc7c3ae1a741c30dd0ed33cb76ddc401eadccb6c5121c7aee7ca1656f46"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sword"
     }
   },
   "steps": {
@@ -132,6 +394,21 @@
       "done": "2026-12-29T00:50:09.760Z",
       "by": "claude",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T12:24:27.581Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T12:24:28.868Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T12:24:28.919Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }
