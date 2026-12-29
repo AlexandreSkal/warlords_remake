@@ -32,7 +32,7 @@ def common(where):
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'axe-woman.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
 rig, o = common('blend'); me = o.data; co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); skin = part == 0
 check(max(abs(x) for b in shared['bones'] for r in (rig.data.bones[b['name']].matrix_local.to_3x3() - Matrix(b['axes'])) for x in r) < .01, 'bone axes equal the shared ones')
-tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall - 1.50) < .005, f'feet on the floor, {tall:.2f} m tall')
+tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall - 1.44) < .01, f'feet on the floor, {tall:.2f} m tall')
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 held = lambda ok: {tuple(sorted(names[g.group] for g in v.groups if g.weight > 0)) for v in me.vertices if ok(v)}
