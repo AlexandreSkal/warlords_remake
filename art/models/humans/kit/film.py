@@ -19,7 +19,7 @@ P = 480
 
 def cells(kind, row):
     name = f"{U['wbc2']}{'' if kind == 'stand' else kind}.rle".lower(); p = next(q for q in (REF / 'extracted/xcr/GamePicts').iterdir() if q.name.lower() == name)
-    im = rle_sprite.decode(p.read_bytes()); h, w = im.height // 8, im.width // SHEET[kind]
+    im = rle_sprite.decode(p.read_bytes()); one = kind == 'c'; h, w = im.height // (1 if one else 8), im.width // SHEET[kind]; row = 0 if one else row      # converting is drawn in one direction
     return [im.crop((i * w, row * h, (i + 1) * w, (row + 1) * h)) for i in range(SHEET[kind])]
 
 
