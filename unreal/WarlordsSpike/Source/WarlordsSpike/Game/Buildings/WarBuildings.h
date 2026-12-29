@@ -55,6 +55,8 @@ public:
 	FWarCost Price(int32 Side, const FWarCost& Sheet) const;
 	/** Level of the highest finished Citadel; 0 without one. */
 	int32 BaseLevel(int32 Side) const;
+	/** What a race calls its main building: "Citadel", "Palace". */
+	static FString BaseOf(FName Race);
 	bool HasFinished(int32 Side, FName Type) const;
 	/**
 	 * What the researches of a side add to Stat ("damage", "armor", "range",

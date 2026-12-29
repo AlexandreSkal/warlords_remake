@@ -385,7 +385,7 @@ const UWarCombat::FLearned& UWarCombat::LearnedBy(const UWarUnit& Unit) const
 	{
 		const UWarBuildings& Rules = *GetWorld()->GetSubsystem<UWarBuildings>();
 		const auto Get = [&](const TCHAR* Stat) { return FMath::RoundToInt32(Rules.Learned(Side->Number, Stat, &Unit)); };
-		Mine = {Side->Known.Num(), Get(TEXT("damage")), Get(TEXT("range")), Get(TEXT("armor")), Get(TEXT("speed")), Get(TEXT("morale"))};
+		Mine = {Side->Known.Num(), Get(TEXT("damage")), Get(TEXT("range")), Get(TEXT("armor")), Get(TEXT("speed")), Get(TEXT("morale")), Get(TEXT("combat"))};
 	}
 	return Mine;
 }
@@ -454,6 +454,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X + GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Body), 1);
 	static const int32 MostArmor = Number(TEXT("research"), TEXT("armor-most"));
 	const FLearned& Has = LearnedBy(*Unit);
+	Made.Combat += Has.Combat;
 	Made.Damage += Made.Damage > 0 ? Has.Damage : 0;
 	Made.Range += Made.Range > 0 ? Has.Range : 0;
 	for (int32& Each : Made.Armor)

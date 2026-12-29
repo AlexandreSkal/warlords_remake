@@ -23,13 +23,15 @@ struct FWarLayout
 	/** Above 0 there are no bases, but Armies armies of so many units (WarBigBattle). */
 	int32 Battle = 0;
 	int32 Armies = 2;
+	/** The race of the player; none: the Dwarves. */
+	FName Race;
 	/** Saved from the menu, not part of the game. */
 	bool bOwn = false;
 
 	bool operator==(const FWarLayout&) const = default;
 	bool Has(EWarCheat Cheat) const { return (Cheats >> int32(Cheat)) & 1; }
 	/** Not the match as it is: the saved hero stays out, and the record is not one of a match. */
-	bool IsTest() const { return Cheats || Units || Battle || Opponent == TEXT("none"); }
+	bool IsTest() const { return Cheats || Units || Battle || !Race.IsNone() || Opponent == TEXT("none"); }
 	/** The options of the map's address, as "Layout=1?Free=1?Hero=none". */
 	WARLORDSSPIKE_API FString Options() const;
 };

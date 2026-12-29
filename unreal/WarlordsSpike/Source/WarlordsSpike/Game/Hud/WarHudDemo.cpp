@@ -102,7 +102,7 @@ namespace WarHudDemo
 	{
 		static TWeakObjectPtr<UWorld> Of;
 		static FVector From;
-		const UWarBody* Smith = First(World, TEXT("dwarven-smith"));
+		const UWarBody* Smith = First(World, World.GetSubsystem<UWarMatch>()->Side(1)->Race == TEXT("humans") ? TEXT("peasant") : TEXT("dwarven-smith"));
 		if (Smith && Of != &World)
 		{
 			Of = &World;

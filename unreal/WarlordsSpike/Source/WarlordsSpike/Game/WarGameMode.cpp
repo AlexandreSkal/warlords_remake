@@ -28,7 +28,16 @@
 
 namespace
 {
-	const FName StartingHero(TEXT("dwarf-hero"));
+	const FName Dwarves(TEXT("dwarves"));
+
+	/** The Hero (1) or the builder (2) a race begins with; none for a race that cannot be played yet. */
+	FName FirstOf(FName Race, int32 Column)
+	{
+		const FWarTable* Table = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units"));
+		const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Race; }) : nullptr;
+		return Row ? FName(*(*Row)[Column]) : FName();
+	}
+
 	constexpr float ParadeAhead = 1200.f, ParadeRow = 300.f; // cm
 	constexpr float FieldApart = 7000.f; // cm from the middle of an open field to a start
 }
@@ -51,11 +60,15 @@ AWarGameMode::AWarGameMode()
 	HUDClass = AWarScreen::StaticClass();
 }
 
-void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero, FName Level)
+void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero, FName Level, FName Race)
 {
 	AWarSide* Side = Match.AddSide(Number);
 	Side->bComputer = bComputer;
 	Side->Level = Level;
+	const bool bPlays = !bComputer && !FirstOf(Race, 1).IsNone(); // the computer has a plan for the Dwarves only
+	UE_CLOG(!Race.IsNone() && !bPlays && Race != Dwarves, LogWar, Warning, TEXT("Side %d cannot play %s yet; it plays the Dwarves"), Number, *Race.ToString());
+	Side->Race = bPlays ? Race : Dwarves;
+	const FName StartingHero = FirstOf(Side->Race, 1);
 	UE_CLOG(bComputer && !Level.IsNone() && FWarComputerLevel::Of(Side).Id.IsNone(), LogWar, Error, TEXT("There is no computer level '%s'; side %d plays by the rules of a player"), *Level.ToString(), Number);
 	Side->Stock = {300, 300, 300, 300};
 	const float Yaw = (-At).Rotation().Yaw; // toward the middle of the map
@@ -74,7 +87,7 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d%s: %s, level %d"), Number, *(Level.IsNone() ? FString() : TEXT(", ") + Level.ToString()), *Made.Class.ToString(), Made.Level);
 	}
 	Match.SpawnUnit(StartingHero, Number, At, Yaw, Hero);
-	Match.SpawnUnit(TEXT("dwarven-smith"), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
+	Match.SpawnUnit(FirstOf(Side->Race, 2), Number, At + FVector(250.f, 0.f, 0.f), Yaw);
 }
 
 void AWarGameMode::PlaceTowers(UWarMatch& Match, int32 Number, const FVector& At)
@@ -147,7 +160,8 @@ void AWarGameMode::StartPlay()
 	Heroes.Across = 2.f * GetDefault<AWarCameraPawn>()->Bounds / War::Cell;
 	if (FirstComputer > 1)
 	{
-		Heroes.Open(1, StartingHero, bSaves ? Slot : FString());
+		const FName His = FirstOf(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))), 1);
+		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? Slot : FString());
 	}
 	bool bPlayer = false, bComputer = false;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
@@ -255,7 +269,8 @@ void AWarGameMode::FoundAt(const AWarStart& Place, bool bComputer, FName Level)
 	UWarMatch& Match = *GetWorld()->GetSubsystem<UWarMatch>();
 	const FVector At = Place.GetActorLocation();
 	FVector Look = At;
-	Found(Match, Place.Side, At, bComputer, Place.Side == 1 ? GetWorld()->GetSubsystem<UWarHeroes>()->Own() : nullptr, Level);
+	Found(Match, Place.Side, At, bComputer, Place.Side == 1 ? GetWorld()->GetSubsystem<UWarHeroes>()->Own() : nullptr, Level,
+		Place.Side == 1 ? FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))) : FName());
 	if (!bComputer && Place.Side == 1)
 	{
 		UWarStartMenu::Apply(OptionsString, *Match.Side(1));

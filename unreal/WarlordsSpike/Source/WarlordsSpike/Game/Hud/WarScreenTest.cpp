@@ -421,7 +421,7 @@ bool RaiseThrough(FAutomationTestBase& Of, FName Type, int32 Top, TFunctionRef<F
 		How.Owner = Player;
 		AWarScreen& Screen = *Test.World->SpawnActor<AWarScreen>(How);
 		UWarBuildings* Town = Test.World->GetSubsystem<UWarBuildings>();
-		if (Type != TEXT("citadel"))
+		if (!FWarBuildingPlan::Of(Type).bBase)
 		{
 			UWarBuilding* Base = Town->SpawnBuilding(TEXT("citadel"), 1, FVector(9000.f, 0.f, 0.f), 0, true);
 			if (!TestTrue(TEXT("a Citadel to raise it from"), Base != nullptr)) { return false; }
@@ -492,6 +492,12 @@ WAR_TEST(FWarScreenUpgradeTest, "Hud.Screen.Upgrade")
 bool FWarScreenUpgradeTest::RunTest(const FString&)
 {
 	return RaiseThrough(*this, TEXT("citadel"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_CitadelWbc2")) : FString::Printf(TEXT("SM_Citadel%dWbc2"), Level); });
+}
+
+WAR_TEST(FWarScreenPalaceTest, "Hud.Screen.PalaceUpgrade")
+bool FWarScreenPalaceTest::RunTest(const FString&)
+{
+	return RaiseThrough(*this, TEXT("palace"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_Palace")) : FString::Printf(TEXT("SM_Palace%d"), Level); });
 }
 
 WAR_TEST(FWarScreenEyrieTest, "Hud.Screen.EyrieUpgrade")
@@ -1323,6 +1329,7 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 	TSet<FName> Asked;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
 	{
+		if (Each.Value.Race != TEXT("dwarves")) { continue; }
 		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
 		for (const FWarOffer& Offer : Plan.Researches) { Asked.Add(WarHud::LookOfUpgrade(TEXT("dwarves"), Offer.Id)); }
 		for (int32 Level = 2; Level <= Plan.Levels.Num(); ++Level) { Asked.Add(WarHud::LookOfLevel(TEXT("dwarves"), Each.Key, Level)); }

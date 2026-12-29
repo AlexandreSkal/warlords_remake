@@ -1,0 +1,812 @@
+{
+ "format": "warlords-buildings",
+ "version": 1,
+ "race": "humans",
+ "name": "Humans",
+ "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk, but no other building may stand on; over: cells the finished model reaches past that, never free for a building"},
+ "notes": "WBC2 baseline (T607), from the same places as dwarves.json: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies), English/Help.cfg (effects, Palace army limit), program 0x4334e0 (research prices and times). An id is of one race only, so what every race builds has \"human-\" before it; its name is that of the model in Unreal. Effects are in mechanics/research; `waits`: the match has no effect for it yet, so it is not offered.",
+ "buildings": [
+  {
+   "id": "palace",
+   "name": "Palace",
+   "code": "BKP0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 60,
+   "stats": {
+    "hits": 500,
+    "combat": 15,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+    "view": 8,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 9,
+    "depth": 8,
+    "shape": ["...###...", "..#####..", ".#######.", "#########", ".########", "..######.", "...####..", "....##..."],
+    "over": {
+     "front": 0.5
+    }
+   },
+   "armyLimitOther": 2,
+   "levels": [
+    {
+     "level": 1,
+     "code": "BKP0",
+     "baseLevel": 0,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 500,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 8,
+      "resistance": 20
+     },
+     "armyLimit": 5
+    },
+    {
+     "level": 2,
+     "code": "BKP1",
+     "baseLevel": 1,
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 600,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 10
+    },
+    {
+     "level": 3,
+     "code": "BKP2",
+     "baseLevel": 2,
+     "cost": {"gold": 500, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 700,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 15
+    },
+    {
+     "level": 4,
+     "code": "BKP3",
+     "baseLevel": 3,
+     "cost": {"gold": 1000, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 60,
+     "stats": {
+      "hits": 800,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 20
+    },
+    {
+     "level": 5,
+     "code": "BKP4",
+     "baseLevel": 4,
+     "cost": {"gold": 1000, "metal": 500, "crystal": 500, "stone": 500},
+     "seconds": 120,
+     "stats": {
+      "hits": 900,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 30
+    }
+   ],
+   "armyLimit": 5,
+   "trains": [
+    {
+     "unit": "peasant",
+     "baseLevel": 1,
+     "requires": []
+    }
+   ],
+   "researches": [
+    {
+     "id": "palace-guard",
+     "name": "Palace Guard",
+     "code": "PPGU",
+     "cost": {"gold": 150, "metal": 150, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Pikeman combat +4.",
+     "requires": []
+    },
+    {
+     "id": "royal-guard",
+     "name": "Royal Guard",
+     "code": "PRGU",
+     "cost": {"gold": 250, "metal": 250, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "Pikeman combat +5 more, +9 in all.",
+     "requires": ["palace-guard"],
+     "baseLevel": 3
+    }
+   ],
+   "notes": "Main base, the only building that trains the builder. armyLimit is what a Palace gives when it is the side's highest (level 1); every further Palace gives 2. Level costs and seconds are for the step from the level before. A higher level also raises the resource cap by 500."
+  },
+  {
+   "id": "barracks",
+   "name": "Barracks",
+   "code": "BABA",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 600,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 8,
+    "depth": 8,
+    "shape": ["...##...", "..####..", ".######.", "########", "########", ".#######", "..#####.", "...##..."]
+   },
+   "trains": [
+    {
+     "unit": "pikeman",
+     "baseLevel": 1,
+     "requires": []
+    },
+    {
+     "unit": "squire",
+     "baseLevel": 1,
+     "requires": ["archery-range"]
+    }
+   ],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "Pikemen and Squires."
+  },
+  {
+   "id": "smithy",
+   "name": "Smithy",
+   "code": "BPSM",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 500,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 12,
+    "resistance": 10
+   },
+   "footprint": {
+    "width": 8,
+    "depth": 7,
+    "shape": ["...###..", ".######.", "########", "########", "########", ".######.", "...####."]
+   },
+   "trains": [
+    {
+     "unit": "catapult",
+     "baseLevel": 1,
+     "requires": ["library"]
+    }
+   ],
+   "researches": [
+    {
+     "id": "weaponsmith-1",
+     "name": "Weaponsmith (I)",
+     "code": "PWE0",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Melee damage +5 for every unit without a missile attack (check of unit flags in the program).",
+     "requires": []
+    },
+    {
+     "id": "weaponsmith-2",
+     "name": "Weaponsmith (II)",
+     "code": "PWE1",
+     "cost": {"gold": 400, "metal": 400, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "Melee damage +5 more, +10 in all.",
+     "requires": ["weaponsmith-1"]
+    },
+    {
+     "id": "armorer-1",
+     "name": "Armorer (I)",
+     "code": "PAR0",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "All five armors +1 for all units, up to 8.",
+     "requires": []
+    },
+    {
+     "id": "armorer-2",
+     "name": "Armorer (II)",
+     "code": "PAR1",
+     "cost": {"gold": 400, "metal": 400, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "All five armors +2 in all, up to 8.",
+     "requires": ["armorer-1"]
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "No Mithril: that is of the Dwarves."
+  },
+  {
+   "id": "stable",
+   "name": "Stable",
+   "code": "BPSB",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 150},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 600,
+    "combat": 10,
+    "armor": {"piercing": 3, "crushing": 3, "slashing": 3, "fire": 0, "magic": 2},
+    "view": 12,
+    "resistance": 10
+   },
+   "footprint": {
+    "width": 8,
+    "depth": 7,
+    "shape": [".#####..", "#######.", "########", "########", ".######.", "..####..", "...##..."]
+   },
+   "trains": [
+    {
+     "unit": "mercenary",
+     "baseLevel": 2,
+     "requires": []
+    },
+    {
+     "unit": "knight",
+     "baseLevel": 2,
+     "requires": ["cathedral"]
+    },
+    {
+     "unit": "knight-lord",
+     "baseLevel": 2,
+     "requires": ["cathedral", "library"]
+    }
+   ],
+   "researches": [
+    {
+     "id": "warhorse",
+     "name": "Warhorse",
+     "code": "PWAR",
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Combat +2 for all cavalry.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "All riders of the Humans."
+  },
+  {
+   "id": "archery-range",
+   "name": "Archery Range",
+   "code": "BPAC",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 400,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 0, "magic": 2},
+    "view": 12,
+    "resistance": 15
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 4,
+    "shape": [".###.", "#####", "#####", "###.."]
+   },
+   "trains": [],
+   "researches": [
+    {
+     "id": "fletcher",
+     "name": "Fletcher",
+     "code": "PFLE",
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Squire arrow damage +5.",
+     "requires": []
+    },
+    {
+     "id": "bowyer",
+     "name": "Bowyer",
+     "code": "PBOW",
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Squire range +2.",
+     "requires": []
+    },
+    {
+     "id": "flaming-arrows",
+     "name": "Flaming Arrows",
+     "code": "PFLA",
+     "cost": {"gold": 800, "metal": 0, "crystal": 1000, "stone": 0},
+     "seconds": 180,
+     "effect": "Arrows burn: fire damage.",
+     "requires": [],
+     "waits": true
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Allows Squires in the Barracks."
+  },
+  {
+   "id": "market",
+   "name": "Market",
+   "code": "BPMA",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 50},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 450,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 3, "fire": 0, "magic": 2},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 9,
+    "depth": 7,
+    "shape": [".######..", "#########", "#########", "#########", "#########", ".#######.", "..####..."]
+   },
+   "trains": [],
+   "researches": [
+    {
+     "id": "income-1",
+     "name": "Income (I)",
+     "code": "PIB0",
+     "cost": {"gold": 120, "metal": 120, "crystal": 120, "stone": 120},
+     "seconds": 60,
+     "effect": "Every own mine that pays gives 1 more of its resource each 4 seconds.",
+     "requires": []
+    },
+    {
+     "id": "income-2",
+     "name": "Income (II)",
+     "code": "PIB1",
+     "cost": {"gold": 200, "metal": 200, "crystal": 200, "stone": 200},
+     "seconds": 90,
+     "effect": "2 more in all each 4 seconds, per mine.",
+     "requires": ["income-1"]
+    },
+    {
+     "id": "income-3",
+     "name": "Income (III)",
+     "code": "PIB2",
+     "cost": {"gold": 300, "metal": 300, "crystal": 300, "stone": 300},
+     "seconds": 120,
+     "effect": "4 more in all each 4 seconds, per mine.",
+     "requires": ["income-2"]
+    },
+    {
+     "id": "trade",
+     "name": "Trade",
+     "code": "PTRA",
+     "cost": {"gold": 500, "metal": 500, "crystal": 500, "stone": 500},
+     "seconds": 60,
+     "effect": "Exchange one resource for another.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Income and trade."
+  },
+  {
+   "id": "cathedral",
+   "name": "Cathedral",
+   "code": "BPCA",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 600,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 15,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 6,
+    "shape": ["..###..", ".#####.", "#######", "#######", ".#####.", "..###.."]
+   },
+   "trains": [
+    {
+     "unit": "titan-human",
+     "baseLevel": 5,
+     "requires": [],
+     "limit": 1
+    }
+   ],
+   "researches": [
+    {
+     "id": "holy-relic",
+     "name": "Holy Relic",
+     "code": "PHOC",
+     "cost": {"gold": 200, "metal": 0, "crystal": 400, "stone": 0},
+     "seconds": 120,
+     "effect": "Conversions go 25% faster.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "knightly-order",
+     "name": "Knightly Order",
+     "code": "PKNI",
+     "cost": {"gold": 200, "metal": 0, "crystal": 300, "stone": 0},
+     "seconds": 60,
+     "effect": "Combat +2 and speed +2 for Knights and Knight Lords.",
+     "requires": []
+    },
+    {
+     "id": "rites-of-dawn",
+     "name": "Rites of Dawn",
+     "code": "PROD",
+     "cost": {"gold": 0, "metal": 0, "crystal": 160, "stone": 0},
+     "seconds": 60,
+     "effect": "Turns night into day.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "holy-word",
+     "name": "Holy Word",
+     "code": "PHOL",
+     "cost": {"gold": 0, "metal": 0, "crystal": 500, "stone": 0},
+     "seconds": 60,
+     "effect": "Lightning strikes evil units near the Cathedral.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "paladin",
+     "name": "Paladin",
+     "code": "PPAL",
+     "cost": {"gold": 400, "metal": 0, "crystal": 400, "stone": 0},
+     "seconds": 120,
+     "effect": "Knights do double damage.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "grand-paladin",
+     "name": "Grand Paladin",
+     "code": "PGRA",
+     "cost": {"gold": 600, "metal": 0, "crystal": 600, "stone": 0},
+     "seconds": 180,
+     "effect": "Knights do triple damage to the Undead.",
+     "requires": ["paladin"],
+     "waits": true
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Allows Knights in the Stable; calls the Titan."
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "code": "BPLI",
+   "baseLevel": 4,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 650,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 2},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 6,
+    "depth": 4,
+    "shape": [".####.", "######", "######", "######"]
+   },
+   "trains": [
+    {
+     "unit": "white-mage",
+     "baseLevel": 4,
+     "requires": []
+    },
+    {
+     "unit": "red-mage",
+     "baseLevel": 5,
+     "requires": []
+    },
+    {
+     "unit": "black-mage",
+     "baseLevel": 5,
+     "requires": []
+    }
+   ],
+   "researches": [
+    {
+     "id": "spell-research",
+     "name": "Spell Research",
+     "code": "PSPR",
+     "cost": {"gold": 0, "metal": 0, "crystal": 250, "stone": 0},
+     "seconds": 60,
+     "effect": "More spells for the hero.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "arcane-research",
+     "name": "Arcane Research",
+     "code": "PARR",
+     "cost": {"gold": 150, "metal": 150, "crystal": 500, "stone": 0},
+     "seconds": 120,
+     "effect": "Stronger spells for the hero.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "mysticism",
+     "name": "Mysticism",
+     "code": "PLI0",
+     "cost": {"gold": 80, "metal": 0, "crystal": 120, "stone": 0},
+     "seconds": 60,
+     "effect": "Hero magic +15.",
+     "requires": [],
+     "waits": true
+    },
+    {
+     "id": "advanced-mysticism",
+     "name": "Advanced Mysticism",
+     "code": "PLI1",
+     "cost": {"gold": 150, "metal": 0, "crystal": 250, "stone": 0},
+     "seconds": 90,
+     "effect": "Hero magic +15 more, +30 in all.",
+     "requires": ["mysticism"],
+     "waits": true
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "The three mages; allows Catapults and Knight Lords."
+  },
+  {
+   "id": "human-eyrie",
+   "name": "Eyrie",
+   "code": "BAE0",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 300,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 15,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 3,
+    "shape": [".###.", "#####", ".###."],
+    "over": {
+     "front": 0.3,
+     "back": 0.7
+    }
+   },
+   "levels": [
+    {
+     "level": 1,
+     "code": "BAE0",
+     "baseLevel": 3,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 45,
+     "stats": {
+      "hits": 300,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 2
+    },
+    {
+     "level": 2,
+     "code": "BAE1",
+     "baseLevel": 4,
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 300},
+     "seconds": 60,
+     "stats": {
+      "hits": 400,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 3
+    },
+    {
+     "level": 3,
+     "code": "BAE2",
+     "baseLevel": 5,
+     "cost": {"gold": 500, "metal": 0, "crystal": 0, "stone": 500},
+     "seconds": 90,
+     "stats": {
+      "hits": 500,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 4
+    }
+   ],
+   "trains": [
+    {
+     "unit": "eagle",
+     "baseLevel": 3,
+     "requires": [],
+     "level": 1
+    },
+    {
+     "unit": "pegasus",
+     "baseLevel": 4,
+     "requires": [],
+     "level": 2
+    },
+    {
+     "unit": "dragon",
+     "baseLevel": 5,
+     "requires": [],
+     "level": 3
+    }
+   ],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "The Eyrie of the Dwarves, with a Pegasus where they have a Griffon. Shared by all races, art too."
+  },
+  {
+   "id": "human-tower",
+   "name": "Tower",
+   "code": "BWTC",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 350, "metal": 0, "crystal": 0, "stone": 250},
+   "buildSeconds": 75,
+   "stats": {
+    "hits": 300,
+    "combat": 13,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 15,
+    "resistance": 20,
+    "damage": 25,
+    "damageType": "piercing",
+    "range": 12,
+    "speed": 1
+   },
+   "footprint": {
+    "width": 3,
+    "depth": 3,
+    "shape": [".#.", "###", ".#."]
+   },
+   "garrison": 4,
+   "heroBuilds": false,
+   "trains": [],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "Shoots ground and air. Holds up to 4 small or medium land units that raise its values. Only builders build it, not the Hero (Tips.txt)."
+  },
+  {
+   "id": "human-wall",
+   "name": "Wall",
+   "code": "BWG0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 40},
+   "buildSeconds": 15,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 2,
+    "depth": 2
+   },
+   "wall": {"of": "stone", "walkway": 210},
+   "codes": ["BWG0", "BWG1", "BWG2"],
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "As the Dwarves have it: wall."
+  },
+  {
+   "id": "human-wall-gate",
+   "name": "Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 160},
+   "buildSeconds": 50,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 4,
+    "depth": 2
+   },
+   "wall": {"of": "stone", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "As the Dwarves have it: wall-gate."
+  },
+  {
+   "id": "human-rampart",
+   "name": "Rampart",
+   "code": "BWRA",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 10,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {
+    "width": 2,
+    "depth": 2
+   },
+   "wall": {"of": "wood"},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "As the Dwarves have it: rampart."
+  },
+  {
+   "id": "human-rampart-gate",
+   "name": "Rampart Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {
+    "width": 4,
+    "depth": 2
+   },
+   "wall": {"of": "wood", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "As the Dwarves have it: rampart-gate."
+  }
+ ]
+}
