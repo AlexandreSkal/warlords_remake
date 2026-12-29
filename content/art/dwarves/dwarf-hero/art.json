@@ -1095,7 +1095,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "review",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1966,6 +1966,42 @@
           "code": "VA02"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-28T19:30:29.564Z",
+          "author": "hub",
+          "note": "From animation/idle v002",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 89952,
+              "sha256": "ac907f5a2f23f88771f428a9d4f105b883261a12439f38414a7e427cfc4ea602"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "dwarf-hero",
+              "art": "dwarves/dwarf-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
@@ -2012,6 +2048,11 @@
     "unreal": {
       "done": "2026-12-28T02:20:09.806Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T19:30:22.405Z",
+      "by": "owner",
       "concept": "v001"
     }
   }
