@@ -145,6 +145,8 @@ def main(folder, campaign):
     for realm in plan["realms"]:
         for number in realm["provinces"]:
             climate_of[number] = CLIMATES.index(realm["climate"])
+    for item in plan["climates"]:
+        climate_of[item["province"]] = CLIMATES.index(item["climate"])
     for number, place in enumerate(plan["provinces"]):
         climate_of[100 + number] = CLIMATES.index(place.get("climate", realm_of[place["realm"]]["climate"]))
     near = nd.distance_transform_edt(sea, return_distances=False, return_indices=True)      # a climate does not cross a strait

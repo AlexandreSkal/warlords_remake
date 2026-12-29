@@ -10,11 +10,11 @@ area: [art, data]
 scope: [art/models/world/**, content/art/ui/etheria-map/**, tasks/T618-*, PROGRESS.md, AGENTS.md]
 validation: [unit, manual]
 critics: [critic-gameplay]
-max_attempts: 3
-attempts: 3
+max_attempts: 4
+attempts: 4
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at /game/ui, Map of Etheria, options C (3D) and D (finish), both v002; say if the shape of the lands, the climates and the names go on
+owner_action: Look at /game/ui, Map of Etheria, options C (3D) and D (finish), both v003; say if the shape of the lands, the climates and the names go on
 ---
 
 ## Goal
@@ -40,7 +40,13 @@ swamp for the Daemons, drier parts). A globe was considered and dropped by the o
 
 ## Implementer report
 
-Third round (options C and D, v002), the one to look at. Asked for by the owner on 2026-12-29:
+Fourth round (options C and D, v003), the one to look at. The owner found the silver of the High Elves half dead:
+
+- High Elves: green forest with golden trees among the green ones, climate `golden`. Solhaven went from the Wood Elves to the Dark Elves and
+  is dark as they are; Duskside and Guardia, the heart of the isle, are green forest (`CLIMATES` in `plan.py`, climate `deepwood`).
+- `verify.py` passes. One more free Tripo picture.
+
+Third round (v002 of the same options). Asked for by the owner on 2026-12-29:
 
 - The isle of the Fey is larger (three provinces, new: Queen's Bower); the Dragon's Maze and the isles by it are Fey too and lie closer
   (`moves` in `plan.py`; Corsair Isles became Wisp Isles). High Elves are silver, with silver birches; more woods there and at the Wood Elves.

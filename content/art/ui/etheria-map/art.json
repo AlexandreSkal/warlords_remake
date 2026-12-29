@@ -392,6 +392,74 @@
           "tool": null,
           "verdict": null,
           "code": "VC02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T20:47:27.566Z",
+          "author": "claude",
+          "note": "Owner, 2026-12-29: High Elves are a green forest with golden trees, no longer silver; Solhaven is dark like the Dark Elves, and the heart of their isle is green forest. Near views only of what changed; the others are in v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1099399,
+              "sha256": "2558d8a79af8b45c5ad3c8cad32a3811c33079d65e6012c1b0253c4e1fb9a266"
+            },
+            {
+              "name": "02-provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 2251274,
+              "sha256": "e6a646e94bcb5ce9a45083dc74bd698e08bcce3dfe338cb77f781cc359dda318"
+            },
+            {
+              "name": "03-above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1951706,
+              "sha256": "52d02d490c32402f961d5b28c117da75713b7ed7f7c87291b4d6bb8e1f6f7322"
+            },
+            {
+              "name": "04-steep.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 520712,
+              "sha256": "19dcae26a8d7a9d1d638baed2e2d9fe896b6300b66756875047b802bbb57d111"
+            },
+            {
+              "name": "05-near-high-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1206755,
+              "sha256": "fb46987cf2e0f7338329bd20859806c6e76f2f70d6a3ea649822165ba40df0a8"
+            },
+            {
+              "name": "06-near-dark-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 660916,
+              "sha256": "4bd8e3028fe9965bcd8ff85c9ee64bce8ddd385bd75e1f1c8ad7703337320fae"
+            },
+            {
+              "name": "07-near-wood-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 888839,
+              "sha256": "e8edcfa0f3d2d9aaf81362411ea0a573b6fcd2a02c1735d200040f8de3fd6765"
+            },
+            {
+              "name": "08-near-fey.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 641000,
+              "sha256": "f14870e5e8a2e8452a073c53a13d8e9737dd5e5b126c6221fdbd366801cb132a"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC03"
         }
       ],
       "title": "Crescido por dentro, 3D"
@@ -444,6 +512,28 @@
             "concept/option-c@v002"
           ],
           "code": "VD02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T20:47:27.921Z",
+          "author": "claude",
+          "note": "Option C v003 finished in Tripo Studio (GPT Image 2.5, free picture).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-tripo.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3671147,
+              "sha256": "0ac708f4bd68fe0e9b1069f10286e506e5e2fe6b1c150373abab2e42212a4689"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v003"
+          ],
+          "code": "VD03"
         }
       ],
       "title": "Crescido por dentro, acabamento Tripo"

@@ -20,7 +20,7 @@ from climates import CLIMATES
 from world import OLD, load_old, load_plan
 
 CASTLES = {"Bane's Citadel": "snow", "Ohtar": "horn", "Khaz-Tor": "coal", "Siria": "farm", "Firewoods": "feywild", "Kor": "badland", "Silvermyr": "greenwood",
-           "Yrm": "dusk", "Lunarion": "silver", "Daros": "savanna", "Sundered Isle": "burnt", "Drak-Dum": "moor"}
+           "Yrm": "dusk", "Lunarion": "golden", "Daros": "savanna", "Sundered Isle": "burnt", "Drak-Dum": "moor"}
 BEHIND = (0, 7, 8, 17, 30, 31, 46, 66)                            # provinces of WBC2 outside its mountains
 
 
