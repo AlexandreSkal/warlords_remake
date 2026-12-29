@@ -1534,7 +1534,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1561,6 +1561,43 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:17.771Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157255,
+              "sha256": "2fdc1ce04644a82e7a990d0826fae2714d1b1a39620555245c5eddd9e18faf6d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 242810,
+              "sha256": "4b22d0a46565bccd4287deea8f04a4b1fd846164ad02d663216233a7646dc899"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/pikeman",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "pikeman",
+              "painted": true
             }
           },
           "verdict": null

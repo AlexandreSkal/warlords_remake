@@ -666,7 +666,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -694,9 +694,166 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:15.615Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 143588,
+              "sha256": "74b8f1c07e0342d96be361aeb3881f0ce86bf7dff8aec64dcdbd54150544b7be"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 262856,
+              "sha256": "95338a2cdbb65e95fc7a596afc5c8ae276d6cf3d6a7bcf5aebadba51d7b08d11"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/archery-range",
+              "turn": 285,
+              "up": 32,
+              "id": "archery-range",
+              "painted": true
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:01.048Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1924442,
+              "sha256": "1708ae97e2c42d9218afc29350e895eb55da88cecf5ceb8041b4fb9d926bd3f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093607,
+              "sha256": "22b45584c770c39d37dab98dc519da7e0309211f8ca0eb815b6cd5949046cb15"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Cabana do Arqueiro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:01.152Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2159542,
+              "sha256": "55ac11414cc4ed7eb92e654f19a1046cff61dbc19077e58c64c8242390e24c44"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3252374,
+              "sha256": "3ac610ed9d5e0c359ef1d958ff6956c128e9157f967d54e3cfcb20b7200f91b5"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Pavilhão de Tiro"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T17:30:01.263Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T17:30:01.313Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T17:30:01.360Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-29T17:30:01.416Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T17:30:01.467Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T17:30:01.519Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T17:30:01.569Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T17:30:01.624Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

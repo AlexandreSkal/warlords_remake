@@ -1063,7 +1063,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1090,6 +1090,43 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:16.038Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 146696,
+              "sha256": "02db06eadecb08a1d460b3177316e9bcc8c347f07b445bc18327bca1c873fd9d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 198372,
+              "sha256": "f3d86b4bfa93d4ef83909bf15c7baf9d42013401bccc6654cabbae3f1494fb60"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/black-mage",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "black-mage",
+              "painted": true
             }
           },
           "verdict": null

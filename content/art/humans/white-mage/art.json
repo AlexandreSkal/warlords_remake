@@ -1056,7 +1056,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1083,6 +1083,43 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:19.071Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 168680,
+              "sha256": "ba44249b77b201153444316b469183837dfba44fb87a48f718a65305a961f260"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 246698,
+              "sha256": "1035784544f2ab1004b67f7f6dddde4939d2b95d0faadcb8510af25c22be8fe2"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/white-mage",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "white-mage",
+              "painted": true
             }
           },
           "verdict": null

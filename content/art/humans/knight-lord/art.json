@@ -631,6 +631,47 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:28:16.256Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 162055,
+              "sha256": "135df70c1500c057b39e6007e112b23a05454404b610c8a171a179e9a2e4ab17"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 257348,
+              "sha256": "2c5d0fbc8d71921b08ec2000c6a5ffd62ef99b093c2e17ca3da59c016edf8514"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "id": "knight-lord",
+              "art": "humans/knight-lord",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {

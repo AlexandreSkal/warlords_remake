@@ -820,7 +820,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -848,9 +848,126 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:29:48.159Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 116819,
+              "sha256": "ecfb0d7ac9717c9f96367c13ace395520601117afd3141382de9c00bd473be06"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 176006,
+              "sha256": "77bf4565f1281384b80a8d0e9a1fb85bad960b12dd0a7910f6b4d21e99a66801"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/cathedral",
+              "turn": 285,
+              "up": 32,
+              "id": "cathedral",
+              "painted": true
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:01.677Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1837028,
+              "sha256": "fc94f7afbe57c00c7de4a4dd94086524950cbb14faff989c92b260631e739a20"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3095340,
+              "sha256": "3b35be0cc9a3050b84c4c3237909aa269925f91ca23f162563fa823f737b7940"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Abadia de Arcobotantes"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T17:30:01.785Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T17:30:01.837Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T17:30:01.889Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-29T17:30:01.940Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T17:30:01.989Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T17:30:02.037Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T17:30:02.086Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T17:30:02.132Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }
