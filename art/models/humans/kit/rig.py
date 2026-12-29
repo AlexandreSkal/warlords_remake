@@ -77,27 +77,52 @@ for s, q in ((1, 'l'), (-1, 'r')):
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
 T, C, A = (np.array(J[k]) for k in ('thigh_l', 'calf_l', 'foot_l'))
-HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW) if 'legs' not in U else skin & U['legs'](X, Y, Z); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
+HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW) if 'legs' not in U else skin & U['legs'](*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z))); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
 for i in np.flatnonzero(skin & (Z >= LOW) & (Z < .86)) if 'legs' not in U else ():          # trousers inside the tunic: they look away from the axis of the leg and have cloth in front of them
     s = 1 if X[i] > 0 else -1; t = (Z[i] - C[2]) / (T[2] - C[2]); a = C + (T - C) * t; d = Vector((X[i] - s * a[0], Y[i] - a[1], 0)); r = d.length; d.normalize()
     hit = tree.ray_cast(Vector(co[i]) + d * .004, d, .16)[0]; legs[i] = np.dot(d, no[i]) > .1 and r < .15 and (hit is not None or (r < .118 and ochre[i] and Z[i] < HEM + .02))
 for _ in range(2 if 'legs' not in U else 0): a = around(legs * 1.); legs = skin & ((Z < LOW) | ((Z < .86) & ((legs & (a > .3)) | (a > .8))))
+if U.get('robe'):                                                                # trousers whose colour runs into that of the robe: they look away from the leg and have cloth in front of them
+    for i in np.flatnonzero(skin & ~legs & (Z < .92) & (rgb[:, 0] < U['dim'])):
+        s = 1 if X[i] > 0 else -1; t = (Z[i] - C[2]) / (T[2] - C[2]); a = C + (T - C) * t; d = Vector((X[i] - s * a[0], Y[i] - a[1], 0)); d.normalize()
+        legs[i] = np.dot(d, no[i]) > -.2 and tree.ray_cast(Vector(co[i]) + d * .004, d, .22)[0] is not None
+    for _ in range(2): a = around(legs * 1.); legs = legs & (a > .15) | (skin & (Z < .92) & (a > .75))
 cloth = skin & (Z < WAIST) & ~legs
 for i in np.flatnonzero(legs & (Z > HEM - .01)) if 'legs' not in U else ():                       # nobody sees the trousers in there: thinner, so that a step does not push them through the cloth
     s = 1 if X[i] > 0 else -1; a = C + (T - C) * (Z[i] - C[2]) / (T[2] - C[2]); k = 1 - .30 * float(ramp(Z[i], HEM - .01, HEM + .08)); me.vertices[i].co = (s * a[0] + (X[i] - s * a[0]) * k, a[1] + (Y[i] - a[1]) * k, Z[i])
 for s, q in ((1, 'l'), (-1, 'r')):
     own = legs & (X * s >= 0); w = chain(-Z, [('pelvis', None, (-.95, -.80)), ('thigh_' + q, (-.95, -.80), (-Q['knee'] - .055, -Q['knee'] + .055)), ('calf_' + q, (-Q['knee'] - .055, -Q['knee'] + .055), (-.155, -.085)), ('foot_' + q, (-.155, -.085), None)])
     toe = (ramp(-Y, .055, .115) * (Z < .12))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W)
-t = ramp(-Z, -WAIST + .02, -HEM) * .97; r = ramp(X, -.085, .085)
+t = ramp(-Z, -WAIST + .02, -HEM) * .97; half = .03 if U.get('robe') else .085; r = ramp(X, -half, half)       # a robe is open in front and behind: each half goes with its leg
 W = np.where(cloth[:, None], W * (1 - t[:, None]) + only(thigh_l=r, thigh_r=1 - r) * t[:, None], W)
-stiff = legs & (Z < .3)
+stiff = legs & ((Z < .3) | bool(U.get('robe')))
 for _ in range(3):
     m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(stiff[:, None], W, .5 * W + .5 * m)
+if U.get('robe'):                                                                # a robe to the ankles: below the knee it follows the shins in part, or they would come out behind
+    k = (ramp(-Z, -Q['knee'] - .19, -Q['knee'] + .35) * (U['robe'] + (1 - U['robe']) * ramp(Y, -.16, .14)))[:, None]; W = np.where(cloth[:, None], W * (1 - k) + only(calf_l=r, calf_r=1 - r) * k, W)
+    for i in np.flatnonzero(legs & (Z > .24)):                                   # and the trousers in it are thinner
+        s = 1 if X[i] > 0 else -1; a = C + (T - C) * (Z[i] - C[2]) / (T[2] - C[2]); f = 1 - .42 * float(ramp(Z[i], .24, .34)) - .22 * float(ramp(Z[i], .42, .55)); me.vertices[i].co = (s * a[0] + (X[i] - s * a[0]) * f, a[1] + (Y[i] - a[1]) * f, Z[i])
+    lining, thick = np.zeros(n), np.zeros(n)                                     # the inside of the robe lies so close to its outside that a bent knee brings it through: farther in
+    for i in np.flatnonzero(cloth & (Z < .93)):
+        s = 1 if X[i] > 0 else -1; d = Vector((X[i] - s * .05, Y[i], 0)); d.normalize(); hit = tree.ray_cast(Vector(co[i]) - Vector(no[i]) * .003, -Vector(no[i]), .06)
+        if np.dot(d, no[i]) < -.35 and hit[0] is not None: lining[i], thick[i] = 1, hit[3]
+    for _ in range(2): lining = np.where(lining > 0, .5 * lining + .5 * around(lining), 0)
+    for i in np.flatnonzero(lining): me.vertices[i].co = Vector(co[i]) + Vector(no[i]) * max(0, U['lining'] - thick[i]) * float(lining[i])
+    print('lining', int((lining > 0).sum()), 'was', np.round(np.percentile(thick[lining > 0], [5, 50, 95]), 3))
+    who = np.flatnonzero(cloth); f = ramp(Z, .38, .52)[:, None]; near = W.copy()     # above the knee they move as the cloth over them, or a thigh that lifts comes through it
+    for i in np.flatnonzero(legs & (Z > .38)):
+        d = np.linalg.norm(co[who] - co[i], axis=1) + 1. * (X[who] * X[i] < 0); j = np.argsort(d)[:6]; g = 1 / (d[j] + .01); near[i] = (W[who[j]] * g[:, None]).sum(0) / g.sum()
+    W = np.where((legs & (Z > .38))[:, None], W * (1 - f) + near * f, W)
+    pit = skin & (abs(X) > .11) & (abs(X) < .25) & (Z > 1.02) & (Z < 1.24)           # a wide robe under the arm: softer from the chest to the sleeve
+    for _ in range(5): W = np.where(pit[:, None], .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 if 'fork' in U:                                                                  # wide trousers that hang between the legs: softer from one thigh to the other
     fork = legs & (Z > U['fork'][0]) & (abs(X) < U['fork'][1])
     for _ in range(4): W = np.where(fork[:, None], .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 for s, q in ((1, 'l'), (-1, 'r')): W[X * s > B + .010] = only(**{'hand_' + q: 1.})[0]
-for mask, bone in U.get('rigid', []): W[skin & mask(X, Y, Z)] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
+for mask, bone in U.get('rigid', []):
+    k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))
+    if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
+    W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
 W[part == 1] = 0; W[part == 1, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()
@@ -127,7 +152,7 @@ at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 
 for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
 bpy.ops.object.mode_set(mode='EDIT')
 def extra(name, at, up, front, parent): e = rig.data.edit_bones.new(name); e.head = Vector(at); e.tail = e.head + Vector(up) * .08; e.align_roll(Vector(front)); e.parent = rig.data.edit_bones[parent]; e.use_connect = False
-extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
+if U.get('piece'): extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
 if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))

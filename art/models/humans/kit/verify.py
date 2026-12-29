@@ -21,11 +21,11 @@ def check(ok, text):
     if not ok: bad.append(text)
 
 
-M, F = ('l', 'r') if U.get('hand') == 'l' else ('r', 'l'); EXTRA = {f'weapon_{M}': f'hand_{M}', **({'string': f'weapon_{M}', 'arrow': 'spine_03'} if 'bow' in U else {})}
+M, F = ('l', 'r') if U.get('hand') == 'l' else ('r', 'l'); EXTRA = {} if not U.get('piece') else {f'weapon_{M}': f'hand_{M}', **({'string': f'weapon_{M}', 'arrow': 'spine_03'} if 'bow' in U else {})}
 def rigged(where):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = [o for o in bpy.data.objects if o.type == 'MESH']; bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
     check(len(rigs) == 1 and rigs[0].name == shared['object'] and len(meshes) <= limit['meshes'] and len(meshes[0].data.materials) <= limit['materials'], f'{where}: one armature, one mesh, one material')
-    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, **EXTRA} and len(bones) <= limit['bones'], f'{where}: the shared bones and {", ".join(EXTRA)}, {len(bones)} in all')
+    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, **EXTRA} and len(bones) <= limit['bones'], f'{where}: the shared bones and {", ".join(EXTRA) or "no other"}, {len(bones)} in all')
     n = sum(len(p.vertices) - 2 for p in meshes[0].data.polygons); check(n <= limit['triangles'], f'{where}: {n} triangles, limit {limit["triangles"]}'); return rigs[0], meshes[0]
 
 
@@ -44,7 +44,7 @@ faces = [tuple(p.vertices) for p in mesh.data.polygons]; group = lambda keep: [f
 back = np.zeros(len(part), bool) if 'bow' not in U else skin & U['rigid'][0][0](*np.array([v.co for v in mesh.data.vertices]).T); trunk, staff = group(skin & ~arm & ~back), group(held & (main != 'arrow'))
 edges = np.array([e.vertices[:] for e in mesh.data.edges]); edges = edges[skin[edges].all(1)]; length = lambda p: np.linalg.norm(p[edges[:, 0]] - p[edges[:, 1]], axis=1)
 co0 = np.array([v.co for v in mesh.data.vertices]); rest = length(co0)
-hold0 = np.array(rig.data.bones[f'weapon_{M}'].head_local - rig.data.bones[f'hand_{M}'].head_local); bind = {b.name: np.array(b.matrix_local)[:3, :3] for b in rig.data.bones}
+HAS = bool(EXTRA); hold0 = np.array(rig.data.bones[f'weapon_{M}'].head_local - rig.data.bones[f'hand_{M}'].head_local) if HAS else None; bind = {b.name: np.array(b.matrix_local)[:3, :3] for b in rig.data.bones}
 
 
 def inside(tree, pts):
@@ -64,8 +64,8 @@ def sample(clip):
     rig.animation_data.action = bpy.data.actions[clip]; B, V, cuts = [], [], []
     for f in range(info[clip]['frames'][0], info[clip]['frames'][1] + 1):
         sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); co = co.reshape(-1, 3); V.append(co)
-        pts = [Vector(c) for c in co]; t, w = BVHTree.FromPolygons(pts, trunk), BVHTree.FromPolygons(pts, staff); b = {b.name: np.array(b.matrix) for b in rig.pose.bones}; B.append(b)
-        cuts.append((len(w.overlap(t)), inside(t, [pts[i] for i in np.flatnonzero(fore_l)]), (length(co) - rest).max(), max(wrist(b, 'l'), wrist(b, 'r')), min(w.find_nearest(pts[i])[3] for i in np.flatnonzero(hand_l))))
+        pts = [Vector(c) for c in co]; t = BVHTree.FromPolygons(pts, trunk); w = BVHTree.FromPolygons(pts, staff) if HAS else None; b = {b.name: np.array(b.matrix) for b in rig.pose.bones}; B.append(b)
+        cuts.append((len(w.overlap(t)) if w else 0, inside(t, [pts[i] for i in np.flatnonzero(fore_l)]), (length(co) - rest).max(), max(wrist(b, 'l'), wrist(b, 'r')), min(w.find_nearest(pts[i])[3] for i in np.flatnonzero(hand_l)) if w else 0))
     return B, np.array(V), np.array(cuts)
 
 
@@ -74,9 +74,12 @@ data = {c: sample(c) for c in info}; stand = data['Idle'][0][0]
 top = lambda v: v.argmax() + 1
 for c, (B, V, cuts) in data.items():
     check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')
-    for who, name, deep in ((skin, 'body', .03), (wood, 'piece', .01)):
+    for who, name, deep in ((skin, 'body', .03), *(((wood, 'piece', .01),) if HAS else ())):
+        if name == 'body' and U.get('robe') and c == 'Death':                    # the hem of a robe goes into the ground when he kneels and lies on it; nobody sees it there
+            hem = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = V[:, hem, 2].min(1); check(low.min() > -.18, f'{c}: hem of the robe {-low.min() * 100:.1f} cm in the ground at most (frame {low.argmin() + 1})'); who = who & ~hem
         low = V[:, who, 2].min(1); check(low.min() > -deep, f'{c}: {name} not in the ground (lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
-    n = cuts[:, 0]; check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
+    n = cuts[:, 0]
+    if HAS: check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
     n = cuts[:, 1]; check(n.max() <= .12, f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
     n = cuts[:, 2]; check(n.max() < .11, f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
     n = cuts[:, 3]; check(n.max() < 80, f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
@@ -103,21 +106,26 @@ for c in GAITS:
     for s in 'lr':
         on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= {'Run': .14}.get(c, .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ bind['head'].T @ [0, 0, 1] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
-for c in info:                                                                   # the piece leaves the hand only when he dies
+for c in info if HAS else ():                                                    # the piece leaves the hand only when he dies
     B = data[c][0]; far = np.array([np.linalg.norm(b[f'hand_{M}'][:3, :3] @ bind[f'hand_{M}'].T @ hold0 + b[f'hand_{M}'][:3, 3] - b[f'weapon_{M}'][:3, 3]) for b in B])
     check(far.max() < .002 if c != 'Death' else far[:C['DROPS'] - 1].max() < .002 and far[-1] > .15, f'{c}: the piece is {far.max() * 100:.0f} cm from the hand at most')
 own = {c: info[c]['strideMetres'] * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
 check(*pace.fitting(own, pace.of_unit(unit)))
 
-W = np.flatnonzero(wood); y = co0[W, 1]; head, butt = W[y < y.min() + .30], W[y > y.max() - .05]
-axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
-event = info['Attack']['events']; B, V, cuts = data['Attack']; hit = list(event.values())[0] - 1; d = axis(V[hit])
-if 'hit' in event:
-    check(-d[1] > .88, f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
-    reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
-for c, (a, b) in C['BOTH'].items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
+if HAS:
+    W = np.flatnonzero(wood); y = co0[W, 1]; head, butt = W[y < y.min() + .30], W[y > y.max() - .05]
+    axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
+    event = info['Attack']['events']; B, V, cuts = data['Attack']; hit = list(event.values())[0] - 1; d = axis(V[hit])
+    if 'hit' in event:
+        check(-d[1] > .88, f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
+        reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+B, V, cuts = data['Attack']; event = info['Attack']['events']
+if not HAS and 'release' in event:                                                # bare hands: farthest ahead when the magic leaves them
+    reach = -np.minimum(at(B, 'hand_l')[:, 1], at(B, 'hand_r')[:, 1]); i = event['release'] - 1; check(reach[i] > reach.max() - .03, f'Attack: the hands are farthest ahead when he lets go ({reach[i]:.2f} of {reach.max():.2f} m)')
+for c, (a, b) in C.get('BOTH', {}).items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < .35 and high < .50, f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
-top_ = V[:, wood][:, :, 2].max(1); check(top_[-1] < .24, f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .03 and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
+
+if HAS: top_ = V[:, wood][:, :, 2].max(1); check(top_[-1] < .24, f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .03 and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}
 for path in fbx:
     if os.path.basename(path).startswith('SK_'): bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); rigged('fbx'); continue

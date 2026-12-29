@@ -423,6 +423,573 @@
         }
       ],
       "title": "Voice"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:07.115Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 57035044,
+              "sha256": "7b1da8b4d3e1b9801f1ca3c32d8064c4c7eeba15d956cd8c9ccf7bbc18158fba"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:07.351Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15658648,
+              "sha256": "ee4d28c39c997b93057b00f18a898880025fed2046a38e1b76b62e19a73af195"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1305314,
+              "sha256": "a8a8cad1ae0dde0973c72e55e8a2a450df8d3aacc6ea4a4a84b4eb1af8af1803"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1284843,
+              "sha256": "ccdc3a1c04e5f1523c0216e6a561da34a56274e19deb4b98c41cab2b8ac9f919"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1309543,
+              "sha256": "062975266a1496b31b473fb26bbbb2678749d2e2ac21b4e4a1337688238d31f1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1221547,
+              "sha256": "498730d19d355ca1770d2b076cc4f015978a297c954dadf376be1651575ca710"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:07.720Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 745325,
+              "sha256": "a1589c8e4608e9aedd8e1bed642cf9deeb70c0a0b28e24681d8c889598025eb8"
+            },
+            {
+              "name": "white-mage-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8984356,
+              "sha256": "dd3b5e046e89383ca0c8877a8801fffc49de023d13b7f0bc5a5ee3af16ba9f1e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:07.896Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 624232,
+              "sha256": "1daf9c55099b07a31fd56f742c941250f78312a3bd8b0b862b7cb302b3ff50b7"
+            },
+            {
+              "name": "white-mage.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9009424,
+              "sha256": "eca4fd2a46dc1d1a6e22a923a86a0e666883622bfe900e4cafa1b6065dcaae22"
+            },
+            {
+              "name": "SK_WhiteMage.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7656300,
+              "sha256": "a3a127e020b6ed5aef463c95dbe737d7a9d1f4b1dfb36708a4577671144434ef"
+            },
+            {
+              "name": "white-mage.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8713851,
+              "sha256": "f6ebe23ec811f7d4a27c9116c03866e3801b05cd24ad0c4e4d6c9193c097900b"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 791,
+              "sha256": "b34454861694ef843d398c43f7c3a8a64f6b267f0fb49b53a35f7daeca6988e2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:08.314Z",
+          "author": "claude",
+          "note": "He strides and the arms swing, after sheet w. Motion captured (CMU)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 360022,
+              "sha256": "58d965ae93ca1f1979fcca5a49de0b4877790ba0ce0eff665052a6f1ce8224f7"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 262423,
+              "sha256": "20f208126b20428aec41c02f95632b31029102af4f50267df26251344a0d0ca7"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 543858,
+              "sha256": "c6313faee774eb86661131849270c358660047c1a73853ad24bb32f632ba3652"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 869816,
+              "sha256": "13618eef80ffadfc01b15fa0b0a1844718c65ddf67e8095ea279121887799095"
+            },
+            {
+              "name": "A_WhiteMage_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214252,
+              "sha256": "4238bf5706fbeb0a9ab12c640e67b89fd0009f7c0b42dd9d8889164e4e500b61"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:08.651Z",
+          "author": "claude",
+          "note": "His way to move at the balance speed of 421 cm/s. Motion captured (CMU)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 381458,
+              "sha256": "f86df4cb9457e67f0f49ca97e4c84b9c912c3a04a2c7ac33ed3ff1caea07fddc"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 433365,
+              "sha256": "8300e0643273d1d07ca81aa2fb8eaae048cc8c724609661e450492b3e4836584"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 866364,
+              "sha256": "c5d1ee4c857c26287ae8b07cd77fe063baeb8951fc8d42e945306791941e4148"
+            },
+            {
+              "name": "A_WhiteMage_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 195676,
+              "sha256": "2e0d5b78c2f60f2516407ea8b0715fa65fce6ffb777f5e215a7906fbbc6ce760"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:08.897Z",
+          "author": "claude",
+          "note": "He breathes, one hand before the belly, after the standing frame",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 299085,
+              "sha256": "77f477dc67bfff442fa43829b547781bbd78b6e78b8b70d6dc82891dcf83e34c"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 122808,
+              "sha256": "4e76aa8131a7729e6d76f610d633603956e3a756e67ffd8a38f99f0cc2ebb16a"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 877004,
+              "sha256": "10519f05cd103fae711cc34e63e57846a9092bcf8153534d809f28c1a9df1281"
+            },
+            {
+              "name": "A_WhiteMage_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 270076,
+              "sha256": "dfe6a69b0c52fb2e30859221859b4a5fe7ef65a40f9a9faefe89a6b53a391765"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:09.145Z",
+          "author": "claude",
+          "note": "He hunches over his hands, gathers the light, rises and pushes it at the enemy with both arms, after sheet f. The light leaves his hands at frame 21 of 42",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 360091,
+              "sha256": "8850ef5aac3498d9d18648586a4949fec8a97d6c2898b8a1a1e5634065ac4200"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 339327,
+              "sha256": "53e63a55c96e72217c8167132a5fc78cf0f3e1cc32032ac7484db5cc2e3d7d3b"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 604308,
+              "sha256": "7722c5053fd5cfe0913b9ba4cf20a2ed4228881852f9bb433042817316edb212"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 873284,
+              "sha256": "27bf7745bf2ad1d1d679a02e6d462c11e3e539fc55cd58962d1413dea33c64f8"
+            },
+            {
+              "name": "A_WhiteMage_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 229980,
+              "sha256": "c67c07d164f1703b774c017394b279b1f029244a97ab83c8a96158e6eafd7754"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-beard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:09.440Z",
+          "author": "claude",
+          "note": "He strokes his beard and thinks, after sheet a",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleBeard-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 237432,
+              "sha256": "3ce60f602a9f523b7f0c6283b3ccc84c94d20d3c16b0b8aeb7f600f0b596ddf8"
+            },
+            {
+              "name": "IdleBeard.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 144219,
+              "sha256": "df7b053de6e58886b7bd37bb46196a29d8d9e75a068a4b0bc6a02ac64a586ea9"
+            },
+            {
+              "name": "IdleBeard-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 438473,
+              "sha256": "c54b3cbd0a1cfcb19425f1b5b6425676a5a2120624677b0888c1cdbee889dc99"
+            },
+            {
+              "name": "IdleBeard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 869020,
+              "sha256": "b095c2d1607d6873d72bdd6337e35bde6633ac723d247c9927f864d416db9d9a"
+            },
+            {
+              "name": "A_WhiteMage_IdleBeard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271724,
+              "sha256": "65c71f0309c32e3b352d169959263d612845e8d6070adeb481e7f21d26f4fe17"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T01:11:09.737Z",
+          "author": "claude",
+          "note": "Struck, he throws up his hands, sinks to his knees and falls on his face, after sheet d",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 315113,
+              "sha256": "0a1e8ce6a9e6d430afe29f22fa110a9634ff02b19e22901dbaeef23f5077d0a2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 468212,
+              "sha256": "1e1abd202bb9d7618c01ccbe7501f93798ec37da5cf9a099173b0d32066ad71d"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1523181,
+              "sha256": "df14176dd7545c7797e96eb97e9991a0fe3ed5a7a1a0eba5b927de2953826d4c"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 876820,
+              "sha256": "e76acb221527d432f378184c8e0d63aad12ddf08857bf2aa03aa4bc042c49500"
+            },
+            {
+              "name": "A_WhiteMage_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 241244,
+              "sha256": "b34b6e34844226b2ba5f74fdcbec6adc8b14b50414cf4c63e29741dd509a3b58"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -443,6 +1010,31 @@
     },
     "views": {
       "done": "2026-12-29T00:21:49.210Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T01:11:07.301Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T01:11:07.660Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-29T01:11:08.255Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T01:11:10.046Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-29T01:12:01.192Z",
       "by": "claude",
       "concept": "v001"
     }

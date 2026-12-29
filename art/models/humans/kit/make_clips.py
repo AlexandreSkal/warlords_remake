@@ -20,6 +20,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   draw, nock, arrow, tip   (a bow) how far behind the bow the other hand is; 1 = the string is in it; 1 = the arrow is in it,
             else in the quiver; where the arrow points before it lies on the bow
   drop      (clip) lowers the hips of a captured walk, so that the straight leg still reaches the ground
+  bend      how far left and right hand are bent back, in degrees (palms ahead when a mage pushes)
+  Without a piece both arms are free: lu, lf, lt and ru, rf, rt.
   floor     1 = the staff touches the ground with its lowest point
   shoulders left forward, right forward, left up, right up
 """
@@ -35,8 +37,9 @@ from humanoid_rig import BONES
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(HERE, '..', unit, 'animation/keys.py'))
-FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), **C['REST']}, C['CLIPS']
+FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
 M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
+BARE = not U.get('piece')
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 SIDES = (('_l', 1), ('_r', -1))
 MIDDLE = ('pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head')
@@ -70,7 +73,7 @@ def main():
     trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 for v in mesh.data.vertices])
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
     g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip[F[1]]; info = {}
-    home = Vector(g['at']); own = rig.data.bones['weapon' + M].matrix_local.to_3x3(); wood = [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1 and share(v, 'weapon') > .5]          # the staff, seen from the right hand
+    home = Vector(g['at']); own = Matrix.Identity(3) if BARE else rig.data.bones['weapon' + M].matrix_local.to_3x3(); wood = [Vector()] if BARE else [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1 and share(v, 'weapon') > .5]          # the staff, seen from the right hand
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
 
     def body():
@@ -135,6 +138,9 @@ def main():
                 R['hand' + M] = R['hand' + M].to_quaternion().slerp(R['lowerarm' + M].to_quaternion(), loose).to_matrix()
             if m: R.update({b: m[b].to_matrix() for b in ('upperarm' + F, 'lowerarm' + F)}); R['hand' + F] = m['lowerarm' + F].slerp(m['hand' + F], .4).to_matrix()
             else: R.update({b: t(f) for b, t in free.items()}); R['hand' + F] = R['lowerarm' + F]
+            if BARE:
+                if m: R.update({b: m[b].to_matrix() for b in ('upperarm' + M, 'lowerarm' + M)}); R['hand' + M] = m['lowerarm' + M].slerp(m['hand' + M], .4).to_matrix()
+                for (s, o), a in zip(SIDES, k['bend']): R['hand' + s] = R['hand' + s] @ Matrix.Rotation(math.radians(-o * a), 3, 'Y')
             if left:                                                             # thumb to the head of the staff
                 up_ = piece.col[0].copy(); held = {}; hand = basis(up_, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
                 far = arm(held, P, F, hand, l['at'], hold + up_ * k['slide'][0] - piece.col[1] * k['draw'][0], W(*k['el']))
@@ -147,10 +153,10 @@ def main():
                 if n in prev and q.dot(prev[n]) < 0: q.negate()
                 prev[n] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
             grip_at = P['upperarm' + M] + R['upperarm' + M] @ (H['lowerarm' + M] - H['upperarm' + M]) + R['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M]) + R['hand' + M] @ (home - H['hand' + M])
-            p = rig.pose.bones['weapon' + M]; q = (own.inverted() @ R['hand' + M].inverted() @ (piece @ staff0) @ own).to_quaternion(); at = own.inverted() @ R['hand' + M].inverted() @ (hold - grip_at)
-            if not loose: q, at = Quaternion(), Vector()                         # fixed in the hand
-            if 'weapon' + M in prev and q.dot(prev['weapon' + M]) < 0: q.negate()
-            prev['weapon' + M] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
+            if not BARE: p = rig.pose.bones['weapon' + M]; q = (own.inverted() @ R['hand' + M].inverted() @ (piece @ staff0) @ own).to_quaternion(); at = own.inverted() @ R['hand' + M].inverted() @ (hold - grip_at)
+            if not loose and not BARE: q, at = Quaternion(), Vector()                         # fixed in the hand
+            if not BARE and 'weapon' + M in prev and q.dot(prev['weapon' + M]) < 0: q.negate()
+            if not BARE: prev['weapon' + M] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
             if BOW:
                 point = P['upperarm' + F] + R['upperarm' + F] @ (H['lowerarm' + F] - H['upperarm' + F]) + R['lowerarm' + F] @ (H['hand' + F] - H['lowerarm' + F]) + R['hand' + F] @ (Vector(l['at']) - H['hand' + F]); pulled = k['nock'][0] > .5
                 turned = piece @ staff0; rest_s = rig.data.bones['string'].matrix_local.to_3x3(); p = rig.pose.bones['string']; p.rotation_quaternion = Quaternion()

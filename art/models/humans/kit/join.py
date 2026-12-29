@@ -26,10 +26,10 @@ def load(name):
     ju.weld(o); return o
 
 
-body, piece = load('body'), load(U['piece'])
+body = load('body'); piece = load(U['piece']) if U.get('piece') else None      # no piece: bare hands
 p = ju.points(body); lo, H = p[:, 2].min(), np.ptp(p[:, 2])
 body.data.transform(Matrix.Scale(U['height'] / H, 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -lo)))
-print('triangles', {o.name: ju.count(o) for o in (body, piece)})
+print('triangles', {o.name: ju.count(o) for o in (body, piece) if o})
 thumbs = {q: [v.index for v in body.data.vertices if v.co.x * s > U['hands'][q]['start'][0] and v.co.z > 1.1 and U['thumb'](Vector((abs(v.co.x), v.co.y, 0)))] for q, s in (('r', -1), ('l', 1))}
 GRIP = {q: ju.bend_hand(body, q, U['thumb'], **U['hands'][q]) for q in 'rl'}
 
@@ -48,14 +48,14 @@ def thumb_over(side, stretch):
 
 for q, k in U['over'].items(): thumb_over(q, k)
 g = GRIP[U.get('hand', 'r')]; up = Vector(g['along']); front = Vector(g['away'])               # own axes: +Z head, +X flat side, where the fingers point
-piece.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -U['hold'])))
-GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U['tall'] - U['hold'], 'foot': -U['hold']}
+if piece: piece.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -U['hold'])))
+GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.get('tall', 0) - U.get('hold', 0), 'foot': -U.get('hold', 0)}
 
 if U.get('hollow'): ju.drop_hidden([body], lambda c: U['hollow'][0] < c.z < U['hollow'][1] and abs(c.x) < .3, lowest=-.3)        # high between legs and cloth no game camera can see
 if U.get('fold'):                                                               # folds too small to see pay for the hands
     top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body)
     bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
-o = ju.join([body, piece], U['name'])
+o = ju.join([body, piece] if piece else [body], U['name'])
 if '--shape' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'shape.blend')); sys.exit()
 z, x = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: part == 0 and c.z > z and abs(c.x) < x and c.y < -.01, layout=ju.charts)
 d, area = ju.density(o), np.array([q.area for q in o.data.polygons]); thin = area[d < np.median(d) / 3].sum() / area.sum()
