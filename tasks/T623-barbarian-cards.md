@@ -1,7 +1,7 @@
 ---
 id: T623
 title: Cards of the Barbarians in the painted style of the Dwarves
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T623-barbarian-cards
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 2
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the new Barbarian King (v004) on /production/art/ui/card-pictures or in the tech tree of the Barbarians
 ---
 
@@ -58,3 +58,5 @@ picture, and all upgrade cards of the Barbarians in the style of the Dwarves; tw
 - `card_air.py` gave A 170 pixels of sky and the end of the spear; it is the card of the Barbarian in `content/ui/pictures/`.
 - Barbarian King, as the owner described: long hair, no beard, face paint of the spear thrower. An edit of our own painting
   (`upgrades/barbarian-king-prompt-2.txt`), so only the head changed. It takes the place of the old one (`PBAR`). No credits.
+
+Both approved by the owner (chat, 2026-12-29).

@@ -1,0 +1,111 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "reaver",
+  "name": "Reaver",
+  "unitId": "reaver",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.864Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094598,
+              "sha256": "8a0dbbe42ab3e77444fd4ab10d4ccd8b0fa42cf6125cd25fc9f32f7471201f09"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2738402,
+              "sha256": "022f5e59c70b4523253e6c686ed9ad9831f321e2217fe68f8e3040d8e27fc7b0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Third drawing: the first two had modern jeans. Mane, V paint and double weapon as in WBC2"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Juba e Arma Dupla"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.991Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1755991,
+              "sha256": "e4cd4532eab5412c78784156452ccd5a774b221275879b6825968170d9b3d84d"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094598,
+              "sha256": "8a0dbbe42ab3e77444fd4ab10d4ccd8b0fa42cf6125cd25fc9f32f7471201f09"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2738402,
+              "sha256": "022f5e59c70b4523253e6c686ed9ad9831f321e2217fe68f8e3040d8e27fc7b0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:03.162Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:03.211Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

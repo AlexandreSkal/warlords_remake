@@ -1,0 +1,111 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "rider",
+  "name": "Rider",
+  "unitId": "rider",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:03.292Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3181552,
+              "sha256": "252aa2b88586d42e70ae8512fbf0564d48ffbb9012295c3c0f83be05156a4444"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2582271,
+              "sha256": "2ccc4df27c7eec6f2ab2268d05e63f60ce4d0e10e4e0e2089ce7d7c868b05cc3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Paint on his right half, band on the left arm, reins in the left hand, in all three views"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Meia Pintura a Cavalo"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:03.417Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1882184,
+              "sha256": "ebde6d2b323e7e9b43be0a23cf4634825c9470a5343aacec543fbcc3384a3288"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3181552,
+              "sha256": "252aa2b88586d42e70ae8512fbf0564d48ffbb9012295c3c0f83be05156a4444"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2582271,
+              "sha256": "2ccc4df27c7eec6f2ab2268d05e63f60ce4d0e10e4e0e2089ce7d7c868b05cc3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:03.594Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:03.641Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}
