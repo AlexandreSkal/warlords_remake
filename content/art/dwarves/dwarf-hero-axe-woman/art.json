@@ -504,6 +504,155 @@
         }
       ],
       "title": "Modelo leve"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:05:13.089Z",
+          "author": "claude",
+          "note": "Body and standard in one mesh and one material, 5,517 triangles; the axe is a mesh of its own, 440 triangles. The half cape is cut free from the coat (T606)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1995728,
+              "sha256": "fbca20b5aa56ce08ecd9e6ed6905d4876f7ea735c05a80f1b1a330886d7e9106"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4025305,
+              "sha256": "0a77e839458bf3bdaf857b4f01c2f2c45a650030b3a54be4033937c3e85aea5a"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15082928,
+              "sha256": "7b0b5c3a96e180eb6c60adc32e1c60b6217cc61d1714d8c09a6fe5441cea793a"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938588,
+              "sha256": "e733565c0abdc2a015275b0543d3b1637e70596a4c22a74c1fcb869ddd7db263"
+            },
+            {
+              "name": "axe-woman-joined.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14386030,
+              "sha256": "3e4ad88e5df0c5ca7f58a70f9fa37afce344c6df97d0c4ff0217acea7cdedcd4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/join.py; colour 2048 px, normal and ORM 1024 px"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes; same look as model/light. Body made again with 4,700 triangles to pay for the closed hands; both hafts 4.9 cm across in her hands"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Personagem montada"
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:05:13.420Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, a bone each for axe and standard, six for the banner and three for the half cape, 34 bones; tested on guard, raised, strike and stride (T606)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4831493,
+              "sha256": "ef6002c5848e7362753362703457da39d8750e445133dd65d6a42926aa8f0472"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 800822,
+              "sha256": "b4767e6a4893694b54497e508e1711a591182649a0864e76aeca2f85c3d22c72"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 116596,
+              "sha256": "82f461ab27f504cbc713bc934ad6fdfd0c36f0110efb1543b8d7ab38108249b0"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15082928,
+              "sha256": "7b0b5c3a96e180eb6c60adc32e1c60b6217cc61d1714d8c09a6fe5441cea793a"
+            },
+            {
+              "name": "SK_AxeWoman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9758252,
+              "sha256": "dadd7e441b774cd76fd3a2339cb4ef8830e39abddc63d403b30150ffa09340e3"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938588,
+              "sha256": "e733565c0abdc2a015275b0543d3b1637e70596a4c22a74c1fcb869ddd7db263"
+            },
+            {
+              "name": "axe-woman.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14432607,
+              "sha256": "3c5d43450a91e59dd155f5ea405b2126bb7ca9e8c939afa9bbc675a71c25501c"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1133,
+              "sha256": "5710127be273b974d9b93673db83a39558abc332df9e734656769fa9da1c4436"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/rig.py and poses.py; skeleton art/pipeline/skeletons/humanoid.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes. The poses only test the skeleton, they are not the final animation"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Esqueleto"
     }
   },
   "steps": {
