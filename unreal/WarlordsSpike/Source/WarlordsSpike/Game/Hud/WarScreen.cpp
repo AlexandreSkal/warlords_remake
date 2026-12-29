@@ -772,7 +772,20 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
-	else if (Id == TEXT("convert")) { Order(EWarOrder::Convert, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
+	else if (Id == TEXT("convert"))
+	{
+		// Only who has something to take; one who is at it already would begin anew, and the others go on with what they do.
+		const UWarEconomy& Rules = *GetWorld()->GetSubsystem<UWarEconomy>();
+		TArray<UWarUnit*> Takers = WarHud::Units(Side(), Selection());
+		Takers.RemoveAll([&](const UWarUnit* Unit) { return !Rules.CanConvert(*Unit) || (!bQueue && (Unit->IsConverting() || Rules.InReach(*Unit).IsEmpty())); });
+		if (!Takers.IsEmpty())
+		{
+			FWarOrder Wanted;
+			Wanted.Kind = EWarOrder::Convert;
+			Wanted.Place = Takers[0]->Place();
+			Player()->Order(Takers, Wanted, bQueue);
+		}
+	}
 	else if (Id == TEXT("stop"))
 	{
 		FWarCommand Command;
@@ -1142,6 +1155,12 @@ float AWarScreen::TakenPart(const UWarBody& Body) const
 		}
 	}
 	return Part;
+}
+
+FString AWarScreen::ConvertingText(const UWarBody& Body) const
+{
+	const bool bShown = Body.IsConverting() && Body.IsAlive() && Body.IsOnMap() && GetWorld()->GetSubsystem<UWarSight>()->Sees(Side(), Body);
+	return bShown ? FString::Printf(TEXT("%d%%"), FMath::Clamp(FMath::FloorToInt32(Body.Converting * 100.f), 0, 100)) : FString();
 }
 
 void AWarScreen::ShowRanges(bool bShow)

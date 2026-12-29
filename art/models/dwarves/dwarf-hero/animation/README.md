@@ -8,7 +8,7 @@ blender -b --factory-startup --python-exit-code 1 -P ../rig/banner.py -- <dir of
 blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <rig v002 dir> <out dir> [<clip> ...]
 blender -b --factory-startup --python-exit-code 1 -P export.py     -- <out dir>
 blender -b --factory-startup --python-exit-code 1 -P verify.py     -- <out dir> <out dir>/A_DwarfHero_*.fbx
-blender -b <out dir>/dwarf-hero-clips.blend -P render.py -- <renders dir> <clip> -90,30 -45,30 45,30
+blender -b <out dir>/dwarf-hero-clips.blend -P render.py -- <renders dir> <clip> -90,30 -45,30 45,30      # Convert: 0,30 -45,30 45,30
 python3 film.py <out dir> <renders dir> [<clip> ...]
 ```
 
@@ -18,6 +18,7 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
 | Walk | `w` | Loop of 24 frames, 78 cm/s, captured motion, the standard carried upright. |
 | Run | none | Loop of 18 frames, 452 cm/s, captured motion: the run of the match (421 cm/s at Speed 8, up to about 690 levelled). |
 | Attack | `f` | One-handed blow over the shoulder, body and right arm from captured motion (`one-hand-chop.json`); the standard stays planted and gives with him. 43 frames, `hit`: frame 24. |
+| Convert | `c` | Loop of 72 frames while he converts (T608): lifts the standard, leans it 40 degrees over his head to his right, sweeps it to his left at arm's length and plants it again. The top reaches 2.89 m. The legs stay. |
 | Death | `d` | Both pieces leave his hands, he drops on his knees and falls on his face. 52 frames, hold the last. |
 
 - The banner (`banner_sim.py`): four springs in the triangle and a chain of two links for the loose end, moved by the

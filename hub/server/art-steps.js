@@ -3,7 +3,7 @@
 // `steps` of the unit's art.json. A step counts only when the ones before it
 // count, and the steps after the concept are about one approved concept.
 import { conceptOf, levelSteps, levelsOf } from '../public/building-levels.js';
-import { loadStandards } from './unit-standard.js';
+import { converts, loadStandards } from './unit-standard.js';
 
 const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
 
@@ -41,6 +41,9 @@ function missingInUnreal(art, step, need, concept, { audited, units }) {
   return problems ? 'The Unreal audit still has ' + problems + (problems === 1 ? ' warning' : ' warnings') : null;
 }
 
+// What a step needs from this art: some clips are only for the units that convert buildings (T608).
+const needsOf = (standard, art, step) => step.needs.filter(need => need.for !== 'converters' || converts(standard, art));
+
 export function stepProgress(standard, art) {
   const concept = approvedConcept(art);
   const conceptIndex = standard.steps.findIndex(step => step.id === 'concept');
@@ -48,7 +51,7 @@ export function stepProgress(standard, art) {
   const steps = standard.steps.map((step, index) => {
     const later = index > conceptIndex;
     const mark = art.steps?.[step.id];
-    const missing = step.needs.map(need => (need.unreal
+    const missing = needsOf(standard, art, step).map(need => (need.unreal
       ? missingInUnreal(art, step, need.unreal, concept, standard)
       : missingSlot(art, need, later ? concept : null))).filter(Boolean);
     // The options may be deleted once one was chosen; anything else must still be there.
@@ -65,6 +68,7 @@ export function stepProgress(standard, art) {
     total: steps.length,
     next: steps.find(step => step.state !== 'done')?.id ?? null,
     concept: concept?.id ?? null,
+    ...(standard.converting && converts(standard, art) ? { converting: standard.converting } : {}),
     steps,
   };
 }
@@ -92,7 +96,7 @@ export function levelProgress(levels, art, level, base) {
 export function approvedStep(standard, art, id) {
   const index = standard.steps.findIndex(step => step.id === id);
   const waits = key => standard.steps.slice(index + 1).some(step => step.needs.some(need => need.approved && need.slot === key));
-  return standard.steps[index].needs.every(need => need.unreal || need.count || waits(need.slot) || art.slots[need.slot]?.status === 'approved');
+  return needsOf(standard, art, standard.steps[index]).every(need => need.unreal || need.count || waits(need.slot) || art.slots[need.slot]?.status === 'approved');
 }
 
 // Buildings have their own steps (T173): no T-pose, gear or rig.

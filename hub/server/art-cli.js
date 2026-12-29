@@ -95,6 +95,7 @@ try {
     const progress = art && await artSteps(content, art, level);
     if (!progress) throw new Error('No art steps for this unit.');
     console.log(art.name + (level === 1 ? '' : ' level ' + level) + ': ' + progress.done + ' of ' + progress.total + ' art steps');
+    if (progress.converting) console.log('CONVERTS BUILDINGS: ' + progress.converting);
     for (const entry of progress.steps) {
       const open = entry.id === progress.next;
       console.log((entry.state === 'done' ? '[x] ' : '[ ] ') + entry.id + ' - ' + entry.name +

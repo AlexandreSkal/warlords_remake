@@ -36,5 +36,6 @@ export function stepChecklist(progress, { expanded, toggle, setStep }) {
     sectionToggle('Art steps', progress.done + ' of ' + progress.total, { expanded, toggle, controls: 'art-steps-list' }),
     el('div', { id: 'art-steps-list', ...(expanded ? {} : { hidden: '' }) }, expanded ? [
       el('p', { class: 'muted' }, 'In this order. The rules are in the ', link('Art flow', standardUrl), '.'),
+      progress.converting ? el('p', {}, el('strong', {}, 'Converts buildings. '), progress.converting.replaceAll('`', '')) : null,
       el('ol', { class: 'art-steps' }, progress.steps.map(item)), errorBox] : null));
 }
