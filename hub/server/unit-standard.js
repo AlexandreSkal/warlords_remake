@@ -124,6 +124,25 @@ async function balanceSpeeds(content, art) {
   return Object.fromEntries(Object.values(art).map(key => [key, pointsOf(key.split('/')[1])]));
 }
 
+// Who takes over buildings (T608): the units with the rule `conversion`, by the name and the WBC2 id their
+// art may have, and the bodies of the heroes as "race/unit".
+async function loadConverters(content) {
+  const names = async folder => (await readdir(join(content, folder)).catch(error => { if (error.code === 'ENOENT') return []; throw error; }));
+  const units = await Promise.all((await names('balance/units')).filter(file => file.endsWith('.json')).map(file => readJson(join(content, 'balance/units', file))));
+  // A broken style file is reported by race-style.js.
+  const bodies = await Promise.all((await names('art')).filter(name => !name.includes('.')).map(async race => {
+    const style = await readJson(join(content, 'art', race, 'style.json')).catch(() => null);
+    return Array.isArray(style?.heroBodies) ? style.heroBodies.map(body => race + '/' + body?.art) : [];
+  }));
+  return [...units.filter(unit => unit?.rules?.some(rule => rule.mechanic === 'conversion')).flatMap(unit => [unit.id, unit.reference?.toLowerCase()]), ...bodies.flat()].filter(Boolean);
+}
+
+// The twelve heroes of WBC2, four of them without a balance sheet; ATHX is a Titan. Others have `hero` in their name.
+const heroCode = /^a[abdefhkmouvw]hx$/;
+const heroName = /(^|-)hero(-|$)/;
+export const converts = (standard, art) => (art.kind ?? 'unit') === 'unit'
+  && [art.unit, art.unitId, art.race + '/' + art.unit].some(name => name && (standard.converters?.includes(name) || heroCode.test(name) || heroName.test(name)));
+
 async function walkingSteps(content) {
   const mechanic = await readJson(join(content, 'mechanics/move-speed.json'));
   return mechanic?.tables.find(table => table.id === 'step')?.rows.map(row => row[1]) ?? null;
@@ -134,8 +153,8 @@ export async function loadUnitStandard(content) {
   const standard = await readJson(join(content, 'art/unit-standard.json'));
   if (!standard) return null;
   const audit = await readJson(join(content, 'art/unreal-units.json'));
-  const { summary, steps, limits, limitsNote, heroes, movement } = standard;
-  return { summary, steps, limits, limitsNote, heroes, movement, audited: audit?.audited ?? null,
+  const { summary, steps, limits, limitsNote, heroes, movement, converting } = standard;
+  return { summary, steps, limits, limitsNote, heroes, movement, converting, converters: await loadConverters(content), audited: audit?.audited ?? null,
     units: audit ? checkUnits(standard, audit, ...await Promise.all([balanceSpeeds(content, standard.art), walkingSteps(content)])) : [] };
 }
 

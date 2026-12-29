@@ -20,7 +20,7 @@ else, the standard wins.
 | 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
 | 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
 | 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
-| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same; for heroes and others that convert buildings also that | `animation/idle`, `walk`, `attack`, `death`, for who converts also `convert` |
 | 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
 | 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
 
@@ -50,6 +50,11 @@ back that step and the ones after it.
   tell the owner and make a clip near that speed. The numbers are `movement`
   in the standard; "Check animations" on `/production/unit-standard` checks
   every unit in the game against the present balance (T189).
+- Step 8, who converts (owner, 2026-12-28, T608): every hero and every unit with the rule `conversion` in
+  `content/balance/units/` needs `animation/convert`, a loop that starts and ends as it stands. `art-cli.js step` says
+  "CONVERTS BUILDINGS" from the first step on, and so do the Hub and its prompts. The rule is
+  `converting` in the standard; "The converting sheets" in `reverse-engineering/notes/sprites.md` says what each one does. First
+  made for the Dwarf Hero: `Convert` in `art/models/dwarves/dwarf-hero/animation/make_clips.py`.
 - Step 9: write `unreal/units/<unit>.json` and follow "Light units" in
   `unreal/NOTES.md` (T177).
 - Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
