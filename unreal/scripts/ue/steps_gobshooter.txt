@@ -20,7 +20,7 @@ photo {OUT}/in-game.png
 10
 name drive
 reel 1
-click 620 760 right
+click 760 880 right
 50
 click 1330 330 right
 75
@@ -52,5 +52,5 @@ reel 0
 shot {OUT}/in-match-3.png
 2
 reel 1
-170
+420
 reel 0

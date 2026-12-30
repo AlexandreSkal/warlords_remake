@@ -45,6 +45,11 @@
       "done": "2026-12-30T16:45:31.993Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T18:01:34.797Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -2377,8 +2382,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2465,7 +2470,12 @@
             "result": "pass",
             "reason": ""
           },
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "In a real match every part of the concept is there, nothing torn, strings end at the knobs, within all limits; asks for a drive over free ground and the death in the next film",
+            "date": "2026-12-30T18:01:34.676Z"
+          }
         }
       ]
     },
@@ -3212,7 +3222,7 @@
     },
     "animation/attack": {
       "approved": "v005",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -3504,6 +3514,62 @@
             "reason": "Only the string differs from the accepted v003: grows evenly as the game wants, through nothing, strict checks for each clip",
             "date": "2026-12-30T17:17:32.341Z"
           }
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-30T18:02:48.934Z",
+          "author": "claude",
+          "note": "The clip of v005. Between the shot and the next goblin the shot one waits 4 m under the ground, as a dot: the game mixes two frames, and he was seen shrinking in the seat. No frame of the film changes.",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 796266,
+              "sha256": "a133beb29c880a872758627379b082137d17d2d2f0378a1c32b6ba4188d84d87"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 799074,
+              "sha256": "2f242f6f899842b180f1d8a52f28208eaf925ce88e05954b842714e8f86816ea"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1625810,
+              "sha256": "a3b97007fa2a3a5bc0f5bbd7533f39c72576c49344e616fbe655fdc7d9f90cb4"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1352980,
+              "sha256": "63d5e3647a882f21e92cbe6d1610411c8ce0ffdf473a6d2237854144177f4212"
+            },
+            {
+              "name": "A_Gobshooter_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354076,
+              "sha256": "1f29820266438b01ac9fbe84e3be1915853c73ccffd4762336cee025856fabb4"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA06"
         }
       ]
     },
@@ -4005,6 +4071,41 @@
             "vfx/concept@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T18:01:56.625Z",
+          "author": "claude",
+          "note": "He drops before whom he hits, down within a quarter of a second, and only then the earth flies up under him: dark brown, filled, with solid clods that lie about for some seconds. The one in the seat is gone at once as he flies. More dust under the wheels.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8357401,
+              "sha256": "ca8a8a37aadda8299cbd65ca4356f803e7b74e6a4d69439b79326241c2a5ddac"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3516582,
+              "sha256": "42419ee337292532dec99e5d9252a2b2b3050262ba36de383a4706b5388e01c1"
+            }
+          ],
+          "tool": {
+            "name": "Unreal",
+            "version": "5.9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA02"
         }
       ]
     }
