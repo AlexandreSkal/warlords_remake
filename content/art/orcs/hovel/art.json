@@ -1067,8 +1067,8 @@
       "title": "Picture on the cards"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1122,7 +1122,12 @@
             }
           ],
           "tool": null,
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same building as the approved model and concept, all parts of WBC2 on the right side; 12164/6080/2190 triangles in three versions by distance; construction by Progress, own ruin, side colour changes shield cross, windings and cloth only; size right beside Goblins and Ogre.",
+            "date": "2026-12-30T19:35:49.731Z"
+          }
         }
       ],
       "title": "Hovel in the game"

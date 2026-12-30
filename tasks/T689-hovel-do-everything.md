@@ -1,7 +1,7 @@
 ---
 id: T689
 title: Hovel of the Orcs, from the approved sides to the Unreal game
-status: in_progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T689-hovel-do-everything
@@ -57,6 +57,13 @@ Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looke
 | Construction stages | v001 refused: the straw sheaves read as logs. v002 (loose stalks; also a smeared wall, flat stones, a tan shield) approved by the reviewer |
 | 3D, film | v001 refused: the wall had lost the folds and the lime of the approved sides. v002 has them as a picture of its own, `mudfold`; stages v003 with the same wall. All approved by the reviewer. Kept remark: pinholes in the straw by the top rope, 11 cm² at match size from behind |
 | Card | `picture/card` v001 approved by the reviewer, in the game |
-| Unreal | next: `/Game/Warlords/Hovel`, its own ruin (`ruin` in `hovel.py`) |
+| Unreal | `/Game/Warlords/Hovel`: 12,164 / 6,080 / 2,190 triangles by distance, work by `Progress`, own ruin, smoke, colour of the side on cross, windings and cloth. `model/assembled` v001 (match, stages, ruin, red side, film) approved by the reviewer. Imported in the primary checkout too |
+| Sheet of pictures | the primary has the one of `main` at 2aeab6e0 (with `thatch`, T688): `ember` moved, used only by the Shaman's Hut, which must be exported after that |
+| Next | the owner looks at it in the game and marks the step `game` |
+
+Remarks of the reviewer, not blocking: pinholes in the straw by the top rope (close them at the next export); the tops of the broken walls of the ruin are flat;
+the path stones have pointed facets from near; the blue looks cobalt in the shade, as in the other Orc buildings (material they share).
+
+To prove the colour of another side in a picture, stop the tick of the building first: `RTSBuilding::Show` writes the colour again in every frame.
 
 VFX: none, it has no attack and no spells.
