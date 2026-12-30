@@ -185,6 +185,105 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:26:56.740Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4394349,
+              "sha256": "29e37e2081d3a56940e9d7314a5cb895ef172561ca6248957fb7260de93f655a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Closest to WBC2, true proportions of a monitor lizard; the blue is dull, no battle picture yet"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Stone monitor"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:26:57.769Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2761452,
+              "sha256": "4ca3a9e793b2f81bc83f7ca27dc864b985b422974f07b343a95ae08c422bd81a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "After the myth, crown of horns and raised neck; near to a dragon, no battle picture yet"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "King of serpents"
+    },
+    "concept/option-d": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:26:58.749Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2931661,
+              "sha256": "a732412f3543b3a447ea3f0ccd9f712f831bc43409498553123fcf0cc9200dc2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Armour of basalt, widest blue seen from above; a lump under the belly and a smudged front foot in the third view, no battle picture yet"
+          },
+          "code": "VD01"
+        }
+      ],
+      "title": "Living rock"
     }
   },
   "steps": {
