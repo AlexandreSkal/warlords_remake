@@ -520,6 +520,186 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:27.202Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844996,
+              "sha256": "9efe65dc192b9f16134e8de9e67c0ff565a8bd47e4ec1fb273bd424fd0e3d4f3"
+            },
+            {
+              "name": "goblin-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10106672,
+              "sha256": "9d5d6e02158ccbcfe839fe1824a3a341fc7675ec28384b393be69cba1fd03f3d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Goblin Tower: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:27.424Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2540487,
+              "sha256": "72652e844f2abb9a31d310f2038990efea5ab89c4699e57673136adfd1a23a7b"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1826847,
+              "sha256": "3cfcc872d3f15e77f912d8383a843e1d56064789cabc10bedd736b997a0ef34d"
+            },
+            {
+              "name": "goblin-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7285488,
+              "sha256": "779d5567dd1c2028d9b2d8393276430a57ffc3f31932e61aef780884f05e6cc1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Goblin Tower pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:27.763Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2349113,
+              "sha256": "b26de46e99c4ed1b8296237b7db7570beed19391ab0685e06f5771f73bd2b567"
+            },
+            {
+              "name": "goblin-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7171912,
+              "sha256": "ffeedc37bd0d4a77e294195f555264d6e2ee9eb6d9f01e28198ad6c0d988cff5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:27.984Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2407070,
+              "sha256": "db7359f70a655c5c1e17f8be551102d28499ecef0e3c50aaf91f1f30ff26bc1b"
+            },
+            {
+              "name": "goblin-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7637804,
+              "sha256": "41eef8055a218c93860b685130e6d9f7991775b528d063ae767b5c4e559fc2fa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:28.225Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 594276,
+              "sha256": "13274289aba03d81855cf82584baf94eb54f7092653aeb4fecf8e4bcb0f1df71"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }
