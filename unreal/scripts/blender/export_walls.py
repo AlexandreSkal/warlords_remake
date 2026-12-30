@@ -62,7 +62,7 @@ told = {}
 for kind in [k for k in ("stone", "wood", "bone") if (LIGHT / k).is_dir()]:  # one wall alone may be written again
     wall = kind.capitalize()
     for file in sorted((LIGHT / kind).glob("*.glb")):
-        if file.stem == "End":  # of the bone wall, only for the pictures of the Hub
+        if file.stem.startswith("Free"):  # of the bone wall, only for the pictures of the Hub
             continue
         name = f"SM_{wall}{file.stem}"
         t, when, tone = read(file)

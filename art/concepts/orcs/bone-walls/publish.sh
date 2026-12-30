@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Bone Walls in the Hub, for review (the reviewer or the owner approves, never this script), T692:
 #   publish.sh <folder of look_light.py> <stages|models|film>        models also wants HIGH=<folder of make_high.py> and look.py's picture in it
-# Pictures: look_light.py <light> <folder> bone sheet:-45,sheet:0,sheet:135,yard:-25 2000 <moment>, and sides 4600 <moment>.
+# Pictures: look_light.py <light> <folder> bone sheet:-45,sheet:0,sheet:135,yard:-25 2000 <moment>, and sides 5600 <moment>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); h=$1 what=$2; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 tool='{"provider":"blender","model":"Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"}'
@@ -16,8 +16,8 @@ for s in 1 2; do
       magick "$h/light-bone-sheet_-45-$at.png" "$h/light-bone-sheet_0-$at.png" "$h/light-bone-sheet_135-$at.png" -background '#8a8a8a' -alpha remove -alpha off -append "$d/sheet.png"
       cp "$h/light-bone-yard_-25-$at.png" "$d/in-game.png"
       new concept stage-$s "$name" "The work at $at of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match" "$d/sheet.png" "$d/in-game.png"
-      i=0; for f in block-front:-8.6 wall-front:-2.6 wall-end:2.6 block-side:8.0; do                # 200 px a metre, the picture is 23 m wide
-        flat "$h/light-bone-sides-$at.png" "$d/${f%:*}.png" -gravity west -crop "1200x1600+$(awk "BEGIN{print int((11.5+${f#*:})*200-600)}")+0" +repage; done
+      i=0; for f in block-front:-10.2 wall-front:-3.2 wall-end:3.4 block-side:10.2; do                # 200 px a metre, the picture is 28 m wide
+        flat "$h/light-bone-sides-$at.png" "$d/${f%:*}.png" -gravity west -crop "1400x1600+$(awk "BEGIN{print int((14+${f#*:})*200-700)}")+0" +repage; done
       new views stage-$s "$name: quatro lados" "The same work straight on, as in the approved views of the finished wall" "$d"/{block-front,wall-front,wall-end,block-side}.png ;;
     models)
       cp "$h/light-bone-yard_-25-$at.png" "$d/stage-$s-game-angle.png"; cp "$h/walls-bone-stage-$s.glb" "$d/bone-walls-stage-$s.glb"

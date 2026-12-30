@@ -12,7 +12,7 @@ from pathlib import Path
 import bpy
 import kit
 import numpy as np
-from kit import ASLANT, OPEN, STEP, UNDER, Matrix, Placed, Vector, low_bar, low_box, move, part, pole, scaffold, solid
+from kit import ASLANT, OPEN, STEP, UNDER, Matrix, Placed, Vector, low_bar, low_box, move, part, pole, solid
 from mathutils import noise
 
 SKULLS = Path.home() / "Projects/warlords-media/art/orcs/bone-walls/work/skull"
@@ -52,9 +52,10 @@ def mass():
 
 def worn_blue():
     n = solid.Nodes("wornblue")
+    long = n.add("ShaderNodeTexNoise", {"Vector": n.add("ShaderNodeMapping", {"Vector": n.add("ShaderNodeNewGeometry"), "Scale": (1.6, 1.6, 16)}), "Scale": 1.0, "Detail": 5})     # scratches along the wall
     c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(2.2), .35, .7), .30), (.030, .082, .275, 1), (.018, .045, .150, 1))
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(4.5, 10), .54, .63), .85), c, (.075, .040, .024, 1))
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(11, 8), .60, .66), .5), c, (.34, .33, .31, 1))
+    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(2.6, 10), .55, .64), .85), c, (.075, .040, .024, 1))
+    c = n.mix(n.math("MULTIPLY", n.ramp(long, .66, .70), .45), c, (.26, .25, .26, 1))
     c = n.mix(n.math("MULTIPLY", n.edge(.05), .7), c, (.16, .10, .065, 1))
     return n.finish(c, .72, 0, n.noise(8, 6), .4, .02)
 
@@ -70,8 +71,7 @@ def materials():
         "ledge": solid.stone("ledge", (.040, .022, .015, 1), (.12, .070, .048, 1), 2.4),
         "oak": solid.wood("rawpole", (.060, .036, .021, 1), (.255, .155, .088, 1), (.38, .26, .16, 1), .5, .3),
     })
-    kit.core_block = lump
-    solid.M["packed"] = solid.stone("packed", (.050, .021, .013, 1), (.19, .092, .055, 1), 3.4)
+    solid.M["packed"] = solid.stone("packed", (.036, .013, .009, 1), (.150, .054, .032, 1), 3.4)
 
 
 def lump(i):
@@ -84,6 +84,43 @@ def lump(i):
         o = chips("chip", -.42, .42, -.42, .42, 0, 12, (.03, .09))
         o.data.transform(Matrix.Translation((0, 0, .95)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
     return part(f"core-{i}", low_box((-.5, .5), (-.5, .5), (0, 1)), make)
+
+
+def earth(x, y, high, start=.06, end=.56, until=.86):
+    """The inside: lumps of earth in uneven courses. They run into each other, so that no light falls through the joints."""
+    made, n, rnd = [], max(round(high / .62), 1), random.Random(round((x[1] - x[0]) * 100 + high * 7))
+
+    def shares(low, high, wide):
+        k = max(round((high - low) / wide), 1)
+        at = [low + (high - low) * (i + (rnd.uniform(-.28, .28) if 0 < i < k else 0)) / k for i in range(k + 1)]
+        return list(zip(at, at[1:]))
+    for r in range(n):
+        lumps = [(a, b) for b in shares(*y, 1.0) for a in shares(*x, rnd.uniform(.9, 1.4))]
+        for i, ((x0, x1), (y0, y1)) in enumerate(lumps):
+            h, k = high / n, (r + (i + rnd.random()) / (len(lumps) + 1)) / n
+            m = Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, h * r - .02)) @ Matrix.Rotation(rnd.uniform(-.03, .03), 4, "Z")
+            made.append(Placed(lump(rnd.randrange(3)), m @ Matrix.Diagonal((x1 - x0 + .06 + rnd.uniform(0, .04), y1 - y0 + .06 + rnd.uniform(0, .04), h + .05 + rnd.uniform(-.02, .03), 1)), start + (end - start) * k, until + .001 * r))
+    return made
+
+
+def binding():
+    """Hemp round a joint of the scaffold."""
+    def make():
+        for i in range(4):
+            solid.rope("rope", [(.115 * math.cos(q / 12 * math.tau), .115 * math.sin(q / 12 * math.tau), -.09 + .06 * i + .02 * math.sin(q / 12 * math.tau)) for q in range(13)], .036)
+    return part("binding", low_bar([((0, 0, -.14), .14), ((0, 0, .14), .14)], 6), make, True)
+
+
+def stage(width, high):
+    """The scaffold before a face at y = 0: raw poles on both sides of the deck, bound with hemp at every joint."""
+    made, deck = [], part("plank", low_box((-.5, .5), (-.15, .15), (0, .07), "xXyYZz"), lambda: solid.box("plank", (-.5, .5), (-.15, .15), (0, .07), bevel=.01, uneven=.02))
+    for x in (-width / 2 + .35, width / 2 - .35):
+        made += [Placed(pole("pole", 5.2), move(x, -1.12), .20, .93), Placed(pole("pole-short", 2.5), move(x, -.24) @ Matrix.Diagonal((1, 1, high / 2.5, 1)), .205, .92),
+                 Placed(pole("ledger", 1.25, .06), move(x + .12, -.06, high - .10, 0, 90), .24, .91),
+                 Placed(binding(), move(x + .03, -1.12, high - .10), .245, .912), Placed(binding(), move(x + .03, -.24, high - .10), .25, .911)]
+    for i in range(3):
+        made.append(Placed(deck, move(0, -.36 - .31 * i, high) @ Matrix.Diagonal((width - .1, 1, 1, 1)), .27 + .01 * i, .90 - .005 * i))
+    return made
 
 
 # ---------------------------------------------------------------- shapes of the detail
@@ -152,7 +189,7 @@ def small_skull():
     return part("skull-small", light_skull("small", m), lambda: skull_at("small", m), True)
 
 
-def leg(name, long, r=.15, segs=6):
+def leg(name, long, r=.15, segs=8):
     """A leg bone that stands: a shaft, thicker at its ends, with two cheeks above and two below (knob() of kit/round.py)."""
     def width(k):
         return r * (.86 + .55 * abs(2 * k - 1) ** 4)
@@ -164,7 +201,7 @@ def leg(name, long, r=.15, segs=6):
             for s in (-1, 1):
                 prof = [(-.17, .02), (-.15, .10), (-.08, .165), (.02, .185), (.10, .15), (.16, .08), (.175, .01)]
                 stained(solid.tube("bone", [(s * r * .92, -.01, z + end * h) for h, _ in prof], [q * r / .15 for _, q in prof], 18), lambda c: .25)
-    rows = [((0, 0, .0), r * 1.25), ((0, 0, .24), r * 1.95), ((0, 0, .46), r * 1.10), ((0, 0, long / 2), r * .88), ((0, 0, long - .46), r * 1.10), ((0, 0, long - .24), r * 1.95), ((0, 0, long), r * 1.25)]
+    rows = [((0, 0, .0), r * 1.25), ((0, 0, .12), r * 1.85), ((0, 0, .28), r * 1.80), ((0, 0, .46), r * 1.10), ((0, 0, long / 2), r * .88), ((0, 0, long - .46), r * 1.10), ((0, 0, long - .28), r * 1.80), ((0, 0, long - .12), r * 1.85), ((0, 0, long), r * 1.25)]
     low = [f for f in low_bar(rows, segs, (False, True)) if sum(q[1] for q in f) / len(f) < r * .75]     # what looks into the wall is not seen
     return part(name, [tuple((x, y * .82, z) for x, y, z in f) for f in low], make, True)
 
@@ -191,14 +228,15 @@ def horn(name, high, r, lean, bend, segs=6, k=5):
 
 
 # ---------------------------------------------------------------- faces of a wall, front at y = 0, x from a to b
-def foot(name, a, b):
+def foot(name, a, b, corner=0.0):
+    """`corner`: how far it leans in at its two ends, where it meets another one."""
     def make():
         slab("mass", a, b, 0, FOOT, -.02, .06)
         solid.box("mass", (a, b), (-.04, .3), (FOOT - .1, FOOT), bevel=.02, uneven=.02)
         n = max(round((b - a) / .30), 1)
         solid.lumps("grey", [((min(max(a + (b - a) * (i + random.uniform(.2, .8)) / n, a + .12), b - .12), .03, z + random.uniform(-.04, .04)), random.uniform(.10, .17)) for z in (.13, .36) for i in range(n)], rough=.22, detail=2)
         chips("chip", a, b, .02, FOOT, -.03, round((b - a) * 9), (.03, .07))
-    return part(name, [((a, -.10, 0), (b, -.10, 0), (b, -.05, FOOT), (a, -.05, FOOT)), ((a, -.05, FOOT), (b, -.05, FOOT), (b, .1, FOOT), (a, .1, FOOT))], make)
+    return part(name, [((a, -.10, 0), (b, -.10, 0), (b - corner, -.05, FOOT), (a + corner, -.05, FOOT)), ((a + corner, -.05, FOOT), (b - corner, -.05, FOOT), (b - corner, .28, FOOT), (a + corner, .28, FOOT))], make)
 
 
 def band(name, a, b):
@@ -209,7 +247,7 @@ def band(name, a, b):
         solid.box("wornblue", (a, b), (.02, .3), (h - .1, h), bevel=.03, uneven=.02)
         chips("mass", a, b, -.04, .05, .02, round((b - a) * 7), (.05, .10))
         chips("mass", a, b, h - .05, h + .04, .03, round((b - a) * 5), (.05, .09))
-    return part(name, [((a, 0, 0), (b, 0, 0), (b, 0, h), (a, 0, h)), ((a, 0, h), (b, 0, h), (b, SUNK + .05, h), (a, SUNK + .05, h))], make)
+    return part(name, [((a, 0, 0), (b, 0, 0), (b, 0, h), (a, 0, h)), ((a, 0, h), (b, 0, h), (b, .28, h), (a, .28, h))], make)
 
 
 def panel(name, a, b, top):
@@ -315,7 +353,7 @@ def section(width=STEP, tag=""):
         made.append(Placed(cap(), move((b if turn == 0 else a) + (-.01 if turn == 0 else .01), 0, 0, 90 if turn == 0 else -90), .70))
     made.append(Placed(floor(f"floor{tag}", a, b, THICK - .1), move(z=BED + .02), SHELF + .02))
     made += bed(a, b, THICK - .30, BED - .05, .08, 692 + n, *SKULLS_ON)
-    return made, kit.core((a, b), (-THICK + SUNK + .06, THICK - SUNK - .06), LOW + .3, *EARTH) + scaffold(width, -THICK, 2.5)
+    return made, earth((a, b), (-THICK + SUNK + .06, THICK - SUNK - .06), LOW + .3, *EARTH) + [Placed(p.part, move(0, -THICK) @ p.matrix, p.start, p.end) for p in stage(width, 2.5)]
 
 
 def cap():
@@ -324,14 +362,24 @@ def cap():
     return part("cap", [((-a, 0, 0), (a, 0, 0), (a, 0, h), (-a, 0, h))], lambda: (slab("mass", -a, a, 0, h, 0, .06), chips("chip", -a, a, 0, h, 0, 60, (.03, .07))))
 
 
-def end():
-    """The end of a wall as on the approved sheet. Only for pictures: in the game a block stands at every end."""
-    a, k = THICK - SUNK, move(turn=90)
-    made = [Placed(foot("foot-end", -THICK - .10, THICK + .10), k, .05), Placed(band("band-end", -THICK, THICK), k @ move(z=FOOT), PAINT), Placed(panel("panel-end", -a, a, LOW), k @ move(0, SUNK, BAND), SKIN + .03),
-            Placed(cornice("cornice-end", -THICK, THICK, OUT), k @ move(z=LOW), SHELF), Placed(rim("rim-end", -.8, .8), k @ move(0, .18, BED), SHELF + .03), Placed(big_skull(), k @ move(0, SUNK, BAND + .32), FACES)]
-    for s in (-1, 1):
-        made += [Placed(leg("leg", LOW - BAND), k @ move(s * (a - .2), SUNK - .02, BAND), LEGS), Placed(big_horn(), k @ move(s * (THICK - .16), .2, BED, 45 * s) @ Matrix.Scale(.9, 4), HORNS)]
-    return made, kit.core((-.93, -SUNK - .04), (-a + .09, a - .09), LOW + .27, *EARTH)
+def free(both=True):
+    """A section that ends in the open, as on the approved sheet; `both` ends, or only the right one. Only for pictures: in the game a block stands
+    at every end."""
+    a, w, made = THICK - SUNK, STEP / 2, []
+    for p in section()[0]:
+        name = p.part.name
+        if name == "cap" and (both or p.matrix.translation.x > 0):
+            continue
+        q = {"foot": lambda: foot("foot-free", -w - .10, w + .10, .05), "panel": lambda: panel("panel-free", -w + SUNK, w - SUNK, LOW) if both else p.part, "cornice": lambda: cornice("cornice-free", -w, w, OUT)}.get(name)
+        made.append(Placed(q() if q else p.part, p.matrix, p.start, p.end))
+    for s in (1, -1) if both else (1,):
+        k = move(s * w, 0, 0, 90 * s)
+        made += [Placed(foot("foot-end", -THICK - .10, THICK + .10, .05), k @ move(z=-LOWER), .05), Placed(band("band-end", -THICK, THICK), k @ move(z=FOOT - LOWER), PAINT), Placed(panel("panel-end", -a, a, LOW), k @ move(0, SUNK, BAND), SKIN + .03),
+                 Placed(cornice("cornice-end", -THICK, THICK, OUT), k @ move(z=LOW - .003), SHELF), Placed(rim("rim-end", -.8, .8), k @ move(0, .18, BED), SHELF + .03), Placed(big_skull(), k @ move(0, SUNK, BAND + .32), FACES)]
+        for t in (-1, 1):
+            made += [Placed(leg("leg", LOW - BAND), k @ move(t * (a - .2), SUNK - .02, BAND), LEGS), Placed(big_horn(), k @ move(t * (THICK - .16), .2, BED, 45 * t) @ Matrix.Scale(.9, 4), HORNS)]
+    inner = -w + SUNK + .06 if both else -w
+    return made, earth((inner, w - SUNK - .06), (-a + .06, a - .06), LOW + .3, *EARTH) + [Placed(p.part, move(0, -THICK) @ p.matrix, p.start, p.end) for p in stage(STEP, 2.5)]
 
 
 def stub():
@@ -350,7 +398,7 @@ def post():
     made = []
     for q in range(4):
         k, d = move(turn=90 * q), .004 * q
-        made += [Placed(foot("foot-post", -HALF - .10, HALF + .10), k @ move(0, -HALF, -LOWER * (q % 2)), .05 + d), Placed(band("band-post", -HALF, HALF), k @ move(0, -HALF, FOOT - LOWER * (q % 2)), PAINT + d),
+        made += [Placed(foot("foot-post", -HALF - .10, HALF + .10, .05), k @ move(0, -HALF, -LOWER * (q % 2)), .05 + d), Placed(band("band-post", -HALF, HALF), k @ move(0, -HALF, FOOT - LOWER * (q % 2)), PAINT + d),
                  Placed(panel("panel-post", -HALF + SUNK - .04, HALF - SUNK + .04, HIGH), k @ move(0, -HALF + SUNK, BAND), SKIN + .03 + d), Placed(cornice("cornice-post", -HALF, HALF, OUT), k @ move(0, -HALF, HIGH - (.003 * (q % 2))), SHELF + d),
                  Placed(rim("rim-post", -HALF + .3, HALF - .3), k @ move(0, -HALF + .18, TOP), SHELF + .03 + d), Placed(big_skull("skull-post", 1.85), k @ move(0, -HALF + SUNK, BAND + .42), FACES + .01 * q)]
         for s in (-1, 1):
@@ -361,7 +409,7 @@ def post():
     made.append(Placed(floor("floor-post", -HALF + .1, HALF - .1, HALF - .1), move(z=TOP + .02), SHELF + .02))
     made += bed(-HALF + .36, HALF - .36, HALF - .36, TOP - .05, .42, 7, *SKULLS_ON, gap=.47)
     side = HALF - SUNK - .06
-    return made, kit.core((-side, side), (-side, side), HIGH + .3, *EARTH) + scaffold(4.0, -HALF, 3.0)
+    return made, earth((-side, side), (-side, side), HIGH + .3, *EARTH) + [Placed(p.part, move(0, -HALF) @ p.matrix, p.start, p.end) for p in stage(4.0, 3.0)]
 
 
 def gate():
@@ -393,12 +441,12 @@ def gate():
     made += bed(-4, 4, THICK - .30, top - .05, .08, 9, *SKULLS_ON)
     site = []
     for s in (-1, 1):
-        site += kit.core(tuple(sorted((s * (OPEN + .07), s * 3.98))), (-THICK + SUNK + .06, THICK - SUNK - .06), UNDER, .02, .45)
+        site += earth(tuple(sorted((s * (OPEN + .07), s * 3.98))), (-THICK + SUNK + .06, THICK - SUNK - .06), UNDER, .02, .45)
     beam = part("beam", low_box((-.5, .5), (-.14, .14), (0, .28), "xXyYZz"), lambda: solid.box("oak", (-.5, .5), (-.14, .14), (0, .28), bevel=.02, uneven=.02))
     for y in (-.7, .7):
         site.append(Placed(beam, move(0, y, UNDER - .3) @ Matrix.Diagonal((6.7, 1, 1, 1)), .47, .93))
         site += [Placed(pole("prop", 4.5, .12), move(x, y), .45, .94) for x in (-2.2, 0, 2.2)]
-    fill = kit.core((-3.98, 3.98), (-THICK + .12, THICK - .12), CORNICE, .55, .76)
+    fill = earth((-3.98, 3.98), (-THICK + .12, THICK - .12), CORNICE, .55, .76)
     for t in fill:
         t.matrix = Matrix.Translation((0, 0, UNDER + .02)) @ t.matrix
     return made, site + fill
@@ -430,4 +478,4 @@ def leaf():
 
 
 def meshes():
-    return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Gate": gate(), "Leaf": leaf(), "End": end()}
+    return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Gate": gate(), "Leaf": leaf(), "Free": free(), "FreeOne": free(False)}

@@ -663,15 +663,15 @@ def sheet(turn=0):
     """The three figures of a sheet of the bone wall: a block, a section, both joined; each turned on its own place, side by side."""
     k = math.radians(turn)
     side = Vector((math.cos(k), math.sin(k), 0))        # to the right in the picture
-    return [(m, Matrix.Translation(side * x) @ move(at, turn=180 if at == -2 and m == "End" else 0)) for x, m, at in ((-7.6, "Post", 0), (-.6, "Section", 0), (-.6, "End", 2), (-.6, "End", -2), (6.8, "Post", -2.0), (6.8, "Section", 2.0), (6.8, "End", 4.0))]
+    return [(m, Matrix.Translation(side * x) @ move(at)) for x, m, at in ((-7.6, "Post", 0), (-.6, "Free", 0), (6.8, "Post", -2.0), (6.8, "FreeOne", 2.0))]
 
 
 def sides():
     """Straight on, as the approved sides: block, wall, end of the wall, block from its side. The last two are turned to the eye."""
-    return [("Post", move(-8.6)), ("Section", move(-2.6)), ("End", move(2.6, turn=-90)), ("Post", move(8.0, turn=90))]
+    return [("Post", move(-10.2)), ("Free", move(-3.2)), ("Free", move(3.4, turn=-90)), ("Post", move(10.2, turn=90))]
 
 
 def yard():
-    """A bent wall as on the in-game picture of the approved concept of the bone wall."""
-    made = [("Post", move(-10)), ("Post", move(6)), ("Post", move(6, 12))]
+    """A bent wall as on the in-game picture of the approved concept of the bone wall; a block turns with its wall, as in the match."""
+    made = [("Post", move(-10)), ("Post", move(6)), ("Post", move(6, 12, turn=90))]
     return made + [("Section", move(x)) for x in (-6, -2, 2)] + [("Section", move(6, y, turn=90)) for y in (4, 8)]

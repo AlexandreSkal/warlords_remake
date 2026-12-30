@@ -78,7 +78,7 @@ for view in VIEWS:
         pitch, wide, tall, mid = 0 if turn == 0 else 34, 23, 12, (0, 0, 2.6)
     elif view == "sides":
         put(kit.sides())
-        wide, tall, mid = 23, 8, (0, 0, 3.2)
+        wide, tall, mid = 28, 8, (0, 0, 3.2)
     else:
         put(kit.scene(KIND, view != "game"))
         turn = {"left": 90, "back": 180, "right": 270}.get(view, 0)

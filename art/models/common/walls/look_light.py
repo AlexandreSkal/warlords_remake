@@ -174,6 +174,7 @@ for view in VIEWS:
         print("MADE", name, sum(len(p.vertices) - 2 for o in scene.collection.objects if o.type == "MESH" for p in o.data.polygons), "triangles", flush=True)
         continue
     pitch, turn, wide, tall, mid = 0, 0, 42, 12, (0, 0, 4.2)
+    scene.render.film_transparent = True
     if view.startswith("one-"):
         put([(view[4:], Matrix())])
         pitch, turn, wide, tall, mid = 30, 28, 11, 9, (0, 0, 3)
@@ -184,12 +185,12 @@ for view in VIEWS:
     elif view.startswith("sheet") or view == "sides":  # as in look.py
         turn = int(view[6:] or -45) if view != "sides" else 0
         put(kit.sides() if view == "sides" else kit.sheet(turn))
-        pitch, wide, tall, mid = (0, 23, 8, (0, 0, 3.2)) if view == "sides" else (0 if turn == 0 else 34, 23, 12, (0, 0, 2.6))
+        pitch, wide, tall, mid = (0, 28, 8, (0, 0, 3.2)) if view == "sides" else (0 if turn == 0 else 34, 23, 12, (0, 0, 2.6))
     elif view.startswith("yard"):  # yard:<turn>: a bent wall on the ground, in the camera of the match
         turn = int(view[5:] or 0)
         put(kit.yard())
         ground()
-        pitch, wide, tall, mid = 38, 34, 21, (-1, 4.2, 1.5)
+        pitch, wide, tall, mid = 38, 35, 22, (-1, 5, 1.5)
         scene.render.film_transparent = False
     elif view == "aslant":
         put(aslant())
