@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Matrix, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../rig')]
 from captured import curve
-from gob import BRACED, LIMP, REACH, SIT, TUMBLE, WAVE, mix, through
+from gob import BRACED, LIMP, REACH, SIT, TUMBLE, WAVE, both, mix, through
 from machine import R, RUN, SEAT_Y, SEAT_Z
 from state import Machine
 FPS, SHOT = 24, 22                                                                                # SHOT: the first frame without the goblin
@@ -55,13 +55,19 @@ def attack(f):
         up = ease(f, 3, 7) * (1 - ease(f, 10, 13)); shake = wave((f - 5) / 4.5) * up; g = through(SIT, REACH, WAVE, ease(f, 1, 7)); x, y, z = g['hand_r']; g['hand_r'] = (x + .13 * shake * up, y - .05 * shake, z - .02 * abs(shake)); a, b, c = g['finger_r']; g['finger_r'] = (a + .8 * shake, b, c)
         g = through(g, REACH, BRACED, ease(f, 10, 18)) if f > 10 else g
         state['gob'] = add(g, lean=2 * shake, nod=-6 * up, look=8 * shake); return state
-    if f < 40: state['gob'] = None; return state
-    t = min((f - 40) / 9, 1); land = ease(f, 45, 51); jump = {**SIT, 'lean': (20, 34, 44, 50, 20), 'p': (0, .125, .135)}                                                                     # the next one climbs in over the back, from behind the winch
+    if f < 35: state['gob'] = None; return state
+    land = ease(f, 45, 51); jump = {**SIT, 'lean': (20, 34, 44, 50, 20), 'p': (0, .125, .135)}                                                                     # the next one runs up behind the tail and leaps over winch and back into the seat
     for s in 'lr': jump['hand_' + s] = (.30, -.32, .42); jump['foot_' + s] = (.13, -.10, -.02)
-    y, z = SEAT_Y + 1.60 * (1 - t) ** 1.2 - state['seat'], SEAT_Z - .55 * (1 - t) ** 2 + 2.05 * t * (1 - t)
-    state['gob'] = add(mix(jump, SIT, land), lean=5 * hop(f, 48, 51, 1)); state['size'] = ease(f, 39, 42)
-    if t < 1: state['hop'] = place(0, y, z, 0, 14 * (1 - t))
+    y, z = keys(f, (35, 2.75), (37, 2.62), (40, 1.95), (43, 1.14), (46, .68), (49, SEAT_Y), (51, SEAT_Y)), keys(f, (35, .10), (37, .16), (40, 1.38), (43, 1.90), (46, 1.62), (49, SEAT_Z), (51, SEAT_Z))
+    air = {**jump, 'lean': (6, 14, 20, 24, 10), **both(hand=(.46, -.22, .84), elbow=(.9, .5, -.4), finger=(.4, -.5, .8), palm=(-.3, -.8, -.3), foot=(.15, -.30, .16), toe=(.2, -.9, -.2))}      # arms thrown up, legs drawn in
+    state['gob'] = add(mix(mix(jump, air, ease(f, 37, 41)), SIT, land), lean=5 * hop(f, 48, 51, 1)); state['size'] = ease(f, 33, 37)
+    if f < 49: state['hop'] = place(0, y, z, 0, 14 * (1 - ease(f, 40, 49)))
     return state
+
+
+def torn(f):
+    """The string tears at the knobs: both halves whip back to the seat and their stumps hang there, swinging."""
+    k = [(3, (.90, -1.78, .06)), (5, (.95, -.70, .42)), (7, (.62, .22, .34)), (10, (.16, .22, -.34)), (13, (.03, -.02, -.42)), (16, (.07, .10, -.41)), (20, (.05, .06, -.42)), (60, (.05, .06, -.42))]; x, y, z = (keys(f, *[(a, p[i]) for a, p in k]) for i in range(3)); return {'l': (x, y, z), 'r': (-x, y, z)}
 
 
 def death(f):
@@ -70,11 +76,11 @@ def death(f):
     loose = {'wheel_fl': (.635 + 1.0 * glide(f, 4, 17), -1.30 + .82 * glide(f, 4, 17), 10 * glide(f, 4, 16), 88 * fall(f, 5, 16) - abs(ring(f, 16, 6, 5, 4)) * (f >= 16), 24 * glide(f, 1, 10)),       # behind the horns, not through them
              'wheel_fr': (-.635 - .86 * go, -1.30 + .74 * go, 48 * go, 88 * fall(f, 13, 26) - abs(ring(f, 26, 6, 5, 4)) * (f >= 26), -70 * go)}
     if f < 5: loose = {'wheel_fl': (.635, -1.30, 0, 0, 0), 'wheel_fr': (-.635, -1.30, 0, 0, 0)}; loose = loose if f > 1 else None
-    jolt = hop(f, 1, 5, 1); t = min(max((f - 4) / 17, 0), 1); state = dict(loose=loose, ground=f > 4, tip=(1.6 * jolt + 8.5 * drop + ring(f, 11, -1.2, 6, 4) * (f >= 11), 4.5 * fall(f, 5, 13), .03 * jolt - .47 * drop + hop(f, 11, 16, .05)),
-        winch=-120 * glide(f, 6, 26), seat=.42 * glide(f, 6, 14), broken=46 * fall(f, 9, 15) + ring(f, 15, 6, 5, 4) * (f >= 15), limbs=[k * glide(f, 5, 8) + ring(f, 8, r, 5, 3) * (f >= 8) for k, r in ((-9, -2), (-15, -3), (-13, -4))])
+    jolt = hop(f, 1, 5, 1); t = min(max((f - 4) / 17, 0), 1); state = dict(loose=loose, ground=f > 4, tip=(1.6 * jolt + 6.4 * drop - hop(f, 11, 16, 1.0) - hop(f, 16, 19, .3), 4.5 * fall(f, 5, 13), .03 * jolt),
+        winch=-120 * glide(f, 6, 26), seat=.42 * glide(f, 10, 19), cord=torn(f) if f > 3 else None, broken=46 * fall(f, 9, 15) + ring(f, 15, 6, 5, 4) * (f >= 15), limbs=[k * glide(f, 5, 8) + ring(f, 8, r, 5, 3) * (f >= 8) for k, r in ((-9, -2), (-15, -3), (-13, -4))])
     if f <= 4: state['gob'] = add(SIT, lean=-6 * jolt, nod=-10 * jolt); return state
     state['gob'] = through(SIT, TUMBLE, LIMP, ease(f, 3, 20)); bounce = hop(f, 21, 27, .10)
-    state['hop'] = place(-1.42 * t ** .9 - .10 * glide(f, 21, 30), SEAT_Y + .10 * t, SEAT_Z + (.08 - SEAT_Z) * t ** 1.5 + 2.1 * t * (1 - t) + bounce, -34 * t, 0); return state
+    state['hop'] = place(-1.42 * t ** .9 - .10 * glide(f, 21, 30), SEAT_Y + .10 * t, SEAT_Z + (.08 - SEAT_Z) * t ** 1.5 + 2.1 * t * (1 - t) + .55 * hop(f, 4, 13, 1) + bounce, -34 * t, 0); state['lies'] = f > 21; return state
 
 
 def pushed(f):
@@ -83,8 +89,8 @@ def pushed(f):
 
 
 CLIPS = {'Idle': dict(at=idle, frames=97, loop=True, wbc2='stand', wbc2Frames=[1]),
-         'Walk': dict(at=roll(48, 3.4, .55, .5, 2), frames=49, loop=True, wbc2='w', turns=1),
-         'Run': dict(at=roll(24, 4.2, 1.1, .9, 9), frames=25, loop=True, wbc2='w', turns=1),
+         'Walk': dict(at=roll(48, 2.1, .55, .5, 2), frames=49, loop=True, wbc2='w', turns=1),
+         'Run': dict(at=roll(24, 2.9, 1.1, .9, 9), frames=25, loop=True, wbc2='w', turns=1),
          'Attack': dict(at=attack, frames=51, loop=False, wbc2='f', events={'release': SHOT}, wbc2Frames=[1, 3, 5, 7, 9, 11, 14, 17, 20, 22, 25, 28, 32, 36, 41, 48]),
          'Death': dict(at=pushed, frames=60, loop=False, wbc2='d')}
 

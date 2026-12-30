@@ -42,7 +42,7 @@ bm.to_mesh(o.data); bm.free(); o.data.update()
 data = bpy.data.armatures.new('Armature'); rig = bpy.data.objects.new('Armature', data); bpy.context.scene.collection.objects.link(rig)
 bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
 for name, parent, at in BONES:
-    e = data.edit_bones.new(name); e.head = at; e.tail = at + V((0, .15, 0)); e.align_roll(V((0, 0, 1)))
+    e = data.edit_bones.new(name); e.head = at; e.tail = at + ((CORD[name[-1]][1] - at).normalized() if name.startswith('cord') else V((0, 1, 0))) * .15; e.align_roll(V((0, 0, 1)))
     if parent: e.parent = data.edit_bones[parent]
 for name in GOBLIN: head, tail, z = rest[name]; e = data.edit_bones.new(name); e.head = head; e.tail = tail; e.align_roll(z); e.parent = data.edit_bones['seat' if name == 'goblin' else above[name]]
 bpy.ops.object.mode_set(mode='OBJECT')
@@ -73,7 +73,7 @@ bow = np.flatnonzero(of('bow')); cord = set()
 for s in (1, -1): cord |= shell(int(min(bow, key=lambda i: (V(co[i]) - V((s * RING.x, RING.y, RING.z))).length)))
 for i in bow:
     x, y, z = co[i]; s = 'l' if x > 0 else 'r'; x = abs(x)
-    if i in cord: W[i, ix['seat'] if y > -.2 else ix[f'bow_{s}_03']] = 1; continue
+    if i in cord: W[i, ix['cord_' + s]] = 1; continue
     a, b, c = ramp(x, .236, .25), ramp(x, .76, .92), ramp(x, .99, 1.12)
     for k, w in (('body', 1 - a), (f'bow_{s}_01', a * (1 - b)), (f'bow_{s}_02', b * (1 - c)), (f'bow_{s}_03', b * c)): W[i, ix[k]] = w
 tow = shell(int(min(np.flatnonzero(of('seat')), key=lambda i: (V(co[i]) - V((0, WINCH[0] - .07, WINCH[1] - .085))).length)))

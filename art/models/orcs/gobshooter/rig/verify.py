@@ -6,7 +6,7 @@ import json, os, sys
 import bpy
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../../..')); sys.path[:0] = [HERE]
-from machine import BONES, GOBLIN, HUBS, PARTS
+from machine import BONES, CORD, GOBLIN, HUBS, PARTS
 from poses import POSES
 from state import Machine, crossing
 src, light = sys.argv[sys.argv.index('--') + 1:][:2]; limit = json.load(open(ROOT + '/content/art/unit-standard.json'))['limits']; bad = []; want = {n: p for n, p, *_ in BONES}
@@ -35,10 +35,14 @@ size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; ch
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= -1e-4 and uv.max() <= 1.0001, 'one UV set inside the picture')
 for w in HUBS: m = (co[of(w)].min(0) + co[of(w)].max(0)) / 2; check(np.abs(m[1:] - np.array(HUBS[w])[1:]).max() < .004, f'{w} turns round its own middle')
 edges = np.array([e.vertices[:] for e in me.edges]); it = Machine(rig, o); length = lambda p, e: np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1); wood = edges[of('bow')[edges[:, 0]] & (cord[edges[:, 0]] == 0)]; skin = edges[of('goblin')[edges[:, 0]]]; skin = skin[length(co, skin) > .012]
+ropes = [np.array([i for i in np.flatnonzero(cord == 1) if (co[i, 0] > 0) == side and lo < np.linalg.norm(co[i] - np.array(CORD['l' if side else 'r'][0])) < hi]) for side in (True, False) for lo, hi in ((-1, .055), (.055, .5), (.5, 1.83), (1.83, 9))]; print('rings', [len(r) for r in ropes])
 for name, state in POSES.items():
     it.set(state); bpy.context.view_layer.update(); p = np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices])
     low = {k: p[of(k), 2].min() * 100 for k in PARTS}; k = min(low, key=low.get); check(low[k] > -.6, f'{name}: nothing under the ground, lowest {k} {low[k]:.1f} cm'); check(max(abs(low[w]) for w in HUBS) < .7, f'{name}: both wheels on the ground')
     g = length(p, wood) / length(co, wood); check(.6 < g.min() and g.max() < 1.6, f'{name}: edges of the bow {g.min():.2f} to {g.max():.2f} of their length')
+    thick = [np.linalg.norm(p[r] - p[r].mean(0), axis=1).mean() / np.linalg.norm(co[r] - co[r].mean(0), axis=1).mean() for r in ropes]; flat = [np.linalg.svd(p[r] - p[r].mean(0))[1] for r in ropes]; check(min(thick) > .9 and min(s[1] / s[0] for s in flat) > .75, f'{name}: the string stays a round rope, {min(thick) * 100:.0f} % of its thickness')
+    if state.get('gob', 1): w = max(it.gob.wrist(it.m, s) for s in 'lr'); check(w < 75, f'{name}: his hands turn {w:.0f} degrees against the forearms')
+    if state.get('lies'): z = p[of('goblin'), 2]; print(f'     {name}: {(z < .05).sum()} points of him within 5 cm of the ground')
     if state.get('loose'): x = crossing(me, p, part); check(not x, f'{name}: the loose wheels lie clear of the rest {x or ""}')
     if name == 'seated': check(np.abs(p - co).max() < 2e-3, f'seated: the pose of gob.py is the model itself ({np.abs(p - co).max() * 1000:.1f} mm)')
     if state.get('gob', 1): g = length(p, skin) / length(co, skin); q = np.percentile(g, [1, 99]); check(q[0] > .35 and q[1] < 2.2, f'{name}: skin of the goblin {q[0]:.2f} to {q[1]:.2f} (1 to 99 %), worst {g.min():.2f} and {g.max():.2f}')

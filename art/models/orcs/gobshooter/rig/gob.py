@@ -30,9 +30,9 @@ FLY = dict(p=(0, 0, 0), lean=(78, 74, 70, 68, 60), turn=0, head=(28, 0),        
            **both(foot=(.27, .47, .10), toe=(.25, .9, -.1), sole=(0, .1, 1), knee=(.8, -.3, -.6), hand=(.44, -.58, .14), elbow=(.6, .3, .6), finger=(.4, -.9, .1), palm=(0, .1, -1)))
 LIMP = dict(p=(0, 0, 0), lean=(-88, -90, -91, -90, -84), turn=0, head=(-78, 24),                      # flat on his back, head to the rear
             foot_l=(.24, -.50, -.03), foot_r=(.10, -.36, -.02), toe_l=(.5, -.3, .8), toe_r=(.4, -.3, .8), sole_l=(0, -1, -.3), sole_r=(0, -1, -.3), knee_l=(.6, 0, 1), knee_r=(.7, 0, 1),
-            hand_l=(.50, .55, -.04), hand_r=(.48, .10, -.05), elbow_l=(.4, 1, -.2), elbow_r=(.4, -1, -.2), finger_l=(.6, .7, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, .3, -1), palm_r=(0, .3, -1))
+            hand_l=(.50, .55, .00), hand_r=(.48, .10, .00), elbow_l=(.4, 1, -.2), elbow_r=(.4, -1, -.2), finger_l=(.6, .7, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, .3, -1), palm_r=(0, -.3, .5))
 REACH = {**SIT, 'lean': (5, 12, 18, 20, 7), 'head': (-10, 0), 'hand_r': (.27, -.26, .56), 'elbow_r': (1, .4, -.2), 'finger_r': (-.1, -1, .1), 'palm_r': (0, .1, -1)}      # between the seat and the fist in the air
-TUMBLE = {**mix(SIT, LIMP, .45), **both(hand=(.42, -.05, .42), elbow=(.5, .9, -.3), finger=(.8, -.3, .3), palm=(0, .2, -1))}                                      # thrown off, arms out
+TUMBLE = {**mix(SIT, LIMP, .45), **both(hand=(.42, -.05, .42), elbow=(.5, .9, -.3), finger=(.8, -.3, .3), palm=(0, .2, -1)), 'palm_r': (-.6, .2, -.8)}                                      # thrown off, arms out
 
 
 def frame(d, f): d = d.normalized(); g = (f - d * f.dot(d)).normalized(); return Matrix((d, g, d.cross(g))).transposed()
@@ -62,6 +62,9 @@ class Goblin:
             self.put(f, self.limb(t, c, f, o + w('foot'), w('knee'), V((0, -1, 0))), self.at['ball_' + s] - self.at[f], w('toe'), V((0, 0, -1)), w('sole'))
             self.put(h, self.limb(u, a, h, o + w('hand'), w('elbow'), V((0, 1, 0))), V((x, 0, 0)), w('finger'), V((0, 0, -1)), w('palm'))
         return self.m
+    def wrist(self, m, s):
+        """Degrees his hand is turned against the forearm, from how both rest."""
+        a, h = ((m[k + s] @ self.rest[k + s].inverted()).to_3x3() for k in ('lowerarm_', 'hand_')); return math.degrees((a.normalized().inverted() @ h.normalized()).to_quaternion().angle)
 
 
 if __name__ == '__main__' and '--' in sys.argv and sys.argv[-1].endswith('goblin.blend'):
