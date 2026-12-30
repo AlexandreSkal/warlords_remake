@@ -26,6 +26,7 @@ BUILDINGS = {
     'orc-tower': ('Orc Tower', 'bwto', 'Fiel: Torre de Barro e Chifres'), 'bone-walls': ('Bone Walls', 'bwe0', 'Fiel: Muro de Crânios'),
 }
 NEWER = json.load(open(H + '/newer.json')) if os.path.exists(H + '/newer.json') else {}   # "orc-battle": "orc-battle-2"
+RIGHT = set(NEWER.pop('_right', []))   # gear whose edge view looks to the right
 SWAP = set(NEWER.pop('_swap', []))   # drawings whose two profiles came in the other order
 
 
@@ -78,7 +79,7 @@ def main():
                 cut(src(k), d, 'figures', 'left', 'front', 'back'); Image.open(d + '/left.png').transpose(Image.FLIP_LEFT_RIGHT).save(d + '/right.png'); names = ['front', 'left', 'back', 'right']; r = 'Right side: the left one mirrored; the beast is symmetrical'
             elif k == 'weapon' and slot != 'boulder': cut(src(k), d, 'figures', 'front', 'left', '--rows', '--free'); names = ['front', 'left']
             elif slot == 'boulder': cut(src(k), d, 'figures', 'front', 'left', '--free'); names = ['front', 'left']
-            else: cut(src(k), d, 'figures', 'front', 'back', 'left'); names = ['front', 'left', 'back']
+            else: e = 'right' if f'{u}-{k}' in RIGHT else 'left'; cut(src(k), d, 'figures', 'front', 'back', e); names = ['front', e, 'back']
             one = 'left' if k in ('wolf', 'beast') else 'front'; Image.open(f'{d}/{one}.png').save(f'{out}/gear-{slot}.png')
             put('concept/' + slot, [f'{out}/gear-{slot}.png'], title, o, r); put('views/' + slot, [f'{d}/{n}.png' for n in names], title, f'concept/{slot}@v001', r)
         for n in range(2, 6):
