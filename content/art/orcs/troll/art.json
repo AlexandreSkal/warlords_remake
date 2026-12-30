@@ -25,6 +25,11 @@
       "done": "2026-12-30T11:49:51.575Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T14:54:52.700Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -489,6 +494,110 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:52:56.272Z",
+          "author": "claude",
+          "note": "High detail, 316,548 triangles, source of the detail, not the game model. Upper arm and forearm 1.66 times as long, hand 1.36 times, a little thicker: the T-pose drawing foreshortens them, now the hands reach below the knees as in concept/character and WBC2. Three fingers and a thumb, as in the approved right view",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 501583,
+              "sha256": "13551d5ec831cbcb977bcdf2a8249641479283b96b3be2c088fdc42746b27ac6"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 865736,
+              "sha256": "986d04e3a19e58bc1709e8750633e82da1d3089bb714fd403298bb9dc1ad72c7"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13884752,
+              "sha256": "bd0c7ea96135d9265539e681f01e1e94b5ba400324d9d8ecf11726028f084a6a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c76a-958f-77f6-8eeb-b552a2988295",
+            "settings": "light/long_arms.py, units/tune.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, bristles, lumps, cloth and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same being as concept and views: hill of a back, low small head with two tusks, ochre lumps, blue band with two flaps, whole hands and feet; one closed mesh",
+            "date": "2026-12-30T14:54:52.544Z"
+          }
+        }
+      ]
+    },
+    "model/boulder": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:52:56.519Z",
+          "author": "claude",
+          "note": "The ball of the Catapult made uneven and painted with the two approved views; no credits",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "boulder-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 883682,
+              "sha256": "63e6be8bfd67e4c3055d19c271a7092aa9a14d2b43f8fa606ee74548b4928e3e"
+            },
+            {
+              "name": "boulder-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2952072,
+              "sha256": "6098be5883f5bd29658bdd748b26302f44c759e6bb667cca5a336bf3fb2ed262"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/troll/light/make_boulder.py",
+            "reused": "dwarves/asca model/ball@v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, stone and colour of its views"
+          },
+          "sources": [
+            "views/boulder@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Uneven brown-grey rough stone, no metal, close to the approved views; one adapted piece as the reuse list says",
+            "date": "2026-12-30T14:54:52.599Z"
+          }
+        }
+      ]
     }
   }
 }
