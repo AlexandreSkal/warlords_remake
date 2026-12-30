@@ -291,8 +291,8 @@
       "title": "Club"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -422,7 +422,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 8 WBC2 lines whole, at -18 LUFS, rhythm and pitch follow the originals; measured, not heard",
+            "date": "2026-12-30T13:13:42.675Z"
+          }
         }
       ],
       "title": "Voice"
