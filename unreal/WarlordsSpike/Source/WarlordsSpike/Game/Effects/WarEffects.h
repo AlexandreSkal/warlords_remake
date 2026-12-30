@@ -91,6 +91,8 @@ public:
 	EWarMagic MagicOf(FName Type) const;
 	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
 	FVector SeenAt(const FWarShot& Shot, float Time) const;
+	/** Where the lightning of a shot ends: in the body of the flier it struck, which hangs at the top of its capsule, and not under its feet (T691). */
+	static FVector BeamEnd(const FWarShot& Shot, const FVector& At);
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
