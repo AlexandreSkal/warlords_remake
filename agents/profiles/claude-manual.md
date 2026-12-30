@@ -32,7 +32,7 @@ request for one stage of one unit.
   unless the owner asks for the code in that chat. Tests use a fake Orca.
 - Commit first the pending `content/art/<race>/<unit>` changes on `main` (the
   owner's approvals and notes), and nothing else. Leave the changes of others.
-- Do only the stage asked, in your own worktree and task, merge it as review
+- But for "Do everything" (below), do only the stage asked, in your own worktree and task, merge it as review
   and stop. The owner starts the next stage in the Hub. Never start another run.
 - Other runs may be working on other units. Get your task number from
   `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
@@ -44,7 +44,21 @@ request for one stage of one unit.
 
 Owner, 2026-12-28 (chat): as a test with one civilization, the agent of T607 approves its own art of `humans/**` and goes on
 to the next step. Rules and the list of what it approved: `tasks/T607-humans-autonomous-flow.md`. The same for the
-concepts of the other units of the Barbarians, only in T627 (owner, 2026-12-29). Everywhere else the owner approves.
+concepts of the other units of the Barbarians, only in T627 (owner, 2026-12-29). Everywhere else the owner approves, but for the runs below.
+
+## Do everything: a reviewer approves
+
+Owner, 2026-12-29 (T650): the Hub button "Do everything" takes one unit or building from where it is to the Unreal game in one
+chat, with voice, picture, upgrades and effects. In that run, and only for that unit:
+
+- The subagent `art-reviewer` (`.claude/agents/art-reviewer.md`) judges each result, started anew each time and without the
+  opinion of the maker. The press of the button is the owner's request for these subagents. Nobody reviews their own work.
+- Only after its `pass` the agent writes `art-cli.js approve ... --by reviewer --reason "..."` and goes on. The Hub lists these
+  for the owner, whose word is the last one.
+- The press gives the permission (`auto` in `art.json`), and `art-cli.js auto <race> <unit> end` takes it away at the end. The
+  command refuses the reviewer without it. Never write `auto` by hand.
+- Two failed new versions of the same thing: stop trying it and leave it for the owner.
+- It approves nothing of the whole race (base prompt, style), no limit and no other unit.
 
 ## How the owner switches
 

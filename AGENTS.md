@@ -135,7 +135,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   `warlords-hub`. See `hub/README.md`.
 - `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
 - `tasks/`: task files, the contract between implementer and reviewer.
-- `.claude/agents/`: Claude subagents (`game-critic`).
+- `.claude/agents/`: Claude subagents (`game-critic`; `art-reviewer` approves art in a "Do everything" run of the Hub, T650).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files. `content/balance/units/`, `content/mechanics/` and
   `content/attributes/` are the balance source of truth: edited in the Hub
