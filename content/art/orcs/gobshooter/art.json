@@ -3172,8 +3172,8 @@
       ]
     },
     "animation/attack": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3459,13 +3459,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA05"
+          "code": "VA05",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only the string differs from the accepted v003: grows evenly as the game wants, through nothing, strict checks for each clip",
+            "date": "2026-12-30T17:17:32.341Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3751,7 +3756,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA05"
+          "code": "VA05",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only the string differs from the accepted v003: grows evenly as the game wants, through nothing, strict checks for each clip",
+            "date": "2026-12-30T17:17:32.405Z"
+          }
         }
       ]
     },
