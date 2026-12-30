@@ -1,4 +1,5 @@
 #include "Game/Effects/WarEffects.h"
+#include "Game/Effects/WarShafts.h"
 
 #include "Algo/Count.h"
 #include "Components/CapsuleComponent.h"
@@ -185,7 +186,8 @@ UInstancedStaticMeshComponent* UWarEffects::Pool(const TCHAR* Material, const TC
 		Host = GetWorld()->SpawnActor<AActor>();
 	}
 	UInstancedStaticMeshComponent* Made = NewObject<UInstancedStaticMeshComponent>(Host);
-	Made->SetStaticMesh(WarStandIn::Shape(Shape));
+	const FString Own = FString::Printf(TEXT("/Game/Warlords/Effects/%s.%s"), Shape, Shape);
+	Made->SetStaticMesh(FCString::Strncmp(Shape, TEXT("SM_"), 3) == 0 ? LoadObject<UStaticMesh>(nullptr, *Own, nullptr, LOAD_NoWarn | LOAD_Quiet) : WarStandIn::Shape(Shape));
 	Made->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Made->SetCastShadow(false);
 	Made->SetReceivesDecals(false);
@@ -437,7 +439,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 	int32 Line = INDEX_NONE;
 	if (Flying.RemoveAndCopyValue(Shot.Id, Line))
 	{
-		Drawn[Line].Ends = Now();
+		Drawn[Line].Ends = Drawn[Line].Born + UWarShafts::SeenToStrike(Shot);
 		WriteTrail(Line);
 	}
 	if (Kind == Lightning || Kind == LightningBall)
@@ -1010,7 +1012,7 @@ void UWarEffects::Tick(float DeltaTime)
 		}
 		if (!bFire && !bStone)
 		{
-			if ((Shot.Kind->Id == TEXT("arrow") || Shot.Kind->Id == TEXT("bolt")) && !Flying.Contains(Shot.Id))
+			if (UWarShafts::IsShaft(Shot.Kind->Id) && !Flying.Contains(Shot.Id))
 			{
 				Trail(Shot);
 			}
@@ -1173,7 +1175,7 @@ void UWarEffects::Trail(const FWarShot& Shot)
 	}
 	if (!Lines)
 	{
-		Lines = Pool(TEXT("M_FxTrail"), TEXT("Plane"), MostLines, LineNumbers);
+		Lines = Pool(TEXT("M_FxTrail"), TEXT("SM_FxBand"), MostLines, LineNumbers);
 		Drawn.SetNum(MostLines);
 	}
 	const int32 Index = NextLine;
@@ -1190,8 +1192,8 @@ void UWarEffects::Trail(const FWarShot& Shot)
 	New.Seconds = FMath::Max(Shot.Seconds, 0.01f);
 	New.Ends = New.Born + New.Seconds;
 	New.Top = Shot.Kind->Arc * FVector::Dist2D(Shot.From, Shot.To);
-	New.Width = Shot.Kind->Id == TEXT("bolt") ? 9.f : 6.f;
-	New.Tail = FMath::Clamp(1300.f / FMath::Max(Shot.Kind->Speed, 1.f), 0.16f, 0.25f); // some 13 m of the way
+	New.Width = Shot.Kind->Id == TEXT("bolt") ? 26.f : 16.f; // of the air at its end; it is thin behind the feathers
+	New.Tail = 0.24f; // the air is calm again after so long
 	WriteTrail(Index);
 	const FVector Middle = (New.From + New.To) / 2.0;
 	Lines->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, Middle, FVector(FVector::Dist2D(New.From, New.To) / 100.f + 1.f)), true, false, true);

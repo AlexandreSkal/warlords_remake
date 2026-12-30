@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Effects/WarShafts.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarCatalog.h"
@@ -230,13 +231,12 @@ UInstancedStaticMeshComponent* UWarMissiles::Look(FName Kind)
 	{
 		Host = GetWorld()->SpawnActor<AActor>();
 	}
-	const bool bShaft = Kind == TEXT("arrow") || Kind == TEXT("bolt");
 	UInstancedStaticMeshComponent* Part = NewObject<UInstancedStaticMeshComponent>(Host);
-	Part->SetStaticMesh(WarStandIn::Shape(bShaft ? TEXT("Cube") : TEXT("Sphere")));
+	Part->SetStaticMesh(WarStandIn::Shape(TEXT("Sphere")));
 	Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Part->SetCastShadow(false);
 	Part->RegisterComponent();
-	WarStandIn::Paint(*Part, bShaft ? FLinearColor(0.35f, 0.25f, 0.12f) : Kind == TEXT("fire") ? FLinearColor(1.f, 0.25f, 0.02f)
+	WarStandIn::Paint(*Part, Kind == TEXT("fire") ? FLinearColor(1.f, 0.25f, 0.02f)
 		: Kind == TEXT("magic") ? FLinearColor(0.2f, 0.5f, 1.f) : FLinearColor(0.2f, 0.19f, 0.18f));
 	return Looks.Add(Kind, Part);
 }
@@ -254,9 +254,9 @@ void UWarMissiles::Tick(float DeltaTime)
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
 		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
-		if (Drawn.Contains(Shot.Kind->Id))
+		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id))
 		{
-			continue; // by UWarEffects, as flames and as lightning
+			continue; // by UWarEffects, as flames and as lightning, and by UWarShafts
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))
@@ -265,8 +265,7 @@ void UWarMissiles::Tick(float DeltaTime)
 		}
 		const FVector Way = Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f);
 		const FName Kind = Shot.Kind->Id;
-		const FVector Size = Kind == TEXT("arrow") ? FVector(0.9f, 0.05f, 0.05f) : Kind == TEXT("bolt") ? FVector(1.8f, 0.1f, 0.1f) : FVector(Shot.Kind->bBursts ? 0.5f : 0.3f);
-		Places.FindOrAdd(Kind).Emplace(Way.Rotation(), At, Size);
+		Places.FindOrAdd(Kind).Emplace(Way.Rotation(), At, FVector(Shot.Kind->bBursts ? 0.5f : 0.3f));
 	}
 	for (const TPair<FName, TArray<FTransform>>& Each : Places)
 	{

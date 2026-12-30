@@ -1,6 +1,9 @@
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
+#include "Game/Buildings/WarBuilding.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Effects/WarEffects.h"
+#include "Game/Effects/WarShafts.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
@@ -164,6 +167,57 @@ bool FWarEffectsTrailTest::RunTest(const FString&)
 	TestEqual(TEXT("one line for each arrow, however long it flies"), Test.Effects.Trails(), 2);
 	Test.Run(1.5f);
 	TestEqual(TEXT("gone soon after the arrow"), Test.Effects.Trails(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsShaftsTest, "Effects.Shafts")
+bool FWarEffectsShaftsTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	const UWarShafts& Shafts = *Test.World->GetSubsystem<UWarShafts>();
+	FWarMissileKind Arrow, Bolt, Stone;
+	Arrow.Id = TEXT("arrow");
+	Bolt.Id = TEXT("bolt");
+	Stone.Id = TEXT("stone");
+	Arrow.Speed = Bolt.Speed = Stone.Speed = 4000.f;
+	const auto Shoot = [&](const FWarMissileKind& Kind, float Y, float Z = 0.f)
+	{
+		FWarShot Shot;
+		Shot.Kind = &Kind;
+		Shot.Side = 1;
+		Shot.By = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("dwarf-crossbow")));
+		Shot.From = FVector(0.f, Y, 150.f);
+		Shot.To = FVector(1000.f, Y, Z);
+		Test.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	};
+	Shoot(Arrow, 5000.f);
+	Shoot(Stone, 5400.f);
+	Test.Run(0.1f);
+	TestEqual(TEXT("nothing sticks while it flies"), Shafts.Stuck(), 0);
+	Test.Run(0.4f);
+	TestEqual(TEXT("an arrow that misses stays in the ground, a stone does not"), Shafts.Stuck(), 1);
+	Shoot(Bolt, 5200.f, 80.f);
+	Test.Run(0.5f);
+	TestEqual(TEXT("one that ends over the ground goes on into it"), Shafts.Stuck(), 2);
+	Test.Unit(TEXT("dwarf-infantry"), 2, 1000.f, 6000.f);
+	Shoot(Arrow, 6000.f, 80.f);
+	Test.Run(0.5f);
+	TestEqual(TEXT("who is struck carries it away"), Shafts.Stuck(), 2);
+	UWarBuilding* House = Test.World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("armory"), 2, FVector(1000.f, -5000.f, 0.f), 0, true);
+	Shoot(Arrow, -5000.f, 150.f);
+	Test.Run(0.5f);
+	TestEqual(TEXT("in a wall it can be seen"), Shafts.Stuck(), 3);
+	House->Hurt(100000.f, nullptr);
+	TestEqual(TEXT("until the wall falls"), Shafts.Stuck(), 2);
+	FWarShot Ballista, Bow;
+	Ballista.Kind = &Bolt;
+	Bow.Kind = &Arrow;
+	TestTrue(TEXT("the bolt of a machine is longer than an arrow"), Shafts.LengthOf(Ballista) > Shafts.LengthOf(Bow));
+	Test.Run(30.f);
+	TestEqual(TEXT("in the end the ground is clean"), Shafts.Stuck(), 0);
+	for (int32 Index = 0; Index < 700; ++Index) { Shoot(Arrow, 8000.f + Index * 10.f); }
+	Test.Run(0.5f);
+	TestTrue(TEXT("a long battle keeps only the newest"), Shafts.Stuck() > 100 && Shafts.Stuck() <= 400);
 	return true;
 }
 

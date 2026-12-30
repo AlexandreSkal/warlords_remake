@@ -6,6 +6,11 @@
   "bodies": { "most": 200, "seconds": 30 },
   "breath": { "seconds": 0.37, "jet": 118, "burst": 430, "light": 9 },
   "lightning": { "orb": 196, "starts": 0.25, "bursts": 460, "ball": 22, "light": 14 },
+  "shafts": {
+    "most": 300, "seconds": 16,
+    "kinds": { "arrow": { "mesh": "SM_FxArrow", "length": 95 }, "bolt": { "mesh": "SM_FxBolt", "length": 170 } },
+    "shooters": { "dwarf-crossbow": { "mesh": "SM_FxBolt", "length": 72 } }
+  },
   "blood": {
     "black": { "races": ["daemons"], "units": ["daemon"] },
     "green": { "units": ["spider", "queen-spider"] }
