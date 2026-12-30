@@ -136,12 +136,11 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 				{
 					(*Stopped)[Walks] = true;
 				}
-				// Resolve penetration once. The lateral avoidance above may already have moved us out.
+				// The walker already took its step. Undo penetration once, even if
+				// a wall cancels the sideways move. Deep overlaps recover gradually.
 				const double Depth = Touch - Distance;
-				const double ClosingSpeed = FMath::Max(0.0, -(Bodies[Walks].Velocity | Out));
-				const double Recover = FMath::Max(ClosingSpeed, FMath::Min(double(MostStep), Depth * PartRate));
-				const double Away = FMath::Max(0.0, (Push[Walks] | Out) * DeltaTime);
-				Back[Walks] += Out * FMath::Max(0.0, FMath::Min(Depth, Recover * DeltaTime) - Away);
+				const double Limit = FMath::Max(double(MostStep), 2.0 * Bodies[Walks].Velocity.Size()) * DeltaTime;
+				Back[Walks] += Out * FMath::Min(Depth, Limit);
 			}
 		}
 	}
