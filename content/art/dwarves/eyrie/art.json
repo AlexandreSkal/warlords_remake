@@ -7,6 +7,48 @@
   "kind": "building",
   "unitId": "bae0",
   "style": "wbc2",
+  "steps": {
+    "options": {
+      "done": "2026-12-26T03:14:30.446Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T12:04:11.469Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-26T14:15:43.671Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-26T14:15:43.671Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-26T19:55:49.633Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-26T19:55:49.633Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T21:33:08.221Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T22:41:31.349Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1682,8 +1724,8 @@
       "title": "Eyrie Level 3"
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1718,52 +1760,15 @@
               "painted": true
             }
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Eyrie, known at once from WBC2: six spotted eggs, golden nest, tilted slabs, nine root tufts, four stones with a blue band; night plain of the building cards; clear at 60 pixels. Remarks: bald patches under the nest missing, rock a little lighter.",
+            "date": "2026-12-30T16:23:29.708Z"
+          }
         }
       ],
       "title": "Picture on the cards"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-26T03:14:30.446Z",
-      "by": "owner",
-      "concept": null
-    },
-    "concept": {
-      "done": "2026-12-26T12:04:11.469Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-26T14:15:43.671Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "construction": {
-      "done": "2026-12-26T14:15:43.671Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-26T19:55:49.633Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-26T19:55:49.633Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-26T21:33:08.221Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "game": {
-      "done": "2026-12-26T22:41:31.349Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

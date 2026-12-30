@@ -6,6 +6,26 @@
   "name": "Prison",
   "kind": "building",
   "unitId": "bapr",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:48.970Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:49.072Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:49.175Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:26:41.843Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,23 +164,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:48.970Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:49.072Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:49.175Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

@@ -1231,6 +1231,46 @@
           "own": "violet stone, red roof"
         }
       ]
+    },
+    {
+      "id": "beast-skull",
+      "name": "Skull of a beast on a pole",
+      "summary": "The ox skull of the Minotaur staff; for the Orcs with a round brain case, open mouth and ivory horns (art/models/orcs/buildings/kit/skull.npz).",
+      "base": {
+        "art": "minotaurs/horned-skull",
+        "slot": "model/staff"
+      },
+      "uses": [
+        {
+          "building": "bko0",
+          "name": "Orchold",
+          "how": "part",
+          "own": "two on the posts of the ramp, no gold, no embers"
+        },
+        {
+          "building": "bagt",
+          "name": "Goblin Tower",
+          "how": "part",
+          "own": "same head, horns higher"
+        }
+      ]
+    },
+    {
+      "id": "orc-building-kit",
+      "name": "Kit of the Orc buildings",
+      "summary": "Logs with rope, hides, straw, brick, mound, boulders, horns, shields and doors by script, with one sheet of pictures (art/models/orcs/buildings/kit/README.md).",
+      "base": {
+        "art": "orcs/orchold",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "building": "bko0",
+          "name": "Orchold",
+          "how": "part",
+          "own": "first user"
+        }
+      ]
     }
   ]
 }
