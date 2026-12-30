@@ -164,6 +164,178 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:15.395Z",
+          "author": "claude",
+          "note": "The work at 30 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2019744,
+              "sha256": "f3f49b5e34534e9e14ce2680765cc72b166e590ee67cbbbff4785602283b35cd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5184623,
+              "sha256": "7cb7114e3c886a423071e558b32b089271a827ccb00bd9c81356a2931dd4a3b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:17.411Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 480335,
+              "sha256": "b697db9fc2ebdcb0e71291a18799a50dbaa22bfc7554d7f9675b273d26fa447c"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417668,
+              "sha256": "57b85261c045114664e9cac322a6e874a11e9511c01a1c7f7099a789b22a7ae1"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 214339,
+              "sha256": "f3050edd36c6a95bf1efe276efb31d334e1625eb5d4f411c44b3ea22a60643e9"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 447874,
+              "sha256": "b39cf0675cf38351f20554d4ebc55c017e1f3817391df0adfd917f23693a5e14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:18.710Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2925845,
+              "sha256": "f0e94ec048d3c7c12009ae27e7595706adae8b14930d5f67f5c4d7bd1f8dc77c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5342043,
+              "sha256": "fa99551cb56224f7f1642f8b05313956ab30170b4048a8be9d95c6f65aa3f0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:21.189Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 814271,
+              "sha256": "1525f7e8d378886fbe15d439c962c98135ed8a95cc1ee10e779ba2c615e095ba"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 716913,
+              "sha256": "b284a45b50be28048a9ed44a8af14c69a4e12ba0a0e1ab61af3cb1235a4aeef4"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415280,
+              "sha256": "ee1514bedafe913a530e608ab98acdb15f6375e986742d1102ccb202bb22ca17"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 888466,
+              "sha256": "9a22308041b1c90c5399aaa6288d32927bd7c2b1fd8b4965f163f23484ca8691"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra: quatro lados"
     }
   }
 }

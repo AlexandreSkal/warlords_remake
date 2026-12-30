@@ -1032,7 +1032,7 @@
     {
       "id": "walls",
       "name": "Walls",
-      "summary": "WBC2 has three walls, not twelve. The first is made; the others can use its pieces, gate and construction.",
+      "summary": "WBC2 has three walls, not twelve. All three are made (art/models/common/walls); the races of a wall share its pieces, gate and construction.",
       "base": {
         "art": "common/walls",
         "slot": "model/assembled"
@@ -1048,7 +1048,7 @@
           "building": "bwe0",
           "name": "Bone: Undead, Orcs, Dark Elves, Dark Dwarves, Daemons",
           "how": "motion",
-          "own": "skulls and spikes"
+          "own": "made for the Orcs (T692, kind bone): earth, leg bones and skulls on the same grid; another race sets `wall.of` to bone"
         },
         {
           "building": "bwn0",
@@ -1253,6 +1253,15 @@
           "how": "part",
           "own": "the longer head, ox_skull.npz: broad brow with a seam, horns out and up"
         }
+      ]
+    },
+    {
+      "id": "ogre-skull",
+      "name": "Skull with fangs",
+      "summary": "One skull from Tripo, of the Totem. The wall has it with an open mouth and worn bone (make_wall_skull.py in art/models/common/walls/), big on the panels and small on the top.",
+      "base": { "art": "orcs/totem", "slot": "model/body" },
+      "uses": [
+        { "building": "bwe0", "name": "Bone Walls", "how": "part", "own": "no embers, blunt chin, open mouth; also small with 30 triangles" }
       ]
     },
     {
