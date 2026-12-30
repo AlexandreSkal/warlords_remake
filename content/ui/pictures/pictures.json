@@ -361,6 +361,18 @@
     "thrall": {
       "art": "barbarians/thrall",
       "painted": true
+    },
+    "goblin-tower": {
+      "art": "orcs/goblin-tower",
+      "painted": true
+    },
+    "prison": {
+      "art": "orcs/prison",
+      "painted": true
+    },
+    "beast-pit": {
+      "art": "orcs/beast-pit",
+      "painted": true
     }
   }
 }

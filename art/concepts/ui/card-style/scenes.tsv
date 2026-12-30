@@ -61,4 +61,8 @@ orc-giant	leader-orcs	before the seat of the chief, made of black logs. Only rig
 orc-wolfrider	cavalry-orcs	running across the plain.	d-human-mercenary.png
 orc-ogre	infantry-orcs	before the great wall of rough stone and sharpened black logs, a fire basket burning at each side behind his shoulders; the wall behind head and hair is lit warm, so that the black hair stands out.	d-orc-orc.png
 orc-titan	titan	on a dark hill, small far spears of an army below.	d-human-titan.png
+orc-beast-pit	building	on dark open ground, low hills far behind.	d-citadel.png
 thrall	worker-barbarians	on the dirt track, a heap of rough quarried stone blocks and a hide tent small and far behind.	d-human-peasant.png
+orc-prison	building	bare trodden bad land at night, low dark hills far behind, torch light on the logs and the cages, warm fire light behind the bars of window and door.	d-tower.png
+orc-goblin-tower	building	on dark open muddy ground, low hills far behind.	d-human-tower.png
+orc-shamans-hut	building	on dark open ground, low hills far behind.	d-citadel.png
