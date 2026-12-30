@@ -13,7 +13,7 @@ UNITS = {  # name, title of the option, extra drawings: file, slot, title, names
     'ogre': ('Ogre', 'Fiel: Pele Azul e Clava de Pedras', [('weapon', 'club', 'Club')]),
     'troll': ('Troll', 'Fiel: Montanha com Pedra', [('weapon', 'boulder', 'Boulder')]),
     'wolfrider': ('Wolfrider', 'Fiel: Lobo Gigante e Cimitarra', [('wolf', 'wolf', 'Wolf'), ('shield', 'shield', 'Shield')]),
-    'gobshooter': ('Gobshooter', 'Fiel: Besta que Atira Goblins', [('crew', 'crew', 'Goblin of the machine')]),
+    'gobshooter': ('Gobshooter', 'Fiel: Besta que Atira Goblins', []),
     'giant': ('Giant', 'Fiel: Placas de Ouro e Chifres', [('weapon', 'mace', 'Mace')]),
     'titan-orc': ('Titan (Orc)', 'Fiel: Senhor da Horda no Lagarto', [('beast', 'beast', 'Lizard'), ('standard', 'standard', 'Banner between the skulls')]),
     'orc-hero': ('Orc Hero', 'Fiel: Estandarte do Sol Negro', [('standard', 'standard', 'Standard of the black sun'), ('weapon', 'sword', 'Sword')]),
@@ -75,8 +75,7 @@ def main():
         for k, slot, title in ([] if b else UNITS[u][2]):
             if not os.path.exists(src(k)): continue
             d = f'{out}/{slot}'; o = 'concept/character@v001'; r = 'Compared with the sheet'
-            if k == 'crew': cut(src(k), d, 'figures', *four(k), '--even'); names = ['front', 'left', 'back', 'right']
-            elif k in ('wolf', 'beast'):
+            if k in ('wolf', 'beast'):
                 cut(src(k), d, 'figures', 'left', 'front', 'back'); Image.open(d + '/left.png').transpose(Image.FLIP_LEFT_RIGHT).save(d + '/right.png'); names = ['front', 'left', 'back', 'right']; r = 'Right side: the left one mirrored; the beast is symmetrical'
             elif k == 'weapon' and slot != 'boulder': cut(src(k), d, 'figures', 'front', 'left', '--rows', '--free'); names = ['front', 'left']
             elif slot == 'boulder': cut(src(k), d, 'figures', 'front', 'left', '--free'); names = ['front', 'left']

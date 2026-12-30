@@ -89,7 +89,6 @@ FOUR FIGURES, all of the same scale: in the upper row, side by side: (1) exact s
 The machine stands level as in the game: two wheels and the tail foot on the ground.
 
 {END.replace('camera at chest height, not from above, ', '')}''',
-    'gobshooter/crew': body('the GOBLIN who sits on the machine, standing on the ground', parts('goblin', ['weapon in']), 'the machine, the club; nothing in the hands', 'The blue shoulder flap is seen.', 'The blue patch on the upper back.', 'The blue shoulder flap is seen.'),
     'orc/weapon': thing('THE SWORD', 'the ORC', 'a one-handed curved broad sword that grows wider toward the end and is cut off in a hooked point, one edge, pitted grey steel with nicks, a round iron disc as guard, a short dark wooden grip.', LIE),
     'goblin/weapon': thing('THE CLUB', 'the GOBLIN', 'a long wooden club, thin at the grip, swelling to a thick leaf-shaped flat head like a heavy paddle, dark red-brown chipped wood.', LIE),
     'goblin-shaman/weapon': thing('THE STAFF', 'the GOBLIN SHAMAN', 'a rough dark red-brown wooden pole, a little bent, near the top three rings of pale bone and a wrap of cord.', LIE),
@@ -104,3 +103,17 @@ The machine stands level as in the game: two wheels and the tail foot on the gro
 if __name__ == '__main__':
     for k, t in P.items():
         u, n = k.split('/'); open(f'{W}/art/concepts/orcs/{u}/{n}-prompt.txt', 'w').write(f'T633 {u} {n}\n' + t); print(k, len(t))
+
+# Shared parts (T645): the Goblin Shaman wears his own things on the body of the Goblin; wolf and lizard are drawn bare, their tack apart.
+def change(name, *pairs):
+    f = f'{os.path.dirname(os.path.abspath(__file__))}/{name}-prompt.txt'; t = open(f).read()
+    for a, b in pairs:
+        assert a in t, (name, a); t = t.replace(a, b)
+    open(f, 'w').write(t)
+
+
+change('goblin-shaman/views', ('Image 2 gives ONLY layout, pose and camera of the four figures: same places, same order. Never copy its person, build, face, hair, paint or clothes.',
+       'Image 2 is the finished sheet of the common GOBLIN. The Shaman stands on EXACTLY THIS BODY: same height, head, face, ears, tusks, arms, hands, legs, feet and pose in each of the four figures, same places, same order. Only his clothes and his cap differ.'))
+change('wolfrider/wolf', ('- no saddle: only one raw hide with fur as a pad and one broad leather girth, and a thick leather strap round the neck of the wolf that the rider can hold; no bridle, no armour on the wolf',
+       '- the wolf is completely BARE: only its own fur, no hide pad, no girth, no strap round the neck, no bridle, no armour'), ('his sword and shield.', 'his sword and shield, the hide pad, the girth and the neck strap.'))
+change('titan-orc/beast', ('with one broad leather girth', 'without any girth or strap'))
