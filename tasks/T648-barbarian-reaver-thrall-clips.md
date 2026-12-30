@@ -31,5 +31,7 @@ da lanca por cima o resto pode pegar ate Modelo pronto para ter um movimento mai
 - `kit/verify.py` passes for the three units, with the FBX files. Some limits are wider than those of the Humans: `art/models/barbarians/units/CLIPS.md`.
 - The kit got new keys. The clips of six Humans (Squire, Pikeman, the three mages, Human Hero) were built with the old and the new kit:
   every bone is the same. The riders have their own clip builder; the Peasant and the Mercenary cannot be built by this script, before or after.
+- Second round (owner, 2026-12-29: the Thrall opens his legs too much to strike, the spearman holds the shield too far from the body): Barbarian, all six
+  clips v003; Thrall attack v002. In v002 of the throw the shield also went through the body at frame 40; the check now looks at it there too.
 - The Thrall has no building clip: in WBC2 he disappears while he builds.
 - Not seen in Unreal. No independent reviewer ran.

@@ -65,10 +65,11 @@ def wrist(b, s):
 
 
 def sample(clip):
+    empty = C['CLIPS'][clip].get('gone', (0, 0)); rest_ = [f for f in staff if not wood[f[0]]]          # what is left in his hands while the piece flies
     rig.animation_data.action = bpy.data.actions[clip]; B, V, cuts = [], [], []
     for f in range(info[clip]['frames'][0], info[clip]['frames'][1] + 1):
         sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); co = co.reshape(-1, 3); V.append(co)
-        pts = [Vector(c) for c in co]; t = BVHTree.FromPolygons(pts, trunk); w = BVHTree.FromPolygons(pts, staff) if HAS else None; b = {b.name: np.array(b.matrix) for b in rig.pose.bones}; B.append(b)
+        pts = [Vector(c) for c in co]; t = BVHTree.FromPolygons(pts, trunk); mine = rest_ if empty[0] <= f <= empty[1] else staff; w = BVHTree.FromPolygons(pts, mine) if HAS and mine else None; b = {b.name: np.array(b.matrix) for b in rig.pose.bones}; B.append(b)
         cuts.append((len(w.overlap(t)) if w else 0, inside(t, [pts[i] for i in np.flatnonzero(fore_l)]), (length(co) - rest).max(), max(wrist(b, 'l'), wrist(b, 'r')), min(w.find_nearest(pts[i])[3] for i in np.flatnonzero(hand_l)) if w else 0))
     return B, np.array(V), np.array(cuts)
 
@@ -85,8 +86,7 @@ for c, (B, V, cuts) in data.items():
             hem = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = V[:, hem, 2].min(1); check(low.min() > -.18, f'{c}: hem of the robe {-low.min() * 100:.1f} cm in the ground at most (frame {low.argmin() + 1})'); who = who & ~hem
         low = V[:, who, 2].min(1); check(low.min() > -deep, f'{c}: {name} not in the ground (lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
     room = C.get('LIMITS', {}).get(c, {})                                       # captured blows and falls are faster than keyed ones (T648)
-    n = cuts[:, 0].copy()
-    if 'gone' in C['CLIPS'][c]: a, b = C['CLIPS'][c]['gone']; n[a - 1:b] = 0        # nothing in his hand
+    n = cuts[:, 0]
     if HAS: check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
     n = cuts[:, 1]; check(n.max() <= .12, f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
     n = cuts[:, 2]; check(n.max() < U.get('stretch', .11), f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
