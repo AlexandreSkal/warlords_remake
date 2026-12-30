@@ -2,4 +2,4 @@ Idle: sword upright, reins in the left hand; the horse breathes, turns its head 
 Walk: four beats, 115 cm/s; hooves follow the ground
 Run: gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back
 Attack: sword back over the shoulder, then low and forward beside the horse, as AHCXf; `hit` frame 15
-Death: struck, the horse throws up its head, its legs give way and it falls on its right side with him; the sword flies ahead. AHCXd
+Death: struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, loses the sword, lands on his shoulder and comes to rest on his face under his cloak. The horse rolls on its left side, kicks, lifts its head and lies still. Not after WBC2 (owner, T649)

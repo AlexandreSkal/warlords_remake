@@ -851,6 +851,27 @@
       ]
     },
     {
+      "id": "stone-lizard",
+      "name": "Stone lizard",
+      "summary": "One bare lizard for the Basilisk and the mount of the Titan of the Orcs (owner, 2026-12-29): same mesh, bones and clips. The amber horns on back and tail belong to it. Drawn bare in minotaurs/basilisk, views/body (T646).",
+      "base": {
+        "art": "minotaurs/basilisk",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "basilisk",
+          "how": "base",
+          "own": "small, as long as a horse; the broad stripe in the colour of the player along the back, glowing red eyes, its stone gaze"
+        },
+        {
+          "unit": "titan-orc",
+          "how": "base",
+          "own": "gigantic; no stripe and dull eyes; rider, girth, iron sheets, poles, skulls and banner are pieces of their own"
+        }
+      ]
+    },
+    {
       "id": "livestock",
       "name": "Hoofed animals",
       "summary": "The skeleton and the gaits of the horse (art/models/humans/kit/horse.py) for the animals of the map.",

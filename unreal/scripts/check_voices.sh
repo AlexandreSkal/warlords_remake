@@ -10,6 +10,8 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-unreal}" -- "$here/$(basename "$0")" "$@"
 volume="warlords.MusicVolume 0, " check=check_voices.py
 if [ "$1" = "--music" ]; then shift; volume="" check=check_music.py; export HUD_STEPS="$here/check_music.steps"; fi
 map="/Game/Warlords/Maps/L_TerrainLook?game=/Script/WarlordsSpike.WarGameMode?Hero=none"

@@ -18,6 +18,7 @@
 //   node hub/server/art-cli.js style <race>   (how the race looks and the approved pictures to attach)
 //   node hub/server/art-cli.js prompt <race> [--draft]   (the base prompt of the race, only when the owner approved it; --draft gives it anyway)
 //   node hub/server/art-cli.js codes <race> <unit>   (the VA01 ids people use, with their slot@vNNN; fills the missing ones)
+//   node hub/server/art-cli.js parts [<word> ...]   (models made already in every unit: sword, spear, horse; look before making one)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
@@ -26,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { addFile, approveVersion, codeVersions, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setAuto, setStep, titleSlot, updateArt } from './art.js';
 import { artSteps } from './art-steps.js';
 import { loadRaceStyle } from './race-style.js';
+import { madeParts } from './shared-parts.js';
 import { loadReferenceBoard } from './race-reference.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -139,6 +141,13 @@ try {
       }
     }
     console.log(given + ' new');
+  } else if (command === 'parts') {
+    const found = await madeParts(content, media, args);
+    for (const part of found) {
+      console.log(part.art + ' ' + part.ref + (part.approved ? ' (approved)' : ' (in review)') + (part.note ? ': ' + part.note : ''));
+      console.log('  picture: ' + (part.picture ?? 'none, render the model') + '\n  model: ' + part.model);
+    }
+    if (!found.length) console.log('Nothing made' + (args.length ? ' with ' + args.join(' or ') + '. Try other names, or no word for all of them.' : ' yet.'));
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -146,7 +155,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, set, title, add, link, approve, auto, request, delete, step, style, prompt, codes, validate.');
+    throw new Error('Commands: create, set, title, add, link, approve, auto, request, delete, step, style, prompt, codes, parts, validate.');
   }
 } catch (error) {
   console.error(error.message);

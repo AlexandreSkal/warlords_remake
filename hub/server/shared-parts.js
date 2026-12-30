@@ -91,3 +91,31 @@ export function reuseOf(shared, art) {
   }
   return lines;
 }
+
+// The high detail models that exist, bodies, mounts and loose gear alike (T653). shared-parts.json names what
+// is shared on purpose; this finds the sword or the shield nobody put there. The start of one of `words` is enough.
+export async function madeParts(content, media, words = []) {
+  const wanted = words.map(word => word.toLowerCase());
+  const usable = slot => slot?.versions?.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
+  const found = [];
+  for (const art of await loadManifests(content)) {
+    if (art.kind === 'screen') continue;
+    for (const [key, slot] of Object.entries(art.slots ?? {})) {
+      if (!key.startsWith('model/') || /^model\/(assembled|light|level|stage)/.test(key)) continue;
+      const made = usable(slot);
+      const version = made.find(({ id }) => id === slot.approved) ?? made.at(-1);
+      const model = version?.files.find(file => file.kind === 'model');
+      const note = version?.note?.split('\n')[0] ?? '';
+      if (!model || (wanted.length && !wanted.some(word => (key + ' ' + (slot.title ?? '') + ' ' + note).toLowerCase().split(/[^a-z0-9]+/).some(text => text.startsWith(word))))) continue;
+      const part = key.slice('model/'.length);
+      const [seen] = [key, 'views/' + part, 'concept/' + part].flatMap(from => {
+        const shown = from === key ? version : usable(art.slots[from]).at(-1);
+        const image = shown?.files.find(file => file.kind === 'image');
+        return image ? [join(content, 'art', art.race, art.unit, from, shown.id, image.name)] : [];
+      });
+      found.push({ art: keyOf(art), ref: key + '@' + version.id, approved: slot.approved === version.id, note,
+        picture: seen ?? null, model: join(media, 'art', art.race, art.unit, key, version.id, model.name) });
+    }
+  }
+  return found;
+}

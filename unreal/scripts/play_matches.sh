@@ -19,6 +19,8 @@ batch="${2:-$(date +%Y%m%d-%H%M)}"
 [[ "$batch" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "the name of a batch has letters, digits, dots and dashes"; exit 1; }
 map="${MATCH_MAP:-L_Match}"
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$map.umap" ] || { echo "no $map yet: see unreal/NOTES.md"; exit 1; }
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-$((4 * ${JOBS:-1}))}" -- "$here/$(basename "$0")" "$@"
 out="${MATCHES_DIR:-$here/../../../warlords-media/matches}"
 mkdir -p "$out/logs"
 out="$(realpath "$out")"

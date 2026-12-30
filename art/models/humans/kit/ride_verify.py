@@ -20,18 +20,18 @@ bpy.ops.wm.open_mainfile(filepath=os.path.join(out, unit + '-clips.blend')); rig
 co0 = np.array([v.co for v in me.vertices]); names = {g.index: g.name for g in o.vertex_groups}; main = np.array([names[max(v.groups, key=lambda g: g.weight).group] for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data])
 E = np.array([e.vertices[:] for e in me.edges]); length = lambda p: np.linalg.norm(p[E[:, 0]] - p[E[:, 1]], axis=1); rest = length(co0); sword = main == 'weapon_r'; bones = [b.name for b in rig.data.bones]
 LEGS = [(f'{l[-1]}_{s}', [f'{b}_{s}' for b in l]) for l, s in ((horse.FRONT, 'l'), (horse.FRONT, 'r'), (horse.HIND, 'l'), (horse.HIND, 'r'))]; toes = [np.flatnonzero(np.isin(main, bs) & (co0[:, 2] < .045)) for _, bs in LEGS]
-below = np.isin(main, ['r_pelvis', 'r_spine', 'r_upperarm_r', 'r_lowerarm_r', 'r_hand_r']); poses = {}
+poses = {}
 for name, c in info.items():
     rig.animation_data.action = bpy.data.actions[name]; last = c['frames'][1]; B, C = [], []
     for f in range(1, last + 1):
         sc.frame_set(f); B.append(np.array([rig.pose.bones[b].matrix for b in bones])); m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); a = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', a); C.append(a.reshape(-1, 3))
-    B, C = np.array(B), np.array(C); poses[name] = B; ix = bones.index; low = C[:, ~below if name == 'Death' else np.ones(len(co0), bool), 2].min(1)
-    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -.016, f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}')
+    B, C = np.array(B), np.array(C); poses[name] = B; ix = bones.index; low = C[:, :, 2].min(1)
+    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -.016, f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}, {main[C[low.argmin(), :, 2].argmin()]}')
     if name in ('Idle', 'Walk', 'Run') or name == 'Attack': check(low.max() < (.012 if name != 'Run' else .16), f'{name}: a hoof on the ground{" or in a leap" if name == "Run" else ""}, highest {low.max() * 100:.1f} cm')
     grow = np.array([length(p) - rest for p in C]); w = np.unravel_index(grow.argmax(), grow.shape); check(grow.max() < (.26 if name == 'Death' else .20) and np.percentile(grow, 99, axis=1).max() < .075, f'{name}: skin grows at most {grow.max() * 100:.1f} cm (frame {w[0] + 1}, {main[E[w[1]][0]]} at {co0[E[w[1]][0]].round(2)}), 99% under {np.percentile(grow, 99, axis=1).max() * 100:.1f}')
     at = B[:, :, :3, 3]; step = np.linalg.norm(np.diff(at, axis=0), axis=2); fast = {'Run': .62, 'Attack': .45, 'Death': .42}.get(name, .30); j = np.unravel_index(step.argmax(), step.shape); check(step.max() < fast, f'{name}: no joint jumps ({step.max() * 100:.0f} cm, {bones[j[1]]} at frame {j[0] + 1})')
     rot = B[:, :, :3, :3]; tr = np.einsum('fbij,fbij->fb', rot[:-1], rot[1:]); spin = np.degrees(np.arccos(np.clip((tr - 1) / 2, -1, 1))); j = np.unravel_index(spin.argmax(), spin.shape); check(spin.max() < (72 if name == 'Run' else 60), f'{name}: no bone spins ({spin.max():.0f} degrees, {bones[j[1]]} at frame {j[0] + 1})')
-    h = B[:, ix('r_hand_r')]; g = np.array([np.linalg.inv(a) @ b for a, b in zip(h, B[:, ix('weapon_r')])]); free = 17 if name == 'Death' else last + 1; check(np.ptp(g[:free - 1, :3, 3], axis=0).max() < .002, f'{name}: the sword stays in his hand{" until frame 16" if name == "Death" else ""}')
+    h = B[:, ix('r_hand_r')]; g = np.array([np.linalg.inv(a) @ b for a, b in zip(h, B[:, ix('weapon_r')])]); free = c.get('events', {}).get('loose', last + 1); check(np.ptp(g[:free - 1, :3, 3], axis=0).max() < .002, f'{name}: the sword stays in his hand{f" until frame {free - 1}" if free <= last else ""}')
     if c['loop']:
         k = last - 1; check(np.abs(B[0] - B[-1]).max() < 2e-3, f'{name}: last frame equals the first'); a = np.concatenate([at[:k], at[:2]]); acc = np.linalg.norm(a[2:] - 2 * a[1:-1] + a[:-2], axis=2).max(1); check(max(acc[-1], acc[-2]) <= max(1.15 * acc[:-2].max(), .004), f'{name}: no jerk where the loop closes')
     if 'hooves' in c:

@@ -34,6 +34,21 @@ race.
 | Picture on the card | The same unit, the place of its class, clear at 60 pixels |
 | Effects | Frames of the film: starts at the right place and moment, not wider than what it hits, the battle still readable |
 
+## Reuse check
+
+Asked before the parts are drawn and before Tripo is paid: you get a list of the parts, each `reuse`, `adapt` or `new`. The aim
+is to pay for nothing that exists. Do not trust the list: run `node hub/server/art-cli.js step <race> <unit>` (lines `REUSE`)
+and `node hub/server/art-cli.js parts <word> ...` yourself, with other names for the same thing, and open the pictures
+beside the concept. Look first in the same race, then in the others.
+
+- `new` is `blocking` when a model that exists would do after a change of scale, colour, texture or a small piece in
+  Blender: name it (`<race>/<unit> model/<part>@vNNN`) and say what to change.
+- `reuse` or `adapt` is `blocking` when it loses a detail that identifies the unit in WBC2 or in the approved concept, or
+  when another race would be seen in it.
+- Answer with one line for each part: what it starts from, and why. In doubt between two that fit, the cheaper one.
+
+When you review a model later, a part made new against this list fails.
+
 Whatever contradicts the owner's note or an open request fails. So does a limit
 that was raised, a test made weaker, or a file you could not open. A matter of
 taste that breaks no rule is a remark, not a failure.

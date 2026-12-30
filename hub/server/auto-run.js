@@ -20,6 +20,13 @@ export function leftOf(art, flows, { voice, picture, upgrades, vfx } = {}) {
   return [...stages, ...(open(voice) ? ['Voice'] : []), ...(open(picture) ? ['Picture'] : []), ...(open(upgrades) ? ['Upgrades'] : []), ...(effect ? ['VFX'] : [])];
 }
 
+// Before the parts are drawn and paid for: what exists already (T653).
+const reuseCheck = () => [
+  'Reuse check, before the pieces are drawn (Views) and again before the first Tripo model: list every part of the approved concept (body, mount, saddle, weapon, shield, headgear, wheels and so on). For each one look at the `REUSE` lines and at `node hub/server/art-cli.js parts <word> ...`, which finds the models made for every unit, with other names too (sword, blade; spear, pike, lance). Then propose: `reuse` as it is, `adapt` in Blender (scale, colour, texture, a piece added or taken off), or `new`, with the model you start from.',
+  'A new `art-reviewer` gets this list with the pictures as a "reuse check", and looks for itself for what you missed. Only what it leaves as `new` is drawn from nothing or sent to Tripo. A part that is in use already costs no credits; small and simple gear is made in Blender when nothing fits.',
+  'What the unit looks like comes first: the parts that identify it in WBC2 and in the approved concept are not swapped for something else to save. A reused or adapted part goes into the slot of this unit as usual, with where it came from in `--tool` (`{"reused":"<race>/<unit> model/<part>@vNNN"}`), and the other unit is not changed. Put the list in the task file, and in the summary say what was reused and what was made new.',
+].join(' ');
+
 // `left` comes from leftOf(); `levels`, `style`, `converting` and `reuse` are what every run is told.
 export function buildAutoPrompt(art, { flows, left, levels = null, style, converting = '', reuse = [], note = '' }) {
   const where = art.race + '/' + art.unit;
@@ -46,6 +53,7 @@ export function buildAutoPrompt(art, { flows, left, levels = null, style, conver
     '4. `fail`: make a new version that answers each finding and review that one. After two failed new versions of the same thing stop trying: go on with what does not depend on it, and leave it for the owner with the findings.',
     '',
     'What is there already and waits for approval goes to the reviewer first; do not make it again if it passes. Open requests of the owner on the cards are orders too.',
+    ...(stages.some(({ id }) => ['views', 'model'].includes(id)) ? [reuseCheck()] : []),
     'Tripo credits: the owner allowed what this unit needs. Make each high detail model once, and a second time only after the reviewer refused it. Stop and ask before anything beyond that, and before you buy anything.',
     ...(isBuilding(art) ? [] : ['Base prompt of the race: every image prompt of a person of the race, not of a beast or a machine, starts with `node hub/server/art-cli.js prompt ' + art.race + '`, whole and unchanged. While the owner has not approved it use `--draft`; without one write the reference first ("Reference first" in art/pipeline/README.md). The reviewer does not approve the base prompt: it is of the whole race. Say in the summary that it waits.']),
     '',

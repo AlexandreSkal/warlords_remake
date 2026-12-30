@@ -23,6 +23,7 @@
    27
   ],
   "strideMetres": 1.342,
+  "walkSpeed": 115,
   "hooves": {
    "order": [
     0.75,
@@ -31,8 +32,7 @@
     0
    ],
    "duty": 0.62
-  },
-  "walkSpeed": 115
+  }
  },
  "Run": {
   "frames": [
@@ -44,6 +44,7 @@
   "wbc2": "own",
   "wbc2Frames": [],
   "strideMetres": 3.75,
+  "walkSpeed": 600,
   "hooves": {
    "order": [
     0.52,
@@ -52,8 +53,7 @@
     0
    ],
    "duty": 0.2
-  },
-  "walkSpeed": 600
+  }
  },
  "Idle": {
   "frames": [
@@ -133,34 +133,15 @@
  "Death": {
   "frames": [
    1,
-   58
+   72
   ],
   "fps": 24,
   "loop": false,
-  "wbc2": "d",
-  "wbc2Frames": [
-   1,
-   4,
-   7,
-   11,
-   14,
-   17,
-   20,
-   23,
-   26,
-   29,
-   33,
-   36,
-   39,
-   42,
-   45,
-   49,
-   52,
-   55,
-   58
-  ],
+  "wbc2": "own",
+  "wbc2Frames": [],
   "events": {
-   "land": 26
+   "loose": 15,
+   "land": 27
   }
  }
 }
