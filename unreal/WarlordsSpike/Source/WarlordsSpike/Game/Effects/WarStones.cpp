@@ -1,5 +1,6 @@
 #include "Game/Effects/WarStones.h"
 
+#include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -11,6 +12,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarTiming.h"
 #include "Game/WarUnit.h"
+#include "GameFramework/Character.h"
 #include "Materials/MaterialInterface.h"
 
 namespace
@@ -56,6 +58,7 @@ void UWarStones::Initialize(FSubsystemCollectionBase& Collection)
 	Combat->OnWindUp.AddUObject(this, &UWarStones::WindUp);
 	Combat->OnLift.AddUObject(this, &UWarStones::Lift);
 	Combat->OnCast.AddUObject(this, &UWarStones::Cast);
+	Collection.InitializeDependency<UWarMatch>()->OnDeath.AddUObject(this, &UWarStones::Petrify);
 	Missiles->OnStart.AddUObject(this, &UWarStones::Started);
 	Missiles->OnEnd.AddUObject(this, &UWarStones::Ended);
 }
@@ -189,6 +192,65 @@ void UWarStones::Break(const FVector& At, const FVector& Way, float Size)
 		New.Seed = 1.f + FMath::FRandRange(0.01f, 1.f);
 		New.bSinks = true;
 		Add(New);
+	}
+}
+
+bool UWarStones::TurnsToStone(const UWarBody* By, const UWarBody& Fallen)
+{
+	const FWarSheet* Sheet = By ? By->Sheet() : nullptr;
+	return Sheet && Fallen.IsA<UWarUnit>() && By->IsEnemyOf(Fallen) && FWarArms::Of(*Sheet).Stone > 0;
+}
+
+void UWarStones::Petrify(UWarBody& Body, UWarBody* By)
+{
+	const ACharacter* Figure = Cast<ACharacter>(Body.GetOwner());
+	if (!Figure || !TurnsToStone(By, Body) || FWarArms::Of(*Body.Sheet()).Death)
+	{
+		return;
+	}
+	Body.GetOwner()->SetActorHiddenInGame(true);
+	if (UWarSight::Hides(GetWorld(), Body.Place()))
+	{
+		return;
+	}
+	const UCapsuleComponent* Room = Figure->GetCapsuleComponent();
+	const float Wide = Room->GetScaledCapsuleRadius(), High = Room->GetScaledCapsuleHalfHeight() * 2.f;
+	const FVector Foot = Body.Place() - FVector(0.f, 0.f, High / 2.f), Way = (Body.Place() - By->Place()).GetSafeNormal2D();
+	const int32 Count = FMath::Clamp(FMath::RoundToInt32(High / 7.f), 16, 48);
+	const float Girth = FMath::Min(Wide * 0.75f, High * 0.2f);
+	for (int32 Index = 0; Index < Count; ++Index)
+	{
+		const float Part = (Index + 0.5f) / Count;                                       // from his feet to his head
+		const float Broad = Girth * (0.55f + 0.45f * FMath::Sin(UE_PI * FMath::Min(Part * 1.25f, 1.f))); // widest at the breast
+		FPiece New;
+		New.At = Foot + Round(Index * 2.4f, Broad * FMath::FRandRange(0.25f, 0.8f)) + FVector(0.f, 0.f, High * Part * 0.95f);
+		New.Size = Broad * FMath::FRandRange(0.75f, 1.15f);
+		New.Seed = 1.f + FMath::FRandRange(0.01f, 1.f);
+		New.Born = Now();
+		New.Stops = New.Gone = Now() + 0.22f + 0.16f * FMath::FRand() + 0.12f * (1.f - Part); // he stands as stone, then breaks from the top
+		Add(New);
+		// The same rock, let go.
+		New.Born = New.Stops;
+		New.Way = Round(Index * 2.4f, FMath::FRandRange(10.f, 60.f)) + Way * FMath::FRandRange(0.f, 45.f);
+		New.Falls = Heavy;
+		const float Rests = New.Size * 0.3f + FMath::FRand() * Girth * 0.5f; // on those that lie there
+		New.Stops = New.Born + FMath::Sqrt(2.f * FMath::Max(float(New.At.Z - Foot.Z) - Rests, 0.f) / Heavy);
+		New.Gone = New.Stops + FMath::FRandRange(5.f, 8.f);
+		New.Turns = FMath::FRandRange(-4.f, 4.f);
+		New.bSinks = true;
+		Add(New);
+	}
+	for (int32 Index = 0; Index < 9; ++Index)
+	{
+		FWarPuff Dust;
+		Dust.Kind = EWarPuff::Dust;
+		Dust.At = Foot + Round(FMath::FRand() * UE_TWO_PI, Girth * 0.6f) + FVector(0.f, 0.f, High * FMath::FRandRange(0.05f, 0.7f));
+		Dust.Speed = Round(FMath::FRand() * UE_TWO_PI, FMath::FRandRange(20.f, 70.f)) + FVector(0.f, 0.f, 25.f);
+		Dust.Seconds = FMath::FRandRange(0.7f, 1.3f);
+		Dust.Size = Girth;
+		Dust.Grown = Girth * FMath::FRandRange(2.2f, 3.4f);
+		Dust.Strength = 0.45f;
+		Effects->Puff(Dust);
 	}
 }
 
