@@ -1,5 +1,5 @@
 Walk: A heavy stride, after sheet w; captured walk, 103 cm/s, for when he is slowed
 Run: The way to move in the match: an easy captured run, 345 cm/s, played at 1.11; WBC2 has only the walk
-Idle: Stands broad with his hands at his sides; captured stance
-Attack: Draws back his fist and takes a short step into a great blow with it, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers
+Idle: A heavy, stooped stance that breathes, arms hanging, feet under him; captured stance
+Attack: Draws back his fist and swings his whole body into a great blow with it, feet close together and knees little bent, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers
 Death: Goes over backwards and lies on his back, after sheet d; captured fall

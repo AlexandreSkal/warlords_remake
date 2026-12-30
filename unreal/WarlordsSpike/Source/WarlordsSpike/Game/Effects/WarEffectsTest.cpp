@@ -4,6 +4,7 @@
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
@@ -241,6 +242,41 @@ bool FWarEffectsShaftsTest::RunTest(const FString&)
 	for (int32 Index = 0; Index < 700; ++Index) { Shoot(Arrow, 8000.f + Index * 10.f); }
 	Test.Run(0.5f);
 	TestTrue(TEXT("a long battle keeps only the newest"), Shafts.Stuck() > 100 && Shafts.Stuck() <= 400);
+	return true;
+}
+
+WAR_TEST(FWarEffectsStonesTest, "Effects.Stones")
+bool FWarEffectsStonesTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	const UWarStones& Stones = *Test.World->GetSubsystem<UWarStones>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	const FWarMissileKind* Rune = FWarArms::Of(*FWarCatalog::Get().Unit(TEXT("runelord"))).Missile;
+	const FWarMissileKind* Fire = FWarArms::Of(*FWarCatalog::Get().Unit(TEXT("red-mage"))).Missile;
+	TestTrue(TEXT("the RuneLord throws stones, a Red Mage fire"), Rune && UWarStones::IsStone(Rune->Id) && Fire && !UWarStones::IsStone(Fire->Id));
+	TestTrue(TEXT("which the rules fly alike"), Rune && Fire && Rune->Speed == Fire->Speed && Rune->Arc == Fire->Arc && Rune->bBursts == Fire->bBursts && Rune->bPierces == Fire->bPierces);
+	UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
+	UWarUnit* Foe = Test.Unit(TEXT("dwarf-infantry"), 2, 1200.f, 0.f);
+	Foe->Hits = Foe->MaxHits = 100000.f;
+	Lord->Stance = Foe->Stance = EWarStance::StandGround;
+	const float Before = Foe->Hits;
+	Test.Until([&] { return Stones.Raised() > 0; }, 5.f);
+	TestEqual(TEXT("a rock rises while he winds up"), Stones.Raised(), 1);
+	TestTrue(TEXT("and nothing flies yet"), Missiles.InTheAir().IsEmpty());
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 5.f);
+	TestEqual(TEXT("that is the one he throws"), Stones.Raised(), 0);
+	TestTrue(TEXT("it is seen on its way"), Stones.Seen() > 0);
+	TestEqual(TEXT("it hurts only where it strikes"), Foe->Hits, Before);
+	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 5.f);
+	Test.Until([&] { return Stones.Raised() > 0; }, 5.f);
+	Test.Kill(TEXT("dwarf-infantry"), 9000.f, Lord);
+	TestTrue(TEXT("a rock sets nobody alight"), Test.Blood() == 1 && Test.Scorched() == 0);
+	Lord->Hurt(100000.f, nullptr);
+	Test.Run(2.f);
+	TestEqual(TEXT("when he falls, so does his rock"), Stones.Raised(), 0);
+	Test.Run(8.f);
+	TestEqual(TEXT("in the end no splinter is left"), Stones.Seen(), 0);
 	return true;
 }
 

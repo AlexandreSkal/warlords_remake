@@ -1,5 +1,6 @@
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/Effects/WarStones.h"
 
 #include "Algo/Count.h"
 #include "Components/CapsuleComponent.h"
@@ -74,7 +75,8 @@ namespace
 	bool ByFire(const UWarBody* By)
 	{
 		const FWarSheet* Sheet = By ? By->Sheet() : nullptr;
-		return Sheet && Sheet->DamageType == EWarDamage::Fire;
+		const FWarMissileKind* Kind = Sheet ? FWarArms::Of(*Sheet).Missile : nullptr;
+		return Sheet && Sheet->DamageType == EWarDamage::Fire && !(Kind && UWarStones::IsStone(Kind->Id)); // a rock sets nobody alight
 	}
 
 	/** Of the figure itself: the dead have no collision any more, and an actor without it has no size. */
@@ -1288,8 +1290,8 @@ void UWarEffects::Trail(const FWarShot& Shot)
 	New.Seconds = FMath::Max(Shot.Seconds, 0.01f);
 	New.Ends = New.Born + New.Seconds;
 	New.Top = Shot.Kind->Arc * FVector::Dist2D(Shot.From, Shot.To);
-	New.Width = Shot.Kind->Id == TEXT("bolt") ? 26.f : 16.f; // of the air at its end; it is thin behind the feathers
-	New.Tail = 0.24f; // the air is calm again after so long
+	New.Width = Shot.Kind->Id == TEXT("bolt") ? 20.f : 12.f; // of the air at its end; it is thin behind the feathers
+	New.Tail = 0.17f; // the air is calm again after so long
 	WriteTrail(Index);
 	const FVector Middle = (New.From + New.To) / 2.0;
 	Lines->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, Middle, FVector(FVector::Dist2D(New.From, New.To) / 100.f + 1.f)), true, false, true);

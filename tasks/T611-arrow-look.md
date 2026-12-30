@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at "Arrows and bolts" at /game/effects and say whether arrows should fly slower
+owner_action: Look at "Arrows and bolts" at /game/effects
 ---
 
 ## Goal
@@ -47,6 +47,8 @@ that stay stuck in the ground when a version lost them.
 - 227 tests of `Warlords.Game` pass. A battle of 400 takes 7.9 ms a frame, as `main` does.
 - Speed is a rule and was left alone: 40 cells a second (WBC2), so 14 m take 0.18 s, too quick for the eye to see an arrow.
   `arrows-slow` shows 15 cells a second. Slower arrows would miss more often what walks: a balance decision of the owner.
+
+- The owner answered on 2026-12-29: a little slower, and a trail less visible and less white. Done in T640 (28 cells a second).
 
 ## Review
 
