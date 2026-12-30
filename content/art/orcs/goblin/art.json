@@ -431,6 +431,156 @@
         }
       ],
       "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.519Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1153906,
+              "sha256": "24f3429881606c5e84d5ad169add03f6d0f4e77c511ac0c735b5794a82ddc538"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4821225,
+              "sha256": "afda7cedbdef020bfc25b8beecb05f6e51cb985ba7320c7ff0e1f10c7fb1d5dd"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9356588,
+              "sha256": "0b43f817a2ca0a97420566fa1132c1c9f9470d12d55e5da4ea063802694108de"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; two knobs taken off the left tusk (mend.py)"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/club": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.728Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "club-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 583118,
+              "sha256": "1c607b3d982bfbf5e3b91285be6575167e29263b610a656c589948458ba1f1eb"
+            },
+            {
+              "name": "club-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15268444,
+              "sha256": "a79e4f3a8278774495157ab9cf15c4195b4544989acdb4e89112d8051e834f96"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/club@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Club"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.880Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2093132,
+              "sha256": "53b57ce77971e9123bc0bfe55d9a6d9288043b82ad99c96526b3375fa39e7c12"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4775212,
+              "sha256": "bcf94430d72c1f206e07f5526a8cc95a6530b5e209cd57ab49bd0e4f84fa17e1"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14592988,
+              "sha256": "9fa429da8f0b618b538b84302cd5ca74e71a14f8631145c6fbea691131b5cfa6"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,856 of 6,000 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/club@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
