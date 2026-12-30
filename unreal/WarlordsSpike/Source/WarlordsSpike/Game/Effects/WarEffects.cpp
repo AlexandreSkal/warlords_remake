@@ -413,16 +413,16 @@ void UWarEffects::Blaze(const FVector& At, float Size)
 
 void UWarEffects::Kick(const FVector& At, const FVector& Way)
 {
-	for (int32 Index = 0; Index < 5; ++Index)
+	for (int32 Index = 0; Index < 8; ++Index)
 	{
 		FWarPuff New;
 		New.Kind = EWarPuff::Dust;
-		New.At = At + Aside(22.f, 10.f);
-		New.Speed = Way * FMath::FRandRange(-110.f, 60.f) + Aside(45.f, FMath::FRandRange(15.f, 60.f));
-		New.Seconds = FMath::FRandRange(0.6f, 1.1f);
-		New.Size = FMath::FRandRange(18.f, 32.f);
-		New.Grown = FMath::FRandRange(55.f, 95.f);
-		New.Strength = 0.7f;
+		New.At = At + Aside(30.f, 14.f);
+		New.Speed = Way * FMath::FRandRange(-190.f, 90.f) + Aside(80.f, FMath::FRandRange(25.f, 95.f));
+		New.Seconds = FMath::FRandRange(0.8f, 1.4f);
+		New.Size = FMath::FRandRange(28.f, 48.f);
+		New.Grown = FMath::FRandRange(85.f, 140.f);
+		New.Strength = 1.f;
 		Puff(New);
 	}
 }

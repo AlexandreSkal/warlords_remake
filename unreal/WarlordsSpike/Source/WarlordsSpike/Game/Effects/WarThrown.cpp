@@ -122,7 +122,7 @@ void UWarThrown::Write(FLook& Look, int32 Index, const FWarShot& Shot, double Bo
 		return;
 	}
 	const AWarSide* Owner = Match->Side(Shot.Side);
-	const FLinearColor Colour = Owner ? Owner->Colour : FLinearColor(0.5f, 0.47f, 0.4f);
+	const FLinearColor Colour = Owner ? Owner->Cloth : FLinearColor(0.5f, 0.47f, 0.4f); // as the units wear it
 	const float Far = FVector::Dist2D(Shot.From, Shot.To), Lasts = FMath::Max(Shot.Seconds, 0.01f), Top = Shot.Kind->Arc * Far;
 	const FVector Way = Shot.To - Shot.From;
 	const float Numbers[ThrownNumbers] = {
@@ -181,9 +181,9 @@ void UWarThrown::Tick(float DeltaTime)
 			Wisp.At = Shot.At(Shot.Seen);
 			Wisp.Speed = FVector(0.f, 0.f, -15.f);
 			Wisp.Seconds = 0.7f;
-			Wisp.Size = 22.f;
-			Wisp.Grown = 48.f;
-			Wisp.Strength = 0.45f * (1.f - float(Flight->Wisps) / MostWisps);
+			Wisp.Size = 26.f;
+			Wisp.Grown = 60.f;
+			Wisp.Strength = 0.8f * (1.f - float(Flight->Wisps) / MostWisps);
 			Effects->Puff(Wisp);
 			++Flight->Wisps;
 		}

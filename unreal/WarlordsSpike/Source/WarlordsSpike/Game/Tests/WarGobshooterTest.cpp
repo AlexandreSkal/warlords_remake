@@ -34,7 +34,7 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	TestTrue(TEXT("it shoots"), Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 8.f) >= 0.f);
 	TestTrue(TEXT("he is seen on his way, and lies nowhere yet"), Thrown.Flying() == 1 && Thrown.Lying() == 0);
 	const int32 Kicked = Effects.NextPlace();
-	TestTrue(FString::Printf(TEXT("dust under both wheels, %d"), Kicked), Kicked >= 10);
+	TestTrue(FString::Printf(TEXT("dust under both wheels, %d"), Kicked), Kicked >= 16);
 	Test.Run(1.f);
 	TestTrue(TEXT("he carries some off, a little"), Effects.NextPlace() > Kicked && Effects.NextPlace() <= Kicked + 9);
 	TestTrue(TEXT("he hurts nobody before he is there"), Near->Hits == Near->MaxHits);
