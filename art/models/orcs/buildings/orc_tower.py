@@ -59,7 +59,7 @@ def lumps(a, z):
 
 
 def tower(a, z):
-    return way(a) * (radius(z) + lumps(a, z)) + UP * z
+    return way(a) * (radius(z) + lumps(a, z) * (1 + .7 * max(0, 1 - z / 1.8)) * min(1, .30 + z * 1.2)) + UP * z
 
 
 def drum(a, z):
@@ -75,20 +75,24 @@ def outer(pieces):
 
 def coat(b, faces, mat, lo, hi, off, at, parts=1, tint=1.0):
     """Paint on a wall: its own faces between two uneven edges, lifted off it. lo, hi: height as a function of the place."""
-    new = [[] for _ in range(parts)]
+    new, sides = [[] for _ in range(parts)], {}
     for f in faces:
         g = f.cut(np.array([p[2] - lo(p) for p in f.co]))
         g = g and g.cut(np.array([hi(p) - p[2] for p in g.co]))
         if g is None or len(g.co) < 3:
             continue
         a = math.atan2(f.co[:, 0].mean(), -f.co[:, 1].mean()) % math.tau
-        worn = g.cut(np.array([.80 + math.sin(p[2] * 9.1 + 3 * math.sin(p[0] * 2.3 - p[1] * 1.7)) * math.sin(p[0] * 7.7 + p[1] * 6.1 + p[2] * 2.9) for p in g.co]))      # flaked off in places
-        if worn is None:
-            continue
-        g, on = worn, np.array(worn.uv) - (0, 1.2)                  # the picture is that of the wall from 1.2 m up
+        on = np.array(g.uv) - (0, 1.2)                              # the picture is that of the wall from 1.2 m up
         m = g.co.mean(0)
         shade = tint * (1 + .9 * lumps(math.atan2(m[0], -m[1]), m[2]))              # the lumps of the clay under it
         new[min(parts - 1, int(a / math.tau * parts))].append(Face(g.co + g.no * off, on, g.no, mat, shade))
+        for k in range(len(g.co)):                                  # its edges go back to the wall
+            sides.setdefault(frozenset(tuple(np.round(g.co[q], 3)) for q in (k, (k + 1) % len(g.co))), []).append((g, on, k, shade, min(parts - 1, int(a / math.tau * parts))))
+    for same in sides.values():
+        g, on, k, shade, part = same[0]
+        n = (k + 1) % len(g.co)
+        if len(same) == 1 and np.linalg.norm(g.co[k] - g.co[n]) > .02:
+            new[part].append(Face([g.co[n] + g.no[n] * off, g.co[k] + g.no[k] * off, g.co[k] - g.no[k] * .01, g.co[n] - g.no[n] * .01], on[[n, k, k, n]], None, mat, shade * .8))
     for i, q in enumerate(new):
         if q:
             b.put(mat, [h for f in q for h in halves(f)], "ware", at + .004 * i)
@@ -139,28 +143,29 @@ def rim(b):
     for i in range(n):
         a0, a1 = edge[i] + .012, edge[i + 1] - .012
         top, out = DRUM[2] + g.uniform(-.09, .09), g.uniform(-.03, .08)
-        pale, shade = i in (3, 8, 12, 17), g.uniform(.85, 1.2)
+        pale, shade = i in (1, 3, 8, 12, 15, 17), g.uniform(.85, 1.2)
         cut, m = [], 2 if a1 - a0 < .42 else 3
         for a in np.linspace(a0, a1, m + 1):
             r = 2.86 + out
             cut.append([way(a) * q + UP * z for q, z in ((r, z0), (r + .02, top - .16), (r - .15, top), (2.29, top - .02), (2.16, top - .15), (2.16, z0 - .2))])
         faces = []
         for p, q in zip(cut, cut[1:]):
+            down = np.concatenate([[0], np.cumsum([np.linalg.norm(cut[0][k + 1] - cut[0][k]) for k in range(5)])])      # one skin over the brick
+            j = next(k for k, c in enumerate(cut) if c is p)
             for k in range(5):
-                f = polygon([p[k], q[k], q[k + 1], p[k + 1]])
-                faces.append(f if k else f)
+                faces.append(Face([p[k], q[k], q[k + 1], p[k + 1]], np.array([(j * .4, down[k]), (j * .4 + .4, down[k]), (j * .4 + .4, down[k + 1]), (j * .4, down[k + 1])]), None, "redwall"))
         for ring, turn in ((cut[0], 1), (cut[-1], -1)):
             faces.append(polygon(ring[::turn]))
         c = np.mean([p for s in cut for p in s], 0)
         for f in faces:
             if f.normal() @ (f.co.mean(0) - c) < 0:
                 f.co, f.uv = f.co[::-1], f.uv[::-1]
-            f.uv = f.uv * .55 + (i * 1.7 % 5, i * .9 % 3)
+            f.uv = (f.uv - f.uv.min(0) if len(f.co) > 4 else f.uv) * .62 + (.1 + i * .77 % 2.4, .1 + i * .37 % .8)
             f.tint = shade
             f.mat = "redwall"
         if pale:
             for f in faces:
-                f.mat, f.tint = "daub", 1.25
+                f.mat, f.tint = "daub", 1.35
         b.put("redwall", [h for f in faces for h in halves(f)], "wall", .600 + .0022 * i).way = (0, 0, .5)
 
 
@@ -180,7 +185,7 @@ def floor(b):
         g = rnd(i, 31)
         w = g.uniform(.30, .44)
         m = y + w / 2
-        x = math.sqrt(max(.05, r * r - max(abs(y), abs(y + w)) ** 2)) + .06
+        x = math.sqrt(max(.05, r * r - min(abs(y), abs(y + w), abs(m)) ** 2)) + .04       # under the lip of clay
         holed = m - w / 2 < HATCH and m + w / 2 > -HATCH
         for x0, x1 in [(-x, -HATCH - .02), (HATCH + .02, x)] if holed else [(-x, x)]:
             z = FLOOR + g.uniform(-.025, .025)
@@ -188,7 +193,16 @@ def floor(b):
             p.at = .582 + .0012 * i
             tinted(p, g.uniform(.85, 1.2))
         y, i = y + w, i + 1
-    b.put("void", [polygon([way(k * math.tau / 16) * 2.0 + UP * (FLOOR - .62) for k in range(16)])], "ware", .582).way = (0, 0, 0)
+    ring = lambda q, z: [way(k * math.tau / 16) * q + UP * z for k in range(16)]  # noqa: E731
+    dark_ = [polygon(ring(1.0, FLOOR - .62))]                       # a dark tray under the boards, from the wall to the wall: nothing shines through
+    for p, q in ((ring(2.42, FLOOR - .15), ring(1.0, FLOOR - .17)), (ring(1.0, FLOOR - .17), ring(1.0, FLOOR - .62))):
+        dark_ += [polygon([p[k], p[(k + 1) % 16], q[(k + 1) % 16], q[k]]) for k in range(16)]
+    for f in dark_:
+        m, no = f.co.mean(0), f.normal()
+        if no[2] < -.5 or abs(no[2]) < .5 and no[:2] @ m[:2] > 0:
+            f.co, f.uv = f.co[::-1], f.uv[::-1]
+        f.stay = True
+    b.put("void", dark_, "ware", .581).way = (0, 0, 0)
     h, z = HATCH, FLOOR
     for e in (-1, 1):                                            # the sides of the hole
         for p, q in (((e * (h + .04), -h, z - .22), (e * (h + .04), h, z - .22)), ((-h, e * (h + .04), z - .22), (h, e * (h + .04), z - .22))):
@@ -303,8 +317,11 @@ def horn(b, a, at):
     """It grows out of the drum over the end of a beam, bends up, rope round its root and once round its upper half."""
     d, g = way(a), rnd(a, 7)
     lean = along(a) * g.uniform(-.12, .12)
-    root, tip, bend = d * 2.55 + UP * 11.10, d * (3.60 + g.uniform(-.06, .05)) + lean + UP * (14.0 + g.uniform(-.25, .2)), d * .50 - UP * .78
+    root, tip, bend = d * 2.55 + UP * 11.10, d * (3.80 + g.uniform(-.06, .05)) + lean + UP * (13.95 + g.uniform(-.25, .2)), d * .62 - UP * .84
     p = b.horn(root, tip, .45, bend, 10, 9, "ware", at, full=.62)
+    for f in p.faces:                                            # stained from its root up, no two alike
+        up = float(np.clip(f.uv[:, 1].mean(), 0, 1))
+        f.tint = float(np.interp(up, (0, .30, .55, 1), (.62, .74, .94, 1.05))) * (1 + .10 * math.sin(up * 19 + a * 5))
     path = lambda t: root * (1 - t) ** 2 + ((root + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t * t  # noqa: E731
     for t, turns, thick in ((.27, 4, .10), (.68, 3, .05)):
         r = .45 * (1 - t) ** .62 * (1 + .06 * math.cos(t * 9))
@@ -329,7 +346,8 @@ def earth(b):
     rows = [[way(i * math.tau / n) * (r * g.uniform(*e)) + UP * z for i in range(n)] for r, e, z in ((3.2, (1, 1), .10), (3.95, (.97, 1.04), .07), (4.40, (.97, 1.05), .015))]
     for a, c, at in zip(rows, rows[1:], (.025, .028)):             # trodden and dug earth
         faces = [polygon([a[i], c[i], c[(i + 1) % n], a[(i + 1) % n]]) for i in range(n)]
-        out.append((q.put("mound", [f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1]) for f in faces]), at, .885))
+        faces = [f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1]) for f in faces]
+        out += [(q.put("mound", faces[k:k + 3]), at, .868 + .0018 * k) for k in range(0, n, 3)]      # trodden flat again bit by bit
     q.pieces.clear()
     n = 19
     for i in range(n):
@@ -379,7 +397,7 @@ def make(level):
     b.smoke, b.stock, b.moments = None, stock, MOMENTS
     walls(b)
     n = 18
-    b.put("earth", [polygon([way(k * math.tau / n) * 3.12 + UP * .05 for k in range(n)])], "base", .03).way = (0, 0, 0)
+    b.put("earth", [polygon([way(k * math.tau / n) * 3.30 + UP * .05 for k in range(n)])], "base", .03).way = (0, 0, 0)
     for i, a in enumerate(STUBS):
         stub(b, a, 7.5, .25, 2.2, 2.95, .420 + .002 * i)
     for i, a in enumerate(HORNS):
@@ -396,8 +414,8 @@ def make(level):
     decks = (2.9, 5.6, 8.4)
     b.decks = (.100, .215, .345)
     b.scaffolds = [(4.45, -1.2, 4.45, 4.45, 0, decks, False), (4.45, 4.45, -4.45, 4.45, 0, decks, False), (-4.45, 4.45, -4.45, -1.2, 0, decks, True)]
-    top = DRUM[2] + .15
-    b.crane = dict(at=(7.4, -.6), hook=(1.6, -1.2), head=18.0, put=(.1, 2.3, 5.7, 7.6, 9.6, top, top, top), over=(1.6, 4.0, 7.2, 9.4, 11.6, 14.8, 14.8, 14.8),
+    # each load is set down on what stands by then, never in it
+    b.crane = dict(at=(7.4, -.6), hook=(1.1, -.8), head=18.0, put=(1.6, 4.0, 6.95, 9.9, 11.7, 12.9, 12.5, 12.5), over=(3.1, 5.0, 7.9, 10.9, 12.7, 13.9, 13.6, 14.9),
                    cargo=[("bricks", .55), ("logs", .845)])
     for z0, z1, r in ((0, 3.1, 3.25), (3.1, 6.0, 2.95), (6.0, NECK, 2.7), (NECK, DRUM[2], 2.95)):
         c = math.sin(math.pi / 8)
