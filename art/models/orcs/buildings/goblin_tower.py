@@ -43,8 +43,8 @@ def feet(b):
         b.log(p(-.25), p(LOW + .35), .43, 0, (), "wall", "darklog", at=at, n=9, cap="b", wobble=.04)
         for k, (ax, ay) in enumerate(((1, 0), (0, 1))):            # the two braces, to the middle of the sides next to it
             foot = vec(sx * (FOOT + (.02 if ax else .06)), sy * (FOOT + (.02 if ay else .06)), -.2)      # out of the bundle it parts from the post
-            head = vec(sx * (1.15 if ax else 2.92), sy * (1.15 if ay else 2.92), 5.95)
-            b.log(foot, head, .27, 0, (), "wall", "darklog", at=at + .10 + .008 * k, n=7)
+            head = vec(sx * (1.15 if ax else 3.0), sy * (1.15 if ay else 3.0), 6.46 if ax else 6.62)      # into its beam (frame())
+            b.log(foot, head, .27, 0, (), "wall", "darklog", at=at + .10 + .008 * k, n=7, thin=.80)
         for k in range(5):                                         # short split logs round the foot, uneven at the top
             a = math.atan2(sy, sx) + (k - 2) * .62
             q = vec(sx * (FOOT - .12) + math.cos(a) * .50, sy * (FOOT - .12) + math.sin(a) * .50, -.15)
@@ -79,7 +79,7 @@ def planks(b, z, half, at, hole=0.0):
             h = z - .07 + g.uniform(-.035, .035)
             y0, y1 = y0 + (d[0] if k == 0 else .012), y1 + (d[1] if k == len(parts) - 1 else -.012)
             b.beam("board", (x + d[2] * .3, y0, h), (x + d[3] * .3, y1, h + g.uniform(-.02, .02)), w * g.uniform(.93, .99), .15,
-                   across=(1, 0, 0), phase="wall", solid=False).at = at + .008 * (i + .4 * k)
+                   across=(1, 0, 0), phase="wall", solid=False).at = at + .0055 * (i + .4 * k)
 
 
 def posts(b):
@@ -247,7 +247,7 @@ def stock(at, wall=None):
     for r in range(5):
         for c in range(3):
             g = rnd(r, c, 8)
-            q.beam("board", (x + 5.9 + g.uniform(-.1, .1), y + .3 + c * .60, .08 + r * .152), (x + 9.0 + g.uniform(-.1, .1), y + .3 + c * .60, .08 + r * .152), .54, .15, across=(0, 1, 0))
+            q.beam("board", (x + 5.5 + g.uniform(-.1, .1), y + .3 + c * .60, .08 + r * .152), (x + 8.2 + g.uniform(-.1, .1), y + .3 + c * .60, .08 + r * .152), .54, .15, across=(0, 1, 0))
     out += [(p, .05 + .002 * i, .395 + .34 * (14 - i) / 15) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
     x, y = x + 3.75, y + .85
@@ -258,7 +258,8 @@ def stock(at, wall=None):
     out += [(p, .06 + .002 * i, .985) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
     for i in range(4):
-        old_shield(q, (x - .25 + i * .72, y + 2.42 - .03 * i, .92), (0, -1, .32), .88, None, 12)
+        at_ = (x - .25 + i * .72, y + 2.42 - .03 * i, .92)
+        horde_shield(q, at_, (0, -1, .32), .88, None) if i == 1 else old_shield(q, at_, (0, -1, .32), .88, None, 12)
     out += [(p, .07 + .002 * i, .88 + .025 * i) for i, p in enumerate(q.pieces)]
     return out
 
@@ -267,17 +268,17 @@ def make(level):
     b = Building("GoblinTower")
     b.smoke = None
     feet(b)
-    frame(b, LOW, 3.02, .33)
+    frame(b, LOW, 3.02, .315)
     for x in (-1.0, 1.0):
-        b.log((x, -3.15, LOW - .32), (x, 3.15, LOW - .32), .17, 0, (), "wall", "darklog", at=.365, n=6)
-    planks(b, LOW, 3.22, .375)
+        b.log((x, -3.15, LOW - .32), (x, 3.15, LOW - .32), .17, 0, (), "wall", "darklog", at=.345, n=6)
+    planks(b, LOW, 3.22, .350)
     posts(b)
-    frame(b, TOP, 2.86, .60, .19)
+    frame(b, TOP, 2.86, .585, .19)
     for x in (-HATCH - .14, HATCH + .14):
-        b.log((x, -3.0, TOP - .32), (x, 3.0, TOP - .32), .15, 0, (), "wall", "darklog", at=.635, n=6)
+        b.log((x, -3.0, TOP - .32), (x, 3.0, TOP - .32), .15, 0, (), "wall", "darklog", at=.622, n=6)
     for y in (-HATCH - .1, HATCH + .1):
-        b.beam("board", (-HATCH - .2, y, TOP - .17), (HATCH + .2, y, TOP - .17), .2, .34, phase="wall", across=(0, 1, 0), solid=False).at = .64
-    planks(b, TOP, 3.0, .645, HATCH)
+        b.beam("board", (-HATCH - .2, y, TOP - .17), (HATCH + .2, y, TOP - .17), .2, .34, phase="wall", across=(0, 1, 0), solid=False).at = .625
+    planks(b, TOP, 3.0, .630, HATCH)
     ladder(b)
     rails(b)
     shields(b)
@@ -286,7 +287,7 @@ def make(level):
     b.while_working = earth(b)
     b.stock = stock
     # mast, hook, height of the head; where each of its eight loads is set down, and how high it swings in over what stands by then
-    b.crane = dict(at=(7.3, -1.2), hook=(1.85, -1.5), head=17.6, cargo="logs", put=(.1, .1, .1, .1, LOW + .15, LOW + .15, TOP + .15, TOP + .15), over=(3, 8.2, 8.2, 11.6, 15.0, 15.0, 15.0, 15.0))
+    b.crane = dict(at=(7.3, -1.2), hook=(0, -1.75), head=17.6, cargo="logs", put=(.1, .1, .1, LOW + .15, LOW + .15, LOW + .15, TOP + .15, TOP + .15), over=(8.2, 8.2, 8.2, 11.6, 15.0, 15.0, 15.0, 15.0))
     for sx in (-1, 1):
         for sy in (-1, 1):
             x, y = sorted((sx * 2.55, sx * 3.85)), sorted((sy * 2.55, sy * 3.85))

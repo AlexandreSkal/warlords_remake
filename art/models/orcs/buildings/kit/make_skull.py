@@ -1,7 +1,9 @@
 """The beast skull of the Orcs, from the ox skull of the Minotaur staff (no Tripo run of its own).
 
-blender -b --factory-startup -P make_skull.py -- <staff-high.glb> <out dir>
+blender -b --factory-startup -P make_skull.py -- <staff-high.glb> <out dir> [ox]
 Writes skull.npz (triangles, for kit.py) beside this file and skull.png (its picture) into <out dir>.
+With `ox`: ox_skull.npz and oxskull.png, the longer head of the Goblin Tower (T686), with the flat broad brow of the staff and
+without horns: the building gives it its own.
 The staff, the black horns with their gold rings and the embers in the eyes are left behind: the head is cut
 off, closed, its brain case raised, its mouth opened, and it gets long teeth and two ivory horns.
 """
@@ -14,7 +16,8 @@ import bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 
-SRC, OUT = sys.argv[sys.argv.index("--") + 1:][:2]
+SRC, OUT, *KIND = sys.argv[sys.argv.index("--") + 1:]
+OX = KIND == ["ox"]
 HERE = pathlib.Path(__file__).parent
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=SRC)
@@ -75,7 +78,10 @@ bmesh.ops.triangulate(bm, faces=bm.faces)
 for v in bm.verts:
     x, y, z = v.co
     p = Vector((y, -x, z - .36)) / .155
-    if p.z > .08:
+    if OX:                                               # as it is, only longer: the muzzle most of all
+        p.z = p.z * (1.62 if p.z < 0 else 1.10)
+        p.x *= 1.12 if p.z > 0 else 1.0 + .12 * max(0, 1 + p.z / .5)
+    elif p.z > .08:
         k = p.z - .08
         p.z = .08 + k * 1.30
         r = 1 + .42 * math.sin(min(1, k / .45) * math.pi * .8)
@@ -135,16 +141,27 @@ def hollow(place, half, tilt=0, turn=0):
     join("DIFFERENCE", o)
 
 
-hollow(mz + Vector((0, -.05, .19)), (.10, .15, .125), -.35)          # the open mouth
-for e in (-1, 1):
-    hollow(Vector((e * .215, -.17, .13)), (.105, .16, .125), 0, e * .5)      # eyes that look forward
-    hollow(Vector((e * .04, -.36, .02)), (.022, .09, .05), -.3)              # nose
-for e in (-1, 1):
-    join("UNION", cone([((e * .20, .02, -.02), .115), ((e * .42, -.02, -.07), .105), ((e * .62, -.04, -.02), .088), ((e * .76, -.05, .14), .062), ((e * .80, -.05, .32), .03), ((e * .78, -.05, .42), .006)], "horn"))
-    for k in (0, 1):
-        x = e * (.032 + .055 * k)
-        join("UNION", cone([((x, mz.y + .02, mz.z - .03), .026), ((x * .9, mz.y - .04, mz.z + .10), .02), ((x * .8, mz.y - .05, mz.z + .18), .004)], "tooth"))
-        join("UNION", cone([((x * .9, mz.y + .06, mz.z + .36), .026), ((x * .9, mz.y - .01, mz.z + .27), .018), ((x * .9, mz.y - .03, mz.z + .21), .004)], "tooth"))
+if OX:
+    hollow((0, .36, -.45), (.40, .40, .50))                               # what is left of the staff behind the jaw
+    join("UNION", cone([((0, -.20, -.30), .06), ((0, -.285, -.50), .066), ((0, -.315, -.70), .05)], "palate"))
+    apply(head, "REMESH", mode="VOXEL", voxel_size=.010)
+    hollow((0, -.44, -.52), (.066, .125, .19), -.15)                      # the open mouth, long and narrow
+    for e in (-1, 1):
+        hollow((e * .235, -.24, .13), (.092, .19, .108), 0, e * .55)      # eyes wide at the sides
+    join("UNION", cone([((-.10, -.36, -.70), .02), ((-.05, -.385, -.745), .042), ((0, -.39, -.755), .046), ((.05, -.385, -.745), .042), ((.10, -.36, -.70), .02)], "lip"))
+    for x in (-.026, .026):                                               # the long teeth in it
+        join("UNION", cone([((x, -.375, -.73), .018), ((x, -.375, -.60), .016), ((x * .9, -.36, -.47), .008)], "tooth"))
+else:
+    hollow(mz + Vector((0, -.05, .19)), (.10, .15, .125), -.35)          # the open mouth
+    for e in (-1, 1):
+        hollow(Vector((e * .215, -.17, .13)), (.105, .16, .125), 0, e * .5)      # eyes that look forward
+        hollow(Vector((e * .04, -.36, .02)), (.022, .09, .05), -.3)              # nose
+    for e in (-1, 1):
+        join("UNION", cone([((e * .20, .02, -.02), .115), ((e * .42, -.02, -.07), .105), ((e * .62, -.04, -.02), .088), ((e * .76, -.05, .14), .062), ((e * .80, -.05, .32), .03), ((e * .78, -.05, .42), .006)], "horn"))
+        for k in (0, 1):
+            x = e * (.032 + .055 * k)
+            join("UNION", cone([((x, mz.y + .02, mz.z - .03), .026), ((x * .9, mz.y - .04, mz.z + .10), .02), ((x * .8, mz.y - .05, mz.z + .18), .004)], "tooth"))
+            join("UNION", cone([((x * .9, mz.y + .06, mz.z + .36), .026), ((x * .9, mz.y - .01, mz.z + .27), .018), ((x * .9, mz.y - .03, mz.z + .21), .004)], "tooth"))
 apply(head, "REMESH", mode="VOXEL", voxel_size=.010)
 only(head)
 bpy.ops.object.shade_smooth()
@@ -184,7 +201,60 @@ L(noise.outputs["Fac"], stain.inputs["Fac"])
 L(ao.outputs["AO"], ramp.inputs["Fac"])
 col = [i for i in mix.inputs if i.type == "RGBA"]
 mix.inputs[0].default_value = 1
-L(stain.outputs["Color"], col[0])
+bone = stain.outputs["Color"]
+if OX:
+    r.elements[0].position, r.elements[1].color, r.elements[2].position = .16, (.42, .30, .19, 1), .80
+    s.elements[0].position, s.elements[0].color, s.elements[1].position, s.elements[1].color = .30, (.50, .36, .21, 1), .50, (.80, .71, .55, 1)
+
+    def step(what, low, high):
+        m = N("ShaderNodeMapRange")
+        m.inputs[1].default_value, m.inputs[2].default_value = low, high
+        L(what, m.inputs[0])
+        return m.outputs[0]
+
+    def math_(op, a, b):
+        m = N("ShaderNodeMath")
+        m.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                m.inputs[i].default_value = v
+            elif v is not None:
+                L(v, m.inputs[i])
+        return m.outputs[0]
+
+    def grain(scale):
+        n = N("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, 6
+        L(geo.outputs["Position"], n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    xyz = N("ShaderNodeSeparateXYZ")
+    L(geo.outputs["Position"], xyz.inputs[0])
+    off_line = math_("ABSOLUTE", math_("ADD", xyz.outputs[0], math_("MULTIPLY", math_("SUBTRACT", grain(9), .5), .10)), None)
+    below = step(xyz.outputs[2], .10, -.02)                                # the seam ends between the eyes
+    seam = math_("MAXIMUM", step(off_line, .006, .022), below)
+    speck = step(grain(21), .30, .34)
+
+    def within(place, half, turn=0):
+        """Dark on the skin of a hollow: 0 there, 1 outside."""
+        at, by = N("ShaderNodeMapping"), N("ShaderNodeVectorMath")
+        at.vector_type, by.operation = "TEXTURE", "LENGTH"
+        at.inputs["Location"].default_value, at.inputs["Rotation"].default_value, at.inputs["Scale"].default_value = place, (0, 0, turn), half
+        L(geo.outputs["Position"], at.inputs[0])
+        L(at.outputs[0], by.inputs[0])
+        return step(by.outputs["Value"], .98, 1.14)
+
+    speck = math_("MINIMUM", speck, math_("MAXIMUM", within((0, -.42, -.50), (.075, .20, .21)), step(xyz.outputs[1], -.355, -.375)))
+    for e in (-1, 1):
+        speck = math_("MINIMUM", speck, math_("MAXIMUM", within((e * .235, -.20, .13), (.092, .17, .108), e * .55), 0))
+    dirt = N("ShaderNodeMix")
+    dirt.data_type = "RGBA"
+    L(math_("MULTIPLY", seam, speck), dirt.inputs[0])
+    c0 = [i for i in dirt.inputs if i.type == "RGBA"]
+    c0[0].default_value = (.055, .035, .022, 1)
+    L(bone, c0[1])
+    bone = [o for o in dirt.outputs if o.type == "RGBA"][0]
+L(bone, col[0])
 L(ramp.outputs["Color"], col[1])
 L([o for o in mix.outputs if o.type == "RGBA"][0], em.inputs["Color"])
 L(em.outputs[0], out.inputs[0])
@@ -218,23 +288,24 @@ soot.data_type, soot.blend_type = "RGBA", "MULTIPLY"; soot.inputs[0].default_val
 black = N("ShaderNodeMix"); black.data_type = "RGBA"; L(edge.outputs[0], black.inputs[0])
 c3 = [i for i in black.inputs if i.type == "RGBA"]; c3[0].default_value, c3[1].default_value = (.03, .025, .022, 1), (1, 1, 1, 1)
 c4 = [i for i in soot.inputs if i.type == "RGBA"]
-img.filepath_raw, img.file_format = str(pathlib.Path(OUT) / "skull.png"), "PNG"
+img.filepath_raw, img.file_format = str(pathlib.Path(OUT) / ("oxskull.png" if OX else "skull.png")), "PNG"
 img.save()
 L([o for o in mix.outputs if o.type == "RGBA"][0], c4[0]); L([o for o in black.outputs if o.type == "RGBA"][0], c4[1])
 L([o for o in soot.outputs if o.type == "RGBA"][0], em.inputs["Color"])
-bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, cage_extrusion=.05, max_ray_distance=.12, margin=16)
-img.filepath_raw = str(pathlib.Path(OUT) / "burntskull.png")
-img.save()
+if not OX:
+    bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, cage_extrusion=.05, max_ray_distance=.12, margin=16)
+    img.filepath_raw = str(pathlib.Path(OUT) / "burntskull.png")
+    img.save()
 
 d = lowo.data
 uv = d.uv_layers.active.data
 nor = d.corner_normals
 tri = np.array([[(*d.vertices[d.loops[i].vertex_index].co, *nor[i].vector, *uv[i].uv) for i in p.loop_indices] for p in d.polygons], np.float32)
-t = np.clip((tri[..., 2] - .22) / .52, 0, 1)        # the few triangles leave the crown square: it is drawn in to a round brain case
-mid = tri[..., 1][t > 0].mean()
+t = np.clip((tri[..., 2] - .22) / .52, 0, 1) * (not OX)        # the few triangles leave the crown square: it is drawn in to a round brain case
+mid = 0 if OX else tri[..., 1][t > 0].mean()
 tri[..., 0] *= 1 - .52 * t ** 2.2
 tri[..., 1] = mid + (tri[..., 1] - mid) * (1 - .30 * t ** 2.2)
-np.savez_compressed(HERE / "skull.npz", t=tri)
+np.savez_compressed(HERE / ("ox_skull.npz" if OX else "skull.npz"), t=tri)
 print("SKULL", len(tri), "triangles", tri[..., :3].reshape(-1, 3).min(0).round(2), tri[..., :3].reshape(-1, 3).max(0).round(2))
 
 lowo.data.materials[0].node_tree.nodes.active = node
