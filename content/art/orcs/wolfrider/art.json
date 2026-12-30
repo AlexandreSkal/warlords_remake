@@ -391,8 +391,8 @@
       "title": "Shield"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -522,7 +522,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 8 lines of WBC2 there, lengths within 0.05 s, loudness levelled, words recognised in six of eight as in the originals; no person heard it",
+            "date": "2026-12-30T14:30:34.285Z"
+          }
         }
       ],
       "title": "Voice"
