@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at "Arrows and bolts" and "Stones of the RuneLord" at /game/effects
+owner_action: Look at "Arrows and bolts" at /game/effects
 ---
 
 ## Goal
@@ -52,6 +52,8 @@ a fine effect of him lifting the stone from the ground and hurling it, "tipo a a
 - **Left to run:** `Warlords.Game.Hud.Screen.Upgrade`. It asks for 22 GB and was refused three times (10.9, 21.9 and 21.9 GB could be
   taken), so it did not run with this change: `unreal/scripts/build_and_test.sh Warlords.Game.Hud.Screen.Upgrade`.
 - Cost in a battle of 400: 0.01 ms a frame for the stones, 188 draws (187 before). The whole frame was not compared, the PC was busy.
+
+- The owner refused the runes and the way of Doomstones on 2026-12-30: made anew in T656. The arrows still wait for a word.
 
 ## Review
 

@@ -102,12 +102,10 @@ The 24 units with a file in `unreal/units/` on 2026-12-29, besides the hero.
 | Firebat | fire of its bite (damage of fire; WBC2 shows nothing) | yes, the damage |
 | Minotaur | the green star of his upgrade | no |
 
-For every unit: the light when it gains a level.
-
 ## Order proposed
 
-1. RuneLord, both spells: made (T640).
-2. Gaining a level: one effect, all units.
+1. RuneLord, both spells: made (T640, T656; Doomstones by a rule of our own).
+2. Gaining a level: made (T657).
 3. The mages of the Humans, two spells each, together with their rules.
 4. Harpy (poison, Drain Mana), then Daemon (summoning, souls).
 5. With each race that comes into the game, by family, so that one effect serves many: spear (Barbarian),

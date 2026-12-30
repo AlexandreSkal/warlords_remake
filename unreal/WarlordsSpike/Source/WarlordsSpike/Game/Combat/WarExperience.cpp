@@ -75,6 +75,7 @@ void UWarExperience::Give(UWarUnit& Unit, int32 Points) const
 	}
 	Unit.Experience += Points;
 	const FWarUnitType& Type = Unit.UnitType();
+	const int32 Before = Unit.Level;
 	for (int32 At = Next(Unit); At > 0 && Unit.Experience >= At; At = Next(Unit))
 	{
 		const int32 Level = ++Unit.Level;
@@ -87,6 +88,10 @@ void UWarExperience::Give(UWarUnit& Unit, int32 Points) const
 		Unit.Heal(Hits);
 	}
 	Unit.AddSpeed(TEXT("levels"), Unit.MoreSpeed);
+	if (Unit.Level > Before)
+	{
+		OnLevel.Broadcast(Unit);
+	}
 }
 
 int32 UWarExperience::Start(int32 Side) const

@@ -12,9 +12,9 @@ class UWarMissiles;
 struct FWarShot;
 
 /**
- * The stones of the RuneLord to look at (T640). While he winds up, a rock tears out of the ground before him, rises and
- * its rune begins to glow; his shot is that rock, and it breaks on what it strikes. Doomstones throws rocks up all round
- * him, Stonecall draws them together where the Elemental comes. It only listens to the match and changes nothing.
+ * The stones of the RuneLord to look at (T640). While he winds up, a rock tears out of the ground before him and
+ * rises; his shot is that rock, and it breaks on what it strikes. Doomstones lifts several round him, which fly one after
+ * the other (T656), Stonecall draws them together where the Elemental comes. Plain stone, nothing glows. It only listens to the match and changes nothing.
  * Every piece is one instance of one mesh: written when it is born, moved by M_FxStone.
  */
 UCLASS()
@@ -43,15 +43,15 @@ private:
 		FVector At = FVector::ZeroVector, Way = FVector::ZeroVector; // cm, cm/s
 		double Born = 0.0, Stops = 0.0, Gone = 0.0;
 		float Falls = 0.f, Size = 50.f, Turns = 0.f;                 // cm/s2, cm, radians a second
-		float Heat = 0.f, HeatAtEnd = 0.f, Seed = 0.f;
+		float Seed = 0.f;
 		bool bSinks = false;                                         // into the ground at its end
 		FVector Place(double Time) const;
 	};
 	/** A rock over the ground, until it is thrown or dropped. */
-	struct FHeld { TWeakObjectPtr<const UWarBody> By; int32 Index = 0; double Born = 0.0, Due = 0.0; };
+	struct FHeld { TWeakObjectPtr<const UWarBody> By; int32 Index = 0; double Born = 0.0, Due = 0.0; bool bSpell = false; };
 	struct FThrown { int32 Index = 0; double Born = 0.0; };
 	/** What happens to the ground later. */
-	struct FDue { double At = 0.0; FVector Place; float Size = 1.f; bool bBreaks = false; float Heat = 0.f; };
+	struct FDue { double At = 0.0; FVector Place; float Size = 1.f; bool bBreaks = false; };
 
 	int32 Add(const FPiece& New);
 	void Write(int32 Index);
@@ -60,11 +60,12 @@ private:
 	/** The ground opens there. */
 	void Tear(const FVector& At, float Size);
 	/** Splinters fly from there, most of them along Way. */
-	void Break(const FVector& At, const FVector& Way, float Size, float Heat);
-	/** A rock jumps out of the ground there after Wait seconds, High cm up, and falls back. */
-	void Burst(const FVector& At, float Size, float High, float Wait);
+	void Break(const FVector& At, const FVector& Way, float Size);
+	/** A rock comes out of the ground at Foot after Wait seconds, High cm up within Rises, and hangs there until Due. */
+	void Raise(const UWarBody& By, const FVector& Foot, float High, float Wait, float Rises, double Due, float Size, bool bSpell);
 
 	void WindUp(const UWarBody& By, const UWarBody& Target, float Seconds);
+	void Lift(const UWarBody& By, const FVector& Place, float Rises, float Flies);
 	void Cast(const UWarBody& By, FName Spell, const FVector& At, float Radius);
 	void Started(const FWarShot& Shot);
 	void Ended(const FWarShot& Shot, const FVector& At);

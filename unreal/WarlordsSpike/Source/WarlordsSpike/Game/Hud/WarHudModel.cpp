@@ -779,7 +779,7 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
 			Card.Id = Spell;
 			Card.Name = FName::NameToDisplayString(Row[1], false);
 			Card.OtherPrice = Row[2] + TEXT(" mana");
-			Card.Text = Damage ? FString::Printf(TEXT("%d damage to every enemy within %.0f m"), Damage, FCString::Atof(*Row[4]) * War::Cell / 100.f) : FString(TEXT("Calls a creature to fight at his side. It takes room in the army"));
+			Card.Text = Damage ? FString::Printf(TEXT("Lifts %s stones and hurls them at the nearest enemy within %.0f m. Each does %d damage to the first it meets"), *Row[5], FCString::Atof(*Row[4]) * War::Cell / 100.f, Damage) : FString(TEXT("Calls a creature to fight at his side. It takes room in the army"));
 			const UWarUnit* By = Caster(Match, Selection, Spell);
 			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
 			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();

@@ -11,6 +11,18 @@
       "id": "spells",
       "type": "text",
       "description": "Comma-separated spell ids."
+    },
+    {
+      "id": "volley-rise",
+      "type": "number",
+      "default": 0.8,
+      "description": "Seconds in which the stones of Doomstones rise round the caster before the first one flies."
+    },
+    {
+      "id": "volley-gap",
+      "type": "number",
+      "default": 0.15,
+      "description": "Seconds between two stones."
     }
   ],
   "tables": [
@@ -232,7 +244,8 @@
         "Spell",
         "Mana",
         "Damage",
-        "Radius in cells"
+        "Radius in cells",
+        "Stones"
       ],
       "rows": [
         [
@@ -240,12 +253,14 @@
           "doomstones",
           30,
           50,
-          8
+          8,
+          6
         ],
         [
           "runelord",
           "stonecall",
           100,
+          0,
           0,
           0
         ]
@@ -270,5 +285,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255)."
+  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255). Doomstones is our own rule (owner, 2026-12-30, T656): the caster lifts the stones round himself and hurls them one by one at the nearest enemy within the radius, units before buildings; each strikes the first enemy on its way, and when the target falls the next ones go to another. WBC2 hurts every enemy within the radius at once."
 }

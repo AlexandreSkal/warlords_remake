@@ -6,6 +6,7 @@ a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
 
+- T656 and T657 in review (2026-12-30), wait for the owner at `/game/effects`: the stones of the RuneLord are plain rock, and Doomstones is a volley of six stones from him at the nearest enemy, each striking the first on its way (a rule of our own: WBC2 hurts all within 8 cells; the number of stones is to be balanced). Every unit that gains a level shows a short warm light. A checkout needs `scripts/headless.sh scripts/ue/make_effects.py`. Next proposed: the mages of the Humans, two spells each. Not reviewed by an independent critic.
 - T658 in review (2026-12-30), waits for the owner: the Barbarian, the Reaver and the Thrall are in the Unreal game, after the owner approved their clips (T648 done). Blows land with the clips, the Barbarian throws a spear of his own shape, the Reaver roars while he converts. Pictures and films: `model/assembled` v002 of each. A checkout needs `headless.sh scripts/ue/make_effects.py` and the import of the three. Missing: card pictures of the Reaver and the Thrall, voices, and buildings that train them. Not reviewed by an independent critic.
 - T659 in review (2026-12-30), waits for the owner: the campaign of Etheria in the game. Start menu, "Campaign of Etheria" (C): the war map
   of T644, approved by the owner, with zoom, banners, stars and sword. An attack opens a real match as Dwarves or Humans; a victory takes the

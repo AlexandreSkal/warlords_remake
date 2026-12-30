@@ -159,7 +159,7 @@ without `/Game/Warlords/Walls` in Content plain shapes stand there. How they are
 A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
 after it, the part stays on the nav mesh for good.
 
-`Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
+`Cast` takes the spell in What: `doomstones` (a volley, `UWarCombat::Lift` and `Hurl`: each stone is a missile of its own), `stonecall`. `Combat/`: `UWarCombat`
 answers who fights whom, fear, mana and expected damage; `WarRules` has the
 numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
 units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`

@@ -219,21 +219,18 @@ def stone():
         "Birth": (numbers(g, 0, 4), ""),
         "Way": (numbers(g, 4, 4), ""),
         "Life": (numbers(g, 8, 4), ""),
-        "Form": (numbers(g, 12, 4), ""),
-    }, {"return": 3, "Heat": 1})
+        "Form": (numbers(g, 12, 2), ""),
+    }, {"return": 3})
     g.out(place, MP.MP_WORLD_POSITION_OFFSET)
     g.out(g.hlsl(FLAT, {"UV": (xy, "")}, {"return": 3}), MP.MP_NORMAL)
     look = g.hlsl(code("fx_stone_look.ush"), {
         "XY": (xy, ""),
         "ZW": (zw, ""),
-        "Heat": (to_pixel(g, place, "Heat"), ""),
-        "Seed": (to_pixel(g, numbers(g, 14, 1)), ""),
+        "Seed": (to_pixel(g, numbers(g, 12, 1)), ""),
         "Dark": (g.vector("Dark", (0.045, 0.041, 0.036)), ""),
         "Pale": (g.vector("Pale", (0.19, 0.172, 0.148)), ""),
-        "Ember": (g.vector("Ember", (1.0, 0.23, 0.022)), ""),
-    }, {"return": 3, "Glow": 3})
+    }, {"return": 3})
     g.out(look, MP.MP_BASE_COLOR)
-    g.out(look, MP.MP_EMISSIVE_COLOR, "Glow")
     g.out(g.scalar("Rough", 0.93), MP.MP_ROUGHNESS)
     matgraph.finish(m)
 

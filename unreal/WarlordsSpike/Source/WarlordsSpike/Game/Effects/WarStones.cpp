@@ -16,7 +16,7 @@
 namespace
 {
 	constexpr int32 MostPieces = 768;
-	constexpr int32 PieceNumbers = 16;  // as M_FxStone reads them
+	constexpr int32 PieceNumbers = 14;  // as M_FxStone reads them
 	constexpr float RockSize = 78.f;    // cm across, the one he throws
 	constexpr float Before = 175.f;     // cm in front of him, past the head of his staff
 	constexpr float Hangs = 150.f;      // cm over the ground when he throws it
@@ -54,6 +54,7 @@ void UWarStones::Initialize(FSubsystemCollectionBase& Collection)
 	}
 	Pieces.SetNum(MostPieces);
 	Combat->OnWindUp.AddUObject(this, &UWarStones::WindUp);
+	Combat->OnLift.AddUObject(this, &UWarStones::Lift);
 	Combat->OnCast.AddUObject(this, &UWarStones::Cast);
 	Missiles->OnStart.AddUObject(this, &UWarStones::Started);
 	Missiles->OnEnd.AddUObject(this, &UWarStones::Ended);
@@ -140,7 +141,7 @@ void UWarStones::Write(int32 Index)
 		float(One.At.X), float(One.At.Y), float(One.At.Z), float(One.Born),
 		float(One.Way.X), float(One.Way.Y), float(One.Way.Z), One.Falls,
 		float(One.Stops), float(One.Gone), One.Size, One.Turns,
-		One.Heat, One.HeatAtEnd, One.Seed, One.bSinks ? 1.f : 0.f };
+		One.Seed, One.bSinks ? 1.f : 0.f };
 	Rocks->SetCustomData(Index, Numbers, false);
 	// As large as its way, or it would be culled.
 	const FVector End = One.Place(One.Stops), High = One.Falls > 0.f ? FVector(0.f, 0.f, FMath::Square(FMath::Max(One.Way.Z, 0.0)) / (2.f * One.Falls)) : FVector::ZeroVector;
@@ -169,7 +170,7 @@ void UWarStones::Tear(const FVector& At, float Size)
 	}
 }
 
-void UWarStones::Break(const FVector& At, const FVector& Way, float Size, float Heat)
+void UWarStones::Break(const FVector& At, const FVector& Way, float Size)
 {
 	const FVector Floor = Ground(At);
 	const float Over = FMath::Max(float(At.Z - Floor.Z), 0.f);
@@ -185,47 +186,28 @@ void UWarStones::Break(const FVector& At, const FVector& Way, float Size, float 
 		New.Gone = New.Stops + FMath::FRandRange(1.5f, 3.5f);
 		New.Size = (bLarge ? FMath::FRandRange(24.f, 40.f) : FMath::FRandRange(9.f, 20.f)) * Size;
 		New.Turns = FMath::FRandRange(-14.f, 14.f);
-		New.Heat = bLarge ? Heat : 0.f;
 		New.Seed = 1.f + FMath::FRandRange(0.01f, 1.f);
 		New.bSinks = true;
 		Add(New);
 	}
-	if (Heat <= 0.f)
-	{
-		return;
-	}
-	for (int32 Index = 0; Index < 12; ++Index)
-	{
-		FWarPuff New;
-		New.Kind = EWarPuff::Spark;
-		New.At = At;
-		New.Speed = Way * 120.f + Round(FMath::FRand() * UE_TWO_PI, FMath::FRandRange(60.f, 330.f)) + FVector(0.f, 0.f, FMath::FRandRange(100.f, 420.f));
-		New.Falls = 700.f;
-		New.Seconds = FMath::FRandRange(0.35f, 0.8f);
-		New.Size = FMath::FRandRange(3.f, 6.f);
-		New.Grown = 1.f;
-		Effects->Puff(New);
-	}
-	Effects->Stain(EWarStain::Light, Floor, 230.f * Size, 0.6f, 0.f, 0.35f);
 }
 
-void UWarStones::Burst(const FVector& At, float Size, float High, float Wait)
+void UWarStones::Raise(const UWarBody& By, const FVector& Foot, float High, float Wait, float Rises, double Due, float Size, bool bSpell)
 {
-	const float Way = FMath::Sqrt(2.f * Heavy * High);
 	FPiece New;
-	New.At = At - FVector(0.f, 0.f, RockSize * Size * 0.5f);
-	New.Way = Round(FMath::FRand() * UE_TWO_PI, 40.f) + FVector(0.f, 0.f, Way);
-	New.Falls = Heavy;
-	New.Born = Now() + Wait;
-	New.Stops = New.Gone = New.Born + 2.f * Way / Heavy - 0.03f;
 	New.Size = RockSize * Size;
-	New.Turns = FMath::FRandRange(-5.f, 5.f);
-	New.Heat = 0.75f;
-	New.HeatAtEnd = 1.f;
+	New.At = Foot - FVector(0.f, 0.f, New.Size * 0.55f);
+	High += New.Size * 0.55f;
+	New.Way = FVector(0.f, 0.f, 2.f * High / Rises); // slower and slower, to stand still at its top
+	New.Falls = 2.f * High / FMath::Square(Rises);
+	New.Born = Now() + Wait;
+	New.Stops = New.Born + Rises;
+	New.Gone = Due + 10.0;
+	New.Turns = FMath::FRandRange(0.7f, 1.3f);
 	New.Seed = FMath::FRand();
-	Add(New);
-	Later.Add({New.Born, At, Size * 0.75f, false});
-	Later.Add({New.Gone, New.Place(New.Gone) * FVector(1.f, 1.f, 0.f) + FVector(0.f, 0.f, At.Z), Size, true, 0.8f});
+	Later.Add({New.Born, Foot, 0.6f * Size, false});
+	const int32 Index = Add(New);
+	Held.Add({&By, Index, New.Born, Due, bSpell});
 }
 
 void UWarStones::WindUp(const UWarBody& By, const UWarBody& Target, float Seconds)
@@ -236,24 +218,20 @@ void UWarStones::WindUp(const UWarBody& By, const UWarBody& Target, float Second
 		return;
 	}
 	const FVector Way = (Target.Place() - By.Place()).GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
-	const float Rises = FMath::Clamp(Seconds, 0.1f, Longest);
-	const FVector Foot = Ground(By.Place() + Way * Before);
-	FPiece New;
-	New.At = Foot - FVector(0.f, 0.f, RockSize * 0.55f);
-	const float High = Hangs + RockSize * 0.55f;
-	New.Way = FVector(0.f, 0.f, 2.f * High / Rises); // slower and slower, to stand still when he throws it
-	New.Falls = 2.f * High / FMath::Square(Rises);
-	New.Born = Now() + FMath::Max(Seconds - Rises, 0.f);
-	New.Stops = New.Born + Rises;
-	New.Gone = New.Stops + 10.0;
-	New.Size = RockSize;
-	New.Turns = FMath::FRandRange(0.7f, 1.3f);
-	New.HeatAtEnd = 1.f;
-	New.Seed = FMath::FRand();
-	Later.Add({New.Born, Foot, 0.6f, false});
-	Held.RemoveAll([&](const FHeld& Each) { return Each.By == &By; });
-	const int32 Index = Add(New);
-	Held.Add({&By, Index, New.Born, New.Stops});
+	const float Rises = FMath::Clamp(Seconds, 0.1f, Longest), Wait = FMath::Max(Seconds - Rises, 0.f);
+	Held.RemoveAll([&](const FHeld& Each) { return Each.By == &By && !Each.bSpell; });
+	Raise(By, Ground(By.Place() + Way * Before), Hangs, Wait, Rises, Now() + Wait + Rises, 1.f, false);
+}
+
+void UWarStones::Lift(const UWarBody& By, const FVector& Place, float Rises, float Flies)
+{
+	if (UWarSight::Hides(GetWorld(), Place))
+	{
+		return;
+	}
+	const FVector Foot = Ground(Place);
+	const float Wait = FMath::Max(Rises - 0.5f, 0.f);
+	Raise(By, Foot, Place.Z - Foot.Z, Wait, Rises - Wait, Now() + Flies, FMath::FRandRange(0.7f, 0.95f), true);
 }
 
 void UWarStones::Started(const FWarShot& Shot)
@@ -266,7 +244,13 @@ void UWarStones::Started(const FWarShot& Shot)
 	New.At = Shot.From;
 	New.Seed = FMath::FRand();
 	int32 Index = INDEX_NONE;
-	const int32 Mine = Held.IndexOfByPredicate([&](const FHeld& Each) { return Each.By == Shot.Shooter.Get(); });
+	New.Size = RockSize;
+	int32 Mine = INDEX_NONE; // of his, the one that hangs where the shot begins
+	for (int32 Each = 0; Each < Held.Num(); ++Each)
+	{
+		const auto Away = [&](int32 One) { return FVector::DistSquared(Pieces[Held[One].Index].Place(Now()), Shot.From); };
+		if (Held[Each].By == Shot.Shooter.Get() && (Mine == INDEX_NONE || Away(Each) < Away(Mine))) { Mine = Each; }
+	}
 	if (Mine != INDEX_NONE)
 	{
 		if (Pieces[Held[Mine].Index].Born == Held[Mine].Born)
@@ -274,6 +258,7 @@ void UWarStones::Started(const FWarShot& Shot)
 			Index = Held[Mine].Index;
 			New.At = Pieces[Index].Place(Now());
 			New.Seed = Pieces[Index].Seed;
+			New.Size = Pieces[Index].Size;
 		}
 		Held.RemoveAtSwap(Mine);
 	}
@@ -281,9 +266,7 @@ void UWarStones::Started(const FWarShot& Shot)
 	New.Way = (Shot.To - New.At) / Seconds; // from where it hangs, there as soon as the rules say
 	New.Born = Now() + Shot.Wait;
 	New.Stops = New.Gone = New.Born + Seconds;
-	New.Size = RockSize;
 	New.Turns = 9.f;
-	New.Heat = New.HeatAtEnd = 1.f;
 	if (Index == INDEX_NONE)
 	{
 		Index = Add(New);
@@ -319,10 +302,12 @@ void UWarStones::Ended(const FWarShot& Shot, const FVector& At)
 		return;
 	}
 	FVector Place = At;
-	FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
+	float Size = 1.f;
+	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
 	if (FPiece& Rock = Pieces[Thrown.Index]; Rock.Born == Thrown.Born)
 	{
 		Place = Rock.Place(Rock.Born + UWarShafts::SeenToStrike(Shot));
+		Size = Rock.Size / RockSize;
 		Rock.Gone = Now();
 		Write(Thrown.Index);
 	}
@@ -330,30 +315,13 @@ void UWarStones::Ended(const FWarShot& Shot, const FVector& At)
 	{
 		return;
 	}
-	Break(Place, Way, 1.f, 1.f);
-	Effects->Thud(Ground(Place), 0.55f);
+	Break(Place, Way, Size);
+	Effects->Thud(Ground(Place), 0.55f * Size);
 }
 
 void UWarStones::Cast(const UWarBody& By, FName Spell, const FVector& At, float Radius)
 {
-	if (UWarSight::Hides(GetWorld(), At))
-	{
-		return;
-	}
-	if (Spell == TEXT("doomstones"))
-	{
-		// From him outwards, as if the ground were shaken: the rules hurt all of them at once.
-		constexpr int32 Count = 22;
-		for (int32 Index = 0; Index < Count; ++Index)
-		{
-			const float Part = FMath::Sqrt((Index + 1.f) / Count); // spread evenly, none on himself
-			const float Turn = Index * 2.39996f + FMath::FRandRange(-0.25f, 0.25f);
-			const FVector Place = Ground(At + Round(Turn, Radius * Part));
-			Burst(Place, FMath::FRandRange(0.75f, 1.35f), FMath::FRandRange(150.f, 300.f), 0.04f + Part * 0.32f);
-		}
-		Effects->Stain(EWarStain::Light, At, Radius, 0.7f, 0.3f, 0.9f);
-	}
-	else if (Spell == TEXT("stonecall"))
+	if (Spell == TEXT("stonecall") && !UWarSight::Hides(GetWorld(), At))
 	{
 		constexpr int32 Count = 14;
 		constexpr float Together = 0.55f;
@@ -369,8 +337,6 @@ void UWarStones::Cast(const UWarBody& By, FName Spell, const FVector& At, float 
 			New.Stops = New.Gone = New.Born + Together;
 			New.Size = FMath::FRandRange(28.f, 62.f);
 			New.Turns = FMath::FRandRange(-8.f, 8.f);
-			New.Heat = 0.4f;
-			New.HeatAtEnd = 1.f;
 			New.Seed = FMath::FRand();
 			Add(New);
 			if (Index % 2 == 0)
@@ -378,7 +344,7 @@ void UWarStones::Cast(const UWarBody& By, FName Spell, const FVector& At, float 
 				Later.Add({New.Born, Foot, 0.45f, false});
 			}
 		}
-		Later.Add({Now() + Together, At, 1.f, true, 1.f});
+		Later.Add({Now() + Together, At, 1.f, true});
 	}
 }
 
@@ -410,8 +376,6 @@ void UWarStones::Tick(float DeltaTime)
 		Drops.Falls = Heavy;
 		Drops.Born = Now();
 		Drops.Stops = Drops.Gone = Now() + FMath::Sqrt(2.f * FMath::Max(float(Drops.At.Z - Floor.Z), 1.f) / Heavy);
-		Drops.Heat = 1.f;
-		Drops.HeatAtEnd = 0.f;
 		Pieces[One.Index] = Drops;
 		Write(One.Index);
 		Later.Add({Drops.Gone, Floor, 0.6f, true});
@@ -430,7 +394,7 @@ void UWarStones::Tick(float DeltaTime)
 		}
 		if (One.bBreaks)
 		{
-			Break(One.Place + FVector(0.f, 0.f, 15.f), FVector::ZeroVector, One.Size, One.Heat);
+			Break(One.Place + FVector(0.f, 0.f, 15.f), FVector::ZeroVector, One.Size);
 			Effects->Thud(One.Place, One.Size * 0.6f);
 		}
 		else
