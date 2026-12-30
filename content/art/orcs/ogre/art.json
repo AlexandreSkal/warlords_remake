@@ -872,6 +872,48 @@
             "model/light@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:05:11.064Z",
+          "author": "claude",
+          "note": "Answers v002: the thumb of the club hand is bent round the grip, from the palm under the wood, until its tip lies on the first finger; club-hand.png shows it from six sides. The right fist of v002 is kept.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640868,
+              "sha256": "a206ae6ff1eba67d8d1d9fd223de3e4cd2d4c046ee39fa16b127c6d4dd8894dc"
+            },
+            {
+              "name": "club-hand.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6377108,
+              "sha256": "e244cf87181938fb0021e29f5e2ea33eec57f704fb9e099cd2706f86d851b057"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10135296,
+              "sha256": "2ed41494b197ae7a43115648c400bbe5bc7a3c41579978c64a4129fa0a5edb51"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,951 triangles, one mesh, one material; the thumb covers the grip and meets the fingers"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -991,6 +1033,62 @@
             "model/assembled@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:05:11.913Z",
+          "author": "claude",
+          "note": "Rebuilt on model/assembled v003 with the weights of v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6893257,
+              "sha256": "751719d6ab8bf01ecc2d27da2972fa3ca85d7cbc7924527a99cdcb44b7a4acf1"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10163680,
+              "sha256": "1514cf9a75b0b42a9eff19dce4695482001e038527d94f4f18703b8df497d2ab"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8955436,
+              "sha256": "1745215f34b155704be62a63823258326092201006ab6f3ca2700d2363e4d245"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9813382,
+              "sha256": "316417717b89644a5fadf8d10d9f208097d0dcfc8aa7cbc27e382fe9522cc410"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on all five clips"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA03"
         }
       ]
     }

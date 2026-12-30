@@ -63,7 +63,7 @@ U = dict(
     fit={'club': (.92, (0, 0, -.5))}, hold=.155, tall=.92,                                # the club comes 1 long, its knob at the foot
     thumb=lambda c: c.y < .012 and c.x < 1.0,
     hands=dict(l=dict(HAND, finger=(1.357, .019)), r=dict(HAND, finger=(1.357, .019), r=.011, most=250, cuts=(.006, .050))),           # the right one is empty, a closed fist with the thumb over the fingers
-    over=dict(l=1.45, r=1.35), under=dict(r=.036), hollow=(.50, .80), fold=(.40, .022), face=(1.44, .13),
+    over=dict(r=1.35), under=dict(r=.036), round=dict(l=dict(stretch=3.3, along_at=.072, start=145)), hollow=(.50, .80), fold=(.40, .022), face=(1.44, .13),
     joints=dict(knee=.470, ankle=.13, elbow=.600, wrist=.860, el=.600, wr=.880), leg_x=(.08, .45), slice=.045, broad=1.55, arm_top=1.60,
     trunk={'pelvis': (0, .030, .800), 'spine_01': (0, .040, .900), 'spine_02': (0, .050, 1.030), 'spine_03': (0, .070, 1.180), 'neck_01': (0, .070, 1.390), 'head': (0, .030, 1.480), 'clavicle_l': (.060, .080, 1.370), 'upperarm_l': (.320, .095, 1.385), 'thigh_l': (.190, .040, .750)},
     hem=.62, waist=.860, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.15, sleeve_end=.33, tint=True, legs=legs,
