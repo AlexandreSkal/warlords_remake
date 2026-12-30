@@ -529,7 +529,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		}
 		else
 		{
-			Beam(Shot.From, At);
+			Beam(Shot.From, BeamEnd(Shot, At));
 		}
 		return;
 	}
@@ -585,6 +585,19 @@ void UWarEffects::Started(const FWarShot& Shot)
 	{
 		Balls.Add(Shot.Id, {Index, PuffBorn[Index]});
 	}
+}
+
+FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
+{
+	for (const TWeakObjectPtr<UWarBody>& Each : Shot.Struck)
+	{
+		if (const UWarUnit* Struck = Cast<UWarUnit>(Each.Get()); Struck && Struck->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Struck).Arms->bFlies)
+		{
+			const float Ground = UWarCombat::GroundOf(*Struck);
+			return FVector(At.X, At.Y, FMath::Lerp(Ground, UWarCombat::TopOf(*Struck), 0.78f));
+		}
+	}
+	return At;
 }
 
 void UWarEffects::Beam(const FVector& From, const FVector& To)

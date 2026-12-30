@@ -550,6 +550,15 @@ bool FWarEffectsLightningTest::RunTest(const FString&)
 	TestEqual(TEXT("nothing is burnt on its way"), Test.Scorched(), 0);
 	Test.Run(0.4f);
 	TestEqual(TEXT("the ground is burnt where it strikes"), Test.Scorched(), 1);
+	const auto EndsOver = [&](FName Type) // the ground, in parts of the height of whom it strikes
+	{
+		const UWarUnit* Struck = Test.Unit(Type, 2, 5000.f, 5000.f);
+		Shot.Struck = {const_cast<UWarUnit*>(Struck)};
+		const float Ground = UWarCombat::GroundOf(*Struck), High = UWarCombat::TopOf(*Struck) - Ground;
+		return (UWarEffects::BeamEnd(Shot, FVector(5000.f, 5000.f, Ground + High / 2.f)).Z - Ground) / High;
+	};
+	TestTrue(TEXT("one on foot is struck in the middle"), FMath::IsNearlyEqual(EndsOver(TEXT("dwarf-infantry")), 0.5f, 0.02f));
+	TestTrue(TEXT("a flier in its body and not under its feet"), EndsOver(TEXT("griffon")) > 0.7f);
 	return true;
 }
 
