@@ -26,6 +26,21 @@
       "done": "2026-12-30T19:48:09.436Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T21:25:53.276Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T21:25:53.547Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T21:25:53.801Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -892,8 +907,8 @@
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -978,14 +993,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the list is there, no holes or melted parts, and the shape agrees with the approved sheet",
+            "date": "2026-12-30T21:25:52.598Z"
+          }
         }
       ],
       "title": "Totem: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1091,14 +1111,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same outline as the high detail model, 10,381 triangles and one material, skull closed at the back and underneath",
+            "date": "2026-12-30T21:25:52.738Z"
+          }
         }
       ],
       "title": "Totem pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1183,14 +1208,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved concept, on the same foot as the finished building; the trunk lengths add up",
+            "date": "2026-12-30T21:25:52.865Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1275,14 +1305,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved concept; the fourth length hangs in a whole sling and the scaffold is clear of the trunk",
+            "date": "2026-12-30T21:25:52.974Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1346,7 +1381,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The sling follows the skull, the lengths of trunk add up in every frame, empty ground to finished building",
+            "date": "2026-12-30T21:25:53.073Z"
+          }
         }
       ],
       "title": "Construção"
