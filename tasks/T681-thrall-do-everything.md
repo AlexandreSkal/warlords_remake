@@ -24,9 +24,9 @@ is Unreal, voice, picture and effects, each result approved by a new `art-review
 
 Imported, audited and tested by T658 already: not imported again.
 
-- [ ] Unreal: `model/assembled` v002 (T658) goes to the reviewer
-- [ ] voice: `voice/lines` v001 made, ten lines
-- [ ] picture: `picture/card`, class worker (`d thrall`, base prompt of the Barbarians, `--draft`)
+- [ ] Unreal: `model/assembled` v002 refused (in its film the blow hits nobody and he never runs); v003 is a new film, no new import
+- [x] voice: `voice/lines` v001 (reviewer: pass; no person heard it)
+- [x] picture: `picture/card` v001, class worker, in the game (reviewer: pass)
 - [x] VFX: none. He strikes with bare hands; `reverse-engineering/notes/effects.md` names nothing for him
 - [ ] voices imported into Unreal of the primary checkout (`import_voices.py`)
 - [ ] `art-cli.js auto barbarians thrall end`

@@ -1001,8 +1001,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1160,7 +1160,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All ten WBC2 lines, same words, lengths and acting as the originals, recipe D, -18.2 to -17.0 LUFS; no person heard it",
+            "date": "2026-12-30T16:31:59.691Z"
+          }
         }
       ],
       "title": "Voice"
