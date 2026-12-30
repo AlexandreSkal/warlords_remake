@@ -18,7 +18,7 @@ REGIONS = {
     "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "earth": (3072, 1024, 1024, 1024, 6.0),
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
     "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
-    "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
+    "ember": (3584, 2048, 256, 256, 1.0), "slime": (3840, 2048, 256, 256, 1.0), "brew": (3584, 2304, 512, 256, None), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
     "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
@@ -182,6 +182,31 @@ def main():
     put("ember", fire, relief=2)
     x, y, w, h, _ = REGIONS["ember"]
     glow[y:y + h, x:x + w] = color[y:y + h, x:x + w]
+    # the brew of the shamans (T688): half a round of black liquid, the other half is its mirror; its foam also covers the bubbles that stand up
+    def foam(w, h, n, seed, small, large):
+        """Round bubbles, some over others: their light (0 to 1) and where they are."""
+        g, light, there = np.random.default_rng(seed), np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+        yy, xx = np.mgrid[:h, :w].astype(np.float32)
+        for _ in range(n):
+            x, y, r = g.uniform(0, w), g.uniform(0, h), g.uniform(small, large)
+            d = np.hypot((xx - x + w / 2) % w - w / 2, (yy - y + h / 2) % h - h / 2) / r
+            on = d < 1
+            shine = np.exp(-(((xx - x + w / 2) % w - w / 2 + r * .35) ** 2 + ((yy - y + h / 2) % h - h / 2 + r * .35) ** 2) / (r * .3) ** 2)
+            light[on] = (.35 + .35 * d ** 3 + .5 * shine)[on]
+            there[on] = 1
+        return light, there
+    w, h = inner("slime")
+    l, _ = foam(w, h, 420, 21, 6, 30)
+    put("slime", np.clip((.22 + l)[..., None] * np.array((.36, .54, .10), np.float32), 0, 1), relief=6, rough=.45)
+    w, h = inner("brew")
+    l, on = foam(w, h, 130, 22, 3, 15)
+    heaps = clouds(w, h, (5, 11, 23), 23)
+    on = on * (heaps > .52)
+    dark = np.array((.055, .052, .028), np.float32) * (.6 + clouds(w, h, (4, 9, 21), 24))[..., None] + np.clip(heaps - .42, 0, 1)[..., None] * np.array((.22, .36, .05), np.float32)
+    put("brew", dark * (1 - on)[..., None] + (.2 + l)[..., None] * np.array((.42, .66, .10), np.float32) * on[..., None], relief=5, rough=.82)
+    for name, k in (("slime", .10), ("brew", .06)):
+        x, y, w, h, _ = REGIONS[name]
+        glow[y:y + h, x:x + w] = color[y:y + h, x:x + w] * k
     put("void", np.full((*inner("void")[::-1], 3), .020, np.float32), relief=0)
     w, h = inner("coal")
     put("coal", (.03 + .10 * clouds(w, h, (5, 13, 40), 8))[..., None] * np.array((1, .92, .86), np.float32), relief=8, rough=1)
