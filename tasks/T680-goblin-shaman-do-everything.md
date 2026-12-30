@@ -42,12 +42,11 @@ The reviewer passed this list. No Tripo run.
 
 ## State
 
-- [ ] 3D: `model/staff` v002 approved. `model/body` and `model/light` **refused three times (v001, v002, v003), so the run stopped trying**
-      (two failed new versions). Open findings below; nothing of his models is approved.
-- [ ] rig: `rig/unit.py` and the changes of the kit are in git and pass `verify.py` on the refused v003. Not published, not reviewed: waits for 3D.
-- [ ] animation: keys of the five clips in `animation/keys.py`, `verify.py` passed on v003. Not published, not reviewed: waits for 3D.
-      The attack adapts `dwarves/runelord animation/attack@v002` (WBC2 sheet `AONXf`).
-- [ ] Unreal: waits for 3D, rig and animation.
+- [x] 3D: `model/staff` v002 approved. `model/body` and `model/light` v004 answer the three findings below (2026-12-30, asked by the owner in the chat
+      of T674) and wait for the owner in the Hub.
+- [x] rig and animation: `rig/body` and the five clips made on v004, `kit/verify.py` passes; they wait for the owner. New in the kit: `locks`, loose hair
+      that moves piece by piece.
+- [ ] Unreal: `unreal/units/goblin-shaman.json`, his row in `attack-rate.json` and his line in `unit-standard.json` are written; import and film to come.
 - [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
 - [x] picture: `picture/card` v001 approved, in the game. Its first drawing was refused (feather cut by the edge, torn ears, no cord on the staff).
 - [ ] VFX: `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
@@ -75,9 +74,4 @@ Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn
 
 ## Next
 
-New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, then the film of the effect, in the order of the "Do everything" run.
-
-## Checks
-
-- Primary checkout, after the merge (2026-12-30): built; `Warlords.Game.Effects`, `.Orcs` and `.Combat` pass, `Effects.Shaman` among them.
-  The whole `Warlords.Game` was not run: `Hud.Screen.Upgrade` takes over 20 GB and other chats were using the memory.
+Import, film of a match with his spell, `vfx/attack`; then the owner approves in the Hub.
