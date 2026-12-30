@@ -58,4 +58,8 @@ The core of the site gets earth and bone in place of cut stone, as it asked.
 | Cards | wall: two drawings refused (carved stone; view too low), the third approved; gate: one refused (leaves unlike the model), the second approved |
 | Ruins | own ones, `PostRubble` and `GateRubble` in `bone.py`: `make_rubble.py` turned bones and skulls into creased shards |
 | VFX | none: a wall has no attack and no spells |
-| Next | import, tests, match pictures (`model/assembled`), merge, import and tests in the primary checkout |
+| In the match | `model/assembled` v001 approved: line, corner, gate in a wall, aslant, ruin, red side, film; orders by true clicks and keys (`HUD_STEPS`) |
+| Tests | walls, wall shooters and `Hud.Screen.BoneWalls` (card and key) pass in this checkout; `Buildings` and `Orcs` below |
+| Only a person | does the gate please (WBC2 has none); is the pale bed of skulls too busy in a long wall |
+| Small things left | a speck in one eye socket and ragged fangs close up; tan patches on the broken band of the ruin; no picture with a shooter on the wall, nor of a gate going up in the match |
+| Next | the owner looks at it and marks the step `game` |

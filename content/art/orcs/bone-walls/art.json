@@ -881,8 +881,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -953,7 +953,12 @@
             "provider": "unreal",
             "model": "Unreal Engine 5.9"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the WBC2 list in the match; pieces lock, only the band takes the side colour, ruin on the footprint, three levels of detail",
+            "date": "2026-12-30T22:52:00.512Z"
+          }
         }
       ],
       "title": "Na partida"
