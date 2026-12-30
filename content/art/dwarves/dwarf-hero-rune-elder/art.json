@@ -1697,6 +1697,21 @@
       "done": "2026-12-28T23:54:07.825Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T23:14:16.150Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T23:14:16.281Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T23:14:16.410Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }
