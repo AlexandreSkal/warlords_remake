@@ -1,6 +1,6 @@
 # High Elf units, high detail and light (T694)
 
-Files are in the Hub (`model/*` v001, `/production/art/high-elves`); nothing heavy is in git. Editable light files, raw runs and review sheets:
+Files are in the Hub (`model/*` v001, `/production/art?race=high-elves`); nothing heavy is in git. Editable light files, raw runs and review sheets:
 `~/Projects/warlords-media/high-elves/t694/`. Axes: front +X, up +Z, each piece with its longest side 1; wings are the left one.
 Every Tripo piece is one run of HD v3.5 (multiview, 2K, PBR, delight; saddle and bow of the Moonguard from one view): 28 runs, 1,260 credits.
 

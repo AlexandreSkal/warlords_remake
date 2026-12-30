@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: "Approve the two redrawn Wisps and the models (model/* v001) at /production/art/high-elves"
+owner_action: "Approve the two redrawn Wisps and the models (model/* v001) at /production/art?race=high-elves"
 ---
 
 ## Goal
