@@ -173,6 +173,181 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:50.404Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 123725,
+              "sha256": "bd9d9b0691fc74e1261897fe1208d63aee3bf0d75d7e699e1fd2a2aad0602814"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6905084,
+              "sha256": "217dd5c1403586dd519de6ce79c76ee8e0f72ebbd94daaf64c0696ce2cd9fe32"
+            },
+            {
+              "name": "drawn-back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 37044,
+              "sha256": "c3c1250064c08273a46b591f02b2827ed932ea18630f2ba0a3e261d7b1365231"
+            },
+            {
+              "name": "drawn-front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 34670,
+              "sha256": "4e2da9addf8d22cc6c7f12a8e05077cef87d7da852a25cfda9735c630f96073b"
+            },
+            {
+              "name": "drawn-left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 50988,
+              "sha256": "8662a6b176a25c1e433a1c834244cd85764ef21e3f66478b79a13f9377e5c670"
+            },
+            {
+              "name": "drawn-right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 51680,
+              "sha256": "e7e8aa16b0008f2ef97d665de89b5a1da7609d8bec3d701e20fdaf1a33add407"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "db2cf61d-7fe8-495c-85ca-c4ffdad90e9c"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:51.803Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 168791,
+              "sha256": "e6a8717ec4af546fcaa4d42ce6d809c6ca846900adf707d00207ec09e119a64d"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7965644,
+              "sha256": "9eceef459699c86884bc4a4a3334e30a187121a725c9b2cc27eba904d4730827"
+            },
+            {
+              "name": "drawn-back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 95131,
+              "sha256": "8e2876181399da67e20924b892a61f9f648cb31d3a9111d92830fb0104562ccd"
+            },
+            {
+              "name": "drawn-front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 93387,
+              "sha256": "c05b8009f5fc3acbd9fc772322e81d4ae377bc2a8e2d8cf5d13ca32f3eb22b3b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "7dbec9d2-13d4-42ff-b09d-eac864fe5091"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:52.666Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 96498,
+              "sha256": "51e15558d9e05f33721a622f4ad98bc74d28dc046742cd1c9bedcb9555c7d78b"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11943968,
+              "sha256": "d589a782fd5203432f786c3ba21088e5f575c44601b7532b69c62acfad296759"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4332392,
+              "sha256": "22a9c4122d10603c9f94dead765bf1f08333764771454e841107387f54e1491d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,900 of 6,000 triangles, the wing counted twice"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
