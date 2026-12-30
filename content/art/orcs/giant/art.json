@@ -291,8 +291,8 @@
       "title": "Mace"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -464,7 +464,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 11 WBC2 lines there and whole, same words, rhythm and loudness; recipe of the owner. Nobody heard them: the deathblow line was raised 7 dB",
+            "date": "2026-12-30T13:30:02.155Z"
+          }
         }
       ],
       "title": "Voice"
@@ -516,12 +521,100 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:50:10.158Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1477818,
+              "sha256": "1e663d48280ad9cb716eee5f73bc73fe07115ce426b49e3cdacfc4b40e7b66ed"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 752687,
+              "sha256": "dc89f42ea8744684fc72237c9ae94362d905893285013a8f5f1badf71ff6fd5d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12321324,
+              "sha256": "ffd2f1e0930040e8d216c915d6e6472a0892805f4969ff7532e0e448d4525a82"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9",
+            "mended": "art/models/orcs/giant/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo run, mended in Blender: shoulder horns set again as clean matt horn, right eye mirrored from the left, amber eyes, half the pits of the gold"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:05:54.637Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1475440,
+              "sha256": "7634d32ba9f6f971b78dca81ba40763cd02239ae0d09bd5619c65d5af99e52b6"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1042291,
+              "sha256": "fcf801fd17376ce56f3edc714a568844a7b1bf2eadae5074ceb3f0040ea90a0c"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12298952,
+              "sha256": "89c0bedeaa88c6989efa44a2e510d6bfaef1dace875f31558711850e1a3bc832"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9",
+            "mended": "art/models/orcs/giant/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo run: melted lumps on the back edge of both plates taken off, torn rims round the horns closed, horns red-brown"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "model/mace": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -557,7 +650,12 @@
           "sources": [
             "views/mace@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Ball, spikes, three-ring collar, blue spiral wrap and gold knob agree with both views and with WBC2",
+            "date": "2026-12-30T13:32:38.101Z"
+          }
         }
       ]
     },
@@ -608,6 +706,104 @@
             "model/mace@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:50:10.627Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773425,
+              "sha256": "3c10aacb9a6095c0fef30818bed2f54ac9450f5fcdda7ba7fd1b5b131c1fc368"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 843700,
+              "sha256": "98f81e2803372ca74e81cb17177933084b1b0ca8261358a9cbeb1d2f3338afc9"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16889516,
+              "sha256": "95c597e6b9e5b352e4b2a5f8134f328e1bb7142ba1ce7d9a84b4da5089065855"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "mend_body.py, make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,353 triangles of body and 440 of mace; whole neck, both eyes seen, five-sided horns, straps laid on the breastplate"
+          },
+          "sources": [
+            "model/mace@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:05:54.931Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773616,
+              "sha256": "ea89f160af1e926c014d7907f36dfd9e13d9296dcdf60fe0e443883312925652"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 975862,
+              "sha256": "4202946a9107fb9922bf5b2bf4a00162e40297832f106f1815ca54804bc8b941"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16732256,
+              "sha256": "1b4a6c8f8b641d8a1b460d00c034c4a2152e8fd62a484ef7a2031f52221d3b23"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "mend_body.py, make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,365 triangles of body and 440 of mace; neck baked without the hair before it, wrist bands one smooth sleeve with the studs painted, clean backs of the plates"
+          },
+          "sources": [
+            "model/mace@v001"
+          ],
+          "code": "VA03"
         }
       ]
     }
