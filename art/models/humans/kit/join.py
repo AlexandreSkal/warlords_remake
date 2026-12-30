@@ -38,9 +38,9 @@ GRIP = {q: ju.bend_hand(body, q, U['thumb'], **U['hands'][q]) for q in 'rl'}
 
 
 def thumb_over(side, stretch):
-    """Lay the thumb across the front of the piece, a little longer: Tripo makes it short and it does not reach."""
+    """Lay the thumb across the front of the piece, a little longer: Tripo makes it short and it does not reach. `under`: lower, below the fingers of an empty fist (T678)."""
     s = 1 if side == 'l' else -1; g = GRIP[side]; along, away, at = (Vector(g[k]) for k in ('along', 'away', 'at')); R = g['radius']; was = thumbs[side]; x, y = U['hands'][side]['thumb_root']
-    goal = at + along * U.get('thumb_at', .062) + Vector((0, 0, -R - .006)) + away * .012; root = Vector((s * x, y, at.z + R + .019)); me = body.data
+    goal = at + along * U.get('thumb_at', .062) + Vector((0, 0, -R - .006 - U.get('under', {}).get(side, 0))) + away * .012; root = Vector((s * x, y, at.z + R + .019)); me = body.data
     tip = sorted(was, key=lambda i: -(me.vertices[i].co - root).length)[:4]; d = sum((me.vertices[i].co for i in tip), Vector()) / 4 - root; n = d.normalized()
     turn = n.rotation_difference((goal - root).normalized())
     for i in was:

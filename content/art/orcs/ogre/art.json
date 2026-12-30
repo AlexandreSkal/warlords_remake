@@ -837,6 +837,41 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:54:25.538Z",
+          "author": "claude",
+          "note": "Answers v001: the empty right hand is a closed fist, fingers in the palm and thumb over them; the thumb of the club hand reaches further round the grip. Pictures: whole, club hand (four), empty hand (three).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1639507,
+              "sha256": "28bfa09814c343d5107fe12cc45c3ba38a7b920d66dc5aa43f18cd346b9cc9e2"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10133464,
+              "sha256": "8062c4903a3ae616affb0ab4b8094c7e5eddfe00c56a3526065fc302b4c77dbe"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,929 triangles, one mesh, one material; right hand closed"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -900,6 +935,62 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:54:25.891Z",
+          "author": "claude",
+          "note": "Answers v001: belly and rope are one firm mass between two wide bends, he stands more upright in Idle, the armpit goes over to the arm softly. Faces of the trunk that cross in Idle: 5 to 12 pairs, all at the armpit flaps, none on the belly (93 before). Built on model/assembled v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6887371,
+              "sha256": "56928a43476c09036a1b6e0cf771e1ee75fd7cc4b1a6e313d6981461a769da24"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10161896,
+              "sha256": "7782f68ecf0606ec51763646ab911a622f0360cef7d33838bcc7156f8bd71a5d"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8950940,
+              "sha256": "c8432c23e08ef8b7635ef479ddcb70c4ec42448a90831ff97bdb5a90c0dedec0"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9803629,
+              "sha256": "c6820e01ebc25d21c7ed574d923546651ec1326ce275a4f61dcda8d606b22f46"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on all five clips; no crossing on the front of the belly in Idle, Walk and Attack"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }

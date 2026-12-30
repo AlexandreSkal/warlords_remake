@@ -14,13 +14,13 @@ LIMITS = {'Attack': dict(arm=.52, trunk=.25, spin=78, wrist=88), 'Death': dict(a
 REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), foot_l=(0, .22, ANKLE, 0), foot_r=(0, -.22, ANKLE, 0),
             hold=(.130, .620, .930), up=(.82, .04, -.54), rune=(-.55, .10, -.82), er=(-.7, .75, -.2), loose=(0,), floor=(0,), ride=(1,),
             left=(0,), slide=(0,), palm=(0, 0, -1), el=(-.6, -.9, -.3), lu=(.05, -.55, -.84), lf=(.40, -.20, -.88), lt=(1, 0, .3), ru=(.05, .55, -.84), rf=(.40, .20, -.88), rt=(1, 0, .3), shoulders=(0, 0, 0, 0))
-STAND = Mocap(LEG, 'brute-stand', frames=60, reach=.8, side=.8, head=2, upright=26, open=20, up=.05); STAND.press = True
+STAND = Mocap(LEG, 'brute-stand', frames=60, reach=.8, side=.8, head=2, upright=46, open=20, up=.05); STAND.press = True
 WALK = Mocap(LEG, 'heavyset-walk', frames=30, reach=1.10, lift=1.1, head=6, open=22, upright=4)
 RUN = Mocap(LEG, 'swing-shoulders-run', frames=16, reach=1.22, head=6, open=20)
 SMASH = Take(LEG, STAND, 'one-hand-chop', [(1, 13), (8, 15.5), (13, 19), (17, 22.4), (20, 23.6), (22, 24.6), (24, 25.9), (27, 28), (33, 31), (43, 33)], into=(1, 9), out=(31, 43), open=12, mirror=True)
 FALL = Take(LEG, STAND, 'fall-back', [(1, 0), (8, 6), (16, 14), (22, 19.5), (30, 26), (38, 34), (44, 42), (54, 42)], into=(1, 8), open=22, upright=24, mirror=True)
 on = lambda c, **k: {1: k, c.frames + 1: k}
-DOWN = dict(spread=(0, 12), loose=(1,), ride=(0,), hold=(-.850, .950, .080), up=(.98, .16, .08), rune=(-.08, 0, 1), floor=(1,))
+DOWN = dict(spread=(0, 12), loose=(1,), ride=(0,), hold=(-.760, .720, .080), up=(.99, .02, .08), rune=(-.08, 0, 1), floor=(1,))
 CLIPS = {
     # Sheet w: a heavy, swaying stride, the club low at his side.
     'Walk': dict(loop=True, source='w', mocap=WALK, drop=.020, swing=.35, keys=on(WALK)),
