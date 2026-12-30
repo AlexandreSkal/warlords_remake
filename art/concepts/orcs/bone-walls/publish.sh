@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Bone Walls in the Hub, for review (the reviewer or the owner approves, never this script), T692:
 #   publish.sh <folder of look_light.py> <stages|models|film>        models also wants HIGH=<folder of make_high.py> and look.py's picture in it
-# Pictures: look_light.py <light> <folder> bone sheet:-45,sheet:0,sheet:135,yard:-25 2000 <moment>, and sides 5600 <moment>.
+# STAGES=2: only that one. Pictures: look_light.py <light> <folder> bone sheet:-45,sheet:0,sheet:135,yard:-25 2000 <moment>, and sides 5600 <moment>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); h=$1 what=$2; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 tool='{"provider":"blender","model":"Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"}'
@@ -9,7 +9,7 @@ new() { local st=$1 sl=$2 title=$3 note=$4 v f; shift 4                       # 
   v=$(node "$root/hub/server/art-cli.js" add orcs bone-walls "$st" "$sl" "$1" --author claude --title "$title" --tool "$tool" --note "$note" | grep -o 'v[0-9][0-9][0-9]' | head -1); shift
   for f in "$@"; do node "$root/hub/server/art-cli.js" add orcs bone-walls "$st" "$sl" "$f" --version "$v" >/dev/null; done; echo "$st/$sl $v"; }
 flat() { magick "$1" -background '#8a8a8a' -alpha remove -alpha off "${@:3}" "$2"; }
-for s in 1 2; do
+for s in ${STAGES-1 2}; do
   [ "$s" = 1 ] && at=${AT1-30} name=Fundação || { at=${AT2-59}; name="Meia obra"; }; d=$tmp/$s; mkdir "$d"
   case $what in
     stages)

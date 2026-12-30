@@ -391,6 +391,34 @@
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:43:55.870Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2832630,
+              "sha256": "8513fa733ca98c6b7a467c20f69db0dff807acbb06f45ff90ba4e165bc52755f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5369516,
+              "sha256": "f60e0253108a977d20a727f5b796a7c0a5b36c84fc8485b1faec54ee10b024c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
@@ -476,6 +504,48 @@
               "store": "content",
               "size": 921816,
               "sha256": "b0efe4b5aa406a3ce443da1a835f1a7d20bd0d89109d00fd7c920199cb10591a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:01.245Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 798570,
+              "sha256": "14374d97caef7168673f01e9968dd84c5f50407d14461783f92c1f7b2b46f606"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 695542,
+              "sha256": "2b8bfdc712334847db9ac344e3ec2de7a4f2d1dee3aaaf3f39f5d4a082eacb0a"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 523760,
+              "sha256": "27fde073660e1fc232103f516957b6e2b4bbcb145aa55e01ac1b2131d4b2ef6d"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 908260,
+              "sha256": "fa67eceebc86a8c650e785b3dc48809620451650303572d727807bf96c36e413"
             }
           ],
           "tool": {
