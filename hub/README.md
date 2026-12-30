@@ -114,6 +114,12 @@ same chat is in Orca on the phone. One run per unit (and one for its effects), t
 2026-12-24). Ten chats that draw or write are fine; several that render in
 Blender or Unreal at once fill the 32 GB of this PC.
 
+**Do everything** (T650), on the art page and where a new unit starts, makes all that is left in one chat: stages, voice,
+picture, upgrades, effects, Unreal. After each result another agent, `art-reviewer`, approves it in the place of the owner or
+sends it back; the panel lists what it approved and why, and "Request new version" on a card still changes any of it. It goes on
+from where the unit is, so pressing it again continues a run that stopped. It uses Tripo credits. Nothing else runs on that unit
+meanwhile. Not for screens. Code: `server/auto-run.js`; rules: "Do everything" in `../agents/profiles/claude-manual.md`.
+
 "Make the voice" (T267) stands beside the stages: the Hub makes the WBC2 lines of the unit
 itself in a few seconds, without a chat, and one approval covers all of them. See
 `art/pipeline/voice/README.md`.
@@ -446,6 +452,13 @@ shown. Unit pages link to it from the Art pipeline panel.
   the matching catalog unit, the concept and the assembled 3D, each with its
   in-game picture. The cards with dropdown and buttons are in Concept and
   Model. Compare offers the WBC2 portrait as a side.
+
+## Shared parts
+
+`/production/shared-parts` shows `content/art/shared-parts.json` (T645): each group with its base and state, who shares it and
+what stays its own, the units several civilizations have, and the units with a model of their own. `server/shared-parts.js`
+joins it with the balance and the art; `/api/shared-parts`. The steps of a unit carry `reuse`, shown on its art page, by
+`art-cli.js step` and in the prompts of the Flow.
 
 ## Speed
 

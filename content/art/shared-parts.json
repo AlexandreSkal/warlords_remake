@@ -1,0 +1,1215 @@
+{
+  "format": "warlords-shared-parts",
+  "version": 1,
+  "summary": "What characters and buildings share (owner, 2026-12-29): make the common part once, plain, and give each one only its own colours and pieces. Look here before a concept, a Tripo run or a rig. In the game each unit is still one mesh with one material: start from the shared light mesh, add its pieces, join and bake.",
+  "levels": {
+    "base": "Same mesh: only colours and added pieces are its own",
+    "part": "Shares only the part named here",
+    "motion": "A mesh of its own on the same bones and clips"
+  },
+  "rules": [
+    "The shared part is made bare: no saddle, armour, cloth or weapon fused to it. Those are pieces of their own.",
+    "Images of a unit that shares a base show the approved base as reference, so that the pieces fit it.",
+    "Do not send a base to Tripo again with other clothes on. Send only the new pieces, or make them in Blender.",
+    "Size, coat, mane and paint are changes of scale and texture, not reasons for a new model.",
+    "Walking on two legs is always the skeleton art/pipeline/skeletons/humanoid.json; clips are copied before new ones are made.",
+    "Share only what looks right: when a base does not fit a unit, write why here instead of forcing it."
+  ],
+  "groups": [
+    {
+      "id": "horse",
+      "name": "Horse",
+      "summary": "One skeleton and one set of gaits for every horse: art/models/humans/kit/horse.py and ride_clips.py (T607). Six horses are made and stay (owner, 2026-12-29): Barbarian Rider (heavy, hair at the hooves), Barbarian Titan (bare), Mercenary, Knight, Knight Lord and Pegasus. Any other horse starts from the one of these that is nearest to it, as reference or as mesh, and adds only its own coat and pieces; never a new horse from nothing.",
+      "base": {
+        "art": "barbarians/titan-barbarian",
+        "slot": "model/horse"
+      },
+      "uses": [
+        {
+          "unit": "rider",
+          "how": "base",
+          "own": "white-grey coat, pale mane, long hair at the hooves; saddle with fur, reins, blue cloth. Has its own horse, kept"
+        },
+        {
+          "unit": "titan-barbarian",
+          "how": "base",
+          "own": "much larger, cream coat, short stiff mane, two feathered wings; no saddle. Has its own horse, kept"
+        },
+        {
+          "unit": "mercenary",
+          "how": "base",
+          "own": "dun coat, dark mane; saddle, reins, torn blue cloth with tassels, wraps on the legs. In the game with its own horse, kept"
+        },
+        {
+          "unit": "knight",
+          "how": "base",
+          "own": "grey coat; plates on neck, chest and rump, skirt of mail, blue leg covers, saddle. In the game with its own horse, kept"
+        },
+        {
+          "unit": "knight-lord",
+          "how": "base",
+          "own": "white coat, pale mane; golden plates on head, neck and rump, blue leg covers, saddle. In the game with its own horse, kept"
+        },
+        {
+          "unit": "pegasus",
+          "how": "base",
+          "own": "white coat, braided tail, golden collar, wraps on the legs, two feathered wings. In the game with its own horse, kept"
+        },
+        {
+          "unit": "unicorn",
+          "how": "base",
+          "own": "white coat; horn, beard at the chin, red collar"
+        },
+        {
+          "unit": "dragon-knight",
+          "how": "base",
+          "own": "grey coat; body of mail, white mask of a dragon, harness"
+        },
+        {
+          "unit": "woodrider",
+          "how": "base",
+          "own": "brown coat; body of mail, leaves on the head, harness"
+        },
+        {
+          "unit": "dark-rider",
+          "how": "base",
+          "own": "blue-grey coat; body of mail, mask with ram horns, harness"
+        },
+        {
+          "unit": "elvenhunter",
+          "how": "base",
+          "own": "black and brown coat, no armour"
+        },
+        {
+          "unit": "titan-fey",
+          "how": "part",
+          "own": "a centaur: legs, trunk and tail of the horse, the torso of a man in place of neck and head"
+        },
+        {
+          "unit": "nightmare",
+          "how": "motion",
+          "own": "a red body of spikes and plates"
+        },
+        {
+          "unit": "skeletoncavalry",
+          "how": "motion",
+          "own": "a horse of bones with a red cloth"
+        }
+      ]
+    },
+    {
+      "id": "horse-tack",
+      "name": "Saddle and reins",
+      "summary": "One saddle with girth and stirrups and one bridle with reins, fitted once to the bare horse; colour and trim change. The riders made so far have theirs fused to the horse.",
+      "base": null,
+      "uses": [
+        {
+          "unit": "rider",
+          "how": "part",
+          "own": "fur on the saddle"
+        },
+        {
+          "unit": "mercenary",
+          "how": "part",
+          "own": "tassels on the reins"
+        },
+        {
+          "unit": "knight",
+          "how": "part",
+          "own": "two straps over the blue cloth"
+        },
+        {
+          "unit": "knight-lord",
+          "how": "part",
+          "own": "two straps over the blue cloth; no reins drawn"
+        },
+        {
+          "unit": "dragon-knight",
+          "how": "part",
+          "own": "reins to the mask"
+        },
+        {
+          "unit": "woodrider",
+          "how": "part",
+          "own": "reins to the head"
+        },
+        {
+          "unit": "dark-rider",
+          "how": "part",
+          "own": "reins to the mask"
+        }
+      ]
+    },
+    {
+      "id": "elf-knights",
+      "name": "Elven riders",
+      "summary": "In WBC2 the three elven riders are one model: same armoured rider, tall shield and horse in mail. Make one, change metal, colours, crest, emblem and the mask of the horse.",
+      "base": {
+        "art": "high-elves/dragon-knight",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "dragon-knight",
+          "how": "base",
+          "own": "gold; white dragon mask on the horse"
+        },
+        {
+          "unit": "woodrider",
+          "how": "base",
+          "own": "silver and green; leaves"
+        },
+        {
+          "unit": "dark-rider",
+          "how": "base",
+          "own": "dark blue; ram horns"
+        }
+      ]
+    },
+    {
+      "id": "horse-wing",
+      "name": "Wing of the winged horses",
+      "summary": "Our two approved drawings are nearly the same wing: cream feathers, brown tips, two blue bands. One wing and its mirror, with the wing bones and the beat of the Pegasus (T607).",
+      "base": {
+        "art": "barbarians/titan-barbarian",
+        "slot": "model/wing"
+      },
+      "uses": [
+        {
+          "unit": "titan-barbarian",
+          "how": "base",
+          "own": "larger"
+        },
+        {
+          "unit": "pegasus",
+          "how": "base",
+          "own": "whiter feathers. In the game, wings made with its body"
+        }
+      ]
+    },
+    {
+      "id": "knights",
+      "name": "Knights in full plate",
+      "summary": "Knight and Knight Lord are the same man in the same closed plate. Each got a Tripo model of his own in T607; a next version starts from one body.",
+      "base": {
+        "art": "humans/knight",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "knight",
+          "how": "base",
+          "own": "steel, blue plume, blue sash"
+        },
+        {
+          "unit": "knight-lord",
+          "how": "base",
+          "own": "golden metal, yellow plume, skirt of plates over blue cloth"
+        }
+      ]
+    },
+    {
+      "id": "in-the-saddle",
+      "name": "Riding",
+      "summary": "How a person sits and moves on a mount: seat, legs and the clips of rider and horse together. Made for the Humans: ride.py, ride_clips.py and ride_verify.py in art/models/humans/kit; arms follow the weapon.",
+      "base": {
+        "art": "humans/mercenary",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "mercenary",
+          "how": "motion",
+          "own": "in the game; sword"
+        },
+        {
+          "unit": "knight",
+          "how": "motion",
+          "own": "in the game; sword and shield"
+        },
+        {
+          "unit": "knight-lord",
+          "how": "motion",
+          "own": "in the game; sword and shield"
+        },
+        {
+          "unit": "rider",
+          "how": "motion",
+          "own": "spear; reins that hang free"
+        },
+        {
+          "unit": "titan-barbarian",
+          "how": "motion",
+          "own": "spear, a hand in the mane; wings on the horse"
+        },
+        {
+          "unit": "dragon-knight",
+          "how": "motion",
+          "own": "sword and shield"
+        },
+        {
+          "unit": "woodrider",
+          "how": "motion",
+          "own": "sword and shield"
+        },
+        {
+          "unit": "dark-rider",
+          "how": "motion",
+          "own": "sword and shield"
+        },
+        {
+          "unit": "elvenhunter",
+          "how": "motion",
+          "own": "bow, no reins"
+        },
+        {
+          "unit": "skeletoncavalry",
+          "how": "motion",
+          "own": "lance and shield"
+        },
+        {
+          "unit": "wolfrider",
+          "how": "motion",
+          "own": "wider seat on the wolf; curved sword"
+        }
+      ]
+    },
+    {
+      "id": "mages",
+      "name": "Human Mages",
+      "summary": "One mage in a robe of three colours, as in WBC2. Done: art/models/humans/white-mage/recolour.py.",
+      "base": {
+        "art": "humans/white-mage",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "unit": "white-mage",
+          "how": "base",
+          "own": "white wool"
+        },
+        {
+          "unit": "red-mage",
+          "how": "base",
+          "own": "red wool"
+        },
+        {
+          "unit": "black-mage",
+          "how": "base",
+          "own": "black wool"
+        }
+      ]
+    },
+    {
+      "id": "elf-mages",
+      "name": "Elven casters",
+      "summary": "Mystic, Druid and Sorceror are one body in robe and hooded mantle in WBC2.",
+      "base": {
+        "art": "high-elves/mystic",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "mystic",
+          "how": "base",
+          "own": "cream and gold"
+        },
+        {
+          "unit": "druid",
+          "how": "base",
+          "own": "green and brown, fur on the hem"
+        },
+        {
+          "unit": "sorceror",
+          "how": "base",
+          "own": "dark blue and red, blue skin"
+        }
+      ]
+    },
+    {
+      "id": "elf-archers",
+      "name": "Elven archers",
+      "summary": "The same slim archer with a long bow in three armours. Body, bow, quiver and clips once; armour, metal and skin change.",
+      "base": {
+        "art": "high-elves/longbow",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "longbow",
+          "how": "base",
+          "own": "mail, golden shoulders"
+        },
+        {
+          "unit": "gladewarden",
+          "how": "base",
+          "own": "leather scales, green sleeves"
+        },
+        {
+          "unit": "dark-archer",
+          "how": "base",
+          "own": "red plates, dark mail, closed helmet"
+        },
+        {
+          "unit": "moonguard",
+          "how": "motion",
+          "own": "a general in full armour with a bow"
+        }
+      ]
+    },
+    {
+      "id": "elf-infantry",
+      "name": "Elven infantry",
+      "summary": "The same slim warrior with a pole weapon in three armours. Body, pole and clips once.",
+      "base": {
+        "art": "high-elves/iceguard",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "iceguard",
+          "how": "base",
+          "own": "white and gold, moon on the cloth"
+        },
+        {
+          "unit": "forestguard",
+          "how": "base",
+          "own": "green cloth and brown leather"
+        },
+        {
+          "unit": "dark-infantry",
+          "how": "base",
+          "own": "white and blue cloth, golden shoulders"
+        },
+        {
+          "unit": "spriggan",
+          "how": "motion",
+          "own": "yellow scales, brown leather, axe"
+        }
+      ]
+    },
+    {
+      "id": "minotaur-body",
+      "name": "Large Minotaur",
+      "summary": "King and Hero were drawn with the same body, horns, belt, leg fur and spiked anklets. They have no 3D yet: one body, two sets of pieces.",
+      "base": {
+        "art": "minotaurs/minotaur-king",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "minotaur-king",
+          "how": "base",
+          "own": "blue sash, great axe"
+        },
+        {
+          "unit": "minatour-hero",
+          "how": "base",
+          "own": "blue cape on one shoulder, golden bands, standard"
+        },
+        {
+          "unit": "minotaur",
+          "how": "motion",
+          "own": "the model in the game is of the older design; a new one starts from this body"
+        },
+        {
+          "unit": "horned-skull",
+          "how": "motion",
+          "own": "the Shaman, body of his own"
+        }
+      ]
+    },
+    {
+      "id": "green-small",
+      "name": "Goblins",
+      "summary": "One goblin body.",
+      "base": {
+        "art": "orcs/goblin",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "goblin",
+          "how": "base",
+          "own": "leather vest, club"
+        },
+        {
+          "unit": "goblin-shaman",
+          "how": "base",
+          "own": "crown of feathers, bones on the chest, staff"
+        },
+        {
+          "unit": "gobshooter",
+          "how": "part",
+          "own": "the goblin who sits on the machine"
+        }
+      ]
+    },
+    {
+      "id": "green-hunched",
+      "name": "Kobolds and Troll",
+      "summary": "One hunched body with long arms, in two sizes.",
+      "base": {
+        "art": "orcs/kobold",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "kobold",
+          "how": "base",
+          "own": "bare, brown cloth"
+        },
+        {
+          "unit": "koboldsniper",
+          "how": "base",
+          "own": "great crossbow"
+        },
+        {
+          "unit": "troll",
+          "how": "motion",
+          "own": "much larger and heavier, tusks, rough skin"
+        }
+      ]
+    },
+    {
+      "id": "green-large",
+      "name": "Orcs, Ogre and Giant",
+      "summary": "Thick bodies on two legs that swing a heavy weapon: same bones and clips, retimed for the size.",
+      "base": {
+        "art": "orcs/orc",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "orc",
+          "how": "motion",
+          "own": "leather and curved sword"
+        },
+        {
+          "unit": "orc-hero",
+          "how": "motion",
+          "own": "yellow and blue plates, standard"
+        },
+        {
+          "unit": "wolfrider",
+          "how": "part",
+          "own": "the rider can start from the body of the Orc"
+        },
+        {
+          "unit": "ogre",
+          "how": "motion",
+          "own": "blue skin, mail, spiked club"
+        },
+        {
+          "unit": "giant",
+          "how": "motion",
+          "own": "golden plates, horned helmet, chain and ball"
+        }
+      ]
+    },
+    {
+      "id": "dwarf-builder",
+      "name": "Dwarven builders",
+      "summary": "A dwarf with a hammer who builds: same body type, bones and clips.",
+      "base": {
+        "art": "dwarves/dwarven-smith",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "dwarven-smith",
+          "how": "motion",
+          "own": "in the game"
+        },
+        {
+          "unit": "engineer",
+          "how": "motion",
+          "own": "Dark Dwarf in mail and red leather, goggles"
+        }
+      ]
+    },
+    {
+      "id": "golems",
+      "name": "Golems",
+      "summary": "Bronze Golem and the Titan of the Dark Dwarves are the same machine in WBC2.",
+      "base": {
+        "art": "dark-dwarves/bronze-golem",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "bronze-golem",
+          "how": "base",
+          "own": "red bronze"
+        },
+        {
+          "unit": "titan-d-dwarf",
+          "how": "base",
+          "own": "much larger, dark iron, red spikes on the shoulders"
+        },
+        {
+          "unit": "stone-golem",
+          "how": "motion",
+          "own": "a body of round rocks"
+        }
+      ]
+    },
+    {
+      "id": "ghosts",
+      "name": "Shadow and Wraith",
+      "summary": "One torn robe that floats.",
+      "base": {
+        "art": "undead/wraith",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "wraith",
+          "how": "base",
+          "own": "brown robe, red mantle, blue hands"
+        },
+        {
+          "unit": "shadow",
+          "how": "base",
+          "own": "black and grey"
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "summary": "One human skeleton of bones.",
+      "base": {
+        "art": "undead/skeleton",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "skeleton",
+          "how": "base",
+          "own": "green cap, shield, sword"
+        },
+        {
+          "unit": "skeletoncavalry",
+          "how": "part",
+          "own": "the rider: red crested helmet and shield"
+        }
+      ]
+    },
+    {
+      "id": "treants",
+      "name": "Living trees",
+      "summary": "One walking tree. The Ancient Treant splits into two Treants when it dies, so they must look alike.",
+      "base": {
+        "art": "wood-elves/treant",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "treant",
+          "how": "base",
+          "own": "brown bark, leaves on the shoulders"
+        },
+        {
+          "unit": "ancienttreant",
+          "how": "base",
+          "own": "larger, dark grey bark"
+        },
+        {
+          "unit": "titan-wood-elf",
+          "how": "base",
+          "own": "much larger, bare branches, green eyes"
+        },
+        {
+          "unit": "oakman",
+          "how": "motion",
+          "own": "low and wide, a back full of leaves"
+        }
+      ]
+    },
+    {
+      "id": "spiders",
+      "name": "Spiders",
+      "summary": "One spider with eight legs.",
+      "base": {
+        "art": "dark-elves/spider",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "spider",
+          "how": "base",
+          "own": "grey-violet"
+        },
+        {
+          "unit": "queen-spider",
+          "how": "base",
+          "own": "larger, red, swollen body"
+        },
+        {
+          "unit": "titan-dark-elf",
+          "how": "part",
+          "own": "legs and body of the spider, torso of an elf in place of the head"
+        }
+      ]
+    },
+    {
+      "id": "wisps",
+      "name": "Wisps",
+      "summary": "One sphere of light; four Wisps join into an Ancient Wisp.",
+      "base": {
+        "art": "high-elves/wisp",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "wisp",
+          "how": "base",
+          "own": "pale core"
+        },
+        {
+          "unit": "ancient-wisp",
+          "how": "base",
+          "own": "larger, orange core"
+        }
+      ]
+    },
+    {
+      "id": "large-birds",
+      "name": "Birds of prey",
+      "summary": "The Eagle is in the game with skeleton and clips.",
+      "base": {
+        "art": "dwarves/aaeg",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "unit": "eagle",
+          "how": "base",
+          "own": "in the game"
+        },
+        {
+          "unit": "lightning-hawk",
+          "how": "base",
+          "own": "blue feathers, light of its attack"
+        },
+        {
+          "unit": "phoenix",
+          "how": "motion",
+          "own": "a body of fire"
+        }
+      ]
+    },
+    {
+      "id": "bats",
+      "name": "Bats",
+      "summary": "The Firebat is in the game with skeleton and clips.",
+      "base": {
+        "art": "dwarves/aafb",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "unit": "firebat",
+          "how": "base",
+          "own": "in the game; red, bursts into fire"
+        },
+        {
+          "unit": "giant-bat",
+          "how": "base",
+          "own": "brown skin, no fire; needs a common death and a bite"
+        }
+      ]
+    },
+    {
+      "id": "dragons",
+      "name": "Dragons",
+      "summary": "The Dragon is in the game: four legs, wings of skin and a mouth that opens.",
+      "base": {
+        "art": "dwarves/aadr",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "unit": "dragon",
+          "how": "base",
+          "own": "in the game"
+        },
+        {
+          "unit": "titan-high-elf",
+          "how": "base",
+          "own": "much larger, golden, with an elf on its back"
+        },
+        {
+          "unit": "wyvern",
+          "how": "motion",
+          "own": "thinner, long neck and tail"
+        },
+        {
+          "unit": "dragonliche",
+          "how": "motion",
+          "own": "a dragon of bones"
+        },
+        {
+          "unit": "faerie-dragon",
+          "how": "motion",
+          "own": "small, walks, wings of a butterfly"
+        }
+      ]
+    },
+    {
+      "id": "daemon-women",
+      "name": "Daemon Queen and Titan of the Daemons",
+      "summary": "The same winged woman in WBC2.",
+      "base": {
+        "art": "daemons/daemon-queen",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "daemon-queen",
+          "how": "base",
+          "own": "red and violet, two blades"
+        },
+        {
+          "unit": "titan-daemon",
+          "how": "base",
+          "own": "much larger, blue skin, red shoulders"
+        }
+      ]
+    },
+    {
+      "id": "winged-people",
+      "name": "People with wings",
+      "summary": "The shared skeleton of two legs with wing bones, made for the Daemon and used again by the Harpy.",
+      "base": {
+        "art": "daemons/aade",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "daemon",
+          "how": "motion",
+          "own": "in the game"
+        },
+        {
+          "unit": "harpy",
+          "how": "motion",
+          "own": "in the game; legs of a bird"
+        },
+        {
+          "unit": "daemon-queen",
+          "how": "motion",
+          "own": "clips of the Daemon in the air"
+        },
+        {
+          "unit": "titan-daemon",
+          "how": "motion",
+          "own": "clips of the Daemon in the air"
+        },
+        {
+          "unit": "imp",
+          "how": "motion",
+          "own": "small, blue, wings of skin"
+        },
+        {
+          "unit": "archon",
+          "how": "motion",
+          "own": "a man with feathered wings and a sword of fire"
+        },
+        {
+          "unit": "sprite",
+          "how": "motion",
+          "own": "small, wings of an insect, bow"
+        }
+      ]
+    },
+    {
+      "id": "four-legs",
+      "name": "Beasts on four paws",
+      "summary": "One skeleton with paws and one set of clips. The War Dog is the first one to be rigged.",
+      "base": {
+        "art": "barbarians/war-dog",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "war-dog",
+          "how": "motion",
+          "own": "first of the group"
+        },
+        {
+          "unit": "wolfrider",
+          "how": "motion",
+          "own": "the wolf, larger, with a rider"
+        },
+        {
+          "unit": "basilisk",
+          "how": "motion",
+          "own": "low reptile: try the bones, the walk is its own"
+        }
+      ]
+    },
+    {
+      "id": "livestock",
+      "name": "Hoofed animals",
+      "summary": "The skeleton and the gaits of the horse (art/models/humans/kit/horse.py) for the animals of the map.",
+      "base": {
+        "art": "humans/mercenary",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "cow",
+          "how": "motion",
+          "own": "black and white"
+        },
+        {
+          "unit": "camel",
+          "how": "motion",
+          "own": "one hump, long neck"
+        },
+        {
+          "unit": "sheep",
+          "how": "motion",
+          "own": "short legs, wool"
+        }
+      ]
+    },
+    {
+      "id": "war-machines",
+      "name": "Machines on wheels",
+      "summary": "Bones root, body and wheel_*, with the clips that roll them; made for the Ballista, used again by Ram and Catapult.",
+      "base": {
+        "art": "dwarves/ballista",
+        "slot": "rig/body"
+      },
+      "uses": [
+        {
+          "unit": "ballista",
+          "how": "motion",
+          "own": "in the game"
+        },
+        {
+          "unit": "battering-ram",
+          "how": "motion",
+          "own": "in the game"
+        },
+        {
+          "unit": "catapult",
+          "how": "motion",
+          "own": "in the game; an arm that throws"
+        },
+        {
+          "unit": "bone-catapult",
+          "how": "motion",
+          "own": "built of bones; the throw of the Catapult"
+        },
+        {
+          "unit": "scorpion",
+          "how": "motion",
+          "own": "a rack of bolts"
+        },
+        {
+          "unit": "gobshooter",
+          "how": "motion",
+          "own": "a great crossbow; the shot of the Ballista"
+        },
+        {
+          "unit": "flame-cannon",
+          "how": "motion",
+          "own": "barrel and boiler"
+        },
+        {
+          "unit": "hellbore",
+          "how": "motion",
+          "own": "a rack of spears"
+        },
+        {
+          "unit": "titan-minotaur",
+          "how": "motion",
+          "own": "a cauldron pulled by bearers"
+        },
+        {
+          "unit": "titan-undead",
+          "how": "motion",
+          "own": "a cart of bones"
+        }
+      ]
+    },
+    {
+      "id": "dark-carts",
+      "name": "Carts of the Dark Dwarves",
+      "summary": "Flame Cannon and Hellbore stand on the same kind of cart: one frame with wheels, two weapons on top.",
+      "base": {
+        "art": "dark-dwarves/flame-cannon",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "unit": "flame-cannon",
+          "how": "part",
+          "own": "barrel and boiler"
+        },
+        {
+          "unit": "hellbore",
+          "how": "part",
+          "own": "rack of spears, violet shield"
+        }
+      ]
+    },
+    {
+      "id": "sails",
+      "name": "Ships",
+      "summary": "Mast, yard and striped sail in the colour of the player, with the clip of the wind. Hulls are their own.",
+      "base": null,
+      "uses": [
+        {
+          "unit": "warship",
+          "how": "part",
+          "own": "hull with a tower"
+        },
+        {
+          "unit": "destroyer",
+          "how": "part",
+          "own": "large hull, three sails"
+        },
+        {
+          "unit": "cruiser",
+          "how": "part",
+          "own": "hull with outriggers"
+        },
+        {
+          "unit": "scoutship",
+          "how": "part",
+          "own": "small hull"
+        },
+        {
+          "unit": "ferry",
+          "how": "part",
+          "own": "raft of logs"
+        }
+      ]
+    },
+    {
+      "id": "eyrie",
+      "name": "Eyrie",
+      "summary": "In WBC2 one and the same building for all twelve civilizations. Made for the Dwarves, with its three levels.",
+      "base": {
+        "art": "dwarves/eyrie",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "building": "bae0",
+          "name": "Eyrie, every civilization",
+          "how": "base",
+          "own": "colour of the player"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "name": "Walls",
+      "summary": "WBC2 has three walls, not twelve. The first is made; the others can use its pieces, gate and construction.",
+      "base": {
+        "art": "common/walls",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "building": "bwg0",
+          "name": "Stone: Humans, Dwarves, High Elves",
+          "how": "base",
+          "own": "made"
+        },
+        {
+          "building": "bwe0",
+          "name": "Bone: Undead, Orcs, Dark Elves, Dark Dwarves, Daemons",
+          "how": "motion",
+          "own": "skulls and spikes"
+        },
+        {
+          "building": "bwn0",
+          "name": "Wood: Barbarians, Minotaurs, Wood Elves, Fey",
+          "how": "motion",
+          "own": "sharpened logs"
+        }
+      ]
+    },
+    {
+      "id": "mortar",
+      "name": "Mortar",
+      "summary": "The same building for Dwarves and Dark Dwarves.",
+      "base": {
+        "art": "dwarves/mortar",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "building": "bwmo",
+          "name": "Mortar, Dwarves and Dark Dwarves",
+          "how": "base",
+          "own": "colour of the player"
+        }
+      ]
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "summary": "Neutral buildings, one of each for everybody. Made.",
+      "base": {
+        "art": "common/gold-mine",
+        "slot": "model/assembled"
+      },
+      "uses": [
+        {
+          "building": "brg0",
+          "name": "Gold Mine",
+          "how": "motion",
+          "own": "made"
+        },
+        {
+          "building": "brm0",
+          "name": "Ore Mine",
+          "how": "motion",
+          "own": "made"
+        },
+        {
+          "building": "brs0",
+          "name": "Quarry",
+          "how": "motion",
+          "own": "made"
+        },
+        {
+          "building": "brc0",
+          "name": "Crystal Mine",
+          "how": "motion",
+          "own": "made"
+        }
+      ]
+    },
+    {
+      "id": "temples",
+      "name": "Temples",
+      "summary": "Four temples that are one building with another dome and other colours.",
+      "base": {
+        "art": "common/celestial-temple",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "building": "btce",
+          "name": "Celestial Temple",
+          "how": "base",
+          "own": "gold and white"
+        },
+        {
+          "building": "btdr",
+          "name": "Dragon Temple",
+          "how": "base",
+          "own": "green"
+        },
+        {
+          "building": "btel",
+          "name": "Elemental Temple",
+          "how": "base",
+          "own": "grey dome, orange roofs"
+        },
+        {
+          "building": "btin",
+          "name": "Infernal Temple",
+          "how": "base",
+          "own": "red"
+        }
+      ]
+    },
+    {
+      "id": "elf-trees",
+      "name": "Great trees of the Elves",
+      "summary": "One great tree: trunk, crown and the way it grows. Leaves and foot change.",
+      "base": {
+        "art": "high-elves/tree-of-gold",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "building": "batg",
+          "name": "Tree of Gold, High Elves",
+          "how": "base",
+          "own": "golden leaves, open roots"
+        },
+        {
+          "building": "batl",
+          "name": "Tree of Life, Wood Elves",
+          "how": "base",
+          "own": "green leaves"
+        },
+        {
+          "building": "batp",
+          "name": "Tree of Pain, Dark Elves",
+          "how": "base",
+          "own": "red leaves, violet stone foot"
+        },
+        {
+          "building": "bpwt",
+          "name": "White Tree, Wood Elves",
+          "how": "part",
+          "own": "bare white trunk and branches"
+        }
+      ]
+    },
+    {
+      "id": "elf-ranges",
+      "name": "Shooting Range and Gallery",
+      "summary": "The same long court with targets.",
+      "base": {
+        "art": "high-elves/shooting-range",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "building": "basr",
+          "name": "Shooting Range, High Elves",
+          "how": "base",
+          "own": "cream stone, golden arch"
+        },
+        {
+          "building": "bpgl",
+          "name": "Gallery, Dark Elves",
+          "how": "base",
+          "own": "violet stone, red targets"
+        }
+      ]
+    },
+    {
+      "id": "elf-towers",
+      "name": "Towers of the Elves",
+      "summary": "The same round tower with a pointed roof: body and construction once, stone, roof and ornaments change.",
+      "base": {
+        "art": "high-elves/high-elf-tower",
+        "slot": "model/body"
+      },
+      "uses": [
+        {
+          "building": "bwtm",
+          "name": "Tower, High Elves",
+          "how": "base",
+          "own": "cream and gold"
+        },
+        {
+          "building": "bwtw",
+          "name": "Tower, Wood Elves",
+          "how": "base",
+          "own": "green stone, tiled roof"
+        },
+        {
+          "building": "bwtk",
+          "name": "Tower, Dark Elves",
+          "how": "base",
+          "own": "violet stone, red roof"
+        }
+      ]
+    }
+  ]
+}

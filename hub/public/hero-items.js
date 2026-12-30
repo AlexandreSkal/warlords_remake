@@ -3,8 +3,8 @@ export const itemSlots = [
   { id: 'weapon', name: 'Weapon', model: true },
   { id: 'shield', name: 'Shield', model: true },
   { id: 'standard', name: 'Standard', model: true },
-  { id: 'helm', name: 'Helm' },
-  { id: 'armor', name: 'Armor' },
+  { id: 'helm', name: 'Helm', model: true },
+  { id: 'armor', name: 'Armor', model: true },
   { id: 'gloves', name: 'Gloves' },
   { id: 'boots', name: 'Boots' },
   { id: 'belt', name: 'Belt' },
@@ -16,6 +16,7 @@ export const itemOrigins = {
   artifact: 'Artifact of WBC2',
   wbc2: 'Named in WBC2',
   new: 'New, WBC2 has none of this kind',
+  basic: 'Worn on the back with a shield',
 };
 
 export const itemPicture = id => '/model-assets/heroes/items/' + id + '/picture.jpg';

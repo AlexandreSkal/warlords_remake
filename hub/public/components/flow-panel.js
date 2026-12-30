@@ -3,7 +3,7 @@
 import { button, el, empty } from '../dom.js';
 import { api } from '../api.js';
 import { approve, idName, isScreen, versionMedia } from '../art-data.js';
-import { finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
+import { autoForm, finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 import { upgradesPart } from './upgrades.js';
 
 // The stages in their order and, in a row below, what goes beside them at any
@@ -193,6 +193,17 @@ function vfxPart(art, vfx, { run, paired, effects, busy, done, reload }) {
   return el('div', { class: 'flow-voice', role: 'group', 'aria-label': 'VFX', id: 'vfx', tabindex: '-1' }, parts.filter(Boolean));
 }
 
+// What the reviewer agent approved and the owner may not have seen (T650).
+function reviewedPart(art) {
+  const found = Object.entries(art.slots).flatMap(([key, slot]) => slot.versions
+    .filter(({ id, approval }) => id === slot.approved && approval?.by === 'reviewer').map(version => ({ key, version })));
+  if (!found.length) return null;
+  return el('details', { class: 'run-redo' }, el('summary', {}, 'Approved by the reviewer, not by you (' + found.length + ')'),
+    el('ul', { 'aria-label': 'Approved by the reviewer' }, found.map(({ key, version }) =>
+      el('li', {}, el('strong', {}, key + ' ' + idName(art, key, version.id)), ' ', version.approval.reason))),
+    el('p', { class: 'muted' }, 'Do you want something else? Request a new version on its card.'));
+}
+
 // The versions a decision shows. This page may have been opened before they came.
 const shownIn = ({ action, vfx }) => [...(action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
   ...(action.along ?? []).filter(entry => entry.type === 'approve'),
@@ -217,7 +228,7 @@ export function flowPanel(art, reload, listen, level = 1) {
   async function draw() {
     const [all, runs] = await Promise.all([loadFlow(art), loadRuns().catch(() => null)]);
     // The levels are what this level shows; the voice and the effects are of the whole unit.
-    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, picture: all.picture, upgrades: all.upgrades, vfx: all.vfx };
+    const flow = all && { level, ...(all.levels?.find(entry => entry.level === level) ?? all), voice: all.voice, picture: all.picture, upgrades: all.upgrades, vfx: all.vfx, auto: all.auto };
     if (!flow) {
       node.hidden = true;
       return;
@@ -229,6 +240,7 @@ export function flowPanel(art, reload, listen, level = 1) {
     // The Unreal part of the effects writes the film of the unit, so the stages wait for it.
     const alone = Boolean(vfxRun?.alone && isOpen(vfxRun));
     const open = Boolean(run && isOpen(run)) || alone;
+    const everything = Boolean(run?.auto && isOpen(run));
     const nowOpen = [run, vfxRun, upgradeRun].filter(entry => entry && isOpen(entry)).map(entry => entry.id);
     if (wereOpen.some(id => !nowOpen.includes(id)) || (!nowOpen.length && !hasAll(art, flow))) {
       wereOpen = [];
@@ -248,11 +260,15 @@ export function flowPanel(art, reload, listen, level = 1) {
       ...stageTrack(flow.stages, flow),
       run ? el('div', { class: 'run-line' }, stateBadge(run), ' ', el('span', { class: 'muted' }, run.message)) : null,
       run ? runDetails(run, runs.paired) : null,
+      everything ? el('p', {}, 'Claude does everything, up to Unreal, and a reviewer approves each result. To stop it, answer Claude.') : null,
       ...(open ? (alone ? [el('p', {}, 'The stages wait while Claude puts the effect in Unreal.')] : []) : decision(art, flow, draw, reload)),
-      flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
+      !nowOpen.length && flow.auto?.left.length ? autoForm(art, flow.auto.left, draw) : null,
+      reviewedPart(art),
+      // One chat makes all of it: nothing to press beside it.
+      ...(everything ? [] : [flow.voice ? voicePart(art, flow.voice, reload, listen) : null,
       flow.picture ? picturePart(art, flow.picture, reload) : null,
       flow.upgrades ? upgradesPart(art, flow.upgrades, { run: upgradeRun, paired: runs?.paired, done: draw }) : null,
-      vfx ? vfxPart(art, vfx, { run: vfxRun, paired: runs?.paired, effects, busy: Boolean(run && isOpen(run)), done: draw, reload }) : null,
+      vfx ? vfxPart(art, vfx, { run: vfxRun, paired: runs?.paired, effects, busy: Boolean(run && isOpen(run)), done: draw, reload }) : null]),
     ].filter(Boolean));
     if (first && ['#vfx', '#picture', '#upgrades'].includes(location.hash)) showBeside(node, location.hash.slice(1));
     first = false;

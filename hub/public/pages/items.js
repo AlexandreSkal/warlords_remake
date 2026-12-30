@@ -12,7 +12,7 @@ export default async function render() {
   if (!items.length) return main.append(panel('Items', missingContent('heroes/items/<item>/item.json', 'items')));
   main.append(el('p', {}, items.length + ' items, pictures only. Values and set powers come with the balance.'),
     ...itemsBySlot(items).map(({ id, name, model, items: group }) => panel(name + ' (' + group.length + ')', [
-      ...(model ? [el('p', { class: 'empty' }, 'Seen on the hero in the match: gets a 3D model.')] : []),
+      el('p', { class: 'empty' }, model ? 'Changes the look of the hero: gets a 3D model.' : 'Picture for the inventory only.'),
       el('div', { class: 'cards item-cards' }, group.map(card)),
     ], id ?? 'other')));
 }

@@ -85,6 +85,8 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/world/etheria.json`: the 117 provinces of the campaign: owner, neighbours, bonus, idea of each stage (T628), page `/world/provinces`.
   Edit it by hand; after a change of the map `art/models/world/etheria/provinces.py` fills the map fields again.
   Beside it in `etheria/`: the picture, `borders.json` (shapes and borders as lines, T636) and `regions.png`.
+- `content/art/shared-parts.json`: what units and buildings share across civilizations (one horse, one skeleton, one Eyrie), page
+  `/production/shared-parts` (T645). `art-cli.js step` prints it as `REUSE`: read it before any concept, model or rig.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369). `gameStyle` there is the one the match shows (T419).
@@ -133,7 +135,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   `warlords-hub`. See `hub/README.md`.
 - `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
 - `tasks/`: task files, the contract between implementer and reviewer.
-- `.claude/agents/`: Claude subagents (`game-critic`).
+- `.claude/agents/`: Claude subagents (`game-critic`; `art-reviewer` approves art in a "Do everything" run of the Hub, T650).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files. `content/balance/units/`, `content/mechanics/` and
   `content/attributes/` are the balance source of truth: edited in the Hub
@@ -181,6 +183,9 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   `node hub/server/art-cli.js step <race> <unit>`; mark each step when done. After importing or changing a unit in
   Unreal, run `art/pipeline/tools/ue_unit_audit.py` and commit
   `content/art/unreal-units.json`; the Hub warns about units out of it.
+
+- Make once what characters share (owner, 2026-12-29): before a concept, a Tripo run or a rig, look at the `REUSE` lines of
+  `art-cli.js step` and at `content/art/shared-parts.json`; add what you find to that file ("Shared parts" in `art/pipeline/README.md`).
 
 - Do not read or move `.env` or other secret files. Never store passwords or
   tokens in the repository or in files.

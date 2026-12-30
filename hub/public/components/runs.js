@@ -88,6 +88,17 @@ export const finishVfxButton = (art, { label, version, assembled }, done) => pre
 // A button that starts a run, once, and says what went wrong next to it.
 export const runButton = (label, input, done, attrs) => pressOnce(label, () => startRun(input), done, attrs);
 
+// One chat for all that is left; a reviewer agent approves in the owner's place (T650). It
+// spends credits and takes long, so it says what it does before the button.
+export function autoForm(art, left, done) {
+  const id = 'auto-' + art.race + '-' + art.unit;
+  const note = el('textarea', { id, rows: '3', maxlength: '4000', placeholder: 'What matters to you in this one' });
+  return el('details', { class: 'run-redo' }, el('summary', {}, 'Do everything, up to Unreal'),
+    el('p', {}, 'Claude makes all that is left: ' + left.join(', ') + '. Another agent reviews each result and approves it for you. It takes hours and uses Tripo credits.'),
+    el('label', { for: id }, 'What should Claude know? (optional)'), note,
+    runButton('Do everything', () => ({ race: art.race, unit: art.unit, auto: true, note: note.value }), done));
+}
+
 export function pressOnce(label, task, done, attrs = {}) {
   const error = el('p', { class: 'field-error', role: 'alert' });
   const control = button(label, async () => {

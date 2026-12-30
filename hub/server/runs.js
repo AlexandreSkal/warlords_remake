@@ -9,8 +9,9 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { conceptOf, levelOf, levelsOf, levelText } from '../public/building-levels.js';
 import { acceptedBy, buildPrompt, isOption, isScreen, levelFlows, stages, usable } from './art-flow.js';
-import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion } from './art.js';
+import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion, setAuto } from './art.js';
 import { standardFor, stepProgress } from './art-steps.js';
+import { buildAutoPrompt, leftOf } from './auto-run.js';
 import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
 import { loadEffects } from './effects.js';
@@ -202,7 +203,30 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     return keep({ session, race: null, unit: null, name: 'Effect: ' + effect.name, track: 'effect', effect: id, stage: null, slot: null, redo: true, note });
   });
 
-  // input: { race, unit, upgrades: true, note? } draws the missing pictures of the upgrades (T553),
+  // Everything that is left, in one chat; a reviewer agent approves in the place of the owner (T650).
+  // It touches all of the unit, so it goes alone.
+  async function startAuto(art, flows, note) {
+    const { race, unit } = art;
+    const left = leftOf(art, flows, await besideOf(art, { effects: await effectsNow() }));
+    if (!left) throw fail(409, 'A screen goes one stage at a time.');
+    if (!left.length) throw fail(409, 'Everything is done. Ask for a new version on a card.');
+    const standard = standardFor(await loadStandards(content), art);
+    const { converting, reuse } = stepProgress(standard, art);
+    const style = await styleOrders(content, art);
+    const prompt = buildAutoPrompt(art, { flows, left, levels: levelsOf(standard, art), style, converting, reuse, note });
+    const before = art.auto;
+    await setAuto(content, { race, unit, on: true });
+    let session;
+    try {
+      session = await launch(prompt);
+    } catch (error) {
+      if (!before) await setAuto(content, { race, unit, on: false });
+      throw error;
+    }
+    return keep({ session, race, unit, name: art.name + (style ? ' · ' + style.name : '') + ' · Everything', stage: null, slot: null, auto: true, alone: true, redo: false, note });
+  }
+
+  // input: { race, unit, auto: true, note? } does all that is left (T650), { race, unit, upgrades: true, note? } draws the missing pictures of the upgrades (T553),
   // { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
   // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
   // up to `to`; `versions` has the concept on the screen for each level after the first.
@@ -216,11 +240,12 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     const runs = await list();
     const isUpgrade = input.upgrades === true || Boolean(slot && String(slot).startsWith(upgradeStage + '/'));
     const track = isUpgrade ? 'upgrades' : input.vfx || (slot && isVfxSlot(slot)) ? 'vfx' : 'art';
-    const alone = track === 'vfx' && (slot ? slot !== conceptSlot : input.vfx !== 'concept');
+    const alone = input.auto === true || track === 'vfx' && (slot ? slot !== conceptSlot : input.vfx !== 'concept');
     if (runs.some(run => clash(run, { race, unit, track, alone }))) throw fail(409, 'Claude is already working on ' + art.name + '.');
     if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
     const flows = await flow(art);
     if (!flows) throw fail(409, 'No art steps for this unit.');
+    if (input.auto === true) return startAuto(art, flows, note);
     const level = slot ? levelOf(String(slot)) : input.level ?? 1;
     const now = levelFlow(flows, level) ?? (slot ? flows : null);
     if (!now) throw fail(404, 'This building has no level ' + level + '.');
@@ -291,12 +316,12 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     }
     const standard = standardFor(await loadStandards(content), art);
     const levels = levelsOf(standard, art);
-    const converting = standard && stepProgress(standard, art).converting;
+    const { converting, reuse } = standard ? stepProgress(standard, art) : {};
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
     // The upgrades of a building are drawn along with its concept (T553).
     if (track === 'art' && isBuilding(art) && order.stage === 'concept' && !order.redo && level === 1 && (await upgrades?.stateOf(art))?.state === 'todo') order.upgrades = upgradesAlong(art);
-    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style, converting }));
+    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style, converting, reuse }));
     return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : track === 'upgrades' ? ' · Upgrades' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
       ...(track === 'vfx' ? { track, alone } : track === 'upgrades' ? { track } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });
@@ -326,13 +351,28 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     return found ? { upgrades: found } : {};
   };
 
+  // Everything that stands beside the stages.
+  const besideOf = async (art, { voice, picture, upgrades: grown, effects }) => ({ ...await voiceOf(art, voice), ...await pictureOf(art, picture), ...await upgradesOf(art, grown),
+    ...(isScreen(art) ? {} : { vfx: vfxOf(art, effects) }) });
+  const whole = async (art, now, loaded) => {
+    const beside = await besideOf(art, loaded);
+    const left = leftOf(art, now, beside);
+    return { ...now, ...beside, ...(left ? { auto: { left } } : {}) };
+  };
+
+  // While one chat does everything, the Hub makes nothing of that unit beside it.
+  async function free({ race, unit }) {
+    const run = (await list()).find(entry => entry.auto && active(entry) && entry.race === race && entry.unit === unit);
+    if (run) throw fail(409, 'Claude is doing everything of this unit now.');
+  }
+
   async function units() {
     const found = [];
-    const [loaded, drawn, grown, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), upgrades?.load(), loadStandards(content), effectsNow()]);
+    const [voice, picture, grown, standards, effects] = await Promise.all([voices?.load(), pictures?.load(), upgrades?.load(), loadStandards(content), effectsNow()]);
     for (const entry of await listArt(content)) {
       const art = entry.error ? null : await readArt(content, entry);
       const now = art && await flow(art, standards);
-      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...now, ...await voiceOf(art, loaded), ...await pictureOf(art, drawn), ...await upgradesOf(art, grown), ...(isScreen(art) ? {} : { vfx: vfxOf(art, effects) }) });
+      if (now) found.push({ race: entry.race, unit: entry.unit, name: entry.name, kind: art.kind ?? 'unit', unitId: art.unitId, style: entry.style, styleName: entry.styleName, ...(coverOf(art) ?? {}), ...await whole(art, now, { voice, picture, upgrades: grown, effects }) });
     }
     return found;
   }
@@ -364,7 +404,7 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
         else {
           const art = await readArt(content, { race: flowPath[1], unit: flowPath[2] });
           const now = art && await flow(art);
-          json(response, now ? 200 : 404, now ? { ...now, ...await voiceOf(art), ...await pictureOf(art), ...await upgradesOf(art), ...(isScreen(art) ? {} : { vfx: vfxOf(art, await effectsNow()) }) } : { error: 'No art steps for this unit.' });
+          json(response, now ? 200 : 404, now ? await whole(art, now, { effects: await effectsNow() }) : { error: 'No art steps for this unit.' });
         }
         return true;
       }
@@ -389,9 +429,11 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
         json(response, 200, await finishVfx({ race: vfxPath[1], unit: vfxPath[2], version, assembled }));
       } else if (voicePath && method === 'POST') {
         await body(request);
+        await free({ race: voicePath[1], unit: voicePath[2] });
         json(response, 201, await voices.make({ race: voicePath[1], unit: voicePath[2] }));
       } else if (picturePath && method === 'POST') {
         const { view } = await body(request) ?? {};
+        await free({ race: picturePath[1], unit: picturePath[2] });
         json(response, 201, await pictures.make({ race: picturePath[1], unit: picturePath[2], view }));
       } else if (pathname === '/api/runs' && method === 'POST') {
         const input = await body(request) ?? {};

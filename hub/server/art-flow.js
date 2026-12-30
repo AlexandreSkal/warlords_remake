@@ -227,7 +227,7 @@ const panelGoals = {
   game: 'put the approved `concept/character` in the Unreal game: the panels of the match (`Game/Hud/`, read `Source/WarlordsSpike/Game/README.md`) show the backgrounds of the civilization of the player, and the plain ones when it has none yet. The pictures go to `content/ui/art/panels/<race>/`. The words of the panels must be as easy to read as in the design, at 1280x720 and 1920x1080. Write the tests first. Build and test in the primary checkout too, but never close the owner\'s Unreal. Then add a version of `model/assembled` with pictures from a real match, one for each state, with names that start with `in-match`: the Hub then asks the owner to approve it.',
 };
 
-function levelOrders(art, { stage, slot, level, along, levels }) {
+export function levelOrders(art, { stage, slot, level, along, levels }) {
   if (!levels) return '';
   const numbers = [level, ...along];
   const above = numbers.filter(number => number > 1);
@@ -262,7 +262,7 @@ const summoned = {
 // Buildings that are not built by a race: the ones of Common (temples, mines (T231),
 // quest buildings (T234), guardians, what spells summon) and the spider eggs of the
 // Dark Elves (T237).
-function specialNotes(art) {
+export function specialNotes(art) {
   if (!isBuilding(art)) return '';
   if (art.unitId === 'bmeg') {
     return 'These are not a building but a clutch of eggs on the ground, small, on one cell. The Queen Spider of the Dark Elves lays them in a unit she killed and they hatch into Spiders. Nobody builds them: no foundation, walls or door, and one level only. They must match the Queen Spider and the Spider: look at both in the WBC2 reference and at their art in `content/art/dark-elves/` if it exists. Leave a small spot for the colour of the owner. In place of building work, stage 1 is the eggs just laid, stage 2 is half grown, and the construction animation is that growth, without builders, scaffolding or crane.';
@@ -292,7 +292,7 @@ function specialNotes(art) {
 }
 
 // The style of the base this building is made in (T369), from building-styles.js.
-function styleNotes(style) {
+export function styleNotes(style) {
   if (!style) return '';
   return [
     'Building style: **' + style.name + '** (`' + style.id + '`). ' + style.summary + ' Every picture and model of this run stays in this style, including all three options when you make them; where the roles or the race style say another material, this wins.',
@@ -304,17 +304,21 @@ function styleNotes(style) {
 // What every run is told, whatever it makes. `extra` is one more line for some.
 export const ownerNote = note => note ? 'Owner\'s note:\n"""\n' + note.replaceAll('"""', '\'\'\'') + '\n"""' : '';
 
-// The rules of every chat the Hub starts: `first` lines, then these.
+// The rules of every chat the Hub starts: `first` lines, then these. `stop` says who approves and where it stops.
 export const workRules = (first, stop, end = '') => [
   'How to work:',
   ...[first].flat().map(line => '- ' + line),
   '- Then reserve your task with `agents/new-task.sh claude <slug>`: it gives the number, the branch and your own worktree. Never pick a number yourself; if it fails, do not go on in a folder that exists. Work there and merge into main as review.',
-  '- Never approve for the owner. ' + stop,
+  '- ' + stop,
   '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
   '- After the merge and the push, delete the scratch files this session made, and only those ("Scratch files" in agents/README.md).',
   '- Finish with a short summary in Portuguese: what to look at and what to decide.' + end,
 ];
 
+// What one stage of a unit or building orders, whoever approves it.
+export const stageGoal = (art, stage) => (isBuilding(art) ? buildingGoals : goals)[stage] + (stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '');
+
+const ownerApproves = 'Never approve for the owner. ';
 export function howToWork(art, { level = 1, extra = '' } = {}) {
   const where = art.race + '/' + art.unit;
   return workRules([
@@ -323,19 +327,25 @@ export function howToWork(art, { level = 1, extra = '' } = {}) {
     ...(!art.kind || art.kind === 'unit' ? ['Every image prompt of a person of the race, not of a beast or a machine, starts with the output of `node hub/server/art-cli.js prompt ' + art.race + '`, whole and unchanged: the base prompt of the race the owner approved. If the command stops, and the race has no approved unit yet, make no picture: write the reference first ("Reference first" in art/pipeline/README.md) and end there. If the race has approved units, go on with its style and say in the summary that the base prompt waits.'] : []),
     ...(extra ? [extra] : []),
     'The Hub wrote the owner\'s decisions into this checkout. First commit the pending changes of `content/art/' + where + '` on main, and only those.' + (extra ? '' : ' By pressing the button the owner accepted the stages before this one, and the Hub marked their steps.'),
-  ], 'Stop when this stage is in the Hub for review; the owner starts the next one there.',
+  ], ownerApproves + 'Stop when this stage is in the Hub for review; the owner starts the next one there.',
   ' Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).');
 }
 
 // `converting` comes from the unit standard, for units that take over buildings (T608).
-function convertingNotes({ converting, stage, slot }) {
+export function convertingNotes({ converting, stage, slot }) {
   if (!converting || (slot && !/^(concept|rig|animation)\//.test(slot))) return '';
   return converting + (stage === 'animation' && !slot ? ' If the other clips are there and accepted, make only what is missing. If the unit is in the game already, import the clip too: `convert` in its file in `unreal/units/`.' : '')
     + (stage === 'game' && !slot ? ' Name the clip `convert` in its file in `unreal/units/`, and see it play in a match while the unit converts a mine.' : '');
 }
 
+// What it shares with other units (T645); sounds, card pictures and effects share nothing.
+export function reuseNotes({ reuse, slot }) {
+  if (!reuse?.length || (slot && !/^(concept|views|model|rig|animation)\//.test(slot))) return '';
+  return 'Reuse, do not make again what exists ("Shared parts" in art/pipeline/README.md):\n' + reuse.map(line => '- ' + line).join('\n');
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style, converting = '' }) {
+export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style, converting = '', reuse = [] }) {
   const name = (levels && level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const named = levels && (level > 1 || along.length) ? ', ' + levelText([level, ...along]) : '';
@@ -351,6 +361,7 @@ export function buildPrompt(art, { upgrades = '', stage, option, slot, version, 
     levelOrders(art, { stage, slot, level, along, levels }),
     specialNotes(art),
     convertingNotes({ converting, stage, slot }),
+    reuseNotes({ reuse, slot }),
     styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     upgrades,

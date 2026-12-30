@@ -1,0 +1,158 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "healer",
+  "name": "Healer",
+  "kind": "building",
+  "unitId": "bphe",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:53.798Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3068545,
+              "sha256": "86c2154b4439c394893f5ae5c9f2b02f8a84935c250c7b12a96b099fc878ca44"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3242963,
+              "sha256": "f712e92fc0b12ff56eeca95d9aada0b6638c028a8a165c9789bc4307fef47a60"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: two basins, golden serpent, sloping piers"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Duas Bacias"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:53.932Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3068545,
+              "sha256": "86c2154b4439c394893f5ae5c9f2b02f8a84935c250c7b12a96b099fc878ca44"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3242963,
+              "sha256": "f712e92fc0b12ff56eeca95d9aada0b6638c028a8a165c9789bc4307fef47a60"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: two basins, golden serpent, sloping piers"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:54.058Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2253173,
+              "sha256": "9bcf3d03c06a1e305f8720c92ea274b64f7370a05b08e938c588a2fe40a1649f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1991307,
+              "sha256": "7f9d51d80c4bf72bb525fb6905e07245fe7ba1a9bec407a6c1f8c8d1bc32f68a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2256825,
+              "sha256": "97d21dd3d80e76c8fc5c56b35cfb65e96ca6cac49fa17c996f09f4947217bd5c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1934519,
+              "sha256": "e5dce4b002a7cbd73c7b356f4dc6d37e4d940a9f95f7b9efffc88ae7c8e5e710"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:44:12.852Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:44:12.988Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:44:13.135Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

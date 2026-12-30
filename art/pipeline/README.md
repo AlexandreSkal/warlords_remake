@@ -32,6 +32,8 @@ back that step and the ones after it.
 - The Hub marks steps by itself when the owner approves (T371): going on in the Flow
   marks the stages before, and a card marks a step once all it needs is approved.
 - The Hub refuses a step out of order or with something missing.
+- In a "Do everything" run (T650) the agent `art-reviewer` approves in the place of the owner, with `approve ... --by reviewer --reason`;
+  see "Do everything" in `agents/profiles/claude-manual.md`.
 - From step 3 on, only versions newer than the approved concept count. When a
   new concept is approved, steps 3 to 10 go back to redo. If an older version
   still fits the new concept, link it to it (`art-cli.js link`) and mark again.
@@ -67,6 +69,26 @@ about each unit in the game that is out of the standard and says which step to
 go back to. Do not raise a limit to silence a warning; that is the owner's
 decision. Heroes may keep loose gear and more detail; their limits come with
 the first hero.
+
+### Shared parts (T645)
+
+Owner, 2026-12-29: what characters have in common is made once. A horse is one bare horse; each civilization adds its
+coat, saddle and armour to it. `content/art/shared-parts.json` lists every such part of the whole game, units and buildings
+(Hub: `/production/shared-parts`), with three ways of sharing: the same mesh, one named part, or only bones and clips.
+
+- `node hub/server/art-cli.js step <race> <unit>` prints a line `REUSE` for each group the unit is in, with the base, its
+  state and what is the unit's own. The art page and the prompts of the Hub say the same. Read it before a concept, a
+  Tripo run or a rig.
+- Concept and views: draw the shared part bare, and its saddle, armour or cloth as pieces of their own, on the approved
+  base as reference. Never fuse them into the base.
+- Tripo: when the base exists, send only the new pieces. A coat, a mane or a size is a texture or a scale in Blender.
+- Blender: start from the light mesh of the base, add the pieces, join and bake, so the unit is still one mesh with one
+  material. Use the skeleton and the clips of the group before writing new ones (horses: `art/models/humans/kit/horse.py`,
+  `ride.py`, `ride_clips.py`).
+- A unit that several civilizations have (`races` in its balance file) has one art; never start a second one.
+- When you find something else that two units share, or a base that does not fit, change the file in the same task. The
+  test `hub/test/shared-parts.test.js` wants every unit of the balance in a group, in "same unit" or in "own model".
+- An `open` text in a group is a decision of the owner: ask before the next model of that group.
 
 **Every hero has a standard** (owner, 2026-12-27): the pole with the banner of its race, in all three options, then in the slots
 `concept/standard`, `views/standard` and `model/standard`, apart from the body. Example: Dwarf Hero,
