@@ -1887,8 +1887,8 @@
       "title": "Modelo leve: o grupo inteiro"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2804,8 +2804,8 @@
       ]
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

@@ -325,6 +325,26 @@
     "barbarian": {
       "art": "barbarians/barbarian",
       "painted": true
+    },
+    "kobold": {
+      "art": "orcs/kobold",
+      "painted": true
+    },
+    "basilisk": {
+      "art": "minotaurs/basilisk",
+      "painted": true
+    },
+    "goblin": {
+      "art": "orcs/goblin",
+      "painted": true
+    },
+    "giant": {
+      "art": "orcs/giant",
+      "painted": true
+    },
+    "orc": {
+      "art": "orcs/orc",
+      "painted": true
     }
   }
 }

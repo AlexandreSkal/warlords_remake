@@ -734,8 +734,8 @@
       "title": "Voice"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1486,8 +1486,8 @@
       ]
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1566,6 +1566,11 @@
     "unreal": {
       "done": "2026-12-27T19:30:19.496Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T00:09:19.266Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

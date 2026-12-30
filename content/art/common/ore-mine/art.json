@@ -2187,8 +2187,8 @@
       "title": "Nível 2: volta da mina"
     },
     "model/level-2-assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

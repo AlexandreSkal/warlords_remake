@@ -5,6 +5,31 @@
   "unit": "titan-orc",
   "name": "Titan (Orc)",
   "unitId": "titan-orc",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:49.943Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:50.054Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:50.165Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:50.273Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T14:17:42.831Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -271,28 +296,6 @@
         }
       ],
       "title": "Banner between the skulls"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:49.943Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:50.054Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:50.165Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:50.273Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
