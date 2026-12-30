@@ -1,0 +1,82 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarStones.generated.h"
+
+class UInstancedStaticMeshComponent;
+class UWarBody;
+class UWarCombat;
+class UWarEffects;
+class UWarMissiles;
+struct FWarShot;
+
+/**
+ * The stones of the RuneLord to look at (T640). While he winds up, a rock tears out of the ground before him, rises and
+ * its rune begins to glow; his shot is that rock, and it breaks on what it strikes. Doomstones throws rocks up all round
+ * him, Stonecall draws them together where the Elemental comes. It only listens to the match and changes nothing.
+ * Every piece is one instance of one mesh: written when it is born, moved by M_FxStone.
+ */
+UCLASS()
+class WARLORDSSPIKE_API UWarStones : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	static bool IsStone(FName MissileKind);
+	/** Rocks and splinters that are to be seen now. */
+	int32 Seen() const;
+	/** Rocks that hang before somebody who winds up. */
+	int32 Raised() const { return Held.Num(); }
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	/** The mesh is loaded before the first of them, or that one would hold the game. */
+	virtual void OnWorldBeginPlay(UWorld& World) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+private:
+	/** One rock from its birth until it is gone, as the numbers of M_FxStone. */
+	struct FPiece
+	{
+		FVector At = FVector::ZeroVector, Way = FVector::ZeroVector; // cm, cm/s
+		double Born = 0.0, Stops = 0.0, Gone = 0.0;
+		float Falls = 0.f, Size = 50.f, Turns = 0.f;                 // cm/s2, cm, radians a second
+		float Heat = 0.f, HeatAtEnd = 0.f, Seed = 0.f;
+		bool bSinks = false;                                         // into the ground at its end
+		FVector Place(double Time) const;
+	};
+	/** A rock over the ground, until it is thrown or dropped. */
+	struct FHeld { TWeakObjectPtr<const UWarBody> By; int32 Index = 0; double Born = 0.0, Due = 0.0; };
+	struct FThrown { int32 Index = 0; double Born = 0.0; };
+	/** What happens to the ground later. */
+	struct FDue { double At = 0.0; FVector Place; float Size = 1.f; bool bBreaks = false; float Heat = 0.f; };
+
+	int32 Add(const FPiece& New);
+	void Write(int32 Index);
+	double Now() const;
+	FVector Ground(const FVector& At) const;
+	/** The ground opens there. */
+	void Tear(const FVector& At, float Size);
+	/** Splinters fly from there, most of them along Way. */
+	void Break(const FVector& At, const FVector& Way, float Size, float Heat);
+	/** A rock jumps out of the ground there after Wait seconds, High cm up, and falls back. */
+	void Burst(const FVector& At, float Size, float High, float Wait);
+
+	void WindUp(const UWarBody& By, const UWarBody& Target, float Seconds);
+	void Cast(const UWarBody& By, FName Spell, const FVector& At, float Radius);
+	void Started(const FWarShot& Shot);
+	void Ended(const FWarShot& Shot, const FVector& At);
+
+	UPROPERTY(Transient) TObjectPtr<UWarCombat> Combat;
+	UPROPERTY(Transient) TObjectPtr<UWarMissiles> Missiles;
+	UPROPERTY(Transient) TObjectPtr<UWarEffects> Effects;
+	UPROPERTY(Transient) TObjectPtr<AActor> Host;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Rocks;
+	TArray<FPiece> Pieces; // one for each instance
+	TArray<FHeld> Held;
+	TMap<uint32, FThrown> Flying; // by the shot
+	TArray<FDue> Later;
+	int32 Next = 0;
+};
