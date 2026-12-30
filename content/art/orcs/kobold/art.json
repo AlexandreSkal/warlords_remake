@@ -629,6 +629,468 @@
           }
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:44:39.648Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,928 triangles; no gear, empty half open hands as in the concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1428572,
+              "sha256": "0a6d0d01b92f72a2777e9f79fa1ecc5b6394c192666b558a1ddc877655ee7460"
+            },
+            {
+              "name": "kobold-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8684408,
+              "sha256": "a84a15a933272b9e49b644a7d839f8b02ff7a59fcc72ec793aec5ba4f52ac94e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; looked at"
+          },
+          "sources": [
+            "model/light@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:44:39.914Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones; the cloth swings with the thighs, head and neck are weighted by depth because the head hangs in front of the chest. The poses are a test, no animation",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1068398,
+              "sha256": "f7484a9afb6a678311a943d563ce161b46e233611fd861ae7969bd6d486a3fda"
+            },
+            {
+              "name": "kobold.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8709248,
+              "sha256": "3b624717931b8326ae42252436d906492e3a0e675fafe0946cd2806bdb7ee396"
+            },
+            {
+              "name": "SK_Kobold.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7771708,
+              "sha256": "2821386ed294348c02a073e29af35ae37ae1bdecaff7e271f4c3124bba899d05"
+            },
+            {
+              "name": "kobold.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8419591,
+              "sha256": "dae7b70bacdadc285797cefd0cbd4d2c755836787503dc18add4e27720f0b7ae"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 792,
+              "sha256": "352c4b1bf9a94b65894883504ac5b05c062beafc9408bbc97da6ce2f4aaec476"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; bent in five poses and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:50:54.833Z",
+          "author": "claude",
+          "note": "Replaces v001, whose hump followed the head and stretched as he stooped: head and neck are found by depth, all of the back goes with the back. Shared humanoid skeleton, 23 bones; the cloth swings with the thighs. The poses are a test; the last column is his stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1556704,
+              "sha256": "1a3997692337a5ba291272f4872166031d0691d99efc557f1780c31d8362e0c1"
+            },
+            {
+              "name": "kobold.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8709248,
+              "sha256": "ff33adcaf8a1b40f9033e236254760ec437d9dfabba26df92e1f53f782b125cf"
+            },
+            {
+              "name": "SK_Kobold.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7770204,
+              "sha256": "fb624be150b08a73ec1287859c5dbd834d47e11ae3a22067b64063bc1b437ba6"
+            },
+            {
+              "name": "kobold.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8418398,
+              "sha256": "61e6c111d483b8457417e732d18e587500d93a56b3e1fdf293f5017119afe1ec"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 792,
+              "sha256": "352c4b1bf9a94b65894883504ac5b05c062beafc9408bbc97da6ce2f4aaec476"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; bent in six poses and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:50:56.005Z",
+          "author": "claude",
+          "note": "A slow, heavy stride, stooped, the long arms swinging low and far, after sheet w; captured walk, 106 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 561518,
+              "sha256": "8923ca26b161680694555c895f3da0d42e9eca976e61afa5bca28370ffbbcb23"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 565610,
+              "sha256": "4837374beefbaebf342bc501b1fb6c6d3d2ac7d071f1f08f56841b5cac59b578"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1059291,
+              "sha256": "9edfb20dc4f9335547ef656cb7df84194f2576792a8786c9bf294c2081fafd86"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 779948,
+              "sha256": "3049be535e830b4fc305c322c59a3f5f2301dccae77b3e2d62cad834019c3f38"
+            },
+            {
+              "name": "A_Kobold_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205164,
+              "sha256": "25dfa65a458a23f94581ced9653df894bff5d53fcef03dfbb0973e2eac419ef1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:50:56.848Z",
+          "author": "claude",
+          "note": "The way to move in the match: a stooped lope, arms swinging half open ahead of him, after the bounding stride of sheet w; captured run, 432 cm/s, played at 0.97",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 532515,
+              "sha256": "7f579476ee935c2140fe11855541e09bc0a7e44de86dbeded41c9a7f1179bb17"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 623470,
+              "sha256": "a835158ab64cb34ad582db05ccecf61a27cb8c66e3cb5eee7f3c31fde071fc2b"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 776904,
+              "sha256": "387b1cd8f4c210fb455a2ae76298a04e1b457bd074b6bed5ac79ebcd5499d827"
+            },
+            {
+              "name": "A_Kobold_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185724,
+              "sha256": "c4ca510f4ffb01bf153b6c72589283b1ef325efb5f1bc49ac62c0ba321d25127"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:50:57.549Z",
+          "author": "claude",
+          "note": "Deep in his stoop, breathing, hands hanging at the shins, head up; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 500988,
+              "sha256": "1be4f88f422c96fbb981a4145b59aeebbcaadf3b4b97ed6b6888ddb81f2aabdd"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 207695,
+              "sha256": "e0be379c9b817ddc42ee07161e00c9504da9844c000c14071ef0a11bdaf8bcde"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 786024,
+              "sha256": "5d277c1e87820bc46af4b742eb8682604c60aa419036fa6f3d21ab5d2c04908a"
+            },
+            {
+              "name": "A_Kobold_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 245692,
+              "sha256": "3248a009fcd5d214d8d63f01f30bdeee01d0619daf36ff292cfa4f4a150f2150"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:50:58.321Z",
+          "author": "claude",
+          "note": "Sweeps his claw low across, winds up with a short step and brings it down from over his head, after sheet f; captured blows. Hits on frame 25 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 590987,
+              "sha256": "3a46df2dec6fac3597aa77602940d0d3708af8b5406704f0172942ca283bbe6d"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1014978,
+              "sha256": "13f9dbc2a8414c0712e0b7e960489dd5a36181d4573839d6854864cf229d03f9"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1489827,
+              "sha256": "5caefc2511d6b03da7b7a0d8b6efa744a8468a79b457678ee70c34d483d23a0b"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 786532,
+              "sha256": "2763a3c467f6b845237c3365bbd28a03d975c104868921f50388ab9f461a4fb1"
+            },
+            {
+              "name": "A_Kobold_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 236956,
+              "sha256": "82176f7beeb975c95631c8e2aeb5165e19cafda6f0fa0753b52075f4c1e5492c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:50:59.231Z",
+          "author": "claude",
+          "note": "Rears up with his arms thrown up, sinks on his knees and falls on his face, arms ahead, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 382799,
+              "sha256": "675a4731870ee198b27fb02f083cde3f1eb3fd0351688099df3b055a0ab542a4"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 675940,
+              "sha256": "1862e9e29d652345a5181e7d3a864b39035aaff2907d0a9624521eb6c4fc2799"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1277300,
+              "sha256": "e36a9093b98668ab5aa3e8134ba95afc54f87d41871df6d00045e98962e78f73"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 788920,
+              "sha256": "028511302d340569fae6ec6a56b4f15d0fd55b22fdff808174c79eb290092bc5"
+            },
+            {
+              "name": "A_Kobold_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 242396,
+              "sha256": "d740623ab6284370429d4cedda96c4d4c7a165f2eb594066e49cd7f7de227766"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

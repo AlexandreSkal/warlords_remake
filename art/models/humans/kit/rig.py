@@ -128,6 +128,8 @@ for mask, bone in U.get('rigid', []):
     k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))
     if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
     W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
+if 'hump' in U:                                                                  # a back higher than the head: what is no head there goes with the back (T673)
+    k = skin & U['hump'](X, Y, Z); W[k, ix['spine_03']] += W[k][:, [ix['neck_01'], ix['head']]].sum(1); W[np.ix_(k, [ix['neck_01'], ix['head']])] = 0
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()

@@ -27,15 +27,16 @@ def swing(x, y, z):
     t = ramp(-z, -.985, -.74) * .97; r = ramp(x, -.15, .15); return dict(pelvis=1 - t, thigh_l=t * r, thigh_r=t * (1 - r))
 
 
-HAND = dict(wrist=.905, knuckle=1.065, mid=-.075, r=.046, slant=-8, most=100, thumb=(0, 0), thumb_root=(.93, -.09), cuts=(.020, .064), start=(.90, .95))
+HAND = dict(wrist=.905, knuckle=1.065, mid=-.075, r=.046, slant=-8, most=100, thumb=(0, 0), thumb_root=(.93, -.09), cuts=(.036,), start=(.90, .95))
 U = dict(
     wbc2='AOBX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
-    name='Kobold', slug='kobold', height=1.75,                                   # no piece: his hands hang half closed, as in the concept
+    name='Kobold', slug='kobold', height=1.75, view=2.8,                                  # no piece: his hands hang half closed, as in the concept
     thumb=lambda c: c.x < 1.035 and -c.y > .092 + (c.x - .92) * .9,
     hands=dict(r=HAND, l=HAND), over={}, hollow=(.55, .96), face=(1.24, .19), slice=.045, fold=(.42, .017),
     joints=dict(knee=.530, ankle=.15, elbow=.570, wrist=.895, el=.570, wr=.900), leg_x=(.12, .45), broad=1.55, arm_top=1.70,
     trunk={'pelvis': (0, .060, .960), 'spine_01': (0, .070, 1.050), 'spine_02': (0, .075, 1.170), 'spine_03': (0, .075, 1.300), 'neck_01': (0, -.030, 1.470), 'head': (0, -.115, 1.445), 'clavicle_l': (.050, .035, 1.480), 'upperarm_l': (.285, .045, 1.440), 'thigh_l': (.150, .060, .880)},
     hem=.76, waist=1.00, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33,
-    legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.25,
+    legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.27, flat=.62,       # stretch: only the crease under the jaw, which opens as he looks up out of his stoop; flat: on his face the hump lies higher than others
     rigid=[(cloth, swing), (lambda x, y, z: sum(heads(x, y, z)) > .02, hang)],
+    hump=lambda x, y, z: sum(heads(x, y, z)) <= .02,
 )
