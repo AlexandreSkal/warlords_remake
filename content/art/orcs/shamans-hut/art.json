@@ -6,6 +6,21 @@
   "name": "Shaman's Hut",
   "kind": "building",
   "unitId": "basm",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:49.372Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:49.526Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:27:35.174Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,18 +159,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:49.372Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:49.526Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
