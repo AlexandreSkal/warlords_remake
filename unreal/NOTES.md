@@ -490,7 +490,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
-  `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
+  `around DwarfBerserker` (`around StandInUnit`: one without a model), then `beside Type Side Right Up`, puts others, also buildings, next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
   longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.

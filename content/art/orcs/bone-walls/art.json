@@ -879,6 +879,84 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:49:50.681Z",
+          "author": "claude",
+          "note": "Real match in Unreal, orders by true clicks and keys: line with a corner, gate set into a finished wall, aslant line, ruin of a razed piece, side 2 in red. The film is the work of a Kobold, about 9.6 times faster than in the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3769936,
+              "sha256": "ff7d86f33b75fd9459fd59ed950ede5dce1bd3e5ebb8dbcf3585c5a06a4afc8a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3869987,
+              "sha256": "1941e5aabe01d14be21ed1f807515c00d61f62957764221333aa467938a020bd"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6555402,
+              "sha256": "f5fe16f504cac75ed7811ba9d6c8fe131ab61d6a306495d482d2a8a72c9d01aa"
+            },
+            {
+              "name": "in-game-aslant.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4076170,
+              "sha256": "2c80d9562405b7f13babc11f5f700b3deb5a77b66970edf74b7684bcdb578686"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4158821,
+              "sha256": "d7590615554b0ddf5fd62c758691e6c60eec6f762f51ae2d4139f1b8a920dd84"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3673341,
+              "sha256": "235fc8053f3267c24c79a4655d6a2675f230f54e765a825fd9bbfddeba811763"
+            },
+            {
+              "name": "in-game-screen.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3647142,
+              "sha256": "6b215bdb1775e9ce8ac6331b765dedfb5b07134f320376305b0ecd87e346ea4d"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1527074,
+              "sha256": "09823d0f21160923bb55bff1e82438492aad7e77d24cfc867e6c63b2515e7438"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida"
     }
   }
 }
