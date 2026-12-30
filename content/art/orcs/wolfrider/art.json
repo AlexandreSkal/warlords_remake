@@ -40,6 +40,11 @@
       "done": "2026-12-30T17:17:40.987Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:19:27.578Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -1934,8 +1939,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2086,7 +2091,12 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The loose sword flies clear of rider and wolf and lies flat; the wolf rests on the ground; all in the picture",
+            "date": "2026-12-30T17:19:27.350Z"
+          }
         }
       ]
     }
