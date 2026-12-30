@@ -22,14 +22,25 @@ The shields on the drawings of the Orchold 2 to 5 show only an iron boss: paint 
 The base prompt describes the Orc. His nose is flat, green and pressed into the face; the first proofs came out with the snout of a pig and
 a broad grin, which the text now forbids. Attach the approved `character-front` of the Orc to every face. For the others, say after it what differs, with these words:
 
-| Kind | Height | Differs from the Orc | Shared body (`shared-parts.json`) |
+| Kind | Height | Differs from the Orc | Shared (`shared-parts.json`) |
 |---|---|---|---|
-| Orc, Wolfrider, Orc Hero, rider of the Titan | 1.85 m stooped | the base prompt itself; the Hero has less belly, a sharp look, an iron ring on one tusk | `green-large` |
-| Goblin, Goblin Shaman, crew of the Gobshooter | 1.35 m | wiry, narrow shoulders, arms to the knees, large head, very long ears, yellower green | `green-small` |
-| Kobold | 1.75 m bent | back higher than the head, arms to the shins, small bald head before the chest, bony knobs on the spine | `green-hunched` |
-| Troll | 2.9 m | a hill of a back, moss and ochre hide with stone lumps and bristles, dark leathery mouth, two straight white tusks | `green-hunched` |
-| Ogre | 2.6 m | slate blue-grey skin, barrel body, small round ears, black ropy hair, closed mouth **without tusks** | `green-large` |
-| Giant | 3.8 m | deep moss green, long black hair, closed mouth without tusks, gold plates and long horns | `green-large` |
+| Orc | 1.85 m stooped | the base prompt itself | gives rig and clips to `green-large` |
+| Wolfrider | the Orc on a wolf | a little leaner | part: the rider starts from the body of the Orc |
+| Orc Hero | 1.95 m, straighter | less belly, a sharp look, an iron ring on one tusk, gold and blue plates | own mesh; bones and clips of the Orc |
+| Rider of the Titan | see below | colossal and old, four tusks from below, a long dark chin | rider: own mesh; beast: `stone-lizard`, same mesh as the Basilisk |
+| Goblin | 1.35 m | wiry, narrow shoulders, arms to the knees, large head, very long ears, yellower green; about 5 heads | gives the mesh of `green-small` |
+| Goblin Shaman | 1.40 m, straighter | the Goblin, old and wrinkled, grey hairs | same mesh as the Goblin |
+| Crew of the Gobshooter | the Goblin, seated | the Goblin | part: the Goblin himself |
+| Kobold | 1.75 m bent | back higher than the head, arms to the shins, small bald head before the chest, small torn ears, bony knobs on the spine | gives the mesh of `green-hunched` |
+| Troll | 2.9 m | a hill of a back, moss and ochre hide with stone lumps and bristles, dark leathery mouth, two straight white tusks, small ears | own mesh; bones and clips of the Kobold |
+| Ogre | 2.6 m | slate blue-grey skin, barrel body, small round ears, black ropy hair, closed mouth **without tusks** | own mesh; bones and clips of the Orc |
+| Giant | 3.8 m | deep moss green, long black hair, closed mouth **without tusks**, no long ears, gold plates and long horns; about 7 heads | own mesh; bones and clips of the Orc |
+
+"Own mesh" means: never stretch the Orc or the Kobold into it, only the skeleton and the clips are shared.
+
+Size of the Titan, proposed, for the owner to judge: 6 m from the ground to the skulls on the poles, as tall as the Titans of the Dwarves
+and Humans in the game (capsule in `unreal/units/titan-*.json`). By the approved sheet the rider then sits 1.9 m high and would stand about
+3.5 m: nearly twice an Orc.
 
 Blue is on cap and shoulders of the small and middle ones, on cloth round the hips of the large bare ones, so that it is seen from above
 and behind. Gold belongs only to Hero and Giant. Two units of this race are drawn elsewhere: the Harpy (`dwarves/aaha`) and the lizard of
@@ -59,7 +70,7 @@ Same shape and same material on every building, so that ten chats make one base.
 | Horn | ivory, one curve, thick at the root, dark cracks and dirt there, tip worn smooth; grows out of the thing, never stuck on straight | Battleyard, Beast Pit, Bone Walls, Orc Tower, Prison, Shaman's Hut, Totem, Orchold 2 to 5 |
 | Beast skull | pale and long, of an ox-like beast with two horns of its own | Orchold 1, Goblin Tower |
 | Humanlike skull | pale, weathered; huge with small embers in the eyes on the Totem, small in rows on the walls | Totem, Bone Walls |
-| Straw roof | thick layers like a hat or bee hive, frayed edge, three or four dark red ropes in a spiral | Battleyard, Hovel, Shaman's Hut, Orchold 5 |
+| Straw roof | thick layers like a hat or bee hive, frayed edge; spiral ropes dark red on Battleyard and Hovel, thin and brown on the Shaman's Hut; on the turrets of the Orchold 5 none, only rings of straw. Here the approved sheet wins over the word "red" in `wbc2-details.md` | Battleyard, Hovel, Shaman's Hut, Orchold 5 |
 | Hide roof | large stitched ochre-orange hides, sagging between the posts, soot at the ridge | Orchold |
 | Mud brick wall | uneven dark red courses, bulging, wider at the foot, smeared with clay; round wherever it can be | Battleyard, Orc Tower, Prison, Shaman's Hut, Orchold 2 to 5 |
 | Log | raw, thick, sharpened and pale at the tip, rope at each joint; ends stick out under roofs | all but Bone Walls and Orc Tower; there and on the Shaman's Hut only the ends of beams |
@@ -102,6 +113,7 @@ with rope and one crane of logs. Straw, hide, horns and skulls come last, in sta
 - `views/body`, `views/level-2`, `views/level-3` of the Orchold and `views/body` of the Shaman's Hut are partly mirrored: draw them again
   before the 3D; the sheet counts.
 - The sheets of the Orchold 2 to 5 have no view from behind.
+- In the side views of the Orchold 4 and 5 the terrace stands out in front of the wing; on the sheet their fronts are flush. The sheet counts.
 - The Gobshooter has no right side of its own; the crank is missing there.
 - The blue is turquoise on the Hovel, Goblin Tower and Battleyard and violet on the walls: use #2F5FA8 in the models.
 - The Orc has a strip of cloth on both wrists in the T-pose; right is the sheet, only his right wrist.
@@ -113,5 +125,5 @@ with rope and one crane of logs. Straw, hide, horns and skulls come last, in sta
 |---|---|
 | Barbarians | also logs and leather, but men with human faces and hair; the Orcs have red brick, straw, tusks, no beards |
 | Minotaurs | horns grow on the Minotaurs; the Orcs wear and hang up those of others. No fur, no maze, no old bronze |
-| Undead, Dark Elves, Daemons | bone there is death or cult; here it is a trophy, yellow, tied on with rope, beside straw and mud. No black iron spires, no glow but the embers of Totem and Titan |
+| Undead, Dark Elves, Daemons | bone there is death or cult; here it is a trophy, yellow, tied on with rope, beside straw and mud. No black iron spires, no glow but the embers of Totem and Titan and the fire holes and hearths |
 | Dwarves | squared stone, runes and good iron; the Orcs have none of them |

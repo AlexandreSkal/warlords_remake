@@ -3,7 +3,7 @@
   "version": 1,
   "race": "orcs",
   "background": "A horde of many kinds held together by the strongest fist. Orcs give the orders, goblins do what is quick or dirty, kobolds dig and carry, ogres, trolls and giants come because there is food and a fight. Nobody is born to a rank: it is taken, and lost the same way.\n\nThey live on the bad land that others left, in camps of raw logs, red mud brick, hide and thatch, tied with rope and crowned with the horns and skulls of the beasts they ate. They do not mine or forge well; iron is robbed, beaten flat and nailed on again. What still cuts is good enough.\n\nNext to the Barbarians they are not people of songs: they are crude, loud, cunning and have a cruel sense of humour. Next to the Minotaurs they have no holy past. They are not slaves of a dark lord and not stupid: a goblin who lives to be old is very clever.\n\nWBC2 gives green skin, tusks, pointed ears, the leather cap, the mail coat, the curved broad sword, the wolf, the horns and skulls on every roof and the sign of the black sun with white rays. The Middle-earth games give the single person in each face, scars and iron nailed on leather; Return to Moria the thin quick goblins; War in the North the troll; Heroes V the free tribes with bone and fur.",
-  "prompt": "PEOPLE: an Orc of the horde, from an invented people in a dark, grown-up fantasy war game. A living being of flesh, not a man with green paint, not a cartoon, not a hero of a film.\nBODY: 1.85 m but stooped, about 6.5 heads; very broad heavy shoulders, short thick neck pushed forward, long thick arms with big hands, a hard heavy belly over strong muscle, short strong bowed legs. The belly is firm like a barrel, not soft fat. Weight and power of an old gorilla, not a bodybuilder. The head is not large: 6.5 of them make the height.\nFACE: no human face: a low sloping brow with a heavy ridge, small deep-set amber-red eyes, a short, very broad, flat nose pressed into the face like a gorilla's, of the same green as the skin, with wide nostrils that open to the front and sides, NEVER the round pink disc or snout of a pig; a wide heavy jaw pushed far forward, and from the LOWER jaw two thick yellowed tusks that stand up over the upper lip, with smaller crooked teeth between them; the mouth is wide, grim and thin-lipped, its corners turned down, never a broad grin. Long pointed ears, torn at the edge, that stand out to the sides and up.\nSKIN: green, a natural dull olive to moss green, darker on back and shoulders, paler on belly and palms; thick, rough, with real pores, warts, old scars and dirt. Black blunt nails.\nHAIR: almost none: bald or a few coarse black strands; never a beard, never a fine hair style.\nCLOTHES: raw brown leather with ragged edges and coarse stitches, robbed pitted iron mail, beaten iron nailed on leather, bone, horn and tusks, hemp rope. Arms and most of the legs are bare. Everything is patched, greasy and used, nothing fits well, nothing is a pair.\nTEAM COLOUR: worn blue (#2F5FA8), greasy and rubbed off, only on the parts named below, or, when none is named, on the leather cap and the ragged leather over both shoulders; nothing else is blue.\nFEELING: brutal, alert, cunning, cruel; the humour is in the eyes and not in a smile; never noble, never a clown.\nIMAGE: realistic, photographed, worn real materials, calm surfaces, no cartoon, no plastic skin, no glossy skin, no neon green, no text.",
+  "prompt": "PEOPLE: an Orc of the horde, from an invented people in a dark, grown-up fantasy war game. A living being of flesh, not a man with green paint, not a cartoon, not a hero of a film.\nBODY: 1.85 m but stooped, with a SMALL head for such a body: from chin to crown only one sixth of the height, the shoulders more than three heads wide; very broad heavy shoulders, short thick neck pushed forward, long thick arms with big hands, a hard heavy belly over strong muscle, strong bowed legs, from hip to sole almost half of the height. The belly is firm like a barrel, not soft fat. Weight and power of an old gorilla, not a bodybuilder.\nFACE: no human face: a low sloping brow with a heavy ridge, small deep-set amber-red eyes, a short, very broad, flat nose pressed into the face like a gorilla's, of the same green as the skin, with wide nostrils that open to the front and sides, NEVER the round pink disc or snout of a pig; a wide heavy jaw pushed far forward, and from the LOWER jaw two thick yellowed tusks that stand up over the upper lip, with smaller crooked teeth between them; the mouth is wide, grim and thin-lipped, its corners turned down, never a broad grin. Long pointed ears, torn at the edge, that stand out to the sides and up.\nSKIN: green, a natural dull olive to moss green, darker on back and shoulders, paler on belly and palms; thick, rough, with real pores, warts, old scars and dirt. Black blunt nails.\nHAIR: almost none: bald or a few coarse black strands; never a beard, never a fine hair style.\nCLOTHES: raw brown leather with ragged edges and coarse stitches, robbed pitted iron mail, beaten iron nailed on leather, bone, horn and tusks, hemp rope. The mail or leather covers chest and belly and ends at the thigh; arms and legs are bare; low heavy brown shoes. Everything is patched, greasy and used, nothing fits well, nothing is a pair.\nTEAM COLOUR: worn blue (#2F5FA8), greasy and rubbed off, only on the parts named below, or, when none is named, on the leather cap and the ragged leather over both shoulders; nothing else is blue.\nFEELING: brutal, alert, cunning, cruel; the humour is in the eyes and not in a smile; never noble, never a clown.\nIMAGE: realistic, photographed, worn real materials, calm surfaces, no cartoon, no plastic skin, no glossy skin, no neon green, no text.",
   "images": [
     {
       "id": "wbc2-face-orc",
@@ -172,26 +172,26 @@
     {
       "id": "proof-man",
       "name": "Man in his prime",
-      "file": "media/references/orcs/proof-man-639713f1.webp",
-      "prompt": "639713f1ea9391a16621c73aa8afe2803139978eab43bda0da0e9a76b1e829e0"
+      "file": "media/references/orcs/proof-man-43fc3eda.webp",
+      "prompt": "43fc3edab0af2fa7351b3cd4f3789554de213751ea078613b67c04621713c58f"
     },
     {
       "id": "proof-woman",
       "name": "Woman in her prime",
-      "file": "media/references/orcs/proof-woman-639713f1.webp",
-      "prompt": "639713f1ea9391a16621c73aa8afe2803139978eab43bda0da0e9a76b1e829e0"
+      "file": "media/references/orcs/proof-woman-43fc3eda.webp",
+      "prompt": "43fc3edab0af2fa7351b3cd4f3789554de213751ea078613b67c04621713c58f"
     },
     {
       "id": "proof-elder",
       "name": "Elder",
-      "file": "media/references/orcs/proof-elder-639713f1.webp",
-      "prompt": "639713f1ea9391a16621c73aa8afe2803139978eab43bda0da0e9a76b1e829e0"
+      "file": "media/references/orcs/proof-elder-43fc3eda.webp",
+      "prompt": "43fc3edab0af2fa7351b3cd4f3789554de213751ea078613b67c04621713c58f"
     },
     {
       "id": "proof-body",
       "name": "Whole body",
-      "file": "media/references/orcs/proof-body-639713f1.webp",
-      "prompt": "639713f1ea9391a16621c73aa8afe2803139978eab43bda0da0e9a76b1e829e0"
+      "file": "media/references/orcs/proof-body-43fc3eda.webp",
+      "prompt": "43fc3edab0af2fa7351b3cd4f3789554de213751ea078613b67c04621713c58f"
     }
   ],
   "auto": {

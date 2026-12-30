@@ -8,11 +8,11 @@
   "body": [
     {
       "name": "Height",
-      "value": "Orc 1.85 m stooped; goblin 1.35 m; kobold 1.75 m, bent; ogre 2.6 m; troll 2.9 m; giant 3.8 m; a human is 1.70 m"
+      "value": "Orc and Wolfrider 1.85 m stooped; Orc Hero 1.95 m, straighter; Goblin 1.35 m; Goblin Shaman 1.40 m; Kobold 1.75 m, bent; Ogre 2.6 m; Troll 2.9 m; Giant 3.8 m; a human is 1.70 m; Titan 6 m to the top of the poles (proposed)"
     },
     {
       "name": "Proportions",
-      "value": "Orc about 6.5 heads; goblins 5.5 to 6 with long arms; giant about 7; kobold and troll carry a small head low before the chest, under the line of the back"
+      "value": "Measured on the approved pictures, crown or cap to chin: Orc about 6 heads; Goblin about 5, with long arms; Giant about 7; Kobold and Troll carry a small head low before the chest, under the line of the back"
     },
     {
       "name": "Shoulders",
@@ -28,13 +28,13 @@
     },
     {
       "name": "Skin of the other kinds",
-      "value": "Goblin yellower green; kobold dull olive, dark on the back; troll moss to ochre with lumps like river stones; giant deep moss green. One people by jaw, tusks, brow and dirt, not by one green"
+      "value": "Goblin yellower green; Kobold dull olive, dark on the back; Troll moss to ochre with lumps like river stones; Giant deep moss green; Ogre slate blue. One people by brow, flat nose, heavy jaw and dirt, not by one green"
     }
   ],
   "face": [
     {
       "name": "Test",
-      "value": "Cover clothes and skin colour: the jaw, tusks, flat nose and ears must still say orc. If it could be a man, draw it again"
+      "value": "Cover clothes and skin colour: the jaw, tusks, flat nose and ears must still say orc. If it could be a man, draw it again. This block is for Orcs and goblins; Kobold and Troll have tusks but small ears; Ogre and Giant have a closed mouth without tusks and no long ears"
     },
     {
       "name": "Head",
@@ -176,7 +176,7 @@
     },
     {
       "name": "Buildings: materials",
-      "text": "From the ground up: field stones and earth; bulging courses of dark red mud brick smeared with clay, or raw logs; ends of beams that stick out under the roof; ochre-orange straw with dark red spiral ropes on round roofs, stitched hide on the long ones; ivory horns last. Thick pale rope holds the joints; pitted iron only for bars, cages, chains, hinges and rims."
+      "text": "From the ground up: field stones and earth; bulging courses of dark red mud brick smeared with clay, or raw logs; ends of beams that stick out under the roof; ochre-orange straw in thick rings on round roofs (spiral ropes: dark red on Battleyard and Hovel, brown on the Shaman's Hut, none on the turrets of the Orchold), stitched hide on the long ones; ivory horns last. Thick pale rope holds the joints; pitted iron only for bars, cages, chains, hinges and rims."
     },
     {
       "name": "Buildings: wear",

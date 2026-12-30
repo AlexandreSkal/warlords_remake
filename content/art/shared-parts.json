@@ -457,7 +457,7 @@
         {
           "unit": "kobold",
           "how": "base",
-          "own": "bare, brown cloth"
+          "own": "bare, blue cloth round the hips"
         },
         {
           "unit": "koboldsniper",
@@ -498,7 +498,7 @@
         {
           "unit": "ogre",
           "how": "motion",
-          "own": "blue skin, mail, spiked club"
+          "own": "blue-grey skin, tunic of raw hide, spiked club"
         },
         {
           "unit": "giant",

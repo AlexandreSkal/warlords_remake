@@ -7,7 +7,7 @@ reviewer: art-reviewer
 branch: claude/T665-orcs-base
 depends_on: [T633, T654]
 area: [art]
-scope: [content/art/orcs/reference.json, content/art/orcs/style.json, art/pipeline/styles/orcs.md, tasks/T665-*, PROGRESS.md]
+scope: [content/art/orcs/reference.json, content/art/orcs/style.json, art/pipeline/styles/orcs.md, content/art/shared-parts.json, tasks/T665-*, PROGRESS.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
