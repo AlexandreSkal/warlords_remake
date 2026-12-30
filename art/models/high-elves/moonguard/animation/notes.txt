@@ -1,0 +1,7 @@
+Walk: An easy, upright stride, the bow level at his side; captured motion
+Run: The way to move at his balance speed; captured run, no foot slides
+Idle: On a light guard, the bow in his left hand; captured breathing
+Attack: Takes an arrow, sinks to one knee, draws and lets go on frame 25 of 44, as in WBC2; string and arrow move
+IdleScout: Sets the bow upright and shades his eyes to look around
+Death: Struck, rears up, goes to his knees and falls on his face; the bow lands beside him
+Convert: Lifts the bow level over his head and sways it slowly to both sides, as in WBC2, where it glows; plays over and over
