@@ -1,6 +1,6 @@
 # Wolfrider of the Orcs (T677)
 
-A rider and his wolf in one mesh, one texture set and 35 bones, 5,883 triangles. Files in the Hub; the raw wolf of Tripo is in
+A rider and his wolf in one mesh, one texture set and 35 bones, 5,905 triangles. Files in the Hub; the raw wolf of Tripo is in
 `~/Projects/warlords-media/orcs/t677/raw/`. Light pieces: front +X, up +Z, longest side 1.
 
 | Piece | High | Light |
@@ -9,7 +9,7 @@ A rider and his wolf in one mesh, one texture set and 35 bones, 5,883 triangles.
 | rider | the body of the Orc (`orcs/orc model/body@v003`) through `adapt_orc.py`, no credits | 2,490 with tusks |
 | sword | `sword_view.py` (views from the approved sheet, grip of the Orc), `../orc/light/make_sword.py` | 318 |
 | shield | `make_shield.py` from its two views | 253 |
-| tack | `make_tack.py`: fur hide, girth, chest strap, laid over the wolf by rays | 226, and 186 triangles of wolf under the hide go |
+| tack | `make_tack.py`: fur hide, girth, chest strap, laid over the wolf by rays | 232, and 170 triangles of wolf under the hide go |
 
 Order: `mend_wolf.py`, `adapt_orc.py`; light bodies with `../../dwarves/hero-bodies/make_light.py`:
 
@@ -19,7 +19,8 @@ rider:  body 2420 from=.79 blue=3F5578 near=.8 more=0,.405,.085,1.75 more=.024,.
         ../orc/light/touch_up.py ... eyes, then amber.py, then ../orc/light/tusks.py
 ```
 
-`make_tack.py` comes last and writes `horse-light.glb`, the wolf wearing it all: the mount `ride.py` takes.
+`make_tack.py` comes last and writes `horse-light.glb`, the wolf wearing it all: the mount `ride.py` takes. Beside it `wolf-light.glb`, the light wolf without tack: hide and
+straps move as its skin does (`skin` in `RIDE`). The light tack has the pictures of the high one on the same places, so nothing is baked; its buckle is painted.
 
 ## Rig and clips
 
@@ -29,4 +30,5 @@ The riding kit of the Humans with `KIT_UNITS=art/models/orcs`, commands as in `.
 
 - The hand of the shield has no bone; its place went to the jaw. The jaw at 0 is wide open, as modelled; closed is about -24.
 - A beast on four paws with another body, the War Dog, can take the 22 bones of the wolf, `GAIT` and `BEAT` of `keys.py`.
-- `ride_verify.py`: 66 checks pass.
+- `ride_verify.py` passes. `clear` in `RIDE` adds: the shield cuts no leg, trunk or mount, and the dead wolf rests on croup, flank, neck, head and tail (`trunk` of Death).
+- Look at the chest strap in IdleHowl after any change of tack: it broke there twice.
