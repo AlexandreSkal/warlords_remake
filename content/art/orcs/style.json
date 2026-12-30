@@ -4,7 +4,7 @@
   "race": "orcs",
   "name": "Orcs",
   "summary": "A horde of many kinds on the bad land. Raw logs, red mud brick, thatch, hide, rope, horn, bone and robbed iron. Green, broad, crude and cunning. A grown-up war game, never cartoonish.",
-  "basis": "Draft of T633, taken from WBC2 and the reference page; the owner has not approved it. WBC2 gives the design of each unit and its details; body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
+  "basis": "Draft of T633, completed in T665. The owner approved the concepts of all 11 units and 10 buildings (2026-12-30); body, colours and the rules for buildings are read from them, and a new picture must stand beside them as one of them. WBC2 gives the design of each unit and its details. Option A (Fiel) follows WBC2 even where this style differs. How to use it for drawings and models: art/pipeline/styles/orcs.md.",
   "body": [
     {
       "name": "Height",
@@ -12,7 +12,7 @@
     },
     {
       "name": "Proportions",
-      "value": "Orc about 6.5 heads; goblins about 6 with long arms; the large kinds have small heads"
+      "value": "Orc about 6.5 heads; goblins 5.5 to 6 with long arms; giant about 7; kobold and troll carry a small head low before the chest, under the line of the back"
     },
     {
       "name": "Shoulders",
@@ -25,6 +25,10 @@
     {
       "name": "Skin",
       "value": "Dull olive to moss green; the ogre dark blue-grey"
+    },
+    {
+      "name": "Skin of the other kinds",
+      "value": "Goblin yellower green; kobold dull olive, dark on the back; troll moss to ochre with lumps like river stones; giant deep moss green. One people by jaw, tusks, brow and dirt, not by one green"
     }
   ],
   "face": [
@@ -42,11 +46,11 @@
     },
     {
       "name": "Nose",
-      "value": "Short, broad, flat, open nostrils"
+      "value": "Short, very broad, flat, pressed into the face like a gorilla's, green as the skin, nostrils to the front and sides. Never the round pink disc or snout of a pig"
     },
     {
       "name": "Cheeks and jaw",
-      "value": "Lower jaw pushed forward, two thick tusks from below, crooked small teeth"
+      "value": "Lower jaw pushed forward, two thick tusks from below, crooked small teeth; mouth wide, grim, corners down, never a grin"
     },
     {
       "name": "Ears",
@@ -127,6 +131,26 @@
       "name": "Robbed iron",
       "hex": "#6E6B66",
       "use": "Mail, blades, nails; pitted and dark"
+    },
+    {
+      "name": "Raw log and plank",
+      "hex": "#8A5B39",
+      "use": "Posts, beams, stairs, doors; split wood pale at the tips, dark and wet at the foot"
+    },
+    {
+      "name": "Hemp rope",
+      "hex": "#BD9F75",
+      "use": "Every joint of posts and beams, thick and pale"
+    },
+    {
+      "name": "Trodden earth and field stone",
+      "hex": "#6F6458",
+      "use": "Mounds and the foot of the walls, rough grey-brown boulders"
+    },
+    {
+      "name": "Old beaten gold",
+      "hex": "#A9772D",
+      "use": "Robbed plates of the Orc Hero and the Giant only; dull, dented, never on a building"
     }
   ],
   "rules": [
@@ -145,6 +169,26 @@
     {
       "name": "Avoid",
       "text": "Cartoon looks, neon green, glossy skin, bodybuilders, fine ornament, runes, crackle over everything, gore."
+    },
+    {
+      "name": "Buildings: shapes",
+      "text": "Low, thick and round: bee-hive huts and towers wider at the foot, great sagging roofs that hang far over the wall, mounds of earth. Nothing is straight, level or symmetrical; no pointed Gothic, no towers of cut stone. Against the sky always horns, skulls or the sharpened tips of logs."
+    },
+    {
+      "name": "Buildings: materials",
+      "text": "From the ground up: field stones and earth; bulging courses of dark red mud brick smeared with clay, or raw logs; ends of beams that stick out under the roof; ochre-orange straw with dark red spiral ropes on round roofs, stitched hide on the long ones; ivory horns last. Thick pale rope holds the joints; pitted iron only for bars, cages, chains, hinges and rims."
+    },
+    {
+      "name": "Buildings: wear",
+      "text": "Used hard and mended badly, but standing: mud and wet at the foot, rain streaks under beams, soot over fires and at smoke holes, frayed straw and hide, bone yellowed with dark cracks. Large calm surfaces; no crackle, no ruin, no moss over everything, no blood."
+    },
+    {
+      "name": "Buildings: team colour",
+      "text": "One or two large pieces on each, seen from the game camera: a hand-painted band round the foot or post, round shields, a board or arch, a long ragged strip of cloth. The same blue #2F5FA8 on all of them, not turquoise and not violet."
+    },
+    {
+      "name": "Buildings: levels",
+      "text": "The Orchold grows as a camp does: open hide hall on a mound, first wall, brick house, wing with a row of horns, two round straw turrets. The levels below stay visible; richer means larger and more horns, never finer."
     }
   ]
 }
