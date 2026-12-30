@@ -115,11 +115,13 @@
       "state": "made",
       "units": [
         "dwarves/asca",
-        "dwarves/mortar"
+        "dwarves/mortar",
+        "orcs/giant"
       ],
       "tells": "A heavy hit, and where.",
       "ours": [
-        "A burst of dust and a dent in the ground. No flash: nothing burns."
+        "A burst of dust and a dent in the ground. No flash: nothing burns.",
+        "The mace of the Giant of the Orcs raises the same dust where it lands (`blows` in `settings.json`): who stands beside the victim is hit too."
       ],
       "clips": [
         {

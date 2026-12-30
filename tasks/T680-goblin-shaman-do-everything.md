@@ -1,7 +1,7 @@
 ---
 id: T680
 title: Goblin Shaman of the Orcs, from the approved views to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T680-goblin-shaman-do-everything
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: decide on the 3D of the Shaman, refused three times (hair, buckle); see "What the reviewer refused in v003"
+owner_action: approve body, light model, assembled, rig, clips and `vfx/attack` of the Goblin Shaman in the Hub
 ---
 
 ## Goal
@@ -46,10 +46,10 @@ The reviewer passed this list. No Tripo run.
       of T674) and wait for the owner in the Hub.
 - [x] rig and animation: `rig/body` and the five clips made on v004, `kit/verify.py` passes; they wait for the owner. New in the kit: `locks`, loose hair
       that moves piece by piece.
-- [ ] Unreal: `unreal/units/goblin-shaman.json`, his row in `attack-rate.json` and his line in `unit-standard.json` are written; import and film to come.
+- [x] Unreal: imported and filmed in a match, `model/assembled` v002.
 - [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
 - [x] picture: `picture/card` v001 approved, in the game. Its first drawing was refused (feather cut by the edge, torn ears, no cord on the staff).
-- [ ] VFX: `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
+- [x] VFX: `vfx/attack` v001, in review. `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
       (`Warlords.Game.Effects.Shaman`); `vfx/attack` waits for his model in Unreal, to be filmed with him. "Effects" in `unreal/NOTES.md`.
       The place where the shot leaves the staff (`magic`, `staffs` in `content/effects/settings.json`) was measured on clips of v003: check it with the new rig.
       Seen in the scenes `lightning`, `berserker` and `light-darkness` with a stand-in; time of a frame not measured.
@@ -75,3 +75,7 @@ Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn
 ## Next
 
 Import, film of a match with his spell, `vfx/attack`; then the owner approves in the Hub.
+
+## Taken up again (owner, 2026-12-30)
+
+Hair and buckle are mended (v004), rig and clips made on them.

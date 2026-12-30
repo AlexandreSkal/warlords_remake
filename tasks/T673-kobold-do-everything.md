@@ -1,7 +1,7 @@
 ---
 id: T673
 title: Kobold of the Orcs, from the approved views to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T673-kobold-do-everything
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: accept rig/body v004 (VA04) and animation/death v003 (VA03) as they are, or let one more version of them be made
+owner_action: approve light model, assembled, rig and clips of the Kobold in the Hub
 ---
 
 ## Goal
@@ -33,7 +33,7 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [x] 3D  - [ ] rig: refused, stopped  - [ ] animation: 4 of 5 clips passed, Death refused, stopped  - [ ] Unreal: waits for the rig
+- [x] 3D  - [x] rig v005  - [x] animation v004  - [x] Unreal: `model/assembled` v003, in review
 - [x] voice (no person has heard it)  - [x] picture  - [x] VFX: none needed, WBC2 only shows poison on the victim and the match has no poison rule yet
 
 "Do everything" is over (2026-12-30): two new versions of the rig and of the death were refused after their first ones, and the order says to stop there.
@@ -59,3 +59,7 @@ Continued on 2026-12-30, asked by the owner in the chat of T674. Both open point
 Missing: import and tests in the primary checkout, pictures and film of a match.
 
 New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `planted` in `Take` (feet stay where they stand). `even` (Mocap), `ball` and three frames in `planted` (Take).
+
+## Taken up again (owner, 2026-12-30)
+
+The skin between the knobs of the spine keeps its colour when he stoops, his feet hold as he falls. Imported and filmed in a match.
