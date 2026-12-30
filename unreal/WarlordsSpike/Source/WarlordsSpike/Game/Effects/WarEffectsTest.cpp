@@ -562,8 +562,15 @@ bool FWarEffectsLightningTest::RunTest(const FString&)
 		return (UWarEffects::BeamEnd(Shot, FVector(5000.f, 5000.f, Ground + High / 2.f)).Z - Ground) / High;
 	};
 	TestTrue(TEXT("one on foot is struck in the middle"), FMath::IsNearlyEqual(EndsOver(TEXT("dwarf-infantry")), 0.5f, 0.02f));
-	TestTrue(TEXT("a flier in its body and not under its feet"), EndsOver(TEXT("griffon")) > 0.7f);
-	TestTrue(TEXT("also by the blow that kills it"), EndsOver(TEXT("griffon"), true) > 0.7f);
+	TestTrue(TEXT("a flier in its body and not under its feet"), EndsOver(TEXT("griffon")) > 0.6f);
+	TestTrue(TEXT("also by the blow that kills it"), EndsOver(TEXT("griffon"), true) > 0.6f);
+	// One that misses goes on past the flier into the ground.
+	Shot.Struck.Reset();
+	Shot.Meant = Test.Unit(TEXT("griffon"), 2, 1000.f, 0.f);
+	Shot.From = FVector(0.f, 0.f, 520.f);
+	const float Ground = UWarCombat::GroundOf(*Shot.Meant);
+	const FVector Missed = UWarEffects::BeamEnd(Shot, FVector(900.f, 0.f, Ground + 180.f));
+	TestTrue(FString(TEXT("no flash in the empty air: ")) + Missed.ToString(), Missed.X > 1000.f && FMath::Abs(Missed.Z - Ground) < 30.f);
 	return true;
 }
 

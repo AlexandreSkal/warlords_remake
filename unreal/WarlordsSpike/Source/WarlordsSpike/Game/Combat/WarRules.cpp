@@ -125,6 +125,7 @@ namespace
 			if (const FWarTable* Leaves = FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("leaves")))
 			{
 				Arms.Leaves = FVector2f(Leaves->At(Id, 1), Leaves->At(Id, 2)) * 100.f;
+				Arms.LeavesAside = Leaves->At(Id, 3) * 100.f;
 			}
 		}
 		static const FName Titan(TEXT("titan"));

@@ -50,5 +50,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Totem, all that is left: stages, 3
 | Sides | `views/body` refused twice (torn eye holes, a spike tip, loose sling; then the ragged edge of the brain case), v005 approved by the reviewer |
 | Construction stages | stage 1 v003, stage 2 v004 approved; the slings had gone into the skull and the shoulder of the trunk |
 | 3D, film of the work | film v002 refused (sling of the skull off the bone, one length of trunk too many); all v003 approved |
-| Card | `picture/card` v002 approved after v001 was refused (spikes painted as ears), in the game |
+| Card | `picture/card` v001 approved, after a first painting was refused (spikes painted as ears), in the game |
 | Effect | the lightning of the Titan, `lightning` in the library; ours is only where it leaves: the eyes of the skull, row `totem` in `leaves` of `missile-flight.json` |
+| Unreal | `/Game/Warlords/Totem`: 10,381 / 5,190 / 1,868 triangles by distance, five simple shapes, work by `Progress`, own ruin, colour of the side on the band (lifted with `b.dye`, red was lost on the brown wood). `model/assembled` v001 approved by the reviewer |
+| Lightning | a building does not turn, so its missile leaves along its own front: the eyes also at a target behind (`WarCombat.cpp`, test `Orcs.Towers`). At a flier the beam ends in its body, before under its feet (`UWarEffects::BeamEnd`, test `Effects.Lightning`); this holds for the Titans too. Damage, range and speed are as they were |

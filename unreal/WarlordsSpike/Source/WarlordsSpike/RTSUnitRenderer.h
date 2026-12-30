@@ -79,6 +79,8 @@ public:
 	const UInstancedSkinnedMeshComponent* Drawn(const USkeletalMesh* Mesh) const;
 	/** The clip Unit plays on the GPU, or null. */
 	const UAnimSequence* Playing(const URTSUnitClips& Unit) const;
+	/** Where its chest is in what it plays now, which the GPU alone poses (T691). False when nothing is known, as of a stand-in. */
+	bool Chest(const AActor& Owner, FVector& Place) const;
 	/** Units whose meshes the last Tick looked at one by one: those that moved, and a few of the others in turn. */
 	int32 Looked() const { return LookedAt; }
 
@@ -100,6 +102,9 @@ private:
 		TArray<FPiece> Pieces; // the body first, then its gear
 		TWeakObjectPtr<UAnimSequence> Clip;
 		float Rate = 1.f;
+		double RateSince = 0.0; // of the world, when Rate began,
+		float RateFrom = 0.f;   // and the second of Clip it began at
+		bool bLoops = true;
 		int32 ActionTimes = 0; // of Clips, when Clip began
 		float ToExtra = 0.f; // seconds of standing until IdleExtra; below zero while it plays
 

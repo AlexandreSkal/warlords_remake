@@ -30,6 +30,7 @@
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "RTSUnitRenderer.h"
 
 static TAutoConsoleVariable<int32> CVarBlood(TEXT("warlords.Blood"), 1, TEXT("How much blood is shown: 0 none, 1 some, 2 much"));
 
@@ -589,13 +590,32 @@ void UWarEffects::Started(const FWarShot& Shot)
 
 FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
 {
+	const auto Flies = [](const TWeakObjectPtr<UWarBody>& Body)
+	{
+		const UWarUnit* Unit = Cast<UWarUnit>(Body.Get());
+		return Unit && Unit->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Unit).Arms->bFlies ? Unit : nullptr;
+	};
 	for (const TWeakObjectPtr<UWarBody>& Each : Shot.Struck)
 	{
-		if (const UWarUnit* Struck = Cast<UWarUnit>(Each.Get()); Struck && Struck->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Struck).Arms->bFlies)
+		if (const UWarUnit* Struck = Flies(Each))
 		{
+			FVector Chest;
+			if (Struck->GetWorld()->GetSubsystem<URTSUnitRenderer>()->Chest(*Struck->GetOwner(), Chest))
+			{
+				return Chest;
+			}
 			// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
 			const ACharacter* Body = Cast<ACharacter>(Struck->GetOwner());
 			return Body ? FVector(At.X, At.Y, Struck->Place().Z + 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) : At;
+		}
+	}
+	if (const UWarUnit* Missed = Shot.Struck.IsEmpty() ? Flies(Shot.Meant) : nullptr)
+	{
+		// Past it and on into the ground: a flash in the empty air would look like a hit.
+		FHitResult Hit;
+		if (Missed->GetWorld()->LineTraceSingleByObjectType(Hit, At, Shot.From + (At - Shot.From) * 3.0, FCollisionObjectQueryParams(ECC_WorldStatic)))
+		{
+			return Hit.ImpactPoint;
 		}
 	}
 	return At;
