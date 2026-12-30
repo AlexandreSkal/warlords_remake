@@ -313,8 +313,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -355,8 +355,8 @@
       ]
     },
     "model/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -397,8 +397,8 @@
       ]
     },
     "model/quiver": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -439,8 +439,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -515,6 +515,16 @@
     "views": {
       "done": "2026-12-30T01:44:13.286Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:48.300Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:48.490Z",
+      "by": "agent",
       "concept": "v001"
     }
   }

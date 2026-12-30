@@ -313,8 +313,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -355,8 +355,8 @@
       ]
     },
     "model/spear": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -396,8 +396,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -464,6 +464,16 @@
     "views": {
       "done": "2026-12-30T01:44:13.270Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:50.504Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:50.755Z",
+      "by": "agent",
       "concept": "v001"
     }
   }

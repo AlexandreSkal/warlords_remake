@@ -26,3 +26,5 @@ blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix>
 - The Rune Elder is joined and rigged (T604): `../dwarf-hero-rune-elder/rig/`. Since T613 his body is `v003`, with the proportions of
   the Dwarf Hero: run `../dwarf-hero-rune-elder/high/hero_shape.py` on the high `v002` first, then 4,690 triangles.
 - Known: a faint worn patch low on the blue panel of the Elder; gone in the joined model.
+- **New bodies since T700** (owner: the old ones were squat and ugly): Axe Woman `v003`, task `01a2c8f7-c643-7abb-92aa-60788fb59205`, 4,700 triangles; Elder
+  `v004`, `01a2c8f7-d17e-719f-917b-927ca69641de`, 4,690 with `.65 .60:.77`, without `hero_shape.py`. The table above is of the old ones; the rigs too.

@@ -550,7 +550,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		}
 		else
 		{
-			Beam(Shot.From, At);
+			Beam(Shot.From, BeamEnd(Shot, At));
 		}
 		return;
 	}
@@ -606,6 +606,20 @@ void UWarEffects::Started(const FWarShot& Shot)
 	{
 		Balls.Add(Shot.Id, {Index, PuffBorn[Index]});
 	}
+}
+
+FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
+{
+	for (const TWeakObjectPtr<UWarBody>& Each : Shot.Struck)
+	{
+		if (const UWarUnit* Struck = Cast<UWarUnit>(Each.Get()); Struck && Struck->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Struck).Arms->bFlies)
+		{
+			// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
+			const ACharacter* Body = Cast<ACharacter>(Struck->GetOwner());
+			return Body ? FVector(At.X, At.Y, Struck->Place().Z + 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) : At;
+		}
+	}
+	return At;
 }
 
 void UWarEffects::Beam(const FVector& From, const FVector& To)

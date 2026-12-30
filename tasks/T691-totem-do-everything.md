@@ -43,3 +43,12 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Totem, all that is left: stages, 3
 
 ## Done and next
 
+| Part | State |
+|---|---|
+| Skull | one Tripo run (`make_ogre_skull.py` cuts it to 4,379 triangles, `ogre_skull.npz`), for the Bone Walls too |
+| Solid, work, checks | light model 10,381 triangles (limit 15,000); at most 14,738 at once in the work; scaffold 0 touch; movement 0.02 mm; backs 10 of 27,981 rays |
+| Sides | `views/body` refused twice (torn eye holes, a spike tip, loose sling; then the ragged edge of the brain case), v005 approved by the reviewer |
+| Construction stages | stage 1 v003, stage 2 v004 approved; the slings had gone into the skull and the shoulder of the trunk |
+| 3D, film of the work | film v002 refused (sling of the skull off the bone, one length of trunk too many); all v003 approved |
+| Card | `picture/card` v002 approved after v001 was refused (spikes painted as ears), in the game |
+| Effect | the lightning of the Titan, `lightning` in the library; ours is only where it leaves: the eyes of the skull, row `totem` in `leaves` of `missile-flight.json` |

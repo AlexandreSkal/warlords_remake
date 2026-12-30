@@ -312,6 +312,7 @@
       "tells": "Who struck, and when he dies: get away from him, friends too.",
       "ours": [
         "Attack: one straight beam of lightning from the hammer of the king to his target, at once, as WBC2 draws it; only faint stray bolts leave it on the way.",
+        "At a flier it ends in its body. The Totem of the Orcs strikes with it from the eyes of its skull.",
         "Death: the orb grows round him and bursts; nothing of him flies off. Ten small balls of lightning fly out in arcs, and each bursts where it strikes the ground and opens a ring of lightning, as the Ring of Fire of WBC2.",
         "The ring is as wide as what it hurts: 4 cells. The ten places are those of WBC2."
       ],
@@ -323,6 +324,10 @@
         {
           "file": "human-titan-death",
           "label": "Death of the Titan of the Humans, by the same rule"
+        },
+        {
+          "file": "totem",
+          "label": "The Totem of the Orcs at fliers, out of the eyes of its skull"
         },
         {
           "file": "titan",

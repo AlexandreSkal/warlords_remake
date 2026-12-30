@@ -84,8 +84,8 @@
       "title": "Ancião das Runas"
     },
     "concept/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -254,7 +254,7 @@
     },
     "views/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -348,6 +348,52 @@
             "concept/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:01:08.962Z",
+          "author": "claude",
+          "note": "Proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1691591,
+              "sha256": "87e7a2ae91df0ab6dd350dfa72f8374ea0772569c3473349c60f4dae09b97301"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1437661,
+              "sha256": "dd71f0911f02e99c1c6aab7bfc2a134c3e5df4007b1b951136b330fc2a10966b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 881595,
+              "sha256": "6978d8eeb21dc3fb2257dc9eba2c1a96b2d32a0da35f3d65f7917f170d9fc3a2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 886406,
+              "sha256": "1b0f82a68ceda9c1c2ac08af7cffab6d0d1ed8d4d927c67308babcab2e6afe84"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em T-pose"
@@ -482,6 +528,53 @@
             "views/body@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:13:13.860Z",
+          "author": "claude",
+          "note": "New model on the proportions of the Dwarf Hero (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11946472,
+              "sha256": "93400b70c537c24af3dfa2a23a3db63a07f299e64bcf1ff2995b6bad06fac7ba"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3953113,
+              "sha256": "b3577eae1e2e0522050ee1bfca3599805f72c5d26b3668924ae831578c68b322"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1528225,
+              "sha256": "a41a5cb157429a11f9e1e8e0ffbd315b4ca20b43e4056c12d8644d0d7733c7a1"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2c8f7-d17e-719f-917b-927ca69641de"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Corpo em alta definição"
@@ -672,6 +765,57 @@
             "model/weapon@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:13:14.197Z",
+          "author": "claude",
+          "note": "Light model of the new body (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15703200,
+              "sha256": "1cc8771dbb40b94c9faf55852a5582e439aa9fc012dd244913d7b69c62d12068"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3946650,
+              "sha256": "16af8e1516574452fbdd7d41a071f740a22d1cf98f59ca63beada2828f05f491"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1393620,
+              "sha256": "89efabdfdf2c1962908a552784e5603d300357389594e03df681274e53a0fa26"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v004",
+            "model/weapon@v001"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Modelo leve"
