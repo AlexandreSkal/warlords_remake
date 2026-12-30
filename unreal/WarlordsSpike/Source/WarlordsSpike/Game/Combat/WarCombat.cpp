@@ -624,6 +624,7 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 	}
 	if (InReach(Body, Target))
 	{
+		Mine.SeatUntil = 0.0;
 		if (Now() >= Mine.EndsAt)
 		{
 			Begin(Body, Mine, Target);
@@ -642,52 +643,72 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
 	}
-	// Pick a free contact point before the walker runs into the front rank.
-	// Only short ground approaches need this. Long paths still use the nav mesh.
+	// Reserve the area of the body, not just a ray towards the target.
+	// Short-lived claims also cover the time between automatic combat updates.
 	const auto Approach = [&]()
 	{
 		const FVector Centre = Target.Place();
 		const FVector From = Unit->Place();
 		const float Radius = Unit->Radius();
-		const float Ring = Target.Radius() + Radius + Reach * 0.65f;
-		if (Self.Range <= 0 && !Self.Arms->bFlies && Target.IsA<UWarUnit>() && FVector::Dist2D(From, Centre) < Ring + 350.f)
+		const float Ring = Target.Radius() + Radius + Reach * 0.75f;
+		if (Self.Range > 0 || Self.Arms->bFlies || !Target.IsA<UWarUnit>() || FVector::Dist2D(From, Centre) >= Ring + 350.f)
 		{
-			const FVector Out = (From - Centre).GetSafeNormal2D();
-			const FVector Side(-Out.Y, Out.X, 0.f);
-			TArray<UWarBody*, TInlineAllocator<12>> Neighbours;
-			Near(Centre, Ring + Radius, [&](UWarBody& Other)
+			Mine.SeatUntil = 0.0;
+			return Unit->WalkTo(Target, Reach);
+		}
+
+		struct FSpace { FVector At; float Radius; };
+		TArray<FSpace, TInlineAllocator<24>> Taken;
+		Near(Centre, Ring + Radius + 350.f, [&](UWarBody& Other)
+		{
+			if (&Other == &Target || &Other == Unit || !Other.IsA<UWarUnit>()) { return; }
+			const float Gap = Radius + Other.Radius() + 0.35f * FMath::Min(Radius, Other.Radius());
+			Taken.Add({Other.Place(), Gap});
+			const FState* Them = Known(Other);
+			if (Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
 			{
-				if (&Other != &Target && &Other != Unit && Other.IsA<UWarUnit>())
-				{
-					Neighbours.Add(&Other);
-				}
+				Taken.Add({Them->SeatTarget->Place() + Them->SeatOffset, Gap});
+			}
+		});
+		const auto Free = [&](const FVector& At)
+		{
+			return !Taken.ContainsByPredicate([&](const FSpace& Space)
+			{
+				return FVector::DistSquared2D(Space.At, At) < FMath::Square(Space.Radius);
 			});
-			const auto Occupied = [&](const FVector& At)
+		};
+		const FVector Out = (From - Centre).GetSafeNormal2D();
+		if (Mine.SeatTarget != &Target || Mine.SeatUntil <= Now() || !Free(Centre + Mine.SeatOffset)
+			|| (Mine.SeatOffset | Out) < -0.1f * Ring)
+		{
+			Mine.SeatUntil = 0.0;
+			const FVector Side(-Out.Y, Out.X, 0.f);
+			for (float Angle : {0.f, 60.f, -60.f, 90.f, -90.f, 35.f, -35.f})
 			{
-				return Neighbours.ContainsByPredicate([&](const UWarBody* Other)
+				const float Radians = FMath::DegreesToRadians(Angle);
+				const FVector Offset = Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
+				if (Free(Centre + Offset))
 				{
-					return FVector::DistSquared2D(Other->Place(), At) < FMath::Square(Radius + Other->Radius());
-				});
-			};
-			if (Occupied(Centre + Out * Ring))
-			{
-				for (float Angle : {60.f, -60.f, 90.f, -90.f})
-				{
-					const float Radians = FMath::DegreesToRadians(Angle);
-					const FVector Spot = Centre + Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
-					if (!Occupied(Spot))
-					{
-						// Clear the shoulder of the blocker before closing the last gap.
-						const FVector Shoulder = Spot + Out * Radius;
-						return Unit->Walk(Occupied(Shoulder) ? Spot : Shoulder, Reach * 0.25f);
-					}
+					Mine.SeatTarget = &Target;
+					Mine.SeatOffset = Offset;
+					Mine.SeatUntil = Now() + 0.4;
+					break;
 				}
 			}
+			if (Mine.SeatUntil == 0.0)
+			{
+				// Do not squeeze through a full front. The next look can pick a closer opponent.
+				Unit->Halt();
+				Mine.WaitUntil = Mine.LookAt = Now() + 0.25;
+				return EWarWalk::Walking;
+			}
 		}
-		return Unit->WalkTo(Target, Reach);
+		Mine.SeatUntil = Now() + 0.4;
+		return Unit->Walk(Centre + Mine.SeatOffset, Reach * 0.2f);
 	};
 	if (Approach() == EWarWalk::Blocked)
 	{
+		Mine.SeatUntil = 0.0;
 		// The places around the target are taken: it asks for a way again in a while.
 		Unit->Halt();
 		Mine.WaitUntil = Now() + TryAgain;
@@ -818,6 +839,7 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 
 void UWarCombat::Drop(UWarBody& Body, FState& Mine)
 {
+	Mine.SeatUntil = 0.0;
 	Mine.Victim = nullptr;
 	if (!Mine.bSwinging)
 	{
