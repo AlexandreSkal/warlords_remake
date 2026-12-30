@@ -27,6 +27,12 @@ def swing(x, y, z):
     t = ramp(-z, -.985, -.74) * .97; r = ramp(x, -.15, .15); return dict(pelvis=1 - t, thigh_l=t * r, thigh_r=t * (1 - r))
 
 
+def throat(x, y, z):
+    """From the chest up to the jaw, without the face: the skin that opens as he looks up out of his stoop."""
+    return (abs(x) < .24) & (y < -.03) & (z > 1.08) & (z < 1.36) & ~((y < -.225) & (z > 1.235))
+
+
+KNOBS = ((.995, 1.046), (1.065, 1.120), (1.165, 1.222), (1.268, 1.366), (1.425, 1.500))      # the bony knobs of his spine, by height
 HAND = dict(wrist=.905, knuckle=1.065, mid=-.075, r=.046, slant=-8, most=100, thumb=(0, 0), thumb_root=(.93, -.09), cuts=(.036,), start=(.90, .95))
 U = dict(
     wbc2='AOBX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
@@ -36,7 +42,8 @@ U = dict(
     joints=dict(knee=.530, ankle=.15, elbow=.570, wrist=.895, el=.570, wr=.900), leg_x=(.12, .45), broad=1.55, arm_top=1.70,
     trunk={'pelvis': (0, .060, .960), 'spine_01': (0, .070, 1.050), 'spine_02': (0, .075, 1.170), 'spine_03': (0, .075, 1.300), 'neck_01': (0, -.030, 1.470), 'head': (0, -.115, 1.445), 'clavicle_l': (.050, .035, 1.480), 'upperarm_l': (.285, .045, 1.440), 'thigh_l': (.150, .060, .880)},
     hem=.76, waist=1.00, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33,
-    legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.27, flat=.62,       # stretch: only the crease under the jaw, which opens as he looks up out of his stoop; flat: on his face the hump lies higher than others
+    legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.19, bend=.12, rags=.80, flat=.55,      # flat: from belly to the knobs of his back he is 54 cm deep
     rigid=[(cloth, swing), (lambda x, y, z: sum(heads(x, y, z)) > .02, hang)],
+    melt=[(throat, 14)], lumps=[(lambda x, y, z, a=a, b=b: (abs(x) < .058) & (y > .18) & (z > a) & (z < b)) for a, b in KNOBS],
     hump=lambda x, y, z: sum(heads(x, y, z)) <= .02,
 )

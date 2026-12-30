@@ -7,11 +7,11 @@ from captured import Mocap, Take
 FOOT_OUT, ANKLE, LEG = 9, .100, .780                             # LEG: hip to ankle, straight
 REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), foot_l=(0, .22, ANKLE, 0), foot_r=(0, -.22, ANKLE, 0),
             lu=(.05, .40, -.92), lf=(.40, .10, -.90), lt=(1, 0, .3), ru=(.05, -.40, -.92), rf=(.40, -.10, -.90), rt=(1, 0, .3), shoulders=(0, 0, 0, 0))
-STAND = Mocap(LEG, 'brute-stand', frames=48, reach=.75, side=.90, head=0, upright=4, open=8); STAND.press = True
-WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.6, frames=24, reach=1.05, lift=1.1, head=2, upright=-8, open=10)
-RUN = Mocap(LEG, 'athlete-run', 'swing-shoulders-run', mix=.75, frames=15, reach=1.05, head=2, upright=-14, open=12)
-CLAW = Take(LEG, STAND, 'sword-combo', [(1, 27), (5, 28.4), (10, 30.2), (14, 32.3), (17, 34), (19, 35), (21, 35.9), (23, 36.9), (25, 38), (27, 40), (30, 45), (35, 50), (44, 57)], into=(1, 10), out=(28, 44), follow=.25, wide=(.31, .8, .25), step=.05, head=4)
-FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (6, 20), (10, 23), (14, 26), (18, 29.5), (22, 33), (26, 37), (30, 41), (35, 44.5), (39, 49), (48, 50)], into=(1, 7), open=6)
+STAND = Mocap(LEG, 'brute-stand', frames=48, reach=.75, side=.72, head=0, upright=14, open=8, up=.03); STAND.press = True
+WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.6, frames=24, reach=1.05, lift=1.1, head=2, upright=-14, open=10)
+RUN = Mocap(LEG, 'athlete-run', 'swing-shoulders-run', mix=.75, frames=15, reach=1.05, head=2, upright=-20, open=12)
+CLAW = Take(LEG, STAND, 'one-hand-chop', [(1, 5), (5, 7), (9, 10), (13, 14), (17, 19), (21, 21.6), (23, 22.6), (25, 24), (27, 25.7), (29, 27.4), (33, 30), (44, 32)], into=(1, 9), out=(31, 44), open=6, wide=(0, .1, .8), step=.05, head=4)
+FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (5, 19), (9, 21), (13, 23.4), (17, 26), (21, 29), (25, 32), (29, 36), (33, 40), (38, 44.5), (42, 50), (52, 50)], into=(1, 14), step=.14, head=-60, open=4)
 LIMITS = {'Run': dict(trunk=.34, spin=60), 'Attack': dict(arm=.75, trunk=.27, spin=65), 'Death': dict(arm=.45, trunk=.30, spin=65)}      # metres and degrees between two frames: a real blow and a real fall, with arms of 93 cm
 on = lambda c: {1: {}, c.frames + 1: {}}
 CLIPS = {
@@ -19,6 +19,6 @@ CLIPS = {
     # The way to move at his balance speed
     'Run': dict(loop=True, source='own', mocap=RUN, drop=.010, grip=.35, lock=True, keys=on(RUN)),
     'Idle': dict(loop=True, source='stand', mocap=STAND, keys=on(STAND)),
-    'Attack': dict(loop=False, source='f', hit=25, mocap=CLAW, keys=on(CLAW)),
-    'Death': dict(loop=False, source='d', settle=34, mocap=FALL, keys={1: {}, 48: {}}),
+    'Attack': dict(loop=False, source='f', hit=28, mocap=CLAW, keys=on(CLAW)),
+    'Death': dict(loop=False, source='d', settle=37, splay=(25, 37, .50), lay=(26, 35, .10), mocap=FALL, keys={1: {}, 25: {}, 34: dict(spread=(-20, -20)), 52: dict(spread=(-20, -20))}),
 }
