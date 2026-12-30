@@ -1,0 +1,235 @@
+// Ground of L_Terrains (T663): grass, forest floor, desert, snow, swamp and
+// trails in the colours of terrain_look_ground.ush, and three of its own: the
+// golden floor of the High Elves, the dead soil of the Dark Elves and burning
+// ground. Inputs: P world position (cm), W* landscape weights, Zones (r desert,
+// g snow, b burning up to a half and lava above it), Crust (r, g distance to a
+// crack of wide and small plates, b clouds), Noise* 0..1, T seconds, and per
+// texture C colour, N normal, A occlusion/roughness/metal.
+// Only grounds that show at a pixel are sampled.
+#define DETAIL 0.45
+#define TAP(X, CM, CC, NN, AA) \
+    CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rgb; \
+    NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM)).xyz; \
+    AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, P.xy / CM, dx / CM, dy / CM).rg;
+#define TAP_TURNED(X, CM, CC, NN, AA) { \
+    const float2x2 turn = float2x2(0.7986, -0.6018, 0.6018, 0.7986); \
+    float2 uv = mul(turn, P.xy) / CM, ux = mul(turn, dx) / CM, uy = mul(turn, dy) / CM; \
+    CC = X##C.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rgb; \
+    NN = UnpackNormalMap(X##N.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy)).xyz; \
+    NN.xy = mul(NN.xy, turn); \
+    AA = X##A.SampleGrad(View.MaterialTextureBilinearWrapedSampler, uv, ux, uy).rg; }
+#define CRUST(UV, CM) Crust.SampleGrad(View.MaterialTextureBilinearWrapedSampler, (UV) / (CM), sharpX / (CM), sharpY / (CM)).rgb
+#define EDGE(W, AMOUNT, HARD) (saturate((W - 0.45 + rag * AMOUNT) * HARD + 0.5) * step(0.02, W))
+
+const float3 Luma = float3(0.3, 0.59, 0.11);
+float soft = lerp(4.0, 1.0, DETAIL);
+float2 sharpX = ddx(P.xy), sharpY = ddy(P.xy);
+float2 dx = sharpX * soft, dy = sharpY * soft;
+float nb = saturate((NoiseBig - 0.5) * 1.8 + 0.5);
+float nm = saturate((NoiseMid - 0.5) * 1.8 + 0.5);
+float nf = saturate((NoiseFine - 0.5) * 1.8 + 0.5);
+float rag = (nm - 0.5) * 0.5 + (nf - 0.5) * 0.7;
+float inDesert = Zones.r, inSnow = Zones.g, inFire = saturate(Zones.b * 2.0);
+
+float road = EDGE(WRoad, 0.60, 1.7);
+float left = 1 - road;
+float rock = EDGE(WRock, 0.55, 2.0) * left; left -= rock;
+float burning = EDGE(WBurning, 0.80, 1.8) * left; left -= burning;
+float snow = EDGE(WSnow, 0.80, 2.2) * left; left -= snow;
+float swamp = EDGE(WSwamp, 0.60, 2.2) * left; left -= swamp;
+float desert = EDGE(WDesert, 0.70, 1.6) * left; left -= desert;
+float gloom = EDGE(WGloom, 0.80, 1.5) * left; left -= gloom;
+float golden = EDGE(WGolden, 0.80, 1.4) * left; left -= golden;
+float forest = EDGE(WForest, 0.60, 1.6) * left; left -= forest;
+float grass = saturate(left);
+float bare = saturate((nf * 0.55 + nm * 0.6 - 0.68) * 5.0);
+
+float3 col = 0, nor = float3(0, 0, 1), c, n, c2, n2;
+float rgh = 0.9, ao = 1;
+float2 o, o2;
+float3 mudC = 0.1, mudN = float3(0, 0, 1);
+float2 mudA = float2(1, 0.8);
+float total = 0.0001;
+OutGlow = 0;
+#define ADD(A) { float a = A; total += a; col = lerp(col, c, a / total); nor = lerp(nor, n, a / total); rgh = lerp(rgh, o.g, a / total); ao = lerp(ao, o.r, a / total); }
+
+[branch] if (road + swamp + (grass + golden) * bare > 0.004) { TAP(Mud, 520, mudC, mudN, mudA) }
+
+[branch] if (grass + golden > 0.004)
+{
+    // Laid blades: green, moss, brown and straw in wide soft patches. Under the golden trees they are dry, with fallen leaves.
+    float2 dx = sharpX * 1.15, dy = sharpY * 1.15;
+    TAP(Turf, 800, c, n, o)
+    TAP_TURNED(Turf, 1130, c2, n2, o2)
+    float other = saturate((nm - 0.35) * 3.0);
+    c = lerp(c, c2, other); n = lerp(n, n2, other); o = lerp(o, o2, other);
+    float blades = 0.30 + 4.9 * dot(c, Luma);
+    float dry = saturate(nb * 1.5 - 0.50 + (nm - 0.5) * 0.7);
+    float moss = saturate((0.55 - nb) * 2.0 + (nf - 0.5) * 0.6);
+    float3 hue = lerp(float3(0.054, 0.060, 0.034), float3(0.042, 0.057, 0.034), moss);
+    hue = lerp(hue, float3(0.083, 0.071, 0.042), dry * 0.85);
+    float worn = saturate(WRoad * 2.2 + (nf - 0.5) * 0.8) * step(0.01, WRoad);
+    hue = lerp(hue, float3(0.062, 0.053, 0.042), worn * 0.8);
+    float3 pale = lerp(float3(0.096, 0.080, 0.030), float3(0.070, 0.072, 0.030), moss);
+    float gold = golden / (grass + golden);
+    c = lerp(hue, pale, gold) * blades;
+    n = normalize(n * float3(1.5, 1.5, 1));
+    float b = bare * 0.8 * (1 - 0.6 * gold);
+    c = lerp(c, dot(mudC, Luma) * float3(0.52, 0.46, 0.40), b * 0.7);
+    n = lerp(n, mudN, b);
+    o = lerp(o, mudA, b);
+    [branch] if (golden > 0.004)
+    {
+        // Yellow leaves lie in drifts.
+        TAP(Leaf, 430, c2, n2, o2)
+        float drift = saturate((nf * 0.6 + (1 - nm) * 0.7 - 0.50) * 3.5) * gold;
+        c2 = (0.25 + dot(c2, Luma) * 2.6) * lerp(float3(0.30, 0.195, 0.030), float3(0.23, 0.115, 0.022), nf);
+        c = lerp(c, c2, drift * 0.8); n = lerp(n, n2, drift); o = lerp(o, o2, drift);
+    }
+    ADD(grass + golden)
+}
+[branch] if (forest > 0.004)
+{
+    TAP(Leaf, 480, c, n, o)
+    c = lerp(dot(c, Luma).xxx, c, 0.35) * lerp(float3(0.25, 0.27, 0.18), float3(0.34, 0.30, 0.23), nm);
+    ADD(forest)
+}
+[branch] if (gloom > 0.004)
+{
+    // Cold grey-violet soil, rotten leaves in it, sick pale moss in places.
+    TAP(Clod, 450, c, n, o)
+    TAP(Leaf, 420, c2, n2, o2)
+    float leaves = saturate((nm - 0.42) * 3.0) * 0.8;
+    c = lerp(dot(c, Luma) * float3(0.33, 0.31, 0.36), dot(c2, Luma) * float3(0.27, 0.24, 0.29), leaves);
+    n = normalize(lerp(n, n2, leaves) * float3(1.6, 1.6, 1));
+    o = lerp(o, o2, leaves);
+    float sick = saturate((nf * 0.6 + (1 - nb) * 0.6 - 0.72) * 4.0);
+    c = lerp(c, (0.02 + dot(c2, Luma) * 0.5) * float3(0.42, 0.50, 0.44), sick * 0.55);
+    ADD(gloom)
+}
+[branch] if (desert > 0.004)
+{
+    // Wind-rippled sand, with cracked stony ground in the hollows.
+    float dry = saturate((nm * 0.8 + nf * 0.35 - 0.66) * 5.0);
+    TAP(Sand, 760, c, n, o)
+    c = dot(c, Luma) * float3(0.68, 0.505, 0.290);
+    n = normalize(n * float3(1.6, 1.6, 1));
+    o.g = 0.9;
+    TAP(Dry, 420, c2, n2, o2)
+    c2 = lerp(dot(c2, Luma).xxx, c2, 0.5) * float3(0.66, 0.55, 0.40);
+    c = lerp(c, c2, dry); n = lerp(n, n2, dry); o = lerp(o, o2, dry);
+    ADD(desert)
+}
+[branch] if (snow > 0.004)
+{
+    TAP(Snow, 900, c, n, o)
+    float thin = saturate((nf * 0.7 + nm * 0.5 - 0.80) * 6.0);
+    c = lerp(0.60, 0.95, dot(c, Luma)) * float3(0.40, 0.44, 0.50);
+    o.g = 0.62;
+    TAP(Stony, 330, c2, n2, o2)
+    c = lerp(c, c2 * 0.45, thin * 0.85); n = lerp(n, n2, thin); o = lerp(o, o2, thin);
+    ADD(snow)
+}
+[branch] if (swamp > 0.004)
+{
+    c = mudC * lerp(float3(0.46, 0.42, 0.28), float3(0.34, 0.41, 0.20), nm);
+    n = normalize(mudN * float3(1.3, 1.3, 1));
+    o = mudA;
+    // Wet moss on what stands out of the water.
+    TAP(Turf, 620, c2, n2, o2)
+    float moss = saturate((nm * 0.8 + (1 - nf) * 0.5 - 0.50) * 3.5) * 0.85;
+    c = lerp(c, lerp(float3(0.052, 0.066, 0.020), float3(0.082, 0.086, 0.026), nb) * (0.30 + 4.9 * dot(c2, Luma)), moss);
+    n = normalize(lerp(n, n2, moss)); o = lerp(o, float2(o2.r, 0.8), moss);
+    ADD(swamp)
+}
+[branch] if (rock > 0.004)
+{
+    TAP(Stony, 420, c, n, o)
+    c = dot(c, Luma) * lerp(float3(0.50, 0.49, 0.48), float3(1.05, 0.80, 0.48), inDesert);
+    n = normalize(n * float3(1.8, 1.8, 1));
+    ADD(rock)
+}
+[branch] if (burning > 0.004)
+{
+    // Black crust over ash. Fire shows in the cracks, in patches that wax and
+    // wane, stronger by the lava; there the crust floats in plates.
+    TAP(Burnt, 380, c, n, o)
+    TAP(Clod, 520, c2, n2, o2)
+    float ash = saturate((nm - 0.5) * 3.0);
+    c = lerp(dot(c, Luma) * float3(0.42, 0.38, 0.37), dot(c2, Luma) * float3(0.40, 0.36, 0.34), ash);
+    n = normalize(lerp(n, n2, ash) * float3(1.8, 1.8, 1));
+    float2 bend = (float2(nf, nm) - 0.5) * 70.0;
+    float melt = saturate((Zones.b - 0.62 + rag * 0.10) * 9.0);   // 1: open lava
+    float shore = saturate((Zones.b - 0.505) * 5.0);
+    float3 fixedC = CRUST(P.xy + bend, 2300.0);
+    float slow = CRUST(P.xy + float2(T * 5.0, T * -3.0), 2900.0).b;
+    float heat = saturate((slow - 0.47) * 6.0 + (nm - 0.55) * 1.6 + shore * 1.4);
+    float wide = exp(-fixedC.r * 17.0), small = exp(-fixedC.g * 9.0) * 0.45;
+    float fire = saturate(wide + small * heat) * heat;
+    c *= lerp(1.0, 0.45, saturate(wide * 1.4));                   // the cracks are deep
+    // Two lengths of the same flow, one fading into the other, carry the plates along.
+    [branch] if (melt > 0.003)
+    {
+        float2 way = float2(0.8, 0.6) * 26.0;
+        float a = frac(T / 14.0), b = frac(T / 14.0 + 0.5);
+        float3 one = CRUST(P.xy + bend * 1.5 - way * a * 14.0, 1700.0), two = CRUST(P.xy + bend * 1.5 + 611.0 - way * b * 14.0, 1700.0);
+        float3 mixed = lerp(one, two, abs(a * 2.0 - 1.0));
+        float skin = saturate(mixed.r * 3.2 - 0.18 - (slow - 0.5) * 1.6);
+        float molten = lerp(1.0, 0.10 + 0.35 * exp(-mixed.g * 7.0), skin);
+        fire = lerp(fire, molten, melt);
+        c = lerp(c, float3(0.020, 0.013, 0.012), melt);
+        n = normalize(lerp(n, float3(0, 0, 1), melt * 0.7));
+        o.g = lerp(o.g, 0.55, melt);
+    }
+    float3 glow = lerp(float3(0.30, 0.012, 0.0), float3(1.0, 0.13, 0.008), saturate(fire * 2.2));
+    glow = lerp(glow, float3(1.35, 0.42, 0.045), saturate(fire * 2.0 - 1.0));
+    float beat = 0.88 + 0.12 * sin(T * 1.3 + nb * 9.0 + nm * 7.0);
+    // The light of the lava on the ground beside it.
+    float3 spill = float3(0.10, 0.016, 0.002) * shore * (1 - melt) * (0.4 + 4.0 * dot(c, Luma));
+    OutGlow = (glow * fire * fire * beat * Glow + spill * Glow) * burning;
+    ADD(burning)
+}
+[branch] if (road > 0.004)
+{
+    // Trodden mud, stony in places; pale in the desert, frozen in the snow, ash in the fire.
+    float stony = saturate((nf - 0.5) * 3.5) * 0.7;
+    TAP(Stony, 330, c, n, o)
+    c = lerp(dot(mudC, Luma) * float3(0.56, 0.495, 0.455), dot(c, Luma) * float3(0.50, 0.455, 0.425), stony);
+    n = normalize(lerp(mudN, n, stony) * float3(1.8, 1.8, 1));
+    c = lerp(c, dot(c, Luma) * float3(2.7, 2.0, 1.25), inDesert * 0.9);
+    c = lerp(c, dot(c, Luma) * float3(1.25, 1.30, 1.42), inSnow * 0.7);
+    c = lerp(c, dot(c, Luma) * float3(0.86, 0.80, 0.78), inFire * 0.8);
+    o = lerp(mudA, o, stony);
+    ADD(road)
+}
+
+// Water lies in the low spots of trail, dead soil and swamp; not where it is dry, frozen or burning.
+float wetland = 1 - max(max(inDesert, inSnow), inFire);
+float soaked = saturate(road * wetland * 0.95 + gloom * 0.6 + swamp);
+float damp = saturate((nm - 0.32) * 2.4 + swamp * 0.5) * soaked;
+float pool = saturate((nm * 0.75 + (1 - nf) * 0.35 - 0.80) * 5.0) * saturate(road * wetland + gloom * 0.5);
+col *= lerp(1.0, 0.75, damp);
+rgh = lerp(rgh, 0.42, damp * 0.75);
+rgh = lerp(rgh, 0.16, pool);
+col = lerp(col, float3(0.030, 0.030, 0.032), pool * 0.6);
+nor = normalize(lerp(nor, float3(0, 0, 1), pool * 0.75));
+
+nor = normalize(lerp(float3(0, 0, 1), nor, lerp(lerp(0.4, 1.0, DETAIL), 1.0, saturate(grass + golden + burning))));
+ao = lerp(1, ao, lerp(0.4, 1.0, DETAIL));
+// Wide patches of light and shade, cooler where dark, as under broken clouds.
+col *= lerp(float3(0.80, 0.82, 0.87), float3(1.14, 1.12, 1.04), nb);
+OutNormal = nor;
+OutRough = rgh;
+OutAO = ao;
+OutMeadow = saturate(grass * 1.15 - 0.15) * saturate(1.15 - bare * 0.85) + forest * 0.22 * step(0.5, nf);
+OutTall = saturate(grass * 1.3 - 0.3) * saturate((nm - 0.52) * 4.0) * saturate((nb - 0.35) * 3.0);
+OutStones = saturate(gloom * 0.5 + burning * 0.7 * step(Zones.b, 0.55) + road * 0.35 + desert * 0.5 + snow * 0.2) * saturate((nf - 0.42) * 4.0);
+OutDry = desert * saturate((nm - 0.55) * 3.0) * 0.35 + snow * saturate((nf - 0.55) * 4.0) * 0.3 + golden * saturate((nm - 0.30) * 2.0);
+OutReeds = swamp * saturate((nm * 0.7 + nf * 0.4 - 0.5) * 4.0) + gloom * saturate((nf - 0.62) * 4.0) * 0.35;
+return col;
+#undef TAP
+#undef TAP_TURNED
+#undef CRUST
+#undef DETAIL
+#undef EDGE
+#undef ADD
