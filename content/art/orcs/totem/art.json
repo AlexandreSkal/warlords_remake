@@ -246,6 +246,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:32:46.928Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3839418,
+              "sha256": "0070f2e7f456f67c0466ea8ae54da2f6f57cef2a4090b33a450d0972a9904f4c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3650771,
+              "sha256": "4cc75ef7b82265e807ef79998d47f6d59f561bd5118e65a881bb73617a988272"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3728415,
+              "sha256": "111bf13ec611d89dbdaa39835b40ac401787938b23fd0d3404dc187c7846357f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3687527,
+              "sha256": "d0f414cbbfa9bca7d8e201f4db9568a313647d35d4afafb02af2d5267112b228"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Totem: quatro lados"
@@ -303,6 +345,34 @@
               "store": "content",
               "size": 581546,
               "sha256": "677d9292fa7aefbc7614b9cc7e52aed82fd552fee697c85579cf99d0b2509324"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:48.477Z",
+          "author": "claude",
+          "note": "The work at 0.205 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1409537,
+              "sha256": "53ff6533fbdc3b7d0c492f49c565815933a696a86ed4b4b12a800731021c070a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 582317,
+              "sha256": "1adc940df2cda1dee63ed8fa2e65c45a5b56a7e09258194d2bf8dd91a932f121"
             }
           ],
           "tool": {
@@ -402,6 +472,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:48.663Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3204760,
+              "sha256": "f6b418ad456fcd65f0fc3320cb893a4fc420190618526f35408399acb5877296"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3051000,
+              "sha256": "15e975814291f445a68eadf9d209445b817ef3bc00cc5f6da105b0223a8aa928"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3151147,
+              "sha256": "ce2044d90626ba3c9573f6eae32b001ed496b480682ecaadc84ab7262dc30712"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093361,
+              "sha256": "c9e76289a903d0ed1c5f2e4bc5e78e5e29031a0cb0ce2ea77eb37d94c8580dfa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação: quatro lados"
@@ -459,6 +571,34 @@
               "store": "content",
               "size": 600128,
               "sha256": "be93b87375b00bd25821580ac2a6d13515362df790657fb631e45b8b0d2d5e18"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:50.405Z",
+          "author": "claude",
+          "note": "The work at 0.415 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1673708,
+              "sha256": "9b6cb73b3f04eced0d745f14b0b9c1d0d732d14f9da0677b2e3ee000fe9f840e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 598838,
+              "sha256": "3a67342271cf3d8815c890740274164d719e3b7f37f8403f2df2b62277ce0624"
             }
           ],
           "tool": {
@@ -551,6 +691,48 @@
               "store": "content",
               "size": 3207251,
               "sha256": "d61e34c7dddca299af311d802a289bb47cb21d8bd0f9b6426ad7880893747fbb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:50.616Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3663136,
+              "sha256": "814aa4710507896c21e5d51dcb9c6dc275e75c9de2c6b9c1652d4ca3869b6445"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3144270,
+              "sha256": "6c8caa8bf5ed8658d10e530d9d12a53352d4ecff609346adff1830e9f154caa2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3597307,
+              "sha256": "fb8e6404dccbe778d72b4ed04af09c90c8dff443399ac50c6fb6cff84d76efc4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3200593,
+              "sha256": "9230d6a8d6c2d08178524721f145d27e8e77b69228659099b2982cd665d8db2e"
             }
           ],
           "tool": {

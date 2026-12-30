@@ -150,6 +150,13 @@ p = np.empty(2048 * 2048 * 4, np.float32)
 img.pixels.foreach_get(p)
 p = p.reshape(2048, 2048, 4)
 p[..., :3] = np.clip(p[..., :3] * (1.13, 1.15, 1.14), 0, 1)     # as pale as the horns beside it
+for _ in range(40):                  # a ray that met nothing left a black blot: filled from beside it
+    hole = p[..., :3].sum(2) < .03
+    near = [np.roll(p[..., :3], d, a) for d in (-1, 1) for a in (0, 1)]
+    full = [n.sum(2, keepdims=True) >= .03 for n in near]
+    count = sum(f.astype(np.float32) for f in full)
+    mend = hole & (count[..., 0] > 0)
+    p[mend, :3] = (sum(n * f for n, f in zip(near, full)) / np.maximum(count, 1))[mend]
 red = np.clip((p[..., 0] - 1.7 * p[..., 1] - .02) * 12, 0, 1)[..., None]     # Tripo painted embers on the bone: only dark hollows stay
 p[..., :3] = p[..., :3] * (1 - red) + np.array((.085, .040, .030)) * (.75 + .5 * p[..., 1:2]) * red
 q = round(2048 * STRIP)
