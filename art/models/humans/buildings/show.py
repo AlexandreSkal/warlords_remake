@@ -11,6 +11,10 @@ from pathlib import Path
 import bpy
 import numpy as np
 
+sys.path.insert(len(sys.path), str(Path(__file__).resolve().parent))
+import textures
+
+PREFIX = getattr(textures, "PREFIX", "humans")  # the Orcs use these scripts with their own textures.py (T667)
 BLUE = (.026, .106, .360)
 VIEWS = {"game": (38, 0, 1400, 1000), "front": (38, -28, 1000, 1000), "back": (38, 152, 1000, 1000), "eye": (6, -28, 1000, 1000),
          "body-front": (0, 0, 1000, 1000), "body-left": (0, 90, 1000, 1000), "body-back": (0, 180, 1000, 1000), "body-right": (0, -90, 1000, 1000)}
@@ -31,14 +35,18 @@ def material(tex):
     img = {}
     for k in ("color", "normal", "orm", "glow"):
         img[k] = n.new("ShaderNodeTexImage")
-        img[k].image = picture(tex / f"humans_{k}.png", k in ("color", "glow"))
+        img[k].image = picture(tex / f"{PREFIX}_{k}.png", k in ("color", "glow"))
     a = n.new("ShaderNodeAttribute"); a.attribute_name = "mark"
     s = n.new("ShaderNodeSeparateColor"); l.new(a.outputs["Color"], s.inputs[0])
     grey = n.new("ShaderNodeRGBToBW"); l.new(img["color"].outputs[0], grey.inputs[0])
-    k = n.new("ShaderNodeMath"); k.operation = "DIVIDE"; k.inputs[1].default_value = .11; l.new(grey.outputs[0], k.inputs[0])
+    k = n.new("ShaderNodeMath"); k.operation = "DIVIDE"; k.inputs[1].default_value = getattr(textures, "DYE", {}).get("worn", .11); l.new(grey.outputs[0], k.inputs[0])
     dye = n.new("ShaderNodeVectorMath"); dye.operation = "SCALE"; dye.inputs[0].default_value = BLUE; l.new(k.outputs[0], dye.inputs["Scale"])
     mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"
-    l.new(s.outputs[0], mix.inputs[0]); l.new(img["color"].outputs[0], mix.inputs[6]); l.new(dye.outputs[0], mix.inputs[7])
+    part = n.new("ShaderNodeSeparateColor"); l.new(img["color"].outputs[0], part.inputs[0])  # only what is blue on the picture takes the colour of the side
+    more = n.new("ShaderNodeMath"); more.operation = "SUBTRACT"; l.new(part.outputs[2], more.inputs[0]); l.new(part.outputs[0], more.inputs[1])
+    only = n.new("ShaderNodeMapRange"); only.inputs[1].default_value, only.inputs[2].default_value = .015, .06; l.new(more.outputs[0], only.inputs[0])
+    both = n.new("ShaderNodeMath"); both.operation = "MULTIPLY"; l.new(s.outputs[0], both.inputs[0]); l.new(only.outputs[0], both.inputs[1])
+    l.new(both.outputs[0], mix.inputs[0]); l.new(img["color"].outputs[0], mix.inputs[6]); l.new(dye.outputs[0], mix.inputs[7])
     tone = n.new("ShaderNodeVectorMath"); tone.operation = "SCALE"
     l.new(mix.outputs[2], tone.inputs[0]); l.new(s.outputs[1], tone.inputs["Scale"]); l.new(tone.outputs[0], b.inputs["Base Color"])
     nm = n.new("ShaderNodeNormalMap"); l.new(img["normal"].outputs[0], nm.inputs["Color"]); l.new(nm.outputs[0], b.inputs["Normal"])

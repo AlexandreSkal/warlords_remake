@@ -1,0 +1,416 @@
+"""Shapes of the buildings of the Orcs (T667): the kit of the Humans (`art/models/humans/buildings/kit.py`) with raw logs, rope, hides,
+horns, boulders, shields and skulls. Plain numpy. Metres of the art, front -Y, up +Z, ground 0.
+
+A face may carry its own material (`mat`), so a post with its rope and its pale tip is one piece and comes in one go. A piece may say when
+it comes (`at`, 0 to 1); without it the phase decides. Everything uneven is drawn from the place of the piece, so a part that two levels
+share comes out the same in both."""
+import importlib.util
+import math
+import zlib
+from pathlib import Path
+
+import numpy as np
+
+import textures
+
+HERE = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location("human_kit", HERE.parents[2] / "humans/buildings/kit.py")
+base = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(base)
+UP, COURSE, vec, unit, Piece, polygon, flat_uv, corners_of, inset = (getattr(base, k) for k in ("UP", "COURSE", "vec", "unit", "Piece", "polygon", "flat_uv", "corners_of", "inset"))
+
+
+class Face(base.Face):
+    __slots__ = ("mat",)
+
+    def __init__(self, co, uv, no=None, mat=None):
+        super().__init__(co, uv, no)
+        self.mat = mat
+
+    def cut(self, value):
+        f = _cut(self, value)
+        if f is not None and f is not self:
+            f.mat = self.mat
+        return f
+
+
+_cut = base.Face.cut
+base.Face = Face
+_on = base.on_picture
+
+
+def on_picture(face, mat, most=3.0):
+    return _on(face, getattr(face, "mat", None) or mat, most)
+
+
+def rnd(*key):
+    """Numbers that depend only on the place."""
+    return np.random.default_rng(zlib.crc32(repr([round(float(k), 2) for k in key]).encode()))
+
+
+def frame(d):
+    """Two directions across d."""
+    d = unit(d)
+    x = unit(np.cross(d, UP) if abs(d[2]) < .9 else np.cross(d, (0, 1.0, 0)))
+    return x, np.cross(d, x)
+
+
+def tube(path, radius, n, mat, tile_v=None, u0=0.0, cap=None, cap_mat="logend", start=0.0):
+    """Rings of n corners along path with a radius each: smooth faces. tile_v: length of the whole on the material, or its own."""
+    p, r = np.asarray(path, float), np.asarray(radius, float)
+    d = np.gradient(p, axis=0)
+    long = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+    x, y = frame(p[-1] - p[0])
+    rings, normals = [], []
+    for i in range(len(p)):
+        e = unit(d[i])
+        a, b = unit(x - e * (x @ e)), None
+        b = np.cross(e, a)
+        ang = start + np.arange(n + 1) * math.tau / n
+        out = np.cos(ang)[:, None] * a + np.sin(ang)[:, None] * b
+        k = min(max(i, 1), len(p) - 1)
+        slope = (r[k - 1] - r[k]) / max(long[k] - long[k - 1], 1e-6)
+        rings.append(p[i] + out * r[i])
+        no = out + e * slope
+        normals.append(no / np.linalg.norm(no, axis=1, keepdims=True))
+    wide = math.tau * r.max()
+    v = long * (1 if tile_v is None else tile_v / max(long[-1], 1e-6))
+    faces = []
+    for i in range(len(p) - 1):
+        for j in range(n):
+            co = [rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j]]
+            no = [normals[i][j], normals[i][j + 1], normals[i + 1][j + 1], normals[i + 1][j]]
+            uv = [(u0 + wide * j / n, v[i]), (u0 + wide * (j + 1) / n, v[i]), (u0 + wide * (j + 1) / n, v[i + 1]), (u0 + wide * j / n, v[i + 1])]
+            keep = [0, 1, 2, 3] if r[i + 1] > 1e-3 else [0, 1, 2]
+            faces.append(Face(np.array(co)[keep], np.array(uv)[keep], np.array(no)[keep], mat))
+    if cap:
+        ang = np.arange(n) * math.tau / n
+        circle = np.stack([.5 + .47 * np.cos(ang), .5 + .47 * np.sin(ang)], 1)
+        if "a" in cap and r[0] > 1e-3:
+            faces.append(Face(rings[0][:n][::-1], circle[::-1], None, cap_mat))
+        if "b" in cap and r[-1] > 1e-3:
+            faces.append(Face(rings[-1][:n], circle, None, cap_mat))
+    return faces
+
+
+def halves(f):
+    """A bent face as two flat ones, so that its shade and its culling are true."""
+    if len(f.co) != 4:
+        return [f]
+    a = 0 if np.linalg.norm(f.co[0] - f.co[2]) <= np.linalg.norm(f.co[1] - f.co[3]) else 1
+    return [Face(f.co[k], f.uv[k], None if f.no is None else f.no[k], f.mat) for k in ([a, a + 1, a + 2], [a, a + 2, (a + 3) % 4])]
+
+
+class Building(base.Building):
+    def put(self, mat, faces, phase=None, at=None, name=""):
+        p = self.add(mat, faces, phase, solid=False, name=name)
+        p.at = at
+        return p
+
+    def beam(self, mat, a, b, w, t=None, across=None, phase=None, **k):
+        """Scaffold, crane and stock: raw poles in place of squared timber; flat boards stay flat."""
+        if mat in ("timber", "fresh") and (t is None or .5 < t / w < 2):
+            a, b = np.asarray(a, float), np.asarray(b, float)
+            r = w * .56
+            return self.add(mat, tube([a, b], [r, r * .9], 5, mat, min(2.9, np.linalg.norm(b - a)), cap="ab", cap_mat="cut"), phase, solid=False)
+        return super().beam(mat, a, b, w, t, across, phase, **k)
+
+    # ---- wood and rope
+    def log(self, a, b, r, tip=0.0, ropes=(), phase=None, mat="log", n=8, cap="ab", at=None, thin=.9, wobble=.05, more=()):
+        """A raw log from a to b; tip: metres of pale point beyond b. ropes: (metres from a, turns) of windings."""
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        g, long, d = rnd(*a, *b, r), np.linalg.norm(b - a), unit(b - a)
+        k = max(2, min(5, round(long / 2.2) + 1))
+        t = np.linspace(0, 1, k)
+        rad = r * (1 + (thin - 1) * t) * (1 + g.uniform(-wobble, wobble, k))
+        x, y = frame(d)
+        side = g.uniform(-1, 1, (k, 2)) * r * wobble * 1.5
+        side[0] = side[-1] = 0
+        path = a + d * (t * long)[:, None] + side[:, :1] * x + side[:, 1:] * y
+        u0 = g.uniform(0, 3)
+        faces = tube(path, rad, n, mat, min(2.9, long), u0, cap=cap if not tip else cap.replace("b", ""))
+        if tip:
+            bend = b + d * tip + x * g.uniform(-.06, .06) * tip
+            faces += tube([b, b + d * tip * .55, bend], [rad[-1], rad[-1] * .52, .012], n, "pole", min(1.9, tip))
+        for z, turns in ropes:
+            faces += self.rope(a + d * z, d, np.interp(z / long, t, rad), turns)
+        return self.put(mat, faces + list(more), phase, at)
+
+    def rope(self, c, d, r, turns=3, thick=.17, n=8):
+        """Windings of rope round a log: faces to add to it."""
+        d, high, g = unit(d), turns * thick, rnd(*c, r)
+        x, y = frame(d)
+        d = unit(d + x * g.uniform(-.07, .07) + y * g.uniform(-.07, .07))
+        z = np.array((-.5, -.36, .36, .5)) * high
+        out = thick * .62
+        faces = tube([np.asarray(c) + d * v for v in z], [r * .96, r + out, r + out, r * .96], n, "rope")
+        scale = .12 / thick
+        for f in faces:
+            f.uv = f.uv * scale
+            f.uv[:, 0] = np.round(f.uv[:, 0] / .0001) * .0001
+        return faces
+
+    # ---- bone
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0):
+        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line."""
+        a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
+        t = np.linspace(0, 1, k + 1)
+        path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
+        rad = r * (1 - t) ** .75 * (1 + .06 * np.cos(t * 9))
+        rad[-1] = .01
+        faces = tube(path, rad, n, "horn")
+        long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))
+        for f in faces:
+            u = (f.uv[:, 0] / (math.tau * rad.max())) * 2
+            f.uv = np.stack([np.clip(1 - np.abs(1 - u), 0, 1), np.clip(sink + (1 - sink) * f.uv[:, 1] / long, 0, 1)], 1)
+        return self.put("horn", faces, phase, at)
+
+    def antlers(self, c, size=1.0, turn=0.0, phase="top", at=None):
+        """The bundle of pale horns at the end of a ridge."""
+        c, p = np.asarray(c, float), []
+        for lean, out, long, r in ((-.42, .10, 2.2, .24), (-.05, -.10, 3.2, .30), (.40, .12, 2.6, .26), (-.85, .0, 1.25, .20), (.88, -.05, 1.45, .21)):
+            x = vec(math.cos(turn), math.sin(turn), 0)
+            y = np.cross(UP, x)
+            tip = c + (x * lean * long + y * out * long + UP * long * math.cos(lean * .9)) * size
+            h = self.horn(c + x * lean * .3 * size - UP * .15, tip, r * size, x * lean * .22 * size, 6, 3, phase, at)
+            p.append(h)
+        root = self.stone(c - UP * .25 * size, (.55 * size, .5 * size, .55 * size), "bone", phase, at)
+        return p + [root]
+
+    # ---- stone and earth
+    def stone(self, c, size, mat="stone", phase="base", at=None, n=6, turn=None):
+        """A boulder: c the middle of its foot, size half its width and depth, and its height."""
+        c, s, g = np.asarray(c, float), np.asarray(size, float), rnd(*c, *size)
+        turn = g.uniform(0, math.tau) if turn is None else turn
+        rings = []
+        for z, r in ((-.08, .86), (.42, 1.02), (.84, .66)):
+            a = turn + (np.arange(n) + g.uniform(-.28, .28, n)) * math.tau / n
+            q = r * g.uniform(.84, 1.14, n)
+            rings.append(np.stack([c[0] + np.cos(a) * q * s[0], c[1] + np.sin(a) * q * s[1], c[2] + (z + g.uniform(-.07, .07, n)) * s[2]], 1))
+        top = c + vec(g.uniform(-.2, .2) * s[0], g.uniform(-.2, .2) * s[1], s[2])
+        faces = []
+        def face(co):
+            f = polygon(co)
+            m = f.co.mean(0) - (c + UP * s[2] * .4)
+            q = f.co - (c + UP * s[2] * .4)
+            q = q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)
+            no = f.normal() * .72 + q * .28
+            faces.append(Face(f.co, f.uv + g.uniform(0, 4, 2), no / np.linalg.norm(no, axis=1, keepdims=True), mat))
+        for lo, hi in zip(rings, rings[1:]):
+            for i in range(n):
+                j = (i + 1) % n
+                if i % 2:
+                    face([lo[i], lo[j], hi[j]]); face([lo[i], hi[j], hi[i]])
+                else:
+                    face([lo[i], lo[j], hi[i]]); face([lo[j], hi[j], hi[i]])
+        for i in range(n):
+            face([rings[-1][i], rings[-1][(i + 1) % n], top])
+        return self.put(mat, faces, phase, at)
+
+    def stones(self, a, b, step=1.1, size=(.45, .85), out=.25, phase="base", at=None, skip=()):
+        """Boulders along the foot of a wall from a to b (x, y)."""
+        a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+        g, long, d = rnd(*a, *b), np.linalg.norm(b - a), unit(b - a)
+        x = 0.0
+        while x < long:
+            s = g.uniform(*size)
+            p = a + d * x + np.array((d[1], -d[0])) * g.uniform(-out, out)
+            if not any(lo < x < hi for lo, hi in skip):
+                self.stone((*p, 0), (s * g.uniform(.85, 1.1), s * g.uniform(.8, 1.0), s * g.uniform(1.0, 1.45)), "stone", phase, at)
+            x += step * s / np.mean(size) * g.uniform(.85, 1.15)
+
+    def heap(self, ring, high, lean=1.0, mat="mound", floor="earth", layers=2, parts=8, phase="base", rough=.22, at=None):
+        """A raised floor of trodden earth: ring its foot (x, y, against the clock), leaning inwards by `lean`. Laid in layers, part by part."""
+        ring = np.asarray(ring, float)
+        pts = []
+        for a, b in zip(ring, np.roll(ring, -1, 0)):
+            n = max(1, round(np.linalg.norm(b - a) / 1.7))
+            pts += [a + (b - a) * i / n for i in range(n)]
+        pts = np.array(pts)
+        n, c = len(pts), pts.mean(0)
+        g = rnd(*c, high, n)
+        step = layers * 2
+        shell = []
+        for k in range(step + 1):
+            t = k / step
+            q = pts + unit_rows(c - pts) * (lean * t ** 1.4) + (g.uniform(-rough, rough, (n, 2)) if k < step else g.uniform(-rough, rough, (n, 2)) * .5)
+            shell.append(np.column_stack([q, high * t + (g.uniform(-.1, .1, n) if 0 < k < step else 0 * q[:, 0])]))
+        mid = [np.array((*c, high * k / step)) for k in range(step + 1)]
+        def smooth_normal(k, i):
+            a = shell[k][(i + 1) % n] - shell[k][i - 1]
+            b = shell[min(k + 1, step)][i] - shell[max(k - 1, 0)][i]
+            return unit(np.cross(a, b))
+        around = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([pts, pts[:1]]), axis=0), axis=1))])
+        cuts = [round(i * n / parts) for i in range(parts + 1)]
+        for layer in range(layers):
+            k0, k1 = layer * 2, layer * 2 + 2
+            for p0, p1 in zip(cuts, cuts[1:]):
+                faces = []
+                for i in range(p0, p1):
+                    j = (i + 1) % n
+                    for k in range(k0, k1):
+                        co = [shell[k][i], shell[k][j], shell[k + 1][j], shell[k + 1][i]]
+                        no = [unit(smooth_normal(*q) + np.cross(co[1] - co[0], co[3] - co[0]) * .3) for q in ((k, i), (k, j), (k + 1, j), (k + 1, i))]
+                        uv = [(around[i], co[0][2] * 1.15), (around[i + 1], co[1][2] * 1.15), (around[i + 1], co[2][2] * 1.15), (around[i], co[3][2] * 1.15)]
+                        faces.append(Face(co, uv, no, mat))
+                    rim, half = [shell[k1][i], shell[k1][j]], []
+                    for q in (.55,):
+                        half = [rim[1] * (1 - q) + mid[k1] * q, rim[0] * (1 - q) + mid[k1] * q]
+                    for co in ([rim[0], rim[1], half[0], half[1]], [half[1], half[0], mid[k1]]):
+                        co = np.array(co)
+                        faces.append(Face(co, co[:, :2], None, floor))
+                for i, turn in ((p0 % n, False), (p1 % n, True)):   # its two raw ends, only seen during the work
+                    co = [mid[k0], shell[k0][i], shell[k0 + 1][i], shell[k1][i], mid[k1]]
+                    faces.append(Face(polygon(co if turn else co[::-1]).co, polygon(co if turn else co[::-1]).uv, None, mat))
+                self.put(mat, [h for f in faces for h in halves(f)], phase, at)
+        return shell[-1]
+
+    # ---- hides and straw
+    def hides(self, surface, u, v, rows=3, cols=1, nu=5, nv=2, mat="hide", phase="roof", thick=.09, ragged=.28, lap=.10, at=None, long=None):
+        """A roof of large hides on surface(u, v) -> place: u along the ridge in metres, v from the eave (0) to the ridge (1). Rows from below."""
+        (u0, u1), (v0, v1) = u, v
+        probe = np.linalg.norm(surface((u0 + u1) / 2, v1) - surface((u0 + u1) / 2, v0))
+        sign = 1 if np.cross(surface(u0 + .1, v0) - surface(u0, v0), surface(u0, v0 + .05) - surface(u0, v0))[2] > 0 else -1
+        def normal(a, b):
+            e = 1e-3
+            q = np.cross(surface(a + e, b) - surface(a - e, b), surface(a, b + e) - surface(a, b - e))
+            return unit(q) * sign
+        for r in range(rows):
+            for c in range(cols):
+                a0, a1 = u0 + (u1 - u0) * c / cols, u0 + (u1 - u0) * (c + 1) / cols
+                b0, b1 = v0 + (v1 - v0) * r / rows, v0 + (v1 - v0) * (r + 1) / rows
+                g = rnd(*surface(a0, b0), *surface(a1, b1))
+                over = lap if r else 0
+                k = nu * 2
+                U = np.linspace(a0 - (.15 if c else 0), a1, k + 1)
+                T = np.linspace(0, 1, nv + 1)
+                low = -over - np.abs(g.uniform(0, ragged, k + 1)) / probe * (np.arange(k + 1) % 2 * .8 + .2)
+                top, no = np.zeros((nv + 1, k + 1, 3)), np.zeros((nv + 1, k + 1, 3))
+                uv = np.zeros((nv + 1, k + 1, 2))
+                shift = g.uniform(0, 9, 2)
+                end = g.uniform(-.12, .12, (nv + 1, 2))
+                for i, t in enumerate(T):
+                    for j, x in enumerate(U):
+                        w = b0 + low[j] + (b1 - b0 - low[j]) * t
+                        x = x + (end[i, 0] if j == 0 and c == 0 else end[i, 1] if j == k and c == cols - 1 else 0)
+                        q = normal(x, min(max(w, .002), .998))
+                        lift = (.14 if r else .03) * (1 - t) + .03 + .02 * c
+                        top[i, j], no[i, j] = surface(x, w) + q * lift, q
+                        uv[i, j] = shift + (x, w * probe)
+                faces = []
+                under = top - no * thick
+                for i in range(nv):
+                    for j in range(k):
+                        s = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+                        s = s if sign > 0 else s[::-1]
+                        faces.append(Face([top[q] for q in s], [uv[q] for q in s], [no[q] for q in s], mat))
+                for i, j in ((i, j) for i in range(nv) for j in range(0, k, 2)):      # its underside, coarser along the ridge
+                    s = [(i, j), (i, j + 2), (i + 1, j + 2), (i + 1, j)] if i else [(0, j), (0, j + 1), (0, j + 2), (1, j + 2), (1, j)]
+                    s = s if sign < 0 else s[::-1]
+                    faces.append(Face([under[q] for q in s], [uv[q] for q in s], [-no[q] for q in s], mat))
+                edge = [(0, j) for j in range(k + 1)] + [(i, k) for i in range(1, nv + 1)] + [(nv, j) for j in range(k - 1, -1, -1)] + [(i, 0) for i in range(nv - 1, 0, -1)]
+                edge = edge if sign > 0 else edge[::-1]
+                for p, q in zip(edge, edge[1:] + edge[:1]):
+                    if p[0] == q[0] == nv:
+                        continue
+                    faces.append(Face([under[p], under[q], top[q], top[p]], [uv[p], uv[q], uv[q] + .08, uv[p] + .08], None, mat))
+                self.put(mat, [h for f in faces for h in halves(f)], phase, at)
+
+    def straw_cone(self, c, r, z0, z1, rows=4, n=12, phase="roof", at=None):
+        """A bee hive of straw in rings with ragged lower edges, a horn grows out of its top."""
+        c = np.asarray(c, float)
+        g = rnd(*c, r, z0)
+        bulge = lambda t: r * (1 - t) ** .72  # noqa: E731
+        for k in range(rows):
+            t0, t1 = k / rows, (k + 1) / rows
+            faces = []
+            ang = np.arange(n * 2 + 1) * math.tau / (n * 2)
+            drop = g.uniform(.05, .30, n * 2 + 1) * (np.arange(n * 2 + 1) % 2 * .8 + .3)
+            drop[-1] = drop[0]
+            h = z1 - z0
+            lo = np.stack([c[0] + np.cos(ang) * (bulge(t0) + .16), c[1] + np.sin(ang) * (bulge(t0) + .16), z0 + h * t0 - drop], 1)
+            hi = np.stack([c[0] + np.cos(ang) * max(bulge(t1), .16), c[1] + np.sin(ang) * max(bulge(t1), .16), np.full(len(ang), z0 + h * t1 + .04)], 1)
+            inn = lo * (1, 1, 1) - np.stack([np.cos(ang) * .3, np.sin(ang) * .3, np.full(len(ang), -.10)], 1)
+            for i in range(n * 2):
+                f = np.array([lo[i], lo[i + 1], hi[i + 1], hi[i]])
+                slope = unit(np.cross(f[1] - f[0], f[3] - f[0]))
+                no = [unit(np.array((math.cos(a), math.sin(a), 0)) * np.linalg.norm(slope[:2]) + UP * slope[2]) for a in (ang[i], ang[i + 1], ang[i + 1], ang[i])]
+                u = ang[[i, i + 1, i + 1, i]] * r
+                faces.append(Face(f, np.stack([u, [.02, .02, 1.15, 1.15]], 1), no, "straw"))
+                faces.append(Face([inn[i], inn[i + 1], lo[i + 1], lo[i]], np.stack([u, [.0, .0, .12, .12]], 1), None, "straw"))
+            self.put("straw", faces, phase, at)
+
+    def rafter(self, surface, u, r=.13, under=.26, phase="wall", at=None):
+        """A pole that follows the roof from inside."""
+        path = [surface(u, v) - UP * (under + r) for v in (.02, .35, .7, .97)]
+        return self.put("pole", tube(path, [r, r, r * .95, r * .9], 5, "pole", 2.9, cap="ab", cap_mat="logend"), phase, at)
+
+    # ---- the small things
+    def shield(self, c, out, r=.95, phase="ware", at=None, n=12):
+        """The round shield with the sign of the horde."""
+        o, c = unit(out), np.asarray(c, float)
+        s = np.cross(UP, o) if abs(o[2]) < .9 else vec(1, 0, 0)
+        u = np.cross(o, s)
+        a = np.arange(n) * math.tau / n
+        ring = c + np.cos(a)[:, None] * s * r + np.sin(a)[:, None] * u * r
+        uv = np.stack([.5 + .49 * np.cos(a), .5 + .49 * np.sin(a)], 1)
+        boss = c + o * r * .16
+        faces = []
+        for i in range(n):
+            j = (i + 1) % n
+            no = [unit(o + .25 * unit(ring[i] - c)), unit(o + .25 * unit(ring[j] - c)), o]
+            faces.append(Face([ring[i] + o * .06, ring[j] + o * .06, boss], [uv[i], uv[j], (.5, .5)], no, "shield"))
+            faces.append(Face([ring[i] - o * .05, ring[j] - o * .05, ring[j] + o * .06, ring[i] + o * .06], [(.2 * i, 0), (.2 * i + .2, 0), (.2 * i + .2, .1), (.2 * i, .1)], None, "iron"))
+        return self.put("shield", faces, phase, at)
+
+    def skull(self, c, out, size=1.0, phase="ware", at=None):
+        """The beast skull; c: where it sits on its post, size: metres from brow to teeth."""
+        f = np.load(HERE / "skull.npz") if (HERE / "skull.npz").exists() else None
+        o = unit(out)
+        s = np.cross(UP, o)
+        m = np.stack([s, -o, UP], 1)  # the skull looks to -Y
+        c = np.asarray(c, float)
+        if f is None:
+            q = self.box("bone", (c[0] - .4 * size, c[0] + .4 * size), (c[1] - .4 * size, c[1] + .4 * size), (c[2] - .5 * size, c[2] + .5 * size), phase, solid=False)
+            q.at = at
+            return q
+        faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, "skull") for t in f["t"].astype(float)]
+        return self.put("skull", faces, phase, at)
+
+    def rail(self, pts, z, high=1.7, step=2.6, r=.24, phase="ware", at=None, ends=(True, True)):
+        """Pointed posts with two poles and rope between them, along pts (x, y) at height z."""
+        for e, (a, b) in enumerate(zip(pts, pts[1:])):
+            a, b = np.array((*a, z), float), np.array((*b, z), float)
+            n = max(1, round(np.linalg.norm(b - a) / step))
+            for i in range(n + 1):
+                if (i == 0 and (e > 0 or not ends[0])) or (i == n and e == len(pts) - 2 and not ends[1]):
+                    continue
+                p = a + (b - a) * i / n
+                self.log(p - UP * .3, p + UP * high * .82, r, high * .42, ((high * .47 + .3, 2), (high * .72 + .3, 2)), phase, n=6, at=at)
+            for t in (.42, .72):
+                self.log(a + UP * high * t - unit(b - a) * .12, b + UP * high * t + unit(b - a) * .12, r * .52, phase=phase, n=5, at=at)
+
+    def opening(self, at_, out, wide, high, phase="trim", deep=.06, bars=0):
+        """A small square window: a dark hole with a heavy lintel."""
+        n, p = unit(out), np.asarray(at_, float)
+        s = np.cross(UP, n)
+        a = p + n * .03
+        q = self.put("void", [Face(polygon([a - s * wide / 2, a + s * wide / 2, a + s * wide / 2 + UP * high, a - s * wide / 2 + UP * high]).co, [(0, 0), (.9, 0), (.9, .9), (0, .9)], None, "void")], phase)
+        self.log(p + UP * (high + .1) - s * (wide / 2 + .22) + n * .02, p + UP * (high + .1) + s * (wide / 2 + .22) + n * .02, .13, phase=phase, n=5)
+        for i in range(bars):
+            x = (i + 1) / (bars + 1) - .5
+            self.log(a + s * wide * x, a + s * wide * x + UP * high, .05, phase=phase, n=4, cap="", mat="iron")
+        return q
+
+    def leaf(self, mat, at_, out, wide, high, phase="trim", arch=False, stand=.12, n=8):
+        """A door leaf from its drawing; arch: with a round head."""
+        o, p = unit(out), np.asarray(at_, float) + unit(out) * stand
+        s = np.cross(UP, o)
+        r = wide / 2
+        ring = [(-r, 0), (r, 0)] + ([(math.cos(a) * r, high - r + math.sin(a) * r) for a in np.linspace(0, math.pi, n + 1)] if arch else [(r, high), (-r, high)])
+        co = np.array([p + s * x + UP * z for x, z in ring])
+        return self.put(mat, [Face(co, [((x + r) / wide, z / high) for x, z in ring], None, mat)], phase)
+
+
+def unit_rows(v):
+    return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
