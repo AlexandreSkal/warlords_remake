@@ -1,7 +1,7 @@
 ---
 id: T679
 title: Troll of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T679-troll-do-everything
@@ -13,8 +13,8 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: look at the Troll in the Hub and in a match, hear his voice, mark "Check in the game"
 ---
 
 ## Goal
@@ -62,5 +62,6 @@ band; how long the boulder lies (1.2 s); the strength of the hit; the weight of 
 
 - `Warlords.Game` run in parts, all passed except `Hud.Screen.Upgrade`, not run (over 20 GB). `Weather.Turns` failed once on a socket of the engine (port in use) and passed in the next runs.
 - Frame time, 200 units, every second row a Troll: the boulders take 0.7 ms of the game thread on average (1.4 before the last change). Whole frame 9.1 ms in the fight; with crossbows it was 16.9 in an earlier run on a busy PC, so the two do not compare. With no Troll in the match nothing is drawn or moved.
+- Primary checkout: built, Troll and effects imported, 77 tests of Troll, Effects, Orcs, Combat, RTSUnits and `Hud.Screen.Produce` passed there.
 - After the approval of the effect the code only skips work for boulders that touch nobody; filmed again, looks the same.
 
