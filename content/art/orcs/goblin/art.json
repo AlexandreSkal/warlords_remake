@@ -479,12 +479,56 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:32:59.465Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1145318,
+              "sha256": "eb132e57b9fef1f54d2d54acadd98adff2b7714a01ac8bb8bb5302bd8efe71e7"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3011069,
+              "sha256": "58e65f6bde47cd050de0fa7b88ed3a538f57b63195ae4863c699db01174a73b5"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14622712,
+              "sha256": "4e0b6b1b2b3a62b1bad75560ffd48ba60e46b05f6abb334927e9e82eb86435e0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b",
+            "settings": "mend.py, teeth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo model, mended in Blender: pegs of chin and cap gone, left tusk is the twin of the right one, row of small teeth, amber eyes, ochre jerkin, dull buckle"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "model/club": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -520,7 +564,12 @@
           "sources": [
             "views/club@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Outline, thickness, pommel, chipped edge and dark tip follow both approved views; made in Blender, no credits",
+            "date": "2026-12-30T13:20:49.030Z"
+          }
         }
       ],
       "title": "Club"
@@ -579,6 +628,56 @@
             "model/club@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:32:59.679Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1143210,
+              "sha256": "73fbe21a2458e073b73d34fb0ab5707af2bd351993af608df8df66fa293a1a20"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2937878,
+              "sha256": "56a41790df59cdfda80d2ad378cda968f7fb82fd9dc96543f2fc8cfdeefe9a39"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14467856,
+              "sha256": "08e1fa437f7d608707def9c980ee0e30e66050fe13731f984af552f8c369c606"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, teeth.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,850 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v002",
+            "model/club@v001"
+          ],
+          "code": "VA02"
         }
       ]
     }
