@@ -26,6 +26,21 @@
       "done": "2026-12-30T18:59:41.269Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T19:26:06.521Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T19:26:06.716Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T19:26:06.914Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -171,8 +186,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -262,14 +277,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.620Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -401,14 +421,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.792Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -498,14 +523,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.700Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -637,14 +667,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.876Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -701,14 +736,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:05.974Z"
+          }
         }
       ],
       "title": "Hovel: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -779,14 +819,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.056Z"
+          }
         }
       ],
       "title": "Hovel pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -843,14 +888,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.149Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -907,14 +957,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.234Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -957,7 +1012,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: empty ground to finished house in a sensible order, crane and scaffold leave cleanly, movement check 0.02 mm",
+            "date": "2026-12-30T19:26:06.336Z"
+          }
         }
       ],
       "title": "Construção"
