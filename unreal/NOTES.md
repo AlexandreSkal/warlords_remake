@@ -698,7 +698,8 @@ keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight a
 Solids by script like those of the Humans, with the same `work.py`, `export.py` and `import_building.py`: `art/models/orcs/buildings/`, how in
 `kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
 `kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
-A building that makes its own ruin (Beast Pit, Prison): `kit/run.py ruin` in place of `make_rubble.py`.
+A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard): `kit/run.py ruin` in place of `make_rubble.py`.
+`GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
 
 ## Mines: the Ore Mine (T381)
 
@@ -1309,6 +1310,9 @@ timed by itself.
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
   moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next
   spells: rows of `Magic` wisps look like beads. Scenes `heal-group`, `cure`, `ring-of-fire`, `resist-fire`, `hand-of-ice`, `drain-mana`.
+- The gaze that turns to stone (T676): `UWarGaze` (`Effects/WarGaze.h`), for the units in `gaze` of `content/effects/settings.json` (size, how far each eye is
+  from the middle, where the eyes are while the head is drawn back). For the rules it is plain `magic`; `UWarEffects` leaves out its wisps for them. Red eyes
+  from `OnWindUp`, a streak of `Ribbon` from the eyes to the shot. `UWarStones::Petrify` hides who dies of the rule `petrify` and drops his stones. Scene `gaze`.
 - New level (T657): `UWarExperience::OnLevel`, `UWarEffects::Ascend`: stain `GoldLight` (kind 5 of `fx_stain.ush`) and motes. Scene `level`.
 - `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column

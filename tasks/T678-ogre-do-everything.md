@@ -33,7 +33,7 @@ effects of `orcs/ogre`, approved by the agent `art-reviewer` in the place of the
 
 - [x] 3D: `model/body` v003 (v001, v002 refused), `model/club` v001, `model/light` v001, one Tripo run
 - [x] rig: `model/assembled` and `rig/body` v003 (v001: open right hand, belly folded through itself; v002: thumb of the club hand inside the wood)
-- [ ] animation: five clips v001 in review
-- [ ] Unreal: `unreal/units/ogre.json`, test `Ogre.Blow`, row in `attack-rate.json` are written; import waits for memory
+- [x] animation: `walk`, `run`, `idle`, `attack`, `death` v001
+- [ ] Unreal: `unreal/units/ogre.json`, test `Ogre.Blow`, row in `attack-rate.json`, audit without warnings in the worktree; open: pictures of a match, tests, import in the primary
 - [x] voice: `voice/lines` v001  - [x] picture: `picture/card` v001
 - [x] VFX: none. WBC2 shows no effect for his blow, he casts no spell

@@ -12,6 +12,10 @@
     "shooters": { "dwarf-crossbow": { "mesh": "SM_FxBolt", "length": 72 }, "barbarian": { "mesh": "SM_FxSpear", "length": 193 } }
   },
   "magic": { "white": ["white-mage"], "black": ["black-mage"] },
+  "gaze": {
+    "titan-orc": { "size": 1, "aside": 0.4, "drawn": [1.7, 1.3] },
+    "basilisk": { "size": 0.5, "aside": 0.12, "drawn": [0.8, 0.5] }
+  },
   "blood": {
     "black": { "races": ["daemons"], "units": ["daemon"] },
     "green": { "units": ["spider", "queen-spider"] }

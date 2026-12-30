@@ -7,6 +7,7 @@
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
 #include "Game/Effects/WarSpells.h"
+#include "Game/Effects/WarGaze.h"
 #include "Game/Effects/WarStones.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/Vision/WarSight.h"
@@ -280,6 +281,51 @@ bool FWarEffectsStonesTest::RunTest(const FString&)
 	TestEqual(TEXT("when he falls, so does his rock"), Stones.Raised(), 0);
 	Test.Run(8.f);
 	TestEqual(TEXT("in the end no splinter is left"), Stones.Seen(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsGazeTest, "Effects.Gaze")
+bool FWarEffectsGazeTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	const UWarGaze& Gaze = *Test.World->GetSubsystem<UWarGaze>();
+	const UWarStones& Stones = *Test.World->GetSubsystem<UWarStones>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	TestTrue(TEXT("the look of the Titan of the Orcs and of the Basilisk is a gaze, that of a mage is not"),
+		Test.Effects.GazerOf(TEXT("titan-orc")) && Test.Effects.GazerOf(TEXT("basilisk")) && !Test.Effects.GazerOf(TEXT("white-mage")));
+	const FWarMissileKind* His = FWarArms::Of(*FWarCatalog::Get().Unit(TEXT("titan-orc"))).Missile;
+	TestTrue(TEXT("for the rules it is magic as before"), His && His->Id == TEXT("magic"));
+	UWarUnit* Titan = Test.Unit(TEXT("titan-orc"), 1, 0.f, 0.f);
+	UWarUnit* Foe = Test.Unit(TEXT("earth-elemental"), 2, 1000.f, 0.f); // who knows no fear
+	Foe->Hits = Foe->MaxHits = 100000.f;
+	Titan->Stance = Foe->Stance = EWarStance::StandGround;
+	const float Before = Foe->Hits;
+	Test.Until([&] { return Gaze.Flaring() > 0; }, 8.f);
+	TestEqual(TEXT("its eyes flare while it winds up"), Gaze.Flaring(), 1);
+	TestTrue(TEXT("and nothing flies yet"), Missiles.InTheAir().IsEmpty() && Gaze.Streaks() == 0);
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 8.f);
+	Test.Run(0.1f);
+	TestEqual(TEXT("then there is one streak"), Gaze.Streaks(), 1);
+	TestEqual(TEXT("it hurts only where it strikes"), Foe->Hits, Before);
+	TestEqual(TEXT("and breaks no stone before"), Stones.Seen(), 0);
+	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 5.f);
+	Test.Run(0.05f);
+	TestTrue(TEXT("there chips fly"), Stones.Seen() > 0 && Stones.Seen() < 20);
+	Test.Run(0.4f);
+	TestEqual(TEXT("and the streak goes out"), Gaze.Streaks(), 0);
+	UWarUnit* Victim = Test.Unit(TEXT("dwarf-infantry"), 2, 9000.f, 0.f);
+	const TWeakObjectPtr<AActor> Figure = Victim->GetOwner();
+	Victim->Hurt(100000.f, Titan);
+	TestTrue(TEXT("who it kills is stone and no body"), Figure.IsValid() && Figure->IsHidden() && Stones.Seen() >= 16);
+	TestEqual(TEXT("and does not bleed"), Test.Blood(), 0);
+	UWarUnit* Friend = Test.Unit(TEXT("dwarf-infantry"), 1, 12000.f, 0.f);
+	const TWeakObjectPtr<AActor> Own = Friend->GetOwner();
+	Friend->Hurt(100000.f, Titan);
+	TestTrue(TEXT("one of his own stays flesh, as for the rule"), Own.IsValid() && !Own->IsHidden() && Test.Blood() == 1);
+	Titan->Hurt(1000000.f, nullptr);
+	Test.Run(14.f);
+	TestTrue(TEXT("in the end nothing is left of it"), Stones.Seen() == 0 && Gaze.Flaring() == 0);
 	return true;
 }
 

@@ -21,6 +21,26 @@
       "done": "2026-12-30T11:49:40.545Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T17:04:44.543Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:32:56.315Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:32:56.486Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:32:56.653Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -166,8 +186,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -197,13 +217,74 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:52:27.570Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1499616,
+              "sha256": "a41b5e67cd5c484d002dbd2f9b9cfd041935596e5f21dac5cd7a24e15acd0fa3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2431669,
+              "sha256": "c9f0a937c21e1bb2592769896ce7e827425c6845c59a73dfb5aff4375c65b16a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:02:20.122Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1497397,
+              "sha256": "bf4f9c1f5f0c969104b1d313872a766244356c4d31e0de1dd59dbecb45d8c0a8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2431723,
+              "sha256": "1a01a5cc5ddc37009a8bc69eb729e81e74154afe201f9331bbe24ed4ef3cf975"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:43.709Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -247,13 +328,102 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:52:27.830Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2340991,
+              "sha256": "092528458164c3ab68add5234c16e9c80b9fa06b22c33d1836f857fcd673582a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2153359,
+              "sha256": "a9370e3fc5db07890be2feed961d52866a2d3b1692e8dafe957f4575d592eb13"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2317010,
+              "sha256": "a2daa783f62c7c57899b62a1ad9ba1b24ce396761417db25f28458724742e3f9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2181408,
+              "sha256": "c9bbc6388628c88ef912118e55797bcf83c8acea802640ac63dea56d2bd01d58"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:02:20.634Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2341052,
+              "sha256": "2d0a70370723411df47186bd474c484b4c3c4fc70cc8b0471992a137b6f865cb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2153359,
+              "sha256": "d2d9840ac81ec0291a340a037e239ade142570ef96175eb1ee9ccdb44bcd2005"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2317010,
+              "sha256": "166a02cf8a7534f3ccbcbf7fb55eb1985d07506cffe23b140af7b8de292a1e42"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2181408,
+              "sha256": "ca476e2c0f864c4c1edf5f884f240d7974a3e1538818e72627ec51fe0217c23e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:44.052Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -283,13 +453,74 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:52:29.104Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2029690,
+              "sha256": "9094c035a1f3ac3c973d96a999f151a884603a85f20f7091de70f7ea8f99f6db"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2496855,
+              "sha256": "7b64d1276615aff3aa989b08b9ad127ae2760e57b9d14a4fafdffedf0961d0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:02:23.955Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2024475,
+              "sha256": "ba64765802a0d4f56d170bad9c02633b3bfbb6852ee520e6b6ce25b4308853bf"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2495514,
+              "sha256": "bcd806fa965e69596e805eaf63d9a605bd1b0ae547f20733340f15b7d8244c8b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:43.894Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -333,9 +564,443 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:52:29.317Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2980361,
+              "sha256": "1a77963050a186ce5507ee02a8914c584e2880458422c6e0ba9465e743a4062b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2642411,
+              "sha256": "9f5ae596b5caaa327c9e5f2233edb5739991ec101da658b893b86b0739634bff"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2931346,
+              "sha256": "f9bde6d04597ae639ac4cbc1253e8ffcd77c39c99c604fd30c8b7004ab21093d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2718055,
+              "sha256": "05edd61687af27345dec5c81898fc6c2d54c182a24144725c343e45b89bef705"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:02:24.444Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2965097,
+              "sha256": "77219dcf0a0647ce89813e891176852ca2320d0484644854c63d4d48b424cbab"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2644748,
+              "sha256": "076fc653099cea648be8e85274bab19dfd7e47543ea871dfdc87c82181f5a25c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2920353,
+              "sha256": "1ed8138864de49f867e5a6642b9d64a06a37d276c9bfba5096421eb6d55b3798"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2720821,
+              "sha256": "e587a18ad5af976eb84681cca810fdd48a48b6d90570d98a52d316482f7cc266"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:44.226Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:13.543Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1801488,
+              "sha256": "f0fdb7051ac90858b2e6518d85eaf6609b8d0b858d6c2d61205f15ca74680b16"
+            },
+            {
+              "name": "battleyard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11548500,
+              "sha256": "4e67c45534d8b024c0180edcb94c4a176eac917530a04e64f74cb9eabbeb9b9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:25:42.237Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1801475,
+              "sha256": "37e1d404d8a50e3e991315884879c09e2fc85cb9b8cae094c9ded4a17389c410"
+            },
+            {
+              "name": "battleyard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11538632,
+              "sha256": "4e5f08b3ec5e21ce995d189f297c26678d5dddfb24b39f890a4da0576748753b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:55.838Z"
+          }
+        }
+      ],
+      "title": "Battleyard: sólido"
+    },
+    "model/light": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:13.920Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2614442,
+              "sha256": "746549b7b170a8fd181b9f49b990976e6b3a1da48dc1b38379341c255875b15d"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1810617,
+              "sha256": "5b4790f0ce7b6e87546608013652ac05ed3608de3fb2109e65d1c2a6b964c002"
+            },
+            {
+              "name": "battleyard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8053148,
+              "sha256": "5bee11e21da4ea150da6e67136972454347872f6d96d40a0ffd44f648ebf174b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:25:42.656Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2614789,
+              "sha256": "a405daa9304fe3535959b7a56a7f5aa196e700b9f05e332343feb09841cca8c0"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1811375,
+              "sha256": "61fae55d02349ad2c1a062a43d310f77e3a9fbcdfca70e8aebc478df901e417a"
+            },
+            {
+              "name": "battleyard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8053900,
+              "sha256": "9718c9a6a9a1560ece2c16e2a85f29991f0259f1aea997390458fbccafd4222a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:55.918Z"
+          }
+        }
+      ],
+      "title": "Battleyard pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:14.510Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2430125,
+              "sha256": "d50326bbe6fe688079815e754bc016873250b07f6ede18b87a9ac6d8e5662efc"
+            },
+            {
+              "name": "battleyard-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7373636,
+              "sha256": "2309dacc870346854b7d64dda908accde2f7bcf12c259fc5ec272a41674d4e47"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:25:43.285Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2429375,
+              "sha256": "b86a05b245a4617946be081d335c7e72d858aa8e1210d3eb38bc29883f45cba9"
+            },
+            {
+              "name": "battleyard-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7344444,
+              "sha256": "aaea2423a4d8c6eb6c8db34097bf5d1154a81807de0371145d15a22306bb04bc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:56.000Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:14.921Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2495441,
+              "sha256": "2ab159c41807801c4912d9a537f13fbc139fd22a284a73707b887e39114289cd"
+            },
+            {
+              "name": "battleyard-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8223168,
+              "sha256": "5f818c061e9b7c60121d91864b4ff56467b28dce152c7cd02c0270c3a5a170f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:25:43.613Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2495649,
+              "sha256": "604bcb5708612794028399c7e18aa8a166278f47d5f2bd2df257efc37f302308"
+            },
+            {
+              "name": "battleyard-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8192872,
+              "sha256": "c54fcd6ef2278be1714a320c77593efba711fd5272e0a3943bd56437ae746319"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:56.090Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:15.422Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 588459,
+              "sha256": "6d6d2fdfb1f666f279dd2886733a0b0329f26af73e0263f43e42e0226d5eb4da"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:25:44.133Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 590318,
+              "sha256": "86dee70aa7964be9a64cd073743fdfb2576c873d4185df70705cce27401aaadd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to finished building in the right order, the arch standing before the courses over it and the bank closed inside; one number drives it, verified at 300 moments, so it stops anywhere and runs backwards",
+            "date": "2026-12-30T17:32:56.168Z"
+          }
+        }
+      ],
+      "title": "Construção"
     }
   }
 }

@@ -1,12 +1,13 @@
 """Check the clips of a rider and his horse (T607); the rig is checked by check_rig.py.
 
 blender -b --factory-startup --python-exit-code 1 -P ride_verify.py -- <unit> <out dir of ride_clips.py> [A_*.fbx of export.py]
-`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651); `guard`: how high a lying sword is that rests on a round guard (T677).
+`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651); `guard`: how high a lying sword is that rests on a round guard; `clear`: True tests that the shield cuts no leg or trunk, a loose sword nobody, and that a dead mount rests by trunk, neck, head and tail (T677).
 Ground, hooves that do not slide, loops, jumps, spins, stretched skin, the hand on the sword, the hit, the fall, the pace and the exported files.
 """
 import json, os, runpy, sys
 import bpy
 import numpy as np
+from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../pipeline/tools')]
 import horse, pace
 unit, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; X = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py')); U, D = X['U'], X['RIDE']; info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
@@ -21,6 +22,10 @@ bpy.ops.wm.open_mainfile(filepath=os.path.join(out, unit + '-clips.blend')); rig
 co0 = np.array([v.co for v in me.vertices]); names = {g.index: g.name for g in o.vertex_groups}; main = np.array([names[max(v.groups, key=lambda g: g.weight).group] for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data])
 E = np.array([e.vertices[:] for e in me.edges]); length = lambda p: np.linalg.norm(p[E[:, 0]] - p[E[:, 1]], axis=1); rest = length(co0); sword = main == 'weapon_r'; bones = [b.name for b in rig.data.bones]
 LEGS = [(f'{l[-1]}_{s}', [f'{b}_{s}' for b in l]) for l, s in ((horse.FRONT, 'l'), (horse.FRONT, 'r'), (horse.HIND, 'l'), (horse.HIND, 'r'))]; toes = [np.flatnonzero(np.isin(main, bs) & (co0[:, 2] < .045)) for _, bs in LEGS]
+piece = np.array([d.value for d in me.attributes['piece'].data]) if 'piece' in me.attributes else part * 0
+faces = np.array([t.vertices[:] for t in me.loop_triangles] if me.calc_loop_triangles() is None else []); on = lambda k: faces[k[faces].all(1)]
+RIDER = on((part == 0) & (piece == 0) & np.isin(main, ['r_pelvis', 'r_leg_l', 'r_leg_r', 'r_spine', 'r_chest', 'r_head'])); GEAR = on(piece == 2); MOUNT = on(part == 1); SWORD = on(sword)
+def cross(p, a, b): return len(BVHTree.FromPolygons(p.tolist(), a.tolist()).overlap(BVHTree.FromPolygons(p.tolist(), b.tolist())))
 poses = {}
 for name, c in info.items():
     rig.animation_data.action = bpy.data.actions[name]; last = c['frames'][1]; B, C = [], []
@@ -47,6 +52,10 @@ for name, c in info.items():
         h = c['events']['hit'] - 1; tip = np.flatnonzero(sword)[np.argsort(-np.linalg.norm(co0[sword] - np.array(rig.data.bones['weapon_r'].head_local), axis=1))[:4]]; q = C[:, tip].mean(1); s = np.linalg.norm(np.diff(q, axis=0), axis=1)
         check(q[h, 1] < -.75 and .3 < q[h, 2] < 1.6, f'Attack: at the hit, frame {h + 1}, the point is {-q[h, 1]:.2f} m ahead and {q[h, 2]:.2f} m up'); check(abs(int(s.argmax()) + 1 - h) <= 4, f'Attack: fastest at frame {s.argmax() + 2}, hit {h + 1}')
     if not c['loop']: check(np.abs(B[0] - poses['Idle'][0]).max() < 2e-3 and (name in ('Death', 'Burst') or np.abs(B[-1] - poses['Idle'][0]).max() < 2e-3), f'{name}: joins Idle')
+    if D.get('clear'):
+        n = [(cross(p, GEAR, RIDER), f + 1) for f, p in enumerate(C) if name != 'Death' or f + 1 < c['events']['land']]; m = [(cross(p, GEAR, MOUNT), f + 1) for f, p in enumerate(C)]; check(max(n)[0] == 0, f'{name}: the shield cuts no leg and no trunk (most {max(n)[0]} pairs of faces, frame {max(n)[1]})'); check(max(m)[0] == 0, f'{name}: nor his mount ({max(m)[0]}, frame {max(m)[1]})')
+        if name == 'Death': n = [(cross(p, SWORD, RIDER) + cross(p, SWORD, MOUNT), f + 1) for f, p in enumerate(C) if f + 1 > c['events']['loose']]; check(max(n)[0] == 0, f'Death: the loose sword goes through nobody ({max(n)[0]} pairs, frame {max(n)[1]})')
+        if name == 'Death': h = {k: C[-1][np.isin(main, b) & (part == 1), 2].min() * 100 for k, b in dict(croup=['pelvis', 'thigh_l', 'thigh_r'], flank=['spine_01', 'spine_02'], neck=['neck_01'], head=['head'], tail=['tail_01', 'tail_02']).items()}; check(max(h.values()) < 2.5, 'Death: the mount rests on the ground: ' + ', '.join(f'{k} {v:.1f} cm' for k, v in h.items()))
     if name == 'Death': check(np.abs(C[-1] - C[-6]).max() < .003, 'Death: lies still'); check(C[-1][:, 2].max() < 1.3 and C[-1][sword, 2].max() < D.get('guard', .12), f'Death: lies low, {C[-1][:, 2].max():.2f} m, the sword flat on the ground ({C[-1][sword, 2].max() * 100:.0f} cm)'); check((C[-1][main == 'pelvis', 2].min() < .12), f'Death: the croup rests on the ground ({C[-1][main == "pelvis", 2].min() * 100:.1f} cm)')
 speed = {k: c['strideMetres'] / ((c['frames'][1] - 1) / c['fps']) * 100 for k, c in info.items() if 'strideMetres' in c}; check(len(speed) >= 2, f'{len(speed)} ways to move'); check(*pace.fitting(speed, pace.of_unit(unit)))
 for path in fbx:

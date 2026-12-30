@@ -40,6 +40,11 @@
       "done": "2026-12-30T17:14:45.933Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:18:57.924Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -1108,8 +1113,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1166,13 +1171,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Heavy, broad stride with the club low in the left hand, as on sheet w; standing feet go with the ground, the loop closes",
+            "date": "2026-12-30T17:18:55.260Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1222,13 +1232,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Fits the balance speed: plays at 1.38 for 421 cm/s; no slip, the loop closes. Remark: about four steps a second, quick for so heavy a body",
+            "date": "2026-12-30T17:18:55.863Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1278,13 +1293,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Broad, a little stooped, breathing, the club head low before him; the loop closes",
+            "date": "2026-12-30T17:18:56.134Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1341,13 +1361,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Club out, up, behind and down in front, left-handed, as on sheet f; farthest out at frame 25. Remark: the right foot glides 4 cm as he steps back into the stand",
+            "date": "2026-12-30T17:18:56.272Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1411,7 +1436,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Staggers, sits back, falls on his back, as on sheet d; the club lies still beside his hip. Remark: it turns level in the air for three frames before it drops",
+            "date": "2026-12-30T17:18:56.801Z"
+          }
         }
       ]
     }
