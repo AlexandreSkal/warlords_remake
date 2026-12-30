@@ -5,6 +5,31 @@
   "unit": "orc",
   "name": "Orc",
   "unitId": "orc",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:47.984Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:48.185Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:48.304Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:48.468Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T13:06:37.769Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -264,28 +289,6 @@
         }
       ],
       "title": "Sword"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:47.984Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:48.185Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:48.304Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:48.468Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
