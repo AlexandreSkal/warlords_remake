@@ -25,6 +25,21 @@
       "done": "2026-12-30T11:49:52.166Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:17:40.549Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:17:40.760Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T17:17:40.987Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -783,8 +798,8 @@
       ]
     },
     "model/tack": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -916,13 +931,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "As v002; the rim of the hide is fur now, nearer the wolf",
+            "date": "2026-12-30T17:14:50.342Z"
+          }
         }
       ]
     },
     "model/light": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1129,13 +1149,18 @@
             "model/shield@v001",
             "model/tack@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only the wolf with its tack changed: rim of fur, coat no longer through the girth",
+            "date": "2026-12-30T17:14:50.529Z"
+          }
         }
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1213,13 +1238,18 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the concept, no holes, left and right correct; 5,905 triangles, one mesh, one material",
+            "date": "2026-12-30T17:14:50.660Z"
+          }
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1334,13 +1364,18 @@
           "sources": [
             "model/assembled@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Shield clear of leg and wolf in all clips, chest strap whole in the howl, no fur through the hide; 35 bones, limits kept",
+            "date": "2026-12-30T17:14:50.824Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1441,13 +1476,18 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Breathes, looks round, loop closes; shield clear of his leg",
+            "date": "2026-12-30T17:14:50.984Z"
+          }
         }
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1548,13 +1588,18 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Paws slide at most 0.6 cm a frame, loop closes",
+            "date": "2026-12-30T17:14:51.124Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1655,13 +1700,18 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "0.97 of its own speed at his balance speed, paws do not slide; he leans more, still more upright than the sheet",
+            "date": "2026-12-30T17:14:51.279Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1762,13 +1812,18 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Draw, cut, lunge and bite read well; sword grazes his thigh about 1 cm after the hit, hardly seen",
+            "date": "2026-12-30T17:14:51.409Z"
+          }
         }
       ]
     },
     "animation/idle-howl": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1869,7 +1924,12 @@
           "sources": [
             "rig/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Clear howl, neck and strap whole, joins Idle at both ends",
+            "date": "2026-12-30T17:14:51.588Z"
+          }
         }
       ]
     },
@@ -1977,6 +2037,56 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:17:39.718Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs slide ahead and its chest strikes the ground; he is thrown over its right shoulder, the sword leaves his hand; the wolf rolls on its side and lies still",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429559,
+              "sha256": "1dcb774022cb9f6e75f9c183f487bd7ecec97c06bd990b4ea61cc8b55ee9caad"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 605314,
+              "sha256": "02c953f7d3af7c955d7211334ee62ba865a4a0bfc80b67c6619f44c773c7e07b"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1132116,
+              "sha256": "d9e915d7e9779235790b5bd557d72c72f504c8d16069ddb27be0789592f5d370"
+            },
+            {
+              "name": "A_Wolfrider_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 418636,
+              "sha256": "6bf106188e6059b83c61f407d86f58f8dd69d48e8f71982ff1efe68614c8abda"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     }

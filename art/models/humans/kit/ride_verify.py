@@ -1,7 +1,7 @@
 """Check the clips of a rider and his horse (T607); the rig is checked by check_rig.py.
 
 blender -b --factory-startup --python-exit-code 1 -P ride_verify.py -- <unit> <out dir of ride_clips.py> [A_*.fbx of export.py]
-`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651); `guard`: how high a lying sword is that rests on a round guard; `clear`: True tests that the shield cuts no leg or trunk, and that a dead mount rests by trunk, neck, head and tail (T677).
+`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651); `guard`: how high a lying sword is that rests on a round guard; `clear`: True tests that the shield cuts no leg or trunk, a loose sword nobody, and that a dead mount rests by trunk, neck, head and tail (T677).
 Ground, hooves that do not slide, loops, jumps, spins, stretched skin, the hand on the sword, the hit, the fall, the pace and the exported files.
 """
 import json, os, runpy, sys
@@ -24,7 +24,7 @@ E = np.array([e.vertices[:] for e in me.edges]); length = lambda p: np.linalg.no
 LEGS = [(f'{l[-1]}_{s}', [f'{b}_{s}' for b in l]) for l, s in ((horse.FRONT, 'l'), (horse.FRONT, 'r'), (horse.HIND, 'l'), (horse.HIND, 'r'))]; toes = [np.flatnonzero(np.isin(main, bs) & (co0[:, 2] < .045)) for _, bs in LEGS]
 piece = np.array([d.value for d in me.attributes['piece'].data]) if 'piece' in me.attributes else part * 0
 faces = np.array([t.vertices[:] for t in me.loop_triangles] if me.calc_loop_triangles() is None else []); on = lambda k: faces[k[faces].all(1)]
-RIDER = on((part == 0) & (piece == 0) & np.isin(main, ['r_pelvis', 'r_leg_l', 'r_leg_r', 'r_spine', 'r_chest', 'r_head'])); GEAR = on(piece == 2); MOUNT = on(part == 1)
+RIDER = on((part == 0) & (piece == 0) & np.isin(main, ['r_pelvis', 'r_leg_l', 'r_leg_r', 'r_spine', 'r_chest', 'r_head'])); GEAR = on(piece == 2); MOUNT = on(part == 1); SWORD = on(sword)
 def cross(p, a, b): return len(BVHTree.FromPolygons(p.tolist(), a.tolist()).overlap(BVHTree.FromPolygons(p.tolist(), b.tolist())))
 poses = {}
 for name, c in info.items():
@@ -54,6 +54,7 @@ for name, c in info.items():
     if not c['loop']: check(np.abs(B[0] - poses['Idle'][0]).max() < 2e-3 and (name in ('Death', 'Burst') or np.abs(B[-1] - poses['Idle'][0]).max() < 2e-3), f'{name}: joins Idle')
     if D.get('clear'):
         n = [(cross(p, GEAR, RIDER), f + 1) for f, p in enumerate(C) if name != 'Death' or f + 1 < c['events']['land']]; m = [(cross(p, GEAR, MOUNT), f + 1) for f, p in enumerate(C)]; check(max(n)[0] == 0, f'{name}: the shield cuts no leg and no trunk (most {max(n)[0]} pairs of faces, frame {max(n)[1]})'); check(max(m)[0] == 0, f'{name}: nor his mount ({max(m)[0]}, frame {max(m)[1]})')
+        if name == 'Death': n = [(cross(p, SWORD, RIDER) + cross(p, SWORD, MOUNT), f + 1) for f, p in enumerate(C) if f + 1 > c['events']['loose']]; check(max(n)[0] == 0, f'Death: the loose sword goes through nobody ({max(n)[0]} pairs, frame {max(n)[1]})')
         if name == 'Death': h = {k: C[-1][np.isin(main, b) & (part == 1), 2].min() * 100 for k, b in dict(croup=['pelvis', 'thigh_l', 'thigh_r'], flank=['spine_01', 'spine_02'], neck=['neck_01'], head=['head'], tail=['tail_01', 'tail_02']).items()}; check(max(h.values()) < 2.5, 'Death: the mount rests on the ground: ' + ', '.join(f'{k} {v:.1f} cm' for k, v in h.items()))
     if name == 'Death': check(np.abs(C[-1] - C[-6]).max() < .003, 'Death: lies still'); check(C[-1][:, 2].max() < 1.3 and C[-1][sword, 2].max() < D.get('guard', .12), f'Death: lies low, {C[-1][:, 2].max():.2f} m, the sword flat on the ground ({C[-1][sword, 2].max() * 100:.0f} cm)'); check((C[-1][main == 'pelvis', 2].min() < .12), f'Death: the croup rests on the ground ({C[-1][main == "pelvis", 2].min() * 100:.1f} cm)')
 speed = {k: c['strideMetres'] / ((c['frames'][1] - 1) / c['fps']) * 100 for k, c in info.items() if 'strideMetres' in c}; check(len(speed) >= 2, f'{len(speed)} ways to move'); check(*pace.fitting(speed, pace.of_unit(unit)))

@@ -17,7 +17,7 @@ def run(w):
 BEAT = dict(Walk=lambda w: dict(jaw=(-12 + 2 * cos(tau * w * 2),), chest=(0, 1.5 * sin(tau * w))), Run=run)
 UP = dict(hold=(.20, -.36, .26), up=(.10, -.12, .99), edge=(1, 0, 0))
 CLIPS = {
-    'Attack': dict(source='own'), 'Death': dict(lie=((.80, -.60, -.10), (.6, .8, 0)), trunk=True),
+    'Attack': dict(source='own'), 'Death': dict(lie=((.80, -.60, -.10), (.6, .8, 0)), trunk=True, toss=(-.15, -1.95)),
     'Idle': dict(keys={1: {}, 13: dict(jaw=(-9,), body=(0, .004, -.026)), 25: dict(body=(0, .008, -.022), neck=(8, -7), head=(3, -6), jaw=(-13,), tail=(3, 8), seat=(7, 0, 0), hold=(.302, -.30, -.186), look=(0, 3)), 37: dict(jaw=(-9,), neck=(6, -5), head=(2, -4), body=(0, .002, -.027)),
                        49: dict(body=(0, -.006, -.021), neck=(3, 8), head=(-3, 9), jaw=(-13,), tail=(2, -9), look=(1, -4)), 61: dict(neck=(5, 4), head=(0, 3), jaw=(-9,), body=(0, 0, -.026), tail=(1, 5)), 73: {}}),
     # The wolf lowers its chest, throws its head up and howls; he sits back and lifts the sword to it.
