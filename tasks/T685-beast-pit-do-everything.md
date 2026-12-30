@@ -1,0 +1,51 @@
+---
+id: T685
+title: Beast Pit of the Orcs, from the four sides to the Unreal game
+status: in-progress
+implementer: claude
+reviewer: owner
+branch: claude/T685-beast-pit-do-everything
+depends_on: [T633, T665, T667]
+area: [art, gameplay]
+scope: [content/art/orcs/beast-pit/**, art/models/orcs/buildings/**, art/concepts/orcs/buildings/beast-pit/**, unreal/scripts/**, unreal/NOTES.md, content/ui/pictures/**, tasks/T685-*, PROGRESS.md]
+validation: [unit, manual]
+critics: []
+max_attempts: 2
+attempts: 0
+needs_owner_approval: true
+---
+
+## Goal
+
+Owner, 2026-12-30 (Hub, "Do everything"): the Beast Pit, all that is left: stages, 3D, construction film, Unreal, picture, effects. The
+`art-reviewer` approves in the place of the owner, only for `orcs/beast-pit`.
+
+## Decisions
+
+- One solid written by script with the kit of the Orcs (T667): `art/models/orcs/buildings/beast_pit.py`. No Tripo, no credit: sides, stages,
+  light model and work come from the same pieces and cannot disagree.
+- 14 x 12 x 8 m in the model (`art/pipeline/styles/orcs.md`), half of it in the match. The ground of the match has no holes: the pit is a ring
+  wall of earth, low in front and high behind, as on the approved sheet.
+
+## Reuse list (before the pieces are drawn, and in the place of Tripo)
+
+| Part | Proposal | From |
+|---|---|---|
+| Horns and tusks, 16 | reuse | `horn()` of `art/models/orcs/buildings/kit/kit.py` with its picture `horn` (Orchold, `orcs/orchold model/light@v003`) |
+| Short posts with rope, 9 | reuse | `log()` and `rope()` of the kit; end grain `logend` |
+| Boulders, stones of the ramp and at the feet of the dens | reuse | `stone()`, `stones()` of the kit |
+| Dark weathered stubs in front on the right | adapt | `horn()` with the picture `greylog` |
+| Ring wall of earth | new by script | `heap()` is filled, `masonry()` straight and thin; this is a thick round ring with dens. Pictures `clay`, `mound` of the kit |
+| Floor of the pit | adapt | the earth floor of `heap()`, uneven and highest at the wall |
+| Body of the ramp under its stones | new by script | plain slope with the picture `stone` |
+| Blue arches of the dens, 2 | adapt | the arch of blocks of `door()` in the kit, uneven, in the picture `blue` (team colour) |
+| Iron chain between the posts | adapt | the link of `minotaurs/minotaur model/flail@v001` (`make_flail.py`), now `chain()` in the kit |
+| Gnawed bones, old straw on the floor | new by script | pictures `bone`, `straw` |
+| Scaffold, crane, load, stock of the site | reuse | `kit/site_orcs.py` |
+| Hours of the pieces, shader code, export, film | reuse | `art/models/humans/buildings/` through `kit/run.py` |
+| What a destroyed one leaves | new by script | `ruin()` of `beast_pit.py` through `kit/ruin.py`: `make_rubble.py` leaves loose shards of a building that is open above |
+| Whole building from Tripo | no | the solid gives the same and no credit is spent |
+
+The first list called arches and chain new; the reviewer refused that, both lines are as it said.
+
+## Done and next

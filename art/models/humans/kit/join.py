@@ -38,9 +38,9 @@ GRIP = {q: ju.bend_hand(body, q, U['thumb'], **U['hands'][q]) for q in 'rl'}
 
 
 def thumb_over(side, stretch):
-    """Lay the thumb across the front of the piece, a little longer: Tripo makes it short and it does not reach."""
+    """Lay the thumb across the front of the piece, a little longer: Tripo makes it short and it does not reach. `under`: lower, below the fingers of an empty fist (T678)."""
     s = 1 if side == 'l' else -1; g = GRIP[side]; along, away, at = (Vector(g[k]) for k in ('along', 'away', 'at')); R = g['radius']; was = thumbs[side]; x, y = U['hands'][side]['thumb_root']
-    goal = at + along * U.get('thumb_at', .062) + Vector((0, 0, -R - .006)) + away * .012; root = Vector((s * x, y, at.z + R + .019)); me = body.data
+    goal = at + along * U.get('thumb_at', .062) + Vector((0, 0, -R - .006 - U.get('under', {}).get(side, 0))) + away * .012; root = Vector((s * x, y, at.z + R + .019)); me = body.data
     tip = sorted(was, key=lambda i: -(me.vertices[i].co - root).length)[:4]; d = sum((me.vertices[i].co for i in tip), Vector()) / 4 - root; n = d.normalized()
     turn = n.rotation_difference((goal - root).normalized())
     for i in was:
@@ -49,7 +49,24 @@ def thumb_over(side, stretch):
     me.update(); print('thumb', side, round(d.length, 3), 'to the piece', round((goal - root).length, 3))
 
 
+def thumb_round(side, stretch, along_at, start, tight=.0):
+    """Bend the thumb round the piece, from the palm down and under it to the finger tips, for a thumb so short that thumb_over() leaves it in the wood (T678).
+    along_at: its place along the piece; start: the angle, seen along the piece, where it leaves the palm (90 is the palm, 180 the wrist, 270 below)."""
+    s = 1 if side == 'l' else -1; g = GRIP[side]; along, away, at = (Vector(g[k]) for k in ('along', 'away', 'at')); up = Vector((0, 0, 1)); R = g['radius']; x, y = U['hands'][side]['thumb_root']
+    root = Vector((s * x, y, at.z + R + .019)); me = body.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); mine = {bm.verts[i] for i in thumbs[side]}
+    far = sorted(mine, key=lambda v: -(v.co - root).dot(away))[:4]; d = sum((v.co - root).dot(away) for v in far) / 4
+    for c in (.12, .40, .68):                                                   # rings to bend at
+        faces = [f for f in bm.faces if all(v in mine for v in f.verts)]; new = bmesh.ops.bisect_plane(bm, geom=list({e for f in faces for e in [f, *f.edges, *f.verts]}), plane_co=root + away * d * c, plane_no=away, dist=.003)
+        mine |= {e for e in new['geom'] if isinstance(e, bmesh.types.BMVert)}
+    mine = [v for v in mine if (v.co - root).dot(away) > 0]; h = [(v.co - root).z for v in mine]; a = [(v.co - at).dot(along) for v in mine]; mid = sum(a) / len(a); top = max(h); half = (top - min(h)) / 2
+    for v in mine:
+        q = v.co - root; k = q.dot(away); t = min(k / (d * .25), 1); w = math.radians(start) + k * stretch / (R + half); r = R - tight + (top - q.z)
+        v.co = v.co.lerp(at + along * (along_at + (v.co - at).dot(along) - mid) + away * (r * math.cos(w)) + up * (r * math.sin(w)), t)
+    print('thumb', side, 'round the piece: length', round(d, 3), 'thick', round(2 * half, 3), 'at', round(mid, 3), 'ends at', round(start + math.degrees(d * stretch / (R + half))), 'degrees'); bm.to_mesh(me); bm.free(); me.update()
+
+
 for q, k in U['over'].items(): thumb_over(q, k)
+for q, k in U.get('round', {}).items(): thumb_round(q, **k)
 g = GRIP[U.get('hand', 'r')]; up = Vector(g['along']); front = Vector(g['away'])               # own axes: +Z head, +X flat side, where the fingers point
 def held(o, g, by, twist):                                                      # twist: 90 turns the edge of a blade, not its flat side, to where the fingers point
     up, front = Vector(g['along']), Vector(g['away']); o.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ ju.rot(twist, 'Z') @ Matrix.Translation((0, 0, -by)))

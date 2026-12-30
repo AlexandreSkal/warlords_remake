@@ -191,7 +191,8 @@
       "units": [
         "dwarves/ballista",
         "dwarves/dwarf-crossbow",
-        "dwarves/tower-dwarf"
+        "dwarves/tower-dwarf",
+        "orcs/goblin-tower"
       ],
       "tells": "Where the shots come from and how many.",
       "ours": [
