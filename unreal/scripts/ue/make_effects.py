@@ -283,7 +283,7 @@ def boulder():
     unreal.EditorAssetLibrary.save_loaded_asset(skin)
     look = g.node(unreal.MaterialExpressionTextureSample, texture=skin)
     # as the one in his hand looks in the match, which the light there makes less yellow
-    g.out(g.op(unreal.MaterialExpressionMultiply, look, g.vector("Tint", (0.70, 0.71, 0.76)), "RGB"), MP.MP_BASE_COLOR)
+    g.out(g.op(unreal.MaterialExpressionMultiply, look, g.vector("Tint", (0.84, 0.84, 0.88)), "RGB"), MP.MP_BASE_COLOR)
     g.out(g.scalar("Rough", 0.95), MP.MP_ROUGHNESS)
     matgraph.finish(m)
 
