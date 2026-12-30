@@ -11,6 +11,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/App.h"
 #include "Misc/FileHelper.h"
 #include "NavAreas/NavArea_Null.h"
 #include "NavigationSystem.h"
@@ -184,6 +185,27 @@ void AWarPlainBuilding::Show(FName Type, const FWarBuildingPlan& Plan, const FLi
 	}
 }
 
+/** Without this a material asks for its shaders when it is first seen, and that frame is drawn in the grey of the engine: a building flashed as it was finished (T687). */
+static void AskForShaders(const UClass* Class)
+{
+	const ARTSBuilding* Look = Class ? Cast<ARTSBuilding>(Class->GetDefaultObject()) : nullptr;
+	if (!Look || !FApp::CanEverRender())
+	{
+		return;
+	}
+	for (const UStaticMesh* Mesh : {Look->Site.Get(), Look->Finished.Get(), Look->FromBelow.Get(), Look->Rubble.Get()})
+	{
+		for (int32 Index = 0; Mesh && Index < Mesh->GetStaticMaterials().Num(); ++Index)
+		{
+			UMaterialInterface* Paint = Mesh->GetMaterial(Index);
+			if (Paint && !Paint->IsComplete())
+			{
+				Paint->CacheShaders(EMaterialShaderPrecompileMode::Default); // in the background
+			}
+		}
+	}
+}
+
 UClass* WarBuildingLook::ModelOf(const FString& Name)
 {
 	static TMap<FString, TWeakObjectPtr<UClass>> Known; // looking for one that is not there is slow
@@ -198,6 +220,7 @@ UClass* WarBuildingLook::ModelOf(const FString& Name)
 	}
 	UClass* Class = LoadClass<AActor>(nullptr, *FString::Printf(TEXT("/Game/Warlords/%s/BP_%s.BP_%s_C"), *Name, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	Class ? (void)Known.Add(Name, Class) : (void)Missing.Add(Name);
+	AskForShaders(Class);
 	return Class;
 }
 
