@@ -21,11 +21,16 @@ FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (5, 19), (9, 21), (13, 23.4), 
 on = lambda c, **k: {1: k, c.frames + 1: k}
 OVER = dict(trace=(1,), own=(1,), ride=(0,))
 LIES = dict(loose=(1,), ride=(0,), floor=(1,), hold=(.340, 1.140, .170), up=(-.20, .95, .20), rune=(.90, .20, -.10))
-RADIUS, STOPS = .18, 25                                           # of the boulder; the frame in which it lies still
-def rolls(f, way=.21, start=15):
+RADIUS, DOWN, STOPS = .18, 18, 29                                 # of the boulder; the frames in which it comes down and lies still
+FORTH, LEFT = .080, .018                                         # metres a frame on its way down
+RESTS = .05                                                      # Death: belly, hands and thighs end no higher than this over the ground
+def rolls(f, way=.36):
     """The boulder on the ground, on its way to his left: it turns as far as it goes."""
-    left = way * ((STOPS - f) / (STOPS - start)) ** 1.8; a = -left / RADIUS; c, s = math.cos(a), math.sin(a); t = lambda v: (v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s)
-    return {**LIES, 'hold': (.340, 1.140 - left, .170), 'up': t(LIES['up']), 'rune': t(LIES['rune'])}
+    left = way * ((STOPS - f) / (STOPS - DOWN)) ** 1.5; a = -left / RADIUS; c, s = math.cos(a), math.sin(a); t = lambda v: (v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s)
+    return {**LIES, 'hold': (.260 + 15 * FORTH, .300 + 15 * LEFT + .36 - left, .170), 'up': t(LIES['up']), 'rune': t(LIES['rune'])}
+def drops(f):
+    """The boulder in the air: it rolls off his fingers ahead and to his left before the arm goes up, and falls faster and faster."""
+    n = f - 3; return dict(ride=(0,), hold=(.260 + FORTH * n, .300 + LEFT * n, .990 + .032 * n - .0056 * n * n), loose=(1,))
 CLIPS = {
     # Sheet w: a slow, heavy stride, the boulder on his hip.
     'Walk': dict(loop=True, source='w', mocap=WALK, drop=.020, swing=.12, keys=on(WALK)),
@@ -36,7 +41,6 @@ CLIPS = {
     'Attack': dict(loop=False, source='f', reach=1, release=23, gone=(24, 35), mocap=THROW, keys={
         1: {}, 9: OVER, 23: OVER, 28: {**OVER, 'spread': (22, 0)}, 40: {**OVER, 'spread': (22, 0)}, 45: dict(own=(.6,), trace=(.35,), ride=(.5,), hold=(.560, .720, .860), er=(-.3, 1, .1)), 51: dict(own=(.15,), trace=(.15,), hold=(.370, .500, 1.010)), 56: {}}),
     # Sheet d: rears up, the boulder slips out of his hand and drops beside him; his knees give way and he goes down on his face.
-    'Death': dict(loop=False, source='d', settle=37, reach=1, go=(22, 33, .34), steps={'_l': [(1, 54)], '_r': [(1, 54)]}, splay=(25, 37, .50), lay=(28, 37, .04), thick=.18, mocap=FALL, keys={
-        1: {}, 3: {}, 6: dict(loose=(.5,), ride=(0,), hold=(.320, .540, 1.110)), 9: dict(loose=(1,), ride=(0,), hold=(.330, .720, .960), up=(.10, .70, .40), rune=(.85, -.30, .20)), 12: dict(loose=(1,), ride=(0,), hold=(.340, .830, .640), up=(-.10, .85, .35), rune=(.90, .0, .0)),
-        **{f: rolls(f) for f in range(15, STOPS + 1)}, 54: LIES}),
+    'Death': dict(loop=False, source='d', settle=37, reach=1, go=(22, 33, .42), steps={'_l': [(1, 54)], '_r': [(1, 54)]}, splay=(25, 37, .8, .5), lay=(28, 37, .04), thick=(.15, .13, .18), late=(4, 15), nod=[(1, 0), (30, 0), (40, 20), (54, 20)], mocap=FALL, keys={
+        1: {}, 3: {}, **{f: drops(f) for f in range(4, DOWN)}, **{f: rolls(f) for f in range(DOWN, STOPS + 1)}, 54: rolls(STOPS)}),
 }

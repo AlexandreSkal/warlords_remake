@@ -7,6 +7,7 @@
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/WarCatalog.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarMatch.h"
 #include "Game/WarTiming.h"

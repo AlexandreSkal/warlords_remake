@@ -35,6 +35,11 @@
       "done": "2026-12-30T16:38:11.207Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T16:56:57.723Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -767,8 +772,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -874,13 +879,18 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Closed mesh of 5,936 triangles, 0 open edges; no hole or tear at hips, crotch, armpits or throat in lunge, pick-up and death; boulder in the left hand as in WBC2",
+            "date": "2026-12-30T16:56:57.431Z"
+          }
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1084,13 +1094,18 @@
           "sources": [
             "model/assembled@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Closed mesh of 5,936 triangles, 0 open edges; no hole or tear at hips, crotch, armpits or throat in lunge, pick-up and death; boulder in the left hand as in WBC2",
+            "date": "2026-12-30T16:56:57.548Z"
+          }
         }
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1259,13 +1274,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Planted foot moves with the ground, heavy, loop closes, boulder stays in the hand",
+            "date": "2026-12-30T16:58:36.514Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1413,13 +1433,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Fits his balance speed at 1.17, feet do not slide, loop closes",
+            "date": "2026-12-30T16:58:36.596Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1567,13 +1592,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both soles flat and still in all 57 frames, loop closes, boulder in the hand against the belly as in the concept",
+            "date": "2026-12-30T16:58:36.436Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1742,7 +1772,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Wind-up behind the head, throw over the shoulder and stoop as WBC2; boulder leaves on frame 23 where the game has it",
+            "date": "2026-12-30T16:58:36.674Z"
+          }
         }
       ]
     },
@@ -1918,6 +1953,62 @@
             "rig/body@v003"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:08:35.264Z",
+          "author": "claude",
+          "note": "Rears up, the boulder rolls off his open fingers and drops before him, his knees give way and he pitches forward on his face, after sheet d; captured fall. Answers the review of v003: he ends lying on belly, both hands and both thighs (0 to 2 cm over the ground, now checked by verify.py); the left arm waits until the boulder has left the palm; the boulder falls as a weight does, then rolls as far as it goes",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 461250,
+              "sha256": "9ea3e4e49eac8822ff843be64d2e06a970faa17e9d787814376d1a7ad6755df1"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 626761,
+              "sha256": "dd5b17e56a88e94dfae2692e64c9428d3370e38e3c22c6cab23c4519be45713f"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1048871,
+              "sha256": "84a503cdcacdbe662212b897bd4376d327ce8bf1e24724d78a8c930c753aeb86"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 858988,
+              "sha256": "cb75acf551d473c3f39eb737248f6ddb4999495e0633ad1f3f1403288e1122f0"
+            },
+            {
+              "name": "A_Troll_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 261324,
+              "sha256": "8e7eba272e80e093b0914fb337a0efc8e9edb3dae1eb9b5b9d138ae277ca3baf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that he lies on the ground; frames looked at from four sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },

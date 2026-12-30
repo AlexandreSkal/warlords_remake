@@ -1,0 +1,39 @@
+move 960 60
+60
+at dwarf-runner 1 0 0
+bring troll 1 -45 -20
+5
+around TrollUnit
+look house 0 0
+wide 14
+30
+beside goblin 1 -3.6 -1.4
+beside dwarf-infantry 1 -3.4 2.2
+beside kobold 1 -5.4 .4
+20
+on troll
+10
+expect selected 1
+look house -1 0
+10
+photo {OUT}/in-game.png
+10
+beside dwarf-runner 1 -14 0
+guests troll 1 225 -.4 -4.6 -1.2 4.4
+guests dwarf-infantry 2 45 12 2 12 0 12 -2 12 -4 13.6 1 13.6 -1 13.6 -3
+2
+look house 5 -1
+wide 24
+5
+name battle
+reel 1
+35
+shot {OUT}/in-match-1.png
+12
+shot {OUT}/in-match-2.png
+12
+shot {OUT}/in-match-3.png
+12
+shot {OUT}/in-match-4.png
+40
+reel 0

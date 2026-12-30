@@ -26,7 +26,7 @@ The kit of the Humans with `KIT_UNITS=art/models/orcs`: `join.py`, `rig.py`, `ma
 - `swing` moves band and loose sheets by place alone; `under` gives the skin at the hem the same weights and goes over to the thigh 16 cm lower, or skin and cloth tear apart in a lunge.
 - `turn` turns the boulder so that the pinch of its texture lies in the palm; `round` tells `verify.py` that it points nowhere.
 - Attack: the boulder leaves on frame 23 of 56, 2.04 m before him and 1.94 m over the ground in the game (`leaves` in `content/mechanics/missile-flight.json`);
-  the hand is empty from 24 to 35, then he picks up the next one. Death: it drops from frame 4.
+  the hand is empty from 24 to 35, then he picks up the next one. Death: it leaves his fingers from frame 4 and lies still from 29.
 - Clips with another motion: `contact` in `content/mechanics/attack-rate.json` and `leaves` must follow, `Troll.Blow` checks them.
 
 ## Effect

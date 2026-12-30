@@ -146,6 +146,10 @@ if not HAS and 'release' in event:                                              
 for c, (a, b) in C.get('BOTH', {}).items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < U.get('neck', .7 * U.get('flat', .50)) and high < U.get('flat', .50), f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
 
+if 'RESTS' in C:                                                                  # his weight lies on the ground, he does not hang over it (T679)
+    cloth_ = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = {k: V[-1][skin & ~cloth_ & np.isin(main, v), 2].min() for k, v in dict(belly=['spine_01', 'spine_02', 'spine_03'], left_hand=['hand_l'], right_hand=['hand_r'], left_thigh=['thigh_l'], right_thigh=['thigh_r']).items()}
+    check(max(low.values()) < C['RESTS'], 'Death: he lies on the ground: ' + ', '.join(f'{k} {v * 100:.1f}' for k, v in low.items()) + ' cm')
+
 if HAS: top_ = V[:, wood][:, :, 2].max(1); ball = U.get('ball', 0); check(top_[-1] < max(.24, 2 * ball + .02, U.get('tall', 0) * 2.2 if U.get('round') else 0), f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(ends[0] < .03 and (U.get('round') or ends[1] < .03 + ball) and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}
 for path in fbx:

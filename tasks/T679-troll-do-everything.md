@@ -34,8 +34,14 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
+- [x] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [x] voice (nobody heard it)  - [x] picture  - [ ] VFX (concept approved, code written)
 
 ## Reviews (`art-reviewer`)
 
 - Reuse check: refused once, the list had the boulder on the right hand; it is in the left one, as in the concept and in WBC2.
+- Voice v001, card v001, high body and boulder v001: approved at once.
+- Light model: v001 refused (stray ivory and blue paint), v002 refused (pale lines beside the tusks), v003 approved.
+- Concept of the effect: v001 refused (hurt a group, two different boulders), v002 refused (head hidden, no contact, both sides blue), v003 approved.
+- Rig: v001 refused (skin and cloth tear at the hem and the throat), v002 refused (8 holes under the cloth, seen from behind in Death).
+- Animation v002: walk, run and attack passed; idle refused (floats with each breath), death refused (feet skid, the boulder slides without rolling).
+- Rig and joined model v003: approved. Animation v003: idle, walk, run and attack approved; death refused (hangs 10 cm over the ground, the boulder goes through the arm).
