@@ -42,7 +42,7 @@ buildings and tech tree, in parallel as far as Tripo and the PC allow, and that 
 ## Implementer report
 
 First red: the module was missing. The queue is tested with a race of paper and a clock of its own, and once through the Hub with
-a fake Orca. The items of the Daemons were read from the real content without starting a chat. Results of the suites: in the merge.
+a fake Orca. The items of the Daemons were read from the real content without starting a chat. On the tree with `main` merged in: 413 unit tests and 244 browser tests, all passed. The menu test failed at times before that: `art-picture.spec.js` left a sheet without a race in the shared fixture folder; fixed here.
 
 ## Review
 
