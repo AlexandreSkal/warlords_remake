@@ -47,7 +47,10 @@ a fine effect of him lifting the stone from the ground and hurling it, "tipo a a
 - The Earth Elemental of Stonecall has no model: a plain cone stands where the stones meet.
 - The tests were written after the code; none was seen failing first, but `Sound.Attack.Whose` did fail and showed that the stone was silent.
 
-- 228 tests of `Warlords.Game` and the 403 of the Hub pass. `Hud.Screen.Upgrade` needs 22 GB free: see the end of this report.
+- 228 tests of `Warlords.Game` and the 403 of the Hub pass. The same 228 pass in the primary checkout
+  after the merge, one run, peak 17.9 GB.
+- **Left to run:** `Warlords.Game.Hud.Screen.Upgrade`. It asks for 22 GB and was refused three times (10.9, 21.9 and 21.9 GB could be
+  taken), so it did not run with this change: `unreal/scripts/build_and_test.sh Warlords.Game.Hud.Screen.Upgrade`.
 - Cost in a battle of 400: 0.01 ms a frame for the stones, 188 draws (187 before). The whole frame was not compared, the PC was busy.
 
 ## Review
