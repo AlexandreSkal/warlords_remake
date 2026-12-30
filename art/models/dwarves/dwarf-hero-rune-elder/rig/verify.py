@@ -16,14 +16,14 @@ def check(ok, text):
     if not ok: bad.append(text)
 
 
-CLOTH = {**{b: 'weapon_l' for b in ('banner_01', 'banner_02', 'banner_l', 'banner_r', 'tail_01')}, 'tail_02': 'tail_01'}      # banner.py, T588
+CLOTH = {**{b: 'weapon_l' for b in ('banner_01', 'banner_02', 'banner_l', 'banner_r', 'tail_01')}, 'tail_02': 'tail_01', 'robe_f': 'pelvis', 'robe_b': 'pelvis'}      # banner.py, T588
 
 
 def common(where, loose=0):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = sorted((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: o.name != 'RuneElder')
     check(len(rigs) == 1 and rigs[0].name == shared['object'], f'{where}: one armature named {shared["object"]}')
     bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
-    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r', 'weapon_l': 'hand_l', **CLOTH} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, weapon_r for the rod, weapon_l for the standard, six for its cloth: {len(bones)}')
+    check(bones == {**{b['name']: b['parent'] for b in shared['bones']}, 'weapon_r': 'hand_r', 'weapon_l': 'hand_l', **CLOTH} and len(bones) <= limit['bones'], f'{where}: the shared bones and parents, weapon_r for the rod, weapon_l for the standard, six for its cloth, two for the robe: {len(bones)}')
     check(len(meshes) == 1 + loose and all(len(o.data.materials) == 1 for o in meshes), f'{where}: body and standard one mesh, one material' + (', the rod apart with its own (owner, 2026-12-28)' if loose else ''))
     tris = sum(len(p.vertices) - 2 for o in meshes for p in o.data.polygons); check(tris <= limit['triangles'], f'{where}: {tris} triangles, limit {limit["triangles"]}')
     return rigs[0], meshes[0]
@@ -36,7 +36,7 @@ tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 held = lambda ok: {tuple(sorted(names[g.group] for g in v.groups if g.weight > 0)) for v in me.vertices if ok(v)}
-check({b for k in held(lambda v: part[v.index] == 1) for b in k} == {'weapon_l', *CLOTH}, 'standard fixed to weapon_l, its cloth to its own bones')
+check({b for k in held(lambda v: part[v.index] == 1) for b in k} == {'weapon_l', *CLOTH} - {'robe_f', 'robe_b'}, 'standard fixed to weapon_l, its cloth to its own bones')
 bone = rig.matrix_world @ rig.data.bones['weapon_r'].matrix_local; to = bone.inverted() @ rod.matrix_world
 check(rod.parent_type == 'BONE' and rod.parent_bone == 'weapon_r' and to.translation.length < 1e-4 and (to.to_3x3() @ Vector((0, 0, 1)) - Vector((0, 1, 0))).length < 1e-3 and (to.to_3x3() @ Vector((1, 0, 0)) - Vector((0, 0, 1))).length < 1e-3, 'rod on weapon_r: origin in the hand, its +Z along the bone, its +X to the front of the bone')
 size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0] and i.name.startswith('elder')}; print('     pictures', size)
@@ -48,7 +48,10 @@ check(not rim, f'no holes in the body ({len(rim)} open edges)'); bm.free()
 faces = [tuple(p.vertices) for p in me.polygons]; F = lambda ok: [f for f in faces if ok(f[0])]
 arm = np.array([sum(g.weight for g in v.groups if names[g.group][:4] in ('hand', 'lowe', 'uppe')) for v in me.vertices]) > .5
 trunk = F(lambda i: skin[i]); trunk = [f for f in trunk if not any(arm[i] for i in f)]
-edges = np.array([e.vertices[:] for e in me.edges]); edges = edges[skin[edges].all(1)]; length = lambda p: np.linalg.norm(p[edges[:, 0]] - p[edges[:, 1]], axis=1); rest = length(co)
+edges = np.array([e.vertices[:] for e in me.edges]); edges = edges[skin[edges].all(1)]
+# only what is seen from any side, but not from below: what lies between the robe and the legs may stretch (T617)
+_t = BVHTree.FromPolygons([Vector(c) for c in co], faces); _ways = [Vector((np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e))) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False) for e in (0, .3, .9)]
+shown = np.array([any(_t.ray_cast(Vector(c) + w * .004, w)[0] is None for w in _ways) for c in co]); edges = edges[shown[edges].all(1)]; length = lambda p: np.linalg.norm(p[edges[:, 0]] - p[edges[:, 1]], axis=1); rest = length(co)
 def inside(q, p, faces):
     """Points of a piece inside a surface: share of them more than 1 cm in, and the deepest one in cm. In means that five of six views out meet an inner side."""
     tree = BVHTree.FromPolygons([Vector(x) for x in p], faces); deep = []; ways = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
@@ -58,7 +61,8 @@ def along(p, of): e = np.array([e.vertices[:] for e in of.data.edges if of is ro
 for name in poses.POSES:
     turns, info = poses.make(rig, grip, name, shared['bones']); poses.apply(rig, turns, shared['bones'])
     p = np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices]); held_rod = along(np.array([rod.matrix_world @ Vector(c) for c in rodpts]), rod); print('    ', name, info)
-    grow = length(p) - rest; check(np.percentile(grow, 99) < .05 and grow.max() < .10, f'{name}: skin stretches at most {grow.max() * 100:.1f} cm, 99% under {np.percentile(grow, 99) * 100:.1f} cm (the longest at {co[edges[grow.argmax()]].mean(0).round(2)})')
+    grow = length(p) - rest - np.where(co[edges][:, :, 2].max(1) < .84, .04, 0);      # the robe has to reach from one leg to the other: 14 cm, the rest 10
+     check(np.percentile(grow, 99) < .05 and grow.max() < .10, f'{name}: skin that shows stretches at most {grow.max() * 100:.1f} cm (the robe 4 more), 99% under {np.percentile(grow, 99) * 100:.1f} cm (the longest at {co[edges[grow.argmax()]].mean(0).round(2)})')
     for q, piece in ((held_rod, 'rod'), (along(p, o), 'standard')): s, d = inside(q, p, trunk); check(s <= .01, f'{name}: {s:.0%} of the {piece} is inside robe, legs or head (deepest {d:.1f} cm)')
     check(abs(p[skin][:, 2].min()) < .035, f'{name}: stands on the floor ({p[skin][:, 2].min() * 100:.1f} cm)')
     if poses.POSES[name]['planted']: z = p[part == 1][:, 2].min(); check(abs(z) < .02, f'{name}: the spike of the standard is on the floor ({z * 100:.1f} cm)')

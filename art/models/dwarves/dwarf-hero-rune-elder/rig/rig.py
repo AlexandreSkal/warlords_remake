@@ -1,28 +1,58 @@
 """Put the shared humanoid skeleton in the joined Rune Elder and weight him (T604, method of T583).
 
 blender -b --factory-startup --python-exit-code 1 -P rig.py -- <dir with elder-joined.blend and grip.json> <out dir>
-Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; the joints are his own. Eight bones more, the same as
-the Dwarf Hero: `weapon_r` for the rod, `weapon_l` for the standard, six for its cloth (banner.py). The rod is an object of its
+Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; the joints are his own. Ten bones more, eight
+of the Dwarf Hero: `weapon_r` for the rod, `weapon_l` for the standard, six for its cloth (banner.py), and two for the robe (robe.py). The rod is an object of its
 own on `weapon_r`, so that it can change: SK_RuneElder.fbx has the body and the standard, SM_RuneRod.fbx the rod alone.
 """
-import json, os, shutil, sys
+import json, math, os, shutil, sys
 import bmesh, bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../../dwarf-infantry/light'), os.path.join(HERE, '../../dwarf-hero/rig')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../../dwarf-infantry/light'), os.path.join(HERE, '../../dwarf-hero/rig')]
 from humanoid_rig import build_armature, BONES
 from bake import _pixels
-import banner
+import banner, robe as robe_bones
 
 src, out = sys.argv[sys.argv.index('--') + 1:][:2]
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'elder-joined.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
 o = bpy.data.objects['RuneElder']; rod = bpy.data.objects['RuneRod']; me = o.data
-# three edges inside the robe join parts that go apart in a step: a point in the middle of each, which later moves as the mean of its ends
-SPLIT = [((.079, .136, .265), (-.001, .147, .285)), ((-.197, -.118, .281), (-.218, -.081, .244)), ((.027, -.176, .270), (-.090, -.151, .272))]
-bm = bmesh.new(); bm.from_mesh(me); near = lambda p: min(bm.verts, key=lambda v: (v.co - p).length); spots = []
+# The light body grew together where the boots nearly touch the lining of the robe: a step would pull one by the other. Cut them free,
+# close both, and let the legs go up inside the robe to the knees.
+UVS = me.uv_layers.active.name; bm = bmesh.new(); bm.from_mesh(me); uv = bm.loops.layers.uv[UVS]; piece = bm.verts.layers.int['part']; mark = bm.verts.layers.int.new('boot'); bm.normal_update()
+for s in (1, -1):
+    def boot(v): d, y, z = v.co.x * s - .161, v.co.y + .004, v.co.z; return v[piece] == 0 and d > -.135 and (z < .157 or z < .377 and d * v.normal.x * s + y * v.normal.y > 0 and math.hypot(d / .101, y / .108) < 1.1)
+    todo = [v for v in bm.verts if v.co.z < .06 and v.co.x * s > 0 and v[piece] == 0]
+    for v in todo: v[mark] = 1
+    while todo:
+        for e in todo.pop().link_edges:
+            for v in e.verts:
+                if not v[mark] and boot(v): v[mark] = 1; todo.append(v)
+was = {v: l[uv].uv.copy() for v in bm.verts for l in v.link_loops[:1]}
+strip = [f for f in bm.faces if 0 < sum(v[mark] for v in f.verts) < len(f.verts)]; bmesh.ops.delete(bm, geom=strip, context='FACES')
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+left = {l for f in bm.faces for l in f.loops if l.edge.is_boundary and l.vert[piece] == 0}; rims = []
+while left:                                                      # each rim, walked along its faces: two rims may touch in a point
+    first = l = left.pop(); rim = [l]
+    while True:
+        l = l.link_loop_next
+        while not l.edge.is_boundary: l = l.link_loop_radial_next.link_loop_next
+        if l == first: break
+        left.discard(l); rim.append(l)
+    rims.append([(l.vert, l.link_loop_next.vert) for l in rim])
+for rim in rims:
+    c = bm.verts.new(sum((a.co for a, _ in rim), Vector()) / len(rim)); c[piece] = 0; c[mark] = rim[0][0][mark]; was[c] = was[rim[0][0]]
+    for a, b in rim:
+        f = bm.faces.new((b, a, c)); f.smooth = True
+        for l in f.loops: l[uv].uv = was[l.vert]
+for v in {v for rim in rims for e in rim for v in e if v[mark]}: x = math.copysign(.156, v.co.x); v.co = Vector((x + (v.co.x - x) * .72, -.004 + (v.co.y + .004) * .72, .385))
+print('BOOTS', sum(v[mark] for v in bm.verts), 'vertices, cut', len(strip), 'faces, rims closed', [len(r) for r in rims], 'open edges', sum(e.is_boundary and e.verts[0][piece] == 0 for e in bm.edges))
+# two long edges inside the robe join parts that go apart in a step: a point in the middle of each, which later moves as the mean of its ends
+SPLIT = [((.079, .136, .265), (-.001, .147, .285)), ((.027, -.176, .270), (-.090, -.151, .272))]
+near = lambda p: min(bm.verts, key=lambda v: (v.co - p).length); spots = []
 for pair in SPLIT:
     a, b = (near(Vector(p)) for p in pair); e = bm.edges.get((a, b)); assert e and (a.co - Vector(pair[0])).length < .002, pair
     spots.append([(a.co + b.co) / 2, a.co.copy(), b.co.copy()]); bmesh.ops.subdivide_edges(bm, edges=[e], cuts=1); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
@@ -37,9 +67,10 @@ rig = build_armature(J)
 bpy.ops.object.mode_set(mode='EDIT')
 for name, hand, piece in (('weapon_r', 'hand_r', 'rod'), ('weapon_l', 'hand_l', 'standard')):
     g = grip[piece]; e = rig.data.edit_bones.new(name); e.head = Vector(g['at']); e.tail = e.head + Vector(g['front']) * .08; e.align_roll(Vector(g['edge'])); e.parent = rig.data.edit_bones[hand]; e.use_connect = False
+robe_bones.add(rig)
 bpy.ops.object.mode_set(mode='OBJECT')
 
-names = [b['name'] for b in BONES] + ['weapon_r', 'weapon_l']; ix = {k: i for i, k in enumerate(names)}
+names = [b['name'] for b in BONES] + ['weapon_r', 'weapon_l', *robe_bones.BONES]; ix = {k: i for i, k in enumerate(names)}
 def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def chain(t, keys):
     r = np.zeros((n, len(names)))
@@ -69,18 +100,19 @@ for s, q in ((1, 'l'), (-1, 'r')):                               # arms; the fur
     low = ramp(Z, 1.017, 1.144); on = (ramp(d, .103, .188) * (low + (1 - low) * ramp(d, .231, .352)))[:, None]; free = (~hair & (Z > .913))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
     cuff = (skin & (d > .52) & (d < .644) & ((Z < 1.063) | (np.hypot((Y - .003) / .072, (Z - 1.110) / .042) > 1.12)))[:, None]; W = np.where(cuff, only(**{'lowerarm_' + q: 1.}), W)      # the mouth of the sleeve never turns with the hand
-# boots, and the short legs up to the ceiling inside the robe
-legs = np.zeros(n, bool)
+# boots and shins
+legs = np.array([d.value for d in me.attributes['boot'].data]) > 0; me.attributes.remove(me.attributes['boot'])
 for s, q in ((1, 'l'), (-1, 'r')):
-    d = X * s; own = skin & (d > .026) & ((Z < .157) | ((Z < .377) & (np.hypot((d - .161) / .101, (Y + .004) / .108) < 1.0)))
-    w = chain(-Z, [('thigh_' + q, None, (-.453, -.349)), ('calf_' + q, (-.453, -.349), (-.163, -.098)), ('foot_' + q, (-.163, -.098), None)])
-    toe = (ramp(-Y, .062, .120) * (Z < .13))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W); legs |= own
-# the robe goes with both thighs, more at its hem; below the knees a little with the shins, or a bent leg comes out behind
-robe = skin & (Z < .843) & ~legs; t = ramp(-Z, -.838, -.511) * .88; r = ramp(X, -.190, .190); shin = ramp(-Z, -.420, -.195) * .80 * ramp(Y, -.010, .090)
-W = np.where(robe[:, None], only(pelvis=1 - t, thigh_l=t * r * (1 - shin), thigh_r=t * (1 - r) * (1 - shin), calf_l=t * r * shin, calf_r=t * (1 - r) * shin), W)
-stiff = legs & (Z < .278) | (skin & (abs(X) > .573))
+    own = legs & (X * s > 0); w = chain(-Z, [('calf_' + q, None, (-.163, -.098)), ('foot_' + q, (-.163, -.098), None)])
+    toe = (ramp(-Y, .062, .120) * (Z < .13))[:, None]; b = only(**{'ball_' + q: 1.}); W = np.where(own[:, None], w * (1 - toe) + b * toe, W)
+# the robe goes with the thigh of its side, its middle with bones of its own (robe.py), all more at the hem; below the knees a little with the shins, or a bent leg comes out behind
+robe = skin & (Z < .843) & ~legs; t = ramp(-Z, -.838, -.620) * .95; r = ramp(X, -.060, .060); ahead = ramp(-Y, -.050, .050); mid = 1 - ahead * ramp(abs(X), .110, .270) - (1 - ahead) * ramp(abs(X), .030, .250); side = t * (1 - mid); shin = ramp(-Z, -.420, -.195) * .75 * ramp(Y, -.010, .090)
+W = np.where(robe[:, None], only(pelvis=1 - t, robe_f=t * mid * ahead, robe_b=t * mid * (1 - ahead), thigh_l=side * r * (1 - shin), thigh_r=side * (1 - r) * (1 - shin), calf_l=side * r * shin, calf_r=side * (1 - r) * shin), W)
+panel = robe & (abs(X) < .115) & (Y < -.185); W[panel] = only(pelvis=1 - t, robe_f=t)[panel]      # the blue panel turns whole: its few large faces would let its own back through
+stiff = legs | (skin & (abs(X) > .573)) | panel
 for _ in range(5):
     m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(stiff[:, None], W, .5 * W + .5 * m)
+for _ in range(3): m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(legs[:, None] & (Z > .06)[:, None], .5 * W + .5 * m, W)       # ankles
 # the lining of the robe moves as the cloth over it, or it comes through at the hem
 tree = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(p.vertices) for p in me.polygons]); faces = [list(p.vertices) for p in me.polygons]; cloth = W.copy(); lining = np.zeros(n, bool)
 for v in np.flatnonzero(robe & (Z < .46)):
