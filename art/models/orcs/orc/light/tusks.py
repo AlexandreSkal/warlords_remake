@@ -56,10 +56,10 @@ else:
     grain = np.random.default_rng(1).normal(size=(1, W)); grain = np.convolve(np.tile(grain[0], 3), np.ones(7) / 7, 'same')[W:2 * W][None]; dirt = np.clip((.66 - up) / .66, 0, 1) ** 1.3
     ivory = np.array([.80, .66, .47]) * (1 + .05 * grain * (1 - up))[..., None] * (1 + .10 * up[..., None]); ivory = ivory * (1 - .62 * dirt[..., None]) + np.array([.24, .15, .09]) * .62 * dirt[..., None]
     images[0][1][r:r + H, c:c + W, :3] = np.clip(ivory, 0, 1); images[1][1][r:r + H, c:c + W, :3] = (1, .48, 0); images[2][1][r:r + H, c:c + W, :3] = (.5, .5, 1)
-    bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv.active; SIDES, THICK = 5, .0072          # 5 sides look thinner than the round, and the two measured ones differ a little
+    bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv.active; SIDES, THICK, TIP = 5, .0074, .3965          # 5 sides look thinner than the round, and the two measured ones differ a little
     for t in json.load(open(rings)):
-        t = np.array(t); t = np.r_[[t[0] + (-.003, 0, -.005, 0)], t[[0, 2, 4]]]; t[:, 3] = THICK * np.array([1, 1, .82, .46]); top = t[-1] + (t[-1] - t[-2]) * .5; top[2] = TO
-        ring = [[bm.verts.new((x + k * np.cos(a), y + k * np.sin(a), z)) for a in np.arange(SIDES) * 2 * np.pi / SIDES] for x, y, z, k in t]; tip = bm.verts.new(top[:3]); place = lambda i, j: ((c + 5 + (W - 10) * i / SIDES) / N, (r + 5 + (H - 10) * j) / N); high = np.append((t[:, 2] - t[0, 2]) / (TO - t[0, 2]), 1)
+        t = np.array(t); t = np.r_[[t[0] + (-.003, 0, -.005, 0)], t[[0, 2, 4]]]; t[:, 3] = THICK * np.array([1, 1, .76, .40]); h = np.linspace(0, 1, 4); out = np.sign(t[0, 1]); t[:, 1] += out * .0035 * h ** 2; t[:, 0] += .0045 * np.sin(np.pi * h) - .002; top = t[-1] + (-.0035, -out * .001, 0, 0); top[2] = TIP
+        ring = [[bm.verts.new((x + k * np.cos(a), y + k * np.sin(a), z)) for a in np.arange(SIDES) * 2 * np.pi / SIDES] for x, y, z, k in t]; tip = bm.verts.new(top[:3]); place = lambda i, j: ((c + 5 + (W - 10) * i / SIDES) / N, (r + 5 + (H - 10) * j) / N); high = np.append((t[:, 2] - t[0, 2]) / (TIP - t[0, 2]), 1)
         for j in range(len(t)):
             for i in range(SIDES):
                 n = (i + 1) % SIDES; q = [(ring[j][i], place(i, high[j])), (ring[j][n], place(i + 1, high[j]))] + ([(ring[j + 1][n], place(i + 1, high[j + 1])), (ring[j + 1][i], place(i, high[j + 1]))] if j + 1 < len(t) else [(tip, place(i + .5, 1))]); f = bm.faces.new([v for v, _ in q]); f.smooth = True

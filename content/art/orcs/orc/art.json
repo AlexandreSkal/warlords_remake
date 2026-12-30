@@ -370,12 +370,52 @@
             "views/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:10:10.766Z",
+          "author": "claude",
+          "note": "Wrist cloth without the yellow stain, folds kept, no paint on the arm; eyes a deeper amber; no shine under the brow",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1016380,
+              "sha256": "34ba7dffb27e42972b131b0f10e1bc7b3d98c319c62a47496a7ec3f78cd55af2"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4821858,
+              "sha256": "1e8b886020fd155c4437101b4aa3c264e1eda68619b034d7dd008ba71ac4ef2f"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33043220,
+              "sha256": "18cff2dbd1746386f3d7a367cdc8a3736fd2bbead500ef23fd07ae96ac701bc1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c712-d93b-7090-b181-01451328408b"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "model/sword": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -437,7 +477,12 @@
           "sources": [
             "views/sword@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Guard and pommel are calm iron now, no white areas, slivers or copy of the ridge; outline, notch, hooked point, round guard and grip follow the approved views; closed mesh, 7,464 triangles",
+            "date": "2026-12-30T13:59:46.166Z"
+          }
         }
       ]
     },
@@ -550,6 +595,57 @@
             "model/sword@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:10:11.675Z",
+          "author": "claude",
+          "note": "Hem of the hood with more triangles; hood, neck and ears coloured by what the high model shows from outside; folded faces have texels of their own; curved pointed tusks",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1002790,
+              "sha256": "d330e72e905ad21482f54562f18030c6c5093ec63c3b4736201c1d3db85567f7"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4704221,
+              "sha256": "0b7b7827d01768339b1afd5266cd3301d2dce2ba194ebb711e2ac4b7f535f1b8"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519744,
+              "sha256": "baa13400ea28e56796cb15e0dd21da0c0d0154f6de8270397ed4e43c84a4e90c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18474200,
+              "sha256": "f778061000d486cdd19d6bb74ab480b2e61402659720476eb0cf4e86178b2d4c"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4345480,
+              "sha256": "68a1aab0ba8f3d1dee6d40559552133fe3977808e565e5cde16ccfe039416595"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/sword@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -653,8 +749,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -784,7 +880,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All eight WBC2 lines, recipe D, -18 LUFS, no clipping, only quiet cut at the ends; no person heard it",
+            "date": "2026-12-30T13:59:46.221Z"
+          }
         }
       ],
       "title": "Voice"
