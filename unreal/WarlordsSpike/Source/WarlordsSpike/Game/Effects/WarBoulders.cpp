@@ -177,8 +177,9 @@ float UWarBoulders::Overlap() const
 	return Deepest;
 }
 
-void UWarBoulders::Part(int32 Index)
+bool UWarBoulders::Part(int32 Index)
 {
+	bool bTouched = false;
 	FBoulder& One = Boulders[Index];
 	for (int32 Each = 0; Each < Boulders.Num(); ++Each)
 	{
@@ -193,6 +194,7 @@ void UWarBoulders::Part(int32 Index)
 		{
 			continue;
 		}
+		bTouched = true;
 		const FVector Off = Between.GetSafeNormal2D(UE_SMALL_NUMBER, One.Speed.GetSafeNormal2D(UE_SMALL_NUMBER, FVector::RightVector));
 		const float Short = FMath::Sqrt(FMath::Max(FMath::Square(Apart) - FMath::Square(float(Between.Z)), 0.f)) - float(Between.Size2D());
 		const float Share = Other.bSinks ? 1.f : 0.5f; // the one in the ground stays where it is
@@ -207,8 +209,13 @@ void UWarBoulders::Part(int32 Index)
 			Show(Each, UWarSight::Hides(GetWorld(), Other.At));
 		}
 	}
+	if (!bTouched)
+	{
+		return false;
+	}
 	One.At.Z = FMath::Max(float(One.At.Z), GroundAt(One.At) + One.Size * Wide);
 	if (One.State != EState::Flies) { Show(Index, UWarSight::Hides(GetWorld(), One.At)); }
+	return true;
 }
 
 void UWarBoulders::Trail(const FBoulder& One, const FVector& Was)
@@ -271,13 +278,12 @@ void UWarBoulders::Tick(float DeltaTime)
 		FBoulder& One = Boulders[Index];
 		if (One.State == EState::Falls)
 		{
-			bPushed = true;
 			const FVector Was = One.At;
 			const bool bFlew = One.bMissed;
 			for (float Left = FMath::Min(DeltaTime, 0.25f); Left > 0.f; Left -= 0.02f)
 			{
 				Roll(One, FMath::Min(Left, 0.02f));
-				Part(Index);
+				bPushed |= Part(Index);
 			}
 			if (bFlew && !UWarSight::Hides(GetWorld(), One.At)) { Trail(One, Was); }
 			Show(Index, UWarSight::Hides(GetWorld(), One.At));
@@ -301,9 +307,10 @@ void UWarBoulders::Tick(float DeltaTime)
 	// One that is pushed may meet a third.
 	for (int32 Time = 0; bPushed && Time < 4; ++Time)
 	{
+		bPushed = false;
 		for (int32 Index = 0; Index < Boulders.Num(); ++Index)
 		{
-			if (Boulders[Index].State == EState::Falls || (Boulders[Index].State == EState::Lies && !Boulders[Index].bSinks)) { Part(Index); }
+			if (Boulders[Index].State == EState::Falls || (Boulders[Index].State == EState::Lies && !Boulders[Index].bSinks)) { bPushed |= Part(Index); }
 		}
 	}
 }

@@ -52,8 +52,8 @@ private:
 
 	void Ended(const FWarShot& Shot, const FVector& At);
 	int32 Free();
-	/** Those on the ground do not go through each other: the one that comes pushes the other aside. */
-	void Part(int32 Index);
+	/** Those on the ground do not go through each other: the one that comes pushes the other aside. False when it touched none. */
+	bool Part(int32 Index);
 	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
 	void Roll(FBoulder& One, float DeltaTime);
 	/** The dirt that hangs on it in the air, on the way from Was. */
