@@ -1,7 +1,7 @@
 ---
 id: T633
 title: Concepts, T-poses and views of all units and buildings of the Orcs
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T633-orc-concepts-views
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Read and approve the base prompt on /races/orcs/reference; look at the units and buildings on /races/orcs and say what to change
 ---
 
 ## Goal
@@ -61,3 +59,13 @@ It is retired. From then on each drawing is sent by itself and looked at before 
   - the Gobshooter has no right side: it is the left one mirrored, without the crank.
 - Not done: building stages, 3D, voices, portraits of the hero, tack of the wolf. No art step is marked.
 - No independent reviewer ran.
+
+## Owner's approval
+
+- Owner, 2026-12-30 (chat), after the report with the faults above: "Aprovado. Segue para Fazer Tudo e inserir o hub". Recorded by the agent on
+  the owner's word: every concept, T-pose, gear, view and level card of the 21 pieces, and the steps `options`, `concept`, `gear`, `views`.
+- Left in review on purpose, because their sides are mirrored and would spoil a 3D model: `views/body`, `views/level-2`, `views/level-3` of
+  the Orchold and `views/body` of the Shaman's Hut. The next run draws them again.
+- The Gobshooter stops after `concept`: as a machine it has no `concept/body`, which the step `gear` wants, so `gear` and `views` stay open.
+- The base prompt is approved in the Hub only, by the owner or by the reviewer of a "Do the whole race" run.
+- The run itself is started by the owner in the Hub (`/races/orcs`, "Do the whole race"): agents may not press it, and it needs a paired device.
