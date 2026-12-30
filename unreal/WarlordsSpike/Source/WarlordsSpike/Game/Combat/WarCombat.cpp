@@ -693,12 +693,11 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 			});
 		};
 		const FVector Out = (From - Centre).GetSafeNormal2D();
-		if (Mine.SeatTarget != &Target || Mine.SeatUntil <= Now() || !Free(Centre + Mine.SeatOffset)
-			|| (Mine.SeatOffset | Out) < -0.1f * Ring)
+		if (Mine.SeatTarget != &Target || Mine.SeatUntil <= Now() || !Free(Centre + Mine.SeatOffset))
 		{
 			Mine.SeatUntil = 0.0;
 			const FVector Side(-Out.Y, Out.X, 0.f);
-			for (float Angle : {0.f, 60.f, -60.f, 90.f, -90.f, 35.f, -35.f})
+			for (float Angle : {0.f, 60.f, -60.f, 90.f, -90.f, 35.f, -35.f, 120.f, -120.f, 145.f, -145.f, 170.f, -170.f})
 			{
 				const float Radians = FMath::DegreesToRadians(Angle);
 				const FVector Offset = Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
@@ -719,7 +718,18 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 			}
 		}
 		Mine.SeatUntil = Now() + 0.4;
-		return Unit->Walk(Centre + Mine.SeatOffset, Reach * 0.2f);
+		// Crossing the centre to get to the far side would drive the rear
+		// rank into its allies. Follow the outer arc until the inward lane opens.
+		const FVector Goal = Centre + Mine.SeatOffset;
+		const FVector Side(-Out.Y, Out.X, 0.f);
+		const double Across = Mine.SeatOffset | Side;
+		if ((Mine.SeatOffset | Out) < 0.5 * Ring && FMath::Abs(Across) > 1.0)
+		{
+			const float Outside = Ring + 2.f * Radius + 40.f;
+			const FVector Around = Centre + Outside * (0.8 * Out + FMath::Sign(Across) * 0.6 * Side);
+			return Unit->Walk(Around, 15.f);
+		}
+		return Unit->Walk(Goal, Reach * 0.2f);
 	};
 	if (Approach() == EWarWalk::Blocked)
 	{

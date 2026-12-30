@@ -61,6 +61,24 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatRearRankTest, "Combat.RearRank")
+bool FWarCombatRearRankTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	// Five stationary allies occupy the whole near half of the target's perimeter.
+	for (const FVector2D& P : {FVector2D(-144, 0), FVector2D(-102, 102), FVector2D(-102, -102), FVector2D(0, 144), FVector2D(0, -144)})
+	{
+		Test.Dummy(TEXT("dwarf-infantry"), 1, P.X, P.Y);
+	}
+	UWarUnit* Rear = Test.Unit(TEXT("dwarf-infantry"), 1, -360.f, 0.f);
+	Test.Order(*Rear, EWarOrder::Attack, Enemy);
+	Test.Run(1.f);
+	TestTrue(FString::Printf(TEXT("second rank rounds the occupied arc: %.1f, %.1f"), Rear->Place().X, Rear->Place().Y), FMath::Abs(Rear->Place().Y) > 50.f);
+	TestTrue(TEXT("finds the open side and attacks the ordered enemy"), Test.Until([&] { return Enemy->Hits < Enemy->MaxHits; }, 10.f) >= 0.f);
+	return true;
+}
+
 WAR_TEST(FWarCombatAdvanceTest, "Combat.Advance")
 bool FWarCombatAdvanceTest::RunTest(const FString&)
 {
