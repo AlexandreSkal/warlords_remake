@@ -20,7 +20,7 @@ REGIONS = {
     "earth": (3072, 1664, 512, 384, 6.0), "mud": (3584, 1664, 256, 384, 3.0), "oldiron": (3840, 1664, 256, 384, 2.0),   # the wall, clay and iron of the Prison (T687)
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
     "archdoor": (2048, 2048, 512, 512, None), "plankdoor": (2560, 2048, 512, 512, None), "mudfold": (2048, 2560, 1024, 512, 6.5),   # the wall of the Hovel took half the room of the two doors (T689)
-    "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 512, None), "redwall": (0, 3072, 512, 512, 3.6), "burntskull": (512, 2560, 512, 1024, None),
+    "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 512, None), "redwall": (0, 3072, 512, 512, 3.6), "burntskull": (512, 2560, 512, 512, None), "ogreskull": (512, 3072, 512, 512, None),   # the skull of the Totem (T691) took half the room of the burnt one, the wall of the Orc Tower (T690) that of the other
     "thatch": (3584, 2048, 256, 256, 1.5), "ember": (3712, 2432, 128, 64, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3584, 2560, 256, 256, 1.0),
     "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3840, 2304, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
@@ -217,6 +217,11 @@ def main():
         drawing("skull", relief=5, rough=.65)
         drawing("burntskull", relief=5, rough=.65)
 
+    if (src / "ogreskull.png").exists():
+        drawing("ogreskull", relief=4, rough=.65)
+        x, y, w, h, _ = REGIONS["ogreskull"]                 # only the embers in its eyes give light
+        c = color[y:y + h, x:x + w]
+        glow[y:y + h, x:x + w] = c * np.clip((c[..., 0] - 2.6 * c[..., 1] - .30) * 5, 0, .75)[..., None]
     w, h = inner("iron")
     a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
     rust = np.clip((b - .5) * 4, 0, 1)[..., None] * .5

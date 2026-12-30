@@ -553,7 +553,7 @@
     "range": 12,
     "speed": 4
    },
-   "footprint": {"width": 3, "depth": 2},
+   "footprint": {"width": 3, "depth": 2, "over": {"front": 0.2, "back": 0.2}},
    "rules": [
     {
      "mechanic": "allowed-targets",

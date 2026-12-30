@@ -308,7 +308,8 @@
       "state": "made",
       "units": [
         "dwarves/atdx",
-        "humans/titan-human"
+        "humans/titan-human",
+        "orcs/totem"
       ],
       "tells": "Who struck, and when he dies: get away from him, friends too.",
       "ours": [

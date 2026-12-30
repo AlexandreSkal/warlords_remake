@@ -475,6 +475,9 @@ bool FWarOrcsTowersTest::RunTest(const FString&)
 		const FWarFighter Walks = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("dwarf-infantry"))), Flies = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("pegasus")));
 		TestTrue(FString(Tower) + TEXT(" shoots at fliers only"), WarRules::CanStrike(Now, Flies) && !WarRules::CanStrike(Now, Walks));
 	}
+	// The eyes of its skull, at the size of the match (T691).
+	const FVector2f Eyes = Test.Combat.Fighter(*Test.Building(TEXT("totem"), 1, -3000.f, 9000.f)).Arms->Leaves;
+	TestTrue(TEXT("the lightning of a Totem leaves the eyes of its skull"), FMath::IsNearlyEqual(Eyes.X, 54.f, 12.f) && FMath::IsNearlyEqual(Eyes.Y, 523.f, 12.f));
 	const FWarFighter Rocks = Test.Combat.Fighter(*Test.Building(TEXT("orc-tower"), 1, 3000.f, 9000.f));
 	TestTrue(TEXT("the tower throws rocks at all"), Rocks.Missile && Rocks.Missile->Id == TEXT("rock") && WarRules::CanStrike(Rocks, WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("dwarf-infantry")))));
 	UWarUnit* Bird = Test.Dummy(TEXT("pegasus"), 2, 600.f, 9000.f);

@@ -8,6 +8,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`; 
 | `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
 | `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn` (`root` closes one that lies about), `chain`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
 | `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of clay, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip |
+| `make_ogre_skull.py`, `ogre_skull.npz` | The man-like skull of an ogre with embers in its eyes, `b.skull(..., ogre=True, lit=False)` without them (Totem, T691); its GLB of Tripo: `warlords-media/art/orcs/totem/work/skull/` |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
 | `make_mudfold.py` | The wall picture `mudfold` (folds of mud, lime at the foot) out of the approved sides of the Hovel (T689): the way to keep the detail of a drawing that a material does not have |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
@@ -35,7 +36,7 @@ building to measure by. `sheet-front`, `sheet-corner` and `sheet-back` are for t
 
 `b.scaffolds` (level 1) and `b.climb` (the climb to a higher level) are runs of scaffold: only where something changes, clear of posts and roof.
 
-A design may also set `b.crane` (place, hook, height, where its eight loads are set down, `cargo` "logs"), `b.stock` (its own stock in front) and
+A design may also set `b.crane` (place, hook, height, where its eight loads are set down, `cargo` "logs"; a load of `cargo` may be a function `(b, foot, hook)` that draws a part of the building itself, `sling` the length of its ropes, `down` when the crane is taken away: `../totem.py`), `b.stock` (its own stock in front) and
 `b.while_working` (pieces that are there only during the work): `../goblin_tower.py` does (T686). `oldshield1`, `oldshield2`: worn shields without the sign.
 
 For a building of brick: `b.stock_at` (x, y) and `b.stock_of = "loose bricks"`. `b.smoke_colour` with `b.smoke` gives coloured steam.
