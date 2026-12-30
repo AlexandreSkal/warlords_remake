@@ -700,7 +700,6 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	if (UWarUnit* Unit = Cast<UWarUnit>(&Body))
 	{
 		Unit->Halt();
-		Unit->Face(Front(Target, Body.Place()));
 	}
 	// Blow follows blow without losing the rest of a step.
 	const double Start = Match->Seconds() - Mine.EndsAt < War::StepSeconds ? Mine.EndsAt : Match->Seconds();
@@ -733,6 +732,20 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 		return false;
 	}
 	UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	// Turn during the wind-up without delaying the damage or moving the target of the blow.
+	if (Unit && Mine.Struck.IsValid() && !Mine.bLanded)
+	{
+		const FVector Way = Front(*Mine.Struck, Body.Place()) - Body.Place();
+		if (Way.SizeSquared2D() > 0.01)
+		{
+			const float Yaw = Body.GetOwner()->GetActorRotation().Yaw;
+			const float Next = FMath::FixedTurn(Yaw, float(Way.Rotation().Yaw), 720.f * War::StepSeconds);
+			if (!FMath::IsNearlyZero(FMath::FindDeltaAngleDegrees(Yaw, Next)))
+			{
+				Body.GetOwner()->SetActorRotation(FRotator(0.f, Next, 0.f));
+			}
+		}
+	}
 	URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
 	if (!Mine.bClip && Now() >= Mine.ClipAt)
 	{

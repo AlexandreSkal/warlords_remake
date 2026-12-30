@@ -61,6 +61,22 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatTurnTest, "Combat.Turn")
+bool FWarCombatTurnTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, -120.f, 0.f);
+	Axe->GetOwner()->SetActorRotation(FRotator::ZeroRotator);
+	Test.Order(*Axe, EWarOrder::Attack, Enemy);
+	Test.Run(War::StepSeconds);
+	const float Turn = FMath::Abs(Axe->GetOwner()->GetActorRotation().Yaw);
+	TestTrue(TEXT("starts turning without snapping backwards"), Turn > 0.f && Turn < 90.f);
+	Test.Run(0.4f);
+	TestTrue(TEXT("faces the opponent during the swing"), Axe->GetOwner()->GetActorForwardVector().X < -0.99f);
+	return true;
+}
+
 WAR_TEST(FWarCombatAttackTest, "Combat.Attack")
 bool FWarCombatAttackTest::RunTest(const FString&)
 {
