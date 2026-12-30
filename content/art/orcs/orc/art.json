@@ -25,6 +25,11 @@
       "done": "2026-12-30T11:49:48.468Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T14:14:42.167Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -291,8 +296,8 @@
       "title": "Sword"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -409,7 +414,12 @@
           "sources": [
             "views/body@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Skin green up to both edges of the wrist cloth, folds back, eyes and tusks right; agrees with the approved views and concept; thin yellow threads in the folds are only a remark",
+            "date": "2026-12-30T14:14:41.864Z"
+          }
         }
       ]
     },
