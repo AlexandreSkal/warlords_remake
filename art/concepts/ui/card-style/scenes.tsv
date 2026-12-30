@@ -40,16 +40,16 @@ human-black-mage	leader-humans	in the darker end of the hall.	d-human-white-mage
 human-titan	titan	on a dark hill, small far banners of an army below.	d-titan.png
 human-pegasus	flier	over the clouds, the wings spread.	d-griffon.png
 human-palace	building	on dark open ground, low hills far behind.	d-citadel.png
-human-barracks	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-smithy	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-stable	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-archery-range	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-market	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-cathedral	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-library	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-tower	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-palace-2	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-palace-3	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-palace-4	building	on dark open ground, low hills far behind.	d-human-palace.png
-human-palace-5	building	on dark open ground, low hills far behind.	d-human-palace.png
+human-barracks	building	on dark open ground, low hills far behind.	d-citadel.png
+human-smithy	building	on dark open ground, low hills far behind.	d-citadel.png
+human-stable	building	on dark open ground, low hills far behind.	d-citadel.png
+human-archery-range	building	on dark open ground, low hills far behind.	d-citadel.png
+human-market	building	on dark open ground, low hills far behind.	d-citadel.png
+human-cathedral	building	on dark open ground, low hills far behind.	d-citadel.png
+human-library	building	on dark open ground, low hills far behind.	d-citadel.png
+human-tower	building	on dark open ground, low hills far behind.	d-citadel.png
+human-palace-2	building	on dark open ground, low hills far behind.	d-citadel.png
+human-palace-3	building	on dark open ground, low hills far behind.	d-citadel.png
+human-palace-4	building	on dark open ground, low hills far behind.	d-citadel.png
+human-palace-5	building	on dark open ground, low hills far behind.	d-citadel.png
 barbarian	archer-barbarians	on a snowy slope, dark crags behind, wind and drifting snow.	d-crossbow.png

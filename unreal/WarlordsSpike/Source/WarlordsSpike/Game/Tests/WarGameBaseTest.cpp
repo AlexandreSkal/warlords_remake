@@ -123,7 +123,7 @@ WAR_TEST(FWarOrdersTest, "Base.Orders")
 bool FWarOrdersTest::RunTest(const FString&)
 {
 	FWarTestWorld Test;
-	UWarUnit* Unit = Test.Unit(TEXT("knight"), 1, 0.f, 0.f); // no model yet, so a plain figure, which starts at once
+	UWarUnit* Unit = Test.Unit(TEXT("dark-rider"), 1, 0.f, 0.f); // no model yet, so a plain figure, which starts at once
 	Test.Run(0.5f);
 	FWarOrder Move;
 	Move.Place = FVector(700.f, 0.f, 0.f);

@@ -8,7 +8,10 @@ IFS=$'\t' read -r _ pictures shows < <(grep -P "^$name\t" "$here/cards.tsv")
 work=$(mktemp -d "${TMPDIR:-/tmp}/card-XXXXXX"); trap 'rm -rf "$work"' EXIT
 args=(); n=0
 for each in $pictures; do
-  n=$((n+1)); magick "$root/$each" -background '#26221f' -flatten -resize 1024x1024 "$work/subject-$n.png"; args+=(-i "subject-$n.png")
+  file=$root/$each
+  # "wbc2:BKP0" is the building of the old game: view, outline and parts come from it (T642).
+  [[ $each != wbc2:* ]] || file=${HUB_REFERENCE_DIR:-$root/reverse-engineering/extracted}/icons/buildings/${each#wbc2:}.png
+  n=$((n+1)); magick "$file" -background '#26221f' -flatten -resize 1024x1024 "$work/subject-$n.png"; args+=(-i "subject-$n.png")
 done
 # "anchor:" of the style names finished cards of the set, in the repository or in the folder of the drawings.
 n=0

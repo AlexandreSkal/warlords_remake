@@ -47,9 +47,18 @@
 - Artifact sets (`0x4082f0`, id / 3): 0 Sirian XP x2, 3 Snake assassination
   +10, 4 Dwarven garrison bonus x3, 5 Elvenkind mana +3 levels, 6 Vampiric life
   drain, 7 Elcor recovery +3 levels and no poison or disease.
+- Worn slots (`0x557c80`, item type to slot): 0 helm or crown, 1 armor or necklace, 2 sword or staff, 3 shield or
+  banner, 4 and 5 ring or gem, 6 boots; 7 to 10 are the backpack. So a banner takes the hand of the shield, and an
+  armor the place of a necklace.
+- `Item.cfg` has 24 artifacts and no ring among them, because two rings can be worn. Its text gives the Flame set
+  immunity to fire damage and the Ice set immunity to magic damage.
+- 16 more names are in the program for the events of scenarios (`0x4a79a0`): Gandy's Staff, Sirian's Armor, The Banner of
+  Rage, Boots of Speed, Darksword, Dragonblade, Helm of Command, Liche's Crown, Orcish Banner, Ring of Grak, Ring of
+  Life, Selentine Crown, Shield of Light, Spear of Ankh, Sword of Light, Sword of Thalas.
+- Any other item is made at random: a type and up to three skill bonuses, with a name from them.
 - Rules in words: `content/mechanics-map/heroes.json`.
 
 ## Open
 
-- Powers of the Flame (1) and Ice (2) sets.
+- The code of the powers of the Flame (1) and Ice (2) sets.
 - The +1 beside a new hero's damage.

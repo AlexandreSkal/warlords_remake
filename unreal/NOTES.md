@@ -687,7 +687,8 @@ Solids written by script, no Tripo: `art/models/humans/buildings/`. All of them 
 3. `verify_move.py` checks the work, `film.py` and `show.py` draw it for the Hub, `art/concepts/humans/buildings/publish.sh` puts all of it there.
 
 A checkout needs the folders `ArcheryRange` to `Tower`, `Palace2` to `Palace5` and `HumanBuildings` in `Content/Warlords`, the units `Pikeman`, `Squire`,
-`WhiteMage`, `RedMage`, `BlackMage`, and `make_effects.py` for the magic of the mages. Without them `Warlords.Game.Humans` fails.
+`WhiteMage`, `RedMage`, `BlackMage`, `Mercenary`, `Knight`, `KnightLord`, `Pegasus`, `TitanHuman`, `HumanHero`, and `make_effects.py` for the magic of the mages. Without them `Warlords.Game.Humans` fails.
+`film_effects.sh <out-dir> humans 300 2900` films the last six as they run, strike and fall; `human-titan-death 150 3400` the end of the Titan.
 
 ## Mines: the Ore Mine (T381)
 

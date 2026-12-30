@@ -1,0 +1,6 @@
+Use your image generation tool to draw ONE square picture of ONE item for the inventory of a hero in a dark medieval fantasy strategy game, then copy it as out.png into the current folder. Run nothing else.
+
+Look: a real object, photographed in a studio, believable materials with wear from use: forged steel, bronze, leather, wood, cloth, bone. Grim, heavy and hand made, the quality of the item pictures of a modern dark action RPG. Not a cartoon, not a toy, not shiny plastic, not thin or fragile parts.
+Shape: a clear silhouette that is still read at 100 pixels. Few large forms before small ornament. It must be possible to build it as one solid 3D model: no loose floating pieces, nothing see-through except where the text says so.
+Picture: the whole object, centred, nothing cut off, filling about 85% of the picture. Straight, orthographic, no perspective. Even soft light from the upper left and a thin rim light so that dark edges stay apart from the background. Background: one flat plain dark grey, #2c2c2c, with no texture, floor, shadow, frame or vignette.
+Never: hands, a person, a mannequin, letters, words, numbers, sparkles, smoke, flames or light rays outside the object. An own design: copy no item, emblem or logo of another game or film.
