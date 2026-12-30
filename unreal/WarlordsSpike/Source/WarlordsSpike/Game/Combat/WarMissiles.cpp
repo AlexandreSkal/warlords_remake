@@ -162,6 +162,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 	{
 		return;
 	}
+	Shot.bLanded = true;
 	UWarBody* Hit = nullptr;
 	float Best = StrayLanding;
 	Combat->Near(Shot.To, StrayLanding, [&](UWarBody& Body)

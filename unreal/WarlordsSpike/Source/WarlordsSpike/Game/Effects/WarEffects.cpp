@@ -434,42 +434,33 @@ void UWarEffects::Kick(const FVector& At, const FVector& Way)
 		New.Age = 0.12f; // to be seen on the first frame
 		New.Size = FMath::FRandRange(40.f, 62.f);
 		New.Grown = FMath::FRandRange(105.f, 170.f);
-		New.Strength = 1.f;
+		New.Strength = 2.98f; // rags of dust
 		Puff(New);
 	}
 }
 
 void UWarEffects::Plunge(const FVector& Ground)
 {
-	for (int32 Index = 0; Index < 28; ++Index)
+	constexpr int32 Jets = 15;
+	for (int32 Index = 0; Index < Jets * 2; ++Index)
 	{
-		const bool bHeart = Index < 12;
+		// Two rings of jets round him that lean outwards, so that he is seen between them.
+		const bool bTall = Index < Jets;
+		const float Turn = (Index + FMath::FRandRange(-0.35f, 0.35f)) * UE_TWO_PI / Jets;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
 		FWarPuff New;
 		New.Kind = EWarPuff::Dust;
-		const float Turn = Index / 16.f * UE_TWO_PI + FMath::FRand() * 0.4f;
-		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
-		New.At = Ground + (bHeart ? Aside(34.f, 22.f) : Out * 42.f + FVector(0.f, 0.f, 24.f));
-		New.Speed = bHeart ? Aside(50.f, FMath::FRandRange(60.f, 290.f)) : Out * FMath::FRandRange(50.f, 140.f) + FVector(0.f, 0.f, FMath::FRandRange(110.f, 260.f));
-		New.Falls = 420.f;
-		New.Seconds = FMath::FRandRange(0.6f, 1.05f);
-		New.Size = FMath::FRandRange(44.f, 64.f);
-		New.Grown = FMath::FRandRange(95.f, 140.f);
-		New.Strength = 3.9f; // 3: earth in streaks
+		New.At = Ground + Out * (bTall ? FMath::FRandRange(48.f, 66.f) : FMath::FRandRange(40.f, 80.f)) - FVector(0.f, 0.f, 6.f);
+		New.Speed = (Out * FMath::FRandRange(0.5f, bTall ? 0.9f : 1.6f) + FVector(0.f, 0.f, 1.f)).GetSafeNormal() * 100.f; // only its way
+		New.Falls = 170.f;
+		New.Seconds = FMath::FRandRange(0.8f, 1.3f);
+		New.Size = bTall ? FMath::FRandRange(26.f, 40.f) : FMath::FRandRange(34.f, 52.f);
+		New.Grown = bTall ? FMath::FRandRange(95.f, 185.f) : FMath::FRandRange(45.f, 80.f);
+		New.Strength = 3.95f; // 3: a jet of earth
+		New.Age = 0.03f;
 		Puff(New);
 	}
-	for (int32 Index = 0; Index < 8; ++Index)
-	{
-		FWarPuff New; // what hangs in the air for a moment
-		New.Kind = EWarPuff::Dust;
-		New.At = Ground + Aside(45.f, 25.f);
-		New.Speed = Aside(70.f, FMath::FRandRange(15.f, 60.f));
-		New.Seconds = FMath::FRandRange(1.f, 1.6f);
-		New.Size = 60.f;
-		New.Grown = FMath::FRandRange(120.f, 170.f);
-		New.Strength = 3.45f;
-		Puff(New);
-	}
-	Stain(EWarStain::Dent, Ground, 85.f, 0.85f);
+	Stain(EWarStain::Dent, Ground, 85.f, 0.35f);
 }
 
 void UWarEffects::Thud(const FVector& At, float Size)

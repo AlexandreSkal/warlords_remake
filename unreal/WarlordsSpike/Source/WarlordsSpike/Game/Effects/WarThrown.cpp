@@ -24,6 +24,7 @@ namespace
 	constexpr int32 ThrownNumbers = 19; // as M_FxThrown reads them
 	constexpr float Onward = 60.f;      // cm he goes on from where he strikes nobody
 	constexpr float Back = 90.f;        // cm he drops back from whom or what he strikes, or he would go through it
+	constexpr float Beside = 55.f;      // and to one side of him, one after the other left and right
 	constexpr float FallSeconds = 0.24f; // until he is on the ground: Falls of fx_thrown_place.ush
 	constexpr int32 MostWisps = 9;      // of the dust he carries off: only as he leaves, or a long battle has room for nothing else
 	constexpr float WispSeconds = 0.09f;
@@ -209,9 +210,9 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	}
 	FLook& Look = Looks[Flight.Kind];
 	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-	const float Struck = UWarShafts::SeenToStrike(Shot);
+	const float Struck = Shot.bLanded ? Shot.Seconds : UWarShafts::SeenToStrike(Shot);
 	const FVector Place = Shot.At(Struck);
-	FVector Rest = Place + Way * (Shot.Struck.IsEmpty() ? Onward : -Back);
+	FVector Rest = Place + (Shot.bRiderLives ? FVector::ZeroVector : Shot.bLanded || Shot.Struck.IsEmpty() ? Way * Onward : Way * -Back + FVector(-Way.Y, Way.X, 0.f) * (Shot.Id % 2 ? -Beside : Beside));
 	FHitResult Hit;
 	const FVector Up(0.f, 0.f, 1500.f);
 	// Units are pawns and buildings are WorldDynamic, so only the land answers.
@@ -223,6 +224,6 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	Write(Look, Flight.Index, Shot, Flight.Born, Ends, Gone, Rest);
 	if (!UWarSight::Hides(GetWorld(), Place))
 	{
-		Strikes.Add({Ends + FallSeconds, Ground}); // the earth flies up under him, when he is there
+		Strikes.Add({Shot.bRiderLives ? 0.0 : Ends + FallSeconds, Ground}); // the earth flies up under him, when he is there; who lives stands there now
 	}
 }

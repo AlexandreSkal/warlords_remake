@@ -3221,8 +3221,8 @@
       ]
     },
     "animation/attack": {
-      "approved": "v005",
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3569,7 +3569,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA06"
+          "code": "VA06",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Film as v005; between the frames nobody shrinks in the seat any more, checked in the game film; checks not weakened",
+            "date": "2026-12-30T18:06:43.200Z"
+          }
         }
       ]
     },
@@ -4106,6 +4111,41 @@
             "vfx/concept@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T18:24:17.146Z",
+          "author": "claude",
+          "note": "A crown of separate jets, rooted in the ground round him and leaning outwards, dark at the foot and paler at the tips; he is seen in the middle. Darker clods fly past it and lie about. He falls to one side of whom he hits. The dust of the wheels is torn.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8896099,
+              "sha256": "4d1897b3b4a913840437be5ed15df0ae43f201cf7a8c03c29cee143b5fe6e6e8"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3586358,
+              "sha256": "4d6fb1fba3ff1dd06b59e052b3bd962880d10fb80db1b6d2b5854dc324bc94ff"
+            }
+          ],
+          "tool": {
+            "name": "Unreal",
+            "version": "5.9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA03"
         }
       ]
     }

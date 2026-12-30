@@ -15,6 +15,6 @@ struct FRock
 float3 far = (float3(XY, ZW.x) - 0.5) * 3.0 + Seed * 37.0;
 float broad = rock.Noise(far), fine = rock.Noise(far * 5.0), grain = rock.Noise(far * 17.0);
 float3 stone = lerp(Dark, Pale, saturate(broad * 0.6 + fine * 0.4 + grain * 0.25 - 0.12));
-if (Seed > 2.0) return lerp(float3(0.045, 0.030, 0.019), float3(0.115, 0.080, 0.050), saturate(fine * 0.6 + grain * 0.5 - 0.1)); // a clod of earth (T675)
+if (Seed > 2.0) return lerp(float3(0.024, 0.016, 0.010), float3(0.075, 0.051, 0.032), saturate(fine * 0.6 + grain * 0.5 - 0.1)); // a clod of earth (T675)
 float crack = abs(rock.Noise(far * 1.4 + 11.0) - 0.5);
 return stone * lerp(0.45, 1.0, smoothstep(0.0, 0.05, crack));

@@ -22,6 +22,7 @@ struct FWarShot
 	FVector To = FVector::ZeroVector;
 	const FWarMissileKind* Kind = nullptr;
 	bool bHarmless = false;            // only to be seen
+	bool bLanded = false;              // nobody stopped it: it came down at To
 	bool bRiderLives = false;          // who was thrown is a unit again (WarMissiles::Land)
 	int32 Damage = 0;                  // above 0 it does this before the armor, whatever its shooter does
 	int32 BlastDamage = 0;             // above 0 it flies over all and hurts everybody around the place where it lands, friends too
