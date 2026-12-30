@@ -10,7 +10,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
-- `check_backs.py <light.npz>`: faces seen from behind, where the game draws nothing (shields had no back). Frayed strands have two faces and do not count.
+| `check_backs.py` | Fails when faces are seen from behind, where the game draws nothing (shields had no back). Takes `<light.npz>`; frayed strands have two faces and do not count |
 | `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
 | `prompts.md` | The prompts of the pictures |
 
