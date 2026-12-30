@@ -129,7 +129,7 @@ private:
 	void Animate(FUnit& Unit, float Blend, float DeltaTime);
 	/** Army: where units that walk there truly are, or null. bAll: also when the unit itself did not move. */
 	void Move(FUnit& Unit, const class URTSUnitMovement* Army, bool bAll);
-	/** A machine leans with the ground under its wheels: At, its middle, and how it is turned. False when it stands upright. */
+	/** A machine leans with the ground under its wheels, a fallen body with that it lies on: At, its middle, and how it is turned. False when it stands upright. */
 	bool Lean(FUnit& Unit, const FVector& At, const FQuat& Turned);
 	/** Whether its own meshes draw it, which the movement has to know. */
 	void Tell(const FUnit& Unit) const;
