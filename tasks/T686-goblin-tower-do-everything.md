@@ -34,7 +34,8 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 | Logs, pointed tips, rope, rails | reuse | `kit.log`, `kit.rope` |
 | Blue shield with the sign | adapt: a wider iron boss and a rusty rim | `kit.shield` |
 | Old shield, pale and black wedges | new by script | from materials of the kit; no shield made so far looks like it |
-| Beast skull | adapt: same head, its horns taken off and higher ones put on | `kit/skull.npz`, from `minotaurs/horned-skull model/staff@v001` |
+| Beast skull | adapt: head of the staff cut free, muzzle longer, mouth and eyes opened, ivory horns; a second skull of the kit, that of the Orchold is unchanged | `minotaurs/horned-skull model/staff@v001`, `kit/make_skull.py ... ox` -> `kit/ox_skull.npz` |
+| Earth and wedge stones of the work | reuse | `kit.heap`, `kit.stone` |
 | Platforms, hatch, ladder | new by script | boards and poles of the kit |
 | Scaffold, crane | reuse | `kit/site_orcs.py`; the crane lifts logs here |
 | Stock | adapt | logs, boards and shields in place of boulders and hides |
@@ -42,3 +43,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 | Whole building in high detail | the solid, no Tripo | as the Orchold and the Humans |
 
 ## Done and next
+
+- Card: first drawing refused (one post missing), second approved: `picture/card` v001.
+- Stages: v001 refused (braces ended under the beams), v002 answers it. First reuse check refused the skull; it now starts from the staff itself.
+- Checks of the solid: scaffold 0 touch, movement 0.04 mm, load of the crane 0 touch. `check_backs.py` finds 66 of 80,815 rays (0.08 %, its
+  limit is 0.05 %): grazing edges of shields and ropes, two at most in one place.
+- Pictures of the kit: `pole` is now 512 px; the room holds `wornlog`, `oxskull`, `oldshield1/2`. Nothing else moved.

@@ -46,7 +46,7 @@ for level in map(int, levels or (1, 2, 3, 4, 5)):
     out = 0
     for p in b.pieces:
         q = np.concatenate([f.co for f in p.faces])
-        if p.mat not in ("log", "pole", "darklog") or p.phase not in ("wall", "frame") or np.ptp(q[:, 2]) > 4 and np.ptp(q[:, :2], 0).max() < 1.6:
+        if p.mat not in ("log", "pole", "darklog", "wornlog") or p.phase not in ("wall", "frame") or np.ptp(q[:, 2]) > 4 and np.ptp(q[:, :2], 0).max() < 1.6:
             continue                                        # posts may stand out
         for f in p.faces:
             for v in (a + (b - a) * t for a, b in zip(f.co, np.roll(f.co, -1, 0)) for t in np.arange(0, 1, .1)):

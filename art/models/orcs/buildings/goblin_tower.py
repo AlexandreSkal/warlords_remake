@@ -40,16 +40,16 @@ def feet(b):
         at = .10 + .022 * i
         g = rnd(sx, sy)
         p = lambda z: vec(sx * lean(z), sy * lean(z), z)  # noqa: E731
-        b.log(p(-.25), p(LOW + .35), .43, 0, (), "wall", "darklog", at=at, n=9, cap="b", wobble=.04)
+        b.log(p(-.25), p(LOW + .35), .43, 0, (), "wall", "wornlog", at=at, n=9, cap="b", wobble=.04)
         for k, (ax, ay) in enumerate(((1, 0), (0, 1))):            # the two braces, to the middle of the sides next to it
             foot = vec(sx * (FOOT + (.02 if ax else .06)), sy * (FOOT + (.02 if ay else .06)), -.2)      # out of the bundle it parts from the post
             head = vec(sx * (1.15 if ax else 3.0), sy * (1.15 if ay else 3.0), 6.46 if ax else 6.62)      # into its beam (frame())
-            b.log(foot, head, .27, 0, (), "wall", "darklog", at=at + .10 + .008 * k, n=7, thin=.80)
+            b.log(foot, head, .27, 0, (), "wall", "wornlog", at=at + .10 + .008 * k, n=7, thin=.80)
         for k in range(5):                                         # short split logs round the foot, uneven at the top
             a = math.atan2(sy, sx) + (k - 2) * .62
             q = vec(sx * (FOOT - .12) + math.cos(a) * .50, sy * (FOOT - .12) + math.sin(a) * .50, -.15)
             b.log(q, q + vec(-math.cos(a) * .10, -math.sin(a) * .10, g.uniform(1.0, 1.75) + .15), g.uniform(.17, .24), 0, (), "wall",
-                  "log" if k % 2 else "darklog", at=at + .125 + .004 * k, n=6)
+                  "log" if k % 2 else "wornlog", at=at + .125 + .004 * k, n=6)
         c = p(1.75) - vec(sx * .20, sy * .20, 0)
         turns = b.rope(c, UP, .64, 4, .17, 10)                     # seen from within too: between the logs one looks into the ring
         within = [Face(np.concatenate([(f.co[:, :2] - c[:2]) * .95 + c[:2], f.co[:, 2:]], 1)[::-1], f.uv[::-1], None, "rope") for f in turns[10:20]]
@@ -60,7 +60,7 @@ def frame(b, z, out, at, r=.21):
     """Four beams on which a platform lies, their ends past the corners."""
     for i, s in enumerate(SIDES):
         h = z - .32 - (.0 if i % 2 else .16)
-        b.log(on(s, -out - .42, out, h), on(s, out + .42, out, h), r, 0, (), "wall", "darklog", at=at + .008 * i, n=7, thin=.95)
+        b.log(on(s, -out - .42, out, h), on(s, out + .42, out, h), r, 0, (), "wall", "wornlog", at=at + .008 * i, n=7, thin=.95)
 
 
 def planks(b, z, half, at, hole=0.0):
@@ -86,18 +86,18 @@ def posts(b):
     for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
         p = lambda z: vec(sx * lean(z), sy * lean(z), z)  # noqa: E731
         z0 = LOW - .25
-        q = b.log(p(z0), p(TALL), .41, 1.55, ((.62, 3), (12.25 - z0, 4)), "wall", at=.47 + .012 * i, n=9, wobble=.04, cap="", mat="darklog")
+        q = b.log(p(z0), p(TALL), .41, 1.55, ((.62, 3), (12.25 - z0, 4)), "wall", at=.47 + .012 * i, n=9, wobble=.04, cap="", mat="wornlog")
         pale_tip(q)
     for i, (s, x, r, tip) in enumerate((("front", -1.42, .27, 13.6), ("front", 1.42, .27, 13.6), ("left", 0, .25, 14.2), ("right", 0, .25, 14.2), ("back", 0, .33, 15.0))):
         z0, z1 = LOW - .5, tip - 1.45
-        q = b.log(on(s, x, 2.80, z0), on(s, x, 2.80, z1), r, 1.45, ((.62, 2), (12.3 - z0, 3)), "wall", at=.512 + .006 * i, n=8, wobble=.05, cap="", mat="darklog")
+        q = b.log(on(s, x, 2.80, z0), on(s, x, 2.80, z1), r, 1.45, ((.62, 2), (12.3 - z0, 3)), "wall", at=.512 + .006 * i, n=8, wobble=.05, cap="", mat="wornlog")
         pale_tip(q)
 
 
 def ladder(b):
     a, c = vec(0, 1.15, LOW - .02), vec(0, .15, TOP + .75)
     for i, e in enumerate((-.52, .52)):
-        b.log(a + (e, 0, 0), c + (e * .9, 0, 0), .105, 0, (), "wall", "darklog", at=.735 + .004 * i, n=6)
+        b.log(a + (e, 0, 0), c + (e * .9, 0, 0), .105, 0, (), "wall", "wornlog", at=.735 + .004 * i, n=6)
     for i in range(8):
         p = a + (c - a) * (i + .55) / 8.4
         b.log(p - (.74, .06, .02 * (-1) ** i), p + (.74, -.06, .02 * (-1) ** i), .075, 0, (), "wall", "pole", at=.745 + .003 * i, n=5)
@@ -111,7 +111,7 @@ def rails(b):
                 continue
             d = .06 * (-1) ** k
             q = lean(z) + .02
-            b.log(on(s, -q - .25, 2.80, z + d), on(s, q + .25, 2.80, z - d), r, 0, (), "wall", "pole" if k % 3 != 1 else "darklog", at=.765 + .008 * k, n=6)
+            b.log(on(s, -q - .25, 2.80, z + d), on(s, q + .25, 2.80, z - d), r, 0, (), "wall", "pole" if k % 3 != 1 else "wornlog", at=.765 + .008 * k, n=6)
             k += 1
 
 
@@ -151,7 +151,7 @@ def ring_of(c, a, s, u, q, h):
 def boards_behind(c, o, s, u, r, n):
     a = np.arange(n) * math.tau / n
     back = ring_of(c, a, s, u, r, -o * .05)[::-1]
-    return Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "darklog")
+    return Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "wornlog")
 
 
 def old_shield(b, c, out, r, at, n=16):
@@ -171,14 +171,14 @@ def old_shield(b, c, out, r, at, n=16):
         faces.append(Face([high[i], high[j], c + o * .15], [q[3], q[2], (.5, .5)], [o] * 3, mat))
         faces.append(Face([back[i], back[j], edge[j], edge[i]], [(.3 * i, .2), (.3 * i + .3, .2), (.3 * i + .3, .32), (.3 * i, .32)], [unit(edge[k] - c) for k in (i, j, j, i)], "rust"))
     faces.append(boards_behind(c, o, s, u, r, n))
-    return b.put("darklog", faces, "ware", at)
+    return b.put("wornlog", faces, "ware", at)
 
 
 def horde_shield(b, c, out, r, at):
     """The shield with the sign of the kit, behind the rim and the broad iron boss of the sheet."""
     p = b.shield(c, out, r * .97, at=at, n=16)
     c, o, s, u = disc(c, out)
-    p.faces = [f for f in p.faces if f.mat != "darklog"] + iron_work(c, o, s, u, r, r * .36, 16)[0] + [boards_behind(c, o, s, u, r, 16)]
+    p.faces = [f for f in p.faces if f.mat != "wornlog"] + iron_work(c, o, s, u, r, r * .36, 16)[0] + [boards_behind(c, o, s, u, r, 16)]
     return p
 
 
@@ -196,22 +196,11 @@ def shields(b):
 
 
 def skull(b, c, size, at):
-    """The head of the kit, longer and narrower, without its own horns; higher ones of ivory instead."""
-    p = b.skull(c, (0, -1, 0), size, at=at)
+    """The ox head of the kit with two ivory horns: out from the corners of the brow, then up. Their roots are dark."""
+    p = b.skull(c, (0, -1, 0), size, at=at, ox=True)
     c = np.asarray(c, float)
-    keep = []
-    for f in p.faces:
-        q = (f.co - c) / size
-        if np.abs(q[:, 0]).min() > .44:
-            continue
-        x = np.abs(q[:, 0])
-        q[:, 0] = np.sign(q[:, 0]) * np.where(x > .34, .34 + (x - .34) * .12, x)      # the roots of the old horns are pressed flat
-        q[:, 2] *= 1.22
-        f.co = c + q * size
-        keep.append(f)
-    p.faces = keep
     for e in (-1, 1):
-        h = b.horn(c + vec(e * .24, .06, .42) * size, c + vec(e * .80, -.12, 1.06) * size, .150 * size, vec(e * .34, 0, -.20) * size, 9, 8, at=at + .002, sink=.18)
+        h = b.horn(c + vec(e * .25, .02, .43) * size, c + vec(e * .84, -.14, .98) * size, .135 * size, vec(e * .30, 0, -.21) * size, 9, 8, at=at + .002, sink=.0)
         b.pieces.remove(h)
         p.faces = p.faces + h.faces
     return p
@@ -251,10 +240,10 @@ def stock(at, wall=None):
     out += [(p, .05 + .002 * i, .395 + .34 * (14 - i) / 15) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
     x, y = x + 3.75, y + .85
-    q.log((x - .9, y + 2.9, .95), (x + 2.6, y + 2.9, 1.0), .10, mat="darklog", n=5)          # a rack for the shields, between the feet
+    q.log((x - .9, y + 2.9, .95), (x + 2.6, y + 2.9, 1.0), .10, mat="wornlog", n=5)          # a rack for the shields, between the feet
     for e in (x - .7, x + 2.4):
         for d in (-.5, .5):
-            q.log((e, y + 2.9 + d, -.05), (e, y + 2.9 - d * .15, 1.2), .08, mat="darklog", n=5)
+            q.log((e, y + 2.9 + d, -.05), (e, y + 2.9 - d * .15, 1.2), .08, mat="wornlog", n=5)
     out += [(p, .06 + .002 * i, .985) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
     for i in range(4):
@@ -270,19 +259,19 @@ def make(level):
     feet(b)
     frame(b, LOW, 3.02, .315)
     for x in (-1.0, 1.0):
-        b.log((x, -3.15, LOW - .32), (x, 3.15, LOW - .32), .17, 0, (), "wall", "darklog", at=.345, n=6)
+        b.log((x, -3.15, LOW - .32), (x, 3.15, LOW - .32), .17, 0, (), "wall", "wornlog", at=.345, n=6)
     planks(b, LOW, 3.22, .350)
     posts(b)
     frame(b, TOP, 2.86, .585, .19)
     for x in (-HATCH - .14, HATCH + .14):
-        b.log((x, -3.0, TOP - .32), (x, 3.0, TOP - .32), .15, 0, (), "wall", "darklog", at=.622, n=6)
+        b.log((x, -3.0, TOP - .32), (x, 3.0, TOP - .32), .15, 0, (), "wall", "wornlog", at=.622, n=6)
     for y in (-HATCH - .1, HATCH + .1):
         b.beam("board", (-HATCH - .2, y, TOP - .17), (HATCH + .2, y, TOP - .17), .2, .34, phase="wall", across=(0, 1, 0), solid=False).at = .625
     planks(b, TOP, 3.0, .630, HATCH)
     ladder(b)
     rails(b)
     shields(b)
-    skull(b, (0, -3.80, 10.85), 1.75, .928)
+    skull(b, (0, -3.80, 11.22), 1.90, .928)
     b.scaffolds = [(4.65, -2.6, 4.65, 4.65, 0, (4.8, 9.2), False), (4.65, 4.65, -4.65, 4.65, 0, (4.8, 9.2), False), (-4.65, 4.65, -4.65, -2.6, 0, (4.8, 9.2), True)]
     b.while_working = earth(b)
     b.stock = stock
