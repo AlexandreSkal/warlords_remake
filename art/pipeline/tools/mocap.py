@@ -2,9 +2,12 @@
 
 python3 mocap.py bvh <file.bvh> <first> <last> <out.json> "<credit>"      one averaged walk cycle (100STYLE files)
 python3 mocap.py run <file.bvh> <first> <last> <out.json> "<credit>"      the same for a run captured in curves
-python3 mocap.py part <file.bvh> <first> <last> <out.json> "<credit>" [face=<degrees>] [loop=<frames>] [mirror=1]   that part as it is, 30 a second (T648)
+python3 mocap.py part <file.bvh> <first> <last> <out.json> "<credit>" [face=<degrees>] [loop=<frames>] [mirror=1] [ground=1 [cut=a,b,k] [straight=1]]   that part as it is, 30 a second (T648)
     face: which way is ahead, in degrees from where his hips look at the first frame, + = to his left; loop: how many frames
-    before <first> are melted into the end, so that it closes; mirror: left and right change places
+    before <first> are melted into the end, so that it closes; mirror: left and right change places;
+    ground: a leap without its flight: every frame comes down until some joint touches the floor, and that joint does not slide (T668);
+    cut: (with ground) frames a to b of the piece, as when he flies, become k frames in which he goes straight from one pose to the other, faster and faster;
+    straight: (with ground) his turns to the left and right are taken out, he goes down the way he looked
 Files of CMU (their BVH release of 2010) are known by their names and may be used by all of these; frame 0 is their T-pose.
 blender -b -P mocap.py -- glb <file.glb> <action> <out.json> "<credit>"   one clip as it is (Quaternius files)
 blender -b -P mocap.py -- glb-loop <file.glb> <action> <out.json> "<credit>"   a walk or run in place that closes (Quaternius)
@@ -139,7 +142,7 @@ def walk_cycle(path, first, last, steps=48):
     return dict(loop=True, seconds=round(float(np.mean(time)), 3), stride=round(float(np.mean(stride)), 4), cycles=len(turns)), q, m
 
 
-def part(path, first, last, face=0, loop=0, mirror=0, fps=30):
+def part(path, first, last, face=0, loop=0, mirror=0, fps=30, ground=0, cut=None, straight=0):
     """A piece of a capture as it is, turned so that he looks ahead; it begins over the origin."""
     R, P, rest, dt = read_bvh(path, 0, last + 2); n = round((last - first) * dt * fps); x = first + np.arange(n + 1) / fps / dt
     leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle']); hips = R['Hips'][first]
@@ -151,6 +154,23 @@ def part(path, first, last, face=0, loop=0, mirror=0, fps=30):
         for i, j in ((1, 'LeftAnkle'), (2, 'RightAnkle')): m[:, i, :2] -= (rest[j] - rest['Hips'])[:2]
         return q, m / leg
     q, m = take(x)
+    if ground:                                                                   # how low each joint ever gets is where its flesh lies on the floor
+        hip = m[:, 0] * leg
+        if straight:                                                             # where belly and spine point together: right upright and when he lies on his face
+            w_, x_, y_, z_ = q[:, 0].T; ahead = np.stack([2 * (x_ * z_ + w_ * y_) - 2 * (x_ * y_ - w_ * z_), 2 * (y_ * z_ - w_ * x_) - (1 - 2 * (x_ * x_ + z_ * z_))], 1); turn = np.unwrap(np.arctan2(ahead[:, 0], -ahead[:, 1])); h = -(turn - turn[0]) / 2; print('turned', np.degrees(turn).round(), 'degrees')
+            c, d = np.cos(h)[:, None], np.sin(h)[:, None]; q = np.stack([c * q[..., 0] - d * q[..., 3], c * q[..., 1] - d * q[..., 2], c * q[..., 2] + d * q[..., 1], c * q[..., 3] + d * q[..., 0]], -1)
+        if cut:
+            a, b, k = (int(c) for c in cut); w = (np.arange(1, k)[:, None] / k) ** 1.6; to = q[b] * np.where((q[b] * q[a]).sum(-1, keepdims=True) < 0, -1, 1); mid = q[a] * (1 - w[:, None]) + to * w[:, None]; mid /= np.linalg.norm(mid, axis=-1, keepdims=True)
+            q, hip = np.concatenate([q[:a + 1], mid, q[b:]]), np.concatenate([hip[:a + 1], hip[a] * (1 - w) + hip[b] * w, hip[b:]]); q = np.stack([smooth(q[:, i]) for i in range(q.shape[1])], 1)
+        bone, up_of = {v: i for i, v in enumerate(BVH.values())}, dict(Chest='Hips', Chest3='Chest', Chest4='Chest3', Neck='Chest4', Head='Neck'); p = {'Hips': hip + rest['Hips']}
+        for _, a, _ in SIDES: up_of.update({a + 'Hip': 'Hips', a + 'Knee': a + 'Hip', a + 'Ankle': a + 'Knee', a + 'Toe': a + 'Ankle', a + 'Collar': 'Chest4', a + 'Shoulder': a + 'Collar', a + 'Elbow': a + 'Shoulder', a + 'Wrist': a + 'Elbow'})
+        for j, u in up_of.items(): r, v = q[:, bone[u]], np.broadcast_to(rest[j] - rest[u], (len(q), 3)); c = np.cross(r[:, 1:], v); p[j] = p[u] + v + 2 * (r[:, :1] * c + np.cross(r[:, 1:], c))
+        J = [j for j in p if not j.endswith(('Shoulder', 'Collar', 'Hip'))]; ankles = [a + 'Ankle' for _, a, _ in SIDES]; p0 = p; p = np.stack([p[j] for j in J], 1); soft = np.hanning(9)[1:-1]; soft /= soft.sum()
+        up = p[:, :, 2] - p[:, :, 2].min(0); k = [J.index(j) for j in ankles]; up[:, k] = p[:, k, 2] - min(rest[j][2] for j in ankles); low = up.argmin(1); down = up.min(1); go = np.zeros((len(p), 2))
+        for i in range(1, len(p)): go[i] = p[i, low[i - 1], :2] - p[i - 1, low[i - 1], :2]
+        off = np.column_stack([np.cumsum(go, 0), down]); off = np.stack([np.convolve(np.pad(c, 3, 'edge'), soft, 'valid') for c in off.T], 1); print('flight taken out', np.round(down.max() / leg, 2), 'legs; touches', [J[i] for i in low])
+        m = np.stack([p0[j] - rest[j] - off for j in ('Hips', *ankles)], 1) / leg
+        for i, (_, a, _) in enumerate(SIDES): d = p0[a + 'Knee'] - p0[a + 'Ankle']; m[:, i + 1, 2] += .07 * (1 - (d[:, 2] / np.linalg.norm(d, axis=1)) ** 2) ** 2      # a shin that lies rests on its calf
     if loop:                                                                     # its last frames turn into those before the first
         k = round(loop * dt * fps); q0, m0 = take(x[:k] - k / fps / dt); w = np.linspace(0, 1, k + 1)[1:, None, None]; w = w * w * (3 - 2 * w); e = len(q) - k - 1
         q0 = q0 * np.where((q0 * q[e:e + k]).sum(-1, keepdims=True) < 0, -1, 1); q[e:e + k] = q[e:e + k] * (1 - w) + q0 * w; m[e:e + k] = m[e:e + k] * (1 - w) + m0 * w; q, m = q[:-1], m[:-1]
@@ -178,7 +198,7 @@ def glb_clip(path, action):
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     if args[0] in ('bvh', 'run'): info, q, m = {'bvh': walk_cycle, 'run': run_cycle}[args[0]](args[1], int(args[2]), int(args[3])); out, credit = args[4:6]
-    elif args[0] == 'part': info, q, m = part(args[1], int(args[2]), int(args[3]), **{k: float(v) for k, v in (a.split('=') for a in args[6:])}); out, credit = args[4:6]
+    elif args[0] == 'part': info, q, m = part(args[1], int(args[2]), int(args[3]), **{k: [float(x) for x in v.split(',')] if ',' in v else float(v) for k, v in (a.split('=') for a in args[6:])}); out, credit = args[4:6]
     else: info, q, m = glb_clip(*args[1:3]); out, credit = args[3:5]
     if args[0] == 'glb-loop': q, m = close(q), close(m); q /= np.linalg.norm(q, axis=-1, keepdims=True); info.update(loop=True, stride=round(ground(m), 4)); print('LOOP', info)
     row = lambda a: [round(float(x), 5) for x in np.ravel(a)]
