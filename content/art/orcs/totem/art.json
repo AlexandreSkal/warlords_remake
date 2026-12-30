@@ -1453,6 +1453,41 @@
               "store": "content",
               "size": 4220316,
               "sha256": "665c2f2d626d3c133d2cf0b113f10b810260b12f00842f37b8606c63aa32fb7e"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3829738,
+              "sha256": "5e68c1b1cb8185f3e9f949753d2f8afa196e4124629875670bcb7da684d917a7"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220880,
+              "sha256": "9f2fe64728f66ce2b6b02cdfb804a09ee223585164d32603b61efbef674cb577"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4285390,
+              "sha256": "0af61f33ddabf8789a08411fb49f4885ac7fc3ade6369366fb9c747aeab968a2"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299560,
+              "sha256": "7a3aac50aeaaa7d3faf09c5defc57d27693a95b196d8f60cd646c52a88fe8ca5"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1946278,
+              "sha256": "54db0983cacaf09acd481c8f3bf277780cc6af1d58b6754abe984a908a4fe76a"
             }
           ],
           "tool": {
