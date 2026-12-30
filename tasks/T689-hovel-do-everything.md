@@ -59,6 +59,7 @@ Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looke
 | Card | `picture/card` v001 approved by the reviewer, in the game |
 | Unreal | `/Game/Warlords/Hovel`: 12,164 / 6,080 / 2,190 triangles by distance, work by `Progress`, own ruin, smoke, colour of the side on cross, windings and cloth. `model/assembled` v001 (match, stages, ruin, red side, film) approved by the reviewer. Imported in the primary checkout too |
 | Sheet of pictures | the primary has the one of `main` at 2aeab6e0 (with `thatch`, T688): `ember` moved, used only by the Shaman's Hut, which must be exported after that |
+| Tests in the primary | `Warlords.Game.Orcs` + `Buildings` 62 ok (every card of the Kobold by button and by key), `Hud.Screen` Build, InHand, Select, Faces, Panels ok; a match looked at. Not run: the other tests of the screen |
 | Next | the owner looks at it in the game and marks the step `game` |
 
 Remarks of the reviewer, not blocking: pinholes in the straw by the top rope (close them at the next export); the tops of the broken walls of the ruin are flat;
