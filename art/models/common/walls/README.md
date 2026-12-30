@@ -36,9 +36,9 @@ There is no crane as on the other sites: a piece is 2 m long and a line has many
 
 1. `make_light.py -- <textures> <light> stone`, `wood` and `bone` (this one takes 6 GB).
 2. `unreal/scripts/blender/export_walls.py -- <light> WarlordsSpike/SourceArt/Walls`.
-3. Rubble: for `StonePost`, `StoneGate`, `WoodPost`, `WoodGate`, `BonePost` and `BoneGate` a folder of that name with its `SM_<name>.fbx` and
-   the pictures of its wall as `T_<name>_{color,normal,orm}.png`, then
-   `make_rubble.py -- <folder>`; copy `SM_<name>Rubble.fbx` to `SourceArt/Walls`.
+3. Rubble of stone and wood: for `StonePost`, `StoneGate`, `WoodPost` and `WoodGate` a folder of that name with its `SM_<name>.fbx`, then
+   `make_rubble.py -- <folder>`; copy `SM_<name>Rubble.fbx` to `SourceArt/Walls`. Bone has its own ruins, `PostRubble` and `GateRubble`
+   in `bone.py`, written with the other pieces.
 4. `unreal/scripts/headless.sh "scripts/ue/import_walls.py"`, or `"scripts/ue/import_walls.py Bone"` for one wall alone. `Buildings/WarWallLook.cpp` puts the pieces together.
 
 Triangles: a stone block 234, section 158, gate 280; a wooden block 1,679, section 606, gate 148; at most 1,774 on a site.

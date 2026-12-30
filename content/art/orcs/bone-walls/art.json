@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:41.579Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T21:45:58.128Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -332,8 +337,8 @@
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -418,14 +423,19 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones whole and apart at the free ends, no hole; same footprint and material as stage 1 and the finished wall",
+            "date": "2026-12-30T21:45:57.814Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -552,7 +562,12 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones whole and apart at the free ends, no hole; same footprint and material as stage 1 and the finished wall",
+            "date": "2026-12-30T21:45:57.941Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"

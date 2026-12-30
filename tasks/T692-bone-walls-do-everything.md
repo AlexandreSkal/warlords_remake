@@ -42,10 +42,19 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Bone Walls, all that is left: stag
 | Gate: opening, leaves, frame | adapt | measures and hinges of the gate of `common/walls`; planks of its leaf, bones across; lintel of the cornice, skull in the middle |
 | Building site: core blocks, scaffold, hours of the parts | reuse | `core()`, `scaffold()`, `shell()` of `common/walls/kit.py`; raw poles |
 | Bake, high model, export, import, putting together in the match | reuse | `make_light.py`, `make_high.py`, `export_walls.py`, `import_walls.py`, `WarWallLook.cpp` |
-| Rubble | reuse | `make_rubble.py` |
+| Rubble | new by script | `make_rubble.py` tried first: thin bones became shards; so the ruin is laid from the pieces above |
 | Whole wall from Tripo | no | loose pieces of one run would not lock, and all shapes exist or are simple |
 
 The first list started the skulls from the Titan's standard; the reviewer refused that (horn scars, filled eyes, no lower teeth) and passed the rest.
 The core of the site gets earth and bone in place of cut stone, as it asked.
 
 ## Done and next
+
+| Part | State |
+|---|---|
+| Stages | v001 refused (open corners, light through the joints, a scaffold through the wall); foundation v002 approved; half-built v002 refused (bones through each other at a free end), v003 sent |
+| 3D | block 4,542 triangles, section 3,396, aslant 4,894, gate 5,092, at most 5,706 on a site; limit 15,000 |
+| Cards | wall: two drawings refused (carved stone; view too low), the third approved; gate: one refused (leaves unlike the model), the second approved |
+| Ruins | own ones, `PostRubble` and `GateRubble` in `bone.py`: `make_rubble.py` turned bones and skulls into creased shards |
+| VFX | none: a wall has no attack and no spells |
+| Next | models and film to review, import, tests, match pictures |
