@@ -13,7 +13,7 @@ FLOOR = .55
 ENDS = (-116.0, 198.0)                                  # the wall runs from here to there; the ramp lies between
 ROWS = (0, .25, .5, .75, 1)                             # layers of the wall, by its height
 HOURS = (.09, .20, .42, .575)                            # when each comes
-DENS = (118.0, 62.0)
+DENS = (124.0, 56.0)
 HALF, LEGS, ARCH = 1.22, .75, 1.40                      # of a den: half its width, its straight part, the round part above
 POSTS = (188, 163, 140, 114, 66, 41, 12, -22, -56)
 # angle, height, radius, how far the tip leans out, how far it leans along the wall (against the clock)
@@ -73,17 +73,22 @@ def head(x):
 CUTS = tuple(HALF * v for v in (-1, -.92, -.7, -.38, 0, .38, .7, .92, 1))
 
 
+def jamb(d, x):
+    """The angle of the wall whose inner face is x metres along from the middle of a den."""
+    p, n, s = den(d)
+    lo, hi = d - 30, d + 30
+    for _ in range(40):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if (inner(m, 1.5) - p) @ s < x else (lo, m)
+    return lo
+
+
 def columns():
     """Angles of the corners of the wall; those of a den with the height of its opening."""
     found = {}
     for d in DENS:
-        p, n, s = den(d)
         for x in CUTS:
-            lo, hi = d - 30, d + 30
-            for _ in range(40):
-                m = (lo + hi) / 2
-                lo, hi = (m, hi) if (inner(m, 1.5) - p) @ s < x else (lo, m)
-            found[round(lo, 4)] = FLOOR + head(x)
+            found[round(jamb(d, x), 4)] = FLOOR + head(x)
     plain = np.linspace(*ENDS, 40)
     free = [a for a in plain if all(abs(a - c) > 3.2 for c in found) and not any(min(c for c in found if abs(c - d) < 30) < a < max(c for c in found if abs(c - d) < 30) for d in DENS)]
     return sorted([(a, None) for a in free] + list(found.items()))
@@ -163,8 +168,10 @@ def wall(b):
 def passage(d, f0, f1, ang):
     """The sides, the roof and the back of a den between two heights of the wall (parts of it), and the wall behind its back, closed above."""
     p, n, s = den(d)
-    ring = [(-HALF, -FLOOR - .1), (-HALF, 0), *((x, head(x)) for x in CUTS), (HALF, 0), (HALF, -FLOOR - .1)]
-    rows = [[p + s * x * k + UP * (z * k - .02) + n * deep for x, z in ring] for deep, k in ((.06, 1), (-.32, .97), (-.66, .92))]
+    side = [-FLOOR - .1, -.25, 0, .25, .5]
+    ring = [*((-HALF, z) for z in side), *((x, head(x)) for x in CUTS), *((HALF, z) for z in side[::-1])]
+    front = [inner(jamb(d, x), max(FLOOR + z, 0)) * (1, 1, 0) + UP * (FLOOR + z) + n * .07 for x, z in ring]      # on the face of the wall, wherever it bulges
+    rows = [front] + [[p + s * x * k + UP * (z * k - .02) + n * deep for x, z in ring] for deep, k in ((-.32, .97), (-.66, .92))]
     far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.array(ring), axis=0), axis=1))])
     uv, c, faces = np.array([[(v, w) for v in far] for w in (0, .38, .72)]), p + UP * 1.1, []
     for f in sheet(rows, "mound", uv):
@@ -175,11 +182,8 @@ def passage(d, f0, f1, ang):
             q = np.array([back[a], back[a + 1], back[e - 1], back[e]])
             f = Face(q, np.stack([(q - p) @ s, q[:, 2]], 1), None, "mound")
             faces.append(f if f.normal() @ n > 0 else Face(q[::-1], f.uv[::-1], None, "mound"))
-    xs, hs = [HALF * v for v in (-1.3, 0, 1.3)], []
-    for x in xs:                                                  # height of the wall along the den
-        q = p + s * x - MID
-        hs.append(rim(math.degrees(math.atan2(q[1] / RY, q[0] / RX)) % 360))
-    tall = lambda co: np.interp((co - p) @ s, xs, hs)  # noqa: E731
+    turns = [jamb(d, x) for x in CUTS]                            # height of the wall along the den
+    tall = lambda co: np.interp((co - p) @ s, CUTS, [rim(t) for t in turns])  # noqa: E731
     cut = []
     for f in faces:
         for g in halves(f):
@@ -187,19 +191,25 @@ def passage(d, f0, f1, ang):
             g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0) if f0 else g
             if g is not None:
                 cut.append(g)
-    lid = []
-    for a, e in zip(CUTS, CUTS[1:]):                              # from the back of the den to the outer face
-        if FLOOR + .92 * max(head(a), head(e)) < f1 * hs[1]:
-            continue
-        ends = []
-        for x in (a, e):
-            q = p + s * x * .92 - n * .66
-            h = float(tall(q[None])[0]) * f1
-            t = math.degrees(math.atan2((q - MID)[1] / RY, (q - MID)[0] / RX)) % 360
-            ends.append((np.array((q[0], q[1], h)), outer(t, h)))
-        co = np.array([ends[0][0], ends[0][1], ends[1][1], ends[1][0]])
-        f = Face(co, co[:, :2], None, "clay", .72)
-        lid += halves(f if f.normal()[2] > 0 else Face(co[::-1], f.uv[::-1], None, "clay", .72))
+    lid, h = [], [rim(t) * f1 for t in turns]                     # its top: all from the outer face to the pit but the opening itself
+    bare = [h[k] < FLOOR + max(head(a), head(e)) + .05 for k, (a, e) in enumerate(zip(CUTS, CUTS[1:]))]     # as in wall(), which has no top there
+    lines = [np.array([outer(turns[k], h[k]), *(vec(*r[k + 5][:2], float(tall(r[k + 5])) * f1) for r in rows[::-1])]) for k in range(len(CUTS))]
+    roof = [[-9.0, *(r[k + 5][2] for r in rows[::-1])] for k in range(len(CUTS))]
+
+    def flat(co, under=None):
+        f = Face(np.array(co), np.array(co)[:, :2], None, "clay", .72)
+        f = f if under is None else f.cut(np.array(under))
+        if f is not None and len(f.co) > 2:
+            f = f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1], None, "clay", .72)
+            lid.extend(halves(f) if len(f.co) <= 4 else [f])
+    for k, is_bare in enumerate(bare):
+        if is_bare:
+            for i in range(3):
+                q = [(k, i), (k, i + 1), (k + 1, i + 1), (k + 1, i)]
+                flat([lines[m][j] for m, j in q], None if i == 0 else [lines[m][j][2] - roof[m][j] for m, j in q])
+        for m, other in ((k, k - 1), (k + 1, k + 1)):             # beside the wall's own top, which goes straight from face to face
+            if is_bare and (not 0 <= other < len(bare) or not bare[other]):
+                flat(lines[m])
     return cut + lid
 
 
@@ -225,24 +235,24 @@ def dens(b):
         end = np.array([p + s * x * .92 + UP * (z * .92 - .02) - n * .64 for x, z in ring])
         f = Face(end, .1 + .2 * np.array(ring), None, "void")
         f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
-        b.put("void", [f], "wall", HOURS[2] - .015 + .008 * i)       # the dark behind
+        b.put("void", [f], "wall", HOURS[2] + .068 + .004 * i)       # the dark behind
         way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)
         # the thick round arch: the door frame of the kit in worn blue wood, its blocks pulled apart and uneven
         first, g = len(b.pieces), rnd(d, 5)
-        b.door(p + n * .32, n, 2 * HALF, LEGS + ARCH, "blue", .46, arch=ARCH / HALF, leaf=False)
+        b.door(p + n * .32, n, 2 * HALF, LEGS + ARCH, "blue", .36, arch=ARCH / HALF, leaf=False)
         for k, q in enumerate(b.pieces[first:]):
             c, push, size = q.middle(), n * g.uniform(-.08, .08), g.uniform(.95, .985)
             for f in q.faces:
                 f.co = c + (f.co - c) * size + push
             q.phase, q.at = "wall", HOURS[2] + .012 + .004 * k + .012 * i
-            tinted(q, g.uniform(.48, .70))
+            tinted(q, g.uniform(.27, .43))
             for f in q.faces:
                 f.stay = True
         for x in (-HALF - .25, HALF + .25):
             q = p + s * x + n * .75
-            b.stone((q[0], q[1], FLOOR - .08), (.46, .36, .52), "stone", "ware", .575 + .004 * i, n=5)
+            tinted(b.stone((q[0], q[1], FLOOR - .08), (.46, .36, .52), "stone", "ware", .575 + .004 * i, n=5), .8)
 
 
 def ground(b):
@@ -290,20 +300,22 @@ def ramp(b):
             q = np.array([grid[j][e] * (1, 1, 0), grid[j + 1][e] * (1, 1, 0), grid[j + 1][e], grid[j][e]])
             f = Face(q, np.stack([(q - A) @ down, q[:, 2]], 1), None, "stone")
             faces.append(f if f.normal() @ along * sign > 0 else Face(q[::-1], f.uv[::-1], None, "stone"))
-    b.put("stone", faces, "wall", .17)
-    for r, (z, n) in enumerate(((0, 6), (.55, 7), (1.10, 6), (1.58, 7))):    # the dry wall, row by row
+    tinted(b.put("stone", faces, "wall", .17), .58)
+    for r, (z, n) in enumerate(((0, 8), (.42, 9), (.84, 8), (1.26, 9), (1.62, 8))):    # the dry wall, row by row
         for i in range(n):
             x = long * (i + .5 + g.uniform(-.12, .12) + .25 * (r % 2)) / n
             if x > long - .1:
                 continue
             q = A + along * x + down * (.02 + .05 * r)
             s = long / n * .56
-            b.stone((q[0], q[1], z + g.uniform(-.05, .05)), (s * g.uniform(.95, 1.2), s * g.uniform(.80, 1.0), .62), "stone", "base", .06 + .035 * r + .003 * i, n=5)
-    for i in range(6):                                             # the cobbles of the slope
-        for j in range(4):
-            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.1, .1)) / 6, run * (j + .72 + g.uniform(-.1, .1)) / 4.3
+            b.stone((q[0], q[1], z + g.uniform(-.05, .05)), (s * g.uniform(.95, 1.2), s * g.uniform(.85, 1.1), .50), "stone", "base", .06 + .028 * r + .002 * i, n=5)
+            tinted(b.pieces[-1], g.uniform(.46, .74))
+    for i in range(8):                                             # the cobbles of the slope
+        for j in range(5):
+            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.1, .1)) / 8, run * (j + .72 + g.uniform(-.1, .1)) / 5.3
             q = A + along * x + down * y
-            b.stone((q[0], q[1], high(x, y) - .26), (.46 * g.uniform(.85, 1.15), .42 * g.uniform(.85, 1.1), .30 * g.uniform(.9, 1.2)), "stone", "ware", .20 + .003 * (i + 6 * j), n=5)
+            b.stone((q[0], q[1], high(x, y) - .22), (.36 * g.uniform(.85, 1.15), .34 * g.uniform(.85, 1.1), .25 * g.uniform(.9, 1.2)), "stone", "ware", .20 + .002 * (i + 8 * j), n=5)
+            tinted(b.pieces[-1], g.uniform(.46, .74))
 
 
 def post(b, deg, i):
@@ -355,7 +367,7 @@ def foot(b):
         s = g.uniform(.34, .52)
         b.stone(p, (s * 1.15, s * .95, s * g.uniform(1.1, 1.6)), "stone" if i % 3 == 0 else "mound", "base", .03 + .0014 * i, n=5)
     for k, (z, a0, a1) in enumerate(((.62, -84, -56), (1.12, -80, -56), (.70, -56, -20), (1.25, -56, -20), (.8, -20, 13), (1.45, -20, 13), (.8, 163, 188), (1.45, 163, 188))):
-        b.log(spot(a0, .0, z), spot(a1, .0, z + .06), .21, 0, (), "wall", "darklog", n=6, at=.155 + .012 * k)
+        b.log(spot(a0, .0, z), spot(a1, .0, z + .06), .21, 0, (), "wall", "darklog", n=6, at=(.155 if z < 1 else .49) + .006 * k)        # the upper ones when the wall behind them stands
 
 
 def ruin(level):

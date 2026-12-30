@@ -225,6 +225,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:56:37.580Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2144626,
+              "sha256": "1db1ccdbb99c2e552f733d20d0814026536be9d8801c5dec4cded2810ae6d0ed"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459323,
+              "sha256": "ebe5890d7a06979a4d561468d7ea28175e8d944735f63b3575f799c99eaf4816"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação"
@@ -317,6 +345,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:56:37.753Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2789542,
+              "sha256": "3339375570ba0e386af8910987112b6b13787f890fd0b461c054258dad873915"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2487403,
+              "sha256": "e59ee1fd7620020c3e48d6b71e582ba3b404e4f99c5322c32d7a025825e02f36"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2719199,
+              "sha256": "307808d585499033abe7464cfbf97caebb9d7400dde4c80a72a17eb9977db4d9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2517149,
+              "sha256": "bd0670e8b084c59b9f8ee2c9f1971de830eb14bdad9a20cb0a0f463dffdd92e4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação: quatro lados"
@@ -374,6 +444,34 @@
               "store": "content",
               "size": 2463292,
               "sha256": "64cbbde1ed4bb7e6d4681d02a5ee147a886e18ed32af8c4671c7cfa87842eaec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:56:38.975Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203700,
+              "sha256": "a597321602f678aaa5fb6ce0c46572d30c244a1b99ae7ad3b4dfa3eef2918d4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2461083,
+              "sha256": "a6117a24ce2259e9c4293071501386418f1e8e503e9ab289f9db846e642da4d0"
             }
           ],
           "tool": {
@@ -473,9 +571,275 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:56:39.211Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3007756,
+              "sha256": "edebcf07a24ad1a4d69d39f9ac600016ff3667add3fc79a26611a4cea533d068"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2586944,
+              "sha256": "0e9028751141e37850f2f4b72ed44cca996b4bc3887201f879f0b0c57d2d4e05"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2917160,
+              "sha256": "92c865f890cc8326a2dbdb209119d78cc1b3188f9e9c63e36afcfca2404fa465"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2624028,
+              "sha256": "371ff42659b480853c06cd16e19c72096564c0ff9039981cfba76efe9c7bc7d7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra: quatro lados"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:47:55.577Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 144105,
+              "sha256": "f21d5f78a9aaf52417ec753bd776a2a770368f99dd5060503b004b8a1913d723"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 260492,
+              "sha256": "6bd933b1cc5dfa8c124bc0676682c1c4f1e32f589f710417faec94742f898952"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "beast-pit",
+              "art": "orcs/beast-pit",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Beast Pit from the WBC2 side in the night place of the buildings: every part there, reads at once at 60 pixels",
+            "date": "2026-12-30T16:57:27.245Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:57:25.482Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1826402,
+              "sha256": "a43e5989f764fad6e96501a2ffd7d62d7c1a6a1f6d303df702244a9828ea3bf6"
+            },
+            {
+              "name": "beast-pit-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10929696,
+              "sha256": "464b251f4e0d186ea6ddb041071a2c12dab2c1ea70fadce3a040565db420c430"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Beast Pit: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:57:25.988Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2719554,
+              "sha256": "36255416ffacc4d3d3e3348416a14fd69d0c1ce50325baf0bc98e1c578d2f496"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1782890,
+              "sha256": "743f6dda42999a628918cca4a771b2daa2849efbb56f689b95ed84b2b6bc8fa8"
+            },
+            {
+              "name": "beast-pit-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7714496,
+              "sha256": "bb3fb94494024a615d35056090e94729d3167ff83e81e73a8492d48f66e98a77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Beast Pit pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:57:26.700Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459323,
+              "sha256": "ebe5890d7a06979a4d561468d7ea28175e8d944735f63b3575f799c99eaf4816"
+            },
+            {
+              "name": "beast-pit-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7726228,
+              "sha256": "882870fa1b25693bd938ad8f3275838bc632fb8502ba6ea2fe81e632cad484c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:57:26.888Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2461083,
+              "sha256": "a6117a24ce2259e9c4293071501386418f1e8e503e9ab289f9db846e642da4d0"
+            },
+            {
+              "name": "beast-pit-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7951168,
+              "sha256": "df482459ff10b238343cc2dd1f68fa0ca32129eb0e752bce1539d32432573b2b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:57:27.127Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 738690,
+              "sha256": "b4ed2506d798fa3b0f290f4d056c11edf5dec9ab178e40ba42657ff09b5892d0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }

@@ -133,6 +133,9 @@ def crane_pieces(C, up=.045, down=.845):
     for y in (-.28, .28):
         pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)
     for x, y, s in ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
+        if GOODS == "horns" and s < .31:
+            b.horn(h + vec(-.75, .1, L + .62), h + vec(1.0, -.15, L + .78), .24, (0, 0, -.12), 7, 4, full=.6, root=True)
+            continue
         b.stone(h + vec(x, y, L + (.14 if s > .31 else .48)), (s, s * .85, s * 1.3), n=5)
     take(KINDS["load"], up + .045, down - .005, (0, 0, 0), False)
     return out

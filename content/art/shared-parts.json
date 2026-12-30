@@ -1270,7 +1270,8 @@
           "how": "part",
           "own": "first user"
         },
-        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"}
+        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
+        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" }
       ]
     }
   ]
