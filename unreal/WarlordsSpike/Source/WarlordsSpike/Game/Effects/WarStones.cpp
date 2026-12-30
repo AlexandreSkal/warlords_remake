@@ -173,6 +173,25 @@ void UWarStones::Tear(const FVector& At, float Size)
 	}
 }
 
+void UWarStones::Clods(const FVector& Ground)
+{
+	for (int32 Index = 0; Index < 14; ++Index)
+	{
+		FPiece New;
+		New.At = Ground + Round(FMath::FRand() * UE_TWO_PI, FMath::FRandRange(5.f, 40.f));
+		New.Way = Round(FMath::FRand() * UE_TWO_PI, FMath::FRandRange(40.f, 210.f)) + FVector(0.f, 0.f, FMath::FRandRange(210.f, 520.f));
+		New.Falls = Heavy;
+		New.Born = Now();
+		New.Stops = Now() + 2.f * New.Way.Z / Heavy;
+		New.Gone = New.Stops + FMath::FRandRange(3.f, 6.f);
+		New.Size = Index < 4 ? FMath::FRandRange(14.f, 21.f) : FMath::FRandRange(5.f, 12.f);
+		New.Turns = FMath::FRandRange(-12.f, 12.f);
+		New.Seed = 2.f + FMath::FRandRange(0.01f, 0.99f); // above 2: earth
+		New.bSinks = true;
+		Add(New);
+	}
+}
+
 void UWarStones::Break(const FVector& At, const FVector& Way, float Size)
 {
 	const FVector Floor = Ground(At);

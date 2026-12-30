@@ -55,7 +55,7 @@ def attack(f):
         up = ease(f, 3, 7) * (1 - ease(f, 10, 13)); shake = wave((f - 5) / 4.5) * up; g = through(SIT, REACH, WAVE, ease(f, 1, 7)); x, y, z = g['hand_r']; g['hand_r'] = (x, y - .10 * shake, z - .02 * abs(shake)); a, b, c = g['finger_r']; g['finger_r'] = (a + .8 * shake, b, c)
         g = through(g, REACH, BRACED, ease(f, 10, 18)) if f > 10 else g
         state['gob'] = add(g, lean=2 * shake, nod=-6 * up, look=8 * shake); return state
-    if f < 35: state['gob'] = None; return state
+    if f < 35: state['gob'], state['away'] = None, f < 34; return state
     land = ease(f, 45, 51); jump = {**SIT, 'lean': (20, 34, 44, 50, 20), 'p': (0, .125, .135)}                                                                     # the next one runs up behind the tail and leaps over winch and back into the seat
     for s in 'lr': jump['hand_' + s] = (.30, -.32, .42); jump['foot_' + s] = (.13, -.10, -.02)
     y, z = keys(f, (35, 2.75), (37, 2.62), (40, 1.95), (43, 1.14), (46, .68), (49, SEAT_Y), (51, SEAT_Y)), keys(f, (35, .10), (37, .16), (40, 1.38), (43, 1.90), (46, 1.62), (49, SEAT_Z), (51, SEAT_Z))

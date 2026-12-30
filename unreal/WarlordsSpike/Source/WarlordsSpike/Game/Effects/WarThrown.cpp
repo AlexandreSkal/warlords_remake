@@ -4,10 +4,10 @@
 #include "Dom/JsonObject.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
-#include "Game/Buildings/WarBuilding.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -22,8 +22,9 @@
 namespace
 {
 	constexpr int32 ThrownNumbers = 19; // as M_FxThrown reads them
-	constexpr float Onward = 110.f;     // cm he slides past the place where he strikes
-	constexpr float Back = 90.f;        // cm he drops back from a wall
+	constexpr float Onward = 60.f;      // cm he goes on from where he strikes nobody
+	constexpr float Back = 90.f;        // cm he drops back from whom or what he strikes, or he would go through it
+	constexpr float FallSeconds = 0.24f; // until he is on the ground: Falls of fx_thrown_place.ush
 	constexpr int32 MostWisps = 9;      // of the dust he carries off: only as he leaves, or a long battle has room for nothing else
 	constexpr float WispSeconds = 0.09f;
 }
@@ -171,7 +172,8 @@ void UWarThrown::Tick(float DeltaTime)
 	{
 		if (Strike->Key <= GetWorld()->GetTimeSeconds())
 		{
-			Effects->Thud(Strike->Value, 0.8f); // a goblin is no stone: less earth
+			Effects->Plunge(Strike->Value);
+			if (UWarStones* Stones = GetWorld()->GetSubsystem<UWarStones>()) { Stones->Clods(Strike->Value); }
 			Strike.RemoveCurrent();
 		}
 	}
@@ -207,10 +209,9 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	}
 	FLook& Look = Looks[Flight.Kind];
 	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-	const bool bWall = !Shot.Struck.IsEmpty() && Cast<UWarBuilding>(Shot.Struck.CreateConstIterator()->Get());
 	const float Struck = UWarShafts::SeenToStrike(Shot);
 	const FVector Place = Shot.At(Struck);
-	FVector Rest = Place + Way * (bWall ? -Back : Onward);
+	FVector Rest = Place + Way * (Shot.Struck.IsEmpty() ? Onward : -Back);
 	FHitResult Hit;
 	const FVector Up(0.f, 0.f, 1500.f);
 	// Units are pawns and buildings are WorldDynamic, so only the land answers.
@@ -222,6 +223,6 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	Write(Look, Flight.Index, Shot, Flight.Born, Ends, Gone, Rest);
 	if (!UWarSight::Hides(GetWorld(), Place))
 	{
-		Strikes.Add({Ends, FVector(Place.X, Place.Y, Ground.Z)});
+		Strikes.Add({Ends + FallSeconds, Ground}); // the earth flies up under him, when he is there
 	}
 }

@@ -3,7 +3,7 @@
   winch   degrees, + winds      limbs   bend of the three bones of a limb, + draws the tips to the rear      broken  degrees the left limb hangs down
   seat    metres run to the bow      wheels  roll in degrees, + forward      loose   wheel -> (x, y, heading, tilt outward, roll), its height comes from the mesh
   cord    None: each half of the string runs from the seat to its knob; or {'l': way, 'r': way}, from its hold on the seat to its torn end
-  gob     pose of gob.py; None: he is gone (size 0)      hop     matrix over him, in metres of the world, instead of the seat's; size: his; lies: he is let down to the ground
+  gob     pose of gob.py; None: he is gone (size 0); away: 4 m under the ground too, or the game shows him shrinking between two frames      hop     matrix over him, in metres of the world, instead of the seat's; size: his; lies: he is let down to the ground
 """
 import math
 import numpy as np
@@ -40,7 +40,7 @@ def torn(points, cloth):
 
 
 ROPE = -.036      # where a torn half of the string points when its end lies on the ground: the mesh ends 5 cm before the middle of the knob it is aimed at
-REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, lies=False, ground=False, cord=None)
+REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, away=False, lies=False, ground=False, cord=None)
 rad = math.radians
 
 
@@ -76,6 +76,7 @@ class Machine:
             if d < .004 or k['lies']: g = {n: T((0, 0, .004 - d)) @ a for n, a in g.items()}
         size = k['size'] if k['gob'] else 0
         if size != 1: c = g['goblin'].translation.copy(); g = {n: T(c) @ Matrix.Scale(max(size, .0001), 4) @ T(-c) @ a for n, a in g.items()}
+        if k['away']: g = {n: T((0, 0, -4)) @ a for n, a in g.items()}
         m.update(g)
         for n, b in self.b.items():                                                                 # by hand, so that no update of the scene is needed
             p = self.up[n]; b.rotation_mode = 'QUATERNION'; b.matrix_basis = (m[p] @ H[p].inverted() @ H[n]).inverted() @ m[n] if p else H[n].inverted() @ m[n]

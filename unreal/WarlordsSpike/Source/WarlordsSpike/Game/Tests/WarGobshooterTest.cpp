@@ -2,6 +2,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Effects/WarEffects.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Effects/WarThrown.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarMatch.h"
@@ -34,7 +35,7 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	TestTrue(TEXT("it shoots"), Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 8.f) >= 0.f);
 	TestTrue(TEXT("he is seen on his way, and lies nowhere yet"), Thrown.Flying() == 1 && Thrown.Lying() == 0);
 	const int32 Kicked = Effects.NextPlace();
-	TestTrue(FString::Printf(TEXT("dust under both wheels, %d"), Kicked), Kicked >= 16);
+	TestTrue(FString::Printf(TEXT("dust under both wheels, %d"), Kicked), Kicked >= 22);
 	Test.Run(1.f);
 	TestTrue(TEXT("he carries some off, a little"), Effects.NextPlace() > Kicked && Effects.NextPlace() <= Kicked + 9);
 	TestTrue(TEXT("he hurts nobody before he is there"), Near->Hits == Near->MaxHits);
@@ -42,8 +43,10 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	TestTrue(TEXT("both feel him"), Near->Hits < Near->MaxHits && Beside->Hits < Beside->MaxHits);
 	TestTrue(TEXT("then he lies there"), Thrown.Flying() == 0 && Thrown.Lying() == 1);
 	const int32 Before = Effects.NextPlace();
-	Test.Run(0.5f);
-	TestTrue(TEXT("earth flies up where he is seen to strike"), Effects.NextPlace() >= Before + 30 || Before > Kicked + 30);
+	const int32 Clods = Test.World->GetSubsystem<UWarStones>()->Seen();
+	Test.Run(0.8f);
+	TestTrue(TEXT("earth flies up under him once he is down"), Effects.NextPlace() >= Before + 30);
+	TestTrue(TEXT("and clods lie about"), Test.World->GetSubsystem<UWarStones>()->Seen() >= Clods + 10);
 	Machine->Hurt(100000.f, nullptr);
 	Test.Run(16.f);
 	TestEqual(TEXT("in the end the ground is clean"), Thrown.Lying(), 0);

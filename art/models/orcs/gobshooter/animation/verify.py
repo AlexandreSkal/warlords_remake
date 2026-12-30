@@ -35,7 +35,9 @@ def sample(clip):
 gap = lambda a, b: max(np.abs(a[n] - b[n]).max() for n in a); data = {c: sample(c) for c in info}; stand = data['Idle'][0][0]
 for c, (B, C) in data.items():
     check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')
-    low = C[..., 2].min(1); check(low.min() > -.013, f'{c}: nothing under the ground ({low.min() * 100:.1f} cm, frame {low.argmin() + 1})')
+    away = C[..., 2] < -2                                                                           # who is shot waits as a dot 4 m down until he is needed again: nothing of him may be seen
+    check(all(np.ptp(v[w], 0).max() < .01 for v, w in zip(C, away) if w.any()), f'{c}: who is gone is no more than a dot')
+    low = np.where(away, 0, C[..., 2]).min(1); check(low.min() > -.013, f'{c}: nothing under the ground ({low.min() * 100:.1f} cm, frame {low.argmin() + 1})')
     ground = np.array([[p[of(w), 2].min() for w in HUBS] for p in C]); check(np.abs(ground).max() < .013, f'{c}: both wheels stay on the ground ({np.abs(ground).max() * 100:.1f} cm)')
     g = np.array([length(p, wood) / length(co0, wood) for p in C]); check(.55 < g.min() and g.max() < 1.6, f'{c}: edges of the bow {g.min():.2f} to {g.max():.2f} of their length')
     there = [i for i, p in enumerate(C) if np.ptp(p[of('goblin')], axis=0).max() > .55]; g = np.percentile([length(C[i], skin) / length(co0, skin) for i in there], [1, 99], axis=1); check(g[0].min() > .3 and g[1].max() < 2.3, f'{c}: skin of the goblin {g[0].min():.2f} to {g[1].max():.2f} (1 to 99 %)')

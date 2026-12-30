@@ -424,18 +424,52 @@ void UWarEffects::Blaze(const FVector& At, float Size)
 
 void UWarEffects::Kick(const FVector& At, const FVector& Way)
 {
-	for (int32 Index = 0; Index < 8; ++Index)
+	for (int32 Index = 0; Index < 11; ++Index)
 	{
 		FWarPuff New;
 		New.Kind = EWarPuff::Dust;
 		New.At = At + Aside(30.f, 14.f);
 		New.Speed = Way * FMath::FRandRange(-190.f, 90.f) + Aside(80.f, FMath::FRandRange(25.f, 95.f));
 		New.Seconds = FMath::FRandRange(0.8f, 1.4f);
-		New.Size = FMath::FRandRange(28.f, 48.f);
-		New.Grown = FMath::FRandRange(85.f, 140.f);
+		New.Age = 0.12f; // to be seen on the first frame
+		New.Size = FMath::FRandRange(40.f, 62.f);
+		New.Grown = FMath::FRandRange(105.f, 170.f);
 		New.Strength = 1.f;
 		Puff(New);
 	}
+}
+
+void UWarEffects::Plunge(const FVector& Ground)
+{
+	for (int32 Index = 0; Index < 28; ++Index)
+	{
+		const bool bHeart = Index < 12;
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		const float Turn = Index / 16.f * UE_TWO_PI + FMath::FRand() * 0.4f;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		New.At = Ground + (bHeart ? Aside(34.f, 22.f) : Out * 42.f + FVector(0.f, 0.f, 24.f));
+		New.Speed = bHeart ? Aside(50.f, FMath::FRandRange(60.f, 290.f)) : Out * FMath::FRandRange(50.f, 140.f) + FVector(0.f, 0.f, FMath::FRandRange(110.f, 260.f));
+		New.Falls = 420.f;
+		New.Seconds = FMath::FRandRange(0.6f, 1.05f);
+		New.Size = FMath::FRandRange(44.f, 64.f);
+		New.Grown = FMath::FRandRange(95.f, 140.f);
+		New.Strength = 3.9f; // 3: earth in streaks
+		Puff(New);
+	}
+	for (int32 Index = 0; Index < 8; ++Index)
+	{
+		FWarPuff New; // what hangs in the air for a moment
+		New.Kind = EWarPuff::Dust;
+		New.At = Ground + Aside(45.f, 25.f);
+		New.Speed = Aside(70.f, FMath::FRandRange(15.f, 60.f));
+		New.Seconds = FMath::FRandRange(1.f, 1.6f);
+		New.Size = 60.f;
+		New.Grown = FMath::FRandRange(120.f, 170.f);
+		New.Strength = 3.45f;
+		Puff(New);
+	}
+	Stain(EWarStain::Dent, Ground, 85.f, 0.85f);
 }
 
 void UWarEffects::Thud(const FVector& At, float Size)

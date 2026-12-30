@@ -121,6 +121,8 @@ public:
 	void Ascend(const UWarUnit& Unit);
 	/** Loose dust under one wheel of a machine that jerks along Way as it shoots (T675). */
 	void Kick(const FVector& At, const FVector& Way);
+	/** A body falls into the earth there: a dark crown thrown up round it, without the clods (UWarStones::Clods). */
+	void Plunge(const FVector& Ground);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */

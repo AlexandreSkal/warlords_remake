@@ -4,12 +4,12 @@
 float3 local = float3(XY, ZW.x) * 200.0 - 100.0; // cm; the import turns y round, both the axis and the coordinate: he looks along +y
 Turned = float3(0, 0, 1);
 if (Time < Birth.w || Time >= Form.z || Goal.w <= 0.0) return Birth.xyz - P;
-const float Falls = 0.55; // seconds from the strike until he lies still
+const float Falls = 0.24; // seconds from the strike until he is on the ground: FallSeconds of WarThrown.cpp
 float ends = min(Form.y - Birth.w, Goal.w), t = min(Time - Birth.w, ends), part = t / Goal.w;
 float3 at = lerp(Birth.xyz, Goal.xyz, part) + float3(0, 0, 4.0 * Form.x * part * (1.0 - part));
-float turns = Form.w * part, after = saturate((Time - Birth.w - ends) / Falls);
+float since = Time - Birth.w - ends, turns = Form.w * part, after = saturate(since / Falls), limp = smoothstep(0.1, 0.55, since);
 float slide = 1.0 - (1.0 - after) * (1.0 - after);
-at = lerp(at, Rest.xyz, float3(slide, slide, after * after)) + float3(0, 0, 45.0 * after * (1.0 - after));
+at = lerp(at, Rest.xyz, float3(slide, slide, after * after)) + float3(0, 0, 14.0 * saturate(1.0 - abs(since - Falls - 0.1) * 10.0)); // a small bounce
 turns = lerp(turns, round(turns), slide);
 // He sits when he is shot: he leaves upright, over the back of the seat, and stretches out at once.
 float stands = 1.0 - smoothstep(0.0, 0.16, Time - Birth.w);
@@ -17,7 +17,7 @@ turns -= 0.25 * stands;
 at.z += 38.0 * stands;
 // He becomes limp: legs, chest, head and arms sink from the pose of the flight to the ground.
 float sink = 19.0 * smoothstep(10.0, 40.0, -local.y) + 11.0 * smoothstep(0.0, 45.0, local.y) + 13.0 * smoothstep(12.0, 24.0, abs(local.x)) * smoothstep(15.0, 35.0, local.y);
-local.z = max(local.z - sink * slide, min(local.z, -25.5));
+local.z = max(local.z - sink * limp, min(local.z, -25.5));
 float s, c;
 sincos(-6.2832 * turns, s, c); // face first, over his head
 float3 n = Own;
