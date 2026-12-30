@@ -783,7 +783,7 @@
     },
     "model/assembled": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -895,6 +895,55 @@
             "reason": "Closed mesh of 5,936 triangles, 0 open edges; no hole or tear at hips, crotch, armpits or throat in lunge, pick-up and death; boulder in the left hand as in WBC2",
             "date": "2026-12-30T16:56:57.431Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:56:39.078Z",
+          "author": "claude",
+          "note": "In a real match in the game camera, 2.9 m tall, beside Dwarf Runner, Infantry, Goblin and Barbarian; then he throws at Infantry with the effect of vfx/attack v001. The model is that of v003",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3923516,
+              "sha256": "56b5dc3d3caa45334cd7b721fae24aba9d377ef0066bcd04bf02bf570a2310f5"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10997550,
+              "sha256": "af32aac1cc565feb73e9cdbd212e29b8a30924ddcbdf54db61bfdf47a159c913"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2467641,
+              "sha256": "454d2a794d903ed3d341e4f83546b90a56e43cf15083c7f6c55ae21722032703"
+            },
+            {
+              "name": "troll-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10541252,
+              "sha256": "1f4fa2c0ab944ee5c3e3be4ce2239ab198bc9000f824b313af75460367ae27f6"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps steps_troll.txt, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -2144,6 +2193,48 @@
             "reason": "Round brown stone, turning, low arc, thin dust, no light, as WBC2; his own boulder of 55 cm, left hand; one struck, neighbours clear, no area hit",
             "date": "2026-12-30T16:41:01.375Z"
           }
+        }
+      ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:56:39.671Z",
+          "author": "claude",
+          "note": "The boulder he holds is the boulder that flies: out of the left hand at frame 23, on the arc of the rule, one enemy struck, few clods and a little dust, it lies 1.2 s and sinks. Effect only: damage, speed, range and area are as before",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8885684,
+              "sha256": "1c57c51aab62f0b06a7cb40dd783e8b853b91595be420137f44548643cb1a868"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1341731,
+              "sha256": "924af921569cd629503e9e2e3bf33a14dccc6b0e15e6d95bcf5f76a68f3d423f"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "film_effects.sh troll, 170 frames"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Warlords.Game.Troll, Effects and Combat pass; frames looked at one by one"
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA01"
         }
       ]
     }
