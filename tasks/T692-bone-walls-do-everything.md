@@ -1,7 +1,7 @@
 ---
 id: T692
 title: Bone Walls of the Orcs, from the four sides to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T692-bone-walls-do-everything
@@ -59,7 +59,7 @@ The core of the site gets earth and bone in place of cut stone, as it asked.
 | Ruins | own ones, `PostRubble` and `GateRubble` in `bone.py`: `make_rubble.py` turned bones and skulls into creased shards |
 | VFX | none: a wall has no attack and no spells |
 | In the match | `model/assembled` v001 approved: line, corner, gate in a wall, aslant, ruin, red side, film; orders by true clicks and keys (`HUD_STEPS`) |
-| Tests | walls, wall shooters and `Hud.Screen.BoneWalls` (card and key) pass; `Buildings` and `Orcs` too, 64 in all, on the code merged with main |
+| Tests | in the primary checkout, after the import there: 297 of `Warlords.Game` pass, run in three parts; `Hud.Screen.Upgrade` did not run (22 GB). The Hud part needs 18 GB. Hub: 414 pass |
 | Only a person | does the gate please (WBC2 has none); is the pale bed of skulls too busy in a long wall |
 | Small things left | a speck in one eye socket and ragged fangs close up; tan patches on the broken band of the ruin; no picture with a shooter on the wall, nor of a gate going up in the match |
 | Next | the owner looks at it and marks the step `game` |
