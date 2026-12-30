@@ -1490,6 +1490,48 @@
           "code": "VA01"
         }
       ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:46:07.607Z",
+          "author": "claude",
+          "note": "His shot: a pale blue heart from the head of the staff, with two threads of light. Lightning, Berserker and Light/Darkness are in the game, not in this film",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shaman-still.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1826651,
+              "sha256": "77a2a8a2cdbbc702c9e2a07ec844991b95ec2da9919119acced9686d9cf8b041"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 660423,
+              "sha256": "331bc338e7b004b7385c6edbc29989c08c4f7e7baa2a377b2992b24e0931eab3"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "content/effects/settings.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Filmed in the game with the real model"
+          },
+          "sources": [
+            "vfx/concept@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

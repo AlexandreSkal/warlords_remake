@@ -1580,6 +1580,48 @@
           "code": "VA01"
         }
       ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:24.284Z",
+          "author": "claude",
+          "note": "The gaze leaves the eyes of the lizard; who dies of it falls to stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gaze-still.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1810496,
+              "sha256": "e7b1e3af1472598208a5af16d1953d08671bc4b68820814a59684bbfb0055a3c"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 882429,
+              "sha256": "19d9b34f24afb530b8a53653dfdecc30b10fd468622dbcfb9cfa6f5b27ccad09"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "content/effects/settings.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Filmed in the game with the real model"
+          },
+          "sources": [
+            "vfx/concept@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
