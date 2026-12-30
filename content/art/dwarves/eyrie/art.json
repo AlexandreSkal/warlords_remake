@@ -7,6 +7,51 @@
   "kind": "building",
   "unitId": "bae0",
   "style": "wbc2",
+  "steps": {
+    "options": {
+      "done": "2026-12-26T03:14:30.446Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-26T12:04:11.469Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-26T14:15:43.671Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-26T14:15:43.671Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-26T19:55:49.633Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-26T19:55:49.633Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-26T21:33:08.221Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-26T22:41:31.349Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:22:34.923Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1722,48 +1767,6 @@
         }
       ],
       "title": "Picture on the cards"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-26T03:14:30.446Z",
-      "by": "owner",
-      "concept": null
-    },
-    "concept": {
-      "done": "2026-12-26T12:04:11.469Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-26T14:15:43.671Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "construction": {
-      "done": "2026-12-26T14:15:43.671Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-26T19:55:49.633Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-26T19:55:49.633Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-26T21:33:08.221Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "game": {
-      "done": "2026-12-26T22:41:31.349Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
