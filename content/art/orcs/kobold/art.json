@@ -891,6 +891,13 @@
               "store": "media",
               "size": 792,
               "sha256": "352c4b1bf9a94b65894883504ac5b05c062beafc9408bbc97da6ce2f4aaec476"
+            },
+            {
+              "name": "stance-from-behind.png",
+              "kind": "image",
+              "store": "content",
+              "size": 462990,
+              "sha256": "8fee1dcd00bacf4fd2b6ccd3a34ebbb5ba0e9c832bacbf96b9c3f2845fbd08d0"
             }
           ],
           "tool": {
@@ -909,8 +916,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1079,13 +1086,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
+            "date": "2026-12-30T14:27:20.259Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1233,13 +1245,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
+            "date": "2026-12-30T14:27:20.366Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1387,13 +1404,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
+            "date": "2026-12-30T14:27:20.147Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1562,7 +1584,12 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
+            "date": "2026-12-30T14:27:20.467Z"
+          }
         }
       ]
     },
