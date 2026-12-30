@@ -593,8 +593,9 @@ FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
 	{
 		if (const UWarUnit* Struck = Cast<UWarUnit>(Each.Get()); Struck && Struck->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Struck).Arms->bFlies)
 		{
-			const float Ground = UWarCombat::GroundOf(*Struck);
-			return FVector(At.X, At.Y, FMath::Lerp(Ground, UWarCombat::TopOf(*Struck), 0.78f));
+			// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
+			const ACharacter* Body = Cast<ACharacter>(Struck->GetOwner());
+			return Body ? FVector(At.X, At.Y, Struck->Place().Z + 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) : At;
 		}
 	}
 	return At;
