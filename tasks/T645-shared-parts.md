@@ -1,7 +1,7 @@
 ---
 id: T645
 title: Mark what characters and buildings share, in the whole game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T645-shared-parts
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Read /production/shared-parts and decide which horse is the base of all horses
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -50,3 +50,6 @@ que pode ser reutilizado entre personagens verification isso no jogo inteiro".
 
 ## Review
 
+Owner, 2026-12-29 (chat), after seeing the six horses side by side: "Pode manter esses cavalos. Se alguma outra tava precisar a Gente ua um
+desses como referencia mas esses tao bons". The six stay; a new horse starts from the nearest of them. Written in the group `horse`.
+The two bodies of Knight and Knight Lord stay as well; nothing is made again.
