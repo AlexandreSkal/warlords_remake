@@ -1,7 +1,7 @@
 ---
 id: T693
 title: "Orcs: panel backgrounds (hud-panels), do everything up to the Unreal game"
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T693-orc-hud-panels-do-everything
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: "See the panels of the Orcs in a match (`model/assembled` v002, /game/ui) and mark the step Check in the game"
 ---
 
 ## Goal
@@ -33,7 +33,7 @@ one chat, the `art-reviewer` in the place of the owner, only for `orcs/hud-panel
 ## Acceptance checks
 
 - [x] A test fails before the change and passes after it.
-- [ ] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
+- [ ] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout: 270 of 271, `Hud.Screen.Upgrade` still to run.
 - [x] Pictures of a real match at both sizes looked at and reviewed.
 
 ## Progress
@@ -50,7 +50,8 @@ one chat, the `art-reviewer` in the place of the owner, only for `orcs/hud-panel
   `FWarScreenArt::Wear` finds them by race; the only change there is the Orc Hero. The design is 15% darker in the game, under the words.
 - For the pictures: `bring` of `War.Hud` starts from a Kobold, and `MATCH_RES` of `play_match.sh` sets the size of the screen.
 - Tests: `Hud.Screen.Panels` failed before the change and passes after it. In the worktree 270 tests of `Warlords.Game` pass;
-  `Hud.Screen.Upgrade` was left out there (22 GB). Pictures of a match at 1920x1080 and 1280x720 looked at.
+  the same 270 pass in the primary checkout after the merge, run in ten batches. `Hud.Screen.Upgrade` did not run in either:
+  it needs 22 GB and an hour of waiting never had them. `Hud.Screen.PalaceUpgrade` took 17 GB, more than the 12 of `unreal-tests`. Pictures of a match at 1920x1080 and 1280x720 looked at.
 - Left as they are: a hairline of pale rim under one boot and at the pole, seen only enlarged; long words ("23 piercing") cross the sun.
 - Open: the step `game`, where the owner sees it in a match.
 

@@ -186,7 +186,7 @@ void UWarBoulders::Roll(FBoulder& One, float DeltaTime)
 			One.bMissed = false;
 			const FVector Way = One.Speed.GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
 			One.Speed = Way * FMath::FRandRange(200.f, 290.f) + Side * FMath::FRandRange(-40.f, 40.f) + FVector(0.f, 0.f, -500.f);
-			if (!UWarSight::Hides(GetWorld(), One.At)) { Knock(FVector(One.At.X, One.At.Y, Floor - Radius + 12.f), Way, 0.65f); }
+			if (!UWarSight::Hides(GetWorld(), One.At)) { Knock(FVector(One.At.X, One.At.Y, Floor - Radius + 12.f), Way, One.Blow); }
 		}
 		One.At.Z = Floor;
 		One.Speed.Z = One.Speed.Z < -220.f ? -One.Speed.Z * Bounce : 0.f;
@@ -379,19 +379,24 @@ void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
 	FBoulder& One = Boulders[Index];
 	float Over = UWarShafts::SeenToStrike(Shot);
 	const bool bRim = RimOf(Shot) != nullptr;
-	if (const UWarBody* Hit = bRim && !Shot.Struck.IsEmpty() ? Shot.Struck.CreateConstIterator()->Get() : nullptr)
-	{
-		Over = Hit->DistanceTo(Shot.To) <= 60.f ? Shot.Seconds : Over; // from above it comes down on him, not on his near side
-	}
+	const UWarBody* Hit = bRim && !Shot.bLanded && !Shot.Struck.IsEmpty() ? Shot.Struck.CreateConstIterator()->Get() : nullptr;
+	const bool bOnHim = Hit && Hit->DistanceTo(Shot.To) <= 60.f;
+	Over = bOnHim || (bRim && Shot.bLanded) ? Shot.Seconds : Over; // it falls from above, so it is down only at the end
 	const FVector Was = One.At;
 	const float Before = One.Seen;
 	One.Seen = FMath::Max(Over, Before);
 	One.At = Drawn(Shot, Over);
+	if (bOnHim) // on the side of him it came from, or he would hide the blow
+	{
+		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
+		One.At += FVector(0.f, 0.f, 30.f) - Way * FMath::Clamp(float(FVector::Dist2D(One.At, Shot.From)) - RimOf(Shot)->X, 0.f, Hit->Radius());
+	}
 	if (bRim && !UWarSight::Hides(GetWorld(), One.At)) { Trail(One, Was, Shot, Before); }
 	One.State = EState::Falls;
 	One.Since = GetWorld()->GetTimeSeconds();
 	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
-	One.bMissed = Shot.Struck.IsEmpty();
+	One.bMissed = Shot.Struck.IsEmpty() || (bRim && Shot.bLanded);
+	One.Blow = bRim ? 1.1f : 0.65f;
 	if (One.bMissed) // the rule ends its way at the height of a breast; to be seen it goes on until it meets the ground
 	{
 		One.Speed = ((One.At - Drawn(Shot, Over - 0.02f)) / 0.02f).GetClampedToMaxSize(3000.0);
