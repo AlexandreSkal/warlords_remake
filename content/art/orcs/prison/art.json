@@ -796,6 +796,50 @@
         }
       ],
       "title": "Construção"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:58:52.304Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148136,
+              "sha256": "d59979c0b95270789416de736be9b760ff291e5022f45037cc8b50a4179d457f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 254806,
+              "sha256": "4ab698af0742f9257bf746f1636cc2158f3d1aef68769486dc98eeb2848a0fc2"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "prison",
+              "art": "orcs/prison",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved building with every part of WBC2, in the place of its class, distinct at 60 pixels",
+            "date": "2026-12-30T16:58:52.385Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

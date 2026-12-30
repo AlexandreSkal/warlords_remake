@@ -357,6 +357,10 @@
     "thrall": {
       "art": "barbarians/thrall",
       "painted": true
+    },
+    "prison": {
+      "art": "orcs/prison",
+      "painted": true
     }
   }
 }
