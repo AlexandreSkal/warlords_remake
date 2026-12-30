@@ -14,3 +14,4 @@ CLIPS = {'Attack': dict(source='own', loop=False, hit=15, keys={
 # The heavy legs with their long hair stretch when the horse rears: its knees bend less. The stone head of the spear lies on its flat side.
 KEYS = {'IdleRear': {20: dict(fr=(.12, 0, .92, 80)), 27: dict(fl=(.12, 0, .88, 78))}}
 CLIPS['Death'] = dict(lie=((.80, -.60, 0), (0, 0, 1)))
+CLIPS['IdleRear'] = dict(source='own')                                           # no sheet of WBC2 is followed

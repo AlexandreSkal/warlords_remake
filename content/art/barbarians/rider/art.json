@@ -624,7 +624,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-30T02:07:33.997Z",
+          "created": "2026-12-30T02:28:41.655Z",
           "author": "claude",
           "note": "35 bones: the horse of the kit (22), the rider with legs of his own (12) and weapon_r. Reins follow head and neck",
           "basedOn": null,
@@ -633,29 +633,29 @@
               "name": "pose-test.png",
               "kind": "image",
               "store": "content",
-              "size": 1395429,
-              "sha256": "100b891b1b80e8ee1235ac8c0317dbad127cbce90fbbb95bdcc6fcf10ab2c160"
+              "size": 1394893,
+              "sha256": "d437daf039481094b38d79c4c2ba106902e71587a318658d79ec4a3481a4a192"
             },
             {
               "name": "rider.glb",
               "kind": "model",
               "store": "media",
-              "size": 2606392,
-              "sha256": "1b37ac9fcc6f7164d4a0ad0354f2709fe51a771ac493ffa9b410ccf686a47320"
+              "size": 2606352,
+              "sha256": "d97057afa0a6ab68d6036a489b6c9df22557cb5bfa81513964e3edea9f6007ca"
             },
             {
               "name": "SK_Rider.fbx",
               "kind": "file",
               "store": "media",
-              "size": 2395468,
-              "sha256": "f2486870cc4dd0c94fd4607a67972050f21af4155d76b53789179c7c3cdc9ffb"
+              "size": 2395580,
+              "sha256": "e3c55a9e2d3285c7db5986af6f44438b335bf8a00b19550f6f7d8fa4e7517515"
             },
             {
               "name": "rider.blend",
               "kind": "file",
               "store": "media",
-              "size": 2377247,
-              "sha256": "632f61cf86cc0213bf2b918365e7f069a7e667aab7feeb98988e0686b75ca943"
+              "size": 2377392,
+              "sha256": "debc1c56c0aad1a065dd99a79400ff95ddfe7c766020fe7d86aa48112f9ef7b6"
             },
             {
               "name": "grip.json",
@@ -675,6 +675,342 @@
           },
           "sources": [
             "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:41.920Z",
+          "author": "claude",
+          "note": "spear upright in his right hand, reins in the left; the horse breathes, turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 424603,
+              "sha256": "0e5109c933d119df2cdb0e5b9bcc528c8500fbe61bff91f04fefd09f4f2885ed"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 181803,
+              "sha256": "c511f06cdfd1e5351dacacafd322ba46daeb5bab66c8ecab523ff1d326349faa"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 687100,
+              "sha256": "5527307bc29a3536c59670a23368c365199151235179c0a41b1b5474266a2c58"
+            },
+            {
+              "name": "A_Rider_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 416284,
+              "sha256": "b96f0ab8cac4d383b208705962152eb1fb58590f08e8c77a7bf99927a758d9fe"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:42.135Z",
+          "author": "claude",
+          "note": "four beats of a real walk, 115 cm/s; hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 546802,
+              "sha256": "fcb4e64a310853f72a354f155ff82de438dfef5c9e9f11db9f2379ef317da54b"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 298491,
+              "sha256": "db779d3aa178313a4a5764770a8822567e9e658646de28376dcec47a543d0641"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 673748,
+              "sha256": "876cc0845e03c80a382ed51c2de95b60b255ef2c1f7e4e287f00dc51630aeb8d"
+            },
+            {
+              "name": "A_Rider_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315644,
+              "sha256": "6739b1dec1888ab8a991ab61e9fd835fc29d33420f217fef997227ac44ac17d3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:42.354Z",
+          "author": "claude",
+          "note": "gallop with a leap, 606 cm/s, his balance speed; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 538270,
+              "sha256": "0b47320b7fabde336be42d97748b38210faf68794229e2f689ffb1d07eb59da4"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 417541,
+              "sha256": "8e3b51386a6bcc287459bf47ca5cfc4244efe9251a15ea5bea15f44ca5696d13"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 667304,
+              "sha256": "045fcbbca1dc0c9907e33570fb4eee47d9f64f35ec2c7523c3ae5b4c4d5ca0a5"
+            },
+            {
+              "name": "A_Rider_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272876,
+              "sha256": "cb22ac10e21338cb2de6e082f0b408c2f664b326d8c23976ee9aaeb0c4e80079"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:42.576Z",
+          "author": "claude",
+          "note": "a thrust, his kind of attack: the spear comes down level at his hip, is drawn back and driven forward and down past the right shoulder of the horse; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 544752,
+              "sha256": "695fbf293afc4be2680c562c67b5237cef010de78e096117dd23ab5d2481bc63"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 442411,
+              "sha256": "e2c86e979fd5fa5346d3d9c900b8e6d825a0e866dd0aaf779004b8042907fe6f"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 675324,
+              "sha256": "26bbd5d2338e73aac562693ef9472077cf8aceeccec17c4cb499286ae5cf996a"
+            },
+            {
+              "name": "A_Rider_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 323452,
+              "sha256": "e9fd8bf697b679bda18b1f0f36b17b9c84ba9e229f7a611926ef66160a7f2c31"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-rear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:42.792Z",
+          "author": "claude",
+          "note": "now and then the horse rears; he leans to its neck",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 557710,
+              "sha256": "472a75b32f868969ee652581edba9fa559683756c6d115f44679fbeb83a6405c"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 453913,
+              "sha256": "b448afc8568d50025f13e197a8574fdef46e17e9453c700d8bf0240e528b9451"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 683328,
+              "sha256": "7687e455ae3ef9758128ee7a4c02dddd44fa20f733b2db05ed84b028a9a3e44b"
+            },
+            {
+              "name": "A_Rider_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 367548,
+              "sha256": "23939af1de045ab8520565032c9f449a307738853922b019105326c64acc2d01"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:28:43.039Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, the spear leaves his hand; the horse rolls on its side, kicks and lies still (the death of T649)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487448,
+              "sha256": "91933706c5907125c7730f68d4b85c2c9cc227b3cef15a30805d7f05534fe833"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 704394,
+              "sha256": "e821c9a8aa2491c68171fa44e08ac995620bd44463967d99a282326718769ffa"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 700576,
+              "sha256": "275dc480c9ae1db6ff111cea5006aca893da29c5d7695045cbc02b6381aaa8e4"
+            },
+            {
+              "name": "A_Rider_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 421612,
+              "sha256": "c2f8b2320bc61fada6ef6133f3ec7fe194e3be5590921628f628a916560ad29f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
           ],
           "code": "VA01"
         }
@@ -714,6 +1050,11 @@
     },
     "blender": {
       "done": "2026-12-30T02:07:34.657Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T02:28:43.291Z",
       "by": "claude",
       "concept": "v001"
     }

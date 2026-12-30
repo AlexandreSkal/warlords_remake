@@ -15,6 +15,7 @@ Space of a key: (forward, left, up) in metres, degrees; yaw + turns left, pitch 
             own length (+ to his left), in the world
   ll lr     his legs from how he sits: swing back, out
   cape      his long cloak swung to his back, degrees, while he is free
+  wing      a winged horse: lift of shoulder, elbow and wrist of both wings (+ up), sweep back; STAND in keys.py: values of REST of its own; BEAT: more keys of a gait by its phase
   left      left hand from his chest at rest; lp where its thumb points; le elbow
 """
 import json, math, os, runpy, sys
@@ -30,7 +31,7 @@ FPS, tau = 24, 2 * math.pi; sin, cos, rad = math.sin, math.cos, math.radians; SH
 rx, ry, rz = (lambda a: Matrix.Rotation(rad(a), 3, 'X')), (lambda a: Matrix.Rotation(rad(a), 3, 'Y')), (lambda a: Matrix.Rotation(rad(a), 3, 'Z'))
 LEGS = dict(fl=('l', horse.FRONT), fr=('r', horse.FRONT), hl=('l', horse.HIND), hr=('r', horse.HIND))
 REST = dict(body=(0, 0, -.012), turn=(0, 0, 0), own=(0,), back=(0, 0), chest=(0, 0), neck=(0, 0), head=(0, 0), tail=(0, 0), fl=(0, 0, 0, 0), fr=(0, 0, 0, 0), hl=(0, 0, 0, 0), hr=(0, 0, 0, 0), seat=(0, 0, 0), look=(0, 0), free=(0,), rp=(0, 0, 0), rt=(0, 0, 0), ll=(0, 0), lr=(0, 0), cape=(0,),
-            hold=(.30, -.30, -.18), up=(.10, -.10, .98), edge=(1, .1, -.1), er=(-.5, -.8, -.3), left=(.36, .07, -.30) if not SHIELD else (.25, .28, -.30), lp=(.2, -.3, .9) if not SHIELD else (.22, -.1, 1), le=(-.4, .7, -.6))
+            wing=(0, 0, 0, 0), hold=(.30, -.30, -.18), up=(.10, -.10, .98), edge=(1, .1, -.1), er=(-.5, -.8, -.3), left=(.36, .07, -.30) if not SHIELD else (.25, .28, -.30), lp=(.2, -.3, .9) if not SHIELD else (.22, -.1, 1), le=(-.4, .7, -.6))
 
 
 def basis(a, b): a = Vector(a).normalized(); b = Vector(b); b = (b - a * b.dot(a)).normalized(); return Matrix((a, b, a.cross(b))).transposed()
@@ -98,6 +99,8 @@ CLIPS = {
         57: dict(body=(.33, .56, -.80), turn=(-8, 2, 85), neck=(16, 2), head=(4, 2), tail=(34, 0), own=(1,), fl=(.10, 0, .20, 46), fr=(.08, 0, .24, 54), hl=(.15, 0, .13, 27), hr=(.12, 0, .15, 32), free=(1,), rp=(1.63, -1.37, -1.45), rt=(-20, 90, 168), seat=(-4, 0, 0), look=(-6, 28), ll=(24, -12), lr=(10, 6), er=(.6, -1, .1), hold=(-.04, -.54, .02), left=(.22, .16, -.30), cape=(16,)),
         72: dict(body=(.33, .56, -.80), turn=(-8, 2, 85), neck=(16, 2), head=(4, 2), tail=(34, 0), own=(1,), fl=(.10, 0, .20, 46), fr=(.08, 0, .24, 54), hl=(.15, 0, .13, 27), hr=(.12, 0, .15, 32), free=(1,), rp=(1.63, -1.37, -1.45), rt=(-20, 90, 168), seat=(-4, 0, 0), look=(-6, 28), ll=(24, -12), lr=(10, 6), er=(.6, -1, .1), hold=(-.04, -.54, .02), left=(.22, .16, -.30), cape=(16,))}),
 }
+REST.update(O.get('STAND', {}))                                                  # how this unit stands, where it is not as the others (T651)
+for n_, more_ in O.get('BEAT', {}).items(): GAITS[n_]['beat'] = (lambda b0, m: lambda w: {**b0(w), **m(w)})(GAITS[n_]['beat'], more_)      # more of a gait, by its phase 0..1: a wing beat
 for k, v in O.get('CLIPS', {}).items(): CLIPS[k] = {**CLIPS.get(k, {}), **v}
 for k, v in O.get('KEYS', {}).items(): CLIPS[k]['keys'] = {f: {**CLIPS[k]['keys'].get(f, {}), **v.get(f, {})} for f in sorted({*CLIPS[k]['keys'], *v})}
 
@@ -107,6 +110,7 @@ def main():
     H = {b.name: b.head_local.copy() for b in rig.data.bones}; AX = {b.name: b.matrix_local.to_3x3() for b in rig.data.bones}; par = {b.name: b.parent.name if b.parent else None for b in rig.data.bones}; order = [b.name for b in rig.data.bones]
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
     H.update({k: Vector(v) for k, v in grip.get('drop', {}).items()})            # joints without a bone
+    par.update({k: v for k, v in dict(r_leg_l='r_pelvis', r_leg_r='r_pelvis', r_spine='r_pelvis', r_head='r_chest').items() if k not in par})      # a unit without these bones (T651)
     g, l = grip['staff'], grip['l']; sword0, left0 = basis(g['up'], g['front']).inverted(), basis(l['along'], (0, 0, 1)).inverted(); at_r, at_l = Vector(g['at']), Vector(l['at']); cq = Vector((0, H['r_chest'].y, H['r_upperarm_l'].z)); info = {}
     part = np.array([d.value for d in mesh.data.attributes['part'].data]); names = {x.index: x.name for x in mesh.vertex_groups}; main_ = np.array([names[max(v.groups, key=lambda q: q.weight).group] for v in mesh.data.vertices]); co0 = np.array([v.co for v in mesh.data.vertices])
     toe = {}                                                                     # the front edge of each hoof on the ground
@@ -119,6 +123,8 @@ def main():
         R['pelvis'] = rz(y) @ ry(r) @ rx(p); P['pelvis'] = H['pelvis'] + V(*k['body']) + Vector((0, 0, lift)); miss = {}
         for b, q in (('spine_01', (k['back'][0] * .5, k['back'][1] * .5)), ('spine_02', (k['back'][0] * .5 + k['chest'][0], k['back'][1] * .5 + k['chest'][1])), ('neck_01', k['neck']), ('head', k['head'])): put(b); R[b] = R[par[b]] @ rz(q[1]) @ rx(q[0])
         for i, b in enumerate(('tail_01', 'tail_02')): put(b); R[b] = R[par[b]] @ rx(k['tail'][0] * (.6, .1)[i]) @ rz(k['tail'][1] * (1, .8)[i])
+        for s, q in (('l', 1), ('r', -1)) if 'wing_l_01' in H else ():                     # wings: lift of shoulder, elbow, wrist (+ up) and sweep back, both sides alike
+            for i, t in enumerate(k['wing'][:3]): b = f'wing_{s}_0{i + 1}'; put(b); R[b] = R[par[b]] @ (rz(q * k['wing'][3]) if not i else I) @ ry(-q * t)
         for n, (s, leg) in LEGS.items():
             q = 1 if s == 'l' else -1; f, o, u, pi = k[n]; a, b, c = (f'{x}_{s}' for x in leg[:3]); put(a); own_ = min(max(k['own'][0], 0), 1); W_ = I.to_quaternion().slerp(R['pelvis'].to_quaternion(), own_).to_matrix(); foot = W_ @ rx(pi); hoof = f'{leg[-1]}_{s}'
             T = (toe[n] + V(f, o * q, u)).lerp(P['pelvis'] + R['pelvis'] @ (toe[n] + V(f, o * q, u) - H['pelvis']), own_); F = T + foot @ (H[hoof] - toe[n]); up_ = R['pelvis']
@@ -180,7 +186,7 @@ def main():
                     for who, up, rest in ((mount, lifts, clip['settle']), (core, rises, clip['touch'])):
                         if who is core and k['free'][0] < .999: continue
                         low = c[who].min(); w = min(max((f - rest + 5) / 5, 0), 1); air = first.setdefault((who is core, f), max(low, 0)); up[f] = up.get(f, 0) - (low - air * (1 - w) if w or low < 0 else 0)      # w: how much of his height over the ground is gone
-        n = {'stand': 1, 'own': 0, **U['sheets']}[clip.get('source', 'w')] if name != 'Run' else 0
+        n = {'stand': 1, 'own': 0, **U['sheets']}.get(clip.get('source', 'w'), 0) if name != 'Run' else 0      # a unit without sheets is not made after the sprites (T651)
         info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'loose', 'land') if e in clip}} if {'hit', 'loose', 'land'} & set(clip) else {}))
         if name in GAITS: info[name]['hooves'] = dict(order=clip['order'], duty=clip['duty'])
         print('CLIP', name, last, {k: v for k, v in worst.items() if v[0] > .004})

@@ -22,7 +22,7 @@ def swing(x, y, z):
 
 
 U = dict(
-    wbc2='ABCX', stands=2, sheets=dict(w=0, f=0, a=0, d=0),      # no frames of WBC2 to follow: his clips are not made after its sprites (owner, T651)
+    wbc2='ABCX', stands=2, sheets={},      # no frames of WBC2 to follow: his clips are not made after its sprites (owner, T651)
     name='Rider', slug='rider', height=1.85, piece='spear',
     # the light pieces are 1 long: metres and origin. Spear: its foot. Shield: the middle of the bar behind it.
     fit={'spear': (2.30, (0, 0, -.5))},

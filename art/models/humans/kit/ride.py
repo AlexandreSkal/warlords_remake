@@ -74,7 +74,7 @@ B.append(('weapon_r', 'r_hand_r', Vector(staff['at']) + S, Matrix((up.cross(fron
 B = horse.drop(o, B + (horse.wing_bones(D['wing']) if more else []), D.get('without', ()))                                          # `without`: more bones this unit does without (T651)
 used = {v.name for v in o.vertex_groups}; assert used <= {b[0] for b in B}, used - {b[0] for b in B}
 rig = horse.armature(B); o.parent = rig; o.modifiers.new('Armature', 'ARMATURE').object = rig
-g['drop'] = {k: list(H[k[2:]] + S) for k in D.get('drop', ())}
+g['drop'] = {k: list(H[k[2:]] + S) for k in D.get('drop', ())}; g['drop'].update({k: list(H[dict(r_leg_l='thigh_l', r_leg_r='thigh_r', r_spine='spine_01', r_head='neck_01').get(k, k[2:])] + S) for k in D.get('without', ()) if k.startswith('r_')})
 for k in ('at',):
     for q in ('staff', 'l', 'r', 'second'):
         if q in g: g[q][k] = list(Vector(g[q][k]) + S) if k in g[q] else None
