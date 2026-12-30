@@ -28,7 +28,7 @@ def way(a):
 
 
 def wall(a, z, out=0.0):
-    r = R + .10 * (1 - z / WALL) + .05 * math.sin(a * 5 + z * 1.7) + .035 * math.sin(a * 11 - z * 2.9) + out
+    r = R + .10 * (1 - z / WALL) + .05 * math.sin(a * 5 + z * 1.7) + .035 * math.sin(a * 11 - z * 2.9) + .035 * math.sin(a * 7 + z * 4.6) + out
     return way(a) * r + UP * z
 
 
@@ -43,8 +43,8 @@ def slab(b, ring, high, at, seed):
     g, ring = rnd(*ring[0], seed), np.asarray(ring, float)
     m, n = ring.mean(0), len(ring)
     foot = np.column_stack([m + (ring - m) * 1.03, np.full(n, -.06)])
-    edge = np.column_stack([ring, high * g.uniform(.62, .84, n)])
-    top = np.column_stack([m + (ring - m) * g.uniform(.74, .88, (n, 1)), high * g.uniform(.94, 1.06, n)])
+    edge = np.column_stack([ring, high * g.uniform(.80, .92, n)])
+    top = np.column_stack([m + (ring - m) * g.uniform(.86, .93, (n, 1)), high * g.uniform(.97, 1.03, n)])
     faces = []
     for lo, hi in ((foot, edge), (edge, top)):
         for i in range(n):
@@ -52,7 +52,7 @@ def slab(b, ring, high, at, seed):
             q = np.array([lo[i], lo[j], hi[j], hi[i]])
             s = np.linalg.norm(q[1] - q[0])
             faces += halves(Face(q, [(0, 0), (s, 0), (s, .3), (0, .3)], None, "stone"))
-    c = np.array((*m, high * 1.04))
+    c = np.array((*m, high * 1.01))
     faces += [Face([top[i], top[(i + 1) % n], c], np.array([top[i], top[(i + 1) % n], c])[:, :2], None, "stone") for i in range(n)]
     shift, tint = g.uniform(0, 4, 2), g.uniform(1.12, 1.45)
     for f in faces:
@@ -63,7 +63,7 @@ def slab(b, ring, high, at, seed):
 def foot(b):
     g = np.random.default_rng(689)
     ang = np.arange(24) * math.tau / 24
-    b.heap([(math.cos(a) * 3.55, math.sin(a) * 3.55) for a in ang], .16, .25, rough=.03, hours=(.03, .06))
+    b.heap([(math.cos(a) * 3.55, math.sin(a) * 3.55) for a in ang], .10, .25, rough=.03, hours=(.03, .06))
     n = 28
     cut = (np.arange(n) + g.uniform(-.22, .22, n)) * math.tau / n
     for i in range(n):                                          # the ring of flat field stones
@@ -71,13 +71,13 @@ def foot(b):
         r0, r1 = 3.10, g.uniform(3.56, 3.74)
         pts = [(a, r0), (a, r1 - .16), (a + (c - a) * .28, r1), (a + (c - a) * .74, r1 + g.uniform(-.05, .02)), (c, r1 - .16), (c, r0)]
         ring = [(math.cos(t) * r, math.sin(t) * r) for t, r in pts]
-        slab(b, ring, g.uniform(.17, .23), .05 + .10 * i / n, i)
-    for i in range(46):                                         # pale crumbs of lime and rubble where wall and stones meet
-        a = i * math.tau / 46 + g.uniform(-.05, .05)
+        slab(b, ring, g.uniform(.13, .165), .05 + .10 * i / n, i)
+    for i in range(34):                                         # pale crumbs of lime and rubble where wall and stones meet
+        a = i * math.tau / 34 + g.uniform(-.09, .09)
         if abs((a - DOOR + math.pi) % math.tau - math.pi) < .30:
             continue
-        s, p = g.uniform(.10, .22), way(a) * g.uniform(3.15, 3.32)
-        q = b.stone((p[0], p[1], .20), (s * 1.25, s, s * 1.15), "stone", n=5, at=.155 + .0004 * i)
+        s, p = g.uniform(.07, .15), way(a) * g.uniform(3.13, 3.22)
+        q = b.stone((p[0], p[1], .15), (s * 1.25, s, s * 1.15), "stone", n=5, at=.155 + .0004 * i)
         for f in q.faces:
             f.tint = 1.75
 
@@ -95,12 +95,46 @@ def path(b):
 
 
 # ---- the walls
+def daubs(b):
+    """What makes it a wall laid on by hand: low lumps and long smears of mud, and pale lime splashed along its foot."""
+    g = np.random.default_rng(6891)
+
+    def patch(mat, a, z, wide, high, up, tint, lean, n=7):
+        """A flat lump on the wall with a ragged outline; up: how far its middle stands out."""
+        ring = []
+        for i in range(n):
+            t, q = i * math.tau / n, g.uniform(.72, 1.15)
+            x, y = math.cos(t) * wide * q, math.sin(t) * high * q
+            ring.append((a + (x * math.cos(lean) - y * math.sin(lean)) / R, z + x * math.sin(lean) + y * math.cos(lean)))
+        mid, out, faces = wall(a, z, up), way(a), []
+        for i in range(n):
+            (a0, z0), (a1, z1) = ring[i], ring[(i + 1) % n]
+            co = [wall(a0, z0, .008), wall(a1, z1, .008), mid]
+            no = [unit(way(a0) + .8 * (co[0] - mid) / wide * min(1, up * 6)), unit(way(a1) + .8 * (co[1] - mid) / wide * min(1, up * 6)), out]
+            f = Face(co, [(a0 * R, z0), (a1 * R, z1), (a * R, z)], no, mat, tint)
+            f = f if f.normal() @ out > 0 else Face(co[::-1], f.uv[::-1], no[::-1], mat, tint)
+            f.stay = True
+            faces.append(f)
+        b.put(mat, faces, "trim", .706 + (.0002 * len(b.pieces)) % .004).way = (0, 0, 0)
+    free = lambda a: abs((a - DOOR + math.pi) % math.tau - math.pi) > .44 and abs((a - SHIELD + math.pi) % math.tau - math.pi) > .36  # noqa: E731
+    for i in range(76):
+        a, z = (i + g.uniform(-.4, .4)) * math.tau / 76, g.uniform(.55, 3.45)
+        if free(a):
+            patch("mud", a, z, g.uniform(.22, .48), g.uniform(.07, .17), g.uniform(.035, .075), g.choice([.72, .85, 1.12, 1.3]), g.uniform(-.35, .25))
+    for i in range(44):
+        a = (i + g.uniform(-.4, .4)) * math.tau / 44
+        if abs((a - DOOR + math.pi) % math.tau - math.pi) > .40:
+            patch("stone", a, .24 + g.uniform(0, .16), g.uniform(.14, .34), g.uniform(.07, .20), .02, g.uniform(.95, 1.35), g.uniform(-.4, .4))
+
+
 def walls(b):
     shaped_wall(b, wall, WALL, 7, 26, (.25, .70), .42, 5, "mudwall", 3, 30 / 4.2, holes=((DOOR, HALF, -.1, HIGH),))
-    for p in b.pieces:                                          # thin courses of mud, five times round the house
+    for p in b.pieces:                                          # plain red mud, six times round the house
         if p.mat == "mudwall":
             for f in p.faces:
-                f.uv = f.uv * (1, 2.5)
+                f.uv, f.mat = f.uv * (18 / 30, .8), "mud"         # smeared, no courses
+            p.mat = "mud"
+    daubs(b)
     for i, a in enumerate(POSTS):                               # the logs stand before the wall, half sunk in it
         a = math.radians(a)
         g = rnd(i, 7)
@@ -276,9 +310,9 @@ def shield(b):
         for q0, q1 in zip(rows, rows[1:]):
             pts = [(a0, q0, w[0]), (a0, q1, w[0]), (a1, q1, w[1]), (a1, q0, w[1])]
             pts = pts[1:3] + [pts[0]] if q0 == 0 else pts
-            uv = [(.04 + .92 * x, .98 - .56 * q) for _, q, x in pts]
-            f = Face([at(a, q) for a, q, _ in pts], uv, [no(a, q) for a, q, _ in pts], "paletip", .80)
-            faces.append(f if f.normal() @ o > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "paletip", .80))
+            uv = [(.04 + .92 * x, .93 - .55 * q) for _, q, x in pts]
+            f = Face([at(a, q) for a, q, _ in pts], uv, [no(a, q) for a, q, _ in pts], "horn", .92)
+            faces.append(f if f.normal() @ o > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "horn", .92))
     ring = np.array([c + (s * math.cos(a) + u * math.sin(a)) * r * .985 + o * .06 for a in np.arange(n + 1) * math.tau / n])
     for i in range(n):                                          # the rim: front, outer side
         a0, a1 = i * math.tau / n, (i + 1) * math.tau / n

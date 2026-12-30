@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from kit import UP, Building, rnd, tube, unit, vec
+from kit import UP, Building, Face, rnd, tube, unit, vec
 
 LIFT, OUT = 2.3, .95
 GOODS = "hides"                         # what lies beside stones and logs: rolled hides, or horns (`b.goods` of the design)
@@ -74,13 +74,47 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
 
 
 def sheaf(b, p, d, long=1.5):
-    """A bundle of straw tied twice, its ends spread out (T689)."""
+    """A bundle of straw tied twice: loose stalks that stand out ragged at both ends, no cut face, which would read as a log (T689)."""
     d, g = unit(d), rnd(*p)
-    path = [p + d * long * t for t in (0, .22, .5, .78, 1)]
-    r = np.array((.40, .29, .33, .28, .42)) * g.uniform(.92, 1.06)
-    faces = tube(path, r, 8, "straw", 1.1, .3, cap="ab", cap_mat="cut")
-    for t in (.22, .78):
-        faces += b.rope(p + d * long * t, d, .29, 2, .08, 7)
+    x = unit(np.cross(d, vec(.13, .21, 1)))
+    y, n, faces, k = np.cross(d, x), 9, [], g.uniform(.94, 1.08)
+    at = lambda t, a, r: p + d * long * t + (x * math.cos(a) + y * math.sin(a)) * r * k  # noqa: E731
+    band = lambda t: .20 + .95 * t  # noqa: E731  one tier of the picture, without its frayed line
+
+    def both(q, uv, no, tint):
+        f = Face(q, uv, [no] * 3, "straw", tint)
+        if f.normal() @ no < 0:
+            f = Face(q[::-1], f.uv[::-1], [no] * 3, "straw", tint)
+        faces.extend((f, Face(f.co[::-1], f.uv[::-1], [-no] * 3, "straw", tint * .7)))
+    rows = [(.12, .30), (.26, .235), (.5, .31), (.74, .235), (.88, .30)]
+    for i in range(n):
+        a0, a1 = i * math.tau / n, (i + 1) * math.tau / n
+        way = [x * math.cos(a) + y * math.sin(a) for a in (a0, a1)]
+        tint = g.uniform(1.1, 1.45)
+        for (t0, r0), (t1, r1) in zip(rows, rows[1:]):
+            f = Face([at(t0, a0, r0), at(t0, a1, r0), at(t1, a1, r1), at(t1, a0, r1)], [(i * .2, band(t0)), (i * .2 + .2, band(t0)), (i * .2 + .2, band(t1)), (i * .2, band(t1))],
+                     [way[0], way[1], way[1], way[0]], "straw", tint)
+            faces.append(f if f.normal() @ way[0] > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "straw", tint))
+        for t, r, e in ((.12, .30, .2), (.88, .30, .8)):         # hollow and dark between the stalks
+            f = Face([at(t, a0, r), at(t, a1, r), at(e, 0, 0)], [(0, .3), (.2, .3), (.1, .6)], None, "straw", .5)
+            faces.append(f if f.normal() @ d * (t - .5) > 0 else Face(f.co[::-1], f.uv[::-1], None, "straw", .5))
+    for end, s in ((.12, -1), (.88, 1)):
+        for i in range(30):
+            a, r = i * 2.4 + g.uniform(-.2, .2), .30 * math.sqrt((i + .6) / 30)
+            w, u = g.uniform(.03, .065), g.uniform(0, 5)
+            tip = at(end + s * g.uniform(.10, .24), a + g.uniform(-.2, .2), r * g.uniform(1.15, 1.75) + .02)
+            side = y * math.cos(a) - x * math.sin(a)
+            root = at(end - s * .06, a, r * .96)
+            both([root - side * w, root + side * w, tip], [(u, .9), (u + w * 2, .9), (u + w, .3)], unit(x * math.cos(a) + y * math.sin(a) + UP * .3), g.uniform(.9, 1.6))
+    for i in range(16):                          # stalks that came loose on the bundle
+        a, t, l = g.uniform(0, math.tau), g.uniform(.28, .72), g.uniform(.18, .34) * (1 if i % 2 else -1)
+        o = x * math.cos(a) + y * math.sin(a)
+        side = y * math.cos(a) - x * math.sin(a)
+        r = np.interp([t, t + l], *zip(*rows))
+        root, u = at(t, a, r[0] + .01), g.uniform(0, 5)
+        both([root - side * .035, root + side * .035, at(t + l, a + g.uniform(-.2, .2), r[1] + .07)], [(u, .9), (u + .07, .9), (u + .03, .3)], o, g.uniform(1.0, 1.7))
+    for t in (.26, .74):
+        faces += b.rope(p + d * long * t, d, .245 * k, 2, .07, 7)
     return b.put("straw", faces)
 
 

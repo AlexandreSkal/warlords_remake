@@ -31,7 +31,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Hovel, all that is left: construct
 
 ## Reuse list
 
-`art-cli.js step` prints no `REUSE` line. Looked for: spear pike lance shield chimney pipe door cloth banner straw.
+Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looked for: spear pike lance shield chimney pipe door cloth banner straw.
 
 | Part | Proposal | From |
 |---|---|---|
@@ -43,8 +43,8 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Hovel, all that is left: construct
 | Path of flat stones | reuse | `shaped.flat_stone` |
 | Ring of flat stones round the foot | new by script | `kit.stone` makes boulders; these are close-set slabs |
 | Spears | adapt | the shape of `barbarians/titan-barbarian model/spear@v001` (iron head) with the barbs and blue windings of the sheet, few triangles and the shared sheet of pictures; the flint spears of the Barbarians would show another race |
-| Shield of pale hide with the blue cross | new by script | `kit.shield` has the sign of the horde, `orcs/wolfrider model/shield@v001` a patch of fur on bare boards; the cross identifies this house in WBC2 |
-| Door of raw planks with a slanted brace | new by script | `plankdoor` and `archdoor` have bands of bone or iron painted on |
+| Shield of pale hide with the blue cross | new by script | `kit.shield` has the sign of the horde, `orcs/wolfrider model/shield@v001` a patch of fur on bare boards, `old_shield` of `goblin_tower.py` wedges and a big boss; the cross identifies this house in WBC2 |
+| Door of raw planks with a slanted brace | new by script | `plankdoor` and `archdoor` have bands of bone or iron painted on; the doors of `battleyard.py` and `shamans_hut.py` are written for their own walls |
 | Iron chimney | reuse | `turned`, picture `oldiron` of the Prison |
 | Scaffold, crane, work, export, film | reuse | `kit/site_orcs.py`; sheaves of straw (`sheaf`) are new in the kit |
 | What a destroyed one leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
@@ -53,8 +53,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Hovel, all that is left: construct
 
 | Part | State |
 |---|---|
-| Solid, work, checks | 12,344 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 12 of 45,722 rays |
-| Construction stages | v001, with the reviewer |
-| 3D, film, card, Unreal | next |
+| Solid, work, checks | 12,560 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 16 of 45,704 rays |
+| Construction stages | v001 refused: the straw sheaves read as logs. v002 with loose stalks, a smeared wall, flat stones, a tan shield |
+| 3D, film | v001 of each, reviewed after the stages |
+| Card, Unreal | next |
 
 VFX: none, it has no attack and no spells.
