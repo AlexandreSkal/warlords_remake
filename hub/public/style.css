@@ -223,8 +223,6 @@ audio { max-width: 100%; }
 .etheria-zoom .troop { cursor: grab; touch-action: none; filter: drop-shadow(1px 2px 1px rgb(0 0 0 / 0.6)); outline: none; }
 .etheria-zoom .troop:is(:hover, :focus-visible, .held) { filter: drop-shadow(0 0 3px #ffe278) drop-shadow(0 0 2px #ffe278); }
 .etheria-zoom .moving .troop:not(.held) { opacity: 0.75; }
-.etheria-zoom :is(.march, .march-under) { fill: none; pointer-events: none; stroke: #e3271b; stroke-width: 3.5; stroke-dasharray: 8 8; }
-.etheria-zoom .march-under { stroke: rgb(255 240 205 / 0.85); stroke-width: 6; stroke-dasharray: none; }
 /* What can be attacked breathes, inside a front that marches; what is farther loses its colour. */
 .etheria-zoom .province.attack:not(.reach) { fill: #ffb52e; mix-blend-mode: normal; animation: etheria-breathe 2.4s ease-in-out infinite; }
 .etheria-zoom .province.attack:not(.reach):hover { animation: none; fill-opacity: 0.55; }
@@ -252,6 +250,8 @@ audio { max-width: 100%; }
 .etheria-view > div { display: grid; gap: 0.5rem; padding: 0.3rem 0.8rem 0.7rem; }
 /* The war map: ink on paper instead of light on a photograph. */
 .etheria-zoom.war .province { mix-blend-mode: multiply; }
+.etheria-zoom .province.yours { stroke-width: 5; }
+.etheria-zoom.war .province.yours { mix-blend-mode: normal; }
 .etheria-zoom.war .province.reach { mix-blend-mode: normal; }
 .etheria-zoom.war .casing { stroke: rgb(245 225 180 / 0.35); }
 .etheria-zoom.war .border { stroke: rgb(50 30 15 / 0.7); stroke-dasharray: 5 4; }
@@ -717,3 +717,7 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .reference-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--backdrop); padding: .8rem; border-radius: .35rem; }
 .reference-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .reference-add { display: grid; gap: .4rem; max-width: 34rem; margin-top: .8rem; }
+/* T654: a whole race */
+.race-group ul { margin: .2rem 0 .6rem; padding-inline-start: 1.2rem; }
+.race-group li { padding-block: .3rem; }
+.race-group summary { min-height: 44px; display: list-item; align-content: center; }

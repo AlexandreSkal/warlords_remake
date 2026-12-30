@@ -40,7 +40,7 @@ function pairDevice() {
 
 // Pairs first when needed. Resolves to the run, or null when the owner gave up.
 // `input` may be a function, called after that.
-const isPaired = async () => (await loadRuns()).paired || await pairDevice();
+export const isPaired = async () => (await loadRuns()).paired || await pairDevice();
 
 export async function startRun(input) {
   if (!await isPaired()) return null;

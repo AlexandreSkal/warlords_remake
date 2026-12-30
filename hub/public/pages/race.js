@@ -11,6 +11,7 @@ import { chosenStyle, inStyle } from '../building-styles.js';
 import { artUrl, lightPicture } from '../art-data.js';
 import { panelsLink } from '../components/screen-options.js';
 import { catalogUnit } from '../art-compare.js';
+import { racePanel } from '../components/race-run.js';
 import { referencePanel } from '../components/reference-panel.js';
 
 // The buildings of a race with our art of each one in the chosen style (T369).
@@ -52,12 +53,13 @@ export default async function render({ race: id, category }) {
     if (style && category === 'units') main.querySelector('h1').after(el('p', {}, raceStyleLink(id)));
     else if (style && !category) main.append(style);
     if (!category) main.append(panels ?? '');
+    if (!category && catalog && id !== 'common') main.append(racePanel(id, record.name));
     if (!category && race) main.append(el('details', { class: 'panel race-design' },
       el('summary', {}, 'Design draft'), designRecord(race, data)));
     return;
   }
   heading(race.name, race.path, race.draft);
-  main.append(catalog ? destinations(race) : '', designRecord(race, data, [await raceStylePanel(id), panels]));
+  main.append(catalog ? destinations(race) : '', catalog && id !== 'common' ? racePanel(id, race.name) : '', designRecord(race, data, [await raceStylePanel(id), panels]));
 }
 
 function designRecord(race, data, art = []) {

@@ -13,7 +13,7 @@ const svg = (tag, attrs = {}, ...children) => {
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 // `castles` is a picture for each capital. `army` (optional, armies() of troops.js) gives troops that are dragged or clicked
-// from province to province; `figure(troop)` is the picture of one and `march(troop, province)` moves it.
+// to the provinces of its reach(); `figure(troop)` is the picture of one and `march(troop, province)` moves it.
 // `state(province)` (optional) is 'yours', 'attack', 'near', 'far' or null: what can be attacked moves, what is far is grey.
 // `menu` is a node shown in the corner of the map.
 // `fill(province)` gives [r, g, b, opacity from 0 to 1] or null, `choose(province)` is called on a click.
@@ -28,7 +28,6 @@ export function zoomMap({ picture, map, alt, provinces, fill, choose, castles = 
   const ground = svg('image', { href: picture, width, height, class: 'ground' });
   const keeps = new Map([...castles].sort(([a], [b]) => a.at[1] - b.at[1]).map(([item, href]) =>
     [item, svg('image', { href, class: 'castle', preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': 'true' })]));
-  const marches = svg('g', { 'aria-hidden': 'true' });
   const pieces = new Map((army?.troops ?? []).map(troop => [troop, svg('g', { class: 'troop', role: 'button', tabindex: 0 },
     svg('image', { href: figure(troop), preserveAspectRatio: 'xMidYMax meet' }))]));
   const pieceLayer = svg('g', {}, ...pieces.values());
@@ -43,7 +42,7 @@ export function zoomMap({ picture, map, alt, provinces, fill, choose, castles = 
   const node = svg('svg', { class: 'etheria-overlay', role: 'group', 'aria-label': alt + '. Plus and minus zoom, arrows move, 0 shows the whole map.', tabindex: 0 },
     holes, ground, ...greys.map(grey => grey.image), svg('g', {}, ...shapes.values()),
     svg('path', { d: map.borders.map(line => line[2]).join(''), class: 'casing' }), svg('g', { 'aria-hidden': 'true' }, ...lines),
-    fronts, marches, svg('g', {}, ...keeps.values()), svg('g', { class: 'names', 'aria-hidden': 'true' }, ...names.values()), pieceLayer, seals);
+    fronts, svg('g', {}, ...keeps.values()), svg('g', { class: 'names', 'aria-hidden': 'true' }, ...names.values()), pieceLayer, seals);
   const shown = el('span', { class: 'etheria-scale', 'aria-live': 'polite' });
   const nearer = button('+', () => zoom(step), { 'aria-label': 'Zoom in', title: 'Zoom in' });
   const farther = button('−', () => zoom(1 / step), { 'aria-label': 'Zoom out', title: 'Zoom out' });
@@ -92,13 +91,11 @@ export function zoomMap({ picture, map, alt, provinces, fill, choose, castles = 
     }
     if (!army) return;
     for (const [troop, piece] of pieces) {
+      piece.style.display = troop.at ? '' : 'none';                        // a troop without lands is out
+      if (!troop.at) continue;
       put(piece.firstChild, troopFoot(troop), tall());
       piece.setAttribute('aria-label', `Troop of the ${troop.race}, in ${troop.at.name}`);
     }
-    marches.replaceChildren(...army.troops.filter(troop => troop.march.length > 1).flatMap(troop => {
-      const d = 'M' + troop.march.map(item => foot(item).join(' ')).join('L');
-      return [svg('path', { d, class: 'march-under' }), svg('path', { d, class: 'march' })];
-    }));
   }
   function hold(troop) {
     held = troop;
@@ -134,8 +131,9 @@ export function zoomMap({ picture, map, alt, provinces, fill, choose, castles = 
     const pixel = width / view.scale / node.clientWidth;
     const size = 12.5 * pixel;
     const taken = [];
-    const busy = new Set([...keeps.keys(), ...(army?.troops ?? []).map(troop => troop.at)]);
-    const figures = [...[...keeps.keys()].map(item => [foot(item), tall() * 1.15]), ...(army?.troops ?? []).map(troop => [troopFoot(troop), tall()])]
+    const standing = (army?.troops ?? []).filter(troop => troop.at);
+    const busy = new Set([...keeps.keys(), ...standing.map(troop => troop.at)]);
+    const figures = [...[...keeps.keys()].map(item => [foot(item), tall() * 1.15]), ...standing.map(troop => [troopFoot(troop), tall()])]
       .map(([[x, y], high]) => ({ x, half: high * 0.35, top: y - high, bottom: y }));
     const down = item => item.at[1] * height + (busy.has(item) ? size * 0.75 : 0);      // under the castle or the troop
     for (const item of ranked) {
@@ -171,11 +169,12 @@ export function zoomMap({ picture, map, alt, provinces, fill, choose, castles = 
       const colour = fill(item);
       shape.setAttribute('fill', colour ? `rgb(${colour.slice(0, 3).join(' ')} / ${colour[3]})` : 'transparent');
       const now = state(item);
+      shape.setAttribute('stroke', now === 'yours' && colour ? `rgb(${colour.slice(0, 3).join(' ')})` : 'none');
       for (const kind of ['yours', 'attack', 'near', 'far'])
         for (const part of [shape, names.get(item), keeps.get(item)]) part?.classList.toggle(kind, now === kind);
     }
     for (const { kind, hole } of greys) hole.setAttribute('d', provinces.filter(item => state(item) === kind).map(item => map.shapes[item.number]).join(''));
-    for (const [troop, piece] of pieces) piece.classList.toggle('far', ['near', 'far'].includes(state(troop.at)));
+    for (const [troop, piece] of pieces) piece.classList.toggle('far', !!troop.at && ['near', 'far'].includes(state(troop.at)));
     const targets = provinces.filter(item => state(item) === 'attack');
     fronts.replaceChildren(...targets.map(item => svg('path', { d: map.shapes[item.number], class: 'front' })));
     seals.replaceChildren(...targets.map(item => {
