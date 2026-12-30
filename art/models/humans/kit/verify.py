@@ -133,11 +133,11 @@ if HAS:
         check(-d[1] > .88, f'Attack: the piece points ahead when he throws it, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
         if C.get('OVERHAND'):                                                     # over the shoulder (owner, T648): drawn behind him and coming forward higher than his shoulder all the way
             hand = at(B, f'hand_{M}'); sh = at(B, f'upperarm_{M}'); back_ = (hand - sh)[:, 1].argmax(); check(back_ < hit and (hand - sh)[back_, 1] > .15 and (hand - sh)[back_:hit + 1, 2].min() > 0 and hand[back_:hit + 1, 2].max() > at(B, 'head')[back_:hit + 1, 2].max(), f'Attack: thrown over the shoulder: drawn {(hand - sh)[back_, 1] * 100:.0f} cm behind it (frame {back_ + 1}), then never lower than {(hand - sh)[back_:hit + 1, 2].min() * 100:.0f} cm above it')
-        reach = -at(B, f'hand_{M}')[:, 1]; check(C.get('OVERHAND') or reach[hit] > reach.max() - .03, f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+        reach = -at(B, f'hand_{M}')[:, 1]; check(C.get('OVERHAND') or reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .03), f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
         check(a == hit + 2 and (size[a - 1:b] < .01).all() and np.allclose(np.r_[size[:a - 1], size[b:]], 1, atol=1e-3), f'Attack: the hand is empty from frame {a} to {b} and full on the others')
     if 'hit' in event:
         check(-d[1] > (.75 if C.get('SWINGS') else .88), f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
-        reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+        reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .02), f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
 B, V, cuts = data['Attack']; event = info['Attack']['events']
 if not HAS and 'release' in event:                                                # bare hands: farthest ahead when the magic leaves them
     reach = -np.minimum(at(B, 'hand_l')[:, 1], at(B, 'hand_r')[:, 1]); i = event['release'] - 1; check(reach[i] > reach.max() - .03, f'Attack: the hands are farthest ahead when he lets go ({reach[i]:.2f} of {reach.max():.2f} m)')

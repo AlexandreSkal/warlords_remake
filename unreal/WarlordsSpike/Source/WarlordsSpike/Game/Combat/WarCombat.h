@@ -11,6 +11,10 @@ class UWarMissiles;
 class UWarUnit;
 
 /** A blow arrives, well aimed or not, before it hurts. */
+/** Somebody begins an attack that leaves his hands in so many seconds, if nothing stops him. */
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnWindUp, const UWarBody& /*By*/, const UWarBody& /*Target*/, float /*Seconds*/);
+/** A spell worked: where, and how many cm around it. */
+DECLARE_MULTICAST_DELEGATE_FourParams(FWarOnCast, const UWarBody& /*By*/, FName /*Spell*/, const FVector& /*Ground*/, float /*Radius*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnBlow, const UWarBody& /*By*/, const UWarBody& /*Target*/);
 
 /**
@@ -53,6 +57,8 @@ public:
 	static float Reach(const UWarBody& Body);
 
 	FWarOnBlow OnBlow;
+	FWarOnWindUp OnWindUp;
+	FWarOnCast OnCast;
 
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;

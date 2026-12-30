@@ -8,6 +8,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarCatalog.h"
@@ -253,9 +254,9 @@ void UWarMissiles::Tick(float DeltaTime)
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
 		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
-		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id))
+		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id))
 		{
-			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts
+			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts and UWarStones
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

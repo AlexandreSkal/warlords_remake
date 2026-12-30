@@ -1,6 +1,6 @@
 """The materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
+the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
 fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
@@ -17,6 +17,10 @@ import matgraph  # noqa: E402
 importlib.reload(matgraph)
 MP = unreal.MaterialProperty
 FOLDER = "/Game/Warlords/Effects/"
+# The normal of a flat face as it lies on the screen, whichever way its material turned it.
+FLAT = """float3 at = Parameters.WorldPosition_CamRelative;
+float3 n = normalize(cross(ddx(at), ddy(at)) + 1e-9);
+return dot(n, Parameters.CameraVector) < 0.0 ? -n : n;"""
 
 
 def code(name):
@@ -144,7 +148,7 @@ def trail():
         "Air": (to_pixel(g, place, "Air"), ""),
         "Seed": (to_pixel(g, numbers(g, 3, 1)), ""),
         "Strength": (g.scalar("Strength", 1.0), ""),
-        "Pale": (g.vector("Pale", (0.62, 0.60, 0.55)), ""),
+        "Pale": (g.vector("Pale", (0.40, 0.38, 0.34)), ""),
     }, {"return": 3, "Opacity": 1})
     g.out(look, MP.MP_EMISSIVE_COLOR)
     g.out(look, MP.MP_OPACITY, "Opacity")
@@ -175,9 +179,7 @@ def shaft(flies):
             "Form": (numbers(g, 8, 4), ""),
         }, {"return": 3})
         # Its faces are flat: each is as it lies on the screen, whichever way the arrow turns.
-        g.out(g.hlsl("""float3 at = Parameters.WorldPosition_CamRelative;
-float3 n = normalize(cross(ddx(at), ddy(at)) + 1e-9);
-return dot(n, Parameters.CameraVector) < 0.0 ? -n : n;""", {"UV": (uv, "")}, {"return": 3}), MP.MP_NORMAL)
+        g.out(g.hlsl(FLAT, {"UV": (uv, "")}, {"return": 3}), MP.MP_NORMAL)
     else:
         place = g.hlsl(code("fx_shaft_place.ush"), {
             "UV": (uv, ""),
@@ -200,8 +202,44 @@ return lerp(Own, lerp(Own * 0.45, Side * 0.8 + 0.012, 0.86), feather);""", {
     matgraph.finish(m)
 
 
+def stone():
+    """Rocks that are torn out, thrown and broken (T640). The card moves them all the way, like the arrows."""
+    m = matgraph.material(FOLDER + "M_FxStone")
+    m.set_editor_property("used_with_instanced_static_meshes", True)
+    m.set_editor_property("tangent_space_normal", False)
+    g = matgraph.Graph(m)
+    xy = g.node(unreal.MaterialExpressionTextureCoordinate)
+    zw = g.node(unreal.MaterialExpressionTextureCoordinate, coordinate_index=1)
+    place = g.hlsl(code("fx_stone_place.ush"), {
+        "XY": (xy, ""),
+        "ZW": (zw, ""),
+        "P": (g.node(unreal.MaterialExpressionWorldPosition,
+                     world_position_shader_offset=unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS), ""),
+        "Time": (g.node(unreal.MaterialExpressionTime), ""),
+        "Birth": (numbers(g, 0, 4), ""),
+        "Way": (numbers(g, 4, 4), ""),
+        "Life": (numbers(g, 8, 4), ""),
+        "Form": (numbers(g, 12, 4), ""),
+    }, {"return": 3, "Heat": 1})
+    g.out(place, MP.MP_WORLD_POSITION_OFFSET)
+    g.out(g.hlsl(FLAT, {"UV": (xy, "")}, {"return": 3}), MP.MP_NORMAL)
+    look = g.hlsl(code("fx_stone_look.ush"), {
+        "XY": (xy, ""),
+        "ZW": (zw, ""),
+        "Heat": (to_pixel(g, place, "Heat"), ""),
+        "Seed": (to_pixel(g, numbers(g, 14, 1)), ""),
+        "Dark": (g.vector("Dark", (0.045, 0.041, 0.036)), ""),
+        "Pale": (g.vector("Pale", (0.19, 0.172, 0.148)), ""),
+        "Ember": (g.vector("Ember", (1.0, 0.23, 0.022)), ""),
+    }, {"return": 3, "Glow": 3})
+    g.out(look, MP.MP_BASE_COLOR)
+    g.out(look, MP.MP_EMISSIVE_COLOR, "Glow")
+    g.out(g.scalar("Rough", 0.93), MP.MP_ROUGHNESS)
+    matgraph.finish(m)
+
+
 def shape(name, look):
-    """A mesh of scripts/blender/make_arrows.py."""
+    """A mesh of scripts/blender/make_arrows.py or make_rocks.py."""
     task, ui = unreal.AssetImportTask(), unreal.FbxImportUI()
     for key, value in dict(import_mesh=True, import_as_skeletal=False, mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH,
                            import_materials=False, import_textures=False, import_animations=False).items():
@@ -241,7 +279,8 @@ stain()
 trail()
 shaft(False)
 shaft(True)
+stone()
 shock()
-for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxBand", "M_FxTrail")):
+for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone")):
     shape(each, wears)
 print("effects made")

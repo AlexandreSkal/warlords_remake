@@ -25,6 +25,6 @@ U = dict(
     hem=.86, waist=1.10, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,
     legs=lambda x, y, z, rgb: (z < .80) | ((z < 1.0) & blue(rgb)),
     ball=.14,                                                                   # half the spiked ball at the foot of the axe: lying down, the shaft is that high there
-    stretch=.15,                                                                # long strides and a deep stoop
+    stretch=.17,                                                                # long strides and a deep stoop
     rigid=[(hair, 'head')],
 )
