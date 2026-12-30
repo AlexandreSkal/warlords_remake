@@ -9,7 +9,9 @@ Hub at `/races/orcs`. This file keeps what is only for making the art. Before an
 
 The owner approved the concepts of all 11 units and 10 buildings (T633, 2026-12-30). They are the design now: views, stages and models
 follow them; do not draw new options. Every part of each one is listed in `art/concepts/orcs/<unit>/wbc2-details.md` or
-`art/concepts/orcs/buildings/<building>/wbc2-details.md`. Read it before the picture: a part lost there is a fault.
+`art/concepts/orcs/buildings/<building>/wbc2-details.md`. **When that list or this guide and an approved picture disagree, the approved
+picture counts**, sheet and `character-front` before battle pictures. Do not put a lost detail back, and do not fail a model for it; the known
+ones are under "Known faults".
 
 ## The sign
 
@@ -26,8 +28,8 @@ a broad grin, which the text now forbids. Attach the approved `character-front` 
 |---|---|---|---|
 | Orc | 1.85 m stooped | the base prompt itself | gives rig and clips to `green-large` |
 | Wolfrider | the Orc on a wolf | a little leaner | part: the rider starts from the body of the Orc |
-| Orc Hero | 1.95 m, straighter | less belly, a sharp look, an iron ring on one tusk, gold and blue plates | own mesh; bones and clips of the Orc |
-| Rider of the Titan | see below | colossal and old, four tusks from below, a long dark chin | rider: own mesh; beast: `stone-lizard`, same mesh as the Basilisk |
+| Orc Hero | 1.95 m, straighter | less belly, a sharp look, a small pale ring in the nose, bare tusks, gold and blue plates | own mesh; bones and clips of the Orc |
+| Rider of the Titan | see below | colossal and old, two tusks from below with small teeth between them, a short green chin | rider: own mesh; beast: `stone-lizard`, same mesh as the Basilisk |
 | Goblin | 1.35 m | wiry, narrow shoulders, arms to the knees, large head, very long ears, yellower green; about 5 heads | gives the mesh of `green-small` |
 | Goblin Shaman | 1.40 m, straighter | the Goblin, old and wrinkled, grey hairs | same mesh as the Goblin |
 | Crew of the Gobshooter | the Goblin, seated | the Goblin | part: the Goblin himself |
@@ -42,7 +44,8 @@ Size of the Titan, proposed, for the owner to judge: 6 m from the ground to the 
 and Humans in the game (capsule in `unreal/units/titan-*.json`). By the approved sheet the rider then sits 1.9 m high and would stand about
 3.5 m: nearly twice an Orc.
 
-Blue is on cap and shoulders of the small and middle ones, on cloth round the hips of the large bare ones, so that it is seen from above
+Blue is on cap and shoulders of the Orc, on shoulder flaps and back patch of the goblins (their cap is brown), on cloth round the hips of
+Kobold and Troll, on shoulders and breeches of the Ogre, on sash and wrists of the Giant, so that it is seen from above
 and behind. Gold belongs only to Hero and Giant. Two units of this race are drawn elsewhere: the Harpy (`dwarves/aaha`) and the lizard of
 the Titan (`minotaurs/basilisk`).
 
@@ -73,7 +76,7 @@ Same shape and same material on every building, so that ten chats make one base.
 | Straw roof | thick layers like a hat or bee hive, frayed edge; spiral ropes dark red on Battleyard and Hovel, thin and brown on the Shaman's Hut; on the turrets of the Orchold 5 none, only rings of straw. Here the approved sheet wins over the word "red" in `wbc2-details.md` | Battleyard, Hovel, Shaman's Hut, Orchold 5 |
 | Hide roof | large stitched ochre-orange hides, sagging between the posts, soot at the ridge | Orchold |
 | Mud brick wall | uneven dark red courses, bulging, wider at the foot, smeared with clay; round wherever it can be | Battleyard, Orc Tower, Prison, Shaman's Hut, Orchold 2 to 5 |
-| Log | raw, thick, sharpened and pale at the tip, rope at each joint; ends stick out under roofs | all but Bone Walls and Orc Tower; there and on the Shaman's Hut only the ends of beams |
+| Log | raw, thick, sharpened and pale at the tip, rope at each joint; ends stick out under roofs | all but Bone Walls; on Orc Tower and Shaman's Hut only the ends of beams |
 | Window and door | small and square with iron or wooden bars; crooked raw planks, two bands of iron or bone | all houses |
 | Blue band | brushed on by hand a hand above the ground, or round the middle of a post, edge uneven | Orc Tower, Bone Walls, Totem |
 | Shield | round, planks and iron rim, the sign on blue | Orchold, Goblin Tower; on the Hovel one of pale hide with a blue cross of four points |
@@ -117,6 +120,8 @@ with rope and one crane of logs. Straw, hide, horns and skulls come last, in sta
 - The Gobshooter has no right side of its own; the crank is missing there.
 - The blue is turquoise on the Hovel, Goblin Tower and Battleyard and violet on the walls: use #2F5FA8 in the models.
 - The Orc has a strip of cloth on both wrists in the T-pose; right is the sheet, only his right wrist.
+- Details of WBC2 that the approved pictures do not have: the iron ring on a tusk of the Orc Hero (he has a ring in the nose), the four tusks and
+  long dark chin of the rider of the Titan (he has two and a green chin). The approved pictures count until the owner says otherwise.
 - Battle pictures are only for mood; the sheet decides every detail.
 
 ## Against the other races
