@@ -1,0 +1,178 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "ancient-wisp",
+  "name": "Ancient Wisp",
+  "unitId": "ancient-wisp",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:46.804Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3160365,
+              "sha256": "026a5a40cf6c883cbb84c40f54dab5d8ad1d86f7421373595b5f10c675e5d4b1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2817536,
+              "sha256": "9e2fa74dd17d4850924fe4a06e12981416b98aab9639026cbb1aba8a620d9cd7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: dark sphere, copper core, golden bands, blue crystal"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Esfera Escura e Núcleo de Cobre"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:46.898Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2548337,
+              "sha256": "880ce101533de8e15752a59c58ceabbd18b6b20010c3b786408e39b2c8b6a2e0"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3160365,
+              "sha256": "026a5a40cf6c883cbb84c40f54dab5d8ad1d86f7421373595b5f10c675e5d4b1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2817536,
+              "sha256": "9e2fa74dd17d4850924fe4a06e12981416b98aab9639026cbb1aba8a620d9cd7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: dark sphere, copper core, golden bands, blue crystal"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:47.034Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2011129,
+              "sha256": "5c9f1a0806c0053dd01449c4ccf0dad4e0b35a827db39e8418d789d74fba9e4f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:47.086Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2011129,
+              "sha256": "5c9f1a0806c0053dd01449c4ccf0dad4e0b35a827db39e8418d789d74fba9e4f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1957921,
+              "sha256": "bd738bf95237e0d4631603ba5abc3ee01ae06c327ddc9433242867b9462ca0b6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1905354,
+              "sha256": "742219baae13ffdff3f6e34da8ebee94d2b8030d0bacd87078b037b9b8ee5ddf"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1917486,
+              "sha256": "5cea6c6a68a7ba5617b409107e99a7239e6a2dbf27b020ad0187c302e9f4ca82"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
