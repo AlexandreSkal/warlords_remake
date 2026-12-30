@@ -25,6 +25,26 @@
       "done": "2026-12-30T11:49:46.620Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T16:34:56.505Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T16:40:12.583Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T17:14:45.933Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:18:57.924Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -461,8 +481,8 @@
       "title": "Voice"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -508,6 +528,123 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T15:17:04.488Z",
+          "author": "claude",
+          "note": "The same Tripo run, mended again in Blender: creases and folds of the hide after the views, in colour and relief; the inside of every shoulder flap is dark blue cloth; the false wound and chips on the belly are gone; marks under the arms gone; amber eyes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4999640,
+              "sha256": "b03105668da21a20f5c0c518d9bbfb791a4ea0c24e2dedc2e118d7ceec8b73bb"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7363423,
+              "sha256": "748cd9d5660f81a22106c87a6505005ae8bfe7b26a4b0e6d0b06f39533838791"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8073707,
+              "sha256": "93942cf266a1f8f92d1255601abe7a4883e5d4e0b4698e993b88d2d46affaf5f"
+            },
+            {
+              "name": "flaps-and-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9520042,
+              "sha256": "ebae9478f32f897a0105e007f1fa06253ee8a3abc0fcdf373b74aa86a4a4f108"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20929568,
+              "sha256": "02818298d6dc2a62a32f7363257468cd2f2c15a4df0f00fa744462c06bc161f0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "looked at from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:31:22.309Z",
+          "author": "claude",
+          "note": "The same Tripo run: the forehead is clean again, the outer face of the front flaps is the same worn blue down to the tips and dark only inside, the smear on the chest and the blur on the rump are gone, irises between orange and amber",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4998323,
+              "sha256": "684cef726001d7541938b0a161d6c35f46937af3795599d4bc8bdb225c198685"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7360308,
+              "sha256": "8cae0820f1fb59ba3cbe57974db0076f7587f42e80f7173427e26a3058d9b715"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8070982,
+              "sha256": "627fe73d3688f54356b9f7e55c79f4501a6f350337fc16e0f5ab9e8f0df7c553"
+            },
+            {
+              "name": "face-chest-rump-flaps.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12486965,
+              "sha256": "9ddd252c39a473a768f05924488f977e229b7d6c3ab08cf69bea1735f3915176"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20929152,
+              "sha256": "2ccd6611c8dc4e1a41d73f4202943066610b4ac9f95165f9055f4a1b45da345e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "looked at from every side, forehead from three angles"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Forehead clean, flaps blue outside and dark inside, creases of the hide, no false wounds; shape matches concept and views",
+            "date": "2026-12-30T16:34:56.174Z"
+          }
         }
       ]
     },
@@ -601,6 +738,712 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:34:56.713Z",
+          "author": "claude",
+          "note": "Light body 5,350 triangles baked from the high one, light club 375",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4972438,
+              "sha256": "8b530979a8128d8255677c4a36a44654ffd2388bfd0dc75e6353835105db94b6"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7262449,
+              "sha256": "e9251f13b82af29b8781fa2a7e6edde66dc79eaebfc47f69b3f8d5bcfbf94e93"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7954830,
+              "sha256": "9b8f4224de6f3cc4f9f8b8939aba1556596b1eac055b0cb1e3c9bba2db75ef0f"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15197424,
+              "sha256": "37911e148fee132ccfac015cbeba3ef5bf0403a3fee99f9dee3797c7ba138ca7"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4473492,
+              "sha256": "0b662dc44cddeb54a2dbced9acfaa5596b84e9139779c2005505c5b8a35606ca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "0 open edges; looked at from every side"
+          },
+          "sources": [
+            "model/body@v003",
+            "model/club@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Body and club keep shape and look of the approved high models; 5,725 triangles, closed body, no holes",
+            "date": "2026-12-30T16:40:12.263Z"
+          }
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:40:57.898Z",
+          "author": "claude",
+          "note": "Body and club joined: 5,989 triangles, one mesh, one material. The club is closed in his left hand, as in WBC2; the empty right hand is a loose fist.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1497276,
+              "sha256": "ab18950c4b6c7c30e534527bc788a7f1df3b814350fe367e6859410f183c5a2d"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10177280,
+              "sha256": "43e98f9db91c2fa0d44aa0a17cf674c5ff308a689e2ad4f04d2195a66d597240"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,989 triangles, one mesh, one material; fingers and thumb wrap the grip"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:54:25.538Z",
+          "author": "claude",
+          "note": "Answers v001: the empty right hand is a closed fist, fingers in the palm and thumb over them; the thumb of the club hand reaches further round the grip. Pictures: whole, club hand (four), empty hand (three).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1639507,
+              "sha256": "28bfa09814c343d5107fe12cc45c3ba38a7b920d66dc5aa43f18cd346b9cc9e2"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10133464,
+              "sha256": "8062c4903a3ae616affb0ab4b8094c7e5eddfe00c56a3526065fc302b4c77dbe"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,929 triangles, one mesh, one material; right hand closed"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:05:11.064Z",
+          "author": "claude",
+          "note": "Answers v002: the thumb of the club hand is bent round the grip, from the palm under the wood, until its tip lies on the first finger; club-hand.png shows it from six sides. The right fist of v002 is kept.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1640868,
+              "sha256": "a206ae6ff1eba67d8d1d9fd223de3e4cd2d4c046ee39fa16b127c6d4dd8894dc"
+            },
+            {
+              "name": "club-hand.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6377108,
+              "sha256": "e244cf87181938fb0021e29f5e2ea33eec57f704fb9e099cd2706f86d851b057"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10135296,
+              "sha256": "2ed41494b197ae7a43115648c400bbe5bc7a3c41579978c64a4129fa0a5edb51"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,951 triangles, one mesh, one material; the thumb covers the grip and meets the fingers"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The thumb goes round the grip and meets the first finger, the right hand is a closed fist; same Ogre as the concept, 5,951 triangles, one mesh, one material. Remarks: club thumb thin, small hole in the right fist close up",
+            "date": "2026-12-30T17:14:45.424Z"
+          }
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:40:58.220Z",
+          "author": "claude",
+          "note": "The shared humanoid skeleton. The shoulder flaps go with the arm above and lie on the tunic below; the belly and hem move with the trunk. pose-test.png: the hardest frames of his own clips (idle, arm up, blow, run, lying).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6861717,
+              "sha256": "49f985f8ac590282af3378c608e036f197959dafa2663989f4ae99a7adf8823d"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10205548,
+              "sha256": "cde6203197ee3059e60cd836c29ab7f22d0f06eb312c511b68776769bf8aee35"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8991564,
+              "sha256": "59a60cdabde53d13cd2f2aac0a8aaea1411c6e51fcba0e720d29e8cde1c90f24"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9846500,
+              "sha256": "62c1093c3d42a07e6b010509c3de463452d5bf5697bb031696210233637291a4"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 795,
+              "sha256": "26841c4f294f1db296362cc0a29b637f44eb9a2270ab4f018bb84971d077a929"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shared skeleton, verify.py passes on all five clips"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:54:25.891Z",
+          "author": "claude",
+          "note": "Answers v001: belly and rope are one firm mass between two wide bends, he stands more upright in Idle, the armpit goes over to the arm softly. Faces of the trunk that cross in Idle: 5 to 12 pairs, all at the armpit flaps, none on the belly (93 before). Built on model/assembled v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6887371,
+              "sha256": "56928a43476c09036a1b6e0cf771e1ee75fd7cc4b1a6e313d6981461a769da24"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10161896,
+              "sha256": "7782f68ecf0606ec51763646ab911a622f0360cef7d33838bcc7156f8bd71a5d"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8950940,
+              "sha256": "c8432c23e08ef8b7635ef479ddcb70c4ec42448a90831ff97bdb5a90c0dedec0"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9803629,
+              "sha256": "c6820e01ebc25d21c7ed574d923546651ec1326ce275a4f61dcda8d606b22f46"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on all five clips; no crossing on the front of the belly in Idle, Walk and Attack"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:05:11.913Z",
+          "author": "claude",
+          "note": "Rebuilt on model/assembled v003 with the weights of v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6893257,
+              "sha256": "751719d6ab8bf01ecc2d27da2972fa3ca85d7cbc7924527a99cdcb44b7a4acf1"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10163680,
+              "sha256": "1514cf9a75b0b42a9eff19dce4695482001e038527d94f4f18703b8df497d2ab"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8955436,
+              "sha256": "1745215f34b155704be62a63823258326092201006ab6f3ca2700d2363e4d245"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9813382,
+              "sha256": "316417717b89644a5fadf8d10d9f208097d0dcfc8aa7cbc27e382fe9522cc410"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes on all five clips"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Shared skeleton with weapon_l, at most 4 weights; belly bends in one soft fold, joints do not tear, club stays in the hand. Remarks: cloth edge smeared on the raised left shoulder, tip of the front flap sticks out in the blow, stiff hem corner",
+            "date": "2026-12-30T17:14:45.635Z"
+          }
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:46.180Z",
+          "author": "claude",
+          "note": "A heavy, swaying stride, the club low at his side, after sheet w; captured walk, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 468101,
+              "sha256": "b1d5e0ed3434dabdd16af7811fd2e8fc946cafc87c0e7affd0b8b92365e18e28"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 294374,
+              "sha256": "43dbdbcf8139bd7bca0b01d47d7c799f1407ae2727da5f4528a5a0e2eedd667e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 853803,
+              "sha256": "51e98fc0c074b1bacf7683d376fd21d41b6e44c14b26792fa458e5d813606e72"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 976604,
+              "sha256": "4df8a14195fa5cbaf7ca9fbae7739a423c16a66704218d0e612bf0ea5aee8ffc"
+            },
+            {
+              "name": "A_Ogre_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 227692,
+              "sha256": "1ecb3e8390e63773e6a89a9eb5284767f417dc6eed7ea56a02e0a196a8909f43"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Heavy, broad stride with the club low in the left hand, as on sheet w; standing feet go with the ground, the loop closes",
+            "date": "2026-12-30T17:18:55.260Z"
+          }
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:47.084Z",
+          "author": "claude",
+          "note": "The way to move in the match: a lumbering captured jog; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 470727,
+              "sha256": "191414332525057f0d1ad1cb2df4dc8cf829cf00ea8f9002edb8a973f10de32f"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 458385,
+              "sha256": "b5dec730d4f038ac98e68c44ae68bec57841b245ea4a30f6044ae7f9cf02cfb0"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 971176,
+              "sha256": "c0a8e81f09e3a38665d4a0268a49ab075c3b4dc5d97b5b9fc7589446c4887cea"
+            },
+            {
+              "name": "A_Ogre_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193500,
+              "sha256": "32a53914d6f58c56c883a2f6f79dad5b656956c58c3c14b6618c84de11917b5f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Fits the balance speed: plays at 1.38 for 421 cm/s; no slip, the loop closes. Remark: about four steps a second, quick for so heavy a body",
+            "date": "2026-12-30T17:18:55.863Z"
+          }
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:47.814Z",
+          "author": "claude",
+          "note": "Stands broad and heavy, a little stooped, and breathes, the club hanging in his left hand, its head low before him; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438144,
+              "sha256": "0b3bd977bfb245b3aa062101a08e4eb086a4f3521e3e2816bae34b9bd51cf80a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 194284,
+              "sha256": "0ed33aebd51ffd3b801182004400ede533ec1401726cc380149a1185ad8bd0c1"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 983984,
+              "sha256": "86851a2d1344b556b3aa6a91c38ca9802b7da8706e3b4754645668450f4bb56b"
+            },
+            {
+              "name": "A_Ogre_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280300,
+              "sha256": "8ee98515977b18b9d87ffe4e69fe5d3f746891285649b63e40be6c8abb11366c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Broad, a little stooped, breathing, the club head low before him; the loop closes",
+            "date": "2026-12-30T17:18:56.134Z"
+          }
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:48.444Z",
+          "author": "claude",
+          "note": "The club goes out, up and behind over his head, his trunk turns back with it, and it smashes down before him with all his weight, after sheet f; captured one-handed chop, mirrored for his left hand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 473435,
+              "sha256": "bf494df304337dae207672233c64817f81cb7b78181a1a6e6020ce6cbb0f11d0"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 568797,
+              "sha256": "2ee35ea5cb3dfcbe00d585341971c7b7518874137a92012090aa740c8c14269e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1250382,
+              "sha256": "d945dad4f21b01fbc4635d55e6ee0597e04638364842b8c0eac4fbf45be1b956"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 979832,
+              "sha256": "f1de10af516676f4a99e5ed0a5f6105b00f8c285772d0c32a70f5e702d65b464"
+            },
+            {
+              "name": "A_Ogre_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 243948,
+              "sha256": "928d948c1bd827b4d5b026169b45754a382f8b4c3f1c857052c1fc34de9ed3fc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Club out, up, behind and down in front, left-handed, as on sheet f; farthest out at frame 25. Remark: the right foot glides 4 cm as he steps back into the stand",
+            "date": "2026-12-30T17:18:56.272Z"
+          }
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:49.234Z",
+          "author": "claude",
+          "note": "Staggers from the blow, loses the club and goes over backwards on his back; the club lies beside his hip, near enough that it does not sink into a slope, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415242,
+              "sha256": "a6bc3f3abfcf2fcf6aa8cea425233a28fc81df1f8ac3af2ebe9efaa46cf4ca14"
+            },
+            {
+              "name": "Death-game-camera.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3022056,
+              "sha256": "ef4d05f8e5e4a1d04df74d6dce232de58c6ecbf020f4a0285e595577e03594ed"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 486376,
+              "sha256": "a969b77500f8ee68af0b20dbb4efb9c8e86eaef7d73d8883944e0cf0fcdeb324"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 919574,
+              "sha256": "0caad9719b7cdc2faab70fe019ebea67f30a59be74a50bc10baf6321d0177edc"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 986076,
+              "sha256": "f198b6d3b81f59e18a0fb7c3795f39cec1a73a45a06fc0f2c84c55ca442e415e"
+            },
+            {
+              "name": "A_Ogre_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262716,
+              "sha256": "5144c7da5a44608b716958dd81b8c6ac10e4b323d53f9f6af5758ad7608a001b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Staggers, sits back, falls on his back, as on sheet d; the club lies still beside his hip. Remark: it turns level in the air for three frames before it drops",
+            "date": "2026-12-30T17:18:56.801Z"
+          }
+        }
+      ]
     }
   }
 }

@@ -23,8 +23,8 @@ _pieces = work.Plan.pieces
 def pieces(self, p):
     if getattr(p, "at", None) is None:
         return _pieces(self, p)
-    if getattr(p, "still", False):            # appears in its place, for what would show through as it falls
-        return [(p, p.at, (0, 0, 0), .004)]
+    if getattr(p, "way", None) is not None:   # comes from there; (0, 0, 0): simply there (T687)
+        return [(p, p.at, p.way, .014)]
     if getattr(p, "rise", 0):                 # earth that is heaped up from below
         return [(p, p.at, (0, 0, -p.rise), .03)]
     return [(p, p.at, (0, 0, 1.0 if p.phase == "wall" else .5), .018)]
@@ -44,7 +44,27 @@ def plan(self, b):
 
 
 work.Plan.__init__ = plan
-work.scaffold, work.crane_pieces, work.stock = site_orcs.scaffold, site_orcs.crane_pieces, site_orcs.stock
+work.scaffold, work.crane_pieces = site_orcs.scaffold, site_orcs.crane_pieces
+_crane_for, _now = work.crane_for, []
+
+
+def crane_for(b, plan, high=None):
+    """A design may set its own crane (`b.crane`: at, hook, head, put and over of its eight loads, cargo), stock and pieces of the work alone."""
+    _now[:] = [b]
+    own = getattr(b, "crane", None)
+    if not own:
+        return _crane_for(b, plan, high)
+    C = work.Crane(own["at"], own["hook"], own["head"], plan.height)
+    C.put, C.over, C.cargo = list(own["put"]), list(own["over"]), own.get("cargo")
+    return C
+
+
+def stock(at, wall):
+    b = _now[0]
+    return (getattr(b, "stock", None) or site_orcs.stock)(at, wall) + list(getattr(b, "while_working", ()))
+
+
+work.crane_for, work.stock = crane_for, stock
 
 _seen = work.seen
 

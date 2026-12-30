@@ -62,8 +62,9 @@ def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None,
         b.put("brick", faces, "wall", None if at is None else at(z))
 
 
-def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0):
-    """tiers: (height, radius) of the lower edge of each tier from the eave up, and of the crown at the end."""
+def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0, hug=False):
+    """tiers: (height, radius) of the lower edge of each tier from the eave up, and of the crown at the end.
+    hug: the tufts lie along the straw, for a flat roof where one that hangs straight down would sink into it."""
     c = np.asarray(c, float)
     z_, r_ = (np.array([t[i] for t in tiers], float) for i in (0, 1))
     a = np.arange(n + 1) * math.tau / n
@@ -102,7 +103,12 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
             m = spot(x + g.uniform(-.6, .6) * w, max(h0, 0), lift) - UP * long_
             u = x * r0
             tri, on = [m, q, p], [(u, .16), (u + wide / 2, .16 + long_), (u - wide / 2, .16 + long_)]
-            faces.append(Face(tri, on, None, "straw"))
+            way_ = None
+            if hug:
+                if h0 > .1:
+                    tri[0] = spot(x, max(.02, h0 - long_ / max(long, .1)), lift)
+                way_ = [unit(vec(math.cos(x), math.sin(x), 0) * slope[0] + UP * slope[1])] * 3
+            faces.append(Face(tri, on, way_, "straw"))
             faces.append(Face(tri[::-1], on[::-1], None, "straw"))
         for i in range(round(n * (1.5 if k == 0 else 1.2))):
             strand(i * math.tau / round(n * (1.5 if k == 0 else 1.2)), .03, g.uniform(.18, .52), g.uniform(.16, .5), g.uniform(.03, .16))

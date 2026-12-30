@@ -237,7 +237,7 @@ def dens(b):
         end = np.array([p + s * x * .92 + UP * (z * .92 - .02) - n * .64 for x, z in ring])
         f = Face(end, .1 + .2 * np.array(ring), None, "void")
         f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
-        b.put("void", [f], "wall", HOURS[2] + .084 + .002 * i).still = True       # the dark behind, once the wall over it is closed
+        b.put("void", [f], "wall", HOURS[2] + .084 + .002 * i).way = (0, 0, 0)       # the dark behind, once the wall over it is closed
         way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)

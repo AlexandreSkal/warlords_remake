@@ -498,7 +498,7 @@
         {
           "unit": "ogre",
           "how": "motion",
-          "own": "blue-grey skin, tunic of raw hide, spiked club"
+          "own": "blue-grey skin, tunic of raw hide, spiked club (`art/models/orcs/ogre/light/make_club.py`); rig and clips started from those of the Giant, left-handed too"
         },
         {
           "unit": "giant",
@@ -827,21 +827,21 @@
     {
       "id": "four-legs",
       "name": "Beasts on four paws",
-      "summary": "One skeleton with paws and one set of clips. The War Dog is the first one to be rigged.",
+      "summary": "One skeleton with paws and one set of clips: the wolf of the Wolfrider (T677), riding kit with elbow, jaw and GAIT.",
       "base": {
-        "art": "barbarians/war-dog",
+        "art": "orcs/wolfrider",
         "slot": "rig/body"
       },
       "uses": [
         {
           "unit": "war-dog",
           "how": "motion",
-          "own": "first of the group"
+          "own": "stripes and spots, no rider"
         },
         {
           "unit": "wolfrider",
           "how": "motion",
-          "own": "the wolf, larger, with a rider"
+          "own": "first of the group; a rider on it"
         },
         {
           "unit": "basilisk",
@@ -1235,7 +1235,7 @@
     {
       "id": "beast-skull",
       "name": "Skull of a beast on a pole",
-      "summary": "The ox skull of the Minotaur staff; for the Orcs with a round brain case, open mouth and ivory horns (art/models/orcs/buildings/kit/skull.npz).",
+      "summary": "The ox skull of the Minotaur staff; for the Orcs with a round brain case, open mouth and ivory horns (skull.npz in art/models/orcs/buildings/kit/), or longer with the broad flat brow of the staff (ox_skull.npz there).",
       "base": {
         "art": "minotaurs/horned-skull",
         "slot": "model/staff"
@@ -1251,7 +1251,7 @@
           "building": "bagt",
           "name": "Goblin Tower",
           "how": "part",
-          "own": "same head, horns higher"
+          "own": "the longer head, ox_skull.npz: broad brow with a seam, horns out and up"
         }
       ]
     },
@@ -1270,7 +1270,15 @@
           "how": "part",
           "own": "first user"
         },
+        {
+          "building": "basm",
+          "name": "Shaman's Hut",
+          "how": "part",
+          "own": "wall with holes, flat stones and cloth (kit/shaped.py), brew and foam (kit/textures.py); vat and kettle are in shamans_hut.py"
+        },
         {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
+        {"building": "bagt", "name": "Goblin Tower", "how": "part", "own": "open platforms, ladder, old shields of pale and black wedges (goblin_tower.py)"},
+        {"building": "bapr", "name": "Prison", "how": "part", "own": "round mud wall, clay collar, iron cages on chains, barred window, stair; pictures mudwall, mud, oldiron"},
         { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" }
       ]
     }

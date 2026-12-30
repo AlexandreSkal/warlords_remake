@@ -30,7 +30,8 @@ which, *levels = sys.argv[sys.argv.index("--") + 1:]
 for level in map(int, levels or (1, 2, 3, 4, 5)):
     b = designs.make(which, level)
     plan = work.Plan(b)
-    site = [p for p, _, _ in work.scaffold(b.scaffolds if level == 1 else b.climb, plan, *(() if level == 1 else ((.03, .10), (.92, .97))))]
+    works = work.scaffold(b.scaffolds if level == 1 else b.climb, plan, *(() if level == 1 else ((.03, .10), (.92, .97))))
+    site, gone = [p for p, _, _ in works], [e for _, _, e in works]
     # boulders and the earth may touch the feet of its poles
     for name, pieces in ((level, b.pieces), (level - 1, designs.make(which, level - 1).pieces if level > 1 else [])):
         hard = [p for p in pieces if p.mat not in ("stone", "mound", "earth")]
@@ -39,7 +40,8 @@ for level in map(int, levels or (1, 2, 3, 4, 5)):
         if not hard:
             continue
         (a, of_a), (c, of_c) = tree(site), tree(hard)
-        hits = sorted({(site[of_a[i]].mat, hard[of_c[j]].mat, hard[of_c[j]].phase, *hard[of_c[j]].middle().round(1), *site[of_a[i]].middle().round(1)) for i, j in a.overlap(c)})
+        comes = [min(q[1] for q in plan.pieces(p)) if level == 1 else -1 for p in hard]     # what comes when the scaffold is gone cannot touch it
+        hits = sorted({(site[of_a[i]].mat, hard[of_c[j]].mat, hard[of_c[j]].phase, *hard[of_c[j]].middle().round(1), *site[of_a[i]].middle().round(1)) for i, j in a.overlap(c) if comes[of_c[j]] < gone[of_a[i]]})
         bad += len(hits)
         print("SCAFFOLD of level", level, "against the pieces of level", name, len(hits), "touch")
         for h in hits[:14]:
@@ -48,7 +50,7 @@ for level in map(int, levels or (1, 2, 3, 4, 5)):
     out = 0
     for p in b.pieces:
         q = np.concatenate([f.co for f in p.faces])
-        if p.mat not in ("log", "pole", "darklog") or p.phase not in ("wall", "frame") or np.ptp(q[:, 2]) > 4 and np.ptp(q[:, :2], 0).max() < 1.6:
+        if p.mat not in ("log", "pole", "darklog", "wornlog") or p.phase not in ("wall", "frame") or np.ptp(q[:, 2]) > 4 and np.ptp(q[:, :2], 0).max() < 1.6:
             continue                                        # posts may stand out
         for f in p.faces:
             for v in (a + (b - a) * t for a, b in zip(f.co, np.roll(f.co, -1, 0)) for t in np.arange(0, 1, .1)):
