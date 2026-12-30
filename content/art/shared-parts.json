@@ -1235,7 +1235,7 @@
     {
       "id": "beast-skull",
       "name": "Skull of a beast on a pole",
-      "summary": "The ox skull of the Minotaur staff; for the Orcs with a round brain case, open mouth and ivory horns (art/models/orcs/buildings/kit/skull.npz).",
+      "summary": "The ox skull of the Minotaur staff; for the Orcs with a round brain case, open mouth and ivory horns (skull.npz in art/models/orcs/buildings/kit/), or longer with the broad flat brow of the staff (ox_skull.npz there).",
       "base": {
         "art": "minotaurs/horned-skull",
         "slot": "model/staff"
@@ -1251,7 +1251,7 @@
           "building": "bagt",
           "name": "Goblin Tower",
           "how": "part",
-          "own": "same head, horns higher"
+          "own": "the longer head, ox_skull.npz: broad brow with a seam, horns out and up"
         }
       ]
     },
@@ -1269,7 +1269,11 @@
           "name": "Orchold",
           "how": "part",
           "own": "first user"
-        }
+        },
+        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
+        {"building": "bagt", "name": "Goblin Tower", "how": "part", "own": "open platforms, ladder, old shields of pale and black wedges (goblin_tower.py)"},
+        {"building": "bapr", "name": "Prison", "how": "part", "own": "round mud wall, clay collar, iron cages on chains, barred window, stair; pictures mudwall, mud, oldiron"},
+        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" }
       ]
     }
   ]
