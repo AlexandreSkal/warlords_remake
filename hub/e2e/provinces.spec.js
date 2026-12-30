@@ -112,9 +112,9 @@ test('banners show who holds what, stars what can be attacked, and an attack pla
   const stars = name => map.locator(`.stars[data-province="${name}"]`);
   const details = main.getByRole('region', { name: 'Province details' });
   await expect(map.locator('.ground')).toHaveAttribute('href', /war\/map\.jpg$/);
-  await expect(map.locator('.castle')).toHaveAttribute('href', /war\/castle-humans\.webp$/);
+  await expect(map.locator('.castle')).toHaveAttribute('href', /war\/castle-humans\.png$/);
   await expect(map.locator('.banner')).toHaveCount(1);
-  await expect(banner('siria')).toHaveAttribute('href', /war\/banner-humans\.webp$/);
+  await expect(banner('siria')).toHaveAttribute('href', /war\/banner-humans\.png$/);
   await expect(map.locator('.stars')).toHaveCount(1);
   await expect(stars('southfield')).toHaveCount(1);
   const motion = () => stars('southfield').locator('.star').first().evaluate(node => getComputedStyle(node).animationName);
@@ -130,7 +130,7 @@ test('banners show who holds what, stars what can be attacked, and an attack pla
   await expect(details.getByRole('button', { name: /^Attack/ })).toHaveCount(0);
   await click(0.75, 0.75);
   await details.getByRole('button', { name: 'Attack with the Humans' }).click();
-  await expect(banner('southfield')).toHaveAttribute('href', /war\/banner-humans\.webp$/);
+  await expect(banner('southfield')).toHaveAttribute('href', /war\/banner-humans\.png$/);
   await expect(details.getByText('Held by the Humans')).toBeVisible();
   await expect(stars('southfield')).toHaveCount(0);
   await expect(stars('coldmere')).toHaveCount(1);

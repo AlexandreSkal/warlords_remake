@@ -397,6 +397,97 @@ key Escape
 shot {OUT}/12-battle-pause.png
 10
 """
+elif os.environ.get("HUD_CAMPAIGN"):  # by play_match.sh --campaign: the map of Etheria, a battle that is won and one that is lost (T659)
+    STEPS = f"""
+move 960 1000
+60
+shot {OUT}/1-menu.png
+10
+tap campaign
+30
+expect Dwarves hold 1, chosen none
+shot {OUT}/2-map.png
+10
+tap province-broken-columns
+10
+expect chosen broken-columns
+move 300 1000
+10
+shot {OUT}/3-chosen.png
+10
+tap campaign-nearer
+tap campaign-nearer
+tap campaign-view
+10
+expect near 2.2
+tap view-1
+tap view-5
+20
+shot {OUT}/4-near.png
+10
+tap view-1
+tap view-5
+key V
+key Zero
+tap realm-1
+20
+shot {OUT}/5-realm.png
+10
+tap realm-1
+tap campaign-attack
+240
+expect layouts 0
+key Six
+60
+key H
+10
+expect Hero
+expect campaign 'The battle for
+key Escape
+10
+shot {OUT}/6-pause.png
+10
+key Escape
+10
+lose 2
+30
+expect is yours
+shot {OUT}/7-victory.png
+10
+key Enter
+200
+expect Dwarves hold 2
+shot {OUT}/8-planting.png
+60
+shot {OUT}/9-after.png
+10
+tap province-colis-tarn
+10
+expect chosen colis-tarn
+key Enter
+240
+key Six
+60
+expect campaign 'The battle for
+lose 1
+30
+expect was not taken
+shot {OUT}/10-defeat.png
+10
+tap end-go
+260
+expect Dwarves hold 2
+shot {OUT}/11-after-defeat.png
+10
+key N
+key N
+10
+expect Dwarves hold 1
+key Escape
+10
+expect campaign '' status
+expect layout 'Match'
+"""
 elif os.environ.get("HUD_LEVEL"):  # on L_Match, by play_match.sh --level: a click chooses the level of the computer
     STEPS = f"""
 move 960 200

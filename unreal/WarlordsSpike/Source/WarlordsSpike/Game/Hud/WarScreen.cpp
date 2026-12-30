@@ -13,6 +13,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Buildings/WarWalls.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarScreen.h"
@@ -557,7 +558,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		if (Key == EKeys::Enter)
 		{
-			Restart();
+			AfterEnd();
 		}
 		return Key == EKeys::Enter;
 	}
@@ -570,6 +571,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		else if (Key == EKeys::Escape && bSound)
 		{
 			OpenSound(false);
+		}
+		else if (Key == EKeys::Escape && Campaign().IsOpen())
+		{
+			Campaign().Close();
 		}
 		else if (Key == EKeys::Escape && bSheet)
 		{
@@ -607,6 +612,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (bSound && PressSoundKey(Key))
 	{
 		return true;
+	}
+	if (Campaign().IsOpen())
+	{
+		return PressCampaignKey(Key);
 	}
 	if (Start().IsAsking())
 	{
@@ -1360,6 +1369,7 @@ bool AWarScreen::PressStartKey(const FKey& Key)
 	if (Digit != INDEX_NONE) { Menu.Choose(Digit); return true; }
 	if (Key == EKeys::Up || Key == EKeys::Down) { Menu.Choose(Menu.Chosen() + (Key == EKeys::Up ? -1 : 1)); return true; }
 	if (Key == EKeys::Enter) { Menu.Begin(); return true; }
+	if (Key == EKeys::C) { Menu.OpenCampaign(); return true; }
 	if (bRules && Cheat != INDEX_NONE) { Menu.Switch(EWarCheat(Cheat)); return true; }
 	if (bRules && Key == EKeys::M) { Menu.NextMap(); return true; }
 	if (bRules && Key == EKeys::O) { Menu.NextOpponent(); return true; }
@@ -1393,7 +1403,39 @@ void AWarScreen::SaveLayout(const FString& Name)
 void AWarScreen::GoToStart()
 {
 	Player()->SetPause(false);
-	UGameplayStatics::OpenLevel(this, FName(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName())), true, TEXT("Menu=1"));
+	UGameplayStatics::OpenLevel(this, FName(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName())), true, Campaign().IsFighting() ? TEXT("Menu=1?Campaign=1") : TEXT("Menu=1"));
+}
+
+UWarCampaign& AWarScreen::Campaign() const
+{
+	return *GetWorld()->GetSubsystem<UWarCampaign>();
+}
+
+void AWarScreen::AfterEnd()
+{
+	Campaign().IsFighting() ? GoToStart() : Restart();
+}
+
+bool AWarScreen::PressCampaignKey(const FKey& Key)
+{
+	UWarCampaign& Now = Campaign();
+	const FVector2D Step = Now.Eye.Room * 0.15;
+	const int32 Digit = MakeArrayView(Digits).IndexOfByKey(Key);
+	if (Digit != INDEX_NONE && Digit < int32(EWarMapView::Count)) { Now.Switch(EWarMapView(Digit)); return true; }
+	if (Key == EKeys::Enter) { Now.Attack(); return true; }
+	if (Key == EKeys::Period) { Now.NextTarget(); return true; }
+	if (Key == EKeys::Tab) { Now.NextPointed(); return true; }
+	if (Key == EKeys::R) { Now.NextRace(); return true; }
+	if (Key == EKeys::N) { Now.StartAnew(); return true; }
+	if (Key == EKeys::V) { OpenViews(!bViews); return true; }
+	if (Key == EKeys::Equals || Key == EKeys::Add) { Now.Eye.Zoom(1.5); return true; }
+	if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { Now.Eye.Zoom(1.0 / 1.5); return true; }
+	if (Key == EKeys::Zero) { Now.Eye.Whole(); return true; }
+	if (Key == EKeys::Left) { Now.Eye.Move(FVector2D(-Step.X, 0.0)); return true; }
+	if (Key == EKeys::Right) { Now.Eye.Move(FVector2D(Step.X, 0.0)); return true; }
+	if (Key == EKeys::Up) { Now.Eye.Move(FVector2D(0.0, -Step.Y)); return true; }
+	if (Key == EKeys::Down) { Now.Eye.Move(FVector2D(0.0, Step.Y)); return true; }
+	return false;
 }
 
 bool AWarScreen::IsTest() const

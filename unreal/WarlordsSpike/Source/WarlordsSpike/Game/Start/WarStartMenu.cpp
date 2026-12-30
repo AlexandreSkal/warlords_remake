@@ -1,6 +1,7 @@
 #include "Game/Start/WarStartMenu.h"
 
 #include "Dom/JsonObject.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -379,7 +380,22 @@ void UWarStartMenu::Begin()
 		GConfig->SetString(StartSection, StartSetting, *All[Picked].Name, GGameUserSettingsIni);
 		GConfig->Flush(false, GGameUserSettingsIni);
 	}
-	const FGo Then = MoveTemp(Go);
-	Go = nullptr;
-	Then(Edited.Map.IsEmpty() ? Here : Edited.Map, Edited.Options());
+	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Edited.Options());
+}
+
+void UWarStartMenu::Leave(const FString& Map, const FString& Options)
+{
+	if (const FGo Then = MoveTemp(Go))
+	{
+		Go = nullptr;
+		Then(Map, Options);
+	}
+}
+
+void UWarStartMenu::OpenCampaign()
+{
+	if (IsAsking())
+	{
+		GetWorld()->GetSubsystem<UWarCampaign>()->Open([this](const FString& Map, const FString& Options) { Leave(Map, Options); });
+	}
 }
