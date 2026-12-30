@@ -38,3 +38,8 @@ uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 - Options B (first round) and D: the finish of Tripo Studio (GPT Image 2.5, image page, free pictures): our render goes in as image 1, "exact geography"; prompts in
   `tripo/` of the media folder. It keeps the land and adds dunes, surf and clouds, but it is a picture: small details differ from the 3D.
   The same account is used by other sessions: find your picture by its prompt.
+
+## War map (T644)
+
+`war.py <folder with warmap.png, castles.png, troops.png>` fits a drawn map to the provinces and cuts out the miniatures, into
+`content/world/etheria/war/`. The pairs of points in `drawn_true` belong to that one picture: a new drawing needs new ones.

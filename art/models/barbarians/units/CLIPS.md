@@ -13,9 +13,11 @@ blender -b <dir>/clips/reaver-clips.blend -P render.py -- <dir>/r Attack -90,30 
 
 - **The spear of the Barbarian is thrown over the shoulder** (owner, 2026-12-29). `OVERHAND` in his keys makes `verify.py` check it: from the
   moment it is drawn back until it leaves, the hand is above the shoulder and passes above the head.
+- The shield stays close to the body, elbow bent, and the Thrall steps short into his blow (owner, 2026-12-29): `wide` of `Take` narrows a captured
+  stance; `other` of a clip gives the second piece keys of its own, so that the shield goes round his side after the throw.
 - `Take` in `captured.py` starts and ends a captured deed on the first frame of `Idle`, feet stepping over one after the other.
 - The Thrall has no building clip: in WBC2 he disappears while he builds.
 - Limits wider than those of the Humans, because captured blows and falls are faster than keyed ones: `LIMITS` in the keys (metres a frame of
-  arms and trunk, wrist, spin) and `stretch` in `rig/unit.py`. The Thrall's is .28 m: the cloth between his thighs spreads in the lunge. Looked at close.
+  arms and trunk, wrist, spin) and `stretch` in `rig/unit.py`. The Thrall's is .18 m: the cloth between his thighs spreads in the step of the blow.
 - The spiked ball of the great axe is 28 cm across, so the axe cannot lie flat (`ball` in `rig/unit.py`).
 - Known: no fingers in the light rigs, so the Thrall strikes with a half open hand.

@@ -625,6 +625,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:04:43.311Z",
+          "author": "claude",
+          "note": "Draws back his fist and takes a short step into a great blow with it, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 399738,
+              "sha256": "4fd382b0b07f2c549ba6605dcc83ce8cddec29e387996d146e279478e4ed051f"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 503952,
+              "sha256": "796aad5bde21d7a355fbec998869917deee7975cc1923a918f141aa6e6e7835e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 869940,
+              "sha256": "aa2af638cd61bd89b5e25bbe674d307c7822715e39ca8cc956648fa7e3b26fa3"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812360,
+              "sha256": "4f5557904284872d2648dd63465de7b7491984f81914a5921c42e050bacf135d"
+            },
+            {
+              "name": "A_Thrall_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 237420,
+              "sha256": "3a2d5d83d6477fee30edcfa7cc774b4c07acbe33f0d0cd4f5fd3e0416b603b81"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
