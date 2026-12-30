@@ -530,7 +530,9 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		}
 		else
 		{
-			Beam(Shot.From, BeamEnd(Shot, At));
+			const UWarUnit* Flier = nullptr;
+			const FVector End = BeamEnd(Shot, At, &Flier);
+			Beam(Shot.From, End, Flier);
 		}
 		return;
 	}
@@ -588,7 +590,19 @@ void UWarEffects::Started(const FWarShot& Shot)
 	}
 }
 
-FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
+FVector UWarEffects::Chest(const UWarUnit& Flier)
+{
+	FVector Place;
+	if (Flier.GetWorld()->GetSubsystem<URTSUnitRenderer>()->Chest(*Flier.GetOwner(), Place))
+	{
+		return Place;
+	}
+	// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
+	const ACharacter* Body = Cast<ACharacter>(Flier.GetOwner());
+	return Flier.Place() + FVector(0.f, 0.f, Body ? 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 0.f);
+}
+
+FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At, const UWarUnit** Struck)
 {
 	const auto Flies = [](const TWeakObjectPtr<UWarBody>& Body)
 	{
@@ -597,16 +611,13 @@ FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
 	};
 	for (const TWeakObjectPtr<UWarBody>& Each : Shot.Struck)
 	{
-		if (const UWarUnit* Struck = Flies(Each))
+		if (const UWarUnit* Flier = Flies(Each))
 		{
-			FVector Chest;
-			if (Struck->GetWorld()->GetSubsystem<URTSUnitRenderer>()->Chest(*Struck->GetOwner(), Chest))
+			if (Struck)
 			{
-				return Chest;
+				*Struck = Flier;
 			}
-			// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
-			const ACharacter* Body = Cast<ACharacter>(Struck->GetOwner());
-			return Body ? FVector(At.X, At.Y, Struck->Place().Z + 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) : At;
+			return Chest(*Flier);
 		}
 	}
 	if (const UWarUnit* Missed = Shot.Struck.IsEmpty() ? Flies(Shot.Meant) : nullptr)
@@ -621,7 +632,7 @@ FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
 	return At;
 }
 
-void UWarEffects::Beam(const FVector& From, const FVector& To)
+void UWarEffects::Beam(const FVector& From, const FVector& To, const UWarUnit* Flier)
 {
 	constexpr float Seconds = 0.5f;
 	const FVector Way = To - From;
@@ -637,7 +648,8 @@ void UWarEffects::Beam(const FVector& From, const FVector& To)
 	New.Seconds = Seconds;
 	New.Size = New.Grown = 150.f;
 	New.Strength = 1.f;
-	Puff(New);
+	FHeld Held{From, To, Flier};
+	Held.Line = Puff(New);
 	// Both ends shine: the hammer it leaves and the one it strikes.
 	New = FWarPuff();
 	New.Kind = EWarPuff::Glow;
@@ -648,8 +660,16 @@ void UWarEffects::Beam(const FVector& From, const FVector& To)
 		New.Size = bEnd ? 190.f : 120.f;
 		New.Grown = bEnd ? 260.f : 90.f;
 		New.Strength = bEnd ? 1.3f : 1.f;
-		Puff(New);
+		Held.Glow = Puff(New);
 		Flashes.Add({New.At + FVector(0.f, 0.f, 40.f), Now(), Seconds, bEnd ? 1.3f : 0.7f});
+		Flashes.Last().On = bEnd ? Flier : nullptr;
+	}
+	if (Flier && Held.Line != INDEX_NONE && Held.Glow != INDEX_NONE)
+	{
+		Held.LineBorn = PuffBorn[Held.Line];
+		Held.GlowBorn = PuffBorn[Held.Glow];
+		Held.Ends = Now() + New.Seconds;
+		Beams.Add(Held);
 	}
 	// A little of it strays on the way, faint: the eye has to stay on the line.
 	for (int32 Index = 0; Index < 5; ++Index)
@@ -659,7 +679,7 @@ void UWarEffects::Beam(const FVector& From, const FVector& To)
 	}
 	for (int32 Index = 0; Index < 5; ++Index)
 	{
-		Bolt(To, To + FMath::VRand() * FMath::FRandRange(50.f, 110.f), 40.f, FMath::FRandRange(0.12f, 0.45f), 0.9f);
+		Bolt(To, To + FMath::VRand() * FMath::FRandRange(50.f, 110.f), 40.f, FMath::FRandRange(0.12f, Flier ? 0.2f : 0.45f), 0.9f); // a flier is soon somewhere else
 	}
 	BlueSparks(To, 16, 330.f, 380.f, 4.5f);
 	FVector Ground = To;
@@ -671,6 +691,52 @@ void UWarEffects::Beam(const FVector& From, const FVector& To)
 	Shock(EWarShock::Creep, Ground, 110.f, Seconds);
 	Stain(EWarStain::Scorch, Ground, 55.f, 0.35f, 0.2f); // his blows fall on one place again and again
 	Stain(EWarStain::BlueLight, Ground, 330.f, 0.9f, 0.f, Seconds);
+}
+
+void UWarEffects::Hold()
+{
+	Beams.RemoveAll([this](const FHeld& Each) { return Now() >= Each.Ends || !Each.On.IsValid(); });
+	for (FHeld& Each : Beams)
+	{
+		Each.To = Chest(*Each.On);
+		const FVector Way = Each.To - Each.From;
+		if (PuffBorn[Each.Line] == Each.LineBorn) // else a newer puff has its place
+		{
+			for (int32 Axis = 0; Axis < 3; ++Axis)
+			{
+				Puffs->SetCustomDataValue(Each.Line, 4 + Axis, float(Way[Axis]), false);
+			}
+			Puffs->UpdateInstanceTransform(Each.Line, FTransform(FQuat::Identity, Each.From, FVector((300.0 + Way.Size() * 2.0) / 50.0)), true, false, true);
+		}
+		if (PuffBorn[Each.Glow] == Each.GlowBorn)
+		{
+			FTransform At;
+			Puffs->GetInstanceTransform(Each.Glow, At, true);
+			for (int32 Axis = 0; Axis < 3; ++Axis)
+			{
+				Puffs->SetCustomDataValue(Each.Glow, Axis, float(Each.To[Axis]), false);
+			}
+			At.SetLocation(Each.To);
+			Puffs->UpdateInstanceTransform(Each.Glow, At, true, false, true);
+		}
+	}
+	for (FFlash& Each : Flashes)
+	{
+		if (Each.On.IsValid())
+		{
+			Each.At = Chest(*Each.On) + FVector(0.f, 0.f, 40.f);
+		}
+	}
+}
+
+TArray<FVector> UWarEffects::Held() const
+{
+	TArray<FVector> Ends;
+	for (const FHeld& Each : Beams)
+	{
+		Ends.Add(Each.To);
+	}
+	return Ends;
 }
 
 void UWarEffects::Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength)
@@ -1238,6 +1304,7 @@ void UWarEffects::Tick(float DeltaTime)
 	{
 		return;
 	}
+	Hold();
 	const auto Due = [DeltaTime](float& Owed, float Rate) { return DueNow(Owed, Rate, DeltaTime); };
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{

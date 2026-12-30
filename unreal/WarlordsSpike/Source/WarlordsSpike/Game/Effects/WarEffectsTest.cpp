@@ -564,6 +564,22 @@ bool FWarEffectsLightningTest::RunTest(const FString&)
 	TestTrue(TEXT("one on foot is struck in the middle"), FMath::IsNearlyEqual(EndsOver(TEXT("dwarf-infantry")), 0.5f, 0.02f));
 	TestTrue(TEXT("a flier in its body and not under its feet"), EndsOver(TEXT("griffon")) > 0.6f);
 	TestTrue(TEXT("also by the blow that kills it"), EndsOver(TEXT("griffon"), true) > 0.6f);
+	// Its end stays in the body for as long as it is seen, wherever the flier goes, and when it falls.
+	UWarUnit* Goes = Test.Unit(TEXT("griffon"), 2, 8000.f, 0.f);
+	Test.Effects.Beam(FVector(7000.f, 0.f, 520.f), UWarEffects::Chest(*Goes), Goes);
+	for (int32 Step = 0; Step < 4; ++Step)
+	{
+		Goes->GetOwner()->SetActorLocation(Goes->GetOwner()->GetActorLocation() + FVector(0.f, 60.f, Step % 2 ? 50.f : -30.f));
+		if (Step == 2)
+		{
+			Goes->Hurt(100000.f, nullptr);
+		}
+		Test.Run(0.1f);
+		const TArray<FVector> Held = Test.Effects.Held();
+		TestTrue(FString::Printf(TEXT("the beam holds the flier, step %d"), Step), Held.Num() == 1 && FVector::Dist(Held[0], UWarEffects::Chest(*Goes)) < 40.f);
+	}
+	Test.Run(0.4f);
+	TestEqual(TEXT("and lets go when it goes out"), Test.Effects.Held().Num(), 0);
 	// One that misses goes on past the flier into the ground.
 	Shot.Struck.Reset();
 	Shot.Meant = Test.Unit(TEXT("griffon"), 2, 1000.f, 0.f);
