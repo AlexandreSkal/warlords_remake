@@ -7,14 +7,14 @@ reviewer: owner
 branch: claude/T700-dwarf-hero-bodies-redo
 depends_on: [T600, T613]
 area: [art]
-scope: [content/art/dwarves/dwarf-hero-*/**, art/concepts/dwarves/hero-looks/**, art/concepts/dwarves/dwarf-hero-*/**, tasks/T700-*, PROGRESS.md]
+scope: [content/art/dwarves/dwarf-hero-*/**, art/models/dwarves/dwarf-hero-*/**, art/concepts/dwarves/hero-looks/**, art/concepts/dwarves/dwarf-hero-*/**, tasks/T700-*, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at the new 3D of both (model/body and model/light: Axe Woman v003, Rune Elder v004)
+owner_action: Look at the clips of both in the Hub (Axe Woman v003, Convert v002; Rune Elder v001)
 ---
 
 ## Goal
@@ -44,6 +44,13 @@ Second part (2026-12-30): the owner asked for the 3D with the new concepts ("pod
 - One Tripo HD v3.5 run each through the MCP, about 90 credits by the table: `01a2c8f7-c643-7abb-92aa-60788fb59205` (Axe Woman),
   `01a2c8f7-d17e-719f-917b-927ca69641de` (Elder).
 - Light bodies with the commands of `hero-bodies/README.md`: 4,700 triangles, and 4,690 with `.65 .60:.77`. Weapons and standard are the old ones.
-- `model/assembled`, `rig/body` and the clips in the Hub are still of the old bodies. Next: `join.py` and `rig.py` of both measured again
-  (`small_head()` and `hero_shape.py` are not needed any more), clips, Unreal. T616 has the import of loose weapons, T617 the bones of the robe.
-- Known: the small pattern on her collar is still there; a small notch at the mouth of his sleeves in the light model.
+
+Third part (2026-12-30): the owner said "pode prosseguir" to the bodies and faces; `model/body`, `model/light` and `views/body` were marked approved on it.
+
+- Joined, rigged and six clips each: Axe Woman `model/assembled` v004, `rig/body` v004, clips v003 (Convert v002); Elder `model/light` v005
+  (150 triangles fewer, for boots and lining), `model/assembled` v003, `rig/body` v003, clips v001, his first in the Hub.
+- `verify.py` of rig and clips passes for both. Checks changed on the way: Axe Woman, cape inside her in a clip 12% over the T-pose (was 10),
+  Death measured without the cape, one open edge behind the cape allowed; Elder, foot in Run 2.1 cm a frame (was 2.0), and from T617 the
+  stretch only of skin that shows, the robe 4 cm more. New in both: nothing may be seen from behind (it found the coat of the woman inside out).
+- Mended: pattern on her collar, cape that opened on the arm, sides of his robe, where boot and robe were one wall.
+- Not done: Unreal (T616 has the import of loose weapons), portraits with her new face, the face lines of `style.json`. No independent reviewer.

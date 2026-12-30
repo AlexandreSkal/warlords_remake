@@ -7,7 +7,7 @@ Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; the join
 The axe is an object of its own, without weights, on the empty `socket_weapon_r`; it is exported apart, as SM_WarAxe.fbx.
 """
 import json, math, os, shutil, sys
-import bpy
+import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,13 +19,19 @@ from banner import add_cloth, PLACE
 src, out = sys.argv[sys.argv.index('--') + 1:][:2]
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'axe-woman-joined.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
-o, axe = bpy.data.objects['AxeWoman'], bpy.data.objects['WarAxe']; me = o.data; n = len(me.vertices)
+o, axe = bpy.data.objects['AxeWoman'], bpy.data.objects['WarAxe']; me = o.data
+bm = bmesh.new(); bm.from_mesh(me); uvs = bm.loops.layers.uv.active; was = {v: v.link_loops[0][uvs].uv.copy() for v in bm.verts if v.link_loops}      # small holes left where hair and cape were cut free
+for f in bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary and max(v.co.x for v in e.verts) < 0], sides=8)['faces']:
+    for l in f.loops: l[uvs].uv = was[l.vert]
+bmesh.ops.dissolve_degenerate(bm, edges=[e for e in bm.edges if e.verts[0].co.x * e.verts[1].co.x > 0], dist=.0012)
+while (loose := [f for f in bm.faces if sum(e.is_boundary for e in f.edges) > 1 and max(v.co.x for v in f.verts) < 0]): bmesh.ops.delete(bm, geom=loose, context='FACES')      # splinters between braid and cap
+bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3]); bm.to_mesh(me); bm.free(); n = len(me.vertices)
 co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
 
-J = {'pelvis': (0, .000, .660), 'spine_01': (0, .000, .745), 'spine_02': (0, .000, .855), 'spine_03': (0, .010, .970), 'neck_01': (0, .030, 1.145), 'head': (0, .022, 1.195),
-     'clavicle_l': (.050, .040, 1.095), 'upperarm_l': (.225, .045, 1.060), 'lowerarm_l': (.440, .045, 1.045), 'hand_l': (.640, .045, 1.050),
-     'thigh_l': (.150, .000, .590), 'calf_l': (.185, -.012, .325), 'foot_l': (.195, .015, .100), 'ball_l': (.205, -.120, .031)}
-CAPE = [(.215, .185, 1.040), (.235, .205, .790), (.255, .215, .560), (.270, .225, .330)]
+J = {'pelvis': (0, .000, .720), 'spine_01': (0, .000, .800), 'spine_02': (0, .004, .905), 'spine_03': (0, .015, 1.020), 'neck_01': (0, .034, 1.215), 'head': (0, .024, 1.285),
+     'clavicle_l': (.050, .034, 1.165), 'upperarm_l': (.215, .036, 1.115), 'lowerarm_l': (.430, .036, 1.106), 'hand_l': (.630, .032, 1.110),
+     'thigh_l': (.125, .000, .640), 'calf_l': (.150, -.004, .360), 'foot_l': (.168, .012, .105), 'ball_l': (.173, -.112, .031)}
+CAPE = [(.190, .150, 1.060), (.215, .160, .860), (.240, .170, .660), (.262, .178, .460)]
 rig = build_armature(J)
 bpy.ops.object.mode_set(mode='EDIT'); E = rig.data.edit_bones
 for name, hand, piece in (('weapon_r', 'hand_r', 'axe'), ('weapon_l', 'hand_l', 'standard')):
@@ -67,45 +73,48 @@ cape = skin & (np.array([d.value for d in me.attributes['cape'].data]) == 1)
 # legs: climb from the boots along the edges, never down again, so that the inner wall of the coat stays out
 near = [[] for _ in range(n)]
 for a, b in edges: near[a].append(b); near[b].append(a)
-legs = skin & ~cape & (Z < .335); todo = list(np.flatnonzero(legs))
+legs = skin & ~cape & (Z < .430); todo = list(np.flatnonzero(legs))
 while todo:
     i = todo.pop()
     for j in near[i]:
-        if not legs[j] and not cape[j] and Z[j] >= Z[i] - .002 and Z[j] < .56 and (abs(abs(X[j]) - .185) < .15 and Y[j] > -.165): legs[j] = True; todo.append(j)
+        if not legs[j] and not cape[j] and Z[j] >= Z[i] - .002 and Z[j] < .64 and (abs(abs(X[j]) - .140) < .125 and Y[j] > -.150): legs[j] = True; todo.append(j)
 
-trunk = [('pelvis', None, (.66, .76)), ('spine_01', (.66, .76), (.77, .86)), ('spine_02', (.77, .86), (.87, .97)), ('spine_03', (.87, .97), (1.13, 1.17)), ('neck_01', (1.13, 1.17), (1.17, 1.21)), ('head', (1.17, 1.21), None)]
+trunk = [('pelvis', None, (.72, .82)), ('spine_01', (.72, .82), (.82, .91)), ('spine_02', (.82, .91), (.91, 1.00)), ('spine_03', (.91, 1.00), (1.20, 1.24)), ('neck_01', (1.20, 1.24), (1.25, 1.285)), ('head', (1.25, 1.285), None)]
 W = chain(Z, trunk)
 for s, q in ((1, 'l'), (-1, 'r')):
-    d = X * s; w = chain(d, [('spine_03', None, (.12, .19)), ('clavicle_' + q, (.12, .19), (.18, .27)), ('upperarm_' + q, (.18, .27), (.395, .480)), ('lowerarm_' + q, (.395, .480), (.625, .652)), ('hand_' + q, (.625, .652), None)])
-    low = ramp(Z, .90, 1.00); on = (ramp(d, .14, .22) * (low + (1 - low) * ramp(d, .24, .32)))[:, None]; free = ((Z > .80) & (Z < 1.24))[:, None]
+    d = X * s; w = chain(d, [('spine_03', None, (.12, .19)), ('clavicle_' + q, (.12, .19), (.18, .27)), ('upperarm_' + q, (.18, .27), (.390, .470)), ('lowerarm_' + q, (.390, .470), (.618, .642)), ('hand_' + q, (.618, .642), None)])
+    low = ramp(Z, .97, 1.06); on = (ramp(d, .14, .22) * (low + (1 - low) * ramp(d, .24, .32)))[:, None]; free = ((Z > .87) & (Z < 1.27))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
-warm = np.array([d.value for d in me.attributes['hair'].data]) == 1; beside = (X < -.115) & (Z > 1.10) & (Z < 1.30)      # beside the cap join.py says what is hair
+warm = np.array([d.value for d in me.attributes['hair'].data]) == 1; beside = (X < -.080) & (Z > 1.08) & (Z < 1.31)      # beside the cap join.py says what is hair
 # steel cap on her right shoulder: with the shoulder beside the neck, more with the arm at its outer rim
-steel = skin & (X < -.122) & (X > -.43) & (Z > 1.115 - .30 * np.clip(-X - .30, 0, 1)) & (Z < 1.26) & ~warm
-k = .15 + .50 * ramp(-X, .18, .40); W = np.where(steel[:, None], only(clavicle_r=1 - k, upperarm_r=k), W)
+steel = skin & (X < -.105) & (X > -.335) & (Z > 1.120) & (Z < 1.30) & ~warm
+k = .15 + .50 * ramp(-X, .15, .32); W = np.where(steel[:, None], only(clavicle_r=1 - k, upperarm_r=k), W)
 # hair and face go with the head; the braids lie on the coat, so they leave the head just under the jaw and then go with the chest
-hair = skin & (r_ > b_ * 1.6) & (r_ > .10) & (abs(X) < .24) & (Z > .70) & ((Z > 1.165) | (Y < 0))
-face = skin & (Z > 1.165) & (abs(X) < .30) & ~cape & ~steel & ~(beside & ~warm)
-braid = even(hair & (Y < .03) & (Z < 1.22) & (abs(X) > .045), skin & (Z > .70) & (Z < 1.22) & (Y < .03) & (abs(X) < .20), 1)
-h = ramp(Z, 1.09, 1.20)[:, None]; lying = chain(np.minimum(Z, 1.10), trunk)
+hair = skin & (r_ > b_ * 1.6) & (r_ > .10) & (abs(X) < .24) & (Z > .76) & ((Z > 1.262) | (Y < 0))
+face = skin & (Z > 1.268) & (abs(X) < .30) & ~cape & ~steel & ~(beside & ~warm)
+braid = even(hair & (Y < .03) & (Z < 1.30) & (abs(X) > .045), skin & (Z > .76) & (Z < 1.30) & (Y < .03) & (abs(X) < .20), 1)
+h = ramp(Z, 1.16, 1.285)[:, None]; lying = chain(np.minimum(Z, 1.18), trunk)
 W = np.where(braid[:, None], only(head=1.) * h + lying * (1 - h), W); W = np.where((face & ~braid)[:, None], only(head=1.), W)
 
 for s, q in ((1, 'l'), (-1, 'r')):                               # legs under the long coat; it follows the thighs only in part
     d = X * s; own = legs & (d > 0)
-    w = chain(-Z, [('thigh_' + q, None, (-.375, -.280)), ('calf_' + q, (-.375, -.280), None)]); step = np.maximum(ramp(-Z, -.150, -.085), ramp(-Y, .075, .125) * ramp(-Z, -.215, -.165))[:, None]; w = w * (1 - step) + only(**{'foot_' + q: 1.}) * step
+    w = chain(-Z, [('thigh_' + q, None, (-.415, -.305)), ('calf_' + q, (-.415, -.305), None)]); step = np.maximum(ramp(-Z, -.150, -.085), ramp(-Y, .075, .125) * ramp(-Z, -.215, -.165))[:, None]; w = w * (1 - step) + only(**{'foot_' + q: 1.}) * step
     toe = (ramp(-Y, .080, .145) * ramp(-Z, -.115, -.075))[:, None]; W = np.where(own[:, None], w * (1 - toe) + only(**{'ball_' + q: 1.}) * toe, W)
-skirt = skin & (Z < .74) & ~legs & ~cape & ~braid; t = ramp(-Z, -.72, -.42) * .85; r = ramp(X, -.10, .10)
+skirt = skin & (Z < .82) & ~legs & ~cape & ~braid; t = ramp(-Z, -.80, -.54) * .85; r = ramp(X, -.10, .10)
 W = np.where(skirt[:, None], W * (1 - t)[:, None] + only(thigh_l=t * r, thigh_r=t * (1 - r)), W)
 # half cape: fixed on the shoulder, then down its three bones
-top = only(spine_03=.6, clavicle_l=.4); fall = chain(-Z, [('cape_01', None, (-.84, -.74)), ('cape_02', (-.84, -.74), (-.61, -.51)), ('cape_03', (-.61, -.51), None)]); k = ramp(-Z, -1.07, -.95)[:, None]
+top = only(spine_03=.6, clavicle_l=.4); fall = chain(-Z, [('cape_01', None, (-.91, -.81)), ('cape_02', (-.91, -.81), (-.71, -.61)), ('cape_03', (-.71, -.61), None)]); k = (ramp(-Z, -1.13, -1.01) * np.maximum(ramp(Y, .085, .135), ramp(-X, -.30, -.24) * ramp(Y, .02, .08)))[:, None]      # what lies on the arm stays with it
 for i in np.flatnonzero(cape):                                   # on the shoulder the cape moves with the coat it was cut from
-    twin = np.linalg.norm(co - co[i], axis=1); twin[cape | ~skin] = 9; j = int(twin.argmin()); top[i] = W[j] if twin[j] < .03 else top[i]
+    twin = np.linalg.norm(co - co[i], axis=1); twin[cape | ~skin] = 9; j = int(twin.argmin()); top[i] = W[j] if twin[j] < .08 else top[i]
 W = np.where(cape[:, None], top * (1 - k) + fall * k, W)
 
-hard = legs & (Z < .30) | steel | (face & (Z > 1.20)) | (skin & (abs(X) > .66))
+hard = legs & (Z < .28) | steel | (face & (Z > 1.30)) | (skin & (abs(X) > .650))
 for _ in range(5):
     m = np.stack([around(W[:, i]) for i in range(len(names))], 1); W = np.where(hard[:, None], W, .5 * W + .5 * m)
-for s, q in ((1, 'l'), (-1, 'r')): W[skin & (X * s > .655)] = only(**{'hand_' + q: 1.})[0]
+for i in np.flatnonzero(cape):                                   # its border was cut from the coat: where the cape only lies there, both sides of the cut stay together
+    twin = np.linalg.norm(co - co[i], axis=1); twin[cape | ~skin] = 9; j = int(twin.argmin())
+    if twin[j] < .002: W[i] = W[j] * (1 - k[i]) + W[i] * k[i]
+for s, q in ((1, 'l'), (-1, 'r')): W[skin & (X * s > .645)] = only(**{'hand_' + q: 1.})[0]
 W[part == 1] = only(weapon_l=1.)[0]
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()
