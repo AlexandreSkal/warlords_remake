@@ -164,5 +164,5 @@ if __name__ == '__main__':
         name = f'the ORCHOLD, LEVEL {n}, the seat of the warlord, raised from the level below on the same plot'
         ext = f'\nImage 2 is our FINISHED sheet of level {n - 1} of the same building: the same plot, size, scale, materials, light, layout and camera of the three views. What image 1 keeps from it stays at the same place.'
         w('sheet-prompt', sheet(name, B['orchold']['size'].replace('6 m high', f'{[0, 6, 6.5, 8, 8.5, 10][n]} m high'), [what], VIEWS3, '', ext.strip()))
-        w('views-prompt', four(name, [what]))
+        w('views-prompt', four(name, [what]).replace('(front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours.', ', all from the front and its corner: draw exactly this building, its parts, their number, place and size, materials and colours. Its back is not shown there: keep it plain and in the same style, the same roof coming down over closed walls of the same material, no second door, no stairs, no shields.').replace('views of it , all', 'views of it, all'))
     print(sorted(os.listdir(H + '/orchold')))
