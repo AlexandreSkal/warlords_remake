@@ -43,9 +43,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:24:34.997Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1003,8 +1000,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1055,9 +1052,70 @@
             "model": "Unreal 5.9, BP_Battleyard, camera of the match"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T18:09:29.390Z",
+          "author": "claude",
+          "note": "The model stands in the middle of its plot of 8 x 7 cells; no rope through the ends of the logs; its card. Real match, with Goblins and Wolfriders. in-game and in-match: as it is placed without a turn; in-game-turned: placed with one eighth of a turn, as in WBC2; in-game-stages: 15%, 30%, 56% and finished; in-game-ruin: after it was torn down; in-game.mp4: the construction. Grey blocks and blue cones are stand-ins of other things without art.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3923263,
+              "sha256": "a33a54f90a00cad19f9e2a92b669536e09d1a2012466c1507bf52284e5aabb9a"
+            },
+            {
+              "name": "in-game-turned.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3966154,
+              "sha256": "9f37711f12774bdedd74934243326776d51cf3900c5348471ea08876970d97af"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3778664,
+              "sha256": "d5ea32b1503013827a5bb72926b6f38af524e19721949c40e32a130fe0d9e18d"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4041794,
+              "sha256": "328d5cd02f0ddb091eecede1acb5829f971d9655fbbd93c6d8c505e9f761e3bf"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4131129,
+              "sha256": "edc115fcf3d219bc60abf3092f0f875370ae4ebe70237a74420f91d054f3d5c8"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1532066,
+              "sha256": "1780946059fa171e3cbe5c417d069f46e355210abd8f283aef3ad7bbca9d4168"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal 5.9, BP_Battleyard, camera of the match"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "In a real match: every part of the concept and WBC2 is there, on its plot (Buildings.Works green), clean log ends, stages on one footprint, work in the right order, own ruin, card in the panel; 12,897 / 6,449 / 2,322 triangles, one material.",
+            "date": "2026-12-30T18:15:59.022Z"
+          }
         }
       ],
-      "title": "Battleyard in a match"
+      "title": "Battleyard in a match, on its plot"
     },
     "picture/card": {
       "approved": "v001",
