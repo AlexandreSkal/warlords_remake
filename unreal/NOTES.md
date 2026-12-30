@@ -1317,7 +1317,7 @@ timed by itself.
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
 - Boulder of the Troll (T679): `UWarBoulders` (`Effects/WarBoulders.h`), one pool of `SM_FxBoulder` (`scripts/blender/make_boulder.py`,
   `content/effects/boulder.fbx` and `.png`, light material `M_FxBoulder`), moved by the processor: it flies with the shot, drops, rolls, lies and sinks.
-  Who throws one, and how big: `boulders` in `content/effects/settings.json`, without a build. The tower of the Orcs throws the same missile `rock` and keeps the plain one. Scene `troll`.
+  Who throws one, and how big: `boulders` in `content/effects/settings.json`, without a build. The Orc Tower throws the same one from its top (T690). Scenes `troll` and `orc-tower`.
 - The goblin of the Gobshooter (T675): `UWarThrown` (`Effects/WarThrown.h`), one pool of goblins (`M_FxThrown`, `fx_thrown_place.ush`; shape and picture
   from `scripts/blender/make_goblin.py` out of the rigged model, `content/effects/goblin.fbx`, `goblin-color.png`). One instance for the whole way,
   written as he leaves and as it ends: he leaves upright, flies head over heels, drops back from whom he hits, and
