@@ -119,8 +119,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Light/Darkness of the Goblin Shaman: a whole new night begins, or a day (T666). It does nothing when the player holds the time in F10."
       }
     },
     {

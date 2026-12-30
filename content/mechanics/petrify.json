@@ -1,0 +1,13 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "petrify",
+  "name": "Turns to stone",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "An enemy unit this one kills falls to stones: its side gets them.",
+  "parameters": [
+    {"id": "stone", "type": "number", "default": 100, "description": "Stone for each enemy unit it kills."}
+  ],
+  "notes": "WBC2 program: 0x511a70, where a blow or shot of this kind (missile EMM5) leaves no hits; 0x51de20 shows it. Manual: Basilisk and Titan (Orc)."
+}

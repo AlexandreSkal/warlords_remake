@@ -33,5 +33,18 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "splash-damage",
+      "note": "Manual: Does splash damage."
+    },
+    {
+      "mechanic": "missile-survivor",
+      "params": {
+        "unit": "goblin"
+      },
+      "note": "Manual: Chance of Goblin surviving."
+    }
+  ],
   "notes": "WBC2 baseline from ASGS (game record; manual for view, build time and army points). Manual: Does splash damage. Chance of Goblin surviving."
 }

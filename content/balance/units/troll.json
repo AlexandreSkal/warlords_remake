@@ -33,5 +33,14 @@
     "crystal": 0,
     "stone": 150
   },
+  "rules": [
+    {
+      "mechanic": "regeneration",
+      "params": {
+        "times": 4
+      },
+      "note": "Manual: Fast regeneration of hits."
+    }
+  ],
   "notes": "WBC2 baseline from AOMX (game record; manual for view, build time and army points). Manual: Fast regeneration of hits. Can pick up and throw sheep."
 }

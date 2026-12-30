@@ -33,5 +33,14 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "disease",
+      "params": {
+        "power": 7
+      },
+      "note": "Manual: Causes Disease. Power: game record."
+    }
+  ],
   "notes": "WBC2 baseline from AOSX (game record; manual for view, build time and army points). Manual: Causes Disease."
 }

@@ -130,7 +130,7 @@ named by their code in `Army.cfg`.
 - **Melee multipliers** (`0x429180`): ADIX x3 elves; AWIX, AKIX x3 dwarves; AWCX x3
   orcs; AHIX, AHJX x3 cavalry; ABGX x3 large; AKCX x3 heroes; AAAR x2 evil; AADE
   x2 good; ASBA x4 and ADGX x2 buildings. With research: AHDX, AHEX x3 undead or
-  x2 all; AULX, AUAX x3 humans or x2 all; AOIX x2 infantry; AECX against dragons.
+  x2 all; AULX, AUAX x3 humans or x2 all; AOIX x2 units with the mark M (below; not infantry, corrected in T666); AECX against dragons.
 - **Awe, Fear, Terror, Chaos** (`0x527d60`, about once a second): aura of the
   source, at most 19 cells, chance (power - Resistance + 10) x 5%, at least 1%.
   Who resists is safe for 30 s. Poison and disease use the same formula on a hit
@@ -140,3 +140,44 @@ named by their code in `Army.cfg`.
   tables `0x61a120` Combat, `0x61a1c0` Speed, `0x61a260` hits.
 
 Open: the hit frame inside an animation.
+
+## Effects of units and the rules of the Orcs (T666)
+
+Read on 2026-12-30 from the executable, the record of each unit (`.ARM`) and
+the texts of the game. Values we use are in `content/mechanics/`.
+
+- **Record of a unit**: 0x5a power of its effect, 0x5b kind (1 fear, 2 terror,
+  3 awe, 4 chaos, 5 poison, 6 disease), 0x5c radius in cells. Orc side: Kobold
+  poison 6, Goblin disease 7, Harpy poison 5, Giant fear 9 over 8, Titan terror
+  10 over 5, Dragon terror 5 over 5. Others: Quasit poison 7, Daemon chaos 9
+  over 9, Archon awe 10 over 8, the four Elementals fear 5 over 5.
+- **Races** (table `0x51e3d0`, in the order H D U E W K B M O F A V): Dwarves +5
+  against poison and disease, Wood Elves -5 there and +5 against fear and
+  terror, High Elves no Resistance to poison but never afraid, Dark Elves no
+  fear and awe twice as long, Minotaurs +5 against chaos but twice as long,
+  Orcs all four three times as long. Undead and Orcs carry the mark "immune" to
+  poison and disease. The blow (`0x511a70`) never reads that mark; the manual
+  says it of the Undead. Ours reads it.
+- **Poison** (`0x512f40`, `0x512360`): 1 hit each 0.5 s + 0.128 s a point of
+  Resistance, down to an eighth of its hits, for 600 s. **Disease** (`0x512ff0`):
+  a point of Combat and Speed each 5 s + 2 s a point, ten at most, no recovery,
+  and the sick pass it on with power 5.
+- **Stone** (`0x511a70`, case 5; missile EMM5): a unit killed by a Basilisk or the
+  Orc Titan gives 100 stone to the killer. **Razing** (`0x520b10`): Barbarians 100
+  gold, Minotaurs 100 metal, Orcs 100 stone, also for their own, not for walls.
+- **Repair**: the function that fills the buttons of a building (`0x4cb594`)
+  leaves it out for race 5, the Orcs.
+- **Slavehorde** (`0x4c9d30`): up to 10 Thralls, as many as the army has room for,
+  25 gold each, all or none, again after 3 s.
+- **Gobshooter** (`0x533820`): one goblin in eight lives where it lands.
+- **Berserk** (`0x51dce0`, kind 2): 180 s, a hit each second. Kind 0 is fire: 15 s, 2
+  hits. Whether berserk kills was not found; ours leaves 1 hit.
+- **Cowards!** doubles the damage against units with the mark M in `Army.cfg`:
+  all with a missile, the Giant, and of the titans only those of the Undead,
+  Barbarians, Minotaurs and Dark Elves.
+- **Race of a unit** in these tables is the third letter of its STATUS in
+  `Army.cfg`, not the race that trains it: Harpy, Giant Bat and Basilisk are X
+  (monster), so no row is for them (`unit-race` in `fear-effect.json`).
+- **Different in our sheets, not changed**: Siegecraft of the Dwarves costs 300
+  stone in the program and 200 with us; Knightly Order, Paladin and Grand
+  Paladin of the Humans have in gold what the program takes in metal.
