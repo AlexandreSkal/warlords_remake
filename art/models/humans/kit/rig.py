@@ -70,11 +70,12 @@ no = np.array([v.normal for v in me.vertices])
 ARM_LOW, SLACK, END = U['low_sleeve'], U['slack'], U['sleeve_end']; A, B = J['lowerarm_l'][0], J['hand_l'][0]                                       # the cloth below this height is loose; how much of it stays with the chest
 sleeve = skin & (Z > 1.10) & (abs(X) > .15) & (abs(X) < END)
 BROAD, TOP = U.get('broad', 1), U.get('arm_top', 1.45)              # wide shoulders; how high the plates on them reach
+PIT, SIDE = U.get('pit', ((1.08, 1.22), (.17, .22)))                 # from which height the chest follows the arm, and from how far out below it: higher and wider for a barrel of a trunk (T668)
 for s, q in ((1, 'l'), (-1, 'r')):
     d = X * s / BROAD; A, B = J['lowerarm_l'][0] / BROAD, J['hand_l'][0] / BROAD; w = chain(d, [('spine_03', None, (.085, .165)), ('clavicle_' + q, (.085, .165), (.150, .235)), ('upperarm_' + q, (.150, .235), (A - .030, A + .035)), ('lowerarm_' + q, (A - .030, A + .035), (B - .025, B + .010)), ('hand_' + q, (B - .025, B + .010), None)])
     cloth = sleeve & (d > 0) & (d < END / BROAD)
     slack = np.where(cloth, SLACK * ramp(-Z, -ARM_LOW, -(ARM_LOW - .13)), 0)[:, None]; w = w * (1 - slack) + only(spine_03=1.) * slack
-    low = ramp(Z, 1.08, 1.22); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, .17, .22)))[:, None]; free = (skin & (Z > 1.0) & (Z < TOP))[:, None]
+    low = ramp(Z, *PIT); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, *SIDE)))[:, None]; free = (skin & (Z > 1.0) & (Z < TOP))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------

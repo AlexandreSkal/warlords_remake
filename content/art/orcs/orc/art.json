@@ -436,6 +436,105 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:06.675Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,967 triangles, his right hand closed round the sword",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9359924,
+              "sha256": "6d9d54d0203c63b009c3ac46bffb2a0bf1ec613396bdb029b305beb9e88ec26c"
+            },
+            {
+              "name": "orc-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11555096,
+              "sha256": "9e7be6ee1facd4c3c26ee4d6a57d1bf7285535945c9fdebd41832436b34971d3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:06.789Z",
+          "author": "claude",
+          "note": "The shared humanoid skeleton with weapon_r, 24 bones; T, blow, relaxed, squat and stride, from before and behind (rough poses, no animation)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1096091,
+              "sha256": "664339ed9269a52dec906181d382d9fa5beef966f47ddaf94cc140a48b4a9b92"
+            },
+            {
+              "name": "orc.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11576332,
+              "sha256": "343f036cdcdfc5d5336f2aee295d7134724334e1b7fc04c97be74c25dab9e726"
+            },
+            {
+              "name": "SK_Orc.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10055068,
+              "sha256": "3e4b78384ae1194e452b981c7a49b03af591e4817045e18f45095e1751d7556a"
+            },
+            {
+              "name": "orc.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11221756,
+              "sha256": "61944cff46116bdc052fd6c7ef794b23d322dfb071bf1f06e723a1d8f4f074b8"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 810,
+              "sha256": "c5d712112d14f14b3369794450ae40cc2a9a6108113a83e5ac2ab5afee11d9e9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

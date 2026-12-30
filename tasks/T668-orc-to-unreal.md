@@ -1,7 +1,7 @@
 ---
 id: T668
 title: Orc of the Orcs, from 3D to the Unreal game ("Do everything")
-status: in_progress
+status: in-progress
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T668-orc-to-unreal
@@ -25,4 +25,9 @@ effects of `orcs/orc`, approved by the agent `art-reviewer` in the place of the 
 
 ## Progress
 
-- [ ] Reuse check
+- [x] Reuse check (reviewer: pass)
+- [ ] 3D: high detail, light
+- [ ] Rig
+- [ ] Animation
+- [ ] Unreal
+- [ ] Voice, picture, effects
