@@ -26,6 +26,21 @@
       "done": "2026-12-30T19:31:32.170Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T21:49:23.476Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T21:49:23.638Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T21:49:23.821Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -547,8 +562,8 @@
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -633,14 +648,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.107Z"
+          }
         }
       ],
       "title": "Orc Tower: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -746,14 +766,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.168Z"
+          }
         }
       ],
       "title": "Orc Tower pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -838,14 +863,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.226Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -930,14 +960,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.285Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1001,7 +1036,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to finished tower, one progress number; the load of the crane touches neither wall nor stock",
+            "date": "2026-12-30T21:49:23.348Z"
+          }
         }
       ],
       "title": "Construção"

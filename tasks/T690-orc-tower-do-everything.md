@@ -52,3 +52,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - Card: first drawing approved, `picture/card` v001, in the game.
 - Stages v001 refused (wall like field stones, a hard line at the foot, grain across the beams, horns of the stock like logs). v002: the wall is cut from
   the approved back view (`clodwall.png`), the foot goes over into it, grain along the beams, curved hollow horns, stock clear of the door.
+- Stages v002 passed. Models: v001 (holes at the edge of the top floor) and v002 (slot beside the hatch, red wall inside the windows) refused, v003 passed.
+  Film: v001 (load through the wall) and v002 (load through the horns of the stock) refused, v003 passed.
+- Remarks left open: slivers of clay beside the door leaf, a thin gap under the ropes of the horns, gaps between the stock bricks, straight edges of the
+  pale clay, brighter blue than the concept.
+- Boulder: test `Orcs.TowerBoulder` failed first, then `"orc-tower": 60` in `boulders.shooters`.
+- Next: tests in Unreal, film of a real match (`model/assembled`), effect film (`vfx/attack`), the primary checkout.
