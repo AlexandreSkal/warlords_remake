@@ -537,6 +537,12 @@ bool FWarScreenPalaceTest::RunTest(const FString&)
 	return RaiseThrough(*this, TEXT("palace"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_Palace")) : FString::Printf(TEXT("SM_Palace%d"), Level); });
 }
 
+WAR_TEST(FWarScreenOrcholdTest, "Hud.Screen.OrcholdUpgrade")
+bool FWarScreenOrcholdTest::RunTest(const FString&)
+{
+	return RaiseThrough(*this, TEXT("orchold"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_Orchold")) : FString::Printf(TEXT("SM_Orchold%d"), Level); });
+}
+
 WAR_TEST(FWarScreenEyrieTest, "Hud.Screen.EyrieUpgrade")
 bool FWarScreenEyrieTest::RunTest(const FString&)
 {
