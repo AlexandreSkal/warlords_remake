@@ -712,6 +712,42 @@ bool FWarScreenWallsTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenBoneWallsTest, "Hud.Screen.BoneWalls")
+bool FWarScreenBoneWallsTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		Test.Match->Side(1)->Race = TEXT("orcs");
+		UWarUnit* Kobold = Test.Unit(TEXT("kobold"), 1, 0.f, 3000.f);
+		Test.Player->Select({Kobold});
+		const auto InHand = [&](FName Type)
+		{
+			Test.Player->EndMode();
+			bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Press(TEXT("walls"));
+			const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Type.ToString(); });
+			if (!TestNotNull(*(TEXT("a card for ") + Type.ToString()), Card)) { return; }
+			const FKey Key = Card->Key;
+			bKeys ? (void)Screen.PressKey(Key) : Screen.Pick(Type);
+			TestTrue(*(Type.ToString() + (bKeys ? TEXT(" is in hand by key") : TEXT(" is in hand by card"))), Screen.Placing().Type == Type);
+		};
+		for (const TCHAR* Type : {TEXT("orc-wall"), TEXT("orc-wall-gate")})
+		{
+			InHand(Type);
+			Screen.Click(nullptr, FVector(6000.f, 0.f, 0.f), false);
+			TestTrue(*(FString(Type) + TEXT(" is asked for")), Test.Last(TEXT("place"), Type));
+		}
+		Kobold->Stop();
+		Test.Match->Side(1)->Cheats |= 1 << int32(EWarCheat::Instant);
+		InHand(TEXT("orc-wall"));
+		Screen.Click(nullptr, FVector(0.f, 0.f, 0.f), true);
+		Screen.Click(nullptr, FVector(1400.f, 0.f, 0.f), false);
+		TestEqual(TEXT("eight pieces of bone stand"), Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Each) { return Each->Type == TEXT("orc-wall") && Each->IsAlive(); }).Num(), 8);
+	}
+	return true;
+}
+
 WAR_TEST(FWarScreenWallMenTest, "Hud.Screen.WallMen")
 bool FWarScreenWallMenTest::RunTest(const FString&)
 {

@@ -2,10 +2,10 @@
 
   scripts/headless.sh "scripts/ue/import_walls.py"
 
-/Game/Warlords/Walls/SM_<Stone|Wood><Piece>, three versions by distance, one material for each wall and one for its
+/Game/Warlords/Walls/SM_<Stone|Wood|Bone><Piece>, three versions by distance, one material for each wall and one for its
 building site. The game puts the pieces together: Game/Buildings/WarWallLook.cpp. Custom data of a piece: 0 the progress
 of the work, 1 to 3 the colour of its side, as a model of RTSBuilding. Safe to run again; `--look` only remakes the
-materials. Too heavy for content/art/building-standard.json, and nothing of it is saved for the game."""
+materials; `Bone` (or another wall) brings in only that one. Too heavy for content/art/building-standard.json, and nothing of it is saved for the game."""
 import glob
 import json
 import os
@@ -107,19 +107,22 @@ def bring(name, look):
     eal.save_loaded_asset(mesh, only_if_is_dirty=False)
 
 
+WALLS = [w for w in ("Stone", "Wood", "Bone") if w in sys.argv] or [w for w in ("Stone", "Wood", "Bone") if os.path.exists(os.path.join(SRC, f"T_{w}_color.png"))]
 if "--look" not in sys.argv:
-    files = {f"T_{wall}_{k}": (os.path.join(SRC, f"T_{wall}_{k}.png"), kind) for wall in ("Stone", "Wood")
+    files = {f"T_{wall}_{k}": (os.path.join(SRC, f"T_{wall}_{k}.png"), kind) for wall in WALLS
              for k, kind in {"color": "color", "normal": "normal_gl", "orm": "mask"}.items()}
     for name, picture in matgraph.import_textures(files, ROOT).items():
         picture.set_editor_property("max_texture_size", 2048 if name.endswith("orm") else 4096)
         eal.save_loaded_asset(picture)
-looks = {(wall, moves): surface(wall, moves) for wall in ("Stone", "Wood") for moves in (False, True)}
+looks = {(wall, moves): surface(wall, moves) for wall in WALLS for moves in (False, True)}
 if "--look" not in sys.argv:
     flames = eal.load_asset("/Game/Warlords/OreMine2/M_OreMine2Fire")  # its cards are told the same way
     if not flames:
         raise RuntimeError("import OreMine2 first: the brazier burns with its fire")
     for path in sorted(glob.glob(os.path.join(SRC, "SM_*.fbx"))):
         name = os.path.basename(path)[:-4]
-        wall = "Stone" if name.startswith("SM_Stone") else "Wood"
+        wall = next((w for w in WALLS if name.startswith(f"SM_{w}")), None)
+        if not wall:
+            continue
         bring(name, flames if name.endswith("Fire") else looks[wall, name.endswith("Site")])
 print("Walls ready")

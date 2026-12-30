@@ -1,6 +1,6 @@
 """The light walls (T592): one picture set for each wall and its meshes, finished and as a building site.
 
-    blender -b --factory-startup -P make_light.py -- <textures> <out> <stone|wood> [pixels] [shape]
+    blender -b --factory-startup -P make_light.py -- <textures> <out> <stone|wood|bone> [pixels] [shape]
 
 `shape` only counts. Writes mine_{color,orm,normal}.png, <Mesh>.glb and <Mesh>Site.glb (metres of the art);
 the hours of each part travel in the second UV layer (start, end).
@@ -24,7 +24,7 @@ args = sys.argv[sys.argv.index("--") + 1:]
 TEX, OUT, KIND = args[0], Path(args[1]) / args[2], args[2]
 SIZE = int(args[3]) if len(args) > 3 else 4096
 OUT.mkdir(parents=True, exist_ok=True)
-kit.materials(TEX)
+kit.materials(TEX, KIND)
 MESHES = kit.meshes(KIND)
 charts = [p.piece for p in kit.PARTS.values()]
 keep = {c.key: set(range(len(c.faces))) for c in charts}
@@ -99,7 +99,7 @@ def export(name, items):
 report = {}
 for name, (done, site) in MESHES.items():
     report[name] = export(name, done)
-    if name not in ("Leaf", "Brazier", "Merlon", "Steps", "Stub"):
+    if name not in ("Leaf", "Brazier", "Merlon", "Steps", "Stub", "PostRubble", "GateRubble"):
         report[name + "Site"] = export(name + "Site", done + site)
 (OUT / "report.json").write_text(json.dumps(report, indent=1))
 print("MADE", json.dumps(report), flush=True)
