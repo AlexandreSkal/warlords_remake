@@ -297,6 +297,78 @@
         }
       ],
       "title": "Orcs: sol negro no couro"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:16:48.120Z",
+          "author": "claude",
+          "note": "Real match of the Orcs in Unreal at 1920x1080: hero, his sheet, Orchold, Battleyard, build, spells, army. Backgrounds 15% darker than the drawing under the words. Cones and blocks are units and buildings without a model yet.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 714789,
+              "sha256": "737608d4b01ffc5644d294c0678f143d1824b669d67699947153c23ebf399fa4"
+            },
+            {
+              "name": "in-match-hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 699742,
+              "sha256": "f39db8708cef346752d640287baecfbfab5dc47408c8063caff145e1b6648d0d"
+            },
+            {
+              "name": "in-match-citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 751465,
+              "sha256": "0ae2072bff327405ecbc94455b8985c905e5c84aa8ffde53e93c29e76a773ac6"
+            },
+            {
+              "name": "in-match-armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 778822,
+              "sha256": "e52f33b20c947414bf26248fb25f1df2abfa6441470b600ec3631bded132d601"
+            },
+            {
+              "name": "in-match-build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 777811,
+              "sha256": "08af4cc84477d62bcb30508e52733e6f7ab20852856f1161ae41d68c2ce6676b"
+            },
+            {
+              "name": "in-match-spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 754928,
+              "sha256": "6fbe02d559caca52a34cdd85c4d85f7469662c0d32b436266f9a74d4e589364e"
+            },
+            {
+              "name": "in-match-army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 783736,
+              "sha256": "29f8f1a18aa48dbe970ab5b36e1b6a0fa77632a2f870b5371445a4b972ec8562"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Na partida"
     }
   },
   "steps": {
