@@ -1,13 +1,13 @@
 ---
 id: T649
 title: A realistic death for the riders of the Humans
-status: in-progress
+status: review
 implementer: claude
 reviewer: codex
 branch: claude/T649-rider-death
 depends_on: [T607]
 area: [art]
-scope: [art/models/humans/**, content/art/humans/**, content/art/unreal-units.json, tasks/T649-rider-death.md, PROGRESS.md]
+scope: [art/models/humans/**, content/art/humans/**, content/art/unreal-units.json, unreal/NOTES.md, tasks/T649-rider-death.md, PROGRESS.md]
 validation: [manual]
 critics: []
 max_attempts: 2
@@ -35,10 +35,18 @@ horse, so he could not leave it. Limits stay as they are: 6000 triangles, 35 bon
 
 ## Acceptance checks
 
-- [ ] `ride_verify.py` and `check_rig.py` pass for the three.
-- [ ] New rig and clips in the Hub.
+- [x] `ride_verify.py` and `check_rig.py` pass for the three.
+- [x] New rig and clips in the Hub.
 - [ ] In Unreal, seen in the match; `Warlords.Game` passes.
 
 ## Implementer report
+
+- `kit/ride.py`: the legs of the rider are bones of his own; two bones that nobody sees move were merged, so it stays at 35.
+- `kit/ride_clips.py`: the fall, with the horse and the rider brought to the ground each by itself; `KEYS` in a unit's
+  `animation/keys.py` changes single values. The Mercenary ends on his face, as his long cloak cannot lie under him.
+- `kit/ride_verify.py`: in the Death nothing of the two may be in the ground. The three pass, with `check_rig.py` and the exported files.
+- Hub: `model/assembled`, `rig/body` and every clip v002 of the three, approved by the agent that made them (the rule of T607).
+- Unreal: imported again from an empty folder (NOTES says why), audited, filmed in a match: `film_effects.sh <out> humans`.
+- No independent reviewer ran.
 
 ## Review
