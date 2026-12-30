@@ -1001,6 +1001,107 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:46:33.938Z",
+          "author": "claude",
+          "note": "Taken in a real match, with Goblins and Wolfriders. in-game and in-match: as it is placed without a turn; in-game-turned: placed with one eighth of a turn, as in WBC2; in-game-stages: 15%, 30%, 56% and finished; in-game.mp4: the construction. Grey blocks and blue cones are stand-ins of other things without art.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3792758,
+              "sha256": "42a7b0d4686bc14d55ca5633142372ad2c74a6f7c9182d066ae7ce8ce206abb0"
+            },
+            {
+              "name": "in-game-turned.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3969245,
+              "sha256": "ef62d2bdd4b60570d6000deeb927b7095cd6e3453a371123be510478996fc1e0"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3768024,
+              "sha256": "b84a10b22e7f307d41c5f2273a557476adf679fccbffa023bfc8fabba4dc413f"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4035883,
+              "sha256": "ea9532aa52bd73dada90bf186fbcc862bd063066a3faa3a3cb6946be98c4fa7e"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1521629,
+              "sha256": "5ba61a786351f9dd0f6f5c92eafe52fee5e81b3ec31251362b540f00bc0b2a29"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal 5.9, BP_Battleyard, camera of the match"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Battleyard in a match"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:49:17.633Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 145527,
+              "sha256": "02669b96e1124c5784a0225113de55cf9ce1ec748bc05837d61b211126b4c101"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 277404,
+              "sha256": "93920a782097f125e9112a75a76f887329279d02553b6d35a83823926e946355"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "battleyard",
+              "art": "orcs/battleyard",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same view as WBC2 and every part of the approved model: straw dome, horns, plank door, blue board, log grid with bone knuckles, three barred windows; class style kept, clean, and recognisable at 64 px beside the other building cards.",
+            "date": "2026-12-30T17:49:28.850Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

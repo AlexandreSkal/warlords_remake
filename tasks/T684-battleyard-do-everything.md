@@ -52,6 +52,12 @@ No Tripo run, no credits.
 | Construction stages | v003 approved by the reviewer. v001 refused (cut wall tops looked like clay), v002 (walls grew without their windows) |
 | 3D | v002 approved by the reviewer |
 | Construction film | v002 approved. v001 refused: brick over the empty doorway before the arch, bank without an inner side |
-| Unreal | imported in the primary (`BP_Battleyard`); match pictures next |
-| Card | words in `cards.tsv` (`orc-battleyard`); the image tool is at its limit |
+| Unreal | in the primary as `BP_Battleyard`. `model/assembled` v001 refused: 11 cm past its plot (`Buildings.Works` red). Moved to the middle of the plot (`TO`), logs of the grid 14 cm longer so that no rope comes through their ends; v002 next |
+| Card | v001 approved by the reviewer, in the game (`content/ui/pictures/battleyard.png`) |
 | VFX | none: it has no attack and no spells |
+
+## Open for the owner
+
+- Placed without a turn the yard runs to the right on the screen; WBC2 and the concept show it going to the back right. One eighth of a turn
+  against the clock (key R before placing, 7 times) gives that look. To make it the default the plot in `content/balance/buildings/orcs.json`
+  would need another shape (long and narrow along the grid in place of 8 x 7 with free corners): rules, so not changed here.
