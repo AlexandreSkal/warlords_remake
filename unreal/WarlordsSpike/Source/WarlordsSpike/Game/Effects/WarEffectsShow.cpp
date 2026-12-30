@@ -242,7 +242,7 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		for (const float Y : {-260.f, 260.f}) { Scene.Unit(TEXT("gobshooter"), 1, -650.f, Y, 0.f)->Stance = EWarStance::StandGround; }
 		for (int32 Index = 0; Index < 8; ++Index)
 		{
-			UWarUnit* Foe = Scene.Unit(Infantry, 2, 520.f + Index / 4 * 190.f, (Index % 4 - 1.5f) * 210.f, 180.f);
+			UWarUnit* Foe = Scene.Unit(Infantry, 2, 1350.f + Index / 4 * 190.f, (Index % 4 - 1.5f) * 210.f, 180.f);
 			Foe->Hits = Foe->MaxHits = 100000.f;
 			Foe->Stance = EWarStance::StandGround;
 		}

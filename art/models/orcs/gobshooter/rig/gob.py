@@ -20,18 +20,18 @@ def through(a, m, b, t):
     return mix(a, m, 2 * t) if t < .5 else mix(m, b, 2 * t - 1)
 
 
-SIT = dict(p=(0, .125, .135), lean=(10, 19, 26, 29, 14), turn=0, head=(-6, 0))
+SIT = dict(shrug=(0, 0), p=(0, .125, .135), lean=(10, 19, 26, 29, 14), turn=0, head=(-6, 0))
 for s in 'lr': SIT.update({'foot_' + s: (.105, -.225, .100), 'toe_' + s: (.20, -.86, -.30), 'sole_' + s: (0, .3, -1), 'knee_' + s: (.55, -.35, 1), 'hand_' + s: (.300, -.030, .250), 'elbow_' + s: (.9, .55, .2), 'finger_' + s: (.34, -.62, -.70), 'palm_' + s: (-.60, .30, -.74)})
 both = lambda **k: {a + s: v for a, v in k.items() for s in ('_l', '_r')}
-FIST = dict(hand_r=(.24, .02, .86), elbow_r=(1, .2, -.2), finger_r=(-.1, -.15, 1), palm_r=(0, -1, -.1))
+FIST = dict(shrug=(0, 15), hand_r=(.42, -.12, .80), elbow_r=(1, 1.2, .3), finger_r=(-.1, -.15, 1), palm_r=(0, -1, -.1))
 WAVE = {**SIT, **FIST, 'lean': (4, 10, 14, 15, 4), 'head': (-12, 0)}                                 # upright, right fist over his head
 BRACED = {**SIT, 'p': (0, .150, .135), 'lean': (4, 14, 24, 28, 18), 'head': (-10, 0), **both(hand=(.300, .000, .265))}      # pressed into the seat by the start
-FLY = dict(p=(0, 0, 0), lean=(78, 74, 70, 68, 60), turn=0, head=(28, 0),                              # flat on his belly in the air, arms and legs spread
+FLY = dict(shrug=(0, 0), p=(0, 0, 0), lean=(78, 74, 70, 68, 60), turn=0, head=(28, 0),                              # flat on his belly in the air, arms and legs spread
            **both(foot=(.27, .47, .10), toe=(.25, .9, -.1), sole=(0, .1, 1), knee=(.8, -.3, -.6), hand=(.44, -.58, .14), elbow=(.6, .3, .6), finger=(.4, -.9, .1), palm=(0, .1, -1)))
-LIMP = dict(p=(0, 0, 0), lean=(-88, -90, -91, -90, -84), turn=0, head=(-78, 24),                      # flat on his back, head to the rear
+LIMP = dict(shrug=(0, 0), p=(0, 0, 0), lean=(-88, -90, -91, -90, -84), turn=0, head=(-78, 24),                      # flat on his back, head to the rear
             foot_l=(.24, -.50, -.03), foot_r=(.10, -.36, -.02), toe_l=(.5, -.3, .8), toe_r=(.4, -.3, .8), sole_l=(0, -1, -.3), sole_r=(0, -1, -.3), knee_l=(.6, 0, 1), knee_r=(.7, 0, 1),
-            hand_l=(.50, .55, .00), hand_r=(.48, .10, .00), elbow_l=(.4, 1, -.2), elbow_r=(.4, -1, -.2), finger_l=(.6, .7, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, .3, -1), palm_r=(0, -.3, .5))
-REACH = {**SIT, 'lean': (5, 12, 18, 20, 7), 'head': (-10, 0), 'hand_r': (.27, -.26, .56), 'elbow_r': (1, .4, -.2), 'finger_r': (-.1, -1, .1), 'palm_r': (0, .1, -1)}      # between the seat and the fist in the air
+            hand_l=(.53, .18, .00), hand_r=(.52, .12, .00), elbow_l=(1, 0, -.2), elbow_r=(1, 0, -.2), finger_l=(.8, -.5, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, .3, -1), palm_r=(0, .3, -1))
+REACH = {**SIT, 'lean': (5, 12, 18, 20, 7), 'head': (-10, 0), 'hand_r': (.36, -.20, .50), 'elbow_r': (1, .8, 0), 'finger_r': (-.1, -1, .1), 'palm_r': (0, .1, -1)}      # between the seat and the fist in the air
 TUMBLE = {**mix(SIT, LIMP, .45), **both(hand=(.42, -.05, .42), elbow=(.5, .9, -.3), finger=(.8, -.3, .3), palm=(0, .2, -1)), 'palm_r': (-.6, .2, -.8)}                                      # thrown off, arms out
 
 
@@ -58,7 +58,7 @@ class Goblin:
             if i < 5: p = p + r @ (self.at[CHAIN[i + 1]] - self.at[k])
         for s, x in (('l', 1), ('r', -1)):
             w = lambda k: V((g[k + '_' + s][0] * x, *g[k + '_' + s][1:])); t, c, f, l, u, a, h = (n + '_' + s for n in ('thigh', 'calf', 'foot', 'clavicle', 'upperarm', 'lowerarm', 'hand'))
-            self.m[t] = self.under(t, 'goblin'); self.m[l] = self.under(l, 'spine_03'); self.m[u] = self.under(u, l)
+            self.m[t] = self.under(t, 'goblin'); self.m[l] = self.under(l, 'spine_03'); up = self.m[l].translation.copy(); self.m[l] = Matrix.Translation(up) @ Matrix.Rotation(math.radians(-x * g['shrug'][x < 0]), 4, 'Y') @ Matrix.Translation(-up) @ self.m[l]; self.m[u] = self.under(u, l)
             self.put(f, self.limb(t, c, f, o + w('foot'), w('knee'), V((0, -1, 0))), self.at['ball_' + s] - self.at[f], w('toe'), V((0, 0, -1)), w('sole'))
             self.put(h, self.limb(u, a, h, o + w('hand'), w('elbow'), V((0, 1, 0))), V((x, 0, 0)), w('finger'), V((0, 0, -1)), w('palm'))
         return self.m

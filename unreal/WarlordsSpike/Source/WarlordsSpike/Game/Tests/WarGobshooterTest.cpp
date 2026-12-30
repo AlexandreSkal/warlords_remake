@@ -22,8 +22,8 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	TestTrue(TEXT("from over the bow"), Now.Arms->Leaves.Equals(FVector2f(95.f, 140.f)));
 	TestTrue(TEXT("not at who stands before it"), Now.Arms->bLeastRange);
 
-	UWarUnit* Near = Test.Unit(TEXT("dwarf-infantry"), 2, 1000.f, 0.f);
-	UWarUnit* Beside = Test.Unit(TEXT("dwarf-infantry"), 2, 1000.f, 130.f);
+	UWarUnit* Near = Test.Unit(TEXT("dwarf-infantry"), 2, 2200.f, 0.f);
+	UWarUnit* Beside = Test.Unit(TEXT("dwarf-infantry"), 2, 2200.f, 130.f);
 	for (UWarUnit* Each : {Near, Beside}) { Each->Hits = Each->MaxHits = 100000.f; Each->Stance = EWarStance::StandGround; }
 	Machine->Stance = EWarStance::StandGround;
 	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();

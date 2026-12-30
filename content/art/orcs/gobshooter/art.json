@@ -2550,6 +2550,69 @@
             "model/light@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:33.757Z",
+          "author": "claude",
+          "note": "Raised, reaching and lying arms no longer cut through the shoulder flap; the collar bone lifts with the arm. Each half of the string ends in the middle of its knob in every pose; the torn ends hang beside the seat. game-size.png shows four named poses. verify.py now also counts the crossings of arm and shoulder flap.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9154598,
+              "sha256": "fc21e3c0935b12a30fea044e1f3dd1a351055401de1c06b99d519b49a475d587"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1433479,
+              "sha256": "a526203842f339d385c6ce387d7ac3c9dea7746122c2be3a169fcc8c6d73d071"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 518577,
+              "sha256": "50e99dc68e905742a1b3fae747479399cafc670b87beaca8d82a5a67c82e7841"
+            },
+            {
+              "name": "gobshooter.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11552328,
+              "sha256": "2988288569934e049358f77f3a7acf08c33a46184af8f58898e133d6f6e4a8ec"
+            },
+            {
+              "name": "SK_Gobshooter.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10148140,
+              "sha256": "12e42bd1367f4e6a643325231c0a1219c7c92006110bbb8317e8ba60aeb57fd9"
+            },
+            {
+              "name": "gobshooter.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10960637,
+              "sha256": "ab1c64dfb1ed883f6f8d3a875180a25ddca229f6c067b0e4c7c1154911e9724e"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/rig"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2669,6 +2732,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:34.236Z",
+          "author": "claude",
+          "note": "Same clip on the new rig.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 460870,
+              "sha256": "1f1ae50474d95eb063445e36cbd6ea48d4d692dfe1ca163aa3b93e5a857ada9d"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 169120,
+              "sha256": "dbb4c81c5c5220bbd217bd00fe5cff32659824008debf8f7ccb0e37f1d07aebb"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 205246,
+              "sha256": "46491449cb507e6c9cb6797a05cf1d5070a1048ea4ff78418b815d0104a23147"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1357200,
+              "sha256": "64d8c8a4ebd214e7f5e22c896b600e9da3aada6da208ab60e85841d9f1fe566e"
+            },
+            {
+              "name": "A_Gobshooter_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 465916,
+              "sha256": "88a4c4022f180faf7b4f8813c9253f2a62e1ff4c433834a4e0746c0dfcc4eac2"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2788,6 +2907,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:34.621Z",
+          "author": "claude",
+          "note": "Same clip on the new rig. 148 cm/s.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 899930,
+              "sha256": "6e49db1abfe512d0fe791f02d874089946b018981b8354246b3712eeeeb4d0b9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 307445,
+              "sha256": "442bab56f01cf4e0fd986e2697e38a5740683b2feb8ca04e3ab290e0ec60e130"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 606334,
+              "sha256": "f58d3156a0c7bc2b93307a711b66eba1459cd1d22186b917a4feca0972ad3e32"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1340072,
+              "sha256": "13a07f5779820890c2577a6387d7cfe6347859144b253c7b3bf0c979febd8cbe"
+            },
+            {
+              "name": "A_Gobshooter_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354684,
+              "sha256": "75397dd10539fa4b20eacc87c79290888c457e197f3d0ce6b028b155d2c93a94"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2907,6 +3082,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:35.053Z",
+          "author": "claude",
+          "note": "Same clip on the new rig. 295 cm/s, plays at 0.97 for the balance.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 926689,
+              "sha256": "7099885101747c0526fb544d50f9ea59f84de379b95b5f5e6b3064351d2ba9ee"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432507,
+              "sha256": "e0f8ce01c2393bce3e7e483cf7bf2e14dc7f5fb5434215fd3a658eac5aa3ceb5"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 972258,
+              "sha256": "642b7fc443b6c084b418c464d78eeab9a4fb259c3b07392a959cbfad67db3073"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1328500,
+              "sha256": "33cd5d78974117a685e494bb3266067a9b3ed91e93f7867c179c36348ddf746e"
+            },
+            {
+              "name": "A_Gobshooter_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 293932,
+              "sha256": "84a18b79d533977b1f383263db5c9a3330fad8961518a989a6e130d0983b4ab3"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -3026,6 +3257,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:35.482Z",
+          "author": "claude",
+          "note": "2.08 s, release at frame 22. New: the wave and the leaping goblin keep their arms clear of the shoulder flaps; the wave shakes forward and back.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 798503,
+              "sha256": "b9ce3ef061730180f94b9b31e06c422b210407f5c231a3c0f54fe952053fd4aa"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 800094,
+              "sha256": "8149e02da41ed4f3db8f2b1fe6f6d760e55de154f4304877b9ff39fa6518cf29"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1625041,
+              "sha256": "fec72cd397aa69a5b656c44a47939ffd6b2ecffb2f6cf98b42fc9a6c7861f1ed"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1352980,
+              "sha256": "5520e166b497d0e81066e992d61652cae042ff441b1f8d26ecad7a84544a6212"
+            },
+            {
+              "name": "A_Gobshooter_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 353612,
+              "sha256": "56231f2cbdddcfef8a3161138d2ddb749af3be7d18b14b021f5b171e86b7e5a2"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -3145,6 +3432,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:38:35.876Z",
+          "author": "claude",
+          "note": "2.5 s. New: one steady fall from the throw to the ground, without a brake in the air; the hands stay clear of seat and bed; the torn string whips back beside the seat.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 583433,
+              "sha256": "129cfc9fe0df0ea5bd520aa2fcb281c76b26f3cf647d07cfcc29241c3ea2d22c"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 633873,
+              "sha256": "ce56c967670e9e2347773d4823384db1e68abbf8dbcefc14c38bc568710acd61"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1321079,
+              "sha256": "51229006838d671f21faf529db4ec0ab0a085f0937d73c3657acf5f77ae85d01"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1350892,
+              "sha256": "22f53f200fe69fc8dc97e6437316467762d5ec7e949b7039a3dc5eaa07dfd1e7"
+            },
+            {
+              "name": "A_Gobshooter_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 364940,
+              "sha256": "dbf9b178fd697f310279d4f665fdd903fe102356d057704b2187b53e87ee6c8e"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -3191,6 +3534,49 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "vfx/concept": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:16:43.860Z",
+          "author": "claude",
+          "note": "The shot is the goblin himself: he leaves the seat, flies head over heels, strikes with a low burst of earth and lies there. No trail, no fire.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2226518,
+              "sha256": "a02f0c13d68f7e29e01cb746a028e75aa79e1c39bec144a3903a4de794270788"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3016761,
+              "sha256": "c37ba508920025aa7b605db30ad65e900131c7689d73bd1b569fce782d81df61"
+            }
+          ],
+          "tool": {
+            "name": "Codex ImageGen",
+            "prompt": "art/concepts/orcs/gobshooter/vfx"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "model/assembled@v001",
+            "animation/attack@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

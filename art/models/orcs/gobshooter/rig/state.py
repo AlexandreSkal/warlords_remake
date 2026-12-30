@@ -17,6 +17,20 @@ def crossing(me, points, part, who=tuple(HUBS)):
     pairs = {(w, k): len(tree[w].overlap(tree[k])) for w in who for k in PARTS if k != w}; return {k: n for k, n in pairs.items() if n}
 
 
+def flaps(me, part):
+    """Faces of the goblin that are blue in his picture (the shoulder flaps and the patch), and all his others."""
+    img = next(n.image for n in me.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE' and 'color' in n.image.name); w, h = img.size; px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4); uv = np.array([l.uv for l in me.uv_layers[0].data]); blue, other = [], []
+    for f in me.polygons:
+        if part[f.vertices[0]] == PARTS.index('goblin'): u = uv[list(f.loop_indices)].mean(0); r, g, b = px[int(u[1] * h) % h, int(u[0] * w) % w, :3]; (blue if b > 1.25 * r and b > 1.05 * g else other).append(f.vertices[:])
+    at = {}; same = [at.setdefault(tuple(round(x, 4) for x in v.co), v.index) for v in me.vertices]; return blue, other, same
+
+
+def torn(points, cloth):
+    """How often the flaps pass through his arms or body; faces that share a corner do not count."""
+    from mathutils.bvhtree import BVHTree
+    blue, other, same = cloth; p = [V(x) for x in points]; hits = BVHTree.FromPolygons(p, blue).overlap(BVHTree.FromPolygons(p, other)); return sum(not {same[v] for v in blue[i]} & {same[v] for v in other[j]} for i, j in hits)
+
+
 REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, lies=False, ground=False, cord=None)
 rad = math.radians
 
