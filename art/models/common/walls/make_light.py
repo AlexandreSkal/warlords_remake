@@ -99,7 +99,7 @@ def export(name, items):
 report = {}
 for name, (done, site) in MESHES.items():
     report[name] = export(name, done)
-    if name not in ("Leaf", "Brazier", "Merlon", "Steps", "Stub"):
+    if name not in ("Leaf", "Brazier", "Merlon", "Steps", "Stub", "PostRubble", "GateRubble"):
         report[name + "Site"] = export(name + "Site", done + site)
 (OUT / "report.json").write_text(json.dumps(report, indent=1))
 print("MADE", json.dumps(report), flush=True)

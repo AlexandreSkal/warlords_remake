@@ -189,7 +189,7 @@ def small_skull():
     return part("skull-small", light_skull("small", m), lambda: skull_at("small", m), True)
 
 
-def leg(name, long, r=.15, segs=8):
+def leg(name, long, r=.15, segs=8, whole=False):
     """A leg bone that stands: a shaft, thicker at its ends, with two cheeks above and two below (knob() of kit/round.py)."""
     def width(k):
         return r * (.86 + .55 * abs(2 * k - 1) ** 4)
@@ -202,11 +202,11 @@ def leg(name, long, r=.15, segs=8):
                 prof = [(-.17, .02), (-.15, .10), (-.08, .165), (.02, .185), (.10, .15), (.16, .08), (.175, .01)]
                 stained(solid.tube("bone", [(s * r * .92, -.01, z + end * h) for h, _ in prof], [q * r / .15 for _, q in prof], 18), lambda c: .25)
     rows = [((0, 0, .0), r * 1.25), ((0, 0, .12), r * 1.85), ((0, 0, .28), r * 1.80), ((0, 0, .46), r * 1.10), ((0, 0, long / 2), r * .88), ((0, 0, long - .46), r * 1.10), ((0, 0, long - .28), r * 1.80), ((0, 0, long - .12), r * 1.85), ((0, 0, long), r * 1.25)]
-    low = [f for f in low_bar(rows, segs, (False, True)) if sum(q[1] for q in f) / len(f) < r * .75]     # what looks into the wall is not seen
+    low = [f for f in low_bar(rows, segs, (whole, True)) if whole or sum(q[1] for q in f) / len(f) < r * .75]     # what looks into the wall is not seen, but at a free end
     return part(name, [tuple((x, y * .82, z) for x, y, z in f) for f in low], make, True)
 
 
-def horn(name, high, r, lean, bend, segs=6, k=5):
+def horn(name, high, r, lean, bend, segs=6, k=5, whole=False):
     """An ivory horn on its rope, its root at 0; it leans to -Y and its point comes back up."""
     a, b = Vector((0, 0, -.05)), Vector((0, -lean, high))
     mid = (a + b) / 2 + Vector((0, -bend, -high * .06)) * 2
@@ -224,7 +224,7 @@ def horn(name, high, r, lean, bend, segs=6, k=5):
             z = .06 + .062 * i
             solid.rope("rope", [Vector(at(z / high)) + Vector((math.cos(q / 16 * math.tau) * (r * 1.10 - .012 * i), math.sin(q / 16 * math.tau) * (r * 1.10 - .012 * i), .02 * math.sin(q + i))) for q in range(17)], .040)
     ts = [0, .16] + [.16 + .84 * i / (k - 1) for i in range(1, k)]
-    return part(name, low_bar([(at(t), (1.22 * r if i < 2 else wide(t))) for i, t in enumerate(ts)], segs, (False, False)), make, True)
+    return part(name, low_bar([(at(t), (1.22 * r if i < 2 else wide(t))) for i, t in enumerate(ts)], segs, (whole, False)), make, True)
 
 
 # ---------------------------------------------------------------- faces of a wall, front at y = 0, x from a to b
@@ -371,13 +371,18 @@ def free(both=True):
         if name == "cap" and (both or p.matrix.translation.x > 0):
             continue
         q = {"foot": lambda: foot("foot-free", -w - .10, w + .10, .05), "panel": lambda: panel("panel-free", -w + SUNK, w - SUNK, LOW) if both else p.part, "cornice": lambda: cornice("cornice-free", -w, w, OUT)}.get(name)
+        if name in ("leg", "skull-big") and (both or p.matrix.translation.x > 0):  # room for the bone round the corner
+            x = p.matrix.translation.x
+            if abs(x) > .5:
+                q, x = (lambda: leg("leg-free", LOW - BAND, whole=True)) if name == "leg" else None, math.copysign(w - .40 if name == "leg" else .94, x)
+            p = Placed(p.part, Matrix.Translation((x - p.matrix.translation.x, 0, 0)) @ p.matrix, p.start, p.end)
         made.append(Placed(q() if q else p.part, p.matrix, p.start, p.end))
     for s in (1, -1) if both else (1,):
         k = move(s * w, 0, 0, 90 * s)
         made += [Placed(foot("foot-end", -THICK - .10, THICK + .10, .05), k @ move(z=-LOWER), .05), Placed(band("band-end", -THICK, THICK), k @ move(z=FOOT - LOWER), PAINT), Placed(panel("panel-end", -a, a, LOW), k @ move(0, SUNK, BAND), SKIN + .03),
                  Placed(cornice("cornice-end", -THICK, THICK, OUT), k @ move(z=LOW - .003), SHELF), Placed(rim("rim-end", -.8, .8), k @ move(0, .18, BED), SHELF + .03), Placed(big_skull(), k @ move(0, SUNK, BAND + .32), FACES)]
         for t in (-1, 1):
-            made += [Placed(leg("leg", LOW - BAND), k @ move(t * (a - .2), SUNK - .02, BAND), LEGS), Placed(big_horn(), k @ move(t * (THICK - .16), .2, BED, 45 * t) @ Matrix.Scale(.9, 4), HORNS)]
+            made += [Placed(leg("leg-free", LOW - BAND, whole=True), k @ move(t * (a - .34), SUNK - .02, BAND), LEGS), Placed(big_horn(), k @ move(t * (THICK - .16), .2, BED, 45 * t) @ Matrix.Scale(.9, 4), HORNS)]
     inner = -w + SUNK + .06 if both else -w
     return made, earth((inner, w - SUNK - .06), (-a + .06, a - .06), LOW + .3, *EARTH) + [Placed(p.part, move(0, -THICK) @ p.matrix, p.start, p.end) for p in stage(STEP, 2.5)]
 
@@ -421,10 +426,10 @@ def gate():
             a, b = -wide / 2, wide / 2
             c = k @ move(s * (OPEN + wide / 2), -THICK)
             d = .004 * (turn > 0) + .008 * (s > 0)
-            made += [Placed(foot("foot-jamb", a, b), c, .05 + d), Placed(band("band-jamb", a, b), c @ move(z=FOOT), PAINT + d), Placed(panel("panel-jamb", a, b, UNDER), c @ move(0, SUNK, BAND), SKIN + .03 + d),
+            made += [Placed(foot("foot-jamb", a - .10, b + .10, .05), c, .05 + d), Placed(band("band-jamb", a, b), c @ move(z=FOOT), PAINT + d), Placed(panel("panel-jamb", a, b, UNDER), c @ move(0, SUNK, BAND), SKIN + .03 + d),
                      Placed(leg("leg-jamb", UNDER - BAND, .20), c @ move(0, SUNK - .04, BAND), LEGS + .04 + d)]
         i = move(s * OPEN, 0, 0, -90 * s)                           # the side of the way through
-        made += [Placed(foot("foot-way", -THICK, THICK), i @ move(z=-LOWER), .06), Placed(band("band-way", -THICK, THICK), i @ move(z=FOOT - LOWER), PAINT), Placed(panel("panel-way", -THICK, THICK, UNDER), i @ move(z=BAND), SKIN + .04)]
+        made += [Placed(foot("foot-way", -THICK - .10, THICK + .10, .05), i @ move(z=-LOWER), .06), Placed(band("band-way", -THICK, THICK), i @ move(z=FOOT - LOWER), PAINT), Placed(panel("panel-way", -THICK, THICK, UNDER), i @ move(z=BAND), SKIN + .04)]
         e = move(s * 4, 0, 0, 90 * s)                               # its end, over the block beside it
         made.append(Placed(cornice("cornice-over", -THICK, THICK), e @ move(0, .12, UNDER), SHELF + .01))
     top = UNDER + CORNICE + LEDGE
@@ -477,5 +482,84 @@ def leaf():
     return [Placed(f, None, .94), Placed(back, move(turn=180), .945), Placed(edge, None, .95)], []
 
 
+def broken_band(name, a, b):
+    """A piece of the band whose upper edge and ends broke away."""
+    h, y = BAND - FOOT, SUNK + .05
+    top = [(a + .10, h * .35), (a + (b - a) * .22, h), (a + (b - a) * .48, h), (a + (b - a) * .60, h * .62), (a + (b - a) * .78, h * .80), (b, h * .15)]
+    low = [((a, 0, 0), (b, 0, 0), *((x, 0, z) for x, z in reversed(top)))] + [((p[0], 0, p[1]), (q[0], 0, q[1]), (q[0], y, q[1]), (p[0], y, p[1])) for p, q in zip(top, top[1:])]
+
+    def make():
+        slab("wornblue", a, b, 0, h, 0, .018)
+        slab("mass", a, b, 0, h, y - .02, .03)
+        chips("mass", a, b, -.04, .05, .02, round((b - a) * 7), (.05, .10))
+    return part(name, low, make)
+
+
+def ruin(half, sides, seed, clear=0.0):
+    """What a destroyed piece leaves: its foot, stumps of earth of uneven height, and its bones, horns and skulls fallen among them.
+    half: (x, y) of the piece; sides: its foot and band; clear: half the width of the way through, where only little lies."""
+    rnd, made, (hx, hy) = random.Random(seed), list(sides), half
+
+    def turned(x, y, z, tip=0.0, size=1.0):
+        return Matrix.Translation((x, y, z)) @ Matrix.Rotation(rnd.uniform(0, math.tau), 4, "Z") @ Matrix.Rotation(tip, 4, "X") @ Matrix.Scale(size, 4)
+
+    def high(x, y):                                                 # of the heap over the ground
+        if abs(x) < clear:
+            return .10
+        k = max(0, 1 - max(abs(x) / (hx + .5), abs(y) / (hy + .5)) ** 3)
+        return BAND + .35 * k
+
+    nx, ny = max(round(2 * hx / 1.0), 1), max(round(2 * hy / 1.0), 1)
+    rows = [(-(hx + clear) / 2, hx - clear), ((hx + clear) / 2, hx - clear)] if clear else [(-hx + 2 * hx * (i + .5) / nx, 2 * hx / nx) for i in range(nx)]
+    for i, (x, wide) in enumerate(rows):
+        for j in range(ny):                                         # what still stands
+            inside = 0 < i < len(rows) - 1 and 0 < j < ny - 1       # there a gap shows no hollow wall
+            if inside and rnd.random() < .22:
+                continue
+            for k in range(3 if not inside and rnd.random() < .4 else 2):
+                m = Matrix.Translation((x, -hy + 2 * hy * (j + .5) / ny, .62 * k)) @ Matrix.Rotation(rnd.uniform(-.05, .05) * k, 4, "Y") @ Matrix.Rotation(rnd.uniform(-.08, .08) * k, 4, "Z")
+                made.append(Placed(lump(rnd.randrange(3)), m @ Matrix.Diagonal((wide + .06, 2 * hy / ny + .06, .70, 1))))
+
+    def places(count, out=.5, z=0.0):
+        for _ in range(count):
+            for _ in range(50):
+                x, y = rnd.uniform(-hx - out, hx + out), rnd.uniform(-hy - out, hy + out)
+                if abs(x) > clear or rnd.random() < .15:
+                    break
+            inside = abs(x) < hx and abs(y) < hy
+            yield x, y, (high(x, y) if inside else 0) + z
+    area = (hx - clear) * hy + (2.2 if clear else 0)
+    for x, y, z in places(round(area * 3)):                         # clods
+        a = rnd.uniform(.45, .85)
+        made.append(Placed(lump(rnd.randrange(3)), turned(x, y, z - .12, rnd.uniform(-.35, .35)) @ Matrix.Diagonal((a, a * rnd.uniform(.7, 1), a * .7, 1))))
+    long = LOW - BAND
+    for x, y, z in places(round(area * 1.6), .7):                   # leg bones lie, one leans
+        made.append(Placed(leg("leg-free", long, whole=True), turned(x, y, z + .14, math.pi / 2 - rnd.uniform(.02, .22), rnd.uniform(.85, 1)) @ Matrix.Translation((0, 0, -long / 2))))
+    for x, y, z in places(round(area * 1.0), .4):
+        made.append(Placed(big_skull("skull-fallen", twin="whole"), turned(x, y, z - .10, rnd.uniform(-1.0, -.4), rnd.uniform(.75, .95))))
+    for x, y, z in places(round(area * 2.4), .8):
+        made.append(Placed(horn("horn-fallen", .98, .20, .15, .12, whole=True), turned(x, y, z + .14, rnd.choice((-1, 1)) * rnd.uniform(1.2, 1.5), rnd.uniform(.9, 1.4))))
+    for x, y, z in places(round(area * 11), 1.0):
+        made.append(Placed(small_skull(), turned(x, y, z + .17, rnd.uniform(-1.2, .3), rnd.uniform(.85, 1.1))))
+    return made, []
+
+
+def post_ruin():
+    sides = []
+    for q in range(4):
+        k = move(turn=90 * q)
+        sides.append(Placed(foot("foot-post", -HALF - .10, HALF + .10, .05), k @ move(0, -HALF, -LOWER * (q % 2))))
+        if q != 1:
+            sides.append(Placed(broken_band("band-broken", -HALF, HALF) if q else broken_band("band-stump", -HALF, HALF * .5), k @ move(0, -HALF, FOOT - LOWER * (q % 2))))
+    return ruin((HALF - SUNK - .06, HALF - SUNK - .06), sides, 11)
+
+
+def gate_ruin():
+    """Its two pillars, down to the band; the way between them is open."""
+    sides = [p for p in gate()[0] if p.part.name in ("foot-jamb", "band-jamb", "foot-way", "band-way")]
+    made, _ = ruin((3.95, THICK - SUNK - .06), sides, 23, OPEN)
+    return [Placed(p.part, p.matrix) for p in made], []
+
+
 def meshes():
-    return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Gate": gate(), "Leaf": leaf(), "Free": free(), "FreeOne": free(False)}
+    return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Gate": gate(), "Leaf": leaf(), "PostRubble": post_ruin(), "GateRubble": gate_ruin(), "Free": free(), "FreeOne": free(False)}

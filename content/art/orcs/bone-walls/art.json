@@ -166,8 +166,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -224,14 +224,19 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same foot, earth and stones as the finished wall; the five faults of v001 are gone; four sides agree",
+            "date": "2026-12-30T21:31:49.258Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -316,7 +321,12 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same foot, earth and stones as the finished wall; the five faults of v001 are gone; four sides agree",
+            "date": "2026-12-30T21:31:49.348Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"

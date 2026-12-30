@@ -182,6 +182,9 @@ for view in VIEWS:
         put(card(view == "card-gate"))
         pitch, turn = 28, 32 if view == "card-gate" else -38
         wide, tall, mid = (15.5, 15.5, (0, 0, 3.2)) if view == "card-gate" else (10, 10, (-2, 0, 3.1))
+    elif view.startswith("gate:"):  # gate:<turn>: a gate with its leaves half open, whole
+        put([(name, matrix) for name, matrix in card(True) if name == "Gate"] + [("Leaf", kit.move(-kit.OPEN, .35, turn=28)), ("Leaf", kit.move(kit.OPEN, .35, turn=152))])
+        pitch, turn, wide, tall, mid = 24, int(view[5:]), 11, 10, (0, 0, 3.2)
     elif view.startswith("sheet") or view == "sides":  # as in look.py
         turn = int(view[6:] or -45) if view != "sides" else 0
         put(kit.sides() if view == "sides" else kit.sheet(turn))
