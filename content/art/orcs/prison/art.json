@@ -487,6 +487,35 @@
         }
       ],
       "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:42:43.785Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 464923,
+              "sha256": "06eadc28ff9249a0eb8a930858f6131699dd353a465f58d6668483bdf2f2ee66"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }
