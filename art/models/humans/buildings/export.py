@@ -88,7 +88,7 @@ def glb(which, level, src, tex, out):
     models["body"] = (*work.triangles(faces, work.shade(faces, work.tree_of(faces)), team), 4096)
     if level == 1:
         w, crane = dict(np.load(src / f"{file}-going-up.npz")), work.saved_crane(json.loads((src / f"{file}.json").read_text()))
-        for n, p in ((1, .30), (2, .56)):
+        for n, p in zip((1, 2), getattr(b, "moments", (.30, .56))):  # foundation, half built
             models[f"stage-{n}"] = (*show.moment(w, crane, p), 2048)
     for name, (t, mark, size) in models.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
