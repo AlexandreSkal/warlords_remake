@@ -27,6 +27,29 @@ def pieces(self, p):
 
 
 work.Plan.pieces = pieces
+import site_orcs  # noqa: E402
+
+work.scaffold, work.crane_pieces, work.stock = site_orcs.scaffold, site_orcs.crane_pieces, site_orcs.stock
+
+_seen = work.seen
+
+
+def seen(faces, tree):
+    """Also the faces that only look out in a corner from under the hide above them: more places are tried on each."""
+    import numpy as np
+    from mathutils import Vector
+    keep, mix = _seen(faces, tree), np.random.default_rng(1).dirichlet((.7, .7, .7, .7, .7, .7, .7, .7), 60)
+    up = Vector((0, 0, 1))
+    for i, f in enumerate(faces):
+        n = f.normal()
+        if not keep[i] and n[2] > .2 and len(f.co) <= 8:
+            w = mix[:, :len(f.co)]
+            spots = w / w.sum(1, keepdims=True) @ f.co + n * .008
+            keep[i] = any(tree.ray_cast(Vector(q), r)[0] is None for q in spots for r in (up, Vector(n)))
+    return keep
+
+
+work.seen = seen
 
 if __name__ == "__main__":
     i = sys.argv.index("--") + 1

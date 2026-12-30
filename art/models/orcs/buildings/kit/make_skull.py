@@ -205,7 +205,25 @@ head.select_set(True)
 lowo.select_set(True)
 bpy.context.view_layer.objects.active = lowo
 bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, cage_extrusion=.05, max_ray_distance=.12, margin=16)
+# a second picture with the brow burnt: soot that runs out in the cracks
+mask, m2, soot = N("ShaderNodeVectorMath"), N("ShaderNodeMath"), N("ShaderNodeMix")
+off, size = N("ShaderNodeVectorMath"), N("ShaderNodeVectorMath")
+off.operation, size.operation, mask.operation = "SUBTRACT", "DIVIDE", "LENGTH"
+off.inputs[1].default_value, size.inputs[1].default_value = (-.03, -.20, .38), (.15, .34, .27)
+rough = N("ShaderNodeTexNoise"); rough.inputs["Scale"].default_value, rough.inputs["Detail"].default_value = 9, 12
+L(geo.outputs["Position"], rough.inputs["Vector"]); L(geo.outputs["Position"], off.inputs[0]); L(off.outputs[0], size.inputs[0]); L(size.outputs[0], mask.inputs[0])
+m2.operation = "ADD"; L(mask.outputs["Value"], m2.inputs[0]); L(rough.outputs["Fac"], m2.inputs[1])
+edge = N("ShaderNodeMapRange"); edge.inputs[1].default_value, edge.inputs[2].default_value = 1.30, 1.55; L(m2.outputs[0], edge.inputs[0])
+soot.data_type, soot.blend_type = "RGBA", "MULTIPLY"; soot.inputs[0].default_value = 1
+black = N("ShaderNodeMix"); black.data_type = "RGBA"; L(edge.outputs[0], black.inputs[0])
+c3 = [i for i in black.inputs if i.type == "RGBA"]; c3[0].default_value, c3[1].default_value = (.03, .025, .022, 1), (1, 1, 1, 1)
+c4 = [i for i in soot.inputs if i.type == "RGBA"]
 img.filepath_raw, img.file_format = str(pathlib.Path(OUT) / "skull.png"), "PNG"
+img.save()
+L([o for o in mix.outputs if o.type == "RGBA"][0], c4[0]); L([o for o in black.outputs if o.type == "RGBA"][0], c4[1])
+L([o for o in soot.outputs if o.type == "RGBA"][0], em.inputs["Color"])
+bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, cage_extrusion=.05, max_ray_distance=.12, margin=16)
+img.filepath_raw = str(pathlib.Path(OUT) / "burntskull.png")
 img.save()
 
 d = lowo.data

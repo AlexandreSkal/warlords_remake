@@ -28,7 +28,8 @@ class Face(base.Face):
         self.mat = mat
 
     def cut(self, value):
-        f = _cut(self, value)
+        value = np.asarray(value, float)
+        f = _cut(self, np.where(np.abs(value) < 1e-6, 0, value))    # a corner a hair off the line was lost, and its triangle with it
         if f is not None and f is not self:
             f.mat = self.mat
         return f
@@ -266,11 +267,12 @@ class Building(base.Building):
         return shell[-1]
 
     # ---- hides and straw
-    def hides(self, surface, u, v, rows=3, cols=1, nu=5, nv=2, mat="hide", phase="roof", thick=.09, ragged=.28, lap=.10, at=None, long=None):
+    def hides(self, surface, u, v, rows=3, cols=1, nu=5, nv=2, mat="hide", phase="roof", thick=.05, ragged=.28, lap=.16, at=None, long=None):
         """A roof of large hides on surface(u, v) -> place: u along the ridge in metres, v from the eave (0) to the ridge (1). Rows from below."""
         (u0, u1), (v0, v1) = u, v
         probe = np.linalg.norm(surface((u0 + u1) / 2, v1) - surface((u0 + u1) / 2, v0))
         sign = 1 if np.cross(surface(u0 + .1, v0) - surface(u0, v0), surface(u0, v0 + .05) - surface(u0, v0))[2] > 0 else -1
+        skin = rnd(*surface(u0, v0), *surface(u1, v1)).uniform(0, 9, 2)   # one skin over the whole slope: marks and stitches run on
         def normal(a, b):
             e = 1e-3
             q = np.cross(surface(a + e, b) - surface(a - e, b), surface(a, b + e) - surface(a, b - e))
@@ -287,16 +289,15 @@ class Building(base.Building):
                 low = -over - np.abs(g.uniform(0, ragged, k + 1)) / probe * (np.arange(k + 1) % 2 * .8 + .2)
                 top, no = np.zeros((nv + 1, k + 1, 3)), np.zeros((nv + 1, k + 1, 3))
                 uv = np.zeros((nv + 1, k + 1, 2))
-                shift = g.uniform(0, 9, 2)
                 end = g.uniform(-.12, .12, (nv + 1, 2))
                 for i, t in enumerate(T):
                     for j, x in enumerate(U):
                         w = b0 + low[j] + (b1 - b0 - low[j]) * t
                         x = x + (end[i, 0] if j == 0 and c == 0 else end[i, 1] if j == k and c == cols - 1 else 0)
                         q = normal(x, min(max(w, .002), .998))
-                        lift = (.14 if r else .03) * (1 - t) + .03 + .02 * c
+                        lift = (.08 if r else .03) * (1 - t) + .03 + .02 * c
                         top[i, j], no[i, j] = surface(x, w) + q * lift, q
-                        uv[i, j] = shift + (x, w * probe)
+                        uv[i, j] = skin + (x, w * probe)
                 faces = []
                 under = top - no * thick
                 for i in range(nv):
@@ -304,8 +305,8 @@ class Building(base.Building):
                         s = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
                         s = s if sign > 0 else s[::-1]
                         faces.append(Face([top[q] for q in s], [uv[q] for q in s], [no[q] for q in s], mat))
-                for i, j in ((i, j) for i in range(nv) for j in range(0, k, 2)):      # its underside, coarser along the ridge
-                    s = [(i, j), (i, j + 2), (i + 1, j + 2), (i + 1, j)] if i else [(0, j), (0, j + 1), (0, j + 2), (1, j + 2), (1, j)]
+                for i, j in ((i, j) for i in range(nv) for j in range(k)):   # its underside, cut like the top: a coarser one comes through where the roof sags
+                    s = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
                     s = s if sign < 0 else s[::-1]
                     faces.append(Face([under[q] for q in s], [uv[q] for q in s], [-no[q] for q in s], mat))
                 edge = [(0, j) for j in range(k + 1)] + [(i, k) for i in range(1, nv + 1)] + [(nv, j) for j in range(k - 1, -1, -1)] + [(i, 0) for i in range(nv - 1, 0, -1)]
@@ -314,6 +315,16 @@ class Building(base.Building):
                     if p[0] == q[0] == nv:
                         continue
                     faces.append(Face([under[p], under[q], top[q], top[p]], [uv[p], uv[q], uv[q] + .08, uv[p] + .08], None, mat))
+                    side = p[1] == q[1] and (p[1] == 0 and c == 0 or p[1] == k and c == cols - 1)
+                    if (p[0] == q[0] == 0 and r == 0) or side:           # the frayed edge: strands that hang, seen from both sides
+                        a, z = top[p], top[q]
+                        for s in np.arange(0, 1, .34 / max(np.linalg.norm(z - a), .34)):
+                            w = min(1, s + .30 / max(np.linalg.norm(z - a), .3))
+                            f0, f1 = a + (z - a) * s, a + (z - a) * w
+                            fall = (f0 + f1) / 2 - UP * g.uniform(.18, .52) + no[p] * .03 + (surface(U[p[1]], v0) - surface(U[p[1]], v0 + .05)) * (0 if side else .25) + (z - a) * g.uniform(-.1, .1)
+                            t0, t1 = uv[p] + (uv[q] - uv[p]) * s, uv[p] + (uv[q] - uv[p]) * w
+                            tri, on = [f0, f1, fall], [t0, t1, (t0 + t1) / 2 + (0, .3)]
+                            faces += [Face(tri, on, None, mat), Face(tri[::-1], on[::-1], None, mat)]
                 self.put(mat, [h for f in faces for h in halves(f)], phase, at)
 
     def straw_cone(self, c, r, z0, z1, rows=4, n=12, phase="roof", at=None):
@@ -340,10 +351,10 @@ class Building(base.Building):
                 faces.append(Face([inn[i], inn[i + 1], lo[i + 1], lo[i]], np.stack([u, [.0, .0, .12, .12]], 1), None, "straw"))
             self.put("straw", faces, phase, at)
 
-    def rafter(self, surface, u, r=.13, under=.26, phase="wall", at=None):
+    def rafter(self, surface, u, r=.13, under=.26, phase="wall", at=None, points=(.02, .35, .7, .97)):
         """A pole that follows the roof from inside."""
-        path = [surface(u, v) - UP * (under + r) for v in (.02, .35, .7, .97)]
-        return self.put("pole", tube(path, [r, r, r * .95, r * .9], 5, "pole", 2.9, cap="ab", cap_mat="logend"), phase, at)
+        path = [surface(u, v) - UP * (under + r) for v in points]
+        return self.put("pole", tube(path, list(np.linspace(r, r * .9, len(path))), 5, "pole", 2.9, cap="ab", cap_mat="logend"), phase, at)
 
     # ---- the small things
     def shield(self, c, out, r=.95, phase="ware", at=None, n=12):
@@ -374,12 +385,8 @@ class Building(base.Building):
             q = self.box("bone", (c[0] - .4 * size, c[0] + .4 * size), (c[1] - .4 * size, c[1] + .4 * size), (c[2] - .5 * size, c[2] + .5 * size), phase, solid=False)
             q.at = at
             return q
-        faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, "skull") for t in f["t"].astype(float)]
-        if soot:
-            for t, face in zip(f["t"].astype(float), faces):
-                x, y, z = t[:, :3].mean(0)
-                if y < 0 and ((x + .02) / .13) ** 2 + ((z - .40) / .24) ** 2 < 1:
-                    face.uv, face.mat = t[:, [0, 2]] * .8 % 1 * .8 + .1, "coal"
+        skin = "burntskull" if soot else "skull"
+        faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, skin) for t in f["t"].astype(float)]
         return self.put("skull", faces, phase, at)
 
     def rail(self, pts, z, high=1.7, step=2.6, r=.24, phase="ware", at=None, ends=(True, True)):
@@ -395,11 +402,88 @@ class Building(base.Building):
             for t in (.42, .72):
                 self.log(a + UP * high * t - unit(b - a) * .12, b + UP * high * t + unit(b - a) * .12, r * .52, phase=phase, n=5, at=at)
 
-    def opening(self, at_, out, wide, high, phase="trim", deep=.06, bars=0):
+    def masonry(self, a, c, low, top, bump=.16, mat="brick", step=1.05, high=1.35, thick=.45, phase="wall", marks=()):
+        """A hand made wall from a to c (x, y), seen from the right hand of that way, in rows that come one after the other. low, top: height, or
+        a function of the metres along it. Its face swells and sinks by `bump`; marks: more places along it with a corner."""
+        a, c = np.asarray(a, float), np.asarray(c, float)
+        long, d = np.linalg.norm(c - a), unit(c - a)
+        n = np.array((d[1], -d[0]))
+        lo, hi = (f if callable(f) else (lambda s, f=f: f) for f in (low, top))
+        S = np.unique(np.round(np.concatenate([np.linspace(0, long, max(1, round(long / step)) + 1), list(marks)]), 3))
+        base_z = math.floor(min(lo(s) for s in S) / high + 1e-6) * high
+        more = []                                          # a corner where the roof crosses a row, or a notch stays open there
+        for s, e in zip(S, S[1:]):
+            for z in np.arange(math.ceil(min(hi(s), hi(e)) / high), math.floor(max(hi(s), hi(e)) / high) + 1) * high:
+                l, r = s, e
+                for _ in range(20):
+                    m = (l + r) / 2
+                    l, r = (m, r) if (hi(m) < z) == (hi(s) < z) else (l, m)
+                more.append(l)
+        S = np.unique(np.round(np.concatenate([S, more]), 3))
+        def place(s, z, deep=None):
+            p = a + d * s
+            if deep is None:
+                edge = min(1, min(s, long - s) / .9)
+                deep = -bump * edge * (.5 + .5 * math.sin(p[0] * 1.3 + p[1] * 1.7 + z * 1.9) * math.cos(z * 1.1 - p[0] * .7 + p[1] * .5) + .35 * math.sin(p[0] * 3.1 + p[1] * 2.3 + z * 4.3))
+            return np.array((*(p - n * deep), z))
+        k, faces = 0, None
+        out, up = np.array((*n, 0)), max(hi(s) for s in S)
+        while base_z + k * high < up:
+            z0, z1, faces = base_z + k * high, base_z + (k + 1) * high, []
+            for s, e in zip(S, S[1:]):
+                hs, he = hi(s), hi(e)
+                if max(hs, he) < z0 + .03:
+                    continue
+                if min(hs, he) < z0:                       # the roof crosses this row: only the part under it
+                    m = s + (e - s) * (hs - z0) / (hs - he)
+                    s, e = (m, e) if hs < he else (s, m)
+                q = [max(z0, lo(s)), max(z0, lo(e)), min(z1, max(z0, hi(e))), min(z1, max(z0, hi(s)))]
+                if q[2] - q[1] < .02 and q[3] - q[0] < .02:
+                    continue
+                q[2], q[3] = max(q[2], q[1] + .01), max(q[3], q[0] + .01)
+                front = np.array([place(s, q[0]), place(e, q[1]), place(e, q[2]), place(s, q[3])])
+                back = np.array([place(s, q[0], thick), place(e, q[1], thick), place(e, q[2], thick), place(s, q[3], thick)])
+                uv = np.array([(s, q[0]), (e, q[1]), (e, q[2]), (s, q[3])])
+                own = Face(front, uv).normal()
+                faces += halves(Face(front, uv, [unit(own + out * .6)] * 4, mat))
+                faces.append(Face(back[::-1], uv[::-1], None, mat))
+                faces.append(Face([front[3], front[2], back[2], back[3]], [(s, 0), (e, 0), (e, thick), (s, thick)], None, mat))
+                if callable(low):
+                    faces.append(Face([back[0], back[1], front[1], front[0]], [(s, 0), (e, 0), (e, thick), (s, thick)], None, mat))
+                for at_, i, j in ((s, 0, 3), (e, 1, 2)):
+                    if at_ in (S[0], S[-1]):
+                        f = [back[i], front[i], front[j], back[j]]
+                        faces.append(Face(f if at_ == S[0] else f[::-1], [(0, f[0][2]), (thick, f[1][2]), (thick, f[2][2]), (0, f[3][2])], None, mat))
+            if faces:
+                self.put(mat, faces, phase)
+            k += 1
+
+    def loose_bricks(self, a, c, z, n, seed=0, mat="brick", roof=None, clear=()):
+        """Bricks that stand out of a wall from a to c between the heights z; none over the windows in clear: (centre, half wide, half high)."""
+        a, c = np.asarray(a, float), np.asarray(c, float)
+        d, g = unit(c - a), rnd(*a, *c, seed)
+        o = np.array((d[1], -d[0], 0))
+        for _ in range(n):
+            p = np.array((*(a + (c - a) * g.uniform(.04, .96)), g.uniform(*z)))
+            w = g.uniform(.3, .55)
+            if roof and p[2] > min(roof(*(p[:2] + d * e)) for e in (-w, w) if np.linalg.norm(c - a) > 0) - .55:
+                continue
+            if any(abs(np.dot(p[:2] - np.asarray(q)[:2], d)) < e + w and abs(p[2] - q[2]) < h for q, e, h in clear):
+                continue
+            t = np.array((*d, 0)) + UP * g.uniform(-.12, .12)
+            self.add(mat, base.Building.beam(base.Building("x"), mat, p - t * w + o * .14, p + t * w + o * .14, .34, g.uniform(.26, .36), across=o).faces, "trim", solid=False)
+
+    def opening(self, at_, out, wide, high, phase="trim", stand=0.0, bars=0):
         """A small square window: a dark hole with a heavy lintel."""
         n, p = unit(out), np.asarray(at_, float)
         s = np.cross(UP, n)
-        a = p + n * .03
+        a = p + n * (stand * .62 if stand else .03)
+        if stand:                       # deep in the wall: a frame of rough bricks stands before the hole
+            for e in (-1, 1):
+                j = a + s * e * (wide / 2 + .13)
+                super().beam("brick", j - UP * .05, j + UP * (high + .05), .30, stand * 2, across=s, phase=phase, solid=False)
+            super().beam("brick", a - s * (wide / 2 + .34) - UP * .12, a + s * (wide / 2 + .34) - UP * .10, stand * 2.5, .26, across=n, phase=phase, solid=False)
+            p = p + n * stand * .7
         q = self.put("void", [Face(polygon([a - s * wide / 2, a + s * wide / 2, a + s * wide / 2 + UP * high, a - s * wide / 2 + UP * high]).co, [(0, 0), (.9, 0), (.9, .9), (0, .9)], None, "void")], phase)
         self.log(p + UP * (high + .1) - s * (wide / 2 + .22) + n * .02, p + UP * (high + .1) + s * (wide / 2 + .22) + n * .02, .13, phase=phase, n=5)
         for i in range(bars):

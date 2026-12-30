@@ -17,7 +17,7 @@ REGIONS = {
     "hide": (0, 0, 1024, 1024, 9.0), "brick": (1024, 0, 1024, 1024, 4.2), "straw": (2048, 0, 1024, 1024, 6.0), "mound": (3072, 0, 1024, 1024, 5.0),
     "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "earth": (3072, 1024, 1024, 1024, 6.0),
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
-    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 1024, 1024, None),
+    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
     "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
@@ -149,7 +149,7 @@ def main():
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
     tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
-    tile("terrace", "earth", relief=9, tone=(98, 88, 76), keep=.1, crop=(0, 0, 1, .5))
+    tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
     tile("cut", "logend", relief=5, crop=(.25, .25, .75, .75), tone=(172, 128, 82), keep=.3)
@@ -164,6 +164,7 @@ def main():
     drawing("horn", relief=4, rough=.5)
     if (src / "skull.png").exists() or (src / "skull" / "tile.png").exists():
         drawing("skull", relief=5, rough=.65)
+        drawing("burntskull", relief=5, rough=.65)
 
     w, h = inner("iron")
     a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)

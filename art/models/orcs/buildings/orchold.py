@@ -30,7 +30,33 @@ def tent(eave_x, eave_z, ridge_z, y, sag=.6, wave=.12, lift=0.0, ridge_x=CX):
         z += wave * math.sin(u * 1.7 + v * 3 + eave_x) * (1 - w * .6)
         z += lift * (2 * t - 1) ** 2 * (1 - w)
         return vec(mix(eave_x, ridge_x, v), u, z)
+    at.eave, at.ridge = eave_x, ridge_x
     return at
+
+
+def under(*roofs, gap=.07):
+    """Height of the underside of these roofs at (x, y); the higher one where two lie over each other."""
+    def z(x, y):
+        found = [f(y, (x - f.eave) / (f.ridge - f.eave))[2] for f in roofs if -.001 <= (x - f.eave) / (f.ridge - f.eave) <= 1.001]
+        return max(found) - gap
+    return z
+
+
+def wall(b, a, c, low, roof, **k):
+    """Masonry from a to c (x, y) that ends under the roof."""
+    a, c = np.asarray(a, float), np.asarray(c, float)
+    d = (c - a) / np.linalg.norm(c - a)
+    deep = np.array((-d[1], d[0])) * k.get("thick", .45)      # its inner edge has to stay under the roof too
+
+    def top(t):
+        p, z = a + d * t, []
+        for q in (p, p + deep):
+            try:
+                z.append(roof(*q))
+            except ValueError:                                # past the end of the roof
+                pass
+        return min(z)
+    b.masonry(a, c, low, top, **k)
 
 
 def mound(b):
@@ -40,15 +66,14 @@ def mound(b):
     b.heap(ring, h, .9)
 
 
-def corner_posts(b, front=True, rear=True):
-    """The posts of the open hall that stay at level 2."""
-    if front:
-        for e in (-1, 1):
-            b.log((CX + e * 5.4, -1.0, 1.6), (CX + e * 5.4, -1.0, 7.9), .52, 1.7, ((1.5, 3), (4.9, 4)), "wall", at=.24 + .02 * e)
-    if rear:
-        for e in (-1, 1):
-            b.log((CX + e * 5.4, 6.5, 1.6), (CX + e * 5.4, 6.5, 7.8), .48, 1.6, ((1.5, 3), (5.1, 4)), "wall", at=.28 + .02 * e)
-        b.log((CX, 7.0, 1.6), (CX, 7.0, 10.2), .52, 1.9, ((1.5, 3), (7.9, 4)), "wall", at=.34)
+def edge_post(b, e, y, at):
+    """A thick pointed post at the edge of the roof of levels 1 and 2 (e: -1 the building's right side, 1 its left)."""
+    x = CX + e * 6.55
+    b.log((x, y, -.2), (x, y, 7.3), .5, 1.6, ((3.2, 3), (6.2, 4)), "wall", at=at)
+
+
+def ridge_post(b):
+    b.log((CX, 7.05, -.2), (CX, 7.05, 10.2), .52, 1.9, ((3.3, 3), (9.7, 4)), "wall", at=.34)
 
 
 def level_1(b):
@@ -59,9 +84,10 @@ def level_1(b):
     b.stones((x1 + .1, y0 + .6), (x1 + .1, y1 - .4), 1.25, (.45, .9))
     b.stones((x1 - .5, y1 + .1), (x0 + .5, y1 + .1), 1.3, (.5, .9))
     b.stones((x0 - .1, y1 - .4), (x0 - .1, y0 + .6), 1.25, (.45, .9))
-    corner_posts(b)
+    ridge_post(b)
+    for i, (e, y) in enumerate(((-1, -1.0), (1, -1.0), (1, 2.8), (1, 6.6), (-1, 6.6), (-1, 2.8))):
+        edge_post(b, e, y, .23 + .012 * i)
     for e in (-1, 1):
-        b.log((CX + e * 5.6, 2.8, 1.6), (CX + e * 5.6, 2.8, 5.5), .42, 0, ((1.5, 3),), "wall", at=.30 + .02 * e)
         b.log((CX + e * 5.5, -1.7, 2.75), (CX + e * 5.5, 7.1, 2.85), .26, phase="wall", at=.21 + .01 * e, n=6)   # the sill along the side
     b.log((CX, -.3, 2.3), (CX, -.3, 8.3), .46, 0, ((.6, 2), (5.0, 3)), "wall", at=.36)
     # ridge, eave poles and rafters
@@ -71,9 +97,11 @@ def level_1(b):
         slope = tent(CX + e * 6.9, (6.05, 6.15), (9.25, 10.65), (-2.1, 7.3), .55)
         for i in range(5):
             b.rafter(slope, -1.3 + i * 2.0, at=.49 + .012 * i)
-        b.hides(slope, (-2.1, 7.3), (0, 1), rows=2, cols=2, nu=3, nv=3)
+        b.hides(slope, (-2.1, 7.3), (0, 1), rows=2, cols=1, nu=6, nv=3)
     b.log((CX, -2.5, 9.3), (CX, 7.4, 10.8), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
     # ramp
+    for e in (-1.5, 1.5):
+        b.log((CX + e, -7.9, -.05), (CX + e, -4.6, 2.45), .2, phase="ware", at=.59, n=6)
     run = vec(0, -8.0, .35), vec(0, -4.9, 2.75)
     for i in range(6):
         p = mix(*run, (i + .5) / 6)
@@ -101,12 +129,16 @@ def level_1(b):
     b.hull((-8.3, 6.3), (-5.8, 7.8), (0, 2.8)); b.hull((-8.0, 5.0), (-2.0, 7.4), (2.8, 9.6), (3.6, .6)); b.hull((CX - 3.4, CX + 3.4), (-8.3, -5.6), (0, 2.3))
 
 
-def prism(b, mat, y0, y1, profile, phase="wall"):
-    """A house body along y: profile (x, z) against the clock seen from the front."""
-    return b.loft(mat, [(x, y1, z) for x, z in profile], [(x, y0, z) for x, z in profile], phase)
-
-
 SHIELDS = (-4.3, -2.2, -.1, 2.0)     # on the front of the terrace, in every level from 2 on
+FRONT = -4.4                         # of the porch and of the wing: the corner of the terrace stands free before it
+
+
+def shields(b, more=()):
+    x0, x1, y0, y1 = TERRACE
+    for x in (*SHIELDS, *more):
+        b.shield((x, y0 - .16, 1.75), (0, -1, 0), .92)
+    for y in (-6.45, -5.0):
+        b.shield((x1 + .16, y, 1.85), (1, 0, 0), .72)
 
 
 def foot(b, level):
@@ -114,39 +146,36 @@ def foot(b, level):
     x0, x1, y0, y1 = TERRACE
     left = x0 if level == 2 else -5.2
     b.stones((left + .2, y0 - .35), (x1, y0 - .35), 1.15, (.5, .85), phase="wall")
+    b.stones((x1 + .3, y0 + .2), (x1 + .3, FRONT - .3), .9, (.35, .55), phase="wall")
     b.stones((x0 - .25, -4.2 if level > 2 else y0 + .4), (x0 - .25, y1), 1.25, (.5, .95), phase="wall")
     b.stones((8.6, y1 + .15), (x0, y1 + .15), 1.3, (.5, .95), phase="wall")
-    if level < 4:
-        b.stones((3.4, -6.9), (4.4, -6.9), 1.0, (.5, .8), phase="wall")
-        b.stones((8.0, -6.9), (8.9, -6.9), 1.0, (.5, .8), phase="wall")
-        b.stones((9.0, -6.2), (9.0, y1), 1.35, (.5, .9), phase="wall")
-    else:
-        b.stones((3.4, -7.35), (4.7, -7.35), .9, (.55, .85), phase="wall")
-        b.stones((8.0, -7.35), (9.1, -7.35), .9, (.55, .85), phase="wall")
-        b.stones((9.35, -6.6), (9.35, y1), 1.3, (.5, .9), phase="wall")
+    b.stones((4.2, FRONT - .45), (4.7, FRONT - .45), .9, (.5, .75), phase="wall")
+    b.stones((8.3, FRONT - .45), (9.2, FRONT - .45), .9, (.5, .75), phase="wall")
+    b.stones((9.15, FRONT + .3), (9.15, y1), 1.35, (.5, .9), phase="wall")
 
 
-def side_house(b):
-    """The low brick house at the right, levels 2 to 5."""
-    prism(b, "brick", -2.0, 7.3, [(3.4, 0), (8.6, 0), (8.6, 5.5), (3.4, 7.3)])
+def side_house(b, roof):
+    """The low brick house at the right, levels 2 to 5: its rows are the same in all of them, only the last follows the roof."""
+    wall(b, (8.6, -2.0), (8.6, 7.3), 0, roof)
+    wall(b, (8.6, 7.3), (3.4, 7.3), 0, roof)
+    wall(b, (3.4, 7.3), (3.4, -2.0), 2.7, roof, bump=.05)
 
 
-def porch(b):
-    """Porch, door and pergola before it, levels 2 and 3."""
+def porch(b, roof):
+    """Porch, door and pergola before the side house, levels 2 and 3."""
+    wall(b, (3.4, -2.0), (8.6, -2.0), 0, roof)
     for k in range(2):
-        b.box("plank", (3.3, 8.9), (-6.6, -2.0), (k * .8, k * .8 + .78), "wall", along=(1, 0, 0), solid=False)
-    b.leaf("plankdoor", (6.1, -2.0, 1.58), (0, -1, 0), 2.3, 3.5, "trim", stand=.10)
-    q = b.box("void", (4.9, 7.3), (-2.05, -1.9), (1.6, 4.9), "trim", solid=False)
-    q.name = "doorway"
+        b.box("plank", (3.3, 8.9), (FRONT, -2.0), (k * .8, k * .8 + .78), "wall", along=(1, 0, 0), solid=False)
+    b.box("void", (4.9, 7.3), (-2.18, -1.9), (1.6, 4.9), "trim", solid=False)
+    b.leaf("plankdoor", (6.1, -2.0, 1.58), (0, -1, 0), 2.3, 3.5, "trim", stand=.22)
     for e in (-1, 1):
-        b.log((6.1 + e * 1.45, -2.12, 1.5), (6.1 + e * 1.45, -2.12, 5.0), .2, phase="trim", n=6)
-        b.log((6.1 + e * 2.45, -6.25, -.1), (6.1 + e * 2.45, -6.25, 5.7), .36, 0, ((5.1, 3),), "wall")
-        b.log((6.1 + e * 2.45, -6.9, 5.75), (6.1 + e * 2.45, -1.2, 5.95), .22, phase="top", n=6)
-    b.log((4.2, -2.12, 5.1), (8.0, -2.12, 5.1), .2, phase="trim", n=6)
-    b.log((3.0, -6.3, 6.05), (9.3, -6.3, 6.0), .27, 0, ((.7, 2), (5.6, 2)), "top", n=7)
+        b.log((6.1 + e * 1.45, -2.22, 1.5), (6.1 + e * 1.45, -2.22, 5.0), .2, phase="trim", n=6)
+        b.log((6.1 + e * 2.45, FRONT - .3, -.1), (6.1 + e * 2.45, FRONT - .3, 5.7), .36, 0, ((5.1, 3),), "wall")
+        b.log((6.1 + e * 2.45, FRONT - .9, 5.75), (6.1 + e * 2.45, -1.2, 5.95), .22, phase="top", n=6)
+    b.log((4.2, -2.22, 5.1), (8.0, -2.22, 5.1), .2, phase="trim", n=6)
+    b.log((3.0, FRONT - .3, 6.05), (9.3, FRONT - .3, 6.0), .27, 0, ((.7, 2), (5.6, 2)), "top", n=7)
     for x in (5.3, 6.9):
-        b.log((x, -6.8, 6.3), (x, -1.6, 6.35), .17, phase="top", n=6)
-    b.log((4.6, -7.0, .35), (7.6, -7.0, .35), .34, phase="wall", n=7)
+        b.log((x, FRONT - .8, 6.3), (x, -1.6, 6.35), .17, phase="top", n=6)
 
 
 def antlers(b, front, back):
@@ -156,45 +185,42 @@ def antlers(b, front, back):
 
 def level_2(b):
     x0, x1, y0, y1 = TERRACE
-    mound(b)
-    for k in range(3):       # raw planks round the mound
+    for k in range(3):       # raw planks round the raised floor
         z = (k, k + 1.0)
         for i, x in enumerate((x0, x0 + 6.0)):
             b.box("plank", (x, x + 6.0), (y0 - .07 * ((i + k) % 2), y0 + .5), z, "wall", along=(1, 0, 0), solid=False)
             b.box("plank", (x, x + 6.0), (y1 - .3, y1 + .07 * ((i + k) % 2)), z, "wall", along=(1, 0, 0), solid=False)
         for j, (ya, yb) in enumerate(((y0, y0 + 7.4), (y0 + 7.4, y1))):
             b.box("plank", (x0 - .06 * ((j + k) % 2), x0 + .3), (ya, yb), z, "wall", along=(0, 1, 0), solid=False)
-        b.box("plank", (x1 - .3, x1), (y0 + .02, -2.0), z, "wall", along=(0, 1, 0), solid=False)
-    b.box("earth", (x0 + .1, x1 - .1), (y0 + .1, -1.2), (2.3, FLOOR - .04), "wall", solid=False)
-    b.box("earth", (x0 + .1, x1 + .4), (-1.2, y1 - .1), (2.3, FLOOR - .04), "wall", solid=False)
-    corner_posts(b)
-    b.log((CX - 5.6, 2.8, 1.6), (CX - 5.6, 2.8, 5.5), .42, 0, ((1.5, 3),), "wall")
+        b.box("plank", (x1 - .3, x1 + .04 * (k % 2)), (y0, -1.9), z, "wall", along=(0, 1, 0), solid=False)
+    b.box("earth", (x0 + .1, x1 - .1), (y0 + .1, y1 - .1), (2.3, FLOOR - .04), "wall", solid=False)
+    ridge_post(b)
+    for y in (-1.0, 2.8, 6.6):
+        edge_post(b, -1, y, None)
     b.log((CX, -1.9, 8.55), (CX, 6.8, 9.95), .3, 0, (), "wall", n=6)
-    side_house(b)
-    porch(b)
-    b.box("plank", (3.2, 4.5), (-5.75, -2.0), (0, FLOOR), "wall", along=(1, 0, 0), solid=False)   # the mound ends under the porch
-    # brick pillar and arch of the hall
-    b.box("brick", (-8.2, -7.2), (-1.5, -.5), (FLOOR, 6.4), "wall")
-    n, r = 9, (5.0, 2.75)
-    for i in range(n):
-        a, c = math.pi * (1 - i / n), math.pi * (1 - (i + 1) / n)
-        o = CX - .35, 4.0
-        q = [(o[0] + math.cos(t) * (r[0] + w) * 1.06, o[1] + math.sin(t) * (r[1] + w)) for t, w in ((a, 0), (c, 0), (c, .6), (a, .6))]
-        b.loft("brick", [(x, -.55, z) for x, z in q], [(x, -1.35, z) for x, z in q], "trim", solid=False)
-    for x in (CX - .35 - 5.3 - .75, CX - .35 + 5.3):
-        b.box("brick", (x, x + .8), (-1.35, -.55), (FLOOR, 4.2), "wall", solid=False)
-    for y in (5.0, 7.0):     # low rails between the posts at the left and behind
-        pass
-    for z in (4.1, 5.0):
-        b.log((-7.1, -.6, z), (-7.1, 6.8, z), .15, phase="trim", n=5)
-        b.log((-7.4, 6.6, z), (3.6, 6.6, z), .15, phase="trim", n=5)
     # the left slope is that of level 1; the right one reaches down over the house
     left = tent(CX - 6.9, (6.05, 6.15), (9.25, 10.65), (-2.1, 7.3), .55)
-    b.hides(left, (-2.1, 7.3), (0, 1), rows=2, cols=2, nu=3, nv=3)
-    right = tent(9.5, (5.95, 6.0), (9.25, 10.65), (-2.3, 7.9), .30)
+    right = tent(9.5, (5.95, 6.0), (9.25, 10.65), (-2.3, 7.9), .45)
+    roof = under(left, right)
+    for y in (-2.0, 7.0):
+        b.log((9.25, y, -.2), (9.25, y, 6.9), .46, 1.5, ((2.6, 3), (6.0, 3)), "wall")
+    side_house(b, roof)
+    porch(b, roof)
+    # the hall is open under a low arch of bricks that carries the roof
+    o, half = CX - .35, 5.0
+    bow = lambda x: FLOOR if abs(x - o) >= half - .001 else 4.1 + 2.5 * math.sqrt(max(0, 1 - ((x - o) / half) ** 2))  # noqa: E731
+    marks = [o + half * math.cos(k * math.pi / 10) + 7.9 for k in range(11)] + [o - half + 7.9 - .01, o + half + 7.9 + .01]
+    wall(b, (-7.9, -1.0), (3.8, -1.0), lambda t: bow(t - 7.9), roof, bump=.06, thick=.7, step=2.0, marks=marks)
+    for y in (-1.1, -.22):   # poles close what is left between the bricks and the hides
+        for slope, v in ((left, (.0, .97)), (right, (.42, .97))):
+            b.rafter(slope, y, r=.15, under=.0, phase="wall", points=np.linspace(*v, 7))
+    for z in (4.1, 5.0):
+        b.log((-7.6, -.6, z), (-7.6, 6.8, z), .15, phase="trim", n=5)
+        b.log((-7.8, 6.8, z), (3.6, 6.8, z), .15, phase="trim", n=5)
+    b.hides(left, (-2.1, 7.3), (0, 1), rows=2, cols=1, nu=6, nv=3)
     for i in range(5):
         b.rafter(right, -1.6 + i * 2.1, phase="frame")
-    b.hides(right, (-2.3, 7.9), (0, 1), rows=3, cols=2, nu=3, nv=2)
+    b.hides(right, (-2.3, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=2)
     b.log((CX, -2.5, 9.3), (CX, 7.4, 10.8), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
     antlers(b, (CX + .1, -2.3, 9.5), (CX + 1.5, 6.6, 10.3))
     b.rail([(x0 + .2, -1.9), (x0 + .2, y0 + .25), (x1 - .25, y0 + .25), (x1 - .25, -2.4)], FLOOR)
@@ -204,91 +230,118 @@ def level_2(b):
             t = (i + .7) / 5.4
             p = vec(x + .1 * t, -8.3 + 1.15 * t - .2, -.1 + 5.1 * t)
             b.log(p + (-.95, 0, .05 * (-1) ** i), p + (.95, 0, -.05 * (-1) ** i), .14, phase="ware", n=5, more=b.rope(p, (1, 0, 0), .14, 2, .10, 6))
-    for x in (*SHIELDS, -6.55):
-        b.shield((x, y0 - .16, 1.75), (0, -1, 0), .92)
+    shields(b, (-6.55,))
     foot(b, 2)
     b.scaffolds = [(-8.8, 8.9, -2.0, 7.6, 7.0)]
-    b.hull((-9.1, 3.3), (-7.6, 7.9), (0, 3.1)); b.hull((3.3, 9.1), (-6.8, 7.9), (0, 5.8)); b.hull((-8.4, 9.3), (-2.0, 7.8), (3.1, 10.2), (5.4, .5))
+    b.hull((-9.1, 3.3), (-7.6, 7.9), (0, 3.1)); b.hull((3.3, 9.1), (FRONT - .4, 7.9), (0, 5.8)); b.hull((-8.4, 9.3), (-2.0, 7.8), (3.1, 10.2), (5.4, .5))
 
 
 def stair(b):
-    """Split logs at the left front of the terrace, levels 3 to 5."""
+    """Split logs at the left front of the terrace, levels 3 to 5, with two frames of poles over them."""
     lo, hi = vec(0, -8.0, .25), vec(0, -4.75, 3.0)
     for i in range(9):
         p = mix(lo, hi, (i + .3) / 9)
         b.log((-8.75, p[1], p[2]), (-5.35, p[1], p[2] + .04 * (-1) ** i), .24, phase="ware", mat="darklog", n=6)
     b.box("earth", (-8.7, -5.3), (-5.6, -4.5), (0, 2.2), "wall", solid=False)
     b.loft("earth", [(-8.6, -7.6, -.1), (-5.4, -7.6, -.1), (-5.4, -4.6, -.1), (-8.6, -4.6, -.1)], [(-8.6, -7.5, .25), (-5.4, -7.5, .25), (-5.4, -4.6, 2.75), (-8.6, -4.6, 2.75)], "wall", solid=False)
+    for x in (-8.05, -6.1):
+        a, c = vec(x, -8.35, .25), vec(x + .1, -4.3, 3.65)
+        b.log(a, c, .15, phase="ware", n=5)
+        for i in range(4):
+            p = mix(a, c, (i + .6) / 4.2) + UP * .16
+            b.log(p + (-.85, 0, .05 * (-1) ** i), p + (.85, 0, -.05 * (-1) ** i), .12, phase="ware", n=5, more=b.rope(p, (1, 0, 0), .12, 2, .10, 5))
     b.stones((-9.05, -4.6), (-9.05, -8.0), 1.0, (.45, .75), phase="wall")
 
 
-def hall(b, level):
-    """The house of levels 3 to 5 on its terrace; the great roof stands one floor higher."""
+def hall(b, level, right):
+    """The house of levels 3 to 5 on its terrace; the great roof stands one floor higher. right: its right slope."""
     x0, x1, y0, y1 = TERRACE
-    mound(b)
-    for (xa, xb), (ya, yb) in (((-5.2, x1), (y0, -1.0)), ((x0, -5.2), (-4.5, -1.0)), ((x0, x1), (-1.0, y1))):
-        b.box("terrace", (xa, xb), (ya, yb), (0, FLOOR - .12), "wall", top=.0)
-    b.box("earth", (-5.25, x1), (y0 - .08, -1.0), (FLOOR - .14, FLOOR), "wall", solid=False)
-    b.box("earth", (x0 - .08, -5.25), (-4.58, -1.0), (FLOOR - .14, FLOOR), "wall", solid=False)
+    for k in range(2):       # old boards hold the earth
+        z = (k * 1.45, k * 1.45 + 1.45)
+        for i, (xa, xb) in enumerate(((-5.2, -1.2), (-1.2, x1))):
+            b.box("terrace", (xa, xb), (y0 - .08 * ((i + k) % 2), y0 + .4), z, "wall", along=(1, 0, 0), solid=False)
+        for i, (xa, xb) in enumerate(((x0, -3.0), (-3.0, x1))):
+            b.box("terrace", (xa, xb), (y1 - .4, y1 + .08 * ((i + k) % 2)), z, "wall", along=(1, 0, 0), solid=False)
+        for i, (ya, yb) in enumerate(((-4.5, 1.6), (1.6, y1))):
+            b.box("terrace", (x0 - .08 * ((i + k) % 2), x0 + .4), (ya, yb), z, "wall", along=(0, 1, 0), solid=False)
+        b.box("terrace", (x1 - .4, x1 + .05 * k), (y0, -1.9), z, "wall", along=(0, 1, 0), solid=False)
+        b.box("terrace", (-5.2, -4.8), (y0, -4.5), z, "wall", along=(0, 1, 0), solid=False)
+    b.box("earth", (-5.15, x1 - .05), (y0 + .05, -1.0), (2.2, FLOOR), "wall", solid=False)
+    b.box("earth", (x0 + .05, -5.15), (-4.45, y1 - .05), (2.2, FLOOR - .01), "wall", solid=False)
+    b.box("earth", (-5.15, 3.4), (-1.0, y1 - .05), (2.2, FLOOR - .01), "wall", solid=False)
     stair(b)
-    side_house(b)
-    prism(b, "brick", -1.6, 7.3, [(-7.5, FLOOR), (4.2, FLOOR), (4.2, 9.55), (CX, 12.95), (-5, 10.5), (-7.5, 9.2)])
-    prism(b, "brick", -1.98, 7.28, [(3.45, 7.2), (8.58, 5.45), (8.58, 7.3), (4.2, 9.5), (3.45, 9.5)] if level == 3 else [(3.45, 7.2), (8.58, 5.45), (8.58, 6.55), (4.2, 8.65), (3.45, 8.9)]).solid = False
-    for x, y in ((-7.5, -1.6), (4.0, -1.6), (-7.5, 7.3), (4.1, 7.3)):     # thick corners
-        b.box("brick", (x - .5, x + .5), (y - .42, y + .42), (FLOOR if x < 0 or y < 0 else 0, 8.3), "wall", top=.1)
-    for x in (-5.7, -4.0, .1, 1.8):
-        b.opening((x, -1.6, 7.0), (0, -1, 0), .85, .95)
-    b.opening((-1.7, -1.6, 4.9), (0, -1, 0), 3.2, .6)
-    left = tent(-8.9, (8.55, 8.6), (13.0, 13.3), (-2.6, 7.9), .45)
+    left = tent(-8.9, (8.55, 8.6), (13.0, 13.3), (-2.6, 7.9), .75)
+    roof = under(left, right)
+    wall(b, (-7.5, -1.6), (4.2, -1.6), FLOOR, roof)
+    wall(b, (4.2, 7.3), (-7.5, 7.3), FLOOR, roof)
+    wall(b, (-7.5, 7.3), (-7.5, -1.6), FLOOR, roof)
+    for x, y in ((-7.5, -1.6), (4.0, -1.6), (-7.5, 7.3)):     # thick corners
+        b.box("brick", (x - .5, x + .5), (y - .42, y + .42), (FLOOR, 7.9), "wall", top=.1)
+    b.loose_bricks((-7.0, -1.6), (3.6, -1.6), (3.3, 11.5), 40, roof=roof,
+                   clear=[((x, -1.6, 7.45), .95, 1.0) for x in (-5.9, -4.2, .1, 1.8)] + [((x, -1.6, 5.3), 1.2, .7) for x in (-2.5, -1.0)])
+    b.loose_bricks((-7.5, 6.8), (-7.5, -1.0), (3.4, 7.6), 12, roof=roof)
+    b.loose_bricks((3.6, 7.3), (-7.0, 7.3), (3.4, 11.5), 20, roof=roof)
+    for x, w in ((-5.9, .8), (-4.2, .9), (.1, .85), (1.8, .75)):
+        b.opening((x, -1.6, 7.0 + .08 * math.sin(x * 3)), (0, -1, 0), w, .95, stand=.36)
+    for x, z, w in ((-2.5, 4.95, 1.7), (-1.0, 5.1, 1.5)):     # the slot, broken in two
+        b.opening((x, -1.6, z), (0, -1, 0), w, .5, stand=.32)
     for i in range(5):
         b.rafter(left, -1.9 + i * 2.2, phase="frame")
-    b.hides(left, (-2.6, 7.9), (0, 1), rows=3, cols=2, nu=3, nv=2)
+    b.hides(left, (-2.6, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=2)
     b.log((x0 + .35, -1.9, FLOOR - .3), (x0 + .35, -1.9, 6.4), .34, 0, ((2.2, 3),), "wall")
     b.rail([(x0 + .2, -2.4), (x0 + .2, -4.3)], FLOOR)
-    b.rail([(-5.0, y0 + .25), (x1 - .25, y0 + .25)] + ([(x1 - .25, -2.4)] if level == 3 else []), FLOOR)
-    for x in SHIELDS:
-        b.shield((x, y0 - .16, 1.75), (0, -1, 0), .92)
+    b.rail([(-5.0, y0 + .25), (x1 - .25, y0 + .25), (x1 - .25, -2.4 if level == 3 else FRONT)], FLOOR)
+    shields(b)
     b.antlers((CX + 1.6, 6.7, 12.75), 1.05, .35)
     foot(b, level)
     b.scaffolds = [(-8.8, 9.0, -1.8, 7.6, 9.0)]
     b.hull((-9.1, 3.3), (-7.6, 7.9), (0, 3.1)); b.hull((-8.6, 5.4), (-2.4, 7.8), (3.1, 13.0), (5.6, .3))
+    return left
 
 
 def level_3(b):
-    hall(b, 3)
-    porch(b)
-    b.box("terrace", (3.2, 4.5), (-5.75, -2.0), (0, FLOOR), "wall", solid=False)
-    right = tent(9.6, (6.95, 7.0), (13.0, 13.3), (-2.6, 7.9), .35)
+    right = tent(9.6, (6.95, 7.0), (13.0, 13.3), (-2.6, 7.9), .70)
+    hall(b, 3, right)
+    side_house(b, under(right))
+    porch(b, under(right))
+    b.loose_bricks((8.6, -1.6), (8.6, 7.0), (.8, 6.6), 14, roof=under(right))
     for i in range(5):
         b.rafter(right, -1.9 + i * 2.2, phase="frame")
-    b.hides(right, (-2.6, 7.9), (0, 1), rows=4, cols=2, nu=3, nv=2)
+    b.hides(right, (-2.6, 7.9), (0, 1), rows=4, cols=1, nu=6, nv=2)
     b.antlers((CX + .3, -2.55, 12.9), .6, .2)
-    b.shield((6.1, -6.75, .95), (0, -1, 0), .8)
-    b.hull((3.3, 9.1), (-6.8, 7.9), (0, 7.0))
+    b.shield((6.1, FRONT - .14, .92), (0, -1, 0), .78)
+    b.hull((3.3, 9.1), (FRONT - .4, 7.9), (0, 7.0))
 
 
 def level_4(b, level=4):
-    hall(b, level)
-    prism(b, "brick", -7.0, -1.9, [(3.4, 0), (9.0, 0), (9.0, 6.4), (3.4, 8.95)])
-    for x in (3.6, 8.8):
-        b.box("brick", (x - .42, x + .42), (-7.35, -6.6), (0, 5.6 if x > 5 else 7.4), "wall", top=.08)
-    right = tent(5.6, (9.25, 9.35), (13.0, 13.3), (-2.6, 7.9), .30)
-    wing = tent(10.0, (6.0, 6.2), (9.05, 9.15), (-7.9, 7.9), .12, .10, ridge_x=3.4)
+    right = tent(5.6, (9.25, 9.35), (13.0, 13.3), (-2.6, 7.9), .45)
+    wing = tent(10.0, (6.0, 6.2), (9.05, 9.15), (FRONT - .9, 7.9), .40, .10, ridge_x=3.4)
+    hall(b, level, right)
+    low = under(wing)
+    side_house(b, low)
+    wall(b, (4.2, -1.6), (4.2, 7.3), 7.4, under(right))
+    wall(b, (8.6, FRONT), (8.6, -2.0), 0, low)
+    wall(b, (3.4, -2.0), (3.4, FRONT), 0, low, bump=.05)
+    wall(b, (3.4, FRONT), (8.6, FRONT), 0, low)
+    b.loose_bricks((8.6, FRONT + .2), (8.6, 7.0), (.8, 6.2), 18, roof=low)
+    b.loose_bricks((3.8, FRONT), (8.4, FRONT), (5.2, 8), 8, roof=low, clear=[((4.35, FRONT, 3.6), .6, .9)])
+    for x in (3.55, 8.55):
+        b.box("brick", (x - .42, x + .42), (FRONT - .3, FRONT + .45), (0, 5.4 if x > 5 else 7.2), "wall", top=.08)
     for i in range(5):
         b.rafter(right, -1.9 + i * 2.2, phase="frame")
-    for i in range(7):
-        b.rafter(wing, -7.2 + i * 2.3, phase="frame")
-    b.hides(wing, (-7.9, 7.9), (0, 1), rows=3, cols=3, nu=3, nv=1)
-    b.hides(right, (-2.6, 7.9), (0, 1), rows=3, cols=2, nu=3, nv=2)
+    for i in range(6):
+        b.rafter(wing, FRONT - .3 + i * 2.2, phase="frame")
+    b.hides(wing, (FRONT - .9, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=1)
+    b.hides(right, (-2.6, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=2)
     # the great door under a round head of clay
-    b.door((6.4, -7.0, 0), (0, -1, 0), 2.9, 4.4, "terrace", .4, True, False)
-    b.leaf("archdoor", (6.4, -7.0, 0), (0, -1, 0), 2.9, 4.4, "trim", True, .12)
-    b.opening((4.25, -7.36, 3.3), (0, -1, 0), .55, .8)
+    b.door((6.2, FRONT - .1, 0), (0, -1, 0), 2.9, 4.4, "clay", .4, True, False)
+    b.leaf("archdoor", (6.2, FRONT - .1, 0), (0, -1, 0), 2.9, 4.4, "trim", True, .12)
+    b.opening((4.35, FRONT, 3.3), (0, -1, 0), .4, .7, stand=.32)
     # the post of the gable and its horns
     b.log((CX, -3.1, FLOOR - .2), (CX, -3.1, 12.0), .5, 0, ((7.9, 4), (6.9, 3)), "wall", n=9)
     b.antlers((CX, -3.1, 12.1), .62, .2)
     for e in (-1, 1):
-        b.log((CX, -3.0, 9.7), (CX + e * 2.6, -2.3, 10.9), .17, phase="trim", n=5)
+        b.log((CX, -3.0, 9.7), (CX + e * 2.6, -2.3, 10.7), .17, phase="trim", n=5)
     # the horns along the stair
     for i in range(4):
         t = i / 3
@@ -297,7 +350,7 @@ def level_4(b, level=4):
     for p in (vec(-5.0, -5.0, 2.8), vec(-8.4, -3.4, 2.8)):
         b.horn(p, p + vec(.35, 0, 2.6), .33, (-.45, 0, .1), 7, 5)
     b.shield((TERRACE[0] - .16, -3.0, 1.75), (-1, 0, 0), .92)
-    b.hull((3.3, 9.3), (-7.3, 7.9), (0, 8.8), (0, 0))
+    b.hull((3.3, 9.3), (FRONT - .4, 7.9), (0, 8.8), (0, 0))
 
 
 def turret(b, x, y, r, z0, z1, tip, horn):

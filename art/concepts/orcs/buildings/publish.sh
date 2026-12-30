@@ -16,7 +16,7 @@ for l in "${@:-1}"; do
   case $what-$l in
     views-1) sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png
       for s in 1 2; do p=$([ $s = 1 ] && echo 0.3 || echo 0.56); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
-        magick "$h/at-$p-eye.png" "$h/at-$p-front.png" "$h/at-$p-back.png" +append "$tmp/c$s/sheet.png"; cp "$h/at-$p.png" "$tmp/c$s/in-game.png"
+        magick \( "$h/at-$p-sheet-front.png" "$h/at-$p-sheet-corner.png" "$h/at-$p-sheet-back.png" -background white -alpha remove -trim +repage -resize 1300x1300 -gravity center -extent 1400x1400 \) +append "$tmp/c$s/sheet.png"; cp "$h/at-$p.png" "$tmp/c$s/in-game.png"
         new concept stage-$s "$t" "The work at $p of the way, with scaffold, crane and stock; in-game.png is the camera of the match" "$tmp/c$s/sheet.png" "$tmp/c$s/in-game.png"
         sides s$s "at-$p-"; new views stage-$s "$t: quatro lados" "The same work from its four sides" "$tmp/s$s"/{front,left,back,right}.png; done ;;
     views-*) sides b ""; new views "level-$l" "Nível $l: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png ;;

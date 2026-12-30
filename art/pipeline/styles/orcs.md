@@ -116,7 +116,8 @@ with rope and one crane of logs. Straw, hide, horns and skulls come last, in sta
 - `views/body`, `views/level-2`, `views/level-3` of the Orchold and `views/body` of the Shaman's Hut are partly mirrored: draw them again
   before the 3D; the sheet counts.
 - The sheets of the Orchold 2 to 5 have no view from behind.
-- In the side views of the Orchold 4 and 5 the terrace stands out in front of the wing; on the sheet their fronts are flush. The sheet counts.
+- The front drawing of the Orchold 2 to 5 shows terrace and wing flush; their corner views and WBC2 show the terrace standing out, with
+  shields round its corner. The model follows those two (reviewer of T667).
 - The Gobshooter has no right side of its own; the crank is missing there.
 - The blue is turquoise on the Hovel, Goblin Tower and Battleyard and violet on the walls: use #2F5FA8 in the models.
 - The Orc has a strip of cloth on both wrists in the T-pose; right is the sheet, only his right wrist.

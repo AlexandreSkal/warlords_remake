@@ -465,7 +465,7 @@ def on_picture(face, mat, most=3.0):
     todo = [Face(face.co, q, face.no)]
     parts = max(1, math.ceil(tile / most))
     for k in range(2):
-        lo, hi = math.floor(todo[0].uv[:, k].min() + 1e-6) if todo else 0, max((math.ceil(f.uv[:, k].max() - 1e-6) for f in todo), default=0)
+        lo, hi = min((math.floor(f.uv[:, k].min() + 1e-6) for f in todo), default=0), max((math.ceil(f.uv[:, k].max() - 1e-6) for f in todo), default=0)
         for m in np.arange(lo * parts + 1, hi * parts) / parts:
             new = []
             for f in todo:

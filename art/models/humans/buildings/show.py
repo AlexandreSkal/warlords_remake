@@ -21,6 +21,45 @@ VIEWS = {"game": (38, 0, 1400, 1000), "front": (38, -28, 1000, 1000), "back": (3
 PLAIN = getattr(textures, "PLAIN", 0)              # sides as large as this on an empty background, instead of the grey one
 if PLAIN:
     VIEWS.update({k: (*v[:2], PLAIN, PLAIN) for k, v in VIEWS.items() if k.startswith("body")})
+VIEWS.update({"sheet-front": (14, 0, 1400, 1400), "sheet-corner": (32, -40, 1400, 1400), "sheet-back": (32, 140, 1400, 1400)})  # empty background
+FRAME = None                                        # x, y and metres seen by every side: frame=x,y,metres among the views
+FIGURE = None                                       # someone to measure by: figure=<glb>,<metres high>,x,y among the views; not in the sides
+
+
+def options(views):
+    global FRAME, FIGURE
+    for v in [v for v in views if "=" in v]:
+        views.remove(v)
+        k, v = v.split("=", 1)
+        if k == "frame":
+            FRAME = tuple(map(float, v.split(",")))
+        else:
+            v = v.split(",")
+            FIGURE = v[0], *map(float, v[1:])
+    return views
+
+
+def figure():
+    """The figure in the scene; the objects to hide in the pictures of the sides."""
+    if not FIGURE:
+        return []
+    file, high, x, y = FIGURE
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=file)
+    new = [o for o in bpy.data.objects if o not in before]
+    bpy.context.view_layer.update()
+    skin = [o for o in new if o.type == "MESH" and len(o.data.vertices) > 200]
+    graph = bpy.context.evaluated_depsgraph_get()
+    z = np.array([(o.matrix_world @ v.co)[:] for o in skin for v in o.evaluated_get(graph).data.vertices])
+    from mathutils import Matrix
+    k = high / np.ptp(z[:, 2])
+    move = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(-20), 4, "Z") @ Matrix.Scale(k, 4) @ Matrix.Translation((-z[:, 0].mean(), -z[:, 1].mean(), -z[:, 2].min()))
+    for o in new:
+        if o.parent is None:
+            o.matrix_world = move @ o.matrix_world
+        if o.type == "MESH" and o not in skin:
+            o.hide_render = True
+    return skin
 
 
 def picture(path, colour):
@@ -119,6 +158,8 @@ def camera(sc, low, high, tilt, turn, w, h, close=1.0, flat=False):
     fov = math.radians(30)
     cam.data.angle = fov
     far = wide / 2 / math.tan(fov / 2) + (0 if flat else abs(pts @ back).max() * .5)
+    if flat and FRAME:
+        c, wide = np.array((FRAME[0], FRAME[1], FRAME[2] * .47)), FRAME[2] * w / max(h, w)
     if flat:
         cam.data.type, cam.data.ortho_scale = "ORTHO", wide * max(1, h / w)
     from mathutils import Matrix
@@ -145,11 +186,12 @@ def work_pictures(a):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import work
     file, tex, out = Path(a[0]), Path(a[1]), Path(a[2])
+    a[3:] = options(a[3:])
     out.mkdir(parents=True, exist_ok=True)
     d = dict(np.load(file))
     crane = work.saved_crane(json.loads(Path(str(file).replace("-going-up.npz", ".json").replace("-upgrade.npz", ".json")).read_text()))
     sc, mat = stage(), material(tex)
-    floor = ground()
+    floor, who = ground(), figure()
     low, high = moment(d, crane, .9)[0][..., :3].reshape(-1, 3), None
     low, high = low.min(0), low.max(0)
     if PLAIN:                                       # the crane and its load too
@@ -160,9 +202,11 @@ def work_pictures(a):
     for v in a[3:]:
         view, p = v.split(":") if ":" in v else ("game", v)
         ob = mesh(*moment(d, crane, float(p)), mat)
-        body = view.startswith("body")
-        floor.hide_render, sc.render.film_transparent = body, bool(body and PLAIN)
-        camera(sc, low, high, *VIEWS[view], close=1.0 if body else .84, flat=body)
+        body = view.startswith(("body", "sheet"))
+        for o in who:
+            o.hide_render = body
+        floor.hide_render, sc.render.film_transparent = body, bool(body and (PLAIN or 'sheet' in view))
+        camera(sc, low, high, *VIEWS[view], close=1.0 if body else .84, flat=view.startswith("body"))
         sc.render.filepath = str(out / f"at-{p}{'' if view == 'game' else '-' + view}.png")
         bpy.ops.render.render(write_still=True)
         bpy.data.objects.remove(ob)
@@ -173,17 +217,20 @@ def main():
     if not a[0].endswith("-light.npz"):
         return work_pictures(a)
     d, tex, out = np.load(a[0]), Path(a[1]), Path(a[2])
+    a[3:] = options(a[3:])
     out.mkdir(parents=True, exist_ok=True)
     sc = stage()
     mesh(d["t"], d["mark"], material(tex))
-    floor = ground()
+    floor, who = ground(), figure()
     p = d["t"][..., :3].reshape(-1, 3)
     for v in a[3:] or ["game", "front", "back", "eye"]:
         tilt, turn, w, h = VIEWS[v]
-        body = v.startswith("body")
+        body = v.startswith(("body", "sheet"))
+        for o in who:
+            o.hide_render = body
         floor.hide_render = body
-        sc.render.film_transparent = bool(body and PLAIN)
-        camera(sc, p.min(0), p.max(0), tilt, turn, w, h, flat=body)
+        sc.render.film_transparent = bool(body and (PLAIN or 'sheet' in v))
+        camera(sc, p.min(0), p.max(0), tilt, turn, w, h, flat=v.startswith("body"))
         sc.render.filepath = str(out / f"{v}.png")
         bpy.ops.render.render(write_still=True)
 
