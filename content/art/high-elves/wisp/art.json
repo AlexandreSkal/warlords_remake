@@ -1,0 +1,178 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "wisp",
+  "name": "Wisp",
+  "unitId": "wisp",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.542Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3239635,
+              "sha256": "b5380bd2ad758e25d6e59f2d1ab2fde3db50e88d5ac2aeaafaf0b948ca804f9b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3029119,
+              "sha256": "29b010c689d1faf4569ed0ef76d51d71c91da26016bf5402d03aceab49d4215a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: glass sphere, golden core, blue crystal"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Esfera de Vidro e Núcleo de Ouro"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.637Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2421604,
+              "sha256": "6642911eec1046fd05ee00f9eaae9e870e377458e5eca3c811566ba00e967245"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3239635,
+              "sha256": "b5380bd2ad758e25d6e59f2d1ab2fde3db50e88d5ac2aeaafaf0b948ca804f9b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3029119,
+              "sha256": "29b010c689d1faf4569ed0ef76d51d71c91da26016bf5402d03aceab49d4215a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: glass sphere, golden core, blue crystal"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.791Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1998840,
+              "sha256": "990e72a0b1644b4c417a3b8512f8ee1692217cf7590d9f94484a0a40528176dc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.853Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1998840,
+              "sha256": "990e72a0b1644b4c417a3b8512f8ee1692217cf7590d9f94484a0a40528176dc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1558312,
+              "sha256": "6ece1f5f497ebd7ab2bfb12e161f0384371f53166ddeff0959c1dd84d3a16e8f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1960035,
+              "sha256": "73fa612818b914017ecdef51876d5a5672e07b7e09488ac8b2c8d3e61eafd52f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1675950,
+              "sha256": "5d367933555a31e9c3f943fd11374ba324ab72d8c652def214dffc23fcf97168"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
