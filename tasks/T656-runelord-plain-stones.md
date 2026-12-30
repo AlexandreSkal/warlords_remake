@@ -43,6 +43,9 @@ front and none the one behind, unless the first stone kills him: "algo mais natu
 - Stones already in the air when the target falls fly on past him and may miss the one behind: they come from both sides of the RuneLord.
 - He still casts by himself with 3 enemies within 6 cells, or any when he is weak, as in WBC2.
 
+- After the merge 235 of 236 tests of `Warlords.Game` pass in the primary checkout, and the 414 of the Hub.
+- **Left to run:** `Warlords.Game.Hud.Screen.Upgrade`: it asks for 22 GB and was refused (15.5 to 19.6 GB could be taken).
+
 ## Review
 
 No independent critic ran.
