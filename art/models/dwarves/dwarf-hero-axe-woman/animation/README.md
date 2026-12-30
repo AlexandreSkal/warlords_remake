@@ -30,4 +30,4 @@ python3 film.py <out dir> <renders dir> [<clip> ...]
   checks of the cape (how much is inside her, and no jumps).
 - The WBC2 reference is the Dwarf Hero's unit, ADHX: she has none of her own. `-vs-wbc2` films hold WBC2 art: media folder only, never git.
 - T700: all six again on the new body. Points of the cape inside her: 12% more than in the T-pose allowed, 10 before (Attack, frame 4: not to be seen).
-- Not seen in Unreal.
+- In Unreal: `unreal/units/dwarf-hero-axe-woman.json`; play with `?Body=axe-woman` or the layout "The Axe Woman".

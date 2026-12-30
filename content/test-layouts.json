@@ -14,6 +14,8 @@
     {"name": "Defend a free base", "text": "Build and train at one click while a Knight plays by the normal rules and attacks.", "opponent": "knight", "free": true, "instant": true, "unlocked": true, "noLimit": true},
     {"name": "Normal rules, nobody attacks", "text": "Prices and times as in a match, against a side that does nothing.", "opponent": "none"},
     {"name": "500 against 500", "text": "Two armies meet on open ground. No bases.", "map": "L_Field", "battle": 500, "armies": 2},
-    {"name": "Eight armies of 200", "text": "Eight sides at once, 1,600 units. Heavy for the computer.", "map": "L_Field", "battle": 200, "armies": 8}
+    {"name": "Eight armies of 200", "text": "Eight sides at once, 1,600 units. Heavy for the computer.", "map": "L_Field", "battle": 200, "armies": 8},
+    {"name": "The Axe Woman", "text": "Your hero has the body of the Axe Woman. Everything is free and nobody attacks.", "body": "axe-woman", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true},
+    {"name": "The Rune Elder", "text": "Your hero has the body of the Rune Elder. Everything is free and nobody attacks.", "body": "rune-elder", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true}
   ]
 }

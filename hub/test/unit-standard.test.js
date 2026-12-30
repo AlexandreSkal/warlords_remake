@@ -98,6 +98,30 @@ test('every unit in the game is inside the standard', async () => {
   assert.deepEqual(units.filter(unit => unit.problems.length), []);
 });
 
+test('a hero may hold his weapon as a piece of its own', () => {
+  const pieces = { meshes: 2, materials: 2 };
+  assert.equal(problems(pieces).length, 2);
+  const hero = (change, heroArt = ['dwarves/dwarf-runner']) => checkUnits({ ...standard, heroArt }, { units: [{ ...light, ...change }] }, speeds, steps)[0].problems;
+  assert.deepEqual(hero(pieces), []);
+  assert.equal(hero({ ...pieces, meshes: 3 }).length, 1);
+  assert.equal(hero({ ...pieces, triangles: 6001 }).length, 1);
+});
+
+test('a body of a hero moves at the speed of the hero in the balance', async t => {
+  const content = await mkdtemp(join(tmpdir(), 'warlords-bodies-'));
+  t.after(() => rm(content, { recursive: true }));
+  for (const folder of ['art/dwarves', 'balance/units', 'mechanics']) await mkdir(join(content, folder), { recursive: true });
+  const write = (file, value) => writeFile(join(content, file), JSON.stringify(value));
+  await write('art/unit-standard.json', { ...standard, art: { [blueprint]: 'dwarves/second-body' } });
+  await write('art/dwarves/style.json', { heroBodies: [{ id: 'one', art: 'dwarf-hero' }, { id: 'two', art: 'second-body' }] });
+  await write('balance/units/dwarf-hero.json', { id: 'dwarf-hero', stats: { speed: 8 } });
+  await write('mechanics/move-speed.json', { tables: [{ id: 'step', rows: steps.map((ms, speed) => [speed, ms]) }] });
+  await write('art/unreal-units.json', { units: [{ ...light, meshes: 2, materials: 2 }] });
+  const [unit] = (await loadUnitStandard(content)).units;
+  assert.deepEqual(unit.problems, []);
+  assert.equal(unit.movement.needs, 421);
+});
+
 test('a far version is only judged when there are enough of them', () => {
   assert.equal(problems({ versions: 1, farVertices: 9000 }).length, 1);
 });

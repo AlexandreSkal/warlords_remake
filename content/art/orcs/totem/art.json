@@ -43,9 +43,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T18:54:12.050Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1436,8 +1433,8 @@
       "title": "Picture on the cards"
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1563,13 +1560,144 @@
             "model": "Unreal Engine 5.9"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:49:47.203Z",
+          "author": "claude",
+          "note": "Answers v002: start, end and misses of the lightning, see vfx/attack v002. in-game and in-match: a Pegasus and a Griffon struck in a real match; in-game.mp4: five strikes by the rules, the second and third pictures of a miss go into the ground beside the Griffon; in-game-building.mp4: the construction by Progress. Stages, ruin and red side as in v001.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1842140,
+              "sha256": "6b15c86e43f1bbfc3737c6032fe67969341898512d429bd21e3362ee32a073f2"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992277,
+              "sha256": "de9f94e9cc7de1f7aeca0dd94e24d5cc1fd94b43d8b57a545dae500e5585234c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3414266,
+              "sha256": "615f623b2ca200240fc076ac83643a11e569a5208b25d1d9775cf5f606712081"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220880,
+              "sha256": "9f2fe64728f66ce2b6b02cdfb804a09ee223585164d32603b61efbef674cb577"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4285390,
+              "sha256": "0af61f33ddabf8789a08411fb49f4885ac7fc3ade6369366fb9c747aeab968a2"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299560,
+              "sha256": "7a3aac50aeaaa7d3faf09c5defc57d27693a95b196d8f60cd646c52a88fe8ca5"
+            },
+            {
+              "name": "in-game-building.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1946278,
+              "sha256": "54db0983cacaf09acd481c8f3bf277780cc6af1d58b6754abe984a908a4fe76a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:01:04.882Z",
+          "author": "claude",
+          "note": "Answers v003: the beam stays in the flier it struck until it is gone. in-game.mp4: four strikes by the rules, all hits, a Pegasus and a Griffon; in-match is the picture of v003, at the moment of a strike; in-game-building.mp4: the construction by Progress. Stages, ruin and red side as in v001.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1845565,
+              "sha256": "8cbe87ad948b50e42e22f5291e23e116eef08f4472768c2a06c6d2d32dbc6d92"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992277,
+              "sha256": "de9f94e9cc7de1f7aeca0dd94e24d5cc1fd94b43d8b57a545dae500e5585234c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3081608,
+              "sha256": "ecce20780c6fa27a69e35e3ee7e3eaf0080e370f8cf787a4883aa73ca9ba8b49"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220880,
+              "sha256": "9f2fe64728f66ce2b6b02cdfb804a09ee223585164d32603b61efbef674cb577"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4285390,
+              "sha256": "0af61f33ddabf8789a08411fb49f4885ac7fc3ade6369366fb9c747aeab968a2"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299560,
+              "sha256": "7a3aac50aeaaa7d3faf09c5defc57d27693a95b196d8f60cd646c52a88fe8ca5"
+            },
+            {
+              "name": "in-game-building.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1946278,
+              "sha256": "54db0983cacaf09acd481c8f3bf277780cc6af1d58b6754abe984a908a4fe76a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Four strikes in a real match, all in the body of the flier until the beam is gone; stages, ruin, colour and construction as approved in v001",
+            "date": "2026-12-30T23:05:22.896Z"
+          }
         }
       ],
       "title": "Totem in the game"
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1600,6 +1728,69 @@
             "reused": "effects library: lightning (Lightning of the Titan)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:49:47.080Z",
+          "author": "claude",
+          "note": "Answers v001: the beam starts in front of the eye on the side of its target and clears the cheek at every angle (test of 24 directions in Orcs.Towers); it ends in the chest of the flier as its clip shows it in that moment; one that misses goes on into the ground. Two strikes at each of three Griffons, all in the picture. Damage, range, speed and the drawing of the lightning are unchanged. Cost: one look at the clip for each strike, 2.7 microseconds.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2209920,
+              "sha256": "8ae6f2c25b7fe8d51151e9befddeb7ed16fab34d099d6e4b8a983e4c018184e0"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1840579,
+              "sha256": "fcd24534c0d6df48515422ed26719f51aa68c33923f64f7851c9b909d3a820f3"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9",
+            "reused": "effects library: lightning (Lightning of the Titan)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T23:01:04.761Z",
+          "author": "claude",
+          "note": "Answers v002: end, flash and light of the beam stay in the chest of the flier for as long as they are seen, also while it falls (test Effects.Lightning moves and kills one under the beam). Two strikes at each of three Griffons. Damage, range, speed and the drawing of the lightning are unchanged. Cost: 2.7 microseconds a frame for each beam on a flier.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2235003,
+              "sha256": "dd1550695baf599e5bb6c949643b955c91fe484cedb9206474861d14b65418a8"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1838891,
+              "sha256": "d73af7ab5aadc4b63dc91efbae98239f39466b98ab23af1ad6675dfaa03b2b68"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9",
+            "reused": "effects library: lightning (Lightning of the Titan)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The lightning leaves the eye on the side of its target, ends in the body of the flier and follows it until it is gone; no damage, speed or range changed",
+            "date": "2026-12-30T23:05:22.825Z"
+          }
         }
       ],
       "title": "Lightning of the Totem"

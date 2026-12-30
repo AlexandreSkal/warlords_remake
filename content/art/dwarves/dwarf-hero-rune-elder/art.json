@@ -1001,6 +1001,63 @@
             "model/light@v005"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:13:39.505Z",
+          "author": "claude",
+          "note": "In the Unreal game, a real match on L_Match: beside a Dwarf Runner, a Crossbow and the Dwarf Lord; selected; at the usual distance; after a fight; fallen. The film walks, fights and dies. The card still shows the old picture of the Dwarf Hero (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3935626,
+              "sha256": "e09b4d13fad7555d73c00d48973bdafc45f886cd58a58cc71d316b7944b60b33"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3825227,
+              "sha256": "9c983d39a4dc4492571c1ed90dec0e75dae964f4bc368ea74e83037b2cf7952b"
+            },
+            {
+              "name": "in-match-hud.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3812330,
+              "sha256": "14bc7a6becedda42fc72cea1c8a7df31edd3ff7e76f8483d19c2d3d41fb49595"
+            },
+            {
+              "name": "in-game-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992327,
+              "sha256": "393b6541a41aa9bc860434a39f827c3913902f4976747a5a04716a08e418ddcf"
+            },
+            {
+              "name": "in-game-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4039880,
+              "sha256": "df62d5fe84077df97abd39027e183b5cd8e963bf1d2ae1b8f1ef8310c53c61af"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1735867,
+              "sha256": "f5e171f687c957d8dc689650c627f536421964b30ca78c1d7878c501cc9fa430"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/dwarf-hero-rune-elder.json; L_Match, ?Body=rune-elder"
+          },
+          "verdict": null,
+          "code": "VA04"
         }
       ],
       "title": "Modelo montado"
@@ -1639,6 +1696,21 @@
     "light": {
       "done": "2026-12-28T23:54:07.825Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T23:14:16.150Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T23:14:16.281Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T23:14:16.410Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

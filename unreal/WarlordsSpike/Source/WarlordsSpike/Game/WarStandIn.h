@@ -26,6 +26,8 @@ namespace WarStandIn
 {
 	/** The Blueprint named by unreal/units/<Type>.json, or AWarStandInUnit. */
 	WARLORDSSPIKE_API UClass* UnitClass(FName Type);
+	/** The unit art of a body the hero of a race can have (`heroBodies` in content/art/<Race>/style.json); none when there is no such body. */
+	WARLORDSSPIKE_API FName HeroBody(FName Race, FName Id);
 	/** One of the engine's plain shapes: Cube, Cylinder, Cone, Sphere; 100 cm wide, origin in its middle. */
 	WARLORDSSPIKE_API UStaticMesh* Shape(const TCHAR* Name);
 	/** Paints a plain shape. */

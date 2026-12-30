@@ -54,3 +54,12 @@ Third part (2026-12-30): the owner said "pode prosseguir" to the bodies and face
   stretch only of skin that shows, the robe 4 cm more. New in both: nothing may be seen from behind (it found the coat of the woman inside out).
 - Mended: pattern on her collar, cape that opened on the arm, sides of his robe, where boot and robe were one wall.
 - Not done: Unreal (T616 has the import of loose weapons), portraits with her new face, the face lines of `style.json`. No independent reviewer.
+
+Fourth part (2026-12-30): Unreal and portraits.
+
+- The Unreal code is that of T616 (`61a7e71c`), merged with `rest` (T681) and the race choice of the menu (T697); the Rune Elder added to it.
+  With another race the body of a layout goes. Both units pass the import limits: 5,996 and 5,998 triangles, 34 and 33 bones, two meshes.
+- Portraits c, o, p, q (`hero-portraits` v003) drawn after the approved face, by `art/concepts/dwarves/hero-looks/women-faces/draw.sh`.
+  The "Women" and "Proportions" lines of `style.json` and the base prompt of the race no longer ask for the refused face. The proof pictures
+  of the base prompt are still those of the old text.
+- The Flow of `hero-portraits` asked to pick one for ever. Now each is approved, and then it ends.

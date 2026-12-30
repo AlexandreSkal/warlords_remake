@@ -452,6 +452,12 @@ scripts/headless.sh "scripts/ue/build_terrain_look.py --armies" ../art/pipeline/
 LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 ```
 
+- `gear` in the unit's file (T616, first the Axe Woman) lists what a hero holds as a piece of its own, because it must
+  be able to change (owner, 2026-12-28): `name`, `object` in the blend, `bone`, `textures`. It becomes `SK_<gear>` on the
+  skeleton of the body, following only that bone, in a component of its own in the Blueprint; `RTSUnitRenderer` plays the
+  same clip on both. `heroLimits` in `content/art/unit-standard.json` allows one such piece, and its triangles count.
+  `balance` names the unit whose speed another body of a hero has. A checkout made before T700 needs the Axe Woman and the
+  Rune Elder exported and imported (`units/dwarf-hero-{axe-woman,rune-elder}.json`), or its hero falls back to the Dwarf Hero.
 - The clips blend of the Runner comes from
   `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
 - Unreal finds no valid bind pose in the file with the clips and takes the first frame of Idle for it ("rebind using the time zero
@@ -709,7 +715,7 @@ Solids by script like those of the Humans, with the same `work.py`, `export.py` 
 A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard, Hovel, Shaman's Hut, Totem): `kit/run.py ruin` in place of `make_rubble.py`.
 A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
-`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target.
+`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target. The third number is how far to the side it starts at a target behind it, so that its head does not hide the beam.
 
 ## Mines: the Ore Mine (T381)
 

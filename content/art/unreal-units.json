@@ -1,8 +1,35 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T22:34:40Z",
+  "audited": "2026-12-30T23:02:20Z",
   "units": [
+    {
+      "blueprint": "/Game/Warlords/AxeWoman/BP_AxeWomanUnit",
+      "name": "BP_AxeWomanUnit",
+      "meshes": 2,
+      "materials": 2,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5996,
+      "vertices": 7579,
+      "farVertices": 582,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 81
+        },
+        {
+          "clip": "Run",
+          "speed": 435
+        }
+      ],
+      "movingClips": []
+    },
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
       "name": "BP_BallistaUnit",
@@ -998,6 +1025,33 @@
         {
           "clip": "Run",
           "speed": 356
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/RuneElder/BP_RuneElderUnit",
+      "name": "BP_RuneElderUnit",
+      "meshes": 2,
+      "materials": 2,
+      "bones": 33,
+      "topBone": "root",
+      "triangles": 5998,
+      "vertices": 6758,
+      "farVertices": 558,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 90
+        },
+        {
+          "clip": "Run",
+          "speed": 404
         }
       ],
       "movingClips": []

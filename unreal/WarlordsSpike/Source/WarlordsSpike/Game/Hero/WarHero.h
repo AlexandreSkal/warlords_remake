@@ -23,6 +23,9 @@ struct WARLORDSSPIKE_API FWarHero
 	/** Points of each EWarSkill on top of what his attributes give. */
 	UPROPERTY() int32 Extra[10] = {};
 
+	/** The body he wears, by its id in `heroBodies` (content/art/<race>/style.json), none for his own: looks only, chosen for the match and not saved. */
+	FName Body;
+
 	/** Experience at which the level after his begins; 0 at the last. */
 	int32 Next() const;
 	/** Adds experience and the levels it reaches. */

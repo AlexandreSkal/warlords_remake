@@ -25,6 +25,8 @@ struct FWarLayout
 	int32 Armies = 2;
 	/** The race of the player; none: the Dwarves. */
 	FName Race;
+	/** The body of the player's hero, by its id in `heroBodies` (content/art/<race>/style.json); empty: his own. */
+	FString Body;
 	/** Saved from the menu, not part of the game. */
 	bool bOwn = false;
 
@@ -84,7 +86,8 @@ public:
 	FString OpponentName() const;
 
 	void Choose(int32 Which);
-	void ChooseRace(FName Race) { Edited.Race = Race == TEXT("dwarves") ? NAME_None : Race; }
+	/** The body of a layout is one of the Dwarf Hero: with another race it goes. */
+	void ChooseRace(FName Race);
 	void Switch(EWarCheat Cheat);
 	void SwitchUnits();
 	void NextMap();
