@@ -391,7 +391,7 @@
     {
       "id": "minotaur-body",
       "name": "Large Minotaur",
-      "summary": "King and Hero were drawn with the same body, horns, belt, leg fur and spiked anklets. They have no 3D yet: one body, two sets of pieces.",
+      "summary": "King and Hero were drawn with the same body, horns, belt, leg fur and spiked anklets. The approved views went further apart (build, horns, mane, hooves, cape worn on the body), so each got a model of his own (T655); they share skeleton and clips. Another large Minotaur starts from one of the two.",
       "base": {
         "art": "minotaurs/minotaur-king",
         "slot": "model/body"
@@ -404,13 +404,13 @@
         },
         {
           "unit": "minatour-hero",
-          "how": "base",
-          "own": "blue cape on one shoulder, golden bands, standard"
+          "how": "motion",
+          "own": "body of his own: leaner, dark hooves, blue cape on one shoulder, golden bands, standard"
         },
         {
           "unit": "minotaur",
           "how": "motion",
-          "own": "the model in the game is of the older design; a new one starts from this body"
+          "own": "the model in the game is of the older design; the new one (T655) has a body of his own"
         },
         {
           "unit": "horned-skull",
