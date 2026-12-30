@@ -40,6 +40,11 @@
       "done": "2026-12-30T16:42:47.605Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T16:45:31.993Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -2627,8 +2632,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2797,13 +2802,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Loop closes, no arm in a flap",
+            "date": "2026-12-30T16:45:30.919Z"
+          }
         }
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2972,13 +2982,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Wheels roll evenly at 148 cm/s, tail foot clear",
+            "date": "2026-12-30T16:45:31.071Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3147,13 +3162,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Wheels roll at 295 cm/s, 0.97 for the balance",
+            "date": "2026-12-30T16:45:31.263Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3322,13 +3342,18 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Order of WBC2, 2.08 s, next goblin clear of winch and flaps; remark: he grows in the open at frames 35-37",
+            "date": "2026-12-30T16:45:31.538Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3497,7 +3522,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "One steady fall, nothing passes through anything, wreck on the ground; remark: hard landing without a bounce",
+            "date": "2026-12-30T16:45:31.712Z"
+          }
         }
       ]
     },
@@ -3585,6 +3615,41 @@
             "animation/attack@v002"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:45:33.166Z",
+          "author": "claude",
+          "note": "Drawn over a render of our own models at one true scale (layout.py): wheel, goblin and soldiers keep their sizes; both ropes run from the knobs to the sides of the seat; eight soldiers of one kind and size; the burst is two metres wide; dent and clods under the dead goblin, who lies on his belly as in the game.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1286891,
+              "sha256": "bcb9c3e049d01eff909c89c9ebbf67b148adba1af9b8cd13ae46e01bfab4f78d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3358980,
+              "sha256": "36d1330d59dfe860ffb9b825d6537015fd7e4f223878e9f068571e989ce4ae92"
+            }
+          ],
+          "tool": {
+            "name": "Codex ImageGen",
+            "script": "art/concepts/orcs/gobshooter/vfx"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA02"
         }
       ]
     }
