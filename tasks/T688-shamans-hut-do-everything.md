@@ -71,5 +71,6 @@ Three reuse checks were refused. The marks were right in the third; it refused t
 - Card: `picture/card` v001 painted, passed by the reviewer and in the game (WBC2 view, night of the buildings). Remark: the blue flag leans to violet.
 - VFX: nothing to make; the hut does not attack and casts nothing. The green steam belongs to the building.
 - Tripo: no credit spent.
+- Checked in the primary checkout after the merge: `Warlords.Game.Buildings` and `Warlords.Game.Orcs` (20 tests) pass, Hub 414 of 414.
 - Unfinished: the light model has 9,851 triangles; the back face check gave 41 of 81,737 rays, just over its limit (0.05 %).
 
