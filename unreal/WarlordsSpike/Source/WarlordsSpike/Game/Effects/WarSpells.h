@@ -33,9 +33,9 @@ public:
 	/** Rings of fire that still roll. */
 	int32 Rings() const { return Fronts.Num(); }
 	/** Those with the embers of Resist Fire on them. */
-	int32 Warded() const { return On(false); }
+	int32 Warded() const { return Kept(false); }
 	/** Those who burn with the rage of Berserker. */
-	int32 Raging() const { return On(true); }
+	int32 Raging() const { return Kept(true); }
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void OnWorldBeginPlay(UWorld& World) override;
@@ -71,7 +71,7 @@ private:
 	struct FWard { TWeakObjectPtr<const UWarBody> Body; float Owed = 0.f; bool bRage = false; };
 
 	double Now() const;
-	int32 On(bool bRage) const { return Algo::CountIf(Wards, [bRage](const FWard& Each) { return Each.bRage == bRage; }); }
+	int32 Kept(bool bRage) const { return Algo::CountIf(Wards, [bRage](const FWard& Each) { return Each.bRage == bRage; }); }
 	int32 Add(const FPiece& New);
 	void Write(int32 Index);
 	void Shatter(const FVector& At, const FVector& Way, int32 Count);
