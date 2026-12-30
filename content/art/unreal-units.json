@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T19:48:28Z",
+  "audited": "2026-12-30T22:02:53Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -490,6 +490,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/GoblinShaman/BP_GoblinShamanUnit",
+      "name": "BP_GoblinShamanUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 26,
+      "topBone": "root",
+      "triangles": 5965,
+      "vertices": 5810,
+      "farVertices": 498,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 87
+        },
+        {
+          "clip": "Run",
+          "speed": 393
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Gobshooter/BP_GobshooterUnit",
       "name": "BP_GobshooterUnit",
       "meshes": 1,
@@ -647,6 +674,33 @@
         {
           "clip": "Run",
           "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Kobold/BP_KoboldUnit",
+      "name": "BP_KoboldUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5928,
+      "vertices": 4601,
+      "farVertices": 362,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 432
         }
       ],
       "movingClips": []

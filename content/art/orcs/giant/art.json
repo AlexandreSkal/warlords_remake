@@ -956,6 +956,62 @@
             "model/light@v004"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:23:03.931Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3898994,
+              "sha256": "ad2cf9af0cd0f5787ab6e5873c336964775fa06fc126356ca63509fa8410a24e"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2842551,
+              "sha256": "bed11de030c8945b9bc1b7b9f153e1165d23e957940d04cfcc02225292d2ffa3"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2842901,
+              "sha256": "562af44267531396f585506ce1519a87bb32b3287d0ef24c0fbc65af9958f9c0"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2926889,
+              "sha256": "7648485edd2e80e509b81a8fd39888a89adf0d108d70eadce0586780f32671e8"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3523902,
+              "sha256": "41178cc71e172a916f7a5b22e3f497e3ca07a75613aeaa0656f5dbd1d42d7f03"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/giant.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
