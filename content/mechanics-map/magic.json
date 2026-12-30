@@ -259,7 +259,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The RuneLord and the three mages of the Humans (T662)."
+        "note": "The RuneLord, the three mages of the Humans (T662), the Goblin Shaman and the Harpy (T666)."
       }
     },
     {
@@ -279,7 +279,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The three mages of the Humans, two spells each (T662). Ring of Fire hurts when its front arrives, and units only. Hand of Ice is one shard for each enemy, which strikes the first on its way. Cure ends terror, awe and chaos: there is no poison or disease yet."
+        "note": "The three mages of the Humans, two spells each (T662). Ring of Fire hurts when its front arrives, and units only. Hand of Ice is one shard for each enemy, which strikes the first on its way. Cure ends terror, awe, chaos, poison and disease. Goblin Shaman: Lightning, Berserker, Light/Darkness; Harpy: Drain Mana (T666)."
       }
     },
     {
@@ -300,7 +300,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "RuneLord and the mages of the Humans, table self-cast of mechanics/spellcaster (T662). Conditions of WBC2, 0x4f84c0 to 0x4f8e40, without its dice."
+        "note": "RuneLord, the mages of the Humans, Goblin Shaman and Harpy, table self-cast of mechanics/spellcaster (T662, T666). Conditions of WBC2, 0x4f84c0 to 0x4f8e40, without its dice."
       }
     },
     {

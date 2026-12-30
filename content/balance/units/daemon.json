@@ -34,7 +34,9 @@
     {
       "mechanic": "fear-effect",
       "params": {
-        "effect": "chaos"
+        "effect": "chaos",
+        "power": 9,
+        "radius": 9
       },
       "note": "Manual: Causes Chaos."
     },

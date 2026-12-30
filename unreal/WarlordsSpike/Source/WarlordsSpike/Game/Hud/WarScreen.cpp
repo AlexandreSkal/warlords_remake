@@ -780,6 +780,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
+	else if (Building && Id == UWarBuildings::CallOf(Building->Type)) { Ask(TEXT("power"), Building, Id); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert"))
 	{
@@ -1026,6 +1027,11 @@ bool AWarScreen::Click(UWarBody* Target, const FVector& Place, bool bQueue)
 		if (!bOwn || Target->IsA<UWarUnit>() || (!bSite && Target->Hits >= Target->MaxHits))
 		{
 			Warn(TEXT("Choose a damaged building of your own"));
+			return false;
+		}
+		if (const FString Never = UWarBuildings::NeverRepairs(Player()->GetWorld()->GetSubsystem<UWarMatch>()->Side(Side())->Race); !bSite && !Never.IsEmpty())
+		{
+			Warn(Never);
 			return false;
 		}
 		Order(bSite ? EWarOrder::Build : EWarOrder::Repair, Target, Place, bQueue);

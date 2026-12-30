@@ -463,7 +463,7 @@ def main():
                     put(part, .71 + .12 * (part.low() - lo) / span + .008 * turn_of(p), AFTER, (0, 0, .5), .014)
         for i, p in enumerate(tops):
             put(p, .80 + .13 * i / max(1, len(tops)), AFTER, (0, 0, .45), .014)
-        for p, a, e in scaffold([(*b.scaffolds[0][:4], 6.6)], plan, (.03, .10), (.92, .97)):
+        for p, a, e in scaffold(getattr(b, "climb", None) or [(*b.scaffolds[0][:4], 6.6)], plan, (.03, .10), (.92, .97)):
             s.piece(p, a, e, (0, 0, .8), .012, leaves=True)
         top = max(p.high() for p in new if p.phase == "wall")
         C = Crane(tuple(C.BASE[:2]), tuple(C.HOOK[:2] - (2.0, 0)), min(top, 14) + 3.6, lambda q: lo + (top - lo) * min(1, max(0, (q - .34) / .30)))

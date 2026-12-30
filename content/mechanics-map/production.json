@@ -196,7 +196,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "From the Training skill of the living hero (T268); no Training research and no Lore."
+        "note": "From the Training skill of the living hero (T268) and the Training research of the Orcs, +10 (T666); no Lore."
       }
     },
     {
@@ -287,7 +287,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "One a match, from a level 5 Citadel. Titan powers are not built."
+        "note": "One a match, from a level 5 Citadel, Palace or Orchold. Titan powers are not built."
       }
     },
     {
@@ -560,7 +560,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Trade research opens trading for a race that needs it; the Dwarves trade without it and are not offered it."
+        "note": "The Trade research opens trading for a race that needs it; the Dwarves trade without it and are not offered it. Ogrelord, Giantlord and Shaman of the Orcs open units and the Totem (T666)."
       }
     },
     {
@@ -600,8 +600,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "All of the Dwarves and of the Orcs (T666); those of the Humans that have an effect (T607)."
       }
     },
     {
@@ -640,8 +640,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Slavehorde: key S or its button on a Prison (T666). No Brood or Sacrifice."
       }
     }
   ]
