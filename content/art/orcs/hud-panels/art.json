@@ -366,9 +366,73 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:34:02.312Z",
+          "author": "claude",
+          "note": "The hero without white leftovers at the boot and the pole and without holes in his plates; pictures taken again after the shaders were ready. The rest as in v001.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match-hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 774991,
+              "sha256": "3a5c209111d3f2dce719ddefeb53e582a31e25695d6fafdac5c26a773a144a42"
+            },
+            {
+              "name": "in-match-hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 739548,
+              "sha256": "6b6571939491c10a2f27c26a046c53633145f06e815a4e08bc92206202238bc9"
+            },
+            {
+              "name": "in-match-citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 782906,
+              "sha256": "65757ef881ea89b2d079616558afa00744419e03a52de23abaac87f432fcff14"
+            },
+            {
+              "name": "in-match-armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 787563,
+              "sha256": "0ba8f5bae9165136019d98b35bf20217dcccb37ee358fccb9207382b47776051"
+            },
+            {
+              "name": "in-match-build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 782591,
+              "sha256": "d4d5622b30fbbd36d2a49261eaf0ad88f5b266a5b6ac25045c0093f74628f040"
+            },
+            {
+              "name": "in-match-spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 757807,
+              "sha256": "ac628655b966f5f7304f0c588f7652c1fd843e7a87424fee3da33a46bdde4bcb"
+            },
+            {
+              "name": "in-match-army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 786482,
+              "sha256": "94bd917aba8ed30b422afd965cf25b7ca2737f5d08ce8be9d93f499733745bed"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA02"
         }
       ],
-      "title": "Na partida"
+      "title": "Na partida, herói bem recortado"
     }
   },
   "steps": {

@@ -41,7 +41,8 @@ HERO = {"humans": "content/art/humans/human-hero/concept/character/v001/characte
 # left, top and side of the square with his face, as parts of the width of the picture. GAPS: white that he closes in, by pixel.
 STANDS = {"orcs": (.440, (.312, .112, .248))}
 GAPS = {"orcs": ((1272, 642), (678, 912), (960, 1794, 200), (576, 1806, 200), (780, 1842, 200), (540, 1872, 200))}  # 200: with the shadow on the floor
-PAINT = {"orcs": ((1200, 230, 1540, 640), (860, 460, 950, 540))}  # white that is paint, and the ring in his nose; what is as white elsewhere is paper seen through mail, ears and cloth
+PAINT = {"orcs": ((1200, 230, 1540, 640), (820, 460, 990, 540), (720, 540, 1090, 1330), (1090, 640, 1240, 800))}  # white that is paint, ring, tusks and the shine of the plates; what is as white elsewhere is paper seen through mail, ears and cloth
+SHADE = {"orcs": ((985, 1790, 1001, 1790, 1002, 1833, 1036, 1857, 1058, 1859, 1066, 1880, 1067, 1902, 1077, 1914, 1085, 1935, 985, 1935), (1280, 1885, 1312, 1885, 1313, 1912, 1320, 1935, 1280, 1935))}  # shapes: the shadow of the floor left beside a boot and the pole
 # How bright the stone stays under the words: that of the Humans is pale, and the poles of the Orcs lie under small letters
 LIGHT = {"humans": .80, "orcs": .85}
 
@@ -86,7 +87,7 @@ def lined(image, *lines):
     return image
 
 
-def figure(path, middle=None, whole=False, gaps=(), paint=()):
+def figure(path, middle=None, whole=False, gaps=(), paint=(), shade=()):
     """A figure cut from the white it is drawn on; middle: the part of the width that comes to the middle; whole: as large as the picture."""
     picture = Image.open(path).convert("RGB")
     marked, (w, h) = picture.copy(), picture.size
@@ -97,6 +98,8 @@ def figure(path, middle=None, whole=False, gaps=(), paint=()):
         for box in paint:
             paper.paste(0, box)
         marked.paste((255, 0, 255), mask=paper)
+    for shape in shade:
+        ImageDraw.Draw(marked).polygon(shape, fill=(255, 0, 255))
     mask = ImageChops.difference(marked, Image.new("RGB", marked.size, (255, 0, 255))).convert("L").point(lambda v: 255 if v else 0)
     picture.putalpha(mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)))
     if whole:
@@ -151,12 +154,12 @@ def main(race):
     behind = radial(256, 256, *metal["face"], centre=(.5, .3), reach=.62)
     png(behind, "card_back")
     if race in HERO:
-        whole = figure(ROOT / HERO[race], STANDS.get(race, (None,))[0], gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()))
+        whole = figure(ROOT / HERO[race], STANDS.get(race, (None,))[0], gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()), shade=SHADE.get(race, ()))
         whole.resize((round(whole.width * 1240 / whole.height), 1240), Image.LANCZOS).save(out / "body.png", optimize=True)
         side = round(whole.width * .72)
         bust = whole.crop(((whole.width - side) // 2, 0, (whole.width - side) // 2 + side, side))
         if race in STANDS:
-            bust = figure(ROOT / HERO[race], whole=True, gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()))
+            bust = figure(ROOT / HERO[race], whole=True, gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()), shade=SHADE.get(race, ()))
             x, y, side = (round(v * bust.width) for v in STANDS[race][1])
             bust = bust.crop((x, y, x + side, y + side))
         bust = bust.resize((244, 244), Image.LANCZOS)
