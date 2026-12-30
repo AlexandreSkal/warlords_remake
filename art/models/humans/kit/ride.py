@@ -37,6 +37,7 @@ for x in fresh:
     if x != m: bpy.data.objects.remove(x)
 ju.weld(m); p = ju.points(m); m.data.transform(Matrix.Scale(2 / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min()))); hc = np.array([v.co for v in m.data.vertices])
 names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth')); horse.paint(m, names_, HM)
+more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), 2 / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)
 
 # --- the weights of the rider: his legs hold the saddle, neck and collar bones go with the chest or the head -----------------
 TO = {'pelvis': 'r_pelvis', 'spine_01': 'r_spine', 'spine_02': 'r_spine', 'spine_03': 'r_chest', 'neck_01': 'r_head', 'head': 'r_head', 'weapon_r': 'weapon_r', 'weapon_l': 'r_lowerarm_l'}
@@ -56,8 +57,9 @@ if cape:                                                                        
 for v, c in zip(me.vertices, new): v.co = c
 o.modifiers.clear(); o.parent = None; horse.paint(o, list(R), np.stack(list(R.values()), 1)); bpy.data.objects.remove(rig0)
 for a in ('cloth',): me.attributes.remove(me.attributes[a]) if a in me.attributes else None
-me.attributes['part'].name = 'piece'; o = ju.join([o, m], D['name']); print('TRIANGLES', ju.count(o))
+me.attributes['part'].name = 'piece'; o = ju.join([o, m] + more, D['name']); print('TRIANGLES', ju.count(o))
 f, w_ = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: 1.6 if part == 0 and f + S.z < c.z < f + S.z + .22 and abs(c.x) < w_ and c.y < S.y else 1.25 if part == 0 else 1.2 if c.y < -.85 and c.z > 1.4 else 1.0, layout=lambda x: ju.charts(x, bend=.6))
+if more: horse.mirror(o, 2)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '-joined.glb'), export_format='GLB', export_tangents=True)
 
 g = json.load(open(os.path.join(src, 'grip.json'))); staff = g['staff']; up, front = Vector(staff['up']), Vector(staff['front']); B = horse.bones(J)
@@ -65,6 +67,7 @@ def add(name, parent, of): B.append((name, parent, H[of] + S, AX[of]))
 add('r_pelvis', 'spine_01', 'pelvis'); add('r_spine', 'r_pelvis', 'spine_01'); add('r_chest', 'r_spine', 'spine_03'); add('r_head', 'r_chest', 'neck_01')
 for s in ('_l', '_r'): add('r_upperarm' + s, 'r_chest', 'upperarm' + s); add('r_lowerarm' + s, 'r_upperarm' + s, 'lowerarm' + s); add('r_hand' + s, 'r_lowerarm' + s, 'hand' + s)
 B.append(('weapon_r', 'r_hand_r', Vector(staff['at']) + S, Matrix((up.cross(front), up, front)).transposed()))      # +Y to its point, +Z to where the fingers look
+B = horse.drop(o, B + (horse.wing_bones(D['wing']) if more else []), D.get('drop', ()))                                             # `drop`: bones this unit does without
 used = {v.name for v in o.vertex_groups}; assert used <= {b[0] for b in B}, used - {b[0] for b in B}
 rig = horse.armature(B); o.parent = rig; o.modifiers.new('Armature', 'ARMATURE').object = rig
 for k in ('at',):
