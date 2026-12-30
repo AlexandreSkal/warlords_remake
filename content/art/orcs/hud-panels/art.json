@@ -220,6 +220,78 @@
         }
       ],
       "title": "Paliçada e crânio de boi"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:09.986Z",
+          "author": "claude",
+          "note": "Option A refined after the reviewer: the sun painted with a coarse brush as on the standard, small and whole in the corner the words leave free, ochre hides of the Orchold, paler rope, red mud brick behind the hero",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 470797,
+              "sha256": "57f0219c039ae148931f2f2a98cd15fa0bc5af85cfe1a5e59324dd78ad5690b2"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 467470,
+              "sha256": "568d429cbc1f582439b5a3137320d9a8e9dfbe6f2437ba8c102cdeb75604cb53"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 472125,
+              "sha256": "09210f19adcd702f9be4baa799f2da6efabff61229920c93eff958712e4ce18e"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 478816,
+              "sha256": "5c8f7a2c63a8fb7461cf415e557befe34ba47766aa9e10a5cbaef1793330a767"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 481605,
+              "sha256": "8cbb0f4f8bc0bee25197d621745da017830de683725eeb90e5dbe6c0dc930758"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465801,
+              "sha256": "e1a4b56057e8c64dc1c6142f43eccf0733ca958e43dabb8aca88150ebced997e"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 464483,
+              "sha256": "b33af5f8f97c3aac6d9763da6b0c3e2f7cce1f6515392a0fe4df7e7cb814bda7"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ],
+      "title": "Orcs: sol negro no couro"
     }
   },
   "steps": {
