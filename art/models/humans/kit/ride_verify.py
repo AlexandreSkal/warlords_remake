@@ -1,7 +1,7 @@
 """Check the clips of a rider and his horse (T607); the rig is checked by check_rig.py.
 
 blender -b --factory-startup --python-exit-code 1 -P ride_verify.py -- <unit> <out dir of ride_clips.py> [A_*.fbx of export.py]
-`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651).
+`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651); `guard`: how high a lying sword is that rests on a round guard (T677).
 Ground, hooves that do not slide, loops, jumps, spins, stretched skin, the hand on the sword, the hit, the fall, the pace and the exported files.
 """
 import json, os, runpy, sys
@@ -47,7 +47,7 @@ for name, c in info.items():
         h = c['events']['hit'] - 1; tip = np.flatnonzero(sword)[np.argsort(-np.linalg.norm(co0[sword] - np.array(rig.data.bones['weapon_r'].head_local), axis=1))[:4]]; q = C[:, tip].mean(1); s = np.linalg.norm(np.diff(q, axis=0), axis=1)
         check(q[h, 1] < -.75 and .3 < q[h, 2] < 1.6, f'Attack: at the hit, frame {h + 1}, the point is {-q[h, 1]:.2f} m ahead and {q[h, 2]:.2f} m up'); check(abs(int(s.argmax()) + 1 - h) <= 4, f'Attack: fastest at frame {s.argmax() + 2}, hit {h + 1}')
     if not c['loop']: check(np.abs(B[0] - poses['Idle'][0]).max() < 2e-3 and (name in ('Death', 'Burst') or np.abs(B[-1] - poses['Idle'][0]).max() < 2e-3), f'{name}: joins Idle')
-    if name == 'Death': check(np.abs(C[-1] - C[-6]).max() < .003, 'Death: lies still'); check(C[-1][:, 2].max() < 1.3 and C[-1][sword, 2].max() < .12, f'Death: lies low, {C[-1][:, 2].max():.2f} m, the sword flat on the ground ({C[-1][sword, 2].max() * 100:.0f} cm)'); check((C[-1][main == 'pelvis', 2].min() < .12), f'Death: the croup rests on the ground ({C[-1][main == "pelvis", 2].min() * 100:.1f} cm)')
+    if name == 'Death': check(np.abs(C[-1] - C[-6]).max() < .003, 'Death: lies still'); check(C[-1][:, 2].max() < 1.3 and C[-1][sword, 2].max() < D.get('guard', .12), f'Death: lies low, {C[-1][:, 2].max():.2f} m, the sword flat on the ground ({C[-1][sword, 2].max() * 100:.0f} cm)'); check((C[-1][main == 'pelvis', 2].min() < .12), f'Death: the croup rests on the ground ({C[-1][main == "pelvis", 2].min() * 100:.1f} cm)')
 speed = {k: c['strideMetres'] / ((c['frames'][1] - 1) / c['fps']) * 100 for k, c in info.items() if 'strideMetres' in c}; check(len(speed) >= 2, f'{len(speed)} ways to move'); check(*pace.fitting(speed, pace.of_unit(unit)))
 for path in fbx:
     name = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); r = next(x for x in bpy.data.objects if x.type == 'ARMATURE'); n = r.animation_data.action.frame_range; worst = 0; B = poses[name]

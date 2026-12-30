@@ -1,9 +1,10 @@
 """The curved broad sword of the Orc as a solid, high detail and light, painted by its approved views (T668).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_sword.py -- <views/sword dir> <out dir>
+    blender -b --factory-startup --python-exit-code 1 -P make_sword.py -- <views/sword dir> <out dir> [ridge=.22] [cuts=.2,.3,...]
 
 The solid follows the outline of front.png (pommel left, point right, cutting edge below) and the thickness of left.png.
 1 long, point up (+Z), flat side to +X, cutting edge to -Y, origin at the middle, like the pieces of Tripo.
+`ridge`: where the ridge lies between back and cutting edge; `cuts`: where the light blade has a section (Wolfrider, T677).
 Writes sword-high.glb, sword-light.glb and .blend.
 """
 import math, os, sys
@@ -12,7 +13,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../dwarves/dwarf-infantry/light'))
 from bake import bake_from_high, export
 
-views, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
+views, out, *more = sys.argv[sys.argv.index('--') + 1:]; more = dict(a.split('=') for a in more); RIDGE = float(more.get('ridge', .22)); os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
@@ -29,7 +30,7 @@ def at(e, t): return float(np.interp(t * LONG, np.arange(len(e)), e))
 def top(t): return (AXIS - at(FRONT[4], t)) / LONG              # +Y: the back of the blade
 def low(t): return (AXIS - at(FRONT[5], t)) / LONG              # -Y: the cutting edge
 def thick(t): return (at(SIDE[5], t) - at(SIDE[4], t)) / 2 / LONG
-CALM_Y, CALM = top(.55) + (low(.55) - top(.55)) * .50, (top(.55) - low(.55)) * .20 / .085      # iron of the blade between ridge and bevel, for the round faces of guard and pommel: nothing white, no line of the blade
+CALM_Y, CALM = top(.55) + (low(.55) - top(.55)) * (.50 if RIDGE == .22 else RIDGE * .5), (top(.55) - low(.55)) * (.20 if RIDGE == .22 else RIDGE * .3) / .085      # iron of the blade between ridge and bevel, for the round faces of guard and pommel: nothing white, no line of the blade
 S = np.linspace; POMMEL, GRIP, GUARD = (.0, .030), (.032, .176), (.177, .205); BLADE = .2
 
 
@@ -42,8 +43,8 @@ def build(name, sides, blade, grip):
         bm.faces.new(rows[0]); bm.faces.new(rows[-1])
     def ring(t, r): return [(r * math.cos(q), r * math.sin(q), t - .5) for q in (2 * math.pi * i / sides for i in range(sides))]
     def section(t):                                               # blunt back, ridge a third below it, one long bevel to the cutting edge
-        q = max(t, .214); a, b = top(q), low(q); w = max(thick(q) * .8, .0012); ridge = a + (b - a) * .22; z = t - .5      # nearer to the guard the drawing gives the guard
-        return [(w * .55, a, z), (w, ridge, z), (w * .62, a + (b - a) * .74, z), (0, b, z), (-w * .62, a + (b - a) * .74, z), (-w, ridge, z), (-w * .55, a, z)]
+        q = max(t, .214); a, b = top(q), low(q); w = max(thick(q) * .8, .0012); ridge = a + (b - a) * RIDGE; bevel = a + (b - a) * (.74 if RIDGE == .22 else RIDGE + (1 - RIDGE) * .67); z = t - .5      # nearer to the guard the drawing gives the guard
+        return [(w * .55, a, z), (w, ridge, z), (w * .62, bevel, z), (0, b, z), (-w * .62, bevel, z), (-w, ridge, z), (-w * .55, a, z)]
     big = lambda a, b: max((top(t) - low(t)) / 2 for t in S(a + .004, b - .004, 9))
     if sides < 20: big = lambda a, b, big=big: big(a, b) / math.cos(math.pi / sides) ** .5      # few sides: half inside, half outside the round one, or the bake misses the rim
     r = big(*POMMEL); loft([ring(.0005, r * .82), ring(.008, r), ring(.024, r), ring(.0315, r * .82)])
@@ -88,6 +89,7 @@ def fine(): o = build('sword_high', 40, S(BLADE, .9985, 260), S(*GRIP, 40)); pai
 
 # the light one first, from the solid itself; then the solid with its paint baked into one set of pictures, for the Hub
 nicks = [.2, .225, .268, .29, .40, .53, .65, .7415, .7445, .765, .81, .820, .875, .93, .97, .9985]     # the notch at the root and the bite in the back stay in the outline
+if 'cuts' in more: nicks = [float(t) for t in more['cuts'].split(',')]
 def ship(name, make, size):
     high = fine(); low = make(); bake_from_high(high, low, out, size, .004, .012, angle=35); export(low, high, out, name); bpy.data.objects.remove(low)
 
