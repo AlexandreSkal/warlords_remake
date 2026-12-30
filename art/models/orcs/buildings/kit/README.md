@@ -64,3 +64,6 @@ export and import every Orc building of the game again. The Beast Pit has large 
 The Hovel (`../hovel.py`, T689): `straw` lays about 1,000 thin tufts pointed at both ends over the tiers of `straw_dome`, finer than its own; `slab`
 makes a ring of flat field stones. `cargo` "straw" of `b.crane` and `sheaf` in `site_orcs.py` are bundles of straw. The camera of the match stands 45 degrees
 round a building that is not turned: among the views `camera=45` shows it so, and a design turned by 45 shows its front there.
+
+`thatch(b, place, slope, count, edge, at)` of `round.py` (T688) covers any round roof with thin golden straw, material `thatch`; under it `straw_dome(…, mat="thatch", tufts=False)`.
+First used by `../shamans_hut.py`, which also closes the straw round a horn that stands beside the middle.
