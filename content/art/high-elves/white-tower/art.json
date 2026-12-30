@@ -8,8 +8,8 @@
   "unitId": "bke0",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -48,8 +48,8 @@
       "title": "Fiel: Coroa de Ameias Douradas"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -86,8 +86,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -138,8 +138,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -176,8 +176,8 @@
       ]
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -228,8 +228,8 @@
       ]
     },
     "concept/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -266,8 +266,8 @@
       ]
     },
     "views/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -318,8 +318,8 @@
       ]
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -356,8 +356,8 @@
       ]
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -408,8 +408,8 @@
       ]
     },
     "concept/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -446,8 +446,8 @@
       ]
     },
     "views/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -498,8 +498,8 @@
       ]
     },
     "concept/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -536,8 +536,8 @@
       ]
     },
     "views/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -588,8 +588,8 @@
       ]
     },
     "concept/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -626,8 +626,8 @@
       ]
     },
     "views/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -676,6 +676,28 @@
           }
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:26:48.797Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T19:26:49.285Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T19:26:49.655Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:26:49.972Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

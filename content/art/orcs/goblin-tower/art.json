@@ -41,6 +41,11 @@
       "done": "2026-12-30T17:14:46.274Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-30T19:13:57.436Z",
+      "by": "owner",
+      "concept": "v001"
     }
   },
   "slots": {

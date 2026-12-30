@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:47.693Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:31:32.170Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -210,8 +215,8 @@
       "title": "Picture on the cards"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -268,14 +273,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:31.885Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -360,14 +370,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:32.008Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -424,14 +439,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:31.952Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -516,7 +536,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:32.067Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"

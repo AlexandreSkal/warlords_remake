@@ -9,6 +9,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`; 
 | `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn` (`root` closes one that lies about), `chain`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
 | `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of clay, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
+| `make_mudfold.py` | The wall picture `mudfold` (folds of mud, lime at the foot) out of the approved sides of the Hovel (T689): the way to keep the detail of a drawing that a material does not have |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
 | `check_backs.py` | Fails when faces are seen from behind, where the game draws nothing (shields had no back). Takes `<light.npz>`; frayed strands have two faces and do not count |
@@ -60,8 +61,12 @@ One sheet of pictures for all: a building in the game keeps the places of `REGIO
 export and import every Orc building of the game again. The Beast Pit has large faces in `earth` (its floor), `clay`, `mound` and `stone`.
 `check_backs.py -- <going-up.npz>@0.3` looks for holes in the half built walls; crane and scaffold alone give about 130 rays.
 
+The Hovel (`../hovel.py`, T689): `straw` lays about 1,000 thin tufts pointed at both ends over the tiers of `straw_dome`, finer than its own; `slab`
+makes a ring of flat field stones. `cargo` "straw" of `b.crane` and `sheaf` in `site_orcs.py` are bundles of straw. The camera of the match stands 45 degrees
+round a building that is not turned: among the views `camera=45` shows it so, and a design turned by 45 shows its front there.
+
 The Orc Tower (`../orc_tower.py`, T690) has `window` and `door` of timber set in a round wall, `floor` round with a hatch and `horn` on a stub.
 `shaped_wall` takes a list of heights as `rows`, and `upright=True` for openings that stand over each other. New pictures, all from `clodwall.png`, which is
 cut out of the approved back view of the tower: `redwall`, `footwall` (dirty, red again at 1.8 m) and `bluewall` (from 1.2 to 3.0 m under a worn coat in the
-colour of the side), 3.6 m wide. They stand in the room `terrace` and `plankdoor` gave up: only the Orchold uses those two, and it is not in the game
-yet: same scale, half the pixels. A beam of `darklog` needs its picture turned (`lengthwise`), or the grain runs across it.
+colour of the side), 3.6 m wide. They stand in the room `terrace` and `skull` gave up: only the Orchold uses those two, and it is not in the game yet:
+same scale, half the pixels. A beam of `darklog` needs its picture turned (`lengthwise`), or the grain runs across it.

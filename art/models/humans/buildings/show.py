@@ -33,6 +33,8 @@ def options(views):
         k, v = v.split("=", 1)
         if k == "turn":                             # the building stands turned on its plot: its straight sides turn with it (T684)
             VIEWS.update({n: (t, a + float(v), *size) for n, (t, a, *size) in VIEWS.items() if n.startswith(("body", "sheet"))})
+        elif k == "camera":                         # how far the camera of the match goes round a building that is not turned: 45 (T689)
+            VIEWS.update({n: (t, a + float(v), *size) for n, (t, a, *size) in VIEWS.items() if n in ("game", "front", "back", "eye")})
         elif k == "frame":
             FRAME = tuple(map(float, v.split(",")))
         else:

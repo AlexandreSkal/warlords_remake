@@ -6,6 +6,26 @@
   "name": "Totem",
   "kind": "building",
   "unitId": "bwtp",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:50.467Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:50.581Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:50.735Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T18:54:12.050Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,23 +164,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:50.467Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:50.581Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:50.735Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

@@ -19,7 +19,8 @@ REGIONS = {
     "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "mudwall": (3072, 1024, 1024, 640, 6.0),
     "earth": (3072, 1664, 512, 384, 6.0), "mud": (3584, 1664, 256, 384, 3.0), "oldiron": (3840, 1664, 256, 384, 2.0),   # the wall, clay and iron of the Prison (T687)
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
-    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 512, None), "redwall": (2560, 2560, 512, 512, 3.6), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
+    "archdoor": (2048, 2048, 512, 512, None), "plankdoor": (2560, 2048, 512, 512, None), "mudfold": (2048, 2560, 1024, 512, 6.5),   # the wall of the Hovel took half the room of the two doors (T689)
+    "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 512, None), "redwall": (0, 3072, 512, 512, 3.6), "burntskull": (512, 2560, 512, 1024, None),
     "ember": (3584, 2048, 256, 256, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3584, 2560, 256, 256, 1.0),
     "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3840, 2304, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
@@ -30,7 +31,7 @@ REGIONS = {
 }
 TEAM = ("shield", "blue", "paint", "cloth", "bluewall")
 TIP_UP = True     # the top row of a picture is v = 1
-RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
+RUNS_ON = ("hide", "mudfold")      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
 ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "rust": "clay"}
 REGIONS.update({k: REGIONS[v] for k, v in ALIAS.items()})
@@ -189,6 +190,7 @@ def main():
     grey = (a @ np.array((.3, .59, .11), np.float32))[..., None] * np.array((1.02, 1.0, .94), np.float32)
     put("shield", a + (grey - a) * (.18 + .45 * clouds(*inner("shield"), (6, 17, 45), 12)[..., None] ** 2), relief=5, rough=.8)
     drawing("logend", relief=6)
+    drawing("mudfold", relief=11, rough=.92, deep=.7)      # out of the approved sides of the Hovel: make_mudfold.py (T689)
     drawing("archdoor", (.25, 0, .75, 1), relief=6)
     drawing("plankdoor", (.25, 0, .75, 1), relief=7)
     drawing("horn", relief=4, rough=.5)

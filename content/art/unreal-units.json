@@ -903,7 +903,7 @@
       "topBone": "root",
       "triangles": 5831,
       "vertices": 4752,
-      "farVertices": 388,
+      "farVertices": 401,
       "versions": 4,
       "colorTexture": 2048,
       "otherTexture": 1024,
@@ -971,6 +971,33 @@
         {
           "clip": "Run",
           "speed": 441
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Troll/BP_TrollUnit",
+      "name": "BP_TrollUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5936,
+      "vertices": 4433,
+      "farVertices": 382,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 381,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 130
+        },
+        {
+          "clip": "Run",
+          "speed": 326
         }
       ],
       "movingClips": []
