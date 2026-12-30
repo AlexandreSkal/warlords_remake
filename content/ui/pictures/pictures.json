@@ -373,6 +373,10 @@
     "beast-pit": {
       "art": "orcs/beast-pit",
       "painted": true
+    },
+    "shamans-hut": {
+      "art": "orcs/shamans-hut",
+      "painted": true
     }
   }
 }
