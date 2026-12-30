@@ -1,6 +1,6 @@
-Walk: Strides with the spear level at his side and the shield ahead, after sheet w; 136 cm/s, for when he is slowed
-Run: The way to move in the match, 426 cm/s played at 0.99; WBC2 has only the walk
-Idle: The spear upright on the ground and the shield before his left shoulder, as WBC2 holds him; the breathing is ours
-Attack: Draws the spear far back, steps in and throws it, after sheet f; it leaves the hand on frame 18 of 38, the hand is empty until frame 32
+Walk: Strides with the spear level at his side and the shield ahead, after sheet w; captured walk, 136 cm/s, for when he is slowed
+Run: The way to move in the match: a captured athlete's run, 403 cm/s, played at 1.05; WBC2 has only the walk
+Idle: The spear upright on the ground and the shield before his left shoulder, as WBC2 holds him; captured stance
+Attack: Draws the spear back over his shoulder, steps in and throws it over his head with the whole body (owner's demand); captured throw. It leaves the hand on frame 23 of 48, the hand is empty until frame 41
 IdleShield: Now and then he lifts the shield over his head and leans on the spear, after sheet a
-Death: Thrown on his back with his arms wide; the shield flies over his head, the spear drops beside him, after sheet d
+Death: The blow knocks him off his feet onto his back; the shield flies over his head, the spear drops beside him, after sheet d; captured fall

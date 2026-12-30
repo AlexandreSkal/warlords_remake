@@ -23,7 +23,7 @@ def body():
     four('shaman-views-2.jpg','horned-skull/body',(400,867,1347,1840),620)
 KING=(373,820,1327,1813)
 def machine():
-    squares(figures(V+'basilisk-views-2.jpg',{'left':(533,560),'front':(1290,560),'back':(1750,560)}),V+'basilisk/body',rows=False); mirror('basilisk/body','left','right')
+    squares(figures(V+'../basilisk-options/body-views-2.jpg',{'left':(560,520),'front':(1360,560),'back':(1790,520)}),V+'basilisk/body',rows=False); mirror('basilisk/body','left','right')
     # the back is from the third sheet; there its horn tip touches the front, so the front's horn is painted out first
     im=Image.open(V+'cauldron-views-3.jpg').convert('RGB'); k=im.width/1500; d=ImageDraw.Draw(im)
     d.polygon([(x*k,y*k) for x,y in((0,0),(1012,0),(1012,185),(1017,235),(1024,330),(1024,860),(0,860))],fill='white'); im.save(V+'cauldron-back.png')
