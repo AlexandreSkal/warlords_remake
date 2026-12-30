@@ -166,13 +166,18 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False):
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False, blunt=0.0):
         """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick;
-        root: closed at its thick end, for one that lies about."""
+        root: closed at its thick end, for one that lies about; blunt: a worn round tip, this part of its root.
+        n even: its picture is mirrored half way round, on an edge."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
         t = np.linspace(0, 1, k + 1)
+        if blunt:
+            t = np.concatenate([np.linspace(0, .92, k - 2), (.96, .987, 1)])
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
         rad = r * (1 - t) ** full * (1 + .06 * np.cos(t * 9))
+        if blunt:
+            rad = r * (1 - (1 - blunt) * t) * np.sqrt(np.maximum(1e-4, 1 - np.maximum(0, (t - .95) / .05) ** 2))
         rad[-1] = .01
         faces = tube(path, rad, n, "horn")
         long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))
@@ -407,7 +412,7 @@ class Building(base.Building):
     def shield(self, c, out, r=.95, phase="ware", at=None, n=12):
         """The round shield with the sign of the horde."""
         o, c = unit(out), np.asarray(c, float)
-        s = np.cross(UP, o) if abs(o[2]) < .9 else vec(1, 0, 0)
+        s = unit(np.cross(UP, o)) if abs(o[2]) < .9 else vec(1, 0, 0)
         u = np.cross(o, s)
         a = np.arange(n) * math.tau / n
         ring = c + np.cos(a)[:, None] * s * r + np.sin(a)[:, None] * u * r
@@ -423,9 +428,11 @@ class Building(base.Building):
         faces.append(Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "darklog"))
         return self.put("shield", faces, phase, at)
 
-    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False):
-        """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark."""
-        f = np.load(HERE / "skull.npz") if (HERE / "skull.npz").exists() else None
+    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False, ox=False):
+        """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark.
+        ox: the longer head with a broad brow and no horns, 1.44 of size high (T686)."""
+        file = HERE / ("ox_skull.npz" if ox else "skull.npz")
+        f = np.load(file) if file.exists() else None
         o = unit(out)
         s = np.cross(UP, o)
         m = np.stack([s, -o, UP], 1)  # the skull looks to -Y
@@ -434,7 +441,7 @@ class Building(base.Building):
             q = self.box("bone", (c[0] - .4 * size, c[0] + .4 * size), (c[1] - .4 * size, c[1] + .4 * size), (c[2] - .5 * size, c[2] + .5 * size), phase, solid=False)
             q.at = at
             return q
-        skin = "burntskull" if soot else "skull"
+        skin = "oxskull" if ox else "burntskull" if soot else "skull"
         faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, skin) for t in f["t"].astype(float)]
         return self.put("skull", faces, phase, at)
 
