@@ -56,6 +56,7 @@ def crane_for(b, plan, high=None):
         return _crane_for(b, plan, high)
     C = work.Crane(own["at"], own["hook"], own["head"], plan.height)
     C.put, C.over, C.cargo = list(own["put"]), list(own["over"]), own.get("cargo")
+    C.sling, C.down = own.get("sling"), own.get("down")
     return C
 
 
