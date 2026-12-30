@@ -67,6 +67,13 @@ that is in the game, look at "Check animations" on `/production/unit-standard`
 and tell the owner when its clips no longer fit.
 Keep the step ids: the warnings and the marks in `art.json` use them.
 
+## Shared parts (`art/shared-parts.json`)
+
+What units and buildings share, so that it is made once (owner, 2026-12-29; T645). Edit by hand. A group has `id`, `name`,
+`summary`, `base` (`art` as `race/unit` and `slot`, or null) and `uses`: `unit` (a balance id) or `building` (a WBC2 code
+with a `name`), `how` (a key of `levels`) and `own` (what stays its own). `open` holds a decision the owner still has to
+take. Rules of use: "Shared parts" in `art/pipeline/README.md`.
+
 ## Race style (`art/<race>/style.json`)
 
 How every unit of the race looks (`warlords-race-style`, version 1): `summary`,
