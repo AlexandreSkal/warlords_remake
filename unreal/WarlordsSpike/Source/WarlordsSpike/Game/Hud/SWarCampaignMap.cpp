@@ -121,7 +121,7 @@ void SWarCampaignMap::Tint()
 		const FWarRealm* Holder = Lands.Holder(Index);
 		if (Holder && (Point.IsEmpty() || Holder->Race == Point))
 		{
-			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(0.4f).ToFColorSRGB() : FColor(255, 226, 140, 115);
+			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(0.4f).ToFColorSRGB() : FColor(255, 176, 20, 165);
 		}
 	}
 	TArray<FColor> Pixels;

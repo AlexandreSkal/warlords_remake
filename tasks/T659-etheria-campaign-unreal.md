@@ -1,7 +1,7 @@
 ---
 id: T659
 title: The campaign map of Etheria in the Unreal game, with an attack that opens a battle
-status: in-progress
+status: review
 implementer: claude      # session opened by the owner, 2026-12-30
 reviewer: claude
 branch: claude/T659-etheria-campaign-unreal
@@ -13,8 +13,8 @@ critics: [critic-gameplay, critic-ui]
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Start the game, press C, attack a province and say if the campaign stays like this
 ---
 
 ## Goal
@@ -43,4 +43,14 @@ Unreal with an attack that opens the stage. The start menu gets the campaign; an
 
 ## Implementer report
 
+- `Game/Campaign/` (rules, save, battle), `Hud/SWarCampaignMap`, `Hud/SWarCampaign.cpp`, keys in `AWarScreen::PressCampaignKey`, the start
+  menu, the pause menu and the end of a match. `play_match.sh --campaign` plays it with true clicks and keys.
+- Tests: `Campaign.Map`, `.Rules`, `.Eye`, `.Battle` and `Hud.Screen.Campaign` (every action by key and by click). They were written with the
+  code, not before it.
+- Played in the game without a window: a battle won and one lost as the Dwarves, one won as the Humans; pictures looked at. The battles were
+  ended by the check, not fought to their end. The map costs about 7 ms a frame, 10 from near, no more than the start menu.
+- Hub after the change of the pictures to PNG: `world-route` and `war-table` tests and `provinces.spec.js` pass.
+
 ## Review
+
+No independent reviewer ran.
