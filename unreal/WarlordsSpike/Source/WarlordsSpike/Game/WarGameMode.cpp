@@ -64,6 +64,7 @@ AWarGameMode::AWarGameMode()
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero, FName Level, FName Race)
 {
 	AWarSide* Side = Match.AddSide(Number);
+	Side->StartPoint = At;
 	Side->bComputer = bComputer;
 	Side->Level = Level;
 	const bool bPlays = !bComputer && !FirstOf(Race, 1).IsNone(); // the computer has a plan for the Dwarves only
@@ -164,6 +165,10 @@ void AWarGameMode::StartPlay()
 	{
 		const FName His = FirstOf(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))), 1);
 		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? Slot : FString());
+		if (UGameplayStatics::HasOption(OptionsString, TEXT("Body")))
+		{
+			Heroes.Wear(*UGameplayStatics::ParseOption(OptionsString, TEXT("Body")));
+		}
 	}
 	bool bPlayer = false, bComputer = false;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)

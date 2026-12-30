@@ -1,6 +1,6 @@
 """The walls with all their detail as models for the Hub (T592, T605): the line with its gate, in its real materials.
 
-    blender -b --factory-startup -P make_high.py -- <textures> <out> <stone|wood> [pixels]
+    blender -b --factory-startup -P make_high.py -- <textures> <out> <stone|wood|bone> [pixels]
 
 The shapes keep their modifiers (worn corners, uneven faces), with one subdivision in place of the two of look.py. The
 materials of solid.py are baked onto the shapes themselves, each part at the place where make_light.py bakes it, so that
@@ -28,7 +28,7 @@ args = sys.argv[sys.argv.index("--") + 1:]
 TEX, KIND = args[0], args[2]
 OUT, SIZE = Path(args[1]) / f"high_{KIND}", int(args[3]) if len(args) > 3 else 4096
 OUT.mkdir(parents=True, exist_ok=True)
-kit.materials(TEX)
+kit.materials(TEX, KIND)
 MESHES = kit.meshes(KIND)
 LINE = kit.scene(KIND, True)
 USED = {m: MESHES[m][0] for m in dict(LINE)}

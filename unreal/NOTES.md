@@ -452,6 +452,12 @@ scripts/headless.sh "scripts/ue/build_terrain_look.py --armies" ../art/pipeline/
 LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 ```
 
+- `gear` in the unit's file (T616, first the Axe Woman) lists what a hero holds as a piece of its own, because it must
+  be able to change (owner, 2026-12-28): `name`, `object` in the blend, `bone`, `textures`. It becomes `SK_<gear>` on the
+  skeleton of the body, following only that bone, in a component of its own in the Blueprint; `RTSUnitRenderer` plays the
+  same clip on both. `heroLimits` in `content/art/unit-standard.json` allows one such piece, and its triangles count.
+  `balance` names the unit whose speed another body of a hero has. A checkout made before T700 needs the Axe Woman and the
+  Rune Elder exported and imported (`units/dwarf-hero-{axe-woman,rune-elder}.json`), or its hero falls back to the Dwarf Hero.
 - The clips blend of the Runner comes from
   `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
 - Unreal finds no valid bind pose in the file with the clips and takes the first frame of Idle for it ("rebind using the time zero
@@ -490,7 +496,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
-  `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
+  `around DwarfBerserker` (`around StandInUnit`: one without a model), then `beside Type Side Right Up`, puts others, also buildings, next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
   longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.
@@ -502,7 +508,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
   The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
-- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566; the Giant Bat, T671): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
@@ -672,7 +678,7 @@ How the pieces are made and exported: `art/models/common/walls/README.md`. A che
 
     scripts/headless.sh "scripts/ue/import_walls.py"
 
-once, 90 s (`--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
+once, 90 s (`Bone` only that wall, `--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
 the pieces plain shapes stand there. Each piece reads its progress and side colour from its custom data, as `RTSBuilding`.
 
 ### What is left of a destroyed building (T452)
@@ -709,7 +715,7 @@ Solids by script like those of the Humans, with the same `work.py`, `export.py` 
 A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard, Hovel, Shaman's Hut, Totem, Orc Tower): `kit/run.py ruin` in place of `make_rubble.py`.
 A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
-`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are.
+`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target. The third number is how far to the side it starts at a target behind it, so that its head does not hide the beam.
 `OrcTower` (T690) throws the boulder of the Troll from its top: `boulders.shooters` in `content/effects/settings.json`, test `Orcs.TowerBoulder`. Its
 horns reach over its plot of 3 x 3: `over` in `content/balance/buildings/orcs.json`, with `sides` for left and right. Where the boulder leaves: `leaves` of `missile-flight.json`.
 

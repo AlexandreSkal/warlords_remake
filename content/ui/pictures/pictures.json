@@ -405,6 +405,14 @@
     "orc-tower": {
       "art": "orcs/orc-tower",
       "painted": true
+    },
+    "orc-wall": {
+      "art": "orcs/bone-walls",
+      "painted": true
+    },
+    "orc-wall-gate": {
+      "art": "orcs/bone-walls",
+      "painted": true
     }
   }
 }

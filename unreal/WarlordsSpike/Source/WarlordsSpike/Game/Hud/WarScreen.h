@@ -194,6 +194,11 @@ public:
 	bool IsTest() const;
 	bool HasCheat(EWarCheat Cheat) const;
 	void SwitchCheat(EWarCheat Cheat);
+	UWarUnit* AddTestUnit(FName Type, int32 Team);
+	void ToggleTestFog();
+	FName TestUnit;
+	FString TestResult;
+	void GiveTestUnit(int32 Team);
 
 	bool IsMenuOpen() const { return bMenu; }
 	void OpenMenu(bool bOpen);

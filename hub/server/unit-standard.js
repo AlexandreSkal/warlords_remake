@@ -74,8 +74,10 @@ function checkMovement(rule, unit, speed, steps, report) {
 }
 
 // `speeds`: balance speed by art ("race/unit"); `steps`: see paceOf.
-export function checkUnits({ limits, art, movement: rule }, { units }, speeds = {}, steps = null) {
+// `heroArt`: bodies of heroes, which hold their weapon as a piece of its own (`heroLimits`).
+export function checkUnits({ limits: common, heroLimits, heroArt = [], art, movement: rule }, { units }, speeds = {}, steps = null) {
   return units.map(unit => {
+    const limits = heroArt.includes(art[unit.blueprint]) ? { ...common, ...heroLimits } : common;
     const problems = [];
     const report = (step, text) => problems.push({ step, text });
     const known = key => {
@@ -117,24 +119,32 @@ async function readJson(file) {
 }
 
 // Art is named as its unit in the balance (dwarf-runner) or by its WBC2 id (aaeg), the unit's `reference`.
-async function balanceSpeeds(content, art) {
+// A body of a hero has no sheet of its own: it moves as the hero of its race that has one.
+async function balanceSpeeds(content, art, bodies) {
   const folder = join(content, 'balance/units');
   const files = await readdir(folder).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
   const units = await Promise.all(files.filter(file => file.endsWith('.json')).map(async file => ({ ...await readJson(join(folder, file)), file })));
   const pointsOf = name => (units.find(unit => unit.file === name + '.json') ?? units.find(unit => unit.reference?.toLowerCase() === name))?.stats?.speed;
-  return Object.fromEntries(Object.values(art).map(key => [key, pointsOf(key.split('/')[1])]));
+  const speedOfArt = key => pointsOf(key.split('/')[1]);
+  const ofHero = key => bodies.find(race => race.includes(key))?.map(speedOfArt).find(Number.isFinite);
+  return Object.fromEntries(Object.values(art).map(key => [key, speedOfArt(key) ?? ofHero(key)]));
+}
+
+// The bodies of the heroes, a list of "race/unit" for each race.
+async function loadHeroBodies(content) {
+  const names = await readdir(join(content, 'art')).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
+  // A broken style file is reported by race-style.js.
+  return Promise.all(names.filter(name => !name.includes('.')).map(async race => {
+    const style = await readJson(join(content, 'art', race, 'style.json')).catch(() => null);
+    return Array.isArray(style?.heroBodies) ? style.heroBodies.map(body => race + '/' + body?.art) : [];
+  }));
 }
 
 // Who takes over buildings (T608): the units with the rule `conversion`, by the name and the WBC2 id their
 // art may have, and the bodies of the heroes as "race/unit".
-async function loadConverters(content) {
+async function loadConverters(content, bodies) {
   const names = async folder => (await readdir(join(content, folder)).catch(error => { if (error.code === 'ENOENT') return []; throw error; }));
   const units = await Promise.all((await names('balance/units')).filter(file => file.endsWith('.json')).map(file => readJson(join(content, 'balance/units', file))));
-  // A broken style file is reported by race-style.js.
-  const bodies = await Promise.all((await names('art')).filter(name => !name.includes('.')).map(async race => {
-    const style = await readJson(join(content, 'art', race, 'style.json')).catch(() => null);
-    return Array.isArray(style?.heroBodies) ? style.heroBodies.map(body => race + '/' + body?.art) : [];
-  }));
   return [...units.filter(unit => unit?.rules?.some(rule => rule.mechanic === 'conversion')).flatMap(unit => [unit.id, unit.reference?.toLowerCase()]), ...bodies.flat()].filter(Boolean);
 }
 
@@ -155,8 +165,9 @@ export async function loadUnitStandard(content) {
   if (!standard) return null;
   const audit = await readJson(join(content, 'art/unreal-units.json'));
   const { summary, steps, limits, limitsNote, heroes, movement, converting } = standard;
-  return { summary, steps, limits, limitsNote, heroes, movement, converting, converters: await loadConverters(content), audited: audit?.audited ?? null,
-    units: audit ? checkUnits(standard, audit, ...await Promise.all([balanceSpeeds(content, standard.art), walkingSteps(content)])) : [] };
+  const bodies = await loadHeroBodies(content);
+  return { summary, steps, limits, limitsNote, heroes, movement, converting, converters: await loadConverters(content, bodies), audited: audit?.audited ?? null,
+    units: audit ? checkUnits({ ...standard, heroArt: bodies.flat() }, audit, ...await Promise.all([balanceSpeeds(content, standard.art, bodies), walkingSteps(content)])) : [] };
 }
 
 // The steps and limits of buildings (T173), or null. They are not audited in Unreal yet.

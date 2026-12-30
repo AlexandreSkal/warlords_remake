@@ -14,6 +14,7 @@
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
 #include "Materials/Material.h"
 #include "Misc/ScopeExit.h"
@@ -111,6 +112,37 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 			}
 			House->GetOwner()->Destroy();
 		}
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenSandboxTest, "Hud.Screen.Sandbox")
+bool FWarScreenSandboxTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	TestNull(TEXT("regular matches reject additions"), Screen.AddTestUnit(TEXT("wisp"), 2));
+	Test.Match->Side(1)->bTest = true;
+	Test.Match->Side(2)->StartPoint = FVector(5000, 0, 0);
+	Screen.PressKey(EKeys::Escape);
+	Screen.TestUnit = TEXT("wisp");
+	UWarSight& Sight = *Test.World->GetSubsystem<UWarSight>();
+	Sight.Begin(EWarFog::Hidden, 8000.f);
+	for (bool bKeys : {false, true})
+	{
+		for (int32 Team : {1, 2})
+		{
+			const int32 Before = Test.Match->Bodies().Num();
+			if (bKeys) Screen.PressKey(Team == 1 ? EKeys::One : EKeys::Two);
+			else Screen.GiveTestUnit(Team);
+			if (!TestEqual(TEXT("one unit added"), Test.Match->Bodies().Num(), Before + 1)) return false;
+			const UWarUnit* Added = Cast<UWarUnit>(Test.Match->Bodies().Last().Get());
+			TestTrue(TEXT("a foreign unit belongs to its chosen side at its base"), Added && Added->GetSide() == Team &&
+				Added->UnitType().Id == TEXT("wisp") && FVector::Dist2D(Added->Place(), Test.Match->Side(Team)->StartPoint) < 1600);
+		}
+		if (bKeys) Screen.PressKey(EKeys::G);
+		else Screen.ToggleTestFog();
+		TestEqual(TEXT("button reveals and key restores fog"), Sight.IsOn(), bKeys);
 	}
 	return true;
 }
@@ -676,6 +708,42 @@ bool FWarScreenWallsTest::RunTest(const FString&)
 		TestEqual(TEXT("four more, aslant"), Pieces(Test, TEXT("wall")), 12);
 		Screen.Click(nullptr, FVector(1000.f, -1800.f, 0.f), false);
 		TestEqual(TEXT("and with Shift it goes on aslant"), Pieces(Test, TEXT("wall")), 14);
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenBoneWallsTest, "Hud.Screen.BoneWalls")
+bool FWarScreenBoneWallsTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		Test.Match->Side(1)->Race = TEXT("orcs");
+		UWarUnit* Kobold = Test.Unit(TEXT("kobold"), 1, 0.f, 3000.f);
+		Test.Player->Select({Kobold});
+		const auto InHand = [&](FName Type)
+		{
+			Test.Player->EndMode();
+			bKeys ? (void)Screen.PressKey(EKeys::W) : Screen.Press(TEXT("walls"));
+			const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Type.ToString(); });
+			if (!TestNotNull(*(TEXT("a card for ") + Type.ToString()), Card)) { return; }
+			const FKey Key = Card->Key;
+			bKeys ? (void)Screen.PressKey(Key) : Screen.Pick(Type);
+			TestTrue(*(Type.ToString() + (bKeys ? TEXT(" is in hand by key") : TEXT(" is in hand by card"))), Screen.Placing().Type == Type);
+		};
+		for (const TCHAR* Type : {TEXT("orc-wall"), TEXT("orc-wall-gate")})
+		{
+			InHand(Type);
+			Screen.Click(nullptr, FVector(6000.f, 0.f, 0.f), false);
+			TestTrue(*(FString(Type) + TEXT(" is asked for")), Test.Last(TEXT("place"), Type));
+		}
+		Kobold->Stop();
+		Test.Match->Side(1)->Cheats |= 1 << int32(EWarCheat::Instant);
+		InHand(TEXT("orc-wall"));
+		Screen.Click(nullptr, FVector(0.f, 0.f, 0.f), true);
+		Screen.Click(nullptr, FVector(1400.f, 0.f, 0.f), false);
+		TestEqual(TEXT("eight pieces of bone stand"), Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Each) { return Each->Type == TEXT("orc-wall") && Each->IsAlive(); }).Num(), 8);
 	}
 	return true;
 }
@@ -1535,6 +1603,21 @@ bool FWarScreenPanelsTest::RunTest(const FString&)
 		TestTrue(FString::Printf(TEXT("%s of the Humans"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Image && !Shown.Contains(Brushes[Name]->GetResourceObject()));
 	}
 	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("human-hero")) && !Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() != DwarfBody);
+
+	// And so have the Orcs (T693): none of their pictures is that of another race.
+	UObject* HumanBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	for (const TCHAR* Name : Panels)
+	{
+		Shown.Add(Brushes[Name]->GetResourceObject());
+	}
+	Art->Wear(TEXT("orcs"), Kept);
+	for (const TCHAR* Name : Panels)
+	{
+		TestTrue(FString::Printf(TEXT("%s of the Orcs"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Image && !Shown.Contains(Brushes[Name]->GetResourceObject()));
+	}
+	TestTrue(TEXT("their rim and frieze"), Rim->GetDrawType() == ESlateBrushDrawType::Box && Art->HasFrieze());
+	UObject* OrcBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("orc-hero")) && !Art->IsHero(TEXT("human-hero")) && OrcBody != DwarfBody && OrcBody != HumanBody);
 
 	Art->Wear(TEXT("minotaurs"), Kept); // none yet
 	TestTrue(TEXT("a race without pictures has the Dwarf"), Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() == DwarfBody);

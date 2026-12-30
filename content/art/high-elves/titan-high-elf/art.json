@@ -456,6 +456,749 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:57.967Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 244288,
+              "sha256": "1d6c6deea63a7c1d46b7be003c7783809cf8ceed7c2ccd49ee69e0a12a842e22"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15557656,
+              "sha256": "52387f18de12ab53bacda7678fcc885605f9e3b70243010c171761f77bca1b1d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "11321c50-a2ff-479b-a24e-ec05f290a696"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:58.454Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 158699,
+              "sha256": "03f4dd58949d0bfd59da2804ed378723c8b322a4088d41db33ad55ed0bce1789"
+            },
+            {
+              "name": "helmet-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31392732,
+              "sha256": "d3421fb911944fb0886cb68bff46dba3f11ff535e9f1568e949b40ca21852d57"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "51cd675b-00fd-4e04-8590-7c742c8c7aa3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ]
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:58.999Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 107194,
+              "sha256": "0ae0c7ee6bf2a6b6892f063355f3f3292ee459d5771ffba905605ab1cf729c8b"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6660440,
+              "sha256": "373c558028555b67e0662dcd200bb6d534772cfa983a4a906115653d11bd2e57"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "fd3b480f-f1c0-4f5d-aab9-8a30444d277f"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ]
+        }
+      ]
+    },
+    "model/dragon": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:59.519Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "dragon-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 148306,
+              "sha256": "866c4845efd3a4fe9de750c3dba7da7d91660c3d8a05f51c59602e2a11b12953"
+            },
+            {
+              "name": "dragon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9917408,
+              "sha256": "c6cce79fa165cf0052fbf6022ae0b462b2784be70fe82d827565cc711e6c00c1"
+            },
+            {
+              "name": "drawn-back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 55707,
+              "sha256": "eb65fe2c1e8f81cd252a77bd5cc248324d1ac860a2b6c8c52d420d302fa4ef0a"
+            },
+            {
+              "name": "drawn-front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 52605,
+              "sha256": "1bb5427920cf5fd4071e4247e45bcdeff881ddd191515a9f42a9ad69fa4bad64"
+            },
+            {
+              "name": "drawn-left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 86043,
+              "sha256": "a5742f573619a905d809f20555e1a527e03db44f525aee4164b920d0b2831628"
+            },
+            {
+              "name": "drawn-right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 86094,
+              "sha256": "10c83db68e7d4d9b4a8622825342a70844400e7d2e778f3e2795d2c51c438d35"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "860e6064-27ff-4625-88fd-ff9e8abc40b8"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Body without wings, straps and crest of the approved views"
+          },
+          "sources": [
+            "views/dragon@v001"
+          ]
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:52:00.713Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 103317,
+              "sha256": "417f52c4449a2a698e1a2948bb9878a7ba8c9537b6bdcf579b9029691025c5c1"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 49099276,
+              "sha256": "5d774bd97420c46692f148e2bfdfe7fde73cfbe371d6dcd471ffa46aae6fd3da"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "gold_wing.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Wing of the Dragon of the Dwarves in gold with blue bones; the left one"
+          },
+          "sources": [
+            "views/dragon@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:52:01.302Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 305139,
+              "sha256": "92062dd56df6277801f82a4f625dca6fd418edbb76279421446db19314b4e37e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16900736,
+              "sha256": "26d949c7e1a6cccda7e4f55eb65ea2de7cf28d05c1b6539f8f18e1ca839f6675"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4916568,
+              "sha256": "b362ed857c2fbe856c6641771fab3a88685706372e7436c26fa1e201662dffd9"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2785756,
+              "sha256": "e913acc76dfd372840ace70f08f2e4fad761a8b5faef119d012ac7df336bb3bc"
+            },
+            {
+              "name": "dragon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12834312,
+              "sha256": "1f581a129f25ae23999309190dbf21510a6e8673be9f80d3ea5435b8f0ed1f48"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2649088,
+              "sha256": "4e62130b89c5d3aeed353df44f4311a88477a5a05d4abb8846a75e4f67c3ee2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,870 of 6,000 triangles, the wing counted twice"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/sword@v001",
+            "model/dragon@v001",
+            "model/wing@v001"
+          ]
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:26.128Z",
+          "author": "claude",
+          "note": "Knight, helmet, sword on his back, saddle, dragon and both wings as one mesh with one texture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 75312,
+              "sha256": "b8bc66cb24b92ccfe00a66941b10514e1fccbaa9d8858d33849905b027826484"
+            },
+            {
+              "name": "titan-high-elf-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11172684,
+              "sha256": "72b8305ccd20f8ab9c69e8f6306a37065f747ea6bee867f27667306f2422ee88"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:26.295Z",
+          "author": "claude",
+          "note": "35 bones: the horse skeleton with a third tail bone and three bones a wing; the knight with chest and arms",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 357001,
+              "sha256": "e9bb4d7361fffc2e0d936296b41cd5c6baa0c5c5ba04c3dba1a0d475c54c2b50"
+            },
+            {
+              "name": "titan-high-elf.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11204120,
+              "sha256": "6f6d91a81f3ef337d62a947742a18e81e7a0c30b3cb2f0033accfefaf7d873f5"
+            },
+            {
+              "name": "SK_Titan.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9869404,
+              "sha256": "ade7fb9c9436cee004a2eccf5c90f088ba3519871c1bbe3cb468cbc20cde0e67"
+            },
+            {
+              "name": "titan-high-elf.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10797519,
+              "sha256": "801fa97d0d744c3f423907848445d6c7cb6620e53e973b1b72a731a287e74f37"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1395,
+              "sha256": "38e59f53446e690c012795cd4283c4e3f487b2d39359c28f074fed25d8c19cdb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:26.789Z",
+          "author": "claude",
+          "note": "he breathes, the dragon looks to both sides and swings its long tail; the wings stand over his back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 561673,
+              "sha256": "24bf6aa61a48fdb8f864af59bbf03fb987931dac897528b702f710a692dd247c"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 334920,
+              "sha256": "afc8283103404098d345cb185ff304784079d79f61a55dd9ef43d54640d2b2ca"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1203876,
+              "sha256": "aad57f4f318dc319d1fac4168b5f0d493e2f2a6fe597b392e31741e52c424ea6"
+            },
+            {
+              "name": "A_Titan_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 419404,
+              "sha256": "a3d9dbbe640f7694e96fb8324f3bb379dea5d02538779aa1c7ac5a38a3d491d6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:27.084Z",
+          "author": "claude",
+          "note": "four beats on its paws, 125 cm/s; the feet follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 655538,
+              "sha256": "c01b6c980f8f33899bfa615e4e3c1a6a565a649a93ebc357810c9f2fed104fbf"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 466379,
+              "sha256": "f50fcfb96107a90d17170717d184e8eea0d3f98dd4bf50ff88f7bebee348f8e8"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1188628,
+              "sha256": "00dba0c7c3e521186d3aa37b9ded77f169d1b05d4aea510064f9883b3be19de2"
+            },
+            {
+              "name": "A_Titan_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 322828,
+              "sha256": "4708955403bf96bb6df8e32885dde5e1ed6811afbf33b2d0a5a9633bafcedeec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:27.378Z",
+          "author": "claude",
+          "note": "bounds with one wing beat each, 588 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 713798,
+              "sha256": "af695802be9074347c1c928cc77d1072a23a8a4bff0d2c7c7264127e67f08f2a"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 849792,
+              "sha256": "03aa6cfa0a5b99f71460877251f96112e72327672339afca96219bd8d068186b"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1181372,
+              "sha256": "fa5037f66684cf63c28cb9992e4bb191bf94cc0b905b68e8c30c82b45108e098"
+            },
+            {
+              "name": "A_Titan_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273580,
+              "sha256": "9fc761c1d6ad284a9c2702663bb98eb66b2b94e9e1b4a5fe4e494dd79f085ed0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:27.660Z",
+          "author": "claude",
+          "note": "draws back, rears with open wings and comes down with both forefeet and all its weight; `hit` frame 19",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 674356,
+              "sha256": "ae2f84503e7ef22b1d812990d7211832542907af0cfd0de6fcc12125d9a0c9b8"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 927157,
+              "sha256": "30fdb2cd2297639cc4183a0d6e2490dc7a5a4980d21af8545cad605a3cc22065"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1193648,
+              "sha256": "d267c9df7f700122dbee25441d73651895ea277b2c332116d9dbf0af5506a60f"
+            },
+            {
+              "name": "A_Titan_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 345996,
+              "sha256": "50966afbb82a5710433c5b133064d303a2dbb8309d5069e8a8b4c26f166cd0c6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-wings": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:27.937Z",
+          "author": "claude",
+          "note": "now and then it stretches its wings and looks round",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleWings-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646009,
+              "sha256": "dd601198368f51bbd0b8eba71900766b3238483a0332c46cec6f6966762fd691"
+            },
+            {
+              "name": "IdleWings.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 616036,
+              "sha256": "3f9f78daa38bd9687edd101588c43e1fcf7ee2b7ba07e0fb5493687051daef2a"
+            },
+            {
+              "name": "IdleWings.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1202128,
+              "sha256": "1a09b54250159e820a9837f1760e8b75ac82597538b97860b825258a14ae1e87"
+            },
+            {
+              "name": "A_Titan_IdleWings.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 401164,
+              "sha256": "e8634c3d4122d08469fac576db6846f5bd3e93b8ed9919e175a019dad9ba0ccd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/burst": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:19:28.219Z",
+          "author": "claude",
+          "note": "rears with wings thrown wide; on `burst`, frame 24, nothing is left of them (a titan bursts)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 544860,
+              "sha256": "4aa440b01c3dfd33b9b45256be898db6cce045c30fc259056abc433993e12e17"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 761544,
+              "sha256": "a12f8a34b5988b23745f9a042d9d032aa7f50c1286c4f5e7c3e26252b505f70c"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1188468,
+              "sha256": "a72ff06dbb4367a118a5f44272a3704c2810c8586b83d31d82fea077737f325a"
+            },
+            {
+              "name": "A_Titan_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 326716,
+              "sha256": "81537e4562ffe5c7a8e5378afe564ad85b5582819f59bcce862fd8e77577be16"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -477,6 +1220,16 @@
     "views": {
       "done": "2026-12-30T19:27:18.186Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:54.391Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:54.632Z",
+      "by": "agent",
       "concept": "v002"
     }
   }

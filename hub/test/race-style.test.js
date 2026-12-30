@@ -82,7 +82,7 @@ test('the CLI prints the style and the reference files', async t => {
   const cli = fileURLToPath(new URL('../server/art-cli.js', import.meta.url));
   const { stdout } = await promisify(execFile)(process.execPath, [cli, 'style', 'dwarves'],
     { env: { ...process.env, HUB_CONTENT_DIR: content } });
-  assert.match(stdout, /5\.2 heads/);
+  assert.match(stdout, /Those of the Dwarf Hero in the game/);
   assert.match(stdout, /#2F5FA8/);
   assert.ok(stdout.includes(join(content, 'art/dwarves/dwarf-infantry/concept/character/v001/character-front.png')));
 });

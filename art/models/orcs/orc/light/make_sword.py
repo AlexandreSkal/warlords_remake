@@ -1,10 +1,11 @@
 """The curved broad sword of the Orc as a solid, high detail and light, painted by its approved views (T668).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_sword.py -- <views/sword dir> <out dir> [ridge=.22] [cuts=.2,.3,...]
+    blender -b --factory-startup --python-exit-code 1 -P make_sword.py -- <views/sword dir> <out dir> [ridge=.22] [cuts=.2,.3,...] [axis=1041] [guard=.177,.205]
 
 The solid follows the outline of front.png (pommel left, point right, cutting edge below) and the thickness of left.png.
 1 long, point up (+Z), flat side to +X, cutting edge to -Y, origin at the middle, like the pieces of Tripo.
 `ridge`: where the ridge lies between back and cutting edge; `cuts`: where the light blade has a section (Wolfrider, T677).
+`axis`: row of the drawing where the grip has its middle; `guard`: where the guard begins and ends along the sword (Orc Hero, T702).
 Writes sword-high.glb, sword-light.glb and .blend.
 """
 import math, os, sys
@@ -25,13 +26,14 @@ def outline(name):
 
 
 FRONT, SIDE = outline('front'), outline('left'); N, X0, LONG = FRONT[1], FRONT[2], FRONT[3]
-AXIS = 1041.0                                                     # the row in the drawing where the grip has its middle
+AXIS = float(more.get('axis', 1041))                                                     # the row in the drawing where the grip has its middle
 def at(e, t): return float(np.interp(t * LONG, np.arange(len(e)), e))
 def top(t): return (AXIS - at(FRONT[4], t)) / LONG              # +Y: the back of the blade
 def low(t): return (AXIS - at(FRONT[5], t)) / LONG              # -Y: the cutting edge
 def thick(t): return (at(SIDE[5], t) - at(SIDE[4], t)) / 2 / LONG
 CALM_Y, CALM = top(.55) + (low(.55) - top(.55)) * (.50 if RIDGE == .22 else RIDGE * .5), (top(.55) - low(.55)) * (.20 if RIDGE == .22 else RIDGE * .3) / .085      # iron of the blade between ridge and bevel, for the round faces of guard and pommel: nothing white, no line of the blade
-S = np.linspace; POMMEL, GRIP, GUARD = (.0, .030), (.032, .176), (.177, .205); BLADE = .2
+GUARD = tuple(float(v) for v in more.get('guard', '.177,.205').split(','))
+S = np.linspace; POMMEL, GRIP = (.0, .030), (.032, GUARD[0] - .001); BLADE = GUARD[1] - .005
 
 
 def build(name, sides, blade, grip):
@@ -43,12 +45,12 @@ def build(name, sides, blade, grip):
         bm.faces.new(rows[0]); bm.faces.new(rows[-1])
     def ring(t, r): return [(r * math.cos(q), r * math.sin(q), t - .5) for q in (2 * math.pi * i / sides for i in range(sides))]
     def section(t):                                               # blunt back, ridge a third below it, one long bevel to the cutting edge
-        q = max(t, .214); a, b = top(q), low(q); w = max(thick(q) * .8, .0012); ridge = a + (b - a) * RIDGE; bevel = a + (b - a) * (.74 if RIDGE == .22 else RIDGE + (1 - RIDGE) * .67); z = t - .5      # nearer to the guard the drawing gives the guard
+        q = max(t, GUARD[1] + .009); a, b = top(q), low(q); w = max(thick(q) * .8, .0012); ridge = a + (b - a) * RIDGE; bevel = a + (b - a) * (.74 if RIDGE == .22 else RIDGE + (1 - RIDGE) * .67); z = t - .5      # nearer to the guard the drawing gives the guard
         return [(w * .55, a, z), (w, ridge, z), (w * .62, bevel, z), (0, b, z), (-w * .62, bevel, z), (-w, ridge, z), (-w * .55, a, z)]
     big = lambda a, b: max((top(t) - low(t)) / 2 for t in S(a + .004, b - .004, 9))
     if sides < 20: big = lambda a, b, big=big: big(a, b) / math.cos(math.pi / sides) ** .5      # few sides: half inside, half outside the round one, or the bake misses the rim
     r = big(*POMMEL); loft([ring(.0005, r * .82), ring(.008, r), ring(.024, r), ring(.0315, r * .82)])
-    loft([ring(t, (top(min(t, .165)) - low(min(t, .165))) / 2) for t in grip])
+    loft([ring(t, (top(min(t, GUARD[0] - .012)) - low(min(t, GUARD[0] - .012))) / 2) for t in grip])
     r = big(*GUARD); loft([ring(GUARD[0], r * .9), ring(GUARD[0] + .006, r), ring(GUARD[1] - .006, r), ring(GUARD[1], r * .9)])
     loft([section(t) for t in blade])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])

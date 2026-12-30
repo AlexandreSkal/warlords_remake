@@ -37,7 +37,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
     u = json.load(open(file))
     if eal.does_asset_exist(f"{u['folder']}/BP_{u['name']}Unit"):
         UNITS[f"{u['folder']}/BP_{u['name']}Unit"] = {
-            "meshes": [f"{u['folder']}/SK_{u['name']}"],
+            "meshes": [f"{u['folder']}/SK_{n}" for n in (u["name"], *(piece["name"] for piece in u.get("gear", [])))],
             "idle": f"{u['folder']}/A_{u['name']}_{u['idle']}",
             "move": f"{u['folder']}/A_{u['name']}_{u['move']}",
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,

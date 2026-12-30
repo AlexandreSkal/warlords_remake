@@ -135,6 +135,19 @@ bool FRTSUnitRendererTest::RunTest(const FString&)
 	TestEqual(TEXT("one body per unit"), Renderer->Num(Body), 3);
 	TestEqual(TEXT("one axe per unit"), Renderer->Num(Axe), 3);
 	TestFalse(TEXT("own mesh hidden"), B->GetMesh()->IsVisible());
+	// Where its chest is, for what strikes it there: the own mesh is not posed and cannot tell (T691).
+	FVector Chest = FVector::ZeroVector;
+	TestTrue(TEXT("its chest is known"), Renderer->Chest(*B, Chest));
+	const FVector Off = Chest - B->GetMesh()->GetComponentLocation();
+	TestTrue(FString(TEXT("over its feet, at the height of a dwarf: ")) + Off.ToString(), Off.Size2D() < 60.0 && Off.Z > 50.0 && Off.Z < 170.0);
+	const double Began = FPlatformTime::Seconds();
+	for (int32 Index = 0; Index < 1000; ++Index)
+	{
+		Renderer->Chest(*B, Chest);
+	}
+	const double Each = (FPlatformTime::Seconds() - Began) * 1000.0; // of 1000: microseconds
+	TestTrue(FString::Printf(TEXT("asked once for each strike, it costs a battle nothing: %.1f microseconds"), Each * 1.0), Each < 50.0);
+	AddInfo(FString::Printf(TEXT("chest: %.1f microseconds, at %s"), Each, *Off.ToString()));
 	TestFalse(TEXT("own mesh not posed"), B->GetMesh()->IsComponentTickEnabled());
 	TestFalse(TEXT("no physics bodies dragged along"), B->GetMesh()->IsCollisionEnabled());
 	TestTrue(TEXT("still found by its capsule"), B->GetCapsuleComponent()->IsQueryCollisionEnabled());

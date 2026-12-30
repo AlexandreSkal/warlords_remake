@@ -940,6 +940,14 @@ FVector UWarCombat::Aim(const FVector& From, const UWarBody& Target, float Speed
 	return At;
 }
 
+FVector UWarCombat::LeavesAt(const FWarArms& Arms, const FVector& Front, const FVector& Way)
+{
+	// It does not turn: out of its front, on the side of the target, and wider the farther behind it that is, or its head would hide the start.
+	const FVector Right = FVector::UpVector ^ Front;
+	const float Behind = (1.f - float(Front | Way)) / 2.f, Side = (Right | Way) < 0.f ? -1.f : 1.f;
+	return Front * Arms.Leaves.X + Right * (Side * Arms.LeavesAside * FMath::Lerp(0.33f, 1.f, Behind));
+}
+
 void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 {
 	FWarShot Shot;
@@ -963,7 +971,9 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	Shot.To = Mine.StruckAt;
 	if (const FVector2f& Leaves = Shot.By.Arms->Leaves; !Leaves.IsZero())
 	{
-		Shot.From += (Shot.To - Shot.From).GetSafeNormal2D() * FMath::Min(Leaves.X, 0.8f * float(FVector::Dist2D(Shot.From, Shot.To))); // not past somebody who stands at his knees
+		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
+		Shot.From += bUnit ? Way * FMath::Min(Leaves.X, 0.8f * float(FVector::Dist2D(Shot.From, Shot.To))) // not past somebody who stands at his knees
+			: LeavesAt(*Shot.By.Arms, Body.Facing().Vector(), Way);
 		Shot.From.Z = GroundOf(Body) + Leaves.Y;
 	}
 	if (Mine.MissedBy > 0)

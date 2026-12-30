@@ -1,0 +1,6 @@
+Idle: he breathes, the dragon looks to both sides and swings its long tail; the wings stand over his back
+Walk: four beats on its paws, 125 cm/s; the feet follow the ground
+Run: bounds with one wing beat each, 588 cm/s, his balance speed
+Attack: draws back, rears with open wings and comes down with both forefeet and all its weight; `hit` frame 19
+IdleWings: now and then it stretches its wings and looks round
+Burst: rears with wings thrown wide; on `burst`, frame 24, nothing is left of them (a titan bursts)

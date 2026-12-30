@@ -24,6 +24,7 @@
 #include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
+#include "NavigationSystem.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -601,6 +602,12 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (Key == EKeys::F9) { OpenSound(!IsSoundOpen()); return true; }
 	if (bMenu)
 	{
+		if (IsTest() && (Key == EKeys::One || Key == EKeys::Two || Key == EKeys::G))
+		{
+			if (Key == EKeys::G) ToggleTestFog();
+			else GiveTestUnit(Key == EKeys::One ? Side() : 2);
+			return true;
+		}
 		const int32 Cheat = CheatOf(Key);
 		if (IsTest() && Cheat != INDEX_NONE)
 		{
@@ -1460,6 +1467,48 @@ void AWarScreen::SwitchCheat(EWarCheat Cheat)
 {
 	Ask(TEXT("cheat"), nullptr, War::Name(Cheat), FVector::ZeroVector, !HasCheat(Cheat));
 	Refresh();
+}
+
+void AWarScreen::ToggleTestFog()
+{
+	if (IsTest()) GetWorld()->GetSubsystem<UWarSight>()->ToggleFog();
+}
+
+void AWarScreen::GiveTestUnit(int32 Team)
+{
+	const UWarUnit* Added = AddTestUnit(TestUnit, Team);
+	TestResult = Added ? Added->UnitType().Name + (Team == Side() ? TEXT(" added to your base") : TEXT(" added to enemy base"))
+		: TestUnit.IsNone() ? TEXT("Choose a unit first") : TEXT("No room at this base");
+}
+
+UWarUnit* AWarScreen::AddTestUnit(FName Type, int32 Team)
+{
+	const AWarSide* Target = Match()->Side(Team);
+	if (!IsTest() || !HasAuthority() || !Target || !FWarCatalog::Get().Unit(Type)) return nullptr;
+	const FVector Base = Target->StartPoint;
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	for (int32 I = 0; I < 96; ++I)
+	{
+		const float Angle = I * 2.399963f;
+		FVector At = Base + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0) * (450.f + 140.f * FMath::Sqrt(float(I)));
+		if (Nav && Nav->GetDefaultNavDataInstance())
+		{
+			FNavLocation Free;
+			if (!Nav->ProjectPointToNavigation(At, Free, FVector(100, 100, 2000))) continue;
+			At = Free.Location;
+		}
+		bool bTaken = false;
+		for (const UWarBody* Body : Match()->Bodies())
+		{
+			if (Body->IsOnMap() && FVector::Dist2D(Body->Place(), At) < 150.f)
+			{
+				bTaken = true;
+				break;
+			}
+		}
+		if (!bTaken) return Match()->SpawnUnit(Type, Team, At, (-Base).Rotation().Yaw);
+	}
+	return nullptr;
 }
 
 void AWarScreen::OpenMenu(bool bOpen)

@@ -1,0 +1,7 @@
+Walk: Marches with the standard leaning over her shoulder and the sword before her; captured motion
+Run: The way to move at her balance speed; captured run
+Idle: On a light guard, the foot of the standard on the ground beside her; captured breathing
+Attack: Lifts the sword over her shoulder, steps in and cuts across on frame 15; the standard stays up
+IdleStandard: Lifts the standard high and shows the moon to both sides
+Convert: Lifts the standard and waves it in wide sweeps over the mine she converts, as in WBC2; plays over and over
+Death: Rears up and falls on her face, the cloak over her; the standard topples from where it stood

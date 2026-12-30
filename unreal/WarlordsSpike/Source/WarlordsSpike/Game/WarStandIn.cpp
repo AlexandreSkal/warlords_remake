@@ -50,6 +50,28 @@ UClass* WarStandIn::UnitClass(FName Type)
 	return AWarStandInUnit::StaticClass();
 }
 
+FName WarStandIn::HeroBody(FName Race, FName Id)
+{
+	const FString File = FWarCatalog::ContentFolder() / TEXT("art") / Race.ToString() / TEXT("style.json");
+	FString Text;
+	TSharedPtr<FJsonObject> Json;
+	const TArray<TSharedPtr<FJsonValue>>* Bodies = nullptr;
+	if (FFileHelper::LoadFileToString(Text, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json && Json->TryGetArrayField(TEXT("heroBodies"), Bodies))
+	{
+		for (const TSharedPtr<FJsonValue>& Row : *Bodies)
+		{
+			const TSharedPtr<FJsonObject>* Body = nullptr;
+			FString Name, Art;
+			if (Row->TryGetObject(Body) && (*Body)->TryGetStringField(TEXT("id"), Name) && FName(*Name) == Id && (*Body)->TryGetStringField(TEXT("art"), Art))
+			{
+				return FName(*Art);
+			}
+		}
+	}
+	UE_LOG(LogWar, Error, TEXT("There is no body '%s' in heroBodies of %s"), *Id.ToString(), *File);
+	return NAME_None;
+}
+
 AWarStandInUnit::AWarStandInUnit()
 {
 	GetCapsuleComponent()->InitCapsuleSize(35.f, 65.f);

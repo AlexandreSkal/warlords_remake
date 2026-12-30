@@ -434,13 +434,13 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		}
 		Match->Begin();
 	}
-	else if (Args[0] == TEXT("totem")) // by the rules, at fliers that can take it, one on each side of it and one behind (T691)
+	else if (Args[0] == TEXT("totem")) // by the rules, at fliers where the camera sees the beam: right, left and before it, two strikes each (T691)
 	{
 		World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("totem"), 1, Scene.Ground(0.f, 0.f), Args.Num() > 3 ? FCString::Atoi(*Args[3]) : 0, true);
-		for (const FVector2D& Place : {FVector2D(650.f, -620.f), FVector2D(820.f, 420.f), FVector2D(-560.f, 700.f)})
+		for (const FVector2D& Place : {FVector2D(-320.f, -480.f), FVector2D(480.f, 330.f), FVector2D(210.f, -420.f)})
 		{
 			UWarUnit* Bird = Scene.Unit(TEXT("griffon"), 2, Place.X, Place.Y, FMath::RadiansToDegrees(FMath::Atan2(-Place.Y, -Place.X)));
-			Bird->Hits = Bird->MaxHits = 100000.f;
+			Bird->Hits = Bird->MaxHits = 90.f;
 		}
 		Scene.Group(Infantry, 2, 950.f, -900.f, 180.f, 2, 2); // nothing happens to who walks
 		for (UWarBody* Body : Match->Bodies())

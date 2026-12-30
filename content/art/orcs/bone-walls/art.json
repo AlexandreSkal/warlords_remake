@@ -21,10 +21,27 @@
       "done": "2026-12-30T11:49:41.579Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T21:45:58.128Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:17:27.357Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:17:27.519Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:17:27.686Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
-  },
-  "auto": {
-    "started": "2026-12-30T19:10:11.146Z"
   },
   "slots": {
     "concept/option-a": {
@@ -164,6 +181,784 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/stage-1": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:15.395Z",
+          "author": "claude",
+          "note": "The work at 30 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2019744,
+              "sha256": "f3f49b5e34534e9e14ce2680765cc72b166e590ee67cbbbff4785602283b35cd"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5184623,
+              "sha256": "7cb7114e3c886a423071e558b32b089271a827ccb00bd9c81356a2931dd4a3b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:42.701Z",
+          "author": "claude",
+          "note": "The work at 30 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2024372,
+              "sha256": "eeee919428b7e7ad3bca93dece735c5418ff3f780c312d6d63308ad1a2642ae0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5249088,
+              "sha256": "d9221a66e73139ef7bb695ba4064cc243ec447e29d8d2ee25f5c63dd08161aaa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same foot, earth and stones as the finished wall; the five faults of v001 are gone; four sides agree",
+            "date": "2026-12-30T21:31:49.258Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:17.411Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 480335,
+              "sha256": "b697db9fc2ebdcb0e71291a18799a50dbaa22bfc7554d7f9675b273d26fa447c"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417668,
+              "sha256": "57b85261c045114664e9cac322a6e874a11e9511c01a1c7f7099a789b22a7ae1"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 214339,
+              "sha256": "f3050edd36c6a95bf1efe276efb31d334e1625eb5d4f411c44b3ea22a60643e9"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 447874,
+              "sha256": "b39cf0675cf38351f20554d4ebc55c017e1f3817391df0adfd917f23693a5e14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:46.811Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495876,
+              "sha256": "fb8669c87001d72982285c847a91da0ea15c04bdd15169a3f8a1b34ef198ee95"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409475,
+              "sha256": "9c7c8041899b909136555f6f6f61b9747aa0be9d2d15c1b20392ecc80da284fc"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 313896,
+              "sha256": "1b91993d3bd1810649837264efc741543a3e54556315188500de6f7005416d27"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 516886,
+              "sha256": "e7231f159f5aa4e868579b1801fd11d08ae9b8cff148957f649b4032bd941163"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same foot, earth and stones as the finished wall; the five faults of v001 are gone; four sides agree",
+            "date": "2026-12-30T21:31:49.348Z"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:18.710Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2925845,
+              "sha256": "f0e94ec048d3c7c12009ae27e7595706adae8b14930d5f67f5c4d7bd1f8dc77c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5342043,
+              "sha256": "fa99551cb56224f7f1642f8b05313956ab30170b4048a8be9d95c6f65aa3f0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:48.536Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2849344,
+              "sha256": "39b221794b1b46daf5bb75d92a040b19c90102a56f3d0cd11cccb7f52960ec92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5370802,
+              "sha256": "7d7ebc778284e01d850ac687a7bdbbade51f305daaedf47c23e4f0138f6797d5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:43:55.870Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2832630,
+              "sha256": "8513fa733ca98c6b7a467c20f69db0dff807acbb06f45ff90ba4e165bc52755f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5369516,
+              "sha256": "f60e0253108a977d20a727f5b796a7c0a5b36c84fc8485b1faec54ee10b024c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones whole and apart at the free ends, no hole; same footprint and material as stage 1 and the finished wall",
+            "date": "2026-12-30T21:45:57.814Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:51:21.189Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 814271,
+              "sha256": "1525f7e8d378886fbe15d439c962c98135ed8a95cc1ee10e779ba2c615e095ba"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 716913,
+              "sha256": "b284a45b50be28048a9ed44a8af14c69a4e12ba0a0e1ab61af3cb1235a4aeef4"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415280,
+              "sha256": "ee1514bedafe913a530e608ab98acdb15f6375e986742d1102ccb202bb22ca17"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 888466,
+              "sha256": "9a22308041b1c90c5399aaa6288d32927bd7c2b1fd8b4965f163f23484ca8691"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:53.235Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 803012,
+              "sha256": "242cd9712f7404d0014f00411af6eaad14944f55bcd3c9c3d9e66d4531fd45f8"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 701957,
+              "sha256": "d03c9a530447230c07a499a1bc4f58c7373423ec6548959144e12922ef44d05b"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527919,
+              "sha256": "ef8abcfae605a89eff5289173555cffdb03d03a9aa9b44e4f3eed58bbd741f17"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 921816,
+              "sha256": "b0efe4b5aa406a3ce443da1a835f1a7d20bd0d89109d00fd7c920199cb10591a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:01.245Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 798570,
+              "sha256": "14374d97caef7168673f01e9968dd84c5f50407d14461783f92c1f7b2b46f606"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 695542,
+              "sha256": "2b8bfdc712334847db9ac344e3ec2de7a4f2d1dee3aaaf3f39f5d4a082eacb0a"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 523760,
+              "sha256": "27fde073660e1fc232103f516957b6e2b4bbcb145aa55e01ac1b2131d4b2ef6d"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 908260,
+              "sha256": "fa67eceebc86a8c650e785b3dc48809620451650303572d727807bf96c36e413"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones whole and apart at the free ends, no hole; same footprint and material as stage 1 and the finished wall",
+            "date": "2026-12-30T21:45:57.941Z"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:43:39.004Z",
+          "author": "claude",
+          "note": "Style d, drawn from the light model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156605,
+              "sha256": "f214572135d25aab4d561ce3f98e27e276ea16e21821393387ab7bf61b95e5a0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 285984,
+              "sha256": "70989140ee001a53c6e9863d139227c4aefeaf016e03a0ee9484c6d89e87e300"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "id": "orc-wall",
+              "art": "orcs/bone-walls",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Parts, cornice, ropes and view match the model and WBC2; readable at 60 px",
+            "date": "2026-12-30T21:43:43.316Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:57:47.308Z",
+          "author": "claude",
+          "note": "The work of the light model at 30 of 100, same picture set, with its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5252890,
+              "sha256": "d96e5b524208ea88b8e078069a4f5c104617d36592e340c754fc54e4f151bb99"
+            },
+            {
+              "name": "bone-walls-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11479428,
+              "sha256": "c760f5994ea7a00c33596d3009f048b2368b1c84e20076666af1b0b355d8e895"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Earth core on the finished footprint, scaffold clear of the wall, no light through the joints",
+            "date": "2026-12-30T22:02:04.033Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:57:47.598Z",
+          "author": "claude",
+          "note": "The work of the light model at 59 of 100, same picture set, with its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5369516,
+              "sha256": "f60e0253108a977d20a727f5b796a7c0a5b36c84fc8485b1faec54ee10b024c4"
+            },
+            {
+              "name": "bone-walls-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11711220,
+              "sha256": "19c0bdabc643489d0af4577e6305ef26b84e10747f8f9dff4da6c89001409668"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved stage 2 v003, nothing crosses at the block or the gate",
+            "date": "2026-12-30T22:02:04.154Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:57:48.353Z",
+          "author": "claude",
+          "note": "The pieces with all their detail, by script. Not from Tripo: no credit spent; the skull is the one of the Totem",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1415846,
+              "sha256": "673ab4db61cc71ca076f2d56d954d1a49681e72a8e3cb71dbe1562345c1f0460"
+            },
+            {
+              "name": "bone-walls-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 74186772,
+              "sha256": "55c34a3bf22157722863609538cd3a81c8aaad7571b9d56a7b0ef8bdf2b08514"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the WBC2 list on all sides, no holes or melted parts",
+            "date": "2026-12-30T22:02:03.929Z"
+          }
+        }
+      ],
+      "title": "Muro de ossos: sólido"
+    },
+    "model/light": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:57:49.030Z",
+          "author": "claude",
+          "note": "Block, wall, aslant wall and gate with one picture set of 4096",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5607585,
+              "sha256": "00f8beee1c917036be817b188f6e37bbb2006da48965a44cc233a59dc2ea305f"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1398498,
+              "sha256": "14f52973f5c0804260d2aa931aeba546a1628de45cd7e2e1c391b3ae7640d1f0"
+            },
+            {
+              "name": "bone-walls-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12845280,
+              "sha256": "d65518fb52ad5602b7d927e6c46b880d17e731463aaa47d93818a7f246b7ab7c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:13:04.948Z",
+          "author": "claude",
+          "note": "The bones and ropes across the leaves of the gate are solids now and no longer split in the bake; light-gate.png shows the closed gate from both sides. The aslant wall is a file of its own, not in this line",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5607678,
+              "sha256": "70de7aefb8fb7f0cab05bd2aed0d23d05ab0f73a61cc5a6401c6017d3c260d5a"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1400118,
+              "sha256": "e90401b5259eee39a923d0202b759a150301689c462026c153d351f9b05a1881"
+            },
+            {
+              "name": "light-gate.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8170044,
+              "sha256": "89ea8113daf31cc385077724be32924308aa307840e3de6b8b1d409bea153676"
+            },
+            {
+              "name": "bone-walls-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12602300,
+              "sha256": "1388fbc2bff6763be48f325b8eedfe7a40ac2396353139eba4f4651f5f0225e0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones and ropes of the gate leaves whole on both faces, no holes, within the limits",
+            "date": "2026-12-30T22:17:27.151Z"
+          }
+        }
+      ],
+      "title": "Muro de ossos pronto para o jogo"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:13:05.332Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1030805,
+              "sha256": "69e602ca5a29abb4469616830267f9f0914eceb7e26749ea64f123d456e1d6b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "One progress number, agrees with both stages, empty ground to finished wall",
+            "date": "2026-12-30T22:17:27.223Z"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:49:50.681Z",
+          "author": "claude",
+          "note": "Real match in Unreal, orders by true clicks and keys: line with a corner, gate set into a finished wall, aslant line, ruin of a razed piece, side 2 in red. The film is the work of a Kobold, about 9.6 times faster than in the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3769936,
+              "sha256": "ff7d86f33b75fd9459fd59ed950ede5dce1bd3e5ebb8dbcf3585c5a06a4afc8a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3869987,
+              "sha256": "1941e5aabe01d14be21ed1f807515c00d61f62957764221333aa467938a020bd"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6555402,
+              "sha256": "f5fe16f504cac75ed7811ba9d6c8fe131ab61d6a306495d482d2a8a72c9d01aa"
+            },
+            {
+              "name": "in-game-aslant.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4076170,
+              "sha256": "2c80d9562405b7f13babc11f5f700b3deb5a77b66970edf74b7684bcdb578686"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4158821,
+              "sha256": "d7590615554b0ddf5fd62c758691e6c60eec6f762f51ae2d4139f1b8a920dd84"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3673341,
+              "sha256": "235fc8053f3267c24c79a4655d6a2675f230f54e765a825fd9bbfddeba811763"
+            },
+            {
+              "name": "in-game-screen.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3647142,
+              "sha256": "6b215bdb1775e9ce8ac6331b765dedfb5b07134f320376305b0ecd87e346ea4d"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1527074,
+              "sha256": "09823d0f21160923bb55bff1e82438492aad7e77d24cfc867e6c63b2515e7438"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the WBC2 list in the match; pieces lock, only the band takes the side colour, ruin on the footprint, three levels of detail",
+            "date": "2026-12-30T22:52:00.512Z"
+          }
+        }
+      ],
+      "title": "Na partida"
     }
   }
 }

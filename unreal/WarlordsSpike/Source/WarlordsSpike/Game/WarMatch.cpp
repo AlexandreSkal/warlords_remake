@@ -135,12 +135,17 @@ UWarUnit* UWarMatch::SpawnUnit(FName Type, int32 Side, const FVector& At, float 
 	}
 	FActorSpawnParameters How;
 	How.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	UClass* Class = WarStandIn::UnitClass(Type);
+	const AWarSide* Owner = this->Side(Side);
+	const FName Body = Hero && Owner && !Hero->Body.IsNone() ? WarStandIn::HeroBody(Owner->Race, Hero->Body) : NAME_None;
+	UClass* Class = Body.IsNone() ? nullptr : WarStandIn::UnitClass(Body);
+	if (!Class || Class == AWarStandInUnit::StaticClass())
+	{
+		Class = WarStandIn::UnitClass(Type);
+	}
 	const float Half = Class->GetDefaultObject<AActor>()->GetSimpleCollisionHalfHeight();
 	AActor* Actor = GetWorld()->SpawnActor<AActor>(Class, FTransform(FRotator(0.f, Yaw, 0.f), At + FVector(0.f, 0.f, Half)), How);
 	if (AWarStandInUnit* Plain = Cast<AWarStandInUnit>(Actor))
 	{
-		const AWarSide* Owner = this->Side(Side);
 		Plain->Dress(*Sheet, Owner ? Owner->Colour : FLinearColor::Gray);
 	}
 	UWarUnit* Unit = NewObject<UWarUnit>(Actor);

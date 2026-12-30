@@ -2,7 +2,7 @@
 // The steps come from the standards; a stage here is what one Claude run does
 // before the owner looks again.
 import { assembledOf, conceptOf, levelOf, levelsOf, levelSteps, levelText } from '../public/building-levels.js';
-import { approvedConcept, isFresh, levelProgress, stepProgress } from './art-steps.js';
+import { approvedConcept, isFresh, isPortraits, levelProgress, stepProgress } from './art-steps.js';
 
 export const stages = [
   { id: 'options', name: 'Options', steps: ['options'], launch: 'Create three concepts', redo: 'Three other concepts' },
@@ -29,7 +29,7 @@ const screenLabels = {
 };
 export const isScreen = art => art.kind === 'screen';
 // The pictures behind the panels of the match, one set for each civilization (T551): a screen that belongs to a race.
-export const isPanels = art => isScreen(art) && art.race !== 'ui';
+export const isPanels = art => isScreen(art) && art.race !== 'ui' && !isPortraits(art);
 // And for a level above the first (T372).
 const levelLabels = {
   concept: { launch: 'Make the concept', redo: 'Change the concept' },
@@ -118,10 +118,25 @@ export function flowOf(progress, art, levelled = null) {
 const below = { concept: 'concept', views: 'views', model: 'model', animation: 'model', game: 'game' };
 const belowNames = { concept: 'approved concept', views: 'four sides', model: '3D model', game: 'approval in the game' };
 
+// A set of portraits is finished when each one is approved (T700). Its other actions: each { options }, those
+// that wait for the owner, and asked { slots }, those with a request for a new version.
+function portraitsFlow(art) {
+  const slots = Object.entries(art.slots).filter(([key, slot]) => isOption(key) && usable(slot).length).sort(([a], [b]) => a.localeCompare(b));
+  const options = slots.filter(([, slot]) => !['approved', 'retake'].includes(slot.status))
+    .map(([key, slot]) => ({ key, version: usable(slot).at(-1).id, title: slot.title ?? key.slice('concept/'.length) }));
+  const asked = slots.filter(([, slot]) => slot.status === 'retake').map(([key]) => key);
+  const done = slots.length && !options.length && !asked.length;
+  return {
+    stages: [{ id: 'portraits', name: 'Portraits', state: done ? 'done' : 'now' }],
+    action: done ? { type: 'end' } : asked.length && !options.length ? { type: 'asked', stage: 'portraits', slots: asked } : { type: 'each', stage: 'portraits', options },
+  };
+}
+
 // The flow of the building and, when it has levels, one for each: { level, stages,
 // action }. `action.along` are the levels above that can go in the same run, in
 // order, and `action.wait` says what must be made first when it goes alone.
 export function levelFlows(standard, art) {
+  if (isPortraits(art)) return portraitsFlow(art);
   const first = flowOf(stepProgress(standard, art), art);
   const levels = levelsOf(standard, art);
   if (!levels) return first;

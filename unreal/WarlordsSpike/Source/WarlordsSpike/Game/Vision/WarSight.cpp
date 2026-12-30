@@ -422,7 +422,7 @@ void UWarSight::Leave(UWarBody& Body)
 		{
 			continue;
 		}
-		if (Known->bNow || Body.GetSide() == Side.Key)
+		if (!IsOn() || Known->bNow || Body.GetSide() == Side.Key)
 		{
 			Side.Value.Memory.Remove(&Body);
 			continue;
@@ -527,6 +527,26 @@ void UWarSight::LookAs(int32 Side)
 	if (IsOn())
 	{
 		ShowAll();
+	}
+}
+
+void UWarSight::ToggleFog()
+{
+	if (IsOn())
+	{
+		PreviousFog = Kind;
+		Reveal();
+	}
+	else if (Half > 0.f)
+	{
+		if (Veil) Veil->bEnabled = true;
+		if (Sides.IsEmpty())
+		{
+			Begin(PreviousFog, Half);
+			return;
+		}
+		Kind = PreviousFog;
+		Work();
 	}
 }
 

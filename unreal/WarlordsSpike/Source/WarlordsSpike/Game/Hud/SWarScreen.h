@@ -91,6 +91,9 @@ private:
 	TSharedRef<SWidget> LevelChoice();
 	/** In SWarStartMenu.cpp. */
 	TSharedRef<SWidget> StartMenu();
+	TSharedRef<SWidget> TestTools();
+	TSharedRef<SWidget> Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, bool bUnits = false);
+	FName TestRace = TEXT("dwarves");
 	/** In SWarCampaign.cpp. */
 	TSharedRef<SWidget> CampaignPage();
 	/** A rule of a test, switched by Do. Index: of EWarCheat. */

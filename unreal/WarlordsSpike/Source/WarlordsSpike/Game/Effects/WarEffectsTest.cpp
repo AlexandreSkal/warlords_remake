@@ -550,6 +550,43 @@ bool FWarEffectsLightningTest::RunTest(const FString&)
 	TestEqual(TEXT("nothing is burnt on its way"), Test.Scorched(), 0);
 	Test.Run(0.4f);
 	TestEqual(TEXT("the ground is burnt where it strikes"), Test.Scorched(), 1);
+	const auto EndsOver = [&](FName Type, bool bKills = false) // the ground, in parts of the height of whom it strikes
+	{
+		UWarUnit* Struck = Test.Unit(Type, 2, 5000.f, 5000.f);
+		Shot.Struck = {Struck};
+		const float Ground = UWarCombat::GroundOf(*Struck), High = UWarCombat::TopOf(*Struck) - Ground;
+		if (bKills)
+		{
+			Struck->Hurt(100000.f, nullptr);
+		}
+		return (UWarEffects::BeamEnd(Shot, FVector(5000.f, 5000.f, Ground + High / 2.f)).Z - Ground) / High;
+	};
+	TestTrue(TEXT("one on foot is struck in the middle"), FMath::IsNearlyEqual(EndsOver(TEXT("dwarf-infantry")), 0.5f, 0.02f));
+	TestTrue(TEXT("a flier in its body and not under its feet"), EndsOver(TEXT("griffon")) > 0.6f);
+	TestTrue(TEXT("also by the blow that kills it"), EndsOver(TEXT("griffon"), true) > 0.6f);
+	// Its end stays in the body for as long as it is seen, wherever the flier goes, and when it falls.
+	UWarUnit* Goes = Test.Unit(TEXT("griffon"), 2, 8000.f, 0.f);
+	Test.Effects.Beam(FVector(7000.f, 0.f, 520.f), UWarEffects::Chest(*Goes), Goes);
+	for (int32 Step = 0; Step < 4; ++Step)
+	{
+		Goes->GetOwner()->SetActorLocation(Goes->GetOwner()->GetActorLocation() + FVector(0.f, 60.f, Step % 2 ? 50.f : -30.f));
+		if (Step == 2)
+		{
+			Goes->Hurt(100000.f, nullptr);
+		}
+		Test.Run(0.1f);
+		const TArray<FVector> Held = Test.Effects.Held();
+		TestTrue(FString::Printf(TEXT("the beam holds the flier, step %d"), Step), Held.Num() == 1 && FVector::Dist(Held[0], UWarEffects::Chest(*Goes)) < 40.f);
+	}
+	Test.Run(0.4f);
+	TestEqual(TEXT("and lets go when it goes out"), Test.Effects.Held().Num(), 0);
+	// One that misses goes on past the flier into the ground.
+	Shot.Struck.Reset();
+	Shot.Meant = Test.Unit(TEXT("griffon"), 2, 1000.f, 0.f);
+	Shot.From = FVector(0.f, 0.f, 520.f);
+	const float Ground = UWarCombat::GroundOf(*Shot.Meant);
+	const FVector Missed = UWarEffects::BeamEnd(Shot, FVector(900.f, 0.f, Ground + 180.f));
+	TestTrue(FString(TEXT("no flash in the empty air: ")) + Missed.ToString(), Missed.X > 1000.f && FMath::Abs(Missed.Z - Ground) < 30.f);
 	return true;
 }
 

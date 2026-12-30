@@ -614,7 +614,7 @@
     "resistance": 20
    },
    "footprint": {"width": 2, "depth": 2},
-   "wall": {"of": "stone", "walkway": 210},
+   "wall": {"of": "bone", "walkway": 210},
    "codes": ["BWE0", "BWE1", "BWE2"],
    "trains": [],
    "researches": [],
@@ -636,7 +636,7 @@
     "resistance": 20
    },
    "footprint": {"width": 4, "depth": 2},
-   "wall": {"of": "stone", "gate": true},
+   "wall": {"of": "bone", "gate": true},
    "trains": [],
    "researches": [],
    "armyLimit": 0,

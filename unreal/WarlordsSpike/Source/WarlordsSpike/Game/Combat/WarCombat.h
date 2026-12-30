@@ -83,6 +83,8 @@ public:
 	/** Where the ground is under it, and the height of its head. */
 	static float GroundOf(const UWarBody& Body);
 	static float TopOf(const UWarBody& Body);
+	/** From the middle of a building to where its missile leaves (T691). Front and Way: flat, as long as 1. */
+	static FVector LeavesAt(const FWarArms& Arms, const FVector& Front, const FVector& Way);
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;

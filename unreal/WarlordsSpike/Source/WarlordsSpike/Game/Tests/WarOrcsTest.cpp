@@ -476,13 +476,38 @@ bool FWarOrcsTowersTest::RunTest(const FString&)
 		TestTrue(FString(Tower) + TEXT(" shoots at fliers only"), WarRules::CanStrike(Now, Flies) && !WarRules::CanStrike(Now, Walks));
 	}
 	// The eyes of its skull, at the size of the match (T691).
-	const FVector2f Eyes = Test.Combat.Fighter(*Test.Building(TEXT("totem"), 1, -3000.f, 9000.f)).Arms->Leaves;
-	TestTrue(TEXT("the lightning of a Totem leaves the eyes of its skull"), FMath::IsNearlyEqual(Eyes.X, 54.f, 12.f) && FMath::IsNearlyEqual(Eyes.Y, 523.f, 12.f));
+	UWarBuilding* Totem = Test.Building(TEXT("totem"), 1, -3000.f, 9000.f);
+	const FVector2f Eyes = Test.Combat.Fighter(*Totem).Arms->Leaves;
+	TestTrue(TEXT("the lightning of a Totem leaves the eyes of its skull"), FMath::IsNearlyEqual(Eyes.X, 70.f, 12.f) && FMath::IsNearlyEqual(Eyes.Y, 523.f, 12.f));
 	const FWarFighter Rocks = Test.Combat.Fighter(*Test.Building(TEXT("orc-tower"), 1, 3000.f, 9000.f));
 	TestTrue(TEXT("the tower throws rocks at all"), Rocks.Missile && Rocks.Missile->Id == TEXT("rock") && WarRules::CanStrike(Rocks, WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("dwarf-infantry")))));
 	UWarUnit* Bird = Test.Dummy(TEXT("pegasus"), 2, 600.f, 9000.f);
 	Test.Run(10.f);
 	TestTrue(TEXT("and a Pegasus is struck"), Bird->Hits < Bird->MaxHits);
+	// A building does not turn to whom it strikes: behind it too the lightning comes out of the eyes, at the front of the skull (T691).
+	TArray<FVector> From;
+	Test.World->GetSubsystem<UWarMissiles>()->OnStart.AddLambda([&From, Totem](const FWarShot& Shot) { if (Shot.Shooter == Totem) { From.Add(Shot.From); } });
+	Test.Dummy(TEXT("pegasus"), 2, -3600.f, 9000.f)->Hits = 10000.f;
+	Test.Run(6.f);
+	TestTrue(TEXT("it struck behind it"), From.Num() > 0);
+	// The skull is 52 cm wide to each side of its middle and has 60 cm of it before that (measured on totem.py): no beam starts through it.
+	const FWarArms& Arms = *Test.Combat.Fighter(*Totem).Arms;
+	for (int32 Turn = 0; Turn < 360; Turn += 15)
+	{
+		const FVector Way = FRotator(0.f, Turn, 0.f).Vector(), Start = UWarCombat::LeavesAt(Arms, FVector::ForwardVector, Way);
+		bool bHidden = false;
+		for (float Far = 0.f; Far < 400.f; Far += 5.f)
+		{
+			const FVector On = Start + Way * Far;
+			bHidden |= FMath::Square(On.X / 60.f) + FMath::Square(On.Y / 52.f) < 1.f;
+		}
+		TestFalse(FString::Printf(TEXT("the skull does not hide the lightning at %d degrees"), Turn), bHidden);
+	}
+	for (const FVector& Each : From)
+	{
+		const FVector Off = Each - Totem->Place();
+		TestTrue(FString(TEXT("out of the eyes, not of the back of the head: ")) + Off.ToString(), Off.X > 40.f && FMath::Abs(Off.Y) < 70.f);
+	}
 	return true;
 }
 

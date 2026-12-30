@@ -302,6 +302,10 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 		Data.LoopMode = Play.bLoop ? EAnimSequenceTrackLoopMode::Loop : EAnimSequenceTrackLoopMode::Clamp;
 		Batch.Animation->SetAutoPlayData(Piece.Track, 0, Data);
 	}
+	const double Now = GetWorld()->GetTimeSeconds();
+	Unit.RateFrom = bNewClip ? Start : Unit.RateFrom + float(Now - Unit.RateSince) * Unit.Rate;
+	Unit.RateSince = Now;
+	Unit.bLoops = Play.bLoop;
 	Unit.Clip = Play.Clip;
 	Unit.Rate = Play.Rate;
 	Unit.ActionTimes = Clips.ActionTimes;
@@ -490,6 +494,38 @@ const UInstancedSkinnedMeshComponent* URTSUnitRenderer::Drawn(const USkeletalMes
 {
 	const FRTSUnitBatch* Batch = Batches.Find(const_cast<USkeletalMesh*>(Mesh));
 	return Batch ? Batch->Component : nullptr;
+}
+
+bool URTSUnitRenderer::Chest(const AActor& Owner, FVector& Place) const
+{
+	const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Owner == &Owner; });
+	const UAnimSequence* Clip = Unit ? Unit->Clip.Get() : nullptr;
+	const USkeletalMeshComponent* Own = Clip && !Unit->Pieces.IsEmpty() ? Unit->Pieces[0].Own.Get() : nullptr;
+	if (!Own || !Clip->GetSkeleton())
+	{
+		return false;
+	}
+	const FReferenceSkeleton& Bones = Clip->GetSkeleton()->GetReferenceSkeleton();
+	int32 Bone = INDEX_NONE;
+	for (const TCHAR* Name : {TEXT("spine_02"), TEXT("spine_01"), TEXT("pelvis")})
+	{
+		Bone = Bone == INDEX_NONE ? Bones.FindBoneIndex(Name) : Bone;
+	}
+	if (Bone == INDEX_NONE)
+	{
+		return false;
+	}
+	const double Long = FMath::Max(double(Clip->GetPlayLength()), 0.001), Played = Unit->RateFrom + (GetWorld()->GetTimeSeconds() - Unit->RateSince) * Unit->Rate;
+	const FAnimExtractContext When(Unit->bLoops ? FMath::Fmod(Played, Long) : FMath::Min(Played, Long));
+	FTransform Pose = FTransform::Identity;
+	for (; Bone != INDEX_NONE; Bone = Bones.GetParentIndex(Bone))
+	{
+		FTransform Each;
+		Clip->GetBoneTransform(Each, FSkeletonPoseBoneIndex(Bone), When, false);
+		Pose = Pose * Each;
+	}
+	Place = PlaceOf(*Unit) + Own->GetComponentTransform().TransformPosition(Pose.GetLocation()) - Unit->Root->GetComponentLocation();
+	return true;
 }
 
 const UAnimSequence* URTSUnitRenderer::Playing(const URTSUnitClips& Clips) const

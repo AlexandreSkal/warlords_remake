@@ -373,6 +373,8 @@ own, and the portraits of each (option slots of `hero-portraits`). The art page 
 its portraits. Code: `server/hero-bodies.js`, `public/components/hero-bodies.js`.
 `GET /api/art-styles` lists the styles of every race, `/api/art-styles/<race>/<id>` the ones of a
 building with its art in each. `styleNotes` in `server/art-flow.js` tells a run the style.
+The portraits are a set, not options of one design (T700): their Flow has one stage, shows each one that waits with its Approve
+button, and is finished when all are approved.
 
 `/production/art` lists every unit with art and its progress per stage
 (concept, views, model, rig, animation), plus the art steps done and the next

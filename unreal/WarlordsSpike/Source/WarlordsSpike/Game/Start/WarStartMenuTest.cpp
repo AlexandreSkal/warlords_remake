@@ -169,12 +169,30 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	TestTrue(TEXT("with the own hero, and the level asked"), Option(Test.Options, TEXT("Hero")).IsEmpty() && Option(Test.Options, TEXT("Level")).IsEmpty());
 	TestFalse(TEXT("and the menu goes"), Menu.IsAsking());
 
+	const FWarTable* Starts = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units"));
+	if (!TestTrue(TEXT("all twelve races have starts"), Starts && Starts->Rows.Num() == 12)) return false;
+	for (const auto& Row : Starts->Rows)
+	{
+		TestTrue(Row[0] + TEXT(" has a hero and a builder"), FWarCatalog::Get().Unit(FName(*Row[1])) && FWarCatalog::Get().Unit(FName(*Row[2])));
+	}
 	FMenuWorld Free;
+	Free.Menu.ChooseRace(TEXT("high-elves"));
+	TestEqual(TEXT("race for a test"), Option(Free.Menu.Now().Options(), TEXT("Race")), FString(TEXT("high-elves")));
+	Free.Menu.ChooseRace(TEXT("dwarves"));
 	Free.Choose(TEXT("Build freely"));
 	Free.Menu.Begin();
 	TestTrue(TEXT("a test"), UWarStartMenu::IsTest(TEXT("?") + Free.Options) && Option(Free.Options, TEXT("Hero")) == TEXT("none") && Option(Free.Options, TEXT("Computers")) == TEXT("3"));
 	UWarStartMenu::Apply(TEXT("?") + Free.Options, *Free.Match->Side(1));
 	TestTrue(TEXT("with all four rules off"), Free.Match->Side(1)->Cheats == 15 && Free.Match->Side(1)->bTest);
+
+	FMenuWorld Woman;
+	Woman.Choose(TEXT("The Axe Woman"));
+	Woman.Menu.ChooseRace(TEXT("orcs"));
+	TestTrue(TEXT("another race has its own hero"), Woman.Menu.Now().Body.IsEmpty());
+	Woman.Choose(TEXT("The Axe Woman"));
+	Woman.Menu.Begin();
+	TestTrue(TEXT("a body of the hero"), Option(Woman.Options, TEXT("Body")) == TEXT("axe-woman") && UWarStartMenu::IsTest(TEXT("?") + Woman.Options));
+	TestTrue(TEXT("no other layout has one"), Option(Free.Options, TEXT("Body")).IsEmpty());
 
 	FMenuWorld Battle;
 	Battle.Choose(TEXT("Eight armies of 200"));

@@ -2,10 +2,19 @@
 
 make(rig, grip, name, bones) and apply() are those of the Dwarf Hero (T583), with his own POSES.
 """
-import importlib.util, os
+import importlib.util, os, sys
+import bpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import robe
 _s = importlib.util.spec_from_file_location('hero_poses', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../dwarf-hero/rig/poses.py'))
 base = importlib.util.module_from_spec(_s); _s.loader.exec_module(base)
-turn, apply, make, STAND, STANCE, STEP = base.turn, base.apply, base.make, base.STAND, base.STANCE, base.STEP
+turn, make, STAND, STANCE, STEP = base.turn, base.make, base.STAND, base.STANCE, base.STEP
+
+
+def apply(rig, turns, bones):
+    base.apply(rig, turns, bones); bpy.context.view_layer.update(); robe.turn(rig, robe.angles(rig)); bpy.context.view_layer.update()
+
+
 # r is the rod, l the standard: place of the hand, where the head of the piece points, where its front looks, elbow.
 # The standard stands on its spike when the hand is 0.84 m along the pole above the ground. The robe is wide: both hands stay outside 0.34 m.
 POSES = base.POSES = {

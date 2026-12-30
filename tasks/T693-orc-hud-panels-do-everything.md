@@ -32,15 +32,26 @@ one chat, the `art-reviewer` in the place of the owner, only for `orcs/hud-panel
 
 ## Acceptance checks
 
-- [ ] A test fails before the change and passes after it.
+- [x] A test fails before the change and passes after it.
 - [ ] `build_and_test.sh Warlords.Game` passes in the worktree and in the primary checkout.
-- [ ] Pictures of a real match at both sizes looked at and reviewed.
+- [x] Pictures of a real match at both sizes looked at and reviewed.
 
 ## Progress
 
 - Drawn by `relief_orcs.py` (scenes `orcs-sun`, `orcs-skull`, `orcs-palisade` of `relief.py`) from the pictures and skulls of the building kit.
   The ox skull before it is made light: `~/Projects/warlords-media/art/orcs/hud-panels/work/ox-skull-high.npz`.
 
+- Stages by the `art-reviewer`: options pass (A, the black sun on hide), design pass (`concept/character@v001`), Unreal `model/assembled@v001`
+  refused (white leftovers and holes in the cut of the hero), `v002` pass.
+
 ## Implementer report
+
+- `make_panel_art.py orcs` makes the 23 pictures of `content/ui/art/panels/orcs/`; those of the other races came out the same.
+  `FWarScreenArt::Wear` finds them by race; the only change there is the Orc Hero. The design is 15% darker in the game, under the words.
+- For the pictures: `bring` of `War.Hud` starts from a Kobold, and `MATCH_RES` of `play_match.sh` sets the size of the screen.
+- Tests: `Hud.Screen.Panels` failed before the change and passes after it. In the worktree 270 tests of `Warlords.Game` pass;
+  `Hud.Screen.Upgrade` was left out there (22 GB). Pictures of a match at 1920x1080 and 1280x720 looked at.
+- Left as they are: a hairline of pale rim under one boot and at the pole, seen only enlarged; long words ("23 piercing") cross the sun.
+- Open: the step `game`, where the owner sees it in a match.
 
 ## Review

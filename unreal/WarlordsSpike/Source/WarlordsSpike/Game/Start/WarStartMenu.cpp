@@ -57,6 +57,10 @@ FString FWarLayout::Options() const
 	{
 		Parts.Add(TEXT("Race=") + Race.ToString());
 	}
+	if (!Body.IsEmpty())
+	{
+		Parts.Add(TEXT("Body=") + Body);
+	}
 	if (Units > 0)
 	{
 		Parts.Add(FString::Printf(TEXT("Units=%d"), Units));
@@ -165,6 +169,7 @@ bool UWarStartMenu::Read(const FString& File, bool bOwn)
 		FString Opponent;
 		(*From)->TryGetStringField(TEXT("text"), Each.Text);
 		(*From)->TryGetStringField(TEXT("map"), Each.Map);
+		(*From)->TryGetStringField(TEXT("body"), Each.Body);
 		Each.Opponent = (*From)->TryGetStringField(TEXT("opponent"), Opponent) ? FName(*Opponent) : Asks;
 		FString Race;
 		Each.Race = (*From)->TryGetStringField(TEXT("race"), Race) ? FName(*Race) : FName();
@@ -210,6 +215,7 @@ bool UWarStartMenu::WriteOwn() const
 		Row->SetStringField(TEXT("name"), Each.Name);
 		Row->SetStringField(TEXT("text"), Each.Text);
 		Row->SetStringField(TEXT("map"), Each.Map);
+		Row->SetStringField(TEXT("body"), Each.Body);
 		Row->SetStringField(TEXT("opponent"), Each.Opponent.ToString());
 		if (!Each.Race.IsNone())
 		{
@@ -262,6 +268,15 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 		GConfig->GetString(StartSection, StartSetting, Last, GGameUserSettingsIni);
 	}
 	Choose(FMath::Max(All.IndexOfByPredicate([&](const FWarLayout& Each) { return Each.Name == Last; }), 0));
+}
+
+void UWarStartMenu::ChooseRace(FName Race)
+{
+	Edited.Race = Race == TEXT("dwarves") ? NAME_None : Race;
+	if (!Edited.Race.IsNone())
+	{
+		Edited.Body.Reset();
+	}
 }
 
 void UWarStartMenu::Choose(int32 Which)

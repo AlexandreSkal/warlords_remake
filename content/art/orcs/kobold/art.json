@@ -35,6 +35,21 @@
       "done": "2026-12-30T13:37:42.768Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T22:46:16.184Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:46:16.329Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:46:16.490Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -533,7 +548,7 @@
     },
     "model/light": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -624,12 +639,47 @@
             "reason": "Keeps outline, face, knobs and cloth edge of the high model, fingers right, 5,849 of 6,000 triangles, one mesh and material",
             "date": "2026-12-30T13:37:41.701Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:23:39.299Z",
+          "author": "claude",
+          "note": "Same model; the skin between the knobs of his spine has the colour of the skin beside it, so no knob grows a tail when he stoops",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 813062,
+              "sha256": "e72a25352eea668e8e5875fe9de893670caa449341d1eae1ab4dffcef67a0a57"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15806288,
+              "sha256": "393e7282e7c08ee38264884ad882c071dff669bfcb9ecc64a0ca8a3e8a00b61a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "gaps.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Back looked at from close by in Idle, Attack, Run and Death"
+          },
+          "sources": [
+            "model/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -671,6 +721,97 @@
             "reason": "Clean six views, hump, low head, tusks, knobs and ragged cloth kept, 5,928 triangles and textures at the limits; no holes (art-reviewer, T673)",
             "date": "2026-12-30T14:08:53.708Z"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:23:39.584Z",
+          "author": "claude",
+          "note": "Joined in Blender from the light pieces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 399772,
+              "sha256": "c0adcbac7613d1db08a824a9f37a2fa08212e3e8060b172f388a98217923025f"
+            },
+            {
+              "name": "kobold-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8683292,
+              "sha256": "455a1eda1f874a5bfc711c8498371de5e5f296cec32ea9d222d5126e9bb4be40"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:23:31.129Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3935840,
+              "sha256": "f05422fa401d49d8f37e3a2e3608f0ca2126195a0b8eb8ee09e798e2874ffa77"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2857759,
+              "sha256": "7f025906eeed06d631b77e3b120a5288cc038ba72ed9827ccc76018b4e78c5dc"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2851347,
+              "sha256": "0ca39e72683a016cc99f2181f048d32d1bb6e4d96608a6ae184980d34307e2cc"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3017271,
+              "sha256": "ef0c47ad68611a40f5f7573992ca6ca3fb8b06884e859894e0ee89dc6f38ba78"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2552549,
+              "sha256": "0c30f3c2bf40cb16c36f0039deb9b8ac1e235364f6d55233109a5c169960bd42"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/kobold.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -909,12 +1050,68 @@
             "model/assembled@v001"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T21:23:39.809Z",
+          "author": "claude",
+          "note": "The three joints of the back share the bend and sit nearer to the spine, so the skin between the bony knobs stretches half as much",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268505,
+              "sha256": "c66ea327d61be87b6f8337e4744bbe11b9a7d7e125933944f191c695106a9a3c"
+            },
+            {
+              "name": "kobold.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8708092,
+              "sha256": "9ed91a96f4ff09eeb28bafaa43ba11cd053779a39ea059b3496d7c8b6d8a8506"
+            },
+            {
+              "name": "SK_Kobold.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7770044,
+              "sha256": "c67d227a1b9de22857d787dc0a317c93e96043aefc5eabf8dbafa18c943fa85e"
+            },
+            {
+              "name": "kobold.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8417569,
+              "sha256": "520aa746476184449e20fd9cd4ceae6f09c05f807c7044110182459503dea5a0"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 792,
+              "sha256": "352c4b1bf9a94b65894883504ac5b05c062beafc9408bbc97da6ce2f4aaec476"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; test poses looked at from both sides"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA05"
         }
       ]
     },
     "animation/walk": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1089,12 +1286,68 @@
             "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
             "date": "2026-12-30T14:27:20.259Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:23:40.352Z",
+          "author": "claude",
+          "note": "Walk made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 421177,
+              "sha256": "a32618a12d5f20b1bd2ad33cbe813fa010c39ce172b8cf730a53c46b694b4641"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 404048,
+              "sha256": "8f02e4b59d6c7819af874103ec3ca11dbcef394bc21d185105e0186d1cae9cfe"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 929319,
+              "sha256": "8e1f61c038ded9b7df08782c6876f3d3e94e69ca4dfbe54ef37bdac2417a9200"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 779428,
+              "sha256": "d1cc1770724c3f991021a39dbbd36d5d86b5c17997065bcc20d0b923c0c73141"
+            },
+            {
+              "name": "A_Kobold_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205164,
+              "sha256": "dc8bb92be3b1b9a87775fba98622f4631264f21b85cf1441f4b65b1e172ca5a8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/run": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1248,12 +1501,61 @@
             "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
             "date": "2026-12-30T14:27:20.366Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:23:40.797Z",
+          "author": "claude",
+          "note": "Run made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398723,
+              "sha256": "b1280439b4d2a7d30304cbe0dfaf825749715b07f8108db05fc44dc5f1e7759e"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 441072,
+              "sha256": "7e18ddfd04b74da033b467b576634b3028af8aeac5da44788aeeba1303ed78db"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 776524,
+              "sha256": "d8a747d39d3616a6aa1d45adfea1830d069df5bc53595db075c964e67c60e1e5"
+            },
+            {
+              "name": "A_Kobold_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185724,
+              "sha256": "bae69d0fc6530de2c880a9e33b8cd1589e17c1c3ab114365073c79c8d9ec8d60"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/idle": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1407,12 +1709,61 @@
             "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
             "date": "2026-12-30T14:27:20.147Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:23:41.129Z",
+          "author": "claude",
+          "note": "Idle made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 373533,
+              "sha256": "5d48bb86dc84b73925df063f67220773709be72c599ccd82b4f2b3076c12c03a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 158776,
+              "sha256": "a0d41937931627000f244261b3105cfa100976262148c6ac30d9927831b984f7"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 786124,
+              "sha256": "660a31f3f694b964af52789f18f653fe85a2b2cd31920477d0694d39f43f491e"
+            },
+            {
+              "name": "A_Kobold_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 245532,
+              "sha256": "9c4e9dff2fd98df70b549ae8d1550a0def9f5064d98c1992e575081cb17278f6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/attack": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1587,6 +1938,62 @@
             "reason": "Passed the art-reviewer: feet hold the ground, loop closes, motion fits the deed",
             "date": "2026-12-30T14:27:20.467Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:23:41.491Z",
+          "author": "claude",
+          "note": "Attack made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 422967,
+              "sha256": "0dd36f7813af5145fa60b3b559633bf03d50a7b5e8840212beeeaf648da0f242"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 502733,
+              "sha256": "2f468b3b0f33ad809fe169699a7dc0ae5fe59c5e2533f105b7f4b914faafe781"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1053424,
+              "sha256": "532b872d5528b24b3bd2b6e751a09547dbf81592445d21f26663ed2e0ad1a2ca"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 785200,
+              "sha256": "01f97b094f3f86ab78200f3c2ab299a6ae7a4fb767466860bf96689ae8632f1b"
+            },
+            {
+              "name": "A_Kobold_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 236220,
+              "sha256": "df4cfd34114137bf5864db56189796dde6c95c4ef7b0eac75eb7ec6699a7df34"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -1762,6 +2169,62 @@
             "rig/body@v004"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:23:41.905Z",
+          "author": "claude",
+          "note": "Death made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 377202,
+              "sha256": "dba4ed42fe8079965cbb8b9263c80e51006872ba098955c2c47fc7d6b7aa172d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 441608,
+              "sha256": "1bb9822cecdaeffce5b814667de4b6c0aa7fddebe7f6e40c8a93d38a2caa8c09"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 853712,
+              "sha256": "bcfcd8f264eb10ae6c98b1f7a5b01fb5f4aca5c7e8d94b337c8130084fa2d603"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 790588,
+              "sha256": "925477ca6ad512c1ebe53514522f70cbfb0e32b4367306fb081cbb73bff4a8cf"
+            },
+            {
+              "name": "A_Kobold_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 247852,
+              "sha256": "6db763add10878a4a20f1da07e92caee42a2c9fde1508d81b79210716182f5cd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     }

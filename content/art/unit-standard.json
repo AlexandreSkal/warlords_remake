@@ -24,6 +24,10 @@
     "versions": 3,
     "farVertices": 600
   },
+  "heroLimits": {
+    "meshes": 2,
+    "materials": 2
+  },
   "movement": {
     "cellCm": 200,
     "gaits": 2,
@@ -33,7 +37,7 @@
   },
   "limitsNote": "Textures: approved by the owner (2026-12-23), in pixels per side; other means normal and ORM. Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
   "converting": "This unit takes over buildings: every hero does, and the units with the rule `conversion` in the balance. While it converts, the game plays `animation/convert` over and over (owner, 2026-12-28). It starts and ends as the unit stands. Look first at what this unit does in WBC2, sheet `c` (`GamePicts/<CODE>c.RLE`, one direction): every hero lifts his standard, waves it to both sides and plants it again; each general has a gesture of its own with weapon, arms or magic. So from the concept on, what it waves must be a piece of its own that the arm can lift clear of head and ground.",
-  "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero. Every hero carries a standard of its own, a separate piece with its own views and model (owner, 2026-12-27).",
+  "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero. The weapon of a hero is never joined with the body, so that it can change (owner, 2026-12-28): `heroLimits` leaves room for one such piece; its triangles count in the limit of the unit (T616). Every hero carries a standard of its own, a separate piece with its own views and model (owner, 2026-12-27).",
   "art": {
     "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
     "/Game/Warlords/DwarfInfantry/BP_DwarfInfantryUnit": "dwarves/dwarf-infantry",
@@ -42,6 +46,8 @@
     "/Game/Warlords/RuneLord/BP_RuneLordUnit": "dwarves/runelord",
     "/Game/Warlords/DwarfLord/BP_DwarfLordUnit": "dwarves/dwarf-lord",
     "/Game/Warlords/DwarfHero/BP_DwarfHeroUnit": "dwarves/dwarf-hero",
+    "/Game/Warlords/AxeWoman/BP_AxeWomanUnit": "dwarves/dwarf-hero-axe-woman",
+    "/Game/Warlords/RuneElder/BP_RuneElderUnit": "dwarves/dwarf-hero-rune-elder",
     "/Game/Warlords/Eagle/BP_EagleUnit": "dwarves/aaeg",
     "/Game/Warlords/Dragon/BP_DragonUnit": "dwarves/aadr",
     "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista",
@@ -50,6 +56,7 @@
     "/Game/Warlords/Catapult/BP_CatapultUnit": "dwarves/asca",
     "/Game/Warlords/Griffon/BP_GriffonUnit": "dwarves/aari",
     "/Game/Warlords/Firebat/BP_FirebatUnit": "dwarves/aafb",
+    "/Game/Warlords/GiantBat/BP_GiantBatUnit": "orcs/giant-bat",
     "/Game/Warlords/Harpy/BP_HarpyUnit": "dwarves/aaha",
     "/Game/Warlords/TitanDwarf/BP_TitanDwarfUnit": "dwarves/atdx",
     "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
@@ -62,6 +69,7 @@
     "/Game/Warlords/RedMage/BP_RedMageUnit": "humans/red-mage",
     "/Game/Warlords/BlackMage/BP_BlackMageUnit": "humans/black-mage",
     "/Game/Warlords/TitanHuman/BP_TitanHumanUnit": "humans/titan-human",
+    "/Game/Warlords/TitanOrc/BP_TitanOrcUnit": "orcs/titan-orc",
     "/Game/Warlords/HumanHero/BP_HumanHeroUnit": "humans/human-hero",
     "/Game/Warlords/Pegasus/BP_PegasusUnit": "humans/pegasus",
     "/Game/Warlords/Mercenary/BP_MercenaryUnit": "humans/mercenary",
@@ -71,7 +79,11 @@
     "/Game/Warlords/Reaver/BP_ReaverUnit": "barbarians/reaver",
     "/Game/Warlords/Thrall/BP_ThrallUnit": "barbarians/thrall",
     "/Game/Warlords/Goblin/BP_GoblinUnit": "orcs/goblin",
+    "/Game/Warlords/GoblinShaman/BP_GoblinShamanUnit": "orcs/goblin-shaman",
     "/Game/Warlords/Ogre/BP_OgreUnit": "orcs/ogre",
+    "/Game/Warlords/Giant/BP_GiantUnit": "orcs/giant",
+    "/Game/Warlords/OrcHero/BP_OrcHeroUnit": "orcs/orc-hero",
+    "/Game/Warlords/Orc/BP_OrcUnit": "orcs/orc",
     "/Game/Warlords/Kobold/BP_KoboldUnit": "orcs/kobold",
     "/Game/Warlords/Troll/BP_TrollUnit": "orcs/troll",
     "/Game/Warlords/Wolfrider/BP_WolfriderUnit": "orcs/wolfrider"

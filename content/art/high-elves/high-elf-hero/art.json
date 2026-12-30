@@ -387,6 +387,726 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:30.164Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 206360,
+              "sha256": "afe8b7856f66ae003122727f1caa56a1e3e66c8143cfa0a69cf248bfb82447bc"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12090148,
+              "sha256": "96bda504c88731bf9df915abf0c7a16b1e093287a13f6beb51809330d2d641bb"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "1702cc59-6414-4172-91ed-773999941652"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/cloak": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:30.567Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "cloak-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 143667,
+              "sha256": "3bd98d31525f06a6672ec1aa8ac16398b5fd253bffd3f909484f13f9c5ea7d52"
+            },
+            {
+              "name": "cloak-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8850104,
+              "sha256": "c7e4773ad4538bb3049021cfb019f8ce869f6d24af1d3fcf35d8308d124f33f4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "7375b43d-9634-4b66-b044-7d47b27cffba"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/cloak@v001"
+          ]
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.101Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 92142,
+              "sha256": "2e126d9768326a0090cd8a657ca428d3df0d6f1cd4d4a00532f9aa9ae8638a41"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5589236,
+              "sha256": "a982c067e16c5b200eb6a3efd997ff27a4c22a89a818acb5b22eb0938e102c23"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "5e6918ce-98d8-4d4c-b7be-5d31961ae97e"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ]
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.596Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 108957,
+              "sha256": "e747fc13bdd20562b0853e1bcf1ac1df26bf472252684960108becc467d214ec"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1732604,
+              "sha256": "0de64994706d98c2b4727405aaf4a1d66724a26a9f83d829ec74b3c5a4c6437c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/standard@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.955Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 175613,
+              "sha256": "09d249c60d33e4b4ed560d9fe9cbe6968f7245b29f3a0c2eec73100659411dd3"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15820660,
+              "sha256": "f08cad147279f6bece9c2452a54aa3201e55341fffa14238aeba7678d5f418e7"
+            },
+            {
+              "name": "cloak-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4019024,
+              "sha256": "ce609cc4ba10171c5b4b690fac023b078426aa4ff5d27a1262bcd1d0d7ec68a2"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1585636,
+              "sha256": "0ee48602c7b2765a0f6248da6c75b15039d77d0c2493e88c52617a4f70cc512d"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1710716,
+              "sha256": "70894437832b2472774b7accfd1d3d2fe4f9b70b5c25ea7d0f41c70cd3d5a415"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,888 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/cloak@v001",
+            "model/sword@v001",
+            "model/standard@v001"
+          ]
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:09.805Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, what he wears and holds in place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 485748,
+              "sha256": "925b24fefd0dfb3a68bcce1ee0bb7fe77aa09478c7dfaa9c4307ac782a51d11a"
+            },
+            {
+              "name": "high-elf-hero-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9220740,
+              "sha256": "8f395212441940a6eeb397ea1eb2d5ba030583f14d5faf3f7ae2f0779a1ff81d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:09.957Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of what he holds",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 190630,
+              "sha256": "0dd58177d3ae06e297e22d26980acf5a445284a74f2d05ad42cbac831ce6c4cd"
+            },
+            {
+              "name": "high-elf-hero.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9249180,
+              "sha256": "11632515ed71642ab2f0c7d23f7760ef882c2fc3a672aa8e126aa2694383dbc8"
+            },
+            {
+              "name": "SK_HighElfHero.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7832380,
+              "sha256": "aa0512262ae2aceed6eb19d97d517dd23c15f897b6504cfbb99f42e1a9070db4"
+            },
+            {
+              "name": "high-elf-hero.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8955060,
+              "sha256": "ea46843d71a6ff020a20115ffab19f68ceb82d8f3c7abacc44b71a9a0c4b622f"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1052,
+              "sha256": "a7c49a43a29b5d88fd546410b041f933a19119451726f0a767ed0cb09b7359ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:10.322Z",
+          "author": "claude",
+          "note": "Marches with the standard leaning over her shoulder and the sword before her; captured motion",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 470356,
+              "sha256": "aa352a1c38acdba6a6e6ae087926c37bf8ce8cf87489b8b8273f75084afd6395"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 378729,
+              "sha256": "8535debd526fe241eb9fbb6253c2f799d521ff2bc05f918488412f51641d0ef0"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 976728,
+              "sha256": "ae37745769a797cae0e5acb0aefe9286e287ffbbc1b22cb71dffe6db9efe29d2"
+            },
+            {
+              "name": "A_HighElfHero_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 226492,
+              "sha256": "893f5c01e940feae22c53c71b1ca008aaf39799a304935b38caa426dcb44c1cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:10.581Z",
+          "author": "claude",
+          "note": "The way to move at her balance speed; captured run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 472631,
+              "sha256": "b9fa73841366fcc08d4266ce5e1a67276b315858678307f55d31c0c66a98c4eb"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 363421,
+              "sha256": "647a098dca788a25793e31af52d48126040998aa1765ec8598da51d0e8b8825d"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 972848,
+              "sha256": "84e9ca9098c748e0b59095bd486e9e459df95a73bd5db7f0f92a3ac7ac61ab5e"
+            },
+            {
+              "name": "A_HighElfHero_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205900,
+              "sha256": "55e10830f5866ce990fc1be6a6c71b6e9f7e471c3d8f6379b586f24616f5b7c3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:10.844Z",
+          "author": "claude",
+          "note": "On a light guard, the foot of the standard on the ground beside her; captured breathing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 357317,
+              "sha256": "39e497f59eea149d86077251ddba5f91b926bde0dddf3f558d4cd4b880e57127"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 167673,
+              "sha256": "bf5d8eafeb6a0bf08874a0d4e90f3439abef3a4b717a7dfcde6ae1ebccb9c73b"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 980304,
+              "sha256": "d560bd93462e9bec0e2d56ad13b9e92df4a8d17f0811b11f1e184c8bdac0a82c"
+            },
+            {
+              "name": "A_HighElfHero_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 269788,
+              "sha256": "96fa3fb492ab230dc6d542f117b8e990708535dd45543d763aa30734c2a218e0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:11.116Z",
+          "author": "claude",
+          "note": "Lifts the sword over her shoulder, steps in and cuts across on frame 15; the standard stays up",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 447792,
+              "sha256": "aa3ab5f095110763adee0bd9f7f7817a080df882e01dc56287990ccb8ebf1c47"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 433278,
+              "sha256": "acf2b918c7d4c828345c7758a5b4bf39e096f1e4cf7b879176d03a06a87bc7d6"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 977568,
+              "sha256": "11641746b1fd23938c0182b4f3027a4c384fb8a366513e1bb4a1e4306f3d9991"
+            },
+            {
+              "name": "A_HighElfHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 238348,
+              "sha256": "a89415dc6a4f49d1357154604c2faaaa8ed287f5d1797c4ac4801056bbe9b90d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:11.392Z",
+          "author": "claude",
+          "note": "Lifts the standard high and shows the moon to both sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleStandard-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 441082,
+              "sha256": "c8fe94146b5cd1817fbff5897e34ef6145d2aade05c8421c0c30833ecfbab830"
+            },
+            {
+              "name": "IdleStandard.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 371984,
+              "sha256": "451945a05c3c92056ab2f5dfd3010c8a487299f14f2016349952ace6d0d83bc4"
+            },
+            {
+              "name": "IdleStandard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 987344,
+              "sha256": "9305eae4b9770214b18d7b44567f67e7c091ed092284e92e452a87db7e2818b0"
+            },
+            {
+              "name": "A_HighElfHero_IdleStandard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 305324,
+              "sha256": "4c9bb941899fd3a8d84adc9207c46a1a09907e0738d3001e0e1629a39eea3d7b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:11.667Z",
+          "author": "claude",
+          "note": "Lifts the standard and waves it in wide sweeps over the mine she converts, as in WBC2; plays over and over",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 448869,
+              "sha256": "e869132604906c8669211d3f7976ef8a99275f188a15bd18dcc8ccc78da69aaf"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 493843,
+              "sha256": "0a155499b79f0076a642a2d01926ec3c2270b6d65bc3e1c1c2beabe08e5a3241"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 992180,
+              "sha256": "06104923303b031c9fc560f9fbb1d64b97c9a42751c39ef732de16aa1d8fe11a"
+            },
+            {
+              "name": "A_HighElfHero_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 338972,
+              "sha256": "f27b7f79538fad22c368358fa9a4b0048318413d5466c80e5cf3d50f5fe1817b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:11.926Z",
+          "author": "claude",
+          "note": "Rears up and falls on her face, the cloak over her; the standard topples from where it stood",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 397831,
+              "sha256": "45a8d78d0e710a9850577b2113d5cfec6a78a9c59ea04ddb0ac2e8e77a99145a"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 515589,
+              "sha256": "7439a3da6a681dbd4f73dc7d12a74664a523e8728a8091e305479dfe791490ff"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 989320,
+              "sha256": "bac4ad9dd8d58c519b13d15f4193a5e175d12ab2869b8358dca1ece462c910bf"
+            },
+            {
+              "name": "A_HighElfHero_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 269228,
+              "sha256": "61c4e78237ec93e6e3851ba7f3855bf28aef7953273eafb4af80516c44b7d584"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -408,6 +1128,16 @@
     "views": {
       "done": "2026-12-30T01:44:13.272Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:49.125Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:49.306Z",
+      "by": "agent",
       "concept": "v001"
     }
   }

@@ -498,6 +498,40 @@ test('a unit takes an effect that exists (T531)', async t => {
   assert.deepEqual((await vfx()).used, [], 'a broken library does not stop the flow');
 });
 
+test('the portraits of a hero are a set: each is approved, and then the flow ends (T700)', async t => {
+  const { call, pair, content, root } = await setup(t);
+  await pair();
+  await cp(join(hub, '../content/art/screen-standard.json'), join(content, 'art/screen-standard.json'));
+  const faces = { race: 'dwarves', unit: 'hero-portraits' };
+  assert.equal((await call('/api/art', { ...faces, name: 'Faces', kind: 'screen' })).status, 201);
+  const add = slot => addFile({ content, media: join(root, 'media') }, { ...faces, stage: 'concept', slot, name: 'face.png', data: Buffer.from(slot + Math.random()) });
+  const flow = async () => (await call('/api/flow/dwarves/hero-portraits')).data;
+  const approve = (slot, version) => call('/api/art/dwarves/hero-portraits/concept/' + slot + '/approve', { version });
+  const waiting = async () => (await flow()).action.options.map(({ key, version }) => key + '@' + version);
+  await add('option-a');
+  await add('option-b');
+  const first = await flow();
+  assert.deepEqual(first.stages, [{ id: 'portraits', name: 'Portraits', state: 'now' }]);
+  assert.equal(first.action.type, 'each');
+  assert.equal((await call('/api/art-steps/dwarves/hero-portraits')).status, 404, 'it has no steps');
+  assert.equal(first.auto, undefined, 'nothing to do up to Unreal');
+  assert.deepEqual(await waiting(), ['concept/option-a@v001', 'concept/option-b@v001']);
+  assert.equal((await call('/api/runs', { ...faces, stage: 'portraits' })).status, 409, 'no chat is needed to approve');
+  assert.equal((await approve('option-a', 'v001')).status, 200);
+  assert.deepEqual(await waiting(), ['concept/option-b@v001'], 'one approved does not end the others');
+  await approve('option-b', 'v001');
+  const last = await flow();
+  assert.equal(last.action.type, 'end');
+  assert.equal(last.stages[0].state, 'done');
+  // A newer version waits again; the one before can be kept.
+  await add('option-a');
+  assert.deepEqual(await waiting(), ['concept/option-a@v002']);
+  await approve('option-a', 'v001');
+  assert.equal((await flow()).action.type, 'end');
+  assert.equal((await call('/api/art/dwarves/hero-portraits/concept/option-a/request', { note: 'Older' })).status, 200);
+  assert.deepEqual((await flow()).action, { type: 'asked', stage: 'portraits', slots: ['concept/option-a'] });
+});
+
 test('a screen of the game goes through options, design and Unreal, and takes more options at any time (T538)', async t => {
   const { call, pair, content, root, calls, finish } = await setup(t);
   await pair();

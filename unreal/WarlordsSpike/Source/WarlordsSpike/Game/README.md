@@ -34,6 +34,8 @@ The rules of a match. The server decides; clients see what is replicated.
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+  `FWarHero::Body` is the body he wears, looks only: `?Body=axe-woman`, an id of `heroBodies` in
+  `content/art/<race>/style.json` (T616). It is not saved, and a body not in Unreal yet falls back to his own.
 - `Computer/WarComputerLevel` holds the six levels of the computer
   (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
   research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
@@ -74,7 +76,7 @@ The rules of a match. The server decides; clients see what is replicated.
 - Races (T607): the player's comes from `?Race=humans` or `race` of a layout in `content/test-layouts.json`; without it, Dwarves. A race can be
   played when `content/balance/buildings/<race>.json` exists: its Keep, builder, tower, researches and trade come from there and from
   `content/mechanics/`. A building or unit without a model is a plain figure. The computer plays only Dwarves. Tests: `Tests/WarHumansTest.cpp`.
-- The Orcs (T666) are the third race, by the same files; "Play the Orcs" in the start menu. Their rules are for any race that has them on a sheet
+- The Orcs (T666) are the third race, by the same files; select Orcs in the race dropdown. Their rules are for any race that has them on a sheet
   or in a table: poison, disease, fear by power and radius, stone for a kill, a missile that lives (`UWarCombat::Follow`, `Suffer`), many units
   at once (command `power`, `mechanics/instant-summons.json`), reward for razing, races that never repair, researches for sight, experience and
   missiles. Tests: `Tests/WarOrcsTest.cpp`.
@@ -178,9 +180,13 @@ mechanic's news through a delegate of `UWarMatch`, then note it there.
 `Start/`: `UWarStartMenu` is the menu a map begins with when its address says nothing
 about what to play, and never under `-unattended` (`?Menu=1` forces it). Its layouts are in
 `content/test-layouts.json`; those the owner saves go to `Saved/TestLayouts.json`.
+Choose a layout with bases, then a race (Dwarves by default). Test starts use
+`first-units` in `starting-towers.json` even without buildings. Campaign races still need towers.
+During a test, press Esc, choose a race and a unit, then press 1 for your base or 2 for the enemy base.
+Repeat to add more. Common and Neutral include shared units and heroes. G toggles fog for both sides.
 A layout without a map is played on the map that is open, but never on one marked `field`. A
 layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units=5`,
-`?Computers=3` (nobody plays side 2). They set `AWarSide::Cheats` of side 1; ask
+`?Computers=3` (nobody plays side 2). `body` in a layout becomes `?Body=`. They set `AWarSide::Cheats` of side 1; ask
 `Side->Has(EWarCheat::Free)` where a new price, time, requirement or limit is worked out.
 `cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
 `unreal/scripts/play_match.sh --menu <folder>`.

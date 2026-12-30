@@ -25,6 +25,31 @@
       "done": "2026-12-30T11:49:50.273Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:46:17.546Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:46:17.683Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T22:46:17.835Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:46:17.982Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:46:18.137Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -614,6 +639,57 @@
             "result": "pass",
             "reason": "No hole behind the shoulders or under the arms; one painted skin from shoulder to elbow"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:26:54.933Z",
+          "author": "claude",
+          "note": "Answers v003: skin runs on inside the arms and under the armpits, both thumbs whole",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 25526556,
+              "sha256": "aebf6645501ca6590798814af0afd2ee15b6d1083f262897f68f77b41a6ecea7"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1676099,
+              "sha256": "7d966663c9f1ca2c538757dfc1147057cd55be782f2fdac06ce9708d027f270e"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1642080,
+              "sha256": "c8e24a57f5aecb0bc6c4efe1489b74b86b2cae073bc09a4fb894252656576a07"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4101777,
+              "sha256": "f8e1b568ccfd3315afb136aa7b4e22702e3cc31062899a64eef4a8b51bf16515"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "No open edge at shoulders, armpits, elbows or thumbs; looked at up close from both sides"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -892,6 +968,56 @@
             "result": "pass",
             "reason": "Rear sheets follow the haunch, seen from behind and from both sides behind"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:26:55.373Z",
+          "author": "claude",
+          "note": "Answers v003: ends of the bone grip closed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12054156,
+              "sha256": "563679e3b9de4cc7e02b901047b1a07d4485d128db5e2191977b7279b68982bf"
+            },
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2070737,
+              "sha256": "3fb84eb9dcb2c8440454a43f8de3c66a079219277e028ddfdcd2d5e65e12757f"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5532472,
+              "sha256": "be726c28507da21c621fd60def0a1b733c6adf3a72b61addf1561331e14c2b41"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 299073,
+              "sha256": "c9047242d5305fd2c8a1a5475c70681a5a1bed3fd7e2795b18c2ce0e4b627c31"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Both ends of the grip are closed"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -983,6 +1109,542 @@
             "reason": "Same gaze as the approved Basilisk, colours of WBC2, right origin and one target; remarks: bright core up to the hit, heap no wider than the victim, glow only at the eyes, front seen travelling",
             "date": "2026-12-30T16:44:33.351Z"
           }
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:48.824Z",
+          "author": "claude",
+          "note": "5,706 triangles, one mesh, one material",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1625683,
+              "sha256": "c187331147a5ade37bb224febb0e5590f0a802a4fb844721abc7af6ff3eab600"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2991889,
+              "sha256": "6f0d24cdc5f374f1c09a3471daf6f4b7b0e8fa1063f8aa7f9097e1a71be8d320"
+            },
+            {
+              "name": "titan-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8891380,
+              "sha256": "ebaaf1bca35e9e26d18d01b9b135b1ccdfd518dc0988c894624743d36603d56e"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/light/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Inside the unit standard"
+          },
+          "sources": [
+            "model/body@v004",
+            "model/harness@v004",
+            "model/standard@v002",
+            "model/mount@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:49.033Z",
+          "author": "claude",
+          "note": "Rider, gear and standard on the stone lizard",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1625683,
+              "sha256": "c187331147a5ade37bb224febb0e5590f0a802a4fb844721abc7af6ff3eab600"
+            },
+            {
+              "name": "titan-orc.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8915424,
+              "sha256": "b8e319f70eb3d28fc096885bc7b4873d74ddece8437a403482e51de48e28676c"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:40:42.585Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3876753,
+              "sha256": "82d1195bd4b4969b29d5ba4fbfabcae464a0543df00502bc4bca0079f13c9bc2"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2804684,
+              "sha256": "9ac8c40ca0b7a1b5f67fe0b00d4f9905b8e596e1558100830fd2507fe461aef1"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2804529,
+              "sha256": "d20208c147ba7af50395a7b65a9f1d97a979770fd9eabdf28cd27d4383d78c2e"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2895854,
+              "sha256": "de0d06f77375289f1e086619621638133b6818dbc55115e6bc99393bbc97f898"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3979721,
+              "sha256": "6de93888b9dd58eee6b538e946ae53c4186d4631e1ea64efc5b709e3d78a4628"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/titan-orc.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:49.215Z",
+          "author": "claude",
+          "note": "34 bones: the lizard of the Basilisk, rider and standard",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4549907,
+              "sha256": "7168485f3a31a4bf31efd2b7948572c781df96bb85233684cc2bcfcd40e90baa"
+            },
+            {
+              "name": "titan-orc.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8915424,
+              "sha256": "b8e319f70eb3d28fc096885bc7b4873d74ddece8437a403482e51de48e28676c"
+            },
+            {
+              "name": "SK_TitanOrc.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8302444,
+              "sha256": "6da6d8c5350b9822fd58bece24f207b75844691b8b1dc2b3a9cfabafcd0b2b79"
+            },
+            {
+              "name": "titan-orc.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8655656,
+              "sha256": "384514c49e7593bdf145fce4f2fbf223d0e3ff07e437623ea6f9d954c8f479f2"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:49.890Z",
+          "author": "claude",
+          "note": "Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4438267,
+              "sha256": "f692aac7a7a39fe352fcaa0ba1d3042365dba20171e7197f0ee4b965e8c490a5"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 399703,
+              "sha256": "bc8365c269f70db7d6b52ee6102497e3edd48eaddc30309a988d0433010abc7c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 977880,
+              "sha256": "c3ec0105585c4baa42a6b04b7f0a8bee92bb6b616058800489941b11706801f6"
+            },
+            {
+              "name": "A_TitanOrc_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 478428,
+              "sha256": "3e42faf7e1b30835f5b30787e63fe05eb08301493e5a7294cd0b9eca2c8a8240"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:50.306Z",
+          "author": "claude",
+          "note": "Walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8315951,
+              "sha256": "b04a78c4e135048256b700a5653b7fb5fbba5f3c53ef0ecbdc00edea40526c65"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 719351,
+              "sha256": "3984d4a8fa1e45ae1b7f6464d98c89a4a432a815fd074f9cd9743617421b003f"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 945740,
+              "sha256": "cde5aa29d2aff0044c9d135ed76c7343b630f6b701b0fe8791f986ed4e5126dc"
+            },
+            {
+              "name": "A_TitanOrc_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 307196,
+              "sha256": "e234ff29363a77f4d663e0280050b19bc049304be77e0c86fa9853ca7349d5d7"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:50.556Z",
+          "author": "claude",
+          "note": "Run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7085416,
+              "sha256": "31a72d9e32bf713bebf2002b2f4fcb16922347670200db8e1d218b36ce65947a"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 952034,
+              "sha256": "397859d3fee7969bea113de2a8583dabdfbf9157502e29d24837b1afb01f69be"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 937060,
+              "sha256": "c6cc2a49e278c1b35b39abb5bb30d3319f770dd4a4b6262a5ae6ec4d74aa6fbc"
+            },
+            {
+              "name": "A_TitanOrc_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 254268,
+              "sha256": "d9b0de6d17af72a776842345b52bad27737e65eee45ff209cab79704c2f63f8b"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:50.821Z",
+          "author": "claude",
+          "note": "Attack",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4549907,
+              "sha256": "7168485f3a31a4bf31efd2b7948572c781df96bb85233684cc2bcfcd40e90baa"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 498751,
+              "sha256": "33723fa1474d2976ebeaf7a5569037e444af2fc4838d8ce80add95708e937962"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 956024,
+              "sha256": "c2827d95cba933bb827fa321c00ecc9b517a7c36dd3cd2c59f8edec08a41644f"
+            },
+            {
+              "name": "A_TitanOrc_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 355468,
+              "sha256": "e7273f0856b3738230f3a0c5a532379fa3a636b7809c8c7cca5bb5c372d0d19f"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:51.097Z",
+          "author": "claude",
+          "note": "Death",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3490239,
+              "sha256": "74b8edd595d34e3f8979e5f88ec7c8132d48807391951aedbc405b4185bcbe0a"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 633518,
+              "sha256": "bd5e65e1552ad4be983813791ae9ea57eb6f324c75614726d4f50b1e533ea732"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 976408,
+              "sha256": "969215f5ee5e0ef3600f17d19a287225f6775b5267bc8c6f81dfdde14d47e655"
+            },
+            {
+              "name": "A_TitanOrc_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 429580,
+              "sha256": "60143d6ab9755cc084da39038204b3b4440cbfdb86fbf5e87c6c4445389bfedd"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:24.284Z",
+          "author": "claude",
+          "note": "The gaze leaves the eyes of the lizard; who dies of it falls to stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gaze-still.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1810496,
+              "sha256": "e7b1e3af1472598208a5af16d1953d08671bc4b68820814a59684bbfb0055a3c"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 882429,
+              "sha256": "19d9b34f24afb530b8a53653dfdecc30b10fd468622dbcfb9cfa6f5b27ccad09"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "content/effects/settings.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Filmed in the game with the real model"
+          },
+          "sources": [
+            "vfx/concept@v001"
+          ],
+          "code": "VA01"
         }
       ]
     }
