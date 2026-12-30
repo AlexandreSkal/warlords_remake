@@ -3,6 +3,7 @@
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Effects/WarThrown.h"
 #include "Game/Tests/WarTestWorld.h"
+#include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -61,6 +62,24 @@ bool FWarThrownKindsTest::RunTest(const FString&)
 	TestTrue(TEXT("a long battle keeps only the newest"), Thrown.Flying() > 10 && Thrown.Flying() <= 100);
 	Test.Run(4.f);
 	TestTrue(TEXT("on the ground too"), Thrown.Flying() == 0 && Thrown.Lying() <= 100);
+
+	// One in eight lives (T666): he is a unit now, and no body lies in the same place.
+	FWarTestWorld Free;
+	const UWarThrown& There = *Free.World->GetSubsystem<UWarThrown>();
+	const FWarFighter By = Free.World->GetSubsystem<UWarCombat>()->Fighter(*Free.Unit(TEXT("gobshooter"), 1, -9000.f, 0.f));
+	for (int32 Index = 0; Index < 40; ++Index)
+	{
+		FWarShot Shot;
+		Shot.By = By;
+		Shot.Kind = Goblin;
+		Shot.Side = 1;
+		Shot.To = FVector(Index % 8 * 400.f, 1000.f + Index / 8 * 400.f, 0.f);
+		Shot.From = Shot.To + FVector(-500.f, 0.f, 100.f);
+		Free.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	}
+	Free.Run(3.f);
+	const int32 Alive = Free.World->GetSubsystem<UWarMatch>()->Bodies().FilterByPredicate([](const UWarBody* Body) { return Body->Type == TEXT("goblin") && Body->IsAlive(); }).Num();
+	TestEqual(FString::Printf(TEXT("%d live, the others lie there"), Alive), There.Lying(), 40 - Alive);
 	return true;
 }
 

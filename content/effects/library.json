@@ -131,6 +131,20 @@
         "aoe4": "Dust, rubble and walls that crumble into pieces. Cannons add a flash and white smoke."
       }
     },
+    "goblin": {
+      "name": "Thrown goblin",
+      "state": "planned",
+      "units": [
+        "orcs/gobshooter"
+      ],
+      "tells": "Who shoots, what flies, and where it lands.",
+      "ours": [
+        "The goblin himself leaves the seat and flies head over heels to the target. He strikes with a low burst of earth, lies there for a while and sinks into the ground.",
+        "One in eight lands alive on free ground and fights on, as in WBC2 (T666): then no body lies there."
+      ],
+      "clips": [],
+      "games": {}
+    },
     "runestone": {
       "name": "Stones of the RuneLord",
       "state": "made",

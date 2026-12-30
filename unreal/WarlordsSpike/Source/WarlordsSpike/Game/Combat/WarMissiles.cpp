@@ -182,6 +182,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 		Combat->Near(Shot.To, StrayLanding, [&](UWarBody&) { bFree = false; });
 		if (bFree)
 		{
+			Shot.bRiderLives = true;
 			Match->SpawnUnit(Shot.By.Arms->Rider, Shot.Side, Shot.To, (Shot.To - Shot.From).Rotation().Yaw);
 		}
 	}

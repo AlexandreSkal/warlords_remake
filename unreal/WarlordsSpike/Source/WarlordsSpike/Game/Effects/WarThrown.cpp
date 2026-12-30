@@ -183,7 +183,7 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	Rest.Z = GetWorld()->LineTraceSingleByObjectType(Hit, Rest + Up, Rest - Up, FCollisionObjectQueryParams(ECC_WorldStatic)) ? Hit.ImpactPoint.Z : Shot.To.Z;
 	const FVector Ground = Rest;
 	Rest.Z += Look.Flat;
-	const double Ends = Flight.Born + Struck, Gone = GetWorld()->GetTimeSeconds() + Seconds;
+	const double Ends = Flight.Born + Struck, Gone = Shot.bRiderLives ? 0.0 : GetWorld()->GetTimeSeconds() + Seconds; // who lives stands up as a unit
 	Look.Gone[Flight.Index] = Gone;
 	Write(Look, Flight.Index, Shot, Flight.Born, Ends, Gone, Rest);
 	if (!UWarSight::Hides(GetWorld(), Place))
