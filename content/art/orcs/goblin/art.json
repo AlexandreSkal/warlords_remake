@@ -45,6 +45,11 @@
       "done": "2026-12-30T14:23:25.372Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T14:48:26.952Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -806,8 +811,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -960,7 +965,12 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The dropped club stays in sight to the last picture in both places filmed; the same being as the concept, all audit numbers inside the limits. Remarks: the run at 1.45 is near the limit of 1.5; skin and leather come close to the dry grass.",
+            "date": "2026-12-30T14:47:59.639Z"
+          }
         }
       ]
     },
@@ -1501,8 +1511,8 @@
       ]
     },
     "animation/death": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1676,7 +1686,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The body moves as in v002, only the way of the club changed: it falls beside his right side, crosses nothing and lies on the ground. Remarks: WBC2 shows the club ahead of his hand; from his left the shoulder hides part of it.",
+            "date": "2026-12-30T14:48:26.734Z"
+          }
         }
       ]
     },
