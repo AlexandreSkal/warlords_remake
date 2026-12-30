@@ -707,6 +707,7 @@ Solids by script like those of the Humans, with the same `work.py`, `export.py` 
 `kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
 `kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
 A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard): `kit/run.py ruin` in place of `make_rubble.py`.
+A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
 
 ## Mines: the Ore Mine (T381)
