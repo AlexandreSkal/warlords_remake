@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The solid of an Orc building in the Hub, for review (the reviewer or the owner approves, never this script):
-#   publish.sh <building> <Name> <work dir> <views|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage
+#   publish.sh <building> <Name> <work dir> <views|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage; BODY=no: not the
+#   sides of the finished building, already approved; AT1, AT2: the moments of the two stages, when the design has its own (`moments`)
 # <work dir>/hub/<solid>/ has the pictures of kit/run.py show, glb/<solid>/ the models, film/<solid>.mp4 the work; <solid> is the id, or id-<level>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); id=$1 name=$2 dir=$3 what=$4; shift 4
@@ -14,8 +15,8 @@ sides() { mkdir -p "$tmp/$1"; for f in front left back right; do cp "$h/$2body-$
 for l in "${@:-1}"; do
   n=$id$([ "$l" = 1 ] || echo "-$l"); h=$dir/hub/$n; g=$dir/glb/$n
   case $what-$l in
-    views-1) sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png
-      for s in 1 2; do p=$([ $s = 1 ] && echo 0.3 || echo 0.56); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
+    views-1) [ "${BODY-}" = no ] || { sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png; }
+      for s in 1 2; do p=$([ $s = 1 ] && echo "${AT1-0.3}" || echo "${AT2-0.56}"); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
         magick \( "$h/at-$p-sheet-front.png" "$h/at-$p-sheet-corner.png" "$h/at-$p-sheet-back.png" -background white -alpha remove -trim +repage -resize 1300x1300 -gravity center -extent 1400x1400 \) +append "$tmp/c$s/sheet.png"; cp "$h/at-$p.png" "$tmp/c$s/in-game.png"
         new concept stage-$s "$t" "The work at $p of the way, with scaffold, crane and stock; in-game.png is the camera of the match" "$tmp/c$s/sheet.png" "$tmp/c$s/in-game.png"
         sides s$s "at-$p-"; new views stage-$s "$t: quatro lados" "The same work from its four sides" "$tmp/s$s"/{front,left,back,right}.png; done ;;
@@ -23,7 +24,7 @@ for l in "${@:-1}"; do
     models-1) cp "$g/body.glb" "$tmp/$id-high.glb"; cp "$g/light.glb" "$tmp/$id-light.glb"; cp "$h/front.png" "$tmp/high-game-angle.png"; cp "$h/game.png" "$tmp/light-game-angle.png"; cp "$h/back.png" "$tmp/light-back.png"
       new model body "$name: sólido" "The solid with all its detail. Not from Tripo: no credit spent" "$tmp/high-game-angle.png" "$tmp/$id-high.glb"
       new model light "$name pronto para o jogo" "One picture set for all the buildings of the Orcs" "$tmp/light-game-angle.png" "$tmp/light-back.png" "$tmp/$id-light.glb"
-      for s in ${STAGES-1 2}; do p=$([ $s = 1 ] && echo 0.3 || echo 0.56); cp "$g/stage-$s.glb" "$tmp/$id-stage-$s.glb"; cp "$h/at-$p.png" "$tmp/stage-$s-game-angle.png"
+      for s in ${STAGES-1 2}; do p=$([ $s = 1 ] && echo "${AT1-0.3}" || echo "${AT2-0.56}"); cp "$g/stage-$s.glb" "$tmp/$id-stage-$s.glb"; cp "$h/at-$p.png" "$tmp/stage-$s-game-angle.png"
         new model stage-$s "$([ $s = 1 ] && echo Fundação || echo "Meia obra")" "The work of the light model at $p, same picture set" "$tmp/stage-$s-game-angle.png" "$tmp/$id-stage-$s.glb"; done ;;
     models-*) cp "$g/body.glb" "$tmp/$id-level-$l-high.glb"; cp "$g/light.glb" "$tmp/$id-level-$l-light.glb"; cp "$h/front.png" "$tmp/level-$l-high-game-angle.png"; cp "$h/game.png" "$tmp/level-$l-light-game-angle.png"; cp "$h/back.png" "$tmp/level-$l-light-back.png"
       new model "level-$l" "Nível $l: sólido" "What stays from level $((l-1)) is the same piece at the same place. Not from Tripo" "$tmp/level-$l-high-game-angle.png" "$tmp/$id-level-$l-high.glb"

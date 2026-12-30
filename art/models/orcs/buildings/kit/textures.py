@@ -150,7 +150,7 @@ def main():
     tile("board", "log", turn=True, relief=6, tone=(122, 86, 56), keep=.35, crop=(0, 0, .5, 1))
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
-    tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
+    tile("clay", "earth", relief=5, tone=(104, 54, 44), keep=.1)
     tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
@@ -172,8 +172,9 @@ def main():
 
     w, h = inner("iron")
     a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
-    rust = np.clip((b - .5) * 4, 0, 1)[..., None] * .5
-    put("iron", np.array((74, 72, 72), np.float32) / 255 * (.7 + .5 * a)[..., None] * (1 - rust) + np.array((92, 56, 38), np.float32) / 255 * rust, relief=9, rough=.55, metal=.55)
+    rust, fresh = np.clip((b - .34) * 3.2, 0, 1)[..., None] * .82, np.clip((clouds(w, h, (7, 23, 61), 3) - .60) * 5, 0, 1)[..., None] * .7
+    old = np.array((88, 82, 78), np.float32) * (1 - rust) + np.array((84, 54, 42), np.float32) * rust      # robbed and rusty: the cages of the Prison (T687)
+    put("iron", (old * (1 - fresh) + np.array((122, 66, 40), np.float32) * fresh) / 255 * (.72 + .5 * a)[..., None], relief=9, rough=.72, metal=.35)
     w, h = inner("blue")
     grain = load("plank", (w, h)) @ np.array((.3, .59, .11), np.float32)
     put("blue", np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8, relief=6)
