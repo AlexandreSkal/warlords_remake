@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:49.175Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T17:08:13.943Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -166,8 +171,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -252,14 +257,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same footprint and mud brick as the finished Prison, nothing half laid or in the air, site in order",
+            "date": "2026-12-30T17:08:13.136Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -386,14 +396,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same footprint and mud brick as the finished Prison, nothing half laid or in the air, site in order",
+            "date": "2026-12-30T17:08:13.249Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -478,14 +493,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same footprint and mud brick as the finished Prison, nothing half laid or in the air, site in order",
+            "date": "2026-12-30T17:08:13.420Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -612,7 +632,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same footprint and mud brick as the finished Prison, nothing half laid or in the air, site in order",
+            "date": "2026-12-30T17:08:13.566Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
@@ -1007,8 +1032,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1072,7 +1097,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to finished in the right order, stops anywhere and runs backwards, cages built from the beam down",
+            "date": "2026-12-30T17:08:13.704Z"
+          }
         }
       ],
       "title": "Construção"
