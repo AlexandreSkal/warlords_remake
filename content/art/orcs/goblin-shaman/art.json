@@ -822,8 +822,8 @@
       "title": "Voice"
     },
     "vfx/concept": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -888,7 +888,12 @@
           "sources": [
             "views/body@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The rings on the breastplates that refused v001 are gone; bolt, lightning and embers follow EMM0, EZ09, EZ30 and read at game distance. In Unreal: embers rise unevenly from the ground, column of Light/Darkness close to his own width",
+            "date": "2026-12-30T17:57:34.556Z"
+          }
         }
       ]
     }

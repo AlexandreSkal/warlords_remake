@@ -403,8 +403,8 @@ void UWarSpells::Cast(const UWarBody& By, FName Spell, const FVector& At, float 
 		const EWarMagic Colour = bNight ? EWarMagic::Black : EWarMagic::White;
 		const FVector Foot = On(By, 0.f);
 		const float Beside = Wide(By);
-		Effects->Puff(Veil(bNight ? EWarGlow::Violet : EWarGlow::Gold, Foot, Beside * 5.f, 1100.f, 1.7f, 0.9f));
-		Effects->Puff(Veil(EWarGlow::White, Foot, Beside * 2.2f, 1300.f, 1.3f, bNight ? 0.3f : 0.6f, 0.1f));
+		Effects->Puff(Veil(bNight ? EWarGlow::Violet : EWarGlow::Gold, Foot, Beside * 3.f, 1100.f, 1.7f, 0.9f));
+		Effects->Puff(Veil(EWarGlow::White, Foot, Beside * 1.5f, 1300.f, 1.3f, bNight ? 0.3f : 0.6f, 0.1f));
 		for (int32 Index = 0; Index < 22; ++Index)
 		{
 			// They wind up round him into the sky.
@@ -413,7 +413,7 @@ void UWarSpells::Cast(const UWarBody& By, FName Spell, const FVector& At, float 
 				FMath::FRandRange(0.8f, 1.5f), FMath::FRandRange(9.f, 20.f), 3.f, 0.85f, FMath::FRandRange(0.f, 0.5f)));
 		}
 		Effects->Puff(Wisp(Colour, Hand, FVector::ZeroVector, 0.5f, 60.f, 190.f, 0.9f));
-		Effects->Stain(EWarStain::GoldLight, Foot, Beside + 150.f, bNight ? 0.15f : 0.55f, 0.f, 1.7f);
+		Effects->Stain(EWarStain::GoldLight, Foot, Beside + 40.f, bNight ? 0.1f : 0.35f, 0.f, 1.7f);
 		Effects->Flash(Hand, 1.2f, 0.7f, bNight ? Violet : Gold);
 	}
 	else if (Spell == Ring)
