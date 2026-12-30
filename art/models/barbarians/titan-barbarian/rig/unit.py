@@ -47,5 +47,5 @@ RIDE = dict(
            upperarm=(.17, -.42, 1.08), lowerarm=(.18, -.43, .56), hand=(.19, -.44, .20),
            thigh=(.17, .58, 1.14), calf=(.19, .56, .88), foot=(.19, .82, .60), ball=(.20, .74, .18)),
     wing=dict(root=(.20, -.42, 1.38), spread=1.0, joints=(.80, 1.55)),
-    drop=('r_hand_l', 'r_hand_r'), without=('r_leg_l', 'r_leg_r', 'r_spine', 'r_head'),
+    without=('r_leg_l', 'r_leg_r', 'r_spine', 'r_head', 'r_hand_l', 'r_hand_r'),
 )
