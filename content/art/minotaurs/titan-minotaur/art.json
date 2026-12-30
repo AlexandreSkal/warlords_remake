@@ -7,8 +7,8 @@
   "unitId": "titan-minotaur",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -45,6 +45,67 @@
         }
       ],
       "title": "Fiel: Caldeirão de Crânio"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:50.287Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2202379,
+              "sha256": "3577b8992c4a00ed470ace5e11d38702bc604ad0d0b9f36399271a6e0d6c5ddf"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3623807,
+              "sha256": "d4874f093a6f777fa4b03a4c071e0e83ae5b66cfc51b926962570b5010205857"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2641488,
+              "sha256": "610f312841e4111d044069ff34aede13edb3078b8b0cf273330fae46e0260bc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:50.471Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:50.521Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

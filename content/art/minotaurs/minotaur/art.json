@@ -7,8 +7,8 @@
   "unitId": "amix",
   "slots": {
     "concept/option-a": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -328,7 +328,7 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -371,6 +371,48 @@
             "concept/option-a@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T00:51:48.541Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2051085,
+              "sha256": "21f9aaa1718e7930e05ed2148eacf76e227ab0e8e1f81cf444dcaafa04896623"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3895455,
+              "sha256": "20ab2c1ec198b6b27ab8c4d9aa75e6cd97fefa941de9ddaa0f6a21bcd7957bf1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2491571,
+              "sha256": "170a2af80e9e19d1417cd7b4b21d2e51a1b58ded72a8916a855df5cab8ce6e77"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA04"
         }
       ]
     },

@@ -7,8 +7,8 @@
   "unitId": "basilisk",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -45,6 +45,67 @@
         }
       ],
       "title": "Fiel: Olho Vermelho e Placas Azuis"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:49.968Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2628782,
+              "sha256": "f171b5ecf4d020d0722a6436f330dcfbbf74afc467be653eae1a98339e122226"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3170807,
+              "sha256": "9f872d54abe69d1332ce0a571a65cf0a5a299632e81195e15a8f4f8d9c95f7bb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2642053,
+              "sha256": "e24ca18c22ac29c7999948256eaeec7f1f743730404edaad18ed09467fb52a54"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:50.149Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:50.201Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

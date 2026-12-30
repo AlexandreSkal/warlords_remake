@@ -7,8 +7,8 @@
   "unitId": "minatour-hero",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -45,6 +45,67 @@
         }
       ],
       "title": "Fiel: Estandarte do Touro"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:49.287Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1995998,
+              "sha256": "d322c67c49d436049496ad2c5590bc4e9662c7283fba1c12f14bf55bf221f4e4"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3480227,
+              "sha256": "e558a2a7b51d405fc5b9c0831210089d107328e96aca18970e41a462b1af45f4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2652852,
+              "sha256": "724986186a82f6fe0ff3a264db699493f21cafe383f100076c276d19758e61a5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:49.484Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:49.537Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

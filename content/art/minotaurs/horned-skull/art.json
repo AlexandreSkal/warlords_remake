@@ -7,8 +7,8 @@
   "unitId": "horned-skull",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -45,6 +45,67 @@
         }
       ],
       "title": "Fiel: Galhadas e Cajado de Crânio"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:49.626Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863243,
+              "sha256": "8cf5bfde976f3a191b9555ae7543ac026f826f428f00f1bd955e2b9d5c6d0df9"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3748792,
+              "sha256": "260931a243de0ce7f082afe4057b1650dfbd0f12b692dbd0d066865b4fe8260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562466,
+              "sha256": "6c50d92f17e9e9feb729277a36dc6e8c6ec7c90439a3d70cbcad69793f4d0a55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:49.828Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:49.879Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }

@@ -7,8 +7,8 @@
   "unitId": "minotaur-king",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -45,6 +45,67 @@
         }
       ],
       "title": "Fiel: Machado Duplo e Faixa Azul"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:48.932Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2090814,
+              "sha256": "26c5b163a1b92dc739314e3a789c4e1ad7020fd6d31543a0bd073916a7f66628"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3939491,
+              "sha256": "52f94c3efdff8ae287f5efa37541ed158f9202a414e847fe5b81d6303e7ba735"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2605054,
+              "sha256": "8732952e9cfb6319a062ae454fbf2b851d6ee4d0193d188f91b93e0cf386521b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:49.146Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:49.198Z",
+      "by": "claude",
+      "concept": "v001"
     }
   }
 }
