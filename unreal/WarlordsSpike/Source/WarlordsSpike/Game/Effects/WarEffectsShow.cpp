@@ -86,7 +86,7 @@ static FName MageOf(FName Spell)
 	return Row && ((*Row)[0].EndsWith(TEXT("-mage")) || (*Row)[0] == TEXT("goblin-shaman")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -233,6 +233,18 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			UWarUnit* Target = Scene.Unit(Infantry, 2, Index ? 80.f : 420.f, Y, 180.f);
 			Target->Hits = Target->MaxHits = 100000.f;
 			Shaman->Stance = Target->Stance = EWarStance::StandGround;
+		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("gaze")) // the Titan of the Orcs by the rules (T676): one can take it, two before him fall apart
+	{
+		UWarUnit* Titan = Scene.Unit(TEXT("titan-orc"), 1, -520.f, 0.f, 0.f);
+		Titan->Stance = EWarStance::StandGround;
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			UWarUnit* Foe = Scene.Unit(TEXT("earth-elemental"), 2, 330.f + Index * 170.f, (Index % 2 ? 1.f : -1.f) * (60.f + 40.f * Index), 180.f);
+			Foe->Hits = Foe->MaxHits = Index == 1 ? 100000.f : 60.f;
+			Foe->Stance = EWarStance::StandGround;
 		}
 		Match->Begin();
 	}

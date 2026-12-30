@@ -152,6 +152,13 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		Staffs.Add(FName(FString(Id)), FVector2f(Place->AsArray()[0]->AsNumber(), Place->AsArray()[1]->AsNumber()));
 	}
+	for (const auto& Each : Json->GetObjectField(TEXT("gaze"))->Values)
+	{
+		const TSharedPtr<FJsonObject> Gaze = Each.Value->AsObject();
+		const TArray<TSharedPtr<FJsonValue>>& HeadBack = Gaze->GetArrayField(TEXT("drawn"));
+		Gazers.Add(FName(*FString(Each.Key)), {float(Gaze->GetNumberField(TEXT("size"))), float(Gaze->GetNumberField(TEXT("aside"))) * 100.f,
+			FVector2f(HeadBack[0]->AsNumber(), HeadBack[1]->AsNumber()) * 100.f});
+	}
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
 	{
@@ -361,6 +368,10 @@ void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 		New.Seconds = FWarArms::Of(Unit->UnitType()).Death->Seconds;
 		return;
 	}
+	if (UWarStones::TurnsToStone(By, Body))
+	{
+		return; // stone does not bleed
+	}
 	// How he died is how he lies: fire leaves ashes, a blade leaves blood.
 	if (ByFire(By) || Fires.ContainsByPredicate([&](const FBurning& Each) { return Each.Body == &Body; }))
 	{
@@ -487,7 +498,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		Ground.Z = Shot.To.Z;
 		Blaze(Ground, Shot.Kind->bBursts ? 1.f : 0.6f);
 	}
-	else if (Kind == TEXT("magic"))
+	else if (Kind == TEXT("magic") && !(Shot.By.Sheet && GazerOf(Shot.By.Sheet->Id))) // a gaze has its own: UWarGaze
 	{
 		Flare(At, Shot.By.Sheet ? MagicOf(Shot.By.Sheet->Id) : EWarMagic::Blue);
 	}
@@ -811,7 +822,7 @@ void UWarEffects::Flare(const FVector& At, EWarMagic Colour, float Size)
 		New.Grown = 3.f;
 		New.Strength = 0.95f;
 	});
-	const FLinearColor Lights[] = {Blue, FLinearColor(1.f, 0.85f, 0.55f), FLinearColor(0.5f, 0.16f, 1.f)};
+	const FLinearColor Lights[] = {Blue, FLinearColor(1.f, 0.85f, 0.55f), FLinearColor(0.5f, 0.16f, 1.f), FLinearColor(1.f, 0.08f, 0.04f), FLinearColor(1.f, 0.96f, 0.9f)};
 	Flashes.Add({At + FVector(0.f, 0.f, 40.f), Now(), 0.4f, 0.55f * Size, Lights[int32(Colour)]});
 }
 
@@ -1170,7 +1181,7 @@ void UWarEffects::Tick(float DeltaTime)
 		}
 		if (Shot.Kind->Id == TEXT("magic"))
 		{
-			Weave(Shot, DeltaTime);
+			if (!(Shot.By.Sheet && GazerOf(Shot.By.Sheet->Id))) { Weave(Shot, DeltaTime); }
 			continue;
 		}
 		if (!bFire && !bStone)

@@ -1314,6 +1314,9 @@ timed by itself.
   under `magic`, `staffs` in `content/effects/settings.json`); the rules still fly it from his hands. In `UWarSpells`: Lightning (`Smite`, a bent bolt from the sky on
   each enemy), Berserker (`Enrage`, a column of embers, then a few on him while `Berserk` holds), Light/Darkness (a column, gold or violet as the sky turned).
   Scenes `shaman`, `lightning`, `berserker`, `light-darkness`.
+- The gaze that turns to stone (T676): `UWarGaze` (`Effects/WarGaze.h`), for the units in `gaze` of `content/effects/settings.json` (size, how far each eye is
+  from the middle, where the eyes are while the head is drawn back). For the rules it is plain `magic`; `UWarEffects` leaves out its wisps for them. Red eyes
+  from `OnWindUp`, a streak of `Ribbon` from the eyes to the shot. `UWarStones::Petrify` hides who dies of the rule `petrify` and drops his stones. Scene `gaze`.
 - New level (T657): `UWarExperience::OnLevel`, `UWarEffects::Ascend`: stain `GoldLight` (kind 5 of `fx_stain.ush`) and motes. Scene `level`.
 - `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
