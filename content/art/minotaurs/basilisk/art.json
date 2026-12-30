@@ -94,6 +94,97 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.824Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-stand-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1107817,
+              "sha256": "94d851dd713b9bd9b59c6b3005216b630c9286e1982fdf76ff71b16c425b5577"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Neutral stand on four legs; right side is the left one mirrored"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.916Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 591237,
+              "sha256": "39d1dfb4187cf4289ed4c984f40a045dbf44225a6e8929c3998ef0d83b37256b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1107817,
+              "sha256": "94d851dd713b9bd9b59c6b3005216b630c9286e1982fdf76ff71b16c425b5577"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 631054,
+              "sha256": "4b7d4928e0457c4d504cd9e76737fd07352d521081287783d03321a50db8c319"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1113644,
+              "sha256": "d857ddb5a9a1b2a02e6f098dbc3823770f4d2bf8cc7012fc3be7ccbaa13f452f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Neutral stand on four legs; right side is the left one mirrored"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

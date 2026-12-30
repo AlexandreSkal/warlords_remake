@@ -1,7 +1,7 @@
 ---
 id: T629
 title: Concepts of the Minotaurs after the myth, the common Minotaur again
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T629-minotaur-concepts
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the six concepts on the art page of the Minotaurs and approve them or say what to change; read and approve the base prompt on /races/minotaurs/reference
 ---
 
 ## Goal
@@ -69,3 +67,7 @@ concept is approved his steps 3 to 10 are done again.
 
 Self-review by Claude: every sheet and battle looked at. Tests `race-style`, `race-reference` and the art tests of the Hub, `art-cli.js validate`.
 No independent reviewer ran.
+
+## Approval
+
+Owner, 2026-12-29 (chat): all six concepts approved. The base prompt is still a draft; that goes on in T637.
