@@ -25,6 +25,16 @@
       "done": "2026-12-30T11:49:46.031Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T13:37:42.152Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T13:37:42.768Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -426,8 +436,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -515,13 +525,18 @@
           "sources": [
             "views/body@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Four fingers and a thumb on each hand; back highest, low head, tusks, knobs, cloth and rope of the concept; the longer arms follow the approved sheet and WBC2; one closed mesh",
+            "date": "2026-12-30T13:37:41.418Z"
+          }
         }
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -606,7 +621,12 @@
           "sources": [
             "model/body@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Keeps outline, face, knobs and cloth edge of the high model, fingers right, 5,849 of 6,000 triangles, one mesh and material",
+            "date": "2026-12-30T13:37:41.701Z"
+          }
         }
       ]
     }
