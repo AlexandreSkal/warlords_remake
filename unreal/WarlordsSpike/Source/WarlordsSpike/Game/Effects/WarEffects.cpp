@@ -150,7 +150,7 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	Magics(TEXT("black"), EWarMagic::Black);
 	for (const auto& [Id, Place] : Json->GetObjectField(TEXT("magic"))->GetObjectField(TEXT("staffs"))->Values)
 	{
-		Staffs.Add(FName(FString(Id)), FVector2f(Place->AsArray()[0]->AsNumber(), Place->AsArray()[1]->AsNumber()));
+		Staffs.Add(FName(*FString(Id)), FVector2f(Place->AsArray()[0]->AsNumber(), Place->AsArray()[1]->AsNumber()));
 	}
 	for (const auto& Each : Json->GetObjectField(TEXT("gaze"))->Values)
 	{

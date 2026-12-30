@@ -35,9 +35,10 @@ result approved by a new `art-reviewer`.
 | Crystal on a cord | new, in Blender, no credits | no pendant exists; an eight-sided gem |
 | Staff | adapt the script, no credits | `orcs/goblin/light/make_club.py`: a solid on the outline of its two views; the staffs of RuneLord and Minotaur have wings and a horned skull |
 | Skeleton | reuse | `art/pipeline/skeletons/humanoid.json` with the measures of the Goblin |
+| Attack | adapt | `dwarves/runelord animation/attack@v002`: both hands push the staff ahead; ours with a crouch and a step, after WBC2 sheet `AONXf` |
 | Walk, run, idle, death | adapt | clips of the Goblin and captured motion of `art/pipeline/mocap/` |
 
-No Tripo run.
+The reviewer passed this list. No Tripo run.
 
 ## State
 
@@ -50,6 +51,8 @@ No Tripo run.
 - [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
 - [ ] picture: waits for the image tool, which has been at its limit.
 - [ ] VFX: code of Lightning, Berserker, Light/Darkness and the shot from the staff written; see below.
+
+The changed kit (`hang.py`, `rig.py`, `make_clips.py`, `verify.py`) was run again on the approved Goblin: `RESULT passed`, so other units keep theirs.
 
 ## What the reviewer refused in v003
 
