@@ -61,6 +61,25 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatAdvanceTest, "Combat.Advance")
+bool FWarCombatAdvanceTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	// The centre lane fits the infantryman's body, but not two full swing margins.
+	for (float Y : {-110.f, 110.f})
+	{
+		Test.Dummy(TEXT("dwarf-infantry"), 1, -144.f, Y);
+		Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, Y);
+	}
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, -320.f, 0.f);
+	Test.Order(*Axe, EWarOrder::Attack, Enemy);
+	Test.Run(0.7f);
+	TestTrue(FString::Printf(TEXT("advances along an open lane, X %.1f"), Axe->Place().X), Axe->Place().X > -270.f);
+	TestTrue(TEXT("attacks without waiting for the enemy to approach"), Test.Until([&] { return Enemy->Hits < Enemy->MaxHits; }, 6.f) >= 0.f);
+	return true;
+}
+
 WAR_TEST(FWarCombatShoulderTest, "Combat.Shoulder")
 bool FWarCombatShoulderTest::RunTest(const FString&)
 {

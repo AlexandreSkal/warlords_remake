@@ -676,10 +676,11 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Near(Centre, Ring + Radius + 350.f, [&](UWarBody& Other)
 		{
 			if (&Other == &Target || &Other == Unit || !Other.IsA<UWarUnit>()) { return; }
-			const float Gap = Radius + Other.Radius() + SwingRoom(Radius) + SwingRoom(Other.Radius());
+			// The swing margin is soft. A lane wide enough for the body remains usable.
+			const float Gap = Radius + Other.Radius();
 			Taken.Add({Other.Place(), Gap});
 			const FState* Them = Known(Other);
-			if (Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
+			if (Other.GetSide() == Unit->GetSide() && Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
 			{
 				Taken.Add({Them->SeatTarget->Place() + Them->SeatOffset, Gap});
 			}
