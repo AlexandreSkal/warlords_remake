@@ -413,6 +413,13 @@
     "orc-wall-gate": {
       "art": "orcs/bone-walls",
       "painted": true
+    },
+    "orc-hero": {
+      "art": "orcs/orc-hero",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10
     }
   }
 }

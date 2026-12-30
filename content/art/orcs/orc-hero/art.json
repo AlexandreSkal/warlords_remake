@@ -352,8 +352,8 @@
       "title": "Sword"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -396,8 +396,8 @@
       ]
     },
     "model/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -438,8 +438,8 @@
       ]
     },
     "model/sword": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -480,8 +480,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -538,8 +538,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -636,8 +636,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -699,8 +699,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -762,8 +762,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -818,8 +818,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -874,8 +874,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -937,8 +937,8 @@
       ]
     },
     "animation/convert": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1000,8 +1000,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1063,8 +1063,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1298,8 +1298,8 @@
       "title": "Voice"
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1378,6 +1378,11 @@
     "unreal": {
       "done": "2026-12-30T22:46:18.962Z",
       "by": "agent",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:24.445Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

@@ -1,14 +1,12 @@
 ---
 id: T668
 title: Orc of the Orcs, from 3D to the Unreal game ("Do everything")
-status: review
+status: done
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T668-orc-to-unreal
 depends_on: []
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve light model, assembled, rig and clips of the Orc in the Hub
 ---
 
 # T668: Orc, do everything up to Unreal
@@ -57,3 +55,5 @@ their defaults: the clips of the Pikeman were made again and pass every check.
 ## Taken up again (owner, 2026-12-30)
 
 Everything passed its checks and stands in review; no independent reviewer saw it, for the "Do everything" run had ended.
+
+Approved by the owner in chat, 2026-12-30.

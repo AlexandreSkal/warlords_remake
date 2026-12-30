@@ -1,7 +1,7 @@
 ---
 id: T674
 title: Giant of the Orcs, from 3D to the Unreal game ("Do everything")
-status: review
+status: done
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T674-giant-do-everything
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve body, light model, assembled, rig, clips, dust and the card of the Giant in the Hub
 ---
 
 # T674: Giant, do everything up to Unreal
@@ -56,3 +54,5 @@ effects of `orcs/giant`, approved by the agent `art-reviewer` in the place of th
 ## Taken up again (owner, 2026-12-30)
 
 Five fingers on each hand, both shoulder plates clean, no new Tripo run. The branch of this task also joined T668, T671, T673, T676, T680 and T702 for Unreal.
+
+Approved by the owner in chat, 2026-12-30.

@@ -50,6 +50,11 @@
       "done": "2026-12-30T22:46:16.490Z",
       "by": "agent",
       "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:22.956Z",
+      "by": "owner",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -547,8 +552,8 @@
       ]
     },
     "model/light": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -678,8 +683,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -816,8 +821,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1110,8 +1115,8 @@
       ]
     },
     "animation/walk": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1346,8 +1351,8 @@
       ]
     },
     "animation/run": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1554,8 +1559,8 @@
       ]
     },
     "animation/idle": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1762,8 +1767,8 @@
       ]
     },
     "animation/attack": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1998,8 +2003,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

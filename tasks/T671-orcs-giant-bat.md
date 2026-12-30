@@ -1,7 +1,7 @@
 ---
 id: T671
 title: "Giant Bat of the Orcs, from the options to the Unreal game"
-status: review
+status: done
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T671-orcs-giant-bat
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve concept VA05, models, rig and clips of the Giant Bat in the Hub
 ---
 
 ## Goal
@@ -66,3 +64,5 @@ Ready for whoever goes on (own checks only, not reviewed):
 - Views, both pieces, light model (5,026 triangles), rig and five clips are in the Hub; all six checks of `build.sh` pass. Voice was there.
 - Unreal: `unreal/units/giant-bat.json`; import and film in the shared branch of T674.
 - No independent reviewer saw it, for the "Do everything" run had ended.
+
+Approved by the owner in chat, 2026-12-30.
