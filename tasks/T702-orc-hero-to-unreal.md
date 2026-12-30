@@ -25,7 +25,7 @@ Owner, 2026-12-30: continue the Orcs that stand still at a step without an agent
 
 - 3D: one Tripo run for the body (the only one), standard and sword by script. Light model 5,989 triangles of 6,000.
 - Rig of 25 bones; Walk, Run, Idle, Attack (hits on 26 of 46), Convert and Death; all checks of the kit pass.
-- Voice: the 14 lines of `AOHX`. No person heard them.
+- Voice: the 15 lines of `AOHX`. No person heard them.
 
 ## Only a person can judge
 
