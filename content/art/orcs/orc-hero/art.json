@@ -1240,6 +1240,42 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:31:57.185Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 106145,
+              "sha256": "1da798f087cecff259f815659e5cfe72da37dc9aaadfa9fa9d4732e269f5ad72"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "orc-hero",
+              "art": "orcs/orc-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
