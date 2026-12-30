@@ -43,7 +43,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Beast Pit, all that is left: stage
 | Gnawed bones, old straw on the floor | new by script | pictures `bone`, `straw` |
 | Scaffold, crane, load, stock of the site | reuse | `kit/site_orcs.py` |
 | Hours of the pieces, shader code, export, film | reuse | `art/models/humans/buildings/` through `kit/run.py` |
-| What a destroyed one leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
+| What a destroyed one leaves | new by script | `ruin()` of `beast_pit.py` through `kit/ruin.py`: `make_rubble.py` leaves loose shards of a building that is open above |
 | Whole building from Tripo | no | the solid gives the same and no credit is spent |
 
 The first list called arches and chain new; the reviewer refused that, both lines are as it said.

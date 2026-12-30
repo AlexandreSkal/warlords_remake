@@ -44,3 +44,7 @@ Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` 
 `knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
 among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
 `publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.
+
+One sheet of pictures for all: a building in the game keeps the places of `REGIONS` it was exported with. After a material moves or shrinks there,
+export and import every Orc building of the game again. The Beast Pit has large faces in `earth` (its floor), `clay`, `mound` and `stone`.
+`check_backs.py -- <going-up.npz>@0.3` looks for holes in the half built walls; crane and scaffold alone give about 130 rays.
