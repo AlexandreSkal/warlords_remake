@@ -677,7 +677,7 @@
     {
       "id": "large-birds",
       "name": "Birds of prey",
-      "summary": "The Eagle is in the game with skeleton and clips.",
+      "summary": "The Eagle is in the game with skeleton and clips. The next beast that flies starts from art/models/humans/kit/fly.py and its clips (T703, Wyvern and Phoenix).",
       "base": {
         "art": "dwarves/aaeg",
         "slot": "model/assembled"
@@ -703,7 +703,7 @@
     {
       "id": "bats",
       "name": "Bats",
-      "summary": "The Firebat is in the game with skeleton and clips.",
+      "summary": "The Firebat is in the game with skeleton and clips. The next beast that flies starts from art/models/humans/kit/fly.py and its clips (T703, Wyvern and Phoenix).",
       "base": {
         "art": "dwarves/aafb",
         "slot": "model/assembled"
@@ -724,7 +724,7 @@
     {
       "id": "dragons",
       "name": "Dragons",
-      "summary": "The Dragon is in the game: four legs, wings of skin and a mouth that opens.",
+      "summary": "The Dragon is in the game: four legs, wings of skin and a mouth that opens. The next beast that flies starts from art/models/humans/kit/fly.py and its clips (T703, Wyvern and Phoenix).",
       "base": {
         "art": "dwarves/aadr",
         "slot": "model/assembled"

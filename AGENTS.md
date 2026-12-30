@@ -84,7 +84,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
 - `art/models/orcs/buildings/`: the same for the Orcs (T667): `kit/README.md` first, one `<building>.py` each; published by `art/concepts/orcs/buildings/publish.sh`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
-  Riders: `horse.py`, `ride.py`, `ride_clips.py`, `ride_verify.py`; `make_gear.py` for loose gear, `check_rig.py` for a pose test.
+  Riders: `horse.py`, `ride.py`, `ride_clips.py`, `ride_verify.py`; without a rider `mount.py`; beasts that fly `fly.py`, `fly_clips.py`, `fly_verify.py` (T703); `make_gear.py` for loose gear, `check_rig.py` for a pose test.
 - `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 grown inside its own mountains (T618); plan in `plan.py`.
 - `content/world/etheria.json`: the 117 provinces of the campaign: owner, neighbours, bonus, idea of each stage (T628), page `/world/provinces`.
   Edit it by hand; after a change of the map `art/models/world/etheria/provinces.py` fills the map fields again.

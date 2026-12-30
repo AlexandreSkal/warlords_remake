@@ -1,0 +1,5 @@
+Idle: stands on wheels and legs; arms and ropes creak under the pull
+Walk: lifts its rear legs and rolls on two wheels, 204 cm/s; nobody pushes it, as in WBC2
+Run: rolls faster and rattles, 340 cm/s, fits its balance speed of 333
+Attack: the lever pumps three times, arms and ropes draw to the winch; from frame 30 the six columns of bolts leave from the middle out, new bolts slide in from behind
+Death: the axle breaks, the wheels fall outward, the nose hits the ground, the rack leans out and the lever topples
