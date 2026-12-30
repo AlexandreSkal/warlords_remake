@@ -1,0 +1,6 @@
+Idle: he breathes, turns the head with the horn and swishes his tail
+Walk: four beats, 115 cm/s; the hooves follow the ground
+Run: gallop with a leap, 606 cm/s, his balance speed
+Attack: draws back, lowers the head until the horn is level, drives it forward and tosses it up; `hit` frame 16
+IdleRear: now and then he rears and beats the air with his forelegs
+Death: struck at speed, the forelegs give way, he strikes the ground with his chest, rolls on his left side, kicks once more and lies still

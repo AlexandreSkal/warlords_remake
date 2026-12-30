@@ -1,0 +1,6 @@
+Idle: sword upright, the long shield at his left side; the horse breathes, turns its winged mask and swishes its tail
+Walk: four beats, 115 cm/s; the hooves follow the ground
+Run: gallop with a leap, 600 cm/s, fits his balance speed of 588; he leans over the neck and gives with its back
+Attack: the sword back over the shoulder, then low and forward beside the horse; `hit` frame 15
+IdleRear: now and then the horse rears and he lifts the sword
+Death: struck at speed, the forelegs give way and the horse strikes the ground with its chest; he is thrown over its right shoulder, loses the sword and rolls on his back. The horse rolls on its left side, kicks once more and lies still
