@@ -35,6 +35,11 @@
       "done": "2026-12-30T16:40:12.583Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T17:14:45.933Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -799,8 +804,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -913,13 +918,18 @@
           "sources": [
             "model/light@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The thumb goes round the grip and meets the first finger, the right hand is a closed fist; same Ogre as the concept, 5,951 triangles, one mesh, one material. Remarks: club thumb thin, small hole in the right fist close up",
+            "date": "2026-12-30T17:14:45.424Z"
+          }
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1088,7 +1098,320 @@
           "sources": [
             "model/assembled@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Shared skeleton with weapon_l, at most 4 weights; belly bends in one soft fold, joints do not tear, club stays in the hand. Remarks: cloth edge smeared on the raised left shoulder, tip of the front flap sticks out in the blow, stiff hem corner",
+            "date": "2026-12-30T17:14:45.635Z"
+          }
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:46.180Z",
+          "author": "claude",
+          "note": "A heavy, swaying stride, the club low at his side, after sheet w; captured walk, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 468101,
+              "sha256": "b1d5e0ed3434dabdd16af7811fd2e8fc946cafc87c0e7affd0b8b92365e18e28"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 294374,
+              "sha256": "43dbdbcf8139bd7bca0b01d47d7c799f1407ae2727da5f4528a5a0e2eedd667e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 853803,
+              "sha256": "51e98fc0c074b1bacf7683d376fd21d41b6e44c14b26792fa458e5d813606e72"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 976604,
+              "sha256": "4df8a14195fa5cbaf7ca9fbae7739a423c16a66704218d0e612bf0ea5aee8ffc"
+            },
+            {
+              "name": "A_Ogre_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 227692,
+              "sha256": "1ecb3e8390e63773e6a89a9eb5284767f417dc6eed7ea56a02e0a196a8909f43"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:47.084Z",
+          "author": "claude",
+          "note": "The way to move in the match: a lumbering captured jog; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 470727,
+              "sha256": "191414332525057f0d1ad1cb2df4dc8cf829cf00ea8f9002edb8a973f10de32f"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 458385,
+              "sha256": "b5dec730d4f038ac98e68c44ae68bec57841b245ea4a30f6044ae7f9cf02cfb0"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 971176,
+              "sha256": "c0a8e81f09e3a38665d4a0268a49ab075c3b4dc5d97b5b9fc7589446c4887cea"
+            },
+            {
+              "name": "A_Ogre_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193500,
+              "sha256": "32a53914d6f58c56c883a2f6f79dad5b656956c58c3c14b6618c84de11917b5f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:47.814Z",
+          "author": "claude",
+          "note": "Stands broad and heavy, a little stooped, and breathes, the club hanging in his left hand, its head low before him; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438144,
+              "sha256": "0b3bd977bfb245b3aa062101a08e4eb086a4f3521e3e2816bae34b9bd51cf80a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 194284,
+              "sha256": "0ed33aebd51ffd3b801182004400ede533ec1401726cc380149a1185ad8bd0c1"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 983984,
+              "sha256": "86851a2d1344b556b3aa6a91c38ca9802b7da8706e3b4754645668450f4bb56b"
+            },
+            {
+              "name": "A_Ogre_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280300,
+              "sha256": "8ee98515977b18b9d87ffe4e69fe5d3f746891285649b63e40be6c8abb11366c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:48.444Z",
+          "author": "claude",
+          "note": "The club goes out, up and behind over his head, his trunk turns back with it, and it smashes down before him with all his weight, after sheet f; captured one-handed chop, mirrored for his left hand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 473435,
+              "sha256": "bf494df304337dae207672233c64817f81cb7b78181a1a6e6020ce6cbb0f11d0"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 568797,
+              "sha256": "2ee35ea5cb3dfcbe00d585341971c7b7518874137a92012090aa740c8c14269e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1250382,
+              "sha256": "d945dad4f21b01fbc4635d55e6ee0597e04638364842b8c0eac4fbf45be1b956"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 979832,
+              "sha256": "f1de10af516676f4a99e5ed0a5f6105b00f8c285772d0c32a70f5e702d65b464"
+            },
+            {
+              "name": "A_Ogre_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 243948,
+              "sha256": "928d948c1bd827b4d5b026169b45754a382f8b4c3f1c857052c1fc34de9ed3fc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:14:49.234Z",
+          "author": "claude",
+          "note": "Staggers from the blow, loses the club and goes over backwards on his back; the club lies beside his hip, near enough that it does not sink into a slope, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415242,
+              "sha256": "a6bc3f3abfcf2fcf6aa8cea425233a28fc81df1f8ac3af2ebe9efaa46cf4ca14"
+            },
+            {
+              "name": "Death-game-camera.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3022056,
+              "sha256": "ef4d05f8e5e4a1d04df74d6dce232de58c6ecbf020f4a0285e595577e03594ed"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 486376,
+              "sha256": "a969b77500f8ee68af0b20dbb4efb9c8e86eaef7d73d8883944e0cf0fcdeb324"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 919574,
+              "sha256": "0caad9719b7cdc2faab70fe019ebea67f30a59be74a50bc10baf6321d0177edc"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 986076,
+              "sha256": "f198b6d3b81f59e18a0fb7c3795f39cec1a73a45a06fc0f2c84c55ca442e415e"
+            },
+            {
+              "name": "A_Ogre_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262716,
+              "sha256": "5144c7da5a44608b716958dd81b8c6ac10e4b323d53f9f6af5758ad7608a001b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
         }
       ]
     }
