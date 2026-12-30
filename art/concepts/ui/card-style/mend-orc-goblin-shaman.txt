@@ -1,0 +1,2 @@
+subject-1.png is a finished square card, a painting. Paint exactly the same picture again, square, same figure, pose, face, feathers, staff, light and room, nothing moved. Change only the apron of bones that hangs from the belt: it has exactly EIGHT horizontal bones, one under the other, evenly spaced, the first right under the buckle, the last near the lower edge of the leather. Now it has nine: make them a little thicker and leave one out.
+No text, no frame. Save the picture as out.png in this folder, 1024 x 1024 or larger.

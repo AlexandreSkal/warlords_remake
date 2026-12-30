@@ -1,0 +1,5 @@
+subject-1.png is a finished sheet of eight moments. Draw exactly the same picture again: same figures, poses, places, light and effects, nothing moved. Change only these:
+- Upper row, FOURTH moment (the dwarf at the far right): his breastplate is plain worn steel without any ring, circle, engraving or blue light. Only a faint blue glow and three small sparks on the ground beside his foot.
+- Lower row, first moment (dwarf struck by lightning): on the ground round his feet a small dark scorched mark, no wider than he is.
+- Lower row, second moment (the orc): the embers stay close to his body, no wider than his shoulders and arms.
+No text, no logo. Save the picture as out.png in this folder, 1672 x 941 or larger.

@@ -90,7 +90,7 @@ public:
 	/** The colour of the magic of a type, from the settings. */
 	EWarMagic MagicOf(FName Type) const;
 	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
-	FVector Drawn(const FWarShot& Shot, float Time) const;
+	FVector SeenAt(const FWarShot& Shot, float Time) const;
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */

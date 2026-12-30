@@ -446,10 +446,11 @@ bool FWarEffectsShamanTest::RunTest(const FString&)
 	Test.Run(3.f);
 	TestEqual(TEXT("for a moment"), Test.Effects.Stains(EWarStain::GoldLight), 0);
 
-	UWarUnit* Near = Still(TEXT("dwarf-infantry"), 2, 900.f);
-	Still(TEXT("dwarf-infantry"), 2, -900.f);
+	UWarUnit* Calm = Still(TEXT("goblin-shaman"), 1, 20000.f); // the first ran about in his rage
+	Still(TEXT("dwarf-infantry"), 2, 20900.f);
+	Still(TEXT("dwarf-infantry"), 2, 19100.f);
 	const int32 Marks = Test.Scorched();
-	Say(*Shaman, TEXT("lightning"));
+	Say(*Calm, TEXT("lightning"));
 	TestEqual(TEXT("a bolt from the sky for each enemy, and its mark"), Test.Scorched(), Marks + 2);
 	TestEqual(TEXT("nothing flies from him to them"), Spells.Strands(), 0);
 
@@ -457,14 +458,13 @@ bool FWarEffectsShamanTest::RunTest(const FString&)
 	if (TestFalse(TEXT("he throws magic"), Missiles.InTheAir().IsEmpty()))
 	{
 		const FWarShot& Shot = Missiles.InTheAir()[0];
-		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), First = Test.Effects.Drawn(Shot, 0.f) - Shot.From;
+		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), First = Test.Effects.SeenAt(Shot, 0.f) - Shot.From;
 		TestTrue(TEXT("which is seen to leave the head of his staff"), (First | Way) > 90.f && FMath::Abs(First.Z) < 80.f);
-		TestTrue(TEXT("and to strike where it does"), Test.Effects.Drawn(Shot, Shot.Seconds).Equals(Shot.At(Shot.Seconds), 1.f));
+		TestTrue(TEXT("and to strike where it does"), Test.Effects.SeenAt(Shot, Shot.Seconds).Equals(Shot.At(Shot.Seconds), 1.f));
 		FWarShot Close = Shot;
 		Close.To = Close.From + Way * 60.f;
-		TestTrue(TEXT("never beyond one who stands close"), ((Test.Effects.Drawn(Close, 0.f) - Close.From) | Way) <= 60.f);
+		TestTrue(TEXT("never beyond one who stands close"), ((Test.Effects.SeenAt(Close, 0.f) - Close.From) | Way) <= 60.f);
 	}
-	(void)Near;
 	return true;
 }
 

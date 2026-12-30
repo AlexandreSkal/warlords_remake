@@ -820,6 +820,77 @@
         }
       ],
       "title": "Voice"
+    },
+    "vfx/concept": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:51:16.542Z",
+          "author": "claude",
+          "note": "Attack: a pale blue heart leaves the head of the staff with two threads of light, soft burst on the target. Spells: Lightning, Berserker, Light, Darkness",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2058767,
+              "sha256": "f73b0b318f60354acab7d7710b88260dcbbf267ff8545191cddd1802cab2520d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2733465,
+              "sha256": "aaa257b5cdd338939eb85651f4e35b2bf86ea1d7a6f4ef0941d30c883aac614f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/goblin-shaman/vfx/*.txt"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:55:43.391Z",
+          "author": "claude",
+          "note": "v001 with plain breastplates, a scorched mark under who is struck by lightning, embers close to the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1991576,
+              "sha256": "7d1e9f8d4e726cc2861c32032d827040c5e476c3ef88519a36e77f229d2b5910"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2389866,
+              "sha256": "8e348161e1f6b21f14369f6b965497f86141bb24668eefe5433d6c586300f2f0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/goblin-shaman/vfx/*.txt"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
     }
   }
 }

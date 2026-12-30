@@ -519,7 +519,7 @@ void UWarEffects::Started(const FWarShot& Shot)
 	}
 	if (Shot.Kind->Id == TEXT("magic") && Shot.By.Sheet && Staffs.Contains(Shot.By.Sheet->Id) && !Hidden(Shot.From))
 	{
-		Flare(Drawn(Shot, 0.f), MagicOf(Shot.By.Sheet->Id), 0.45f); // the head of the staff lights up
+		Flare(SeenAt(Shot, 0.f), MagicOf(Shot.By.Sheet->Id), 0.45f); // the head of the staff lights up
 	}
 	if (Shot.Kind->Id != LightningBall)
 	{
@@ -737,7 +737,7 @@ EWarMagic UWarEffects::MagicOf(FName Type) const
 	return Own ? *Own : EWarMagic::Blue;
 }
 
-FVector UWarEffects::Drawn(const FWarShot& Shot, float Time) const
+FVector UWarEffects::SeenAt(const FWarShot& Shot, float Time) const
 {
 	const FVector Flies = Shot.At(Time);
 	const FVector2f* Staff = Shot.By.Sheet ? Staffs.Find(Shot.By.Sheet->Id) : nullptr;
@@ -768,13 +768,13 @@ void UWarEffects::Weave(const FWarShot& Shot, float DeltaTime)
 		New.Strength = float(Colour) + Strength;
 		Puff(New);
 	};
-	const FVector Way = (Drawn(Shot, Shot.Seen + 0.01f) - Drawn(Shot, Shot.Seen - 0.01f)).GetSafeNormal();
+	const FVector Way = (SeenAt(Shot, Shot.Seen + 0.01f) - SeenAt(Shot, Shot.Seen - 0.01f)).GetSafeNormal();
 	const FVector Across = FVector::CrossProduct(Way, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Across, Way);
 	const float Gap = 9.f / FMath::Max(Shot.Kind->Speed, 1.f); // close enough to be one tail
 	for (float Back = FMath::FRand() * Gap; Back < DeltaTime; Back += Gap)
 	{
 		const float Time = FMath::Max(Shot.Seen - Back, 0.f);
-		const FVector At = Drawn(Shot, Time);
+		const FVector At = SeenAt(Shot, Time);
 		Piece(At, FVector::ZeroVector, 0.14f, 58.f, 26.f, 0.9f);
 		// Two strands that wind round its way and come apart behind it.
 		for (const float Turn : {0.f, UE_PI})
