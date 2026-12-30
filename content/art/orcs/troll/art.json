@@ -1118,6 +1118,49 @@
           "code": "VA01"
         }
       ]
+    },
+    "vfx/concept": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:16:31.309Z",
+          "author": "claude",
+          "note": "What he throws is the boulder he holds, turning, in a low arc, as the round brown stone of WBC2, with a thin tail of dust; where it strikes dust and clods, then it rolls on a little, lies two seconds and sinks away. No light, nothing glows. in-game.png is the approved picture of the concept in the game camera, which shows it at its strongest",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 776755,
+              "sha256": "15c821b758114e6677737648b76fca57ca5874a5608e598e8a71027f1c4c0e2a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2767857,
+              "sha256": "e48868127fe7f829c34577deb58aca36cc69b6c0041fb7569ed5125fc6ebe2ab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/troll/vfx/sheet.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same boulder and same dust as the approved concept, at one scale beside him"
+          },
+          "sources": [
+            "concept/character@v001",
+            "model/boulder@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
