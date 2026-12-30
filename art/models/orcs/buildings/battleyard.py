@@ -11,6 +11,7 @@ import round as rd
 from kit import UP, Building, Face, halves, tube, unit, vec
 
 TURN = 35
+TO = (-.18, -.36)     # to the middle of its plot after the turn
 C = (-4.1, 0.0)                       # the axis of the tower
 WALL, EAVE = 6.7, 6.75                # top of the tower wall, edge of the straw
 X0, X1, Y0, Y1, YARD = -2.6, 7.6, -3.0, 3.4, 4.65
@@ -189,10 +190,10 @@ def yard(b):
         d = abs(x - C[0])
         if d > radius(z) + .1:
             edge = i == len(ALONG) - 1
-            b.log((x, Y0 - .30, z + .20), (x, Y1 + .28, z + .22), LOG * (.96 if edge else .88), 0, (), "top", mat="pole", n=9)
+            b.log((x, Y0 - .44, z + .20), (x, Y1 + .42, z + .22), LOG * (.96 if edge else .88), 0, (), "top", mat="pole", n=9)
         else:                                                    # cut off where the tower stands
             far = math.sqrt(radius(z) ** 2 - d ** 2) - .25
-            for y, e in ((Y0 - .30, -far), (Y1 + .28, far)):
+            for y, e in ((Y0 - .44, -far), (Y1 + .42, far)):
                 b.log((x, y, z + .20), (x, e, z + .22), LOG * .88, 0, (), "top", mat="pole", n=9)
     hour(b, k, .705)
     k = len(b.pieces)
@@ -271,8 +272,9 @@ def make(level):
     ring = [(C[0] + 4.0 * math.cos(a), 4.0 * math.sin(a)) for a in np.arange(8) * math.tau / 8 + math.pi / 8]
     b.hulls.append([(x, y, 0) for x, y in ring] + [(C[0] + (x - C[0]) * .95, y * .95, 7.6) for x, y in ring])
     b.hulls.append([(C[0] + (x - C[0]) * .85, y * .85, 7.6) for x, y in ring] + [(C[0] + (x - C[0]) * .15, y * .15, 10.7) for x, y in ring])
-    b.hull((X0, X1 + .5), (Y0 - .35, Y1 + .35), (0, YARD + .9))
-    return rd.turned_about(b, TURN)
+    for x in ((X0, 2.6), (2.5, X1 + .5)):                        # the import asks for four shapes
+        b.hull(x, (Y0 - .35, Y1 + .35), (0, YARD + .9))
+    return rd.turned_about(b, TURN, TO)
 
 
 def ruin(level):
@@ -328,4 +330,4 @@ def ruin(level):
         x, y = (C[0] + math.cos(t) * 4.2 * r, C[1] + math.sin(t) * 4.2 * r) if i % 2 else (g.uniform(X0 + 1, X1 + .9), g.choice([Y0, Y1]) + g.uniform(-1.1, 1.1))
         s = g.uniform(.22, .52)
         b.stone((x, y, .02), (s * 1.3, s, s * .9), "brick", n=5)
-    return rd.turned_about(b, TURN)
+    return rd.turned_about(b, TURN, TO)
