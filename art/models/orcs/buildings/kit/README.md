@@ -8,6 +8,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 | `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
 | `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
+| `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
 | `prompts.md` | The prompts of the pictures |
 
@@ -22,6 +23,11 @@ $run work orchold 1 $W/out                                      # light model an
 $run show $W/out/orchold-light.npz $W/tex $W/hub/orchold game front back eye body-front body-left body-back body-right
 $run show $W/out/orchold-going-up.npz $W/tex $W/hub/orchold 0.3 eye:0.3 body-front:0.3
 ```
+
+Among the views, `frame=x,y,metres` gives all sides one scale and one ground line, and `figure=<glb>,<height>,x,y` puts someone beside the
+building to measure by. `sheet-front`, `sheet-corner` and `sheet-back` are for the sheets of the stages.
+
+Phase `frame` is seen only during the work: what has to stay (poles under a roof) is `wall`.
 
 Look at the straight sides (`body-*`) before a review: gaps between roof and wall only show there.
 The Hub gets it with `art/concepts/orcs/buildings/publish.sh`.
