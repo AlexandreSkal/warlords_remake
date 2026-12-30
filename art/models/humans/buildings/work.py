@@ -415,7 +415,7 @@ def main():
     t, mark = triangles(faces, shade(faces, tree), team)
     np.savez_compressed(out / f"{name}-light.npz", t=t.astype(np.float32), mark=mark.astype(np.float32))
     low, high = t[..., :3].reshape(-1, 3).min(0), t[..., :3].reshape(-1, 3).max(0)
-    info = dict(name=b.name, triangles=len(t), low=low.round(2).tolist(), high=high.round(2).tolist(), hulls=[np.round(h, 3).tolist() for h in b.hulls], lights=b.lights, smoke=getattr(b, "smoke", None))
+    info = dict(name=b.name, triangles=len(t), low=low.round(2).tolist(), high=high.round(2).tolist(), hulls=[np.round(h, 3).tolist() for h in b.hulls], lights=b.lights, smoke=getattr(b, "smoke", None), smokeColour=getattr(b, "smoke_colour", None))
 
     s, C = Sheet(), crane_for(b, plan)
     def put(piece, start, end=AFTER, path=(0, 0, .6), dur=.02, leaves=False):
@@ -428,7 +428,7 @@ def main():
                 put(part, start, AFTER, path, dur)
         for p, a, e in scaffold(b.scaffolds, plan):
             s.piece(p, a, e, (0, 0, .8), .014, leaves=True)
-        for p, a, e in stock((low[0], low[1] - 2.2), wall):
+        for p, a, e in stock(getattr(b, "stock_at", None) or (low[0], low[1] - 2.2), getattr(b, "stock_of", None) or wall):
             s.piece(p, a, e, (0, 0, .4), .010, leaves=True)
         for p, a, e, kind, path, leaves in crane_pieces(C):
             s.piece(p, a, e, path, .012, kind=kind, leaves=leaves)

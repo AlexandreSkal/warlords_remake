@@ -296,6 +296,698 @@
         }
       ],
       "title": "Banner between the skulls"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:19:53.089Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 196354,
+              "sha256": "a604c69504a364006c19a4a9c1251ee6b0035a0b5ec9f0fb8c370c7751a99c85"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 104382,
+              "sha256": "fd7f0a5a0168af2e2f382b8cbaf0a93a1544dff10ba9db59982cfc6a221351e1"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 217650,
+              "sha256": "d2aeb43942f84ffe5620c25a7306e5561abcae678872d6e9b1e7731c392b9ca8"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 112894,
+              "sha256": "4884f5bd6201fe6e36bea239a2e6c04b4f153630829ffe40bc75b0d08a69f89d"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 205730,
+              "sha256": "28b88a46c5e2ef1ba601297c077b14437f0527b42bcf49e8586d17df2f688400"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 107574,
+              "sha256": "eaa2fdc3be31583a79a555dd57adafc0064d460a4149a57083c4a7e24d1c84d1"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 153374,
+              "sha256": "f5260eebb2b217ab4ccdb7df55c1f831a0de8a3ddd638fc32a84330c12091bca"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 82036,
+              "sha256": "dc6281f50f8685e221ba5818a638ecd4a236bb733f89791d5e5d875dc9e3c2c7"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 148226,
+              "sha256": "c0b9b785dc202fa231542f040b6db19fdf34afc6b1db8404f03762dbb36f5839"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 83100,
+              "sha256": "350473ee5596247443f00e4dcf3ab610b124527c9e5293bc2c1dfdc2fc294ac0"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 153294,
+              "sha256": "609dec830d1b10f958e1f4e907d23a63a2f704182e72d93c2cea32f8e63d2bc2"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 80972,
+              "sha256": "f81830deebbd00b9fc173ee51cbf35bb0d07fcff0a6c954a181acddfb1257079"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 190574,
+              "sha256": "402e592ed4a707efe61600d8d66bafcc8c4b0d5732f4807e871e44a108ebd27b"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100124,
+              "sha256": "f237bff616ed680aa1ca1cabd5a78475f0ca4f68cc2004d85489b3d8904b7df2"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 171010,
+              "sha256": "974c518fb18cd64755dda6c049d2f93d5a096784b92f660efd1217c68ca2fb28"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 93742,
+              "sha256": "2d3ec850c2c995bfee506a27160987ab327fb9cfceb9afc3c0425d40923435c6"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 365058,
+              "sha256": "c5260f5f1aac948fd79710631b230eae816157295ac6b973ef86d9c36332aec8"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 188444,
+              "sha256": "67d077e87b82c6dd84f34c199392f889003ff23d0236f76c8ce8d9ce2e00a10d"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 9 ATOX lines, words and timing of the originals, even -18 LUFS, no clipping; remark: Gornak may be a little less crisp; no person heard it",
+            "date": "2026-12-30T14:33:13.351Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:36.886Z",
+          "author": "claude",
+          "note": "Tripo in T-pose, then seated by script with both fists on the grip; together-sheet shows all high parts on the lizard",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1948840,
+              "sha256": "4591f1c3dd82e90645b6bc95f43e480c112c63443d1dc0b33e6f5b12b03ceb54"
+            },
+            {
+              "name": "body-tpose-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1730430,
+              "sha256": "d6d22d63d0fa5967bdf4f4cbfa0f2c4d3e87084fb2d6b8c9ae36acc0bb83e5e2"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3207620,
+              "sha256": "69166e72141d47b0b879cbd72356447fe1d3ca281e5b0153f91fa534f33f7f2a"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4972865,
+              "sha256": "374f42d29e941aafc6a16d72ba9d67bee96f4bde99240ffca4438e714de66c1d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14613400,
+              "sha256": "6575781df99100465ea473c628e26de202ffc79192fd3c1c5047cbc04eb88ecc"
+            },
+            {
+              "name": "body-tpose.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14371300,
+              "sha256": "a5b8420b447b89b0f9dad6b29aeea4ca164980190032420cec74d16476c972b2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The rider of the views; a third horn Tripo drew on his brow is gone"
+          },
+          "sources": [
+            "views/body@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:13.725Z",
+          "author": "claude",
+          "note": "Answers v001: shoulder plates turn as iron and are thick; hide breeches to under the knee; the skirt was let fall by the cloth solver over thighs and saddle; arm and shoulder are one skin. The T-pose is that of v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16135780,
+              "sha256": "df80c68fcaede9640a43d9dbe2f344ece1c5cbb3716ba71ec69a829feb73eb22"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2025133,
+              "sha256": "451fcad640dcf4633cbdd00e4fdeffd99e8eda7aede4c751fc9b75631fe0ef5e"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1757766,
+              "sha256": "610c2863881411798e57c602c55923150010e8cba9628d612f296ffc00ed5a35"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3477428,
+              "sha256": "f60ee04581f5b256c0dcc59f59b98438b81a6931c57553042fffb668cdc22205"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stiff plates, breeches with cuffs, skirt fallen as cloth, one skin at the shoulder"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:41:35.107Z",
+          "author": "claude",
+          "note": "Answers v002: shoulders and flanks under the jerkin are closed, torn slivers cut off; arm, shoulder and blade are one closed skin with the painted skin of the arm carried on over it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 24764460,
+              "sha256": "b5aee9a641dc0f38357b61b439d5b8a7ba95f84dd35712079921ab53fe21d5a9"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1678775,
+              "sha256": "d18a2a4e9edfd3a13e9115492973a699d7d8e1609abe019b3ad9b302ddc2d6d0"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1641823,
+              "sha256": "00a04eb4d5feb2bb2903a208961d8142128b5b94b947e7e62ef33ff9ebc9f834"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4102388,
+              "sha256": "127450797450e611193a69908ce0fb94751f0c445ed4970b3e282e0c67dd5cb7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "No hole behind the shoulders or under the arms; one painted skin from shoulder to elbow"
+          }
+        }
+      ]
+    },
+    "model/mount": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:37.579Z",
+          "author": "claude",
+          "note": "Reused, no new Tripo run; horns under the saddle flat, those behind the rider larger",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mount-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 992357,
+              "sha256": "69656fade99994c87d8948735a8ffdc41ae75d20b50556574a41e1cbe01ecc65"
+            },
+            {
+              "name": "mount-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 40901068,
+              "sha256": "6279ab69fc92e0f0af82fae7d85a9aabea961a967eaf80152ddb5afbae4a821b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/bare_lizard.py",
+            "reused": "minotaurs/basilisk model/body@v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The lizard of the Basilisk without stripe, darker stone, amber eyes"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved lizard without stripe, amber eyes, horns as in WBC2; the saddle must cover the flat horn discs",
+            "date": "2026-12-30T14:50:49.003Z"
+          }
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:37.845Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231702,
+              "sha256": "c57bf512810ef119242a872f97c507d57d068581bf9178c5a0b71ec1b3cd5c33"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15572572,
+              "sha256": "3a62e23c21bf6f388b7e2c3bb5c0f9ce01b6bd1ed993a2d451aeae24efe16904"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-a236-769c-a2d4-caabb80c14a5",
+            "script": "orcs/titan-orc/high/make_standard.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Poles, lashings and banner built on the views; one Tripo skull on both poles, the left one mirrored"
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:14.575Z",
+          "author": "claude",
+          "note": "Answers v001: the cords reach poles and cloth, the torn outline is smooth, no black blocks; backs of the skulls from the back view; paler bone, brighter eyes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 22787400,
+              "sha256": "ecdce618ff143c22a5e532534b029e0d6e624774d6c2f603286c94fe6514eb51"
+            },
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 900148,
+              "sha256": "e6af7b04ce19316fd6b53b12eece19310d289a77b56d225d0162139a51571cdf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-a236-769c-a2d4-caabb80c14a5",
+            "script": "orcs/titan-orc/high/make_standard.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Cords tied to cloth and poles, smooth torn edge, backs of the skulls painted"
+          },
+          "approval": {
+            "by": "reviewer",
+            "reason": "Cords, smooth torn edge, no black blocks, backs of the skulls done, sun on both faces; remarks: blend the sides of the skulls in the bake, eyes a little large",
+            "date": "2026-12-30T16:47:06.155Z"
+          }
+        }
+      ]
+    },
+    "model/harness": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:38.039Z",
+          "author": "claude",
+          "note": "A Blender solid; iron, leather, hide and bone cut from the rider",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552346,
+              "sha256": "d1febc3034440af4801fcfd928816431b9dc32f3afdd92e9694f8c3ff1245248"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 255598,
+              "sha256": "d79ec8af306e1c7360a4a1581dc281215f3781b9f47b8b7370236db57d23c6b6"
+            },
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7159260,
+              "sha256": "ff18576a61eb43b365aa4414bae1acdf4b53c76616eb31cb3893a73b949c8e06"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5913176,
+              "sha256": "ee3e84b7949112a42c608f85200f7a4bb6f0dfad214315e551dfe612b63f31d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Straps, saddle cloth and six iron sheets laid on the skin of the lizard, and the bone grip"
+          },
+          "sources": [
+            "concept/character@v001",
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:15.019Z",
+          "author": "claude",
+          "note": "Answers v001: hems without steps, no diamonds, cloth ends before the rear horn, rear sheets lie on the flank, grip is a bent bone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11330888,
+              "sha256": "4bf5d9f23abae03f4602374264916952367ac56d527cd31c95fca4f99b21ef9a"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5530064,
+              "sha256": "3dd46d44463c5fa13c22897ec5aa365473e3ec4a596bde96cd26a2de8c30aaee"
+            },
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1337556,
+              "sha256": "eff4fc58c3aeee27a66a10b31dcd7bbb7132756040d3fa32b75fd9ec169a6e1b"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294191,
+              "sha256": "a0782c7394fa8929cb97a6771b69ea43cc2c3c163c0b1ec63fa7627f963288b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Even torn iron sheets with dark worn edges, close to the flanks; cloth ends before the horn; grip bent, thick, corded"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:41:35.459Z",
+          "author": "claude",
+          "note": "Answers v002: the rear sheets are shorter and their edges lie on the haunch; worn rim lighter; upper hems even",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12054156,
+              "sha256": "e3e9d44d6839934d1e80a78438ed0b10eb3ae3cdca05db6d13a80578e095cd81"
+            },
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2070744,
+              "sha256": "28ade24191b6a2b529755897abbef94e1f54a9501427368ccabd2248f129189b"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5530064,
+              "sha256": "3dd46d44463c5fa13c22897ec5aa365473e3ec4a596bde96cd26a2de8c30aaee"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 299073,
+              "sha256": "cd84a5841eb360137c1b751a4f41dd739f82a50fd62fc13d46f44822d96caf8e"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "mode": "script",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Rear sheets follow the haunch, seen from behind and from both sides behind"
+          }
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:31:38.503Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165358,
+              "sha256": "cf96fa40fbd60afff98ef39c29ed2a6eea8b372eddc9b35efa652196930c89b8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 230946,
+              "sha256": "7a4cf90d2ad7a89882f9830d184eea3cbfba02a005b99f7e647fcf3ced76ea36"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "titan-orc",
+              "art": "orcs/titan-orc",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same rider, beast and standard as the approved sheet, place of the titans, reads at 60 pixels",
+            "date": "2026-12-30T16:31:38.575Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:41:55.753Z",
+          "author": "claude",
+          "note": "The approved gaze of the Basilisk, larger: the eyes of the lizard flare red as the rider hauls up the grip, a narrow pale streak of light and stone dust strikes, who is killed turns to stone and falls apart. WBC2 gives both units the same bolt and the same stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1979391,
+              "sha256": "c17b17263a7bb81554b67b743b065286f4a95873c8e3f2cc94d2fef292fdddc5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2836943,
+              "sha256": "8db3da4de3714979bab7374cc028e4cc4adaa5584def72c78cc84b01481b2b18"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/titan-orc/vfx/*.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The gaze of the Basilisk (approved, vfx/concept v001 there) thrown by the mount of the Titan"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same gaze as the approved Basilisk, colours of WBC2, right origin and one target; remarks: bright core up to the hit, heap no wider than the victim, glow only at the eyes, front seen travelling",
+            "date": "2026-12-30T16:44:33.351Z"
+          }
+        }
+      ]
     }
   }
 }

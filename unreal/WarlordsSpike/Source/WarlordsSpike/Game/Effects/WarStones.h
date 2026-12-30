@@ -24,6 +24,10 @@ class WARLORDSSPIKE_API UWarStones : public UTickableWorldSubsystem
 
 public:
 	static bool IsStone(FName MissileKind);
+	/** Whether who falls by the hand of By falls apart into stones, as the rule `petrify` pays for it (T676). */
+	static bool TurnsToStone(const UWarBody* By, const UWarBody& Fallen);
+	/** Small chips that fly off where stone is struck. */
+	void Chip(const FVector& At, const FVector& Way, float Size) { Break(At, Way, Size); }
 	/** Rocks and splinters that are to be seen now. */
 	int32 Seen() const;
 	/** Rocks that hang before somebody who winds up. */
@@ -67,6 +71,8 @@ private:
 	void WindUp(const UWarBody& By, const UWarBody& Target, float Seconds);
 	void Lift(const UWarBody& By, FName Kind, const FVector& Place, const FVector& Goal, float Rises, float Flies);
 	void Cast(const UWarBody& By, FName Spell, const FVector& At, float Radius);
+	/** The figure is gone; stones as tall as it was stand for a moment, then fall into a heap no wider than it was. */
+	void Petrify(UWarBody& Body, UWarBody* By);
 	void Started(const FWarShot& Shot);
 	void Ended(const FWarShot& Shot, const FVector& At);
 

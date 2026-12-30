@@ -26,6 +26,21 @@
       "done": "2026-12-30T17:08:13.943Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:12:27.894Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:12:28.513Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:12:28.967Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -643,8 +658,8 @@
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -729,14 +744,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the concept, no holes, within 15,000 triangles and one material, same foot in the stages",
+            "date": "2026-12-30T17:12:26.941Z"
+          }
         }
       ],
       "title": "Prison: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -842,14 +862,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the concept, no holes, within 15,000 triangles and one material, same foot in the stages",
+            "date": "2026-12-30T17:12:27.104Z"
+          }
         }
       ],
       "title": "Prison pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -934,14 +959,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the concept, no holes, within 15,000 triangles and one material, same foot in the stages",
+            "date": "2026-12-30T17:12:27.257Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1026,7 +1056,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the concept, no holes, within 15,000 triangles and one material, same foot in the stages",
+            "date": "2026-12-30T17:12:27.457Z"
+          }
         }
       ],
       "title": "Meia obra"

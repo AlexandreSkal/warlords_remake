@@ -166,13 +166,18 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False):
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False, blunt=0.0):
         """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick;
-        root: closed at its thick end, for one that lies about."""
+        root: closed at its thick end, for one that lies about; blunt: a worn round tip, this part of its root.
+        n even: its picture is mirrored half way round, on an edge."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
         t = np.linspace(0, 1, k + 1)
+        if blunt:
+            t = np.concatenate([np.linspace(0, .92, k - 2), (.96, .987, 1)])
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
         rad = r * (1 - t) ** full * (1 + .06 * np.cos(t * 9))
+        if blunt:
+            rad = r * (1 - (1 - blunt) * t) * np.sqrt(np.maximum(1e-4, 1 - np.maximum(0, (t - .95) / .05) ** 2))
         rad[-1] = .01
         faces = tube(path, rad, n, "horn")
         long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))

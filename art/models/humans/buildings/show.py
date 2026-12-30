@@ -21,7 +21,7 @@ VIEWS = {"game": (38, 0, 1400, 1000), "front": (38, -28, 1000, 1000), "back": (3
 PLAIN = getattr(textures, "PLAIN", 0)              # sides as large as this on an empty background, instead of the grey one
 if PLAIN:
     VIEWS.update({k: (*v[:2], PLAIN, PLAIN) for k, v in VIEWS.items() if k.startswith("body")})
-VIEWS.update({"sheet-front": (14, 0, 1400, 1400), "sheet-corner": (32, -40, 1400, 1400), "sheet-back": (32, 140, 1400, 1400)})  # empty background
+VIEWS.update({"sheet-front": (14, 0, 1400, 1400), "sheet-corner": (32, -40, 1400, 1400), "sheet-back": (32, 140, 1400, 1400), "sheet-other": (32, 40, 1400, 1400)})  # empty background
 FRAME = None                                        # x, y and metres seen by every side: frame=x,y,metres among the views
 FIGURE = None                                       # someone to measure by: figure=<glb>,<metres high>,x,y among the views; not in the sides
 
