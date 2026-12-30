@@ -1,7 +1,7 @@
 ---
 id: T627
 title: Concepts of all other units of the Barbarians, approved by the agent
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T627-barbarian-unit-concepts
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the five concepts on the art page of the Barbarians and say which ones should be better
 ---
 
@@ -59,3 +59,4 @@ Barbarian; the agent looks at them, criticises and approves them itself; at the 
 
 - Owner: a bigger axe for the Reaver. v002: the head nearly twice as large, as in WBC2, and a battle with the new weapon.
 - The owner accepted it (2026-12-29); T-pose and views follow in T630. The other four still wait for the owner.
+- Owner, 2026-12-29 (chat): "Voce twrminou o concept, t position e views para todas as unidades bases [...] se sim pode ir para o 3D". Taken as approval; done.

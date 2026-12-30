@@ -96,8 +96,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -131,8 +131,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -185,6 +185,105 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.390Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1121187,
+              "sha256": "8356d21de75a2c1426d5ec46278004e73d07d4095e82293cd01c1bec9fa07e7f"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 988674,
+              "sha256": "bf3105ce065185ddd354ff49ae4c65c749ea20e00b6db7bb0bef7dcfbccc9f0e"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29760700,
+              "sha256": "8d51fb12d627f05e038e65c4877d636315082aa2ab44f712a2b147f75ea660fe"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-ad19-76a2-9289-13b45db04cfc"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.752Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429564,
+              "sha256": "ea39e74f2c46e9ef21e62b3e73dbbc880a88f2a394245a72626e2eb4a3569f0a"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 962701,
+              "sha256": "8252b6b5d74649641b1a8f3985baa132d74609e72ef7101f5a0e7b4f61aebe4b"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14966408,
+              "sha256": "2d90b352051aa24032f1bbd715f93a183ab36e8f46969eff1d273c12ed173a94"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,850 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -195,6 +294,16 @@
     },
     "concept": {
       "done": "2026-12-29T21:33:02.777Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:26.684Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:26.763Z",
       "by": "claude",
       "concept": "v001"
     }

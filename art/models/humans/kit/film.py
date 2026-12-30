@@ -12,14 +12,14 @@ REF = Path(os.environ.get('WBC2_REF', '/home/asantos/Projects/warlords/reverse-e
 sys.path.insert(0, str(REF / 'scripts'))
 import rle_sprite
 
-unit, src, out, *names = sys.argv[1:]; HERE = Path(__file__).resolve().parent; U = runpy.run_path(str(HERE.parent / unit / 'rig/unit.py'))['U']
-SHEET = {'stand': U['stands'], **U['sheets']}; SCALE = 3.6                          # cells per direction row
+unit, src, out, *names = sys.argv[1:]; HERE = Path(__file__).resolve().parent; U = runpy.run_path(str(Path(os.environ.get('KIT_UNITS', HERE.parent)) / unit / 'rig/unit.py'))['U']
+SHEET = {'stand': U['stands'], **U['sheets']}; SCALE = U.get('view', 3.6)                          # cells per direction row
 P = 480
 
 
 def cells(kind, row):
     name = f"{U['wbc2']}{'' if kind == 'stand' else kind}.rle".lower(); p = next(q for q in (REF / 'extracted/xcr/GamePicts').iterdir() if q.name.lower() == name)
-    im = rle_sprite.decode(p.read_bytes()); one = kind == 'c'; h, w = im.height // (1 if one else 8), im.width // SHEET[kind]; row = 0 if one else row      # converting is drawn in one direction
+    im = rle_sprite.decode(p.read_bytes()); one = kind in U.get('single', 'c'); h, w = im.height // (1 if one else 8), im.width // SHEET[kind]; row = 0 if one else row      # converting is drawn in one direction
     return [im.crop((i * w, row * h, (i + 1) * w, (row + 1) * h)) for i in range(SHEET[kind])]
 
 
@@ -45,7 +45,7 @@ for name in names or info:
     c = info[name]; side, front = ([Image.open(f).convert('RGB').resize((P, P), Image.LANCZOS) for f in sorted(Path(f'{out}/{name}_{v}').glob('*.png'))] for v in ('-90_30', '-45_30')); n = len(side); bg = side[0].getpixel((4, P - 4))
     ours = []
     for a, b in zip(side, front): o = Image.new('RGB', (2 * P, P)); o.paste(a, (0, 0)); o.paste(b, (P, 0)); ours.append(o)
-    seq = list(range(n)) * max(2, round(96 / n)) if c['loop'] else ([0] * 8 + list(range(n)) + [n - 1] * (24 if name == 'Death' else 12)) * (2 if n > 50 else 3)
+    seq = list(range(n)) * max(2, round(96 / n)) if c['loop'] else ([0] * 8 + list(range(n)) + [n - 1] * (24 if name in ('Death', 'Burst') else 12)) * (2 if n > 50 else 3)
     write(f'{out}/{name}.mp4', (ours[i] for i in seq), (2 * P, P))
     if c['wbc2'] in SHEET and name != 'Idle':
         art = sprites(c['wbc2'], P / SCALE, bg); both = []
