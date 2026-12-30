@@ -80,6 +80,7 @@ gap between hide and first rafter from the ground; colour is 2048 px but normal 
 ## How to go on
 
 1. `kit/run.py work orchold <level> <work>`, `show`, `export glb` (`kit/README.md`), then `art/concepts/orcs/buildings/publish.sh orchold Orchold <work> views 1`
-   for the mended stages.
+   for the mended stages. Frames of `show` that cut nothing: `frame=1.5,0,25` finished level 1, `frame=2.6,0,29` its stages (moments 0.3 and 0.56,
+   views `sheet-front sheet-corner sheet-back body-*`), `frame=0,0,22.5` levels 2 to 5. Source pictures: `warlords-media/art/orcs/buildings-kit/img/`.
 2. After the answer about the door: move it in `orchold.py`, sides of levels 2 and 3 again, then models and films, then Unreal ("Buildings of the Orcs" in
    `unreal/NOTES.md`). T666 is on `main`, so the Orchold can be looked at in a match of the Orcs.
