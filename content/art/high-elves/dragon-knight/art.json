@@ -817,6 +817,486 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:40.660Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 238432,
+              "sha256": "b228fb86f4b5103dde3667981fc22f60d63eaa96ffc0d0735f09a43638010511"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13932016,
+              "sha256": "edaa30e4a850eb676f1540444bf98884226b20e7e1d6e9ef98dc2111a9e393b6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "dfcd54c4-458c-4d16-beed-f8889c5e7c43"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:41.280Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 147779,
+              "sha256": "1215fba59c73442cbf6c59d281eb7f509ad5d3b54ad01c9720eccf9b80e88c86"
+            },
+            {
+              "name": "helmet-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 40515024,
+              "sha256": "56608e86d68818e54413868a4a9cfaf604afe9908d36385ff2046bf91e67c889"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "bc1040b8-c62c-4b45-b39a-866f13dd9993"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ]
+        }
+      ]
+    },
+    "model/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:41.863Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 209052,
+              "sha256": "0a52b8474c500015cf9587eb032d075c870f9697dcd84e2f1a142a8c47187256"
+            },
+            {
+              "name": "shield-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6222944,
+              "sha256": "6c56e9681529831c25269087d172868f1618a1ffac16c8a0c9b7b324e948d9b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/shield@v001"
+          ]
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:42.507Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 95170,
+              "sha256": "5ad8d3d7ff869d1d9a8553697ac2de5982cd64aecfae6b109a60f007e4434991"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1568620,
+              "sha256": "e442344227e7a1f08a43e413775ba9144afa9645d60721d0b0266b2a4820f905"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ]
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:42.995Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 176560,
+              "sha256": "06a72122bb3b643b40f5831ff14ffd1cac601ceb0ad41326cf2805baf5c8e35d"
+            },
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33032652,
+              "sha256": "aabb732e8697d8b653f53fdc141ed9a6ad442b2afc4dc859fe9a0e5c7c26f704"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "horse_coat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The bare horse of all civilizations in a dappled grey coat"
+          },
+          "sources": [
+            "views/horse@v001"
+          ]
+        }
+      ]
+    },
+    "model/horse-cloth": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:43.448Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-cloth-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 136715,
+              "sha256": "725632dc84ab33a7cf67aaa29cf242d8aea9860ce9a442dd5e1c9a19507e3a45"
+            },
+            {
+              "name": "horse-cloth-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9951948,
+              "sha256": "9a405e0021838c6f5809d9066b7963745695f9ff35618c712de26379c3255e6b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "6533ee80-44d3-4e58-abaf-25652e9a5265"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/horse-cloth@v001"
+          ]
+        }
+      ]
+    },
+    "model/horse-mail": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:43.968Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-mail-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 158176,
+              "sha256": "31c5c036bcbd8b4c8a5aa5b3bd7854fe0af678e599a9379de9be63782db3b214"
+            },
+            {
+              "name": "horse-mail-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34628204,
+              "sha256": "e1cf6374486d4e1ab1a33beade19402323464f238731aece56f388e207c24eae"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "3701044b-ce63-4506-b536-bb208c64493d"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/horse-mail@v001"
+          ]
+        }
+      ]
+    },
+    "model/horse-mask": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:44.516Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-mask-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 187640,
+              "sha256": "af068c9077caaba599f3897d6b97b56963116962c3cc61f5b7eba4e12a2baec6"
+            },
+            {
+              "name": "horse-mask-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11607668,
+              "sha256": "a1c9f132d6a118695b8f92fefb10ea665f78a11fe2f8571aa817ecb5ae573e33"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "0b7ef388-0c4f-4e2e-b575-bfbc2ad52400"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/horse-mask@v001"
+          ]
+        }
+      ]
+    },
+    "model/saddle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:45.006Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "saddle-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 242034,
+              "sha256": "93233cd53a9e3b5db270d9b4df9c544bc25a0e13d688d16a316909fb87aff95d"
+            },
+            {
+              "name": "saddle-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7929416,
+              "sha256": "370b27fd1e867ae6d860554e5e08acf9ba249d9677dd63aefeba42637e4fd00e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "60d73c83-2f6a-44d1-9ddc-4704b4395bfb"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/saddle@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:45.609Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 623279,
+              "sha256": "492d740d06be773ee5b22b286d02fcdf9be66e33755814db01c7c37ebecc9397"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15551056,
+              "sha256": "181d790644744079340e5014cdcf3ee9b1086dcff811f9fcad6c45db21ea25fe"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4376952,
+              "sha256": "ea0b5d2a42681b04ec41dd3ac496219278f63af6a684accfa6dcdfde1dc4fa8e"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6200704,
+              "sha256": "686ecce1376f0fda844f57b5fd41870253278c85e16514cdb75272393170d901"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1563004,
+              "sha256": "81653a1f5be8f4426549c19dc79aa43ec0ee92e8f0031028816a8dcb9e20f5f2"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11922548,
+              "sha256": "8850158d2f089b55f745360bc4270577a5a717b5da5373d2dec7c491bd904dfa"
+            },
+            {
+              "name": "horse-cloth-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3793680,
+              "sha256": "902bd2b400477543c06577dc3566a18d01d35f621212b82ca65432ebe4b65fd0"
+            },
+            {
+              "name": "horse-mail-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5640892,
+              "sha256": "0bafa1fd8474b5728501586ea73290bc4db844d2e06b9628f72fa1996942d471"
+            },
+            {
+              "name": "horse-mask-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3984056,
+              "sha256": "8a33845d964beeb86923e9de148eb44931499a7751b4bad63ff4c39c133961fa"
+            },
+            {
+              "name": "saddle-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2998680,
+              "sha256": "c2249d9b2bc9a2a4dd35180fd7a6f80881dee697fd430e7c6e76cca32498bc7c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,856 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/shield@v001",
+            "model/sword@v001",
+            "model/horse@v001",
+            "model/horse-cloth@v001",
+            "model/horse-mail@v001",
+            "model/horse-mask@v001",
+            "model/saddle@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -838,6 +1318,16 @@
     "views": {
       "done": "2026-12-30T19:27:13.780Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:52.549Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:52.737Z",
+      "by": "agent",
       "concept": "v002"
     }
   }

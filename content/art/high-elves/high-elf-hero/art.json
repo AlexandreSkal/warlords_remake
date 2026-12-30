@@ -387,6 +387,238 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:30.164Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 206360,
+              "sha256": "afe8b7856f66ae003122727f1caa56a1e3e66c8143cfa0a69cf248bfb82447bc"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12090148,
+              "sha256": "96bda504c88731bf9df915abf0c7a16b1e093287a13f6beb51809330d2d641bb"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "1702cc59-6414-4172-91ed-773999941652"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/cloak": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:30.567Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "cloak-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 143667,
+              "sha256": "3bd98d31525f06a6672ec1aa8ac16398b5fd253bffd3f909484f13f9c5ea7d52"
+            },
+            {
+              "name": "cloak-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8850104,
+              "sha256": "c7e4773ad4538bb3049021cfb019f8ce869f6d24af1d3fcf35d8308d124f33f4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "7375b43d-9634-4b66-b044-7d47b27cffba"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/cloak@v001"
+          ]
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.101Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 92142,
+              "sha256": "2e126d9768326a0090cd8a657ca428d3df0d6f1cd4d4a00532f9aa9ae8638a41"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5589236,
+              "sha256": "a982c067e16c5b200eb6a3efd997ff27a4c22a89a818acb5b22eb0938e102c23"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "5e6918ce-98d8-4d4c-b7be-5d31961ae97e"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ]
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.596Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 108957,
+              "sha256": "e747fc13bdd20562b0853e1bcf1ac1df26bf472252684960108becc467d214ec"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1732604,
+              "sha256": "0de64994706d98c2b4727405aaf4a1d66724a26a9f83d829ec74b3c5a4c6437c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/standard@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:31.955Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 175613,
+              "sha256": "09d249c60d33e4b4ed560d9fe9cbe6968f7245b29f3a0c2eec73100659411dd3"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15820660,
+              "sha256": "f08cad147279f6bece9c2452a54aa3201e55341fffa14238aeba7678d5f418e7"
+            },
+            {
+              "name": "cloak-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4019024,
+              "sha256": "ce609cc4ba10171c5b4b690fac023b078426aa4ff5d27a1262bcd1d0d7ec68a2"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1585636,
+              "sha256": "0ee48602c7b2765a0f6248da6c75b15039d77d0c2493e88c52617a4f70cc512d"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1710716,
+              "sha256": "70894437832b2472774b7accfd1d3d2fe4f9b70b5c25ea7d0f41c70cd3d5a415"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,888 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/cloak@v001",
+            "model/sword@v001",
+            "model/standard@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -408,6 +640,16 @@
     "views": {
       "done": "2026-12-30T01:44:13.272Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:49.125Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:49.306Z",
+      "by": "agent",
       "concept": "v001"
     }
   }
