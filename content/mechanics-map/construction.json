@@ -327,7 +327,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "What each building adds comes from its sheet; only the Dwarves have one."
+        "note": "What each building adds comes from its sheet; the Dwarves and the Humans (T607) have one."
       }
     },
     {
@@ -637,8 +637,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Humans have all theirs, with models, building work, researches and five Palace levels, for the player (T607). The other ten races have none, and the computer plays only Dwarves."
       }
     }
   ]

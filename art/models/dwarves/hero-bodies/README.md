@@ -12,7 +12,7 @@ Axe Woman (`dwarves/dwarf-hero-axe-woman`) and Rune Elder (`dwarves/dwarf-hero-r
 
 ```
 npx @gltf-transform/cli copy <tripo raw>.glb <high dir>/<piece>-high.glb
-blender -b --factory-startup -P make_light.py -- <high dir>/body-high.glb <out dir> body 5050 [.58 for the Elder]
+blender -b --factory-startup -P make_light.py -- <high dir>/body-high.glb <out dir> body 5050 [.65 .60:.77 for the Elder]
 blender -b --factory-startup -P make_light.py -- <high dir>/weapon-high.glb <out dir> weapon 440
 blender -b --factory-startup -P ../dwarf-infantry/light/verify.py -- <out dir> body weapon standard
 blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix> +X [name:side:up:zoom ...]
@@ -23,4 +23,6 @@ blender -b --factory-startup -P ../dwarf-hero/high/show.py -- <glb> <out prefix>
 - For the rig: her half cape and the skirt of his robe need bones or careful weights when they walk; braids lie on the chest;
   his wide sleeves hang under the forearms. The circlet is part of his head.
 - Bodies are `v002` in the Hub, five heads tall. `v001` was refused: it looked human. The weapons are still `v001`.
-- Known: a faint worn patch low on the blue panel of the Elder.
+- The Rune Elder is joined and rigged (T604): `../dwarf-hero-rune-elder/rig/`. Since T613 his body is `v003`, with the proportions of
+  the Dwarf Hero: run `../dwarf-hero-rune-elder/high/hero_shape.py` on the high `v002` first, then 4,690 triangles.
+- Known: a faint worn patch low on the blue panel of the Elder; gone in the joined model.

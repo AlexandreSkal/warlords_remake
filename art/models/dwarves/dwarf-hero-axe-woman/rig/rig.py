@@ -22,7 +22,7 @@ bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'axe-woman-joined.blend')); 
 o, axe = bpy.data.objects['AxeWoman'], bpy.data.objects['WarAxe']; me = o.data; n = len(me.vertices)
 co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
 
-J = {'pelvis': (0, .000, .660), 'spine_01': (0, .000, .745), 'spine_02': (0, .000, .855), 'spine_03': (0, .010, .970), 'neck_01': (0, .030, 1.145), 'head': (0, .020, 1.205),
+J = {'pelvis': (0, .000, .660), 'spine_01': (0, .000, .745), 'spine_02': (0, .000, .855), 'spine_03': (0, .010, .970), 'neck_01': (0, .030, 1.145), 'head': (0, .022, 1.195),
      'clavicle_l': (.050, .040, 1.095), 'upperarm_l': (.225, .045, 1.060), 'lowerarm_l': (.440, .045, 1.045), 'hand_l': (.640, .045, 1.050),
      'thigh_l': (.150, .000, .590), 'calf_l': (.185, -.012, .325), 'foot_l': (.195, .015, .100), 'ball_l': (.205, -.120, .031)}
 CAPE = [(.215, .185, 1.040), (.235, .205, .790), (.255, .215, .560), (.270, .225, .330)]
@@ -79,20 +79,21 @@ for s, q in ((1, 'l'), (-1, 'r')):
     d = X * s; w = chain(d, [('spine_03', None, (.12, .19)), ('clavicle_' + q, (.12, .19), (.18, .27)), ('upperarm_' + q, (.18, .27), (.395, .480)), ('lowerarm_' + q, (.395, .480), (.625, .652)), ('hand_' + q, (.625, .652), None)])
     low = ramp(Z, .90, 1.00); on = (ramp(d, .14, .22) * (low + (1 - low) * ramp(d, .24, .32)))[:, None]; free = ((Z > .80) & (Z < 1.24))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
+warm = np.array([d.value for d in me.attributes['hair'].data]) == 1; beside = (X < -.115) & (Z > 1.10) & (Z < 1.30)      # beside the cap join.py says what is hair
 # steel cap on her right shoulder: with the shoulder beside the neck, more with the arm at its outer rim
-steel = skin & (X < -.145) & (X > -.43) & (Z > 1.115 - .30 * np.clip(-X - .30, 0, 1)) & (Z < 1.24) & (r_ < b_ * 1.6)
+steel = skin & (X < -.122) & (X > -.43) & (Z > 1.115 - .30 * np.clip(-X - .30, 0, 1)) & (Z < 1.26) & ~warm
 k = .15 + .50 * ramp(-X, .18, .40); W = np.where(steel[:, None], only(clavicle_r=1 - k, upperarm_r=k), W)
 # hair and face go with the head; the braids lie on the coat, so they leave the head just under the jaw and then go with the chest
 hair = skin & (r_ > b_ * 1.6) & (r_ > .10) & (abs(X) < .24) & (Z > .70) & ((Z > 1.165) | (Y < 0))
-face = skin & (Z > 1.165) & (abs(X) < .24) & ~cape & ~steel
+face = skin & (Z > 1.165) & (abs(X) < .30) & ~cape & ~steel & ~(beside & ~warm)
 braid = even(hair & (Y < .03) & (Z < 1.22) & (abs(X) > .045), skin & (Z > .70) & (Z < 1.22) & (Y < .03) & (abs(X) < .20), 1)
 h = ramp(Z, 1.09, 1.20)[:, None]; lying = chain(np.minimum(Z, 1.10), trunk)
 W = np.where(braid[:, None], only(head=1.) * h + lying * (1 - h), W); W = np.where((face & ~braid)[:, None], only(head=1.), W)
 
 for s, q in ((1, 'l'), (-1, 'r')):                               # legs under the long coat; it follows the thighs only in part
     d = X * s; own = legs & (d > 0)
-    w = chain(-Z, [('thigh_' + q, None, (-.375, -.280)), ('calf_' + q, (-.375, -.280), (-.140, -.080)), ('foot_' + q, (-.140, -.080), None)])
-    toe = (ramp(-Y, .080, .145) * (Z < .12))[:, None]; W = np.where(own[:, None], w * (1 - toe) + only(**{'ball_' + q: 1.}) * toe, W)
+    w = chain(-Z, [('thigh_' + q, None, (-.375, -.280)), ('calf_' + q, (-.375, -.280), None)]); step = np.maximum(ramp(-Z, -.150, -.085), ramp(-Y, .075, .125) * ramp(-Z, -.215, -.165))[:, None]; w = w * (1 - step) + only(**{'foot_' + q: 1.}) * step
+    toe = (ramp(-Y, .080, .145) * ramp(-Z, -.115, -.075))[:, None]; W = np.where(own[:, None], w * (1 - toe) + only(**{'ball_' + q: 1.}) * toe, W)
 skirt = skin & (Z < .74) & ~legs & ~cape & ~braid; t = ramp(-Z, -.72, -.42) * .85; r = ramp(X, -.10, .10)
 W = np.where(skirt[:, None], W * (1 - t)[:, None] + only(thigh_l=t * r, thigh_r=t * (1 - r)), W)
 # half cape: fixed on the shoulder, then down its three bones

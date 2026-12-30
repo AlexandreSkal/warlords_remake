@@ -327,8 +327,15 @@ export function howToWork(art, { level = 1, extra = '' } = {}) {
   ' Name each version by its code, like VA02 (`node hub/server/art-cli.js codes ' + art.race + ' ' + art.unit + '`).');
 }
 
+// `converting` comes from the unit standard, for units that take over buildings (T608).
+function convertingNotes({ converting, stage, slot }) {
+  if (!converting || (slot && !/^(concept|rig|animation)\//.test(slot))) return '';
+  return converting + (stage === 'animation' && !slot ? ' If the other clips are there and accepted, make only what is missing. If the unit is in the game already, import the clip too: `convert` in its file in `unreal/units/`.' : '')
+    + (stage === 'game' && !slot ? ' Name the clip `convert` in its file in `unreal/units/`, and see it play in a match while the unit converts a mine.' : '');
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style }) {
+export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style, converting = '' }) {
   const name = (levels && level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const named = levels && (level > 1 || along.length) ? ', ' + levelText([level, ...along]) : '';
@@ -343,6 +350,7 @@ export function buildPrompt(art, { upgrades = '', stage, option, slot, version, 
     level > 1 && !slot ? '' : 'Goal: ' + (slot ? 'make a new version of `' + slot + '`' + (version ? ', starting from ' + version : '') + ', following the owner\'s note. Change nothing else.' : own[more ? 'more' : stage] + extra),
     levelOrders(art, { stage, slot, level, along, levels }),
     specialNotes(art),
+    convertingNotes({ converting, stage, slot }),
     styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     upgrades,

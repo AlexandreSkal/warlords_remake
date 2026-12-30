@@ -119,7 +119,8 @@
       "clip": "idle",
       "at": 0,
       "turn": 290,
-      "up": 8
+      "up": 8,
+      "painted": true
     },
     "runelord": {
       "art": "dwarves/runelord",
@@ -205,6 +206,123 @@
     },
     "titan-dwarf": {
       "art": "dwarves/atdx",
+      "painted": true
+    },
+    "pikeman": {
+      "art": "humans/pikeman",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10,
+      "painted": true
+    },
+    "squire": {
+      "art": "humans/squire",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10,
+      "painted": true
+    },
+    "white-mage": {
+      "art": "humans/white-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10,
+      "painted": true
+    },
+    "red-mage": {
+      "art": "humans/red-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10,
+      "painted": true
+    },
+    "black-mage": {
+      "art": "humans/black-mage",
+      "clip": "idle",
+      "at": 0,
+      "turn": 285,
+      "up": 10,
+      "painted": true
+    },
+    "palace": {
+      "art": "humans/palace",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "barracks": {
+      "art": "humans/barracks",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "smithy": {
+      "art": "humans/smithy",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "stable": {
+      "art": "humans/stable",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "archery-range": {
+      "art": "humans/archery-range",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "market": {
+      "art": "humans/market",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "cathedral": {
+      "art": "humans/cathedral",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "library": {
+      "art": "humans/library",
+      "turn": 285,
+      "up": 32,
+      "painted": true
+    },
+    "human-tower": {
+      "art": "humans/human-tower",
+      "turn": 285,
+      "up": 32
+    },
+    "knight-lord": {
+      "art": "humans/knight-lord",
+      "painted": true
+    },
+    "knight": {
+      "art": "humans/knight",
+      "painted": true
+    },
+    "mercenary": {
+      "art": "humans/mercenary",
+      "painted": true
+    },
+    "pegasus": {
+      "art": "humans/pegasus",
+      "painted": true
+    },
+    "titan-human": {
+      "art": "humans/titan-human",
+      "painted": true
+    },
+    "barbarian": {
+      "art": "barbarians/barbarian",
       "painted": true
     }
   }

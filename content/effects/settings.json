@@ -11,6 +11,7 @@
     "kinds": { "arrow": { "mesh": "SM_FxArrow", "length": 95 }, "bolt": { "mesh": "SM_FxBolt", "length": 170 } },
     "shooters": { "dwarf-crossbow": { "mesh": "SM_FxBolt", "length": 72 } }
   },
+  "magic": { "white": ["white-mage"], "black": ["black-mage"] },
   "blood": {
     "black": { "races": ["daemons"], "units": ["daemon"] },
     "green": { "units": ["spider", "queen-spider"] }

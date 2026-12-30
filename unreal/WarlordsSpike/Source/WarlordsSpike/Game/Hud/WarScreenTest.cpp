@@ -421,7 +421,7 @@ bool RaiseThrough(FAutomationTestBase& Of, FName Type, int32 Top, TFunctionRef<F
 		How.Owner = Player;
 		AWarScreen& Screen = *Test.World->SpawnActor<AWarScreen>(How);
 		UWarBuildings* Town = Test.World->GetSubsystem<UWarBuildings>();
-		if (Type != TEXT("citadel"))
+		if (!FWarBuildingPlan::Of(Type).bBase)
 		{
 			UWarBuilding* Base = Town->SpawnBuilding(TEXT("citadel"), 1, FVector(9000.f, 0.f, 0.f), 0, true);
 			if (!TestTrue(TEXT("a Citadel to raise it from"), Base != nullptr)) { return false; }
@@ -492,6 +492,12 @@ WAR_TEST(FWarScreenUpgradeTest, "Hud.Screen.Upgrade")
 bool FWarScreenUpgradeTest::RunTest(const FString&)
 {
 	return RaiseThrough(*this, TEXT("citadel"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_CitadelWbc2")) : FString::Printf(TEXT("SM_Citadel%dWbc2"), Level); });
+}
+
+WAR_TEST(FWarScreenPalaceTest, "Hud.Screen.PalaceUpgrade")
+bool FWarScreenPalaceTest::RunTest(const FString&)
+{
+	return RaiseThrough(*this, TEXT("palace"), 5, [](int32 Level) { return Level == 1 ? FString(TEXT("SM_Palace")) : FString::Printf(TEXT("SM_Palace%d"), Level); });
 }
 
 WAR_TEST(FWarScreenEyrieTest, "Hud.Screen.EyrieUpgrade")
@@ -1169,6 +1175,48 @@ bool FWarScreenTakenTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenConvertingTest, "Hud.Screen.Converting")
+bool FWarScreenConvertingTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		const auto Convert = [&] { bKeys ? (void)Screen.PressKey(EKeys::C, true) : Screen.Press(TEXT("convert")); };
+		UWarUnit* Lord = Test.Unit(TEXT("dwarf-lord"), 1, 0.f, -9000.f);
+		UWarUnit* Soldier = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
+		UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+		Test.Mine(EWarResource::Gold, 1, War::Neutral, 1200.f, 0.f);
+		FWarOrder Walk;
+		Walk.Place = FVector(0.f, 9000.f, 0.f);
+		Test.Match->Order(1, {Soldier}, Walk, false);
+
+		// The Lord, first of the group, has nothing around him: the hero has.
+		Test.Player->Select({Lord, Soldier, Hero});
+		TestTrue(TEXT("nothing over his head before"), Screen.ConvertingText(*Hero).IsEmpty());
+		Convert();
+		TestTrue(TEXT("who has something in reach converts"), Hero->Doing(EWarOrder::Convert));
+		TestTrue(TEXT("the others go on"), Soldier->Doing(EWarOrder::Move) && !Lord->Doing(EWarOrder::Convert));
+		Test.Run(8.f);
+		const float Part = Hero->Converting;
+		TestTrue(TEXT("it is on its way"), Part > 0.2f && Part < 0.3f);
+		TestEqual(TEXT("and says how far"), Screen.ConvertingText(*Hero), FString::Printf(TEXT("%d%%"), FMath::FloorToInt32(Part * 100.f)));
+
+		Convert();
+		Test.Run(0.2f);
+		TestTrue(TEXT("asked again, it does not begin anew"), Hero->Converting >= Part);
+
+		Hero->Converting = 0.f;
+		TestEqual(TEXT("from the first moment"), Screen.ConvertingText(*Hero), FString(TEXT("0%")));
+		Hero->Converting = 0.999f;
+		TestEqual(TEXT("100 only when it is done"), Screen.ConvertingText(*Hero), FString(TEXT("99%")));
+		Hero->Hurt(1.f, nullptr);
+		TestTrue(TEXT("it goes when a blow breaks it off"), Screen.ConvertingText(*Hero).IsEmpty());
+		TestTrue(TEXT("nothing over the others"), Screen.ConvertingText(*Lord).IsEmpty() && Screen.ConvertingText(*Soldier).IsEmpty());
+	}
+	return true;
+}
+
 WAR_TEST(FWarScreenRangesTest, "Hud.Screen.Ranges")
 bool FWarScreenRangesTest::RunTest(const FString&)
 {
@@ -1276,11 +1324,12 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
 	}
 	TestTrue(TEXT("paintings cover their card"), Art->Covers(Art->Face(TEXT("citadel"))) && Art->Covers(Art->Face(TEXT("dwarf-lord"))) && Art->Covers(Art->Face(TEXT("dwarves/mithril"))));
-	TestFalse(TEXT("a 3D model is seen whole"), Art->Covers(Art->Face(TEXT("peasant"))));
+	TestFalse(TEXT("a 3D model is seen whole"), Art->Covers(Art->Face(TEXT("daemon"))));
 	// What is drawn for the upgrades of a race is found by the name its cards ask for (T553). The Hub says what is missing.
 	TSet<FName> Asked;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
 	{
+		if (Each.Value.Race != TEXT("dwarves")) { continue; }
 		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
 		for (const FWarOffer& Offer : Plan.Researches) { Asked.Add(WarHud::LookOfUpgrade(TEXT("dwarves"), Offer.Id)); }
 		for (int32 Level = 2; Level <= Plan.Levels.Num(); ++Level) { Asked.Add(WarHud::LookOfLevel(TEXT("dwarves"), Each.Key, Level)); }
@@ -1355,7 +1404,18 @@ bool FWarScreenPanelsTest::RunTest(const FString&)
 	Art->Wear(TEXT("dwarves"), Kept);
 	TestEqual(TEXT("nothing is read twice"), Kept.Num(), Read);
 
+	// The Humans have panels and a hero of their own; the Dwarves keep theirs.
+	TestTrue(TEXT("the Dwarf in the panels of the Dwarves"), Art->IsHero(TEXT("dwarf-hero")) && !Art->IsHero(TEXT("human-hero")));
+	UObject* DwarfBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	Art->Wear(TEXT("humans"), Kept);
+	for (const TCHAR* Name : Panels)
+	{
+		TestTrue(FString::Printf(TEXT("%s of the Humans"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Image && !Shown.Contains(Brushes[Name]->GetResourceObject()));
+	}
+	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("human-hero")) && !Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() != DwarfBody);
+
 	Art->Wear(TEXT("minotaurs"), Kept); // none yet
+	TestTrue(TEXT("a race without pictures has the Dwarf"), Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() == DwarfBody);
 	for (const TCHAR* Name : Panels)
 	{
 		TestTrue(FString::Printf(TEXT("%s is plain again for a race without pictures"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Box && !Shown.Contains(Brushes[Name]->GetResourceObject()));

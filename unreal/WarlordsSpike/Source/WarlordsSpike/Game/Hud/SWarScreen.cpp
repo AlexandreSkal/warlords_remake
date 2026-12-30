@@ -375,7 +375,7 @@ const FSlateBrush* SWarScreen::FaceOf(FName Type) const
 	{
 		return Art->Face(FName(Building)); // a next level nobody drew shows the building
 	}
-	return Own || Type != TEXT("dwarf-hero") ? Own : Art->Picture(TEXT("hero")); // his card has no painting of its own: the picture of the hero plate
+	return Own || !Art->IsHero(Type) ? Own : Art->Picture(TEXT("hero")); // his card has no painting of its own: the picture of the hero plate
 }
 
 TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float Letters)
@@ -654,11 +654,11 @@ TSharedRef<SWidget> SWarScreen::HeroSheet()
 				SNew(SOverlay)
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom)
 				[
-					ShownWhen([Now] { return Now().Type == TEXT("dwarf-hero"); }, SNew(SBox).HeightOverride(690.f)[SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image(Art->Picture(TEXT("body")))]])
+					ShownWhen([this, Now] { return Art->IsHero(Now().Type); }, SNew(SBox).HeightOverride(690.f)[SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SImage).Image(Art->Picture(TEXT("body")))]])
 				]
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 				[
-					ShownWhen([Now] { return Now().Type != TEXT("dwarf-hero"); }, SNew(SBox).WidthOverride(420.f).HeightOverride(420.f)[Face([Now] { return Now().Type; }, [Now] { return Now().Name; }, 120.f)])
+					ShownWhen([this, Now] { return !Art->IsHero(Now().Type); }, SNew(SBox).WidthOverride(420.f).HeightOverride(420.f)[Face([Now] { return Now().Type; }, [Now] { return Now().Name; }, 120.f)])
 				]
 				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top)
 				[

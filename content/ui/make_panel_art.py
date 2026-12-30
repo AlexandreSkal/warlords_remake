@@ -10,7 +10,7 @@ plain picture of the same name while a player of that race plays; what is missin
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 X, Y = 0, 1
@@ -28,7 +28,14 @@ SHADES = {
 }
 # The colours of its metal and leather: line, bright line, buttons (middle, edge), chosen (middle, edge), behind a face (middle, edge)
 METAL = {"dwarves": dict(line="6b552f", card="7a6236", bright="d9ab55", button=("2b2620", "0f0d0c"), hover=("453b2c", "1a1613"),
-                         on=("6b4f20", "2a1e0c"), face=("6a6052", "1a1613"))}
+                         on=("6b4f20", "2a1e0c"), face=("6a6052", "1a1613")),
+         "humans": dict(line="7d6a42", card="8d784c", bright="e6c47c", button=("2a2e36", "0e1014"), hover=("414a5a", "171a20"),
+                        on=("7a5f2a", "2e230f"), face=("7d7869", "1c1c1c"))}
+
+# The hero of a civilization, from the front of its approved concept; without one, the Dwarf stands in
+HERO = {"humans": "content/art/humans/human-hero/concept/character/v001/character-front.png"}
+# How bright the stone stays under the words: that of the Humans is pale
+LIGHT = {"humans": .80}
 
 
 def rgb(code):
@@ -71,12 +78,26 @@ def lined(image, *lines):
     return image
 
 
+def figure(path):
+    """A figure cut from the white it is drawn on."""
+    picture = Image.open(path).convert("RGB")
+    marked, (w, h) = picture.copy(), picture.size
+    for corner in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, h - 12)):
+        ImageDraw.floodfill(marked, corner, (255, 0, 255), thresh=60)
+    mask = ImageChops.difference(marked, Image.new("RGB", marked.size, (255, 0, 255))).convert("L").point(lambda v: 255 if v else 0)
+    picture.putalpha(mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)))
+    return picture.crop(mask.getbbox())
+
+
 def main(race):
     cut = ROOT / "art/concepts/ui/hud/assets/panels" / race
     out = Path(__file__).resolve().parent / "art/panels" / race
     out.mkdir(parents=True, exist_ok=True)
     metal = METAL[race]
-    source = lambda name: Image.open(cut / name)  # noqa: E731
+    def source(name):
+        image = Image.open(cut / name)
+        return image.point(lambda v: round(v * LIGHT[race])) if race in LIGHT and name.endswith(".jpg") else image
+
     jpg = lambda image, name: image.save(out / f"{name}.jpg", quality=93, subsampling=0, optimize=True)  # noqa: E731
     png = lambda image, name: image.save(out / f"{name}.png", optimize=True)  # noqa: E731
 
@@ -110,8 +131,15 @@ def main(race):
     png(lined(Image.new("RGBA", (48, 48)), (metal["bright"], 2)), "card_hover")
     behind = radial(256, 256, *metal["face"], centre=(.5, .3), reach=.62)
     png(behind, "card_back")
-    behind.alpha_composite(Image.open(ROOT / "art/concepts/ui/hud/assets/dwarf-lord.png").convert("RGBA").resize((256, 256), Image.LANCZOS))
-    png(behind, "hero")  # the hero is a Dwarf whoever plays him (T543)
+    if race in HERO:
+        whole = figure(ROOT / HERO[race])
+        whole.resize((round(whole.width * 1240 / whole.height), 1240), Image.LANCZOS).save(out / "body.png", optimize=True)
+        side = round(whole.width * .72)
+        bust = whole.crop(((whole.width - side) // 2, 0, (whole.width - side) // 2 + side, side)).resize((244, 244), Image.LANCZOS)
+        behind.alpha_composite(bust, (6, 12))
+    else:
+        behind.alpha_composite(Image.open(ROOT / "art/concepts/ui/hud/assets/dwarf-lord.png").convert("RGBA").resize((256, 256), Image.LANCZOS))
+    png(behind, "hero")
 
 
 if __name__ == "__main__":

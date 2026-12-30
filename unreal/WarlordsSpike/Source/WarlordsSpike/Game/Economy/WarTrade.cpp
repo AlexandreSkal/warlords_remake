@@ -13,6 +13,7 @@ namespace
 	struct FPost
 	{
 		FName Building, Race, Research;
+		bool bLearns; // its own race needs the research too
 	};
 
 	const TArray<FPost>& Posts()
@@ -24,7 +25,7 @@ namespace
 			{
 				for (const TArray<FString>& Row : Table->Rows)
 				{
-					Made.Add({FName(*Row[0]), FName(*Row[1]), FName(*Row[2])});
+					Made.Add({FName(*Row[0]), FName(*Row[1]), FName(*Row[2]), Row[3] == TEXT("yes")});
 				}
 			}
 			return Made;
@@ -116,13 +117,13 @@ FString UWarTrade::WhyNot(const UWarBuilding& Building) const
 	{
 		return TEXT("It is not finished");
 	}
-	return Side->Race == Post->Race || Side->Known.Contains(Post->Research) ? FString() : FString(TEXT("Needs the Trade research"));
+	return (Side->Race == Post->Race && !Post->bLearns) || Side->Known.Contains(Post->Research) ? FString() : FString(TEXT("Needs the Trade research"));
 }
 
 bool UWarTrade::IsNeedless(FName Building, FName Race, FName Research)
 {
 	const FPost* Post = PostFor(Building);
-	return Post && Post->Research == Research && Post->Race == Race;
+	return Post && Post->Research == Research && Post->Race == Race && !Post->bLearns;
 }
 
 int32 UWarTrade::Rate(int32 Side) const

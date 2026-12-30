@@ -111,7 +111,7 @@ private:
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */
-	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0; };
+	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0; };
 	struct FMana { float Most, Start, Seconds; int32 Enemies; float Within, Weak; };
 
 	FState& State(const UWarBody& Body);

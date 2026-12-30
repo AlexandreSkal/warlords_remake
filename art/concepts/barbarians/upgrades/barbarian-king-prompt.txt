@@ -1,0 +1,11 @@
+ONE square picture. It stands on the card of an improvement, "Barbarian King", in a fantasy strategy game, in one row with other cards. All of them must look like the work of one artist.
+
+REFERENCES
+Image 1 is the ORIGINAL: a tiny picture, enlarged and blurred, from an old strategy game. Paint it again, very faithful to it: the same subject, composition and crop, the same pose, side, clothes, objects, colours and light. Add nothing, remove nothing, swap nothing. Only the quality changes.
+Images 2 and 3 are finished cards of the same set: take their painting technique, never their subjects, places or colours.
+
+WHAT IT SHOWS: a king of the barbarians sits on a huge throne of dark curved horns that spread like claws on both sides behind him. He is a hard, strong man of about fifty with short cropped hair and a short grey beard, his head turned a little to the right, looking down on us. He wears a bright red tunic with a dark chain on the chest, a heavy grey-violet cloak over his shoulders that falls to the floor at the left, and high boots edged with fur. A long naked sword stands before him, point down, his hand on the hilt. His other arm rests on the arm of the throne at the right; that leg is stretched to the side. Tall thin posts of twisted dark metal and bone stand at the left and the right, with skulls and horns at the top of the picture. A round dark red ball stands on a post at the right edge. A carved dragon head at the low left. Behind everything a wall of blazing light, red at the left, orange in the middle, yellow at the right.
+
+STYLE: a classic painted fantasy illustration, exactly the technique of images 2 and 3: rich oil painting, crisp shapes, visible brush work, realistic materials, dramatic light, deep colours. Never a photograph, never a 3D render.
+
+It is seen as small as 60 pixels: a strong shape of the king, clear contrast with the background, no tiny details that turn to noise. The picture fills the whole square to its edges. The pink corners and the dark rounded edge are marks of the old interface: leave them out and paint what would be behind them. No frame, border, text, number or signature. Everybody is decently dressed.

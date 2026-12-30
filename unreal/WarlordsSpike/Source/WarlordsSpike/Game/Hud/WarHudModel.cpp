@@ -37,12 +37,12 @@ namespace
 	const UWarTrade& Trades(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarTrade>(); }
 	const UWarEconomy& Economy(const UWarMatch& Match) { return *Match.GetWorld()->GetSubsystem<UWarEconomy>(); }
 
-	FString RequiresText(int32 Base, const TArray<FName>& Needs)
+	FString RequiresText(FName Race, int32 Base, const TArray<FName>& Needs)
 	{
 		TArray<FString> Parts;
 		if (Base > 0)
 		{
-			Parts.Add(FString::Printf(TEXT("Citadel level %d"), Base));
+			Parts.Add(FString::Printf(TEXT("%s level %d"), *UWarBuildings::BaseOf(Race), Base));
 		}
 		for (const FName Need : Needs)
 		{
@@ -163,7 +163,7 @@ namespace
 	FString CombatText(const UWarMatch& Match, const UWarUnit& Unit)
 	{
 		const int32 Sky = Match.GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Unit);
-		const FString OnPaper = FString::FromInt(Unit.UnitType().Combat + Unit.MoreCombat);
+		const FString OnPaper = FString::FromInt(Unit.UnitType().Combat + Unit.MoreCombat + FMath::RoundToInt32(Works(Match).Learned(Unit.GetSide(), TEXT("combat"), &Unit)));
 		return Sky ? FString::Printf(TEXT("%s (%+d)"), *OnPaper, Sky) : OnPaper;
 	}
 
@@ -472,9 +472,12 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
 			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
 		}
-		if (UWarUnit* const* Converter = Own.FindByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); }))
+		const TArray<UWarUnit*> Converters = Own.FilterByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); });
+		if (!Converters.IsEmpty())
 		{
-			AddConvert(**Converter, TEXT(""));
+			// The button tells of one who has something to take, whoever is first in the group.
+			UWarUnit* const* Near = Converters.FindByPredicate([&](const UWarUnit* Unit) { return !Economy(Match).InReach(*Unit).IsEmpty(); });
+			AddConvert(Near ? **Near : *Converters[0], TEXT(""));
 		}
 		if (Own.ContainsByPredicate([](const UWarUnit* Unit) { return IsCaster(*Unit); }))
 		{
@@ -587,7 +590,7 @@ TArray<FWarButton> WarHud::Buildings(const UWarMatch& Match, int32 Side, bool bW
 			Makes.Add(FString::Printf(TEXT("%d researches"), Researches));
 		}
 		Card.Text = FString::Printf(TEXT("%d hits, %s to build"), Type.Hits, *Clock(Type.BuildSeconds)) + (Makes.IsEmpty() ? FString() : TEXT(". Makes: ") + FString::Join(Makes, TEXT(", ")));
-		Card.Requires = RequiresText(Type.BaseLevel, Type.Requires);
+		Card.Requires = RequiresText(Type.Race, Type.BaseLevel, Type.Requires);
 		Card.Why = Works(Match).WhyNotBuild(Side, Type.Id);
 	}
 	GiveKeys(Cards);
@@ -604,7 +607,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		Card.Id = Offer.Id;
 		Card.Name = Offer.Name;
 		Card.Price = Works(Match).Price(Building.GetSide(), Offer.Cost);
-		Card.Requires = RequiresText(Offer.BaseLevel, Offer.Requires);
+		Card.Requires = RequiresText(Building.Sheet() ? Building.Sheet()->Race : FName(), Offer.BaseLevel, Offer.Requires);
 		if (Offer.Level > 1)
 		{
 			Card.Requires += FString::Printf(TEXT("%slevel %d here"), Card.Requires.IsEmpty() ? TEXT("") : TEXT(", "), Offer.Level);

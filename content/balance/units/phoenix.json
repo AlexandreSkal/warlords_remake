@@ -38,5 +38,11 @@
     "crystal": 40,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "Manual: Converts buildings."
+    }
+  ],
   "notes": "WBC2 baseline from AAPH (game record; manual for view, build time and army points). Manual: Converts buildings."
 }

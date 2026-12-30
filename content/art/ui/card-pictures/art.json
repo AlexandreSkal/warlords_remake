@@ -169,6 +169,152 @@
         }
       ],
       "title": "Pintura com cena por classe"
+    },
+    "concept/barbarians": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:20:29.197Z",
+          "author": "claude",
+          "note": "Two samples for the owner: the unit card of the Barbarian and the upgrade Barbarian King",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "side-by-side.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 244490,
+              "sha256": "c0ef19e6123eb4e11f338b1042b1378b620ad2db258afbbe8191b42c9f303284"
+            },
+            {
+              "name": "barbarian.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 370026,
+              "sha256": "73f7d37bb46127e02096ba540ff59d83466d62a8e320a5166c74bf3bbdcf2184"
+            },
+            {
+              "name": "barbarian-king.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 454452,
+              "sha256": "09c5af1a22887053a069b3c3e4e155595f0e2aee404f00421b7ce3805ada95f9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same painting technique, light and scale as the cards of the Dwarves; clear at 64 pixels"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T14:31:52.093Z",
+          "author": "claude",
+          "note": "Left to right: WBC2 original, new card, Dwarf Crossbow. The owner refused the Barbarian of v001: it looked pasted on",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "original-new-dwarf.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 213927,
+              "sha256": "6889c12559da96c0e4c5ce4fc6d7e53cfaaf23a6a3213647d5d2221a504b03ca"
+            },
+            {
+              "name": "barbarian-2.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 332461,
+              "sha256": "91849500589a875f612ada07e445a166c700a75942de12a4178cc657741f3c38"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Pose of the WBC2 icon, painted light, place of the archers; the man stands in the scene"
+          },
+          "sources": [
+            "concept/barbarians@v001"
+          ]
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T18:02:58.270Z",
+          "author": "claude",
+          "note": "Bárbaro lanceiro, 3a rodada: pose A (original do WBC2) e pose C (de guarda), ao lado do besteiro anão e do escudeiro humano",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "a-c-dwarf-human.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 408702,
+              "sha256": "f5dbeba47e5f2afb050c8cc91202ff08c3fc79314b66533bfb65306b8e9ad955"
+            },
+            {
+              "name": "barbarian-a.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 272602,
+              "sha256": "36f7d83ef74135c69304452172a7c1f830b4c04cb6e14c26a95a43ec2a638397"
+            },
+            {
+              "name": "barbarian-c.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 248309,
+              "sha256": "556e285f4292bd2911b957ccc765855b85ccecd376bb701f2ddec907e1e76f30"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same mountain, warm light, framing and brush work as the Dwarf Crossbow and the human Squire; the tip of the spear touches the upper edge"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-29T20:23:10.204Z",
+          "author": "claude",
+          "note": "Lanceiro A, aprovado, com espaço acima da lança; Rei com cabelo comprido, sem barba e pintura no rosto",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "barbarian.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 201132,
+              "sha256": "d66bae6a60500fab0ad0623ac4186f98d52f3f006d32121527e7193943b10880"
+            },
+            {
+              "name": "barbarian-king.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 397038,
+              "sha256": "10e84b9ebca7debf41490a5b3b5cbf275f9eb2b028eb75c14c0e09ee585ee12b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Bárbaro lanceiro: amostras"
     }
   },
   "steps": {

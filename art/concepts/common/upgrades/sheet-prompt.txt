@@ -1,0 +1,15 @@
+ONE square picture made of FOUR separate cards, two by two. Each stands on the card of an improvement, "Set S1", in a fantasy strategy game, in one row with other cards. All of them must look like the work of one artist.
+
+REFERENCES
+Image 1 holds the four ORIGINALS in the same places: tiny pictures, enlarged and blurred, from an old strategy game. Paint each again, very faithful to it: the same subject, composition and crop, the same pose, side, clothes, objects, colours and light. Add nothing, remove nothing, swap nothing. Only the quality changes.
+Images 2 and 3 are finished cards of the same set: take their painting technique, never their subjects, places or colours.
+
+WHAT IT SHOWS: Four separate paintings, two by two, each exactly one quarter, meeting directly without any gap, line or frame; each fills its quarter to the edges and nothing passes from one into another.
+UPPER LEFT: <text>
+UPPER RIGHT: <text>
+LOW LEFT: <text>
+LOW RIGHT: <text>
+
+STYLE: a classic painted fantasy illustration, exactly the technique of images 2 and 3: rich oil painting, crisp shapes, visible brush work, realistic materials, dramatic light, deep colours. Never a photograph, never a 3D render.
+
+It is seen as small as 60 pixels: a strong shape of the subject, clear contrast with the background, no tiny details that turn to noise. The picture fills the whole square to its edges. The pink corners and the dark rounded edge are marks of the old interface: leave them out, and the white circle with a number low on the right when there is one, and paint what would be behind them. No frame, border, text, number or signature. Everybody is decently dressed.

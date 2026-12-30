@@ -185,6 +185,8 @@ void FWarScreenArt::Wear(FName Race, TArray<TObjectPtr<UTexture2D>>& Pictures)
 		return;
 	}
 	Worn = Race;
+	const TMap<FName, FName> Heroes = {{TEXT("humans"), TEXT("human-hero")}}; // those with a body.png of their own
+	Hero = Heroes.Contains(Race) ? Heroes[Race] : FName(TEXT("dwarf-hero"));
 	for (const TPair<FName, FSlateBrush>& Each : Bald)
 	{
 		*Brushes[Each.Key] = Each.Value;

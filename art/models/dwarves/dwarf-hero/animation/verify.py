@@ -68,10 +68,12 @@ for c, (B, V, cuts) in data.items():
         ns = [n for n in B[0] if n in bind and not n.startswith(LOOSE) and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if not n.startswith(LOOSE))
     check(worst[0] < 55, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
-for c in (*GAITS, 'Idle'):
+for c in (*GAITS, 'Idle', 'Convert'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
     check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f} cm)')
+body = lambda pose: {n: m for n, m in pose.items() if not n.startswith(LOOSE[1:])}
+check(gap(body(stand), body(data['Convert'][0][0])) < 1e-3, 'Convert: starts on Idle frame 1, but for the cloth')
 for c in ('Attack',): check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 
@@ -94,7 +96,7 @@ g = np.array(rig.data.bones['weapon_r'].head_local); ahead = bind['weapon_r'][:,
 g = np.array(rig.data.bones['weapon_l'].head_local); high = (co0 - g) @ bind['weapon_l'][:, 1]; tip, top_ = np.flatnonzero(pole & (high < -.80)), np.flatnonzero(pole & (high > 1.25) & ~cloth)
 axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
 near = data['Idle'][2][0, 4:]
-held = {'Walk': [(1, 25)] * 2, 'Run': [(1, 19)] * 2, 'Idle': [(1, 73)] * 2, 'Attack': [(1, 43)] * 2, 'Death': [(1, 4)] * 2}
+held = {'Walk': [(1, 25)] * 2, 'Run': [(1, 19)] * 2, 'Idle': [(1, 73)] * 2, 'Convert': [(1, 73)] * 2, 'Attack': [(1, 43)] * 2, 'Death': [(1, 4)] * 2}
 for c, spans in held.items():
     for s, (a, b), n, stood in zip(('left', 'right'), spans, data[c][2][:, 4:].T, near): check(n[a - 1:b].max() < stood + .02, f'{c}: {s} hand on its haft, frames {a}-{b} (palm at most {n[a - 1:b].max() * 100:.1f} cm from it, standing {stood * 100:.1f})')
 for c in ('Idle', 'Attack'): q = data[c][1][:, tip]; q = q[:, q[0, :, 2].argmin()]; check(np.abs(q[:, 2]).max() < .01 and np.ptp(q[:, :2], axis=0).max() < .01, f'{c}: the standard stands still on its spike ({np.ptp(q[:, :2], axis=0).max() * 100:.1f} cm)')
@@ -102,6 +104,10 @@ for c, (B, V, _) in data.items():                                    # the cloth
     M = np.array([b['weapon_l'][:3, :3] for b in B]); p = np.array([b['weapon_l'][:3, 3] for b in B]); q = np.einsum('fji,fvj->fvi', M, V[:, cloth] - p[:, None]); swing = np.ptp(q, axis=0).max(); jump = np.linalg.norm(np.diff(q, axis=0), axis=2).max()
     check(swing > .08, f'{c}: the cloth waves, up to {swing * 100:.0f} cm'); check(jump < (.24 if c == 'Death' else .16), f'{c}: no point of the cloth jumps ({jump * 100:.0f} cm a frame at most)')
 along = [(np.array(b['hand_r'])[:3, 3] - b['weapon_r'][:3, 3]) @ b['weapon_r'][:3, 1] for b in data['Attack'][0]]; check(np.ptp(along) < .03, f'Attack: the right hand does not slide on the haft ({np.ptp(along) * 100:.1f} cm)')
+B, V, _ = data['Convert']; low, lean = V[:, tip, 2].min(1), np.array([np.degrees(np.arctan2(b['weapon_l'][0, 1], b['weapon_l'][2, 1])) for b in B]); up = V[:, top_, 2].max(1)      # lean: + to his left
+check(low[0] < .01 and low[14:49].min() > .25, f'Convert: the standard leaves the ground ({low[14:49].min():.2f} m at least while he waves it, its top {up.max():.2f} m high)')
+check(lean[:35].min() < -30 and lean[35:].max() > 30, f'Convert: he waves it to his right ({-lean.min():.0f} degrees, frame {lean.argmin() + 1}) and to his left ({lean.max():.0f}, frame {lean.argmax() + 1})')
+for s in 'lr': q = V[:, main == f'ball_{s}']; slide = np.ptp(q[:, :, :2], axis=0).max(); check(slide < .03, f'Convert: foot_{s} stays ({slide * 100:.1f} cm)')
 B, V, cuts = data['Attack']; hit = info['Attack']['events']['hit'] - 1; d = axis(V[hit]); tip_ = V[:, head].mean(1); check(-d[1] > .93, f'Attack: the hammer points ahead at the hit, frame {hit + 1} ({np.degrees(np.arccos(-d[1])):.0f} degrees off)')
 check(tip_[8:15, 1].min() > .3 and tip_[hit, 2] < .80, f'Attack: from behind him ({tip_[8:15, 1].max():.2f} m back) to {tip_[hit, 2]:.2f} m above the ground')
 speed = np.linalg.norm(np.diff(tip_, axis=0), axis=1); check(abs(speed.argmax() + 2 - (hit + 1)) <= 2, f'Attack: the hammer is fastest just before the hit (frame {speed.argmax() + 2}, {speed.max() * 24:.0f} m/s)')

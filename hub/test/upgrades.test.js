@@ -129,3 +129,47 @@ test('the chats are told how: the missing ones, one again, or along with the con
   assert.match(all, /Warm light/);
   assert.match(buildPrompt(art, { slot: 'upgrade/morale-1', version: 'v001', note: 'Redder', upgrades: upgradeRule(art) }), /WBC2 picture, except where the owner's note/);
 });
+
+// Pictures as WBC2 has them: 90 px, a number low on the right, and another frame in each race.
+const icon = async (reference, race, code, shape, frame, number = '') => {
+  await mkdir(join(reference, 'icons/upgrades', race), { recursive: true });
+  const body = '<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"><rect width="90" height="90" fill="#345"/>' + shape
+    + '<rect x="2" y="2" width="86" height="86" fill="none" stroke="' + frame + '" stroke-width="4"/>' + (number ? '<circle cx="72" cy="72" r="14" fill="' + number + '"/>' : '') + '</svg>';
+  await writeFile(join(reference, 'icons/upgrades', race, code + '.png'), await sharp(Buffer.from(body)).png().toBuffer());
+};
+const banner = '<path d="M20 15 L60 25 L50 60 L15 50 Z" fill="#e33"/>';
+const cup = '<circle cx="30" cy="40" r="17" fill="#fd3"/>';
+
+test('a drawing in the library serves every race with the same WBC2 picture, with or without art (T625)', async t => {
+  const { content, upgrades, game } = await setup(t);
+  const reference = join(content, '../reference');
+  await icon(reference, 'dwarves', 'PMO0', banner, '#000', '#fff');
+  await icon(reference, 'dwarves', 'PDRU', cup, '#000');
+  await icon(reference, 'dwarves', 'BKD1', cup + banner, '#000');
+  await icon(reference, 'orcs', 'PMO0', banner, '#520', '#eee');
+  const placed = await upgrades.share({ race: 'orcs', code: 'PMO0', drawing: await square('red', 1024), title: 'Banner' });
+  assert.deepEqual(placed.map(({ race, id }) => race + '/' + id), ['dwarves/morale-1', 'dwarves/morale-2', 'orcs/morale-1']);
+  const [dwarves, orcs] = (await upgrades.overview()).races;
+  assert.deepEqual([orcs.made, orcs.total, orcs.buildings[0].items[0].state, orcs.buildings[0].items[0].image], [1, 1, 'done', '/ui-pictures/orcs/morale-1.png']);
+  assert.equal(dwarves.made, 2);
+  assert.notDeepEqual(await game('morale-1'), await game('morale-2')); // the number
+  // A drawing of its own wins and is not written over.
+  await upgrades.add({ ...brewery, slot: 'morale-1', drawing: await square('blue') });
+  const own = await game('morale-1');
+  await upgrades.share({ race: 'orcs', code: 'PMO0', drawing: await square('green', 1024), title: 'Banner' });
+  assert.deepEqual(await game('morale-1'), own);
+  assert.equal((await upgrades.overview()).races[0].buildings[1].items[0].version, 'v001');
+});
+
+test('a drawing one race has already goes to the others, or only to some (T625)', async t => {
+  const { content, upgrades, game } = await setup(t);
+  const reference = join(content, '../reference');
+  for (const code of ['PMO0', 'PDRU', 'BKD1']) await icon(reference, 'dwarves', code, code === 'PMO0' ? banner : cup, '#000');
+  await icon(reference, 'orcs', 'PMO0', banner, '#520');
+  await upgrades.add({ ...brewery, slot: 'morale-1', drawing: await square('red') });
+  const from = 'dwarves/brewery/upgrade/morale-1';
+  assert.deepEqual((await upgrades.share({ race: 'dwarves', code: 'PMO0', from, title: 'Banner', races: ['orcs'] })).map(({ race, id }) => race + '/' + id), ['orcs/morale-1']);
+  assert.ok((await game('morale-1', 'orcs')).length);
+  await assert.rejects(upgrades.share({ race: 'orcs', code: 'NONE', from }), { status: 404 });
+  await assert.rejects(upgrades.share({ race: 'dwarves', code: 'PMO0', from: 'dwarves/brewery/upgrade/none' }), { status: 404 });
+});

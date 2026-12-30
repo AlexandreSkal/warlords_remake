@@ -40,6 +40,12 @@ request for one stage of one unit.
   look at and what to decide. A question ends the turn; the answer arrives as
   the next message.
 
+## Self-approval: only the Humans, only in T607
+
+Owner, 2026-12-28 (chat): as a test with one civilization, the agent of T607 approves its own art of `humans/**` and goes on
+to the next step. Rules and the list of what it approved: `tasks/T607-humans-autonomous-flow.md`. The same for the
+concepts of the other units of the Barbarians, only in T627 (owner, 2026-12-29). Everywhere else the owner approves.
+
 ## How the owner switches
 
 - To Claude: open Claude Code in the repository and ask for the work, or press a

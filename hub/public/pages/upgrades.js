@@ -36,7 +36,7 @@ export default async function render() {
       const art = building.unit && { race, unit: building.unit };
       const run = art && runs.runs.find(entry => entry.track === 'upgrades' && entry.race === race && entry.unit === art.unit);
       return el('section', { class: 'panel', 'aria-label': name }, el('h2', {}, art ? link(name, artUrl(race, art.unit) + '#upgrades') : name),
-        el('p', { class: 'muted' }, building.made + ' of ' + building.total + (art ? '' : '. They come when you start this building.')),
+        el('p', { class: 'muted' }, building.made + ' of ' + building.total + (art || building.state === 'done' ? '' : '. They come when you start this building.')),
         upgradeCards(building.items), ...(art ? upgradeWork(art, building, { run, paired: runs.paired, done: () => draw(true) }) : []));
     }));
   }

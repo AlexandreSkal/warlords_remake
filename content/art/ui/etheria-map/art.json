@@ -1,0 +1,542 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "ui",
+  "unit": "etheria-map",
+  "name": "Map of Etheria",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:58:56.192Z",
+          "author": "claude",
+          "note": "The 67 provinces of WBC2 in the middle, untouched, and 51 new ones round them (gold names in provinces). Real 3D terrain in Blender, with a height map for Unreal. centre is the camera of the WBC2 screen.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 394921,
+              "sha256": "393fbbb455014d7da45ec00ee25b8db63a36ea67b64199fa6de5d88d536c1943"
+            },
+            {
+              "name": "above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 888827,
+              "sha256": "52b061281e5eac23cce7ed16efb7de6c5852b6126d372a321fd39e199b7d2cea"
+            },
+            {
+              "name": "centre.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 698310,
+              "sha256": "2db1fd66561324d4458536d0656415465cb24e26171be4a8677ec6a7734c0be8"
+            },
+            {
+              "name": "provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1107534,
+              "sha256": "6b85dab9899b8d7ae88d1f8f673f5cd4d1bc690a9c542e777bf87597fb62c71b"
+            },
+            {
+              "name": "near-south.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 565703,
+              "sha256": "58c0c3fdbcf7734868a2a7186a0e6f4ed18e13d8bfb7e433c7fcb786cfa1944f"
+            },
+            {
+              "name": "near-west.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 430752,
+              "sha256": "18414f65ec7b8affb6c061af2064b1fe155ac738f859fda7f5d6676644cdf76f"
+            },
+            {
+              "name": "near-east.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 405155,
+              "sha256": "8321e311af7b37dcc6cef29f7f81dd76cd1b5479325212e545ca89f4d54749a9"
+            },
+            {
+              "name": "near-marches.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 555738,
+              "sha256": "3ef703caf98e806e7e80b3009df1bd7005d8c72f03d4358b068da78e45154e78"
+            },
+            {
+              "name": "near-north.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 213272,
+              "sha256": "27f91cbd8cfe10d91666173c2754d9dc451745581f7ae67526348e13291dee83"
+            },
+            {
+              "name": "near-heart.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 606943,
+              "sha256": "08b62f26b1ecae0a9d3c705625a21b0ba6e327a342761f2f4a640da5dc20c5e1"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Terreno 3D"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:58:56.673Z",
+          "author": "claude",
+          "note": "The same land, finished by GPT Image 2.5 in Tripo Studio from the renders of option A. A picture, not a model: the look to aim at, or the picture of the campaign screen.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 711085,
+              "sha256": "c1d16d9bd88a26558a6fa6984fc712e6aaef16d83926277e90c12d609c91ace3"
+            },
+            {
+              "name": "above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 539991,
+              "sha256": "f03aec6e31e74a4e25966d5b9e7fc80310a0814b8fb75871c6c07c29725fdeea"
+            },
+            {
+              "name": "centre.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 749174,
+              "sha256": "0fdd040c4640009d240a16eaad1cf2c66ba41baf7d2eb11219c8113b8bc489c3"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VB01"
+        }
+      ],
+      "title": "Acabamento Tripo"
+    },
+    "concept/option-c": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T18:48:39.392Z",
+          "author": "claude",
+          "note": "Second round (owner, 2026-12-29): the mountains of WBC2 are the frame and the land grows inside them; more rivers; a climate for each civilization round its castle. 116 provinces, 49 new.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1045976,
+              "sha256": "962d87bc20ab2d9334973094fa8c27e2680ca6064cc6723047ff1834198c75c7"
+            },
+            {
+              "name": "02-provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 2201076,
+              "sha256": "53085bdd88fdfed7f2c8ffbb826d386cf6884439c8e9178a817d2b7ef0f7bf07"
+            },
+            {
+              "name": "03-above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1828438,
+              "sha256": "56e76e1eed85bc877bf10f29b7306477b6b33c22eb3ca0e9251da3d9d5e3cc88"
+            },
+            {
+              "name": "04-steep.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 741104,
+              "sha256": "80d83e3e9aa90a434077551fb9134c2334f6df50192c3c3584b5962ced93716b"
+            },
+            {
+              "name": "05-near-undead.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 376933,
+              "sha256": "aa6506f007f69dbf6838917bb91af2ab24dc99273be8777d82ef190335f76ddb"
+            },
+            {
+              "name": "06-near-daemons.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 432784,
+              "sha256": "dbaf69eace9216b8d2d7bcba3407920fc6363f31ddcb806a1b9f8e90017f3aef"
+            },
+            {
+              "name": "07-near-fey.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 561736,
+              "sha256": "6725395d9109d47552bfd76aefd546ed6ccc91fd4c7d2c446af07ff015db0dfc"
+            },
+            {
+              "name": "08-near-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 536120,
+              "sha256": "5641db703ee90e5ce61ad64c03e5f8dc6e511426e4ae6cd60430c01826642091"
+            },
+            {
+              "name": "09-near-humans.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 817724,
+              "sha256": "4d2f89ced1e33e6d63246b24ea7d71fab61da0b949aa5356ec8f3231387de125"
+            },
+            {
+              "name": "10-near-minotaurs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 527787,
+              "sha256": "728a4bd6c80c683a5b598e5875afbc16545da26d952989e37ac51f2dbc15bae4"
+            },
+            {
+              "name": "11-near-barbarians.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 473749,
+              "sha256": "d6d943bcba602e8c57b4fb10c27eb2d797dd8872a7a92df747731ef12b2ba505"
+            },
+            {
+              "name": "12-near-dwarves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 650195,
+              "sha256": "3d3354b1b099da45f29f313030acddd7d058276abe6cef26f27ad7f85bb4e6e9"
+            },
+            {
+              "name": "13-near-orcs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 469245,
+              "sha256": "6b5e5dab85247dcb905fdb97aa22a167ce4ea185a3f8815ddf86712c0cf51341"
+            },
+            {
+              "name": "14-near-coal.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 561291,
+              "sha256": "96f256ab653d1033ec8894872acee0f5e88edfde0ceedc4e384ab3275200c160"
+            },
+            {
+              "name": "15-near-plague.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 521940,
+              "sha256": "700b4f189acfa74d0f38f3f79b361413d4a31d6c84d4ac6958e3010f572e9ab0"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T20:37:01.211Z",
+          "author": "claude",
+          "note": "Owner, 2026-12-29: the isle of the Fey larger, the broken isles south of it theirs too and closer; High Elves more silver; more woods for High Elves and Wood Elves. 117 provinces, 50 new.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1067723,
+              "sha256": "74da895ac4aa38f329afe73791d6cc0bc5b300184fe6adaee90fb8de3a456004"
+            },
+            {
+              "name": "02-provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 2244847,
+              "sha256": "e79ccef97a2d77694da083d3da92579ced0a443fdb3e1aac65fc7cdb252e7a01"
+            },
+            {
+              "name": "03-above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1889284,
+              "sha256": "826e535d969bcc01de5a54902b91b70b3b65fec625c1a5dff215915679853bd4"
+            },
+            {
+              "name": "04-steep.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 507497,
+              "sha256": "b34c2238ea9d33ac3860c38be3d83c36473db965f7309ae095b1bcf44a67a881"
+            },
+            {
+              "name": "05-near-fey.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 625465,
+              "sha256": "ed8c95926b7450b85b35e7fa5628260717c0262046cf8160724868a57d0c618e"
+            },
+            {
+              "name": "06-near-silver.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 678515,
+              "sha256": "1d327d6bbe4befb98e43513392d413a00dcaf490d267417e8c5a9362f4ced366"
+            },
+            {
+              "name": "07-near-woods.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 836351,
+              "sha256": "4bedfe1a88b4a534a39ab8e60a242963cdadaec59a07cddf2aafa8296f3fa614"
+            },
+            {
+              "name": "08-near-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 576471,
+              "sha256": "de2dab9dbd5b974ac9b63e8e6ad6f021c2bc476c6c318290aee3e7e7d953facb"
+            },
+            {
+              "name": "09-near-undead.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 390664,
+              "sha256": "e1eac44b1a907f674c04e88003c93e9e619883bf204e5b68310c1913b9d063fd"
+            },
+            {
+              "name": "10-near-daemons.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 426565,
+              "sha256": "06705c489bfe79a5f255e73292bc1937e965ad70b6fc5b02df5491c506d45328"
+            },
+            {
+              "name": "11-near-humans.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 836162,
+              "sha256": "a8149caa2460093c3ea963b1beb60f28e762344a61cfa83272c5906c34ce5ad4"
+            },
+            {
+              "name": "12-near-minotaurs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 530046,
+              "sha256": "3b72d2352c3e0e432838577ea10f8696f9c2e148a338ca7714a7c51df561bfa6"
+            },
+            {
+              "name": "13-near-barbarians.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 479018,
+              "sha256": "351b3065167dd41b9edd9ad3463f84eab91ec3fbbb6cd6379fa7b3bedd914204"
+            },
+            {
+              "name": "14-near-dwarves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 650410,
+              "sha256": "7a11832804b00162dbcebd5166183d9609653f48c24d642cad3ffb798bc7a646"
+            },
+            {
+              "name": "15-near-orcs.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 469620,
+              "sha256": "a1f5b9f11d180a1d2f3b355ef6d706e7095986bac223801e76fee383c715d378"
+            },
+            {
+              "name": "16-near-coal.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 566378,
+              "sha256": "78e0b0de694b3c1f863bd2e82d7d0bcc6fb161a108e8753c9a7223ac5cb40bf4"
+            },
+            {
+              "name": "17-near-plague.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 520711,
+              "sha256": "e7d592eb308c8edf5d3c2e1f07686c4a12e5df45631fb02f93d6246252de01b0"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T20:47:27.566Z",
+          "author": "claude",
+          "note": "Owner, 2026-12-29: High Elves are a green forest with golden trees, no longer silver; Solhaven is dark like the Dark Elves, and the heart of their isle is green forest. Near views only of what changed; the others are in v002.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1099399,
+              "sha256": "2558d8a79af8b45c5ad3c8cad32a3811c33079d65e6012c1b0253c4e1fb9a266"
+            },
+            {
+              "name": "02-provinces.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 2251274,
+              "sha256": "e6a646e94bcb5ce9a45083dc74bd698e08bcce3dfe338cb77f781cc359dda318"
+            },
+            {
+              "name": "03-above.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1951706,
+              "sha256": "52d02d490c32402f961d5b28c117da75713b7ed7f7c87291b4d6bb8e1f6f7322"
+            },
+            {
+              "name": "04-steep.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 520712,
+              "sha256": "19dcae26a8d7a9d1d638baed2e2d9fe896b6300b66756875047b802bbb57d111"
+            },
+            {
+              "name": "05-near-high-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 1206755,
+              "sha256": "fb46987cf2e0f7338329bd20859806c6e76f2f70d6a3ea649822165ba40df0a8"
+            },
+            {
+              "name": "06-near-dark-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 660916,
+              "sha256": "4bd8e3028fe9965bcd8ff85c9ee64bce8ddd385bd75e1f1c8ad7703337320fae"
+            },
+            {
+              "name": "07-near-wood-elves.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 888839,
+              "sha256": "e8edcfa0f3d2d9aaf81362411ea0a573b6fcd2a02c1735d200040f8de3fd6765"
+            },
+            {
+              "name": "08-near-fey.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 641000,
+              "sha256": "f14870e5e8a2e8452a073c53a13d8e9737dd5e5b126c6221fdbd366801cb132a"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC03"
+        }
+      ],
+      "title": "Crescido por dentro, 3D"
+    },
+    "concept/option-d": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T20:11:19.400Z",
+          "author": "claude",
+          "note": "Option C finished in Tripo Studio (GPT Image 2.5, free picture). Same geography; a picture, not 3D.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-tripo.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3679719,
+              "sha256": "867f6e540475207c7696f917f9d1b8d7a07735d96f91c5eed9953ffd51a8e19e"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v001"
+          ],
+          "code": "VD01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T20:37:02.109Z",
+          "author": "claude",
+          "note": "Option C v002 finished in Tripo Studio (GPT Image 2.5, free picture).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-tripo.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3771633,
+              "sha256": "8403193da259e9ebb56b8180028e1615e3e8f815904c04dbd81a4c78549a56da"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v002"
+          ],
+          "code": "VD02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-29T20:47:27.921Z",
+          "author": "claude",
+          "note": "Option C v003 finished in Tripo Studio (GPT Image 2.5, free picture).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-tripo.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3671147,
+              "sha256": "0ac708f4bd68fe0e9b1069f10286e506e5e2fe6b1c150373abab2e42212a4689"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v003"
+          ],
+          "code": "VD03"
+        }
+      ],
+      "title": "Crescido por dentro, acabamento Tripo"
+    }
+  }
+}

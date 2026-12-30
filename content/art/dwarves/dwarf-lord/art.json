@@ -1722,6 +1722,69 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:43:24.099Z",
+          "author": "claude",
+          "note": "While he converts, as in WBC2: lets go with the left hand, lifts the poleaxe upright before his chest, leans it 46 degrees to his right, brings it back over the middle and down; loop of 72 frames (T615)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 430097,
+              "sha256": "a3f1760a79e84dfac104f8ee34769d1660d78ac3ccd9f57035f229c25a561779"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432222,
+              "sha256": "cbab90252b163b5e39746675ee0476d2bd4bcbc804cb3a709171b01e7c32411f"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 472211,
+              "sha256": "fcad0ba593095f2a39b690a8fcc7335cfa1eb1adeac14f19bd03d7be9a9167b4"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1362644,
+              "sha256": "949cfea626e8fcbd418255175484b8810f5706c2a3368ee9f0ca0055f77e262b"
+            },
+            {
+              "name": "A_DwarfLord_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 295436,
+              "sha256": "5153b29dde4d4f4bd3c3506d9bbf92c6edca47ff402a94259e3985c18a71f31e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-lord/animation/make_clips.py; 24 fps, in place"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes on the clip and the FBX; compared with the WBC2 frames by the author only"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

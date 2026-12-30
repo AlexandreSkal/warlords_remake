@@ -1,0 +1,15 @@
+ONE square picture for a card of a fantasy strategy game. It stands in one row with images 1 and 2, finished cards of the same set, and must look like the work of the same painter on the same day.
+
+Images 1 and 2 are the STYLE and the PLACE: rich oil painting, crisp shapes, realistic worn materials, dramatic light, deep saturated colours; one big dark blue mountain, soft and simple, with golden light on its ridge, under a dusky blue sky. Take their technique, light, colours, framing and size of the figure. Never their persons, clothes or weapons.
+Image 3 is the DESIGN sheet of the man to paint: his face, body, paint, clothes and weapons. Never its poses, its white studio light or its photographic look.
+Image 4, small and blurred, is this warrior in the old game: it gives the pose.
+
+THE MAN: a spear warrior of the Barbarians, about thirty, heavily muscled, bony hard face, thick black hair to the nape. Blue war paint: one stroke across the eyes, and his own right half of chest, belly and shoulder, worn thin over the skin so that the muscles and skin show through it; the other half is bare skin. Necklace of big fangs, gold band on the left upper arm, kilt of red-brown scaled hide with a leather belt. Long spear with a big head of pale chipped stone. On his left forearm a tall narrow shield of dark hide with a thick pale fur edge and an ivory fang at each end.
+
+POSE: as in image 4: proud and calm, body turned three quarters to the right of the picture, head turned further and looking far away to the right. The right hand holds the upright spear close beside his shoulder; the left arm is bent and carries the shield close in front of his hip, turned so that we see it at an angle, overlapping his body.
+
+LIGHT, as on images 1 and 2: warm golden low sun from the upper left models the face, chest and arms strongly; deep brown and blue shadow on the other side; a thin cool light along the shadow edge. The shield and spear throw their shadows on him. The same light gilds the ridge behind, so that he stands in that place.
+
+PLACE: a high mountain pass at dusk: one large dark blue mountain behind him with a little snow on the ridge, dark slope below, almost black at the low edge. Two or three large soft shapes, much darker than he is. No falling snow, no crags, no small detail.
+
+FRAMING: seen from slightly below, from the knees up, large: head near the top, shoulders and weapons fill the width. The stone spear head is whole inside the picture. It is read as small as 60 pixels: one strong compact shape. The low fifth is quiet. No other people, no frame, border, text, number or signature.

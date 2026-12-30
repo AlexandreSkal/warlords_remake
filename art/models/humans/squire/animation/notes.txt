@@ -1,0 +1,6 @@
+Walk: Easy steps, the bow level at his side, after sheet w; for when he is slowed
+Run: The way to move in the match at his balance speed; WBC2 has only the walk
+Idle: The bow level in the left hand, the right arm hangs, as WBC2 holds him; the breathing is ours
+Attack: Takes an arrow from the quiver, draws to the cheek and lets go on frame 25 of 42; string and arrow move
+IdleScout: Sets the bow upright and shades his eyes to look around
+Death: Struck, drops to his knees and falls on his face; the bow lands beside him

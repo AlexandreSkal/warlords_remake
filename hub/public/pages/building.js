@@ -5,6 +5,7 @@ import { buildingArt } from '../components/art-panel.js';
 import { asyncPanel } from '../components/panel.js';
 import { commentButton } from '../components/comments.js';
 import { entityColumns, entitySection, recordFields } from '../components/entity.js';
+import { evolutionPart, loadEvolution } from '../components/building-evolution.js';
 import { emptyPage } from '../components/empty-page.js';
 import { heading, missing } from '../components/page.js';
 import { referencePanel } from '../components/reference-panel.js';
@@ -115,10 +116,11 @@ export default async function render({ race, building: id }) {
   const owner = data.races.find(record => record.id === race);
   const building = data.buildings.find(record => record.race === race && record.id === id) ??
     (owner?.sharedBuildings?.includes(id) && data.buildings.find(record => !record.race && record.id === id));
+  const card = entry && recordCard(catalog, 'buildings', entry, evolutionPart(race, entry, await loadEvolution(race)));
   if (entry && !building) {
     heading(entry.name);
     const { picker, panel } = await buildingArt(race, id, entry.name, entry);
-    main.append(picker ?? '', recordCard(catalog, 'buildings', entry), panel);
+    main.append(picker ?? '', card, panel);
     return;
   }
   if (!owner && data.races.length) return missing('Races', '/races');
@@ -127,7 +129,7 @@ export default async function render({ race, building: id }) {
   heading(building.name, building.path, building.draft);
   const { picker, panel } = await buildingArt(race, id, building.name, building);
   main.append(picker ?? '');
-  if (entry) main.append(recordCard(catalog, 'buildings', entry));
+  if (card) main.append(card);
   main.append(panel);
   if (!building.race) main.append(el('p', {}, 'Shared'));
   main.append(link('Race tech tree', '/races/' + race + '/tech-tree'));

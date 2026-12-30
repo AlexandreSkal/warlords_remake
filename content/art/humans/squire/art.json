@@ -1,0 +1,1246 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "squire",
+  "name": "Squire",
+  "unitId": "squire",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.078Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1283747,
+              "sha256": "ded534b380a3bcbb3e81fbd8a74fa5534a3ea5a5748f57513013e47e73794750"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2594295,
+              "sha256": "9d45bfeda8d20adbb062ccfa9a4e4f7cb6ba63b13b8f8862d3f33229eedb974e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Gorro de Pluma"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.276Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1254587,
+              "sha256": "8c2103868a87bf71967a3c4c51e058e7077f32b3a0cd689b163df5ed0ac8c8e4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2517821,
+              "sha256": "d988b0f7081ea276cdaf1946de030057124f455a53b635b348f222546b233a7a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Arqueiro da Aldeia"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:14:15.586Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1276995,
+              "sha256": "b06db2b9c0e10c2c6c0a7bd202cbf5fcf5aba7944a717d6249ebbce89e57bd38"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2539362,
+              "sha256": "ec34e04f5df62cc8f4fd9d43b362db219df3b415d536f38f210e9846a666e906"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of parts.txt is there"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Manto Curto"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.439Z",
+          "author": "claude",
+          "note": "Strict front, empty hands. The battle is that of the option: same design",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1271815,
+              "sha256": "ab58b4cb721d0d8666b702ad5bcc38839f41bfc6e5ec58b968d32921c892d14b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2594295,
+              "sha256": "9d45bfeda8d20adbb062ccfa9a4e4f7cb6ba63b13b8f8862d3f33229eedb974e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.740Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268846,
+              "sha256": "e147bdf1409d0bfa7cffe8de49a043230bb6a8ba20277ed5922f29d81bc57995"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:21:44.880Z",
+          "author": "claude",
+          "note": "Right side: the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1268846,
+              "sha256": "e147bdf1409d0bfa7cffe8de49a043230bb6a8ba20277ed5922f29d81bc57995"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780986,
+              "sha256": "bbaa3c5adf7a9c096edba86b43ef0cf8c26d29ed674b433af095cd1ab1fba7af"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1164708,
+              "sha256": "054854a5f5eb181084f9e253a162f940ca9e2473ce643de3671a3c53752b91a2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 780907,
+              "sha256": "3a713d37b700826601e8bf1d658a6eb4ee977d78d73119a5abbbcf0c57a2a025"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against parts.txt"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:31:23.001Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 61442,
+              "sha256": "3a5207a850b6e7ff7f94ad71de74b5973696f4a50662b5ea9efaa0075328ea36"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34466,
+              "sha256": "ba35c71be296d708e1bffcda97e2b32a8cf824dd828679e6cc1389f15761a6ed"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 77826,
+              "sha256": "294f4dd1666480b743aab4dcf13b4ef8c26b711de9c2358078f8abf44f1aa474"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 40626,
+              "sha256": "54d8f0cfba43d5268cbb8844d5c71fc827f7ffe730e07ef0ee4a3583c8fd2733"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 138274,
+              "sha256": "3d39fdde32528f3b7dc44edd2df96df1937f99a79396a6de17680e36229e58c2"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 71926,
+              "sha256": "6c087ad7ef0c471cd1d7843ea816862a5a5cfc006396ba983c20e2a2cfecc200"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 62936,
+              "sha256": "708624eff0690848f79674eb187b1c5a540d55b8c3f34553e2612f0e89871bab"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 32966,
+              "sha256": "1f4301dd1a3eb207b9cd0bd38a3306b31824e7e3d54be901b281e5d851ef5f66"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 105870,
+              "sha256": "8d870c0df0b682e6211b4c0e04dde7affa2b463940c2d2b29bf38b770f4a0f7b"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54444,
+              "sha256": "0106a5ed067f034a4fbcedb1cce86ebb66cc61e198acaf5d06dccc6f17f4349a"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 99802,
+              "sha256": "873ff703802cbb6c46b2075ef6d8f89c19095854bd7af4427a7f090f937d008d"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 51282,
+              "sha256": "a52030b4f3688c6b1d6c32b83bf57a3ca182a1e5a8d7f5b8ce74270d19cde777"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 117292,
+              "sha256": "d48f027475c6f9c122794d673aa6de47780597140ce98a5c860f1e697a7774ed"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 59792,
+              "sha256": "50f4e16c6f456c9fe6b0ce69aef77dfe1e8afcaf0b716b1e91602e6af884eada"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:47:19.756Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 362354,
+              "sha256": "24725247c93a26490afda46c169006fd4dec7e28930511dbb12e705e84993dba"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/squire/light/make_bow.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Short bow curved back at the ends, dark grip, as in parts.txt"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:47:20.175Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 362354,
+              "sha256": "24725247c93a26490afda46c169006fd4dec7e28930511dbb12e705e84993dba"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 421702,
+              "sha256": "e23ada72468ea9cfe4471d96e78f2ab49f89a73ae7aa1fd8eb9059f978a19982"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 363572,
+              "sha256": "55f8f252755f0166efaf43c288dce6d3e4c0bb35d68f16e16b4df9d2232b2b43"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 422398,
+              "sha256": "96f3a4728ec05c588b0d47a7271c0b101f62805a535ea51dee04c6285dc5f2a3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/squire/light/make_bow.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Short bow curved back at the ends, dark grip, as in parts.txt"
+          },
+          "sources": [
+            "concept/bow@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:47:21.406Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 41445988,
+              "sha256": "4335881a144c9f8baddca39c8fab91607b1a34be3f53feaf6502a6ac1dae2308"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1264779,
+              "sha256": "5b182f5658e4cb19e0f25ada329ab09e18d81f16bedc5efe9f613ef1c4fad223"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1264632,
+              "sha256": "15b3838e825ca854db09165534379dde5140d2dd03534d39485cefbd2aa8bb13"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1277951,
+              "sha256": "d93e5fa29177938e6b4592370e3fd6b3161085e4b8e4540ab35c6aa29090a5fc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1208376,
+              "sha256": "3218dcd4bb058f4e35596a48667fe3b3d37313120d22ccf2ddd644c925d2c047"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1203720,
+              "sha256": "9a26e3b9d8a1bd376a523c375d69c773f671c3eb7cde5e8f839bc2a5382b657c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:47:23.172Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bow-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 166892,
+              "sha256": "d5a880ae93944e45e7a02ffd8b4d6e4c542eb4d8077df086ee988a2b25f9f011"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/squire/light/make_bow.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Solid"
+          },
+          "sources": [
+            "views/bow@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:47:23.733Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16494288,
+              "sha256": "90b4549c63336a74afc2bc2608f5d76b1fa915ae741a511dd4a585900ab88475"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1519796,
+              "sha256": "d57383e2df5f39310034d6462ceb2813c52580b96d3c9a21c0dd6bccf4b19159"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1265543,
+              "sha256": "f318058386dfc94d261d89899599d4a6b061708d4e319953c59b1ce09f3ba83f"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1264403,
+              "sha256": "fac65a645bb799b9ece2ccbdd9efb38cf65fec3524402e2d0400ca87b72d2366"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1279447,
+              "sha256": "cff6de7d5cf411b783f6b950822f3c49d99738318c4a24f92339092a0fd23e75"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1208701,
+              "sha256": "1bfe2d4cd991d219a8ac2e541e3999e116ebb06776a145754b9a96972f251f56"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:18.901Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 658818,
+              "sha256": "36ebcb21c779ccf2bdb3d7f4ce4fe7fea5dd6d457564329b686166d6f81059f1"
+            },
+            {
+              "name": "squire-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9852132,
+              "sha256": "fc50eba088a22998e4ee485abc6d5a32ec5da7bbec92368a93a6ec74ea166945"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:19.133Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 585712,
+              "sha256": "c341d45ac6163209bef75c70cf8ceafe69f4180b413695a897cdfc00fa623285"
+            },
+            {
+              "name": "squire.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9875952,
+              "sha256": "5b6d63fe773c24f73835524ade11967029dd1faa2cca64e120ed13d7a4455f48"
+            },
+            {
+              "name": "SK_Squire.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8672636,
+              "sha256": "8b9aa1cd5146faa0071623d09f7a925a254ffdc9f1eb092ecf2dd39245c59d51"
+            },
+            {
+              "name": "squire.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9557632,
+              "sha256": "831d8e5acba550cdd856e2d1b7c7dfc63900f58d71b59a0d83c2f0f659ae4ad5"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 790,
+              "sha256": "e3be78803d0ab5ec826b9e7f6b008d7c9274b8e8cccb1b8ed892f124cf9c2189"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:19.672Z",
+          "author": "claude",
+          "note": "Easy steps, the bow level at his side, after sheet w; for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 360464,
+              "sha256": "15be721f046269c50d553c81482896e532d74f0c1b709c9cd44826d398f26823"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 295834,
+              "sha256": "92ad18dc4c94e86a2b9772c70a26c412db6a62f83ee22548163a3a5d6b40708f"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 840644,
+              "sha256": "76deeae85f82d33239ffae838cbd61316fca1fc8367f003fdaa8039c8a3881df"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 892672,
+              "sha256": "a0dff392114ec9f386ff0f7ca6822758da881e484ad20803936c446ddae94d96"
+            },
+            {
+              "name": "A_Squire_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 234716,
+              "sha256": "b497a941640fd33c22a91252790822af4c83181b9ffa3de3519b410bf6464b40"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:20.064Z",
+          "author": "claude",
+          "note": "The way to move in the match at his balance speed; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 366718,
+              "sha256": "c6cebc27f9b97b1bf272289a9340ca78a8e6733ace635944876986335ef24c6c"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 320949,
+              "sha256": "658cd3a4332147c655965b39e06978692c013240b5e16ce09e4d321cb52157d1"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 889612,
+              "sha256": "85c9620dd144ed1a525afefd40db4d8c65eae7d442c42ae235eec523c86d2c9f"
+            },
+            {
+              "name": "A_Squire_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 213340,
+              "sha256": "1afad0d5ecc8d6a42f0d5002981dfc9d85f138db9dbb4b051a7dea55a6603b14"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:20.478Z",
+          "author": "claude",
+          "note": "The bow level in the left hand, the right arm hangs, as WBC2 holds him; the breathing is ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294019,
+              "sha256": "1b6fd55609ead3e2785a8d717a17f4e9632e36dee8112ad74e1262139c1bc512"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 116390,
+              "sha256": "43243b5b06b8a52846e23e816fe94436e0555e06c7c38365e6e02985045c1471"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 900036,
+              "sha256": "32d99900b676a0d94a6b28c0fd5df98339fd79bb8c6f36e135d30c14fbaef908"
+            },
+            {
+              "name": "A_Squire_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 286268,
+              "sha256": "7d65ff64be35ad43b3b447cf3561c76175447c06e62fb3f655b94adaa634de77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:21.025Z",
+          "author": "claude",
+          "note": "Takes an arrow from the quiver, draws to the cheek and lets go on frame 25 of 42; string and arrow move",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 358358,
+              "sha256": "4f0d2ccde0177049f205915ffc8f4b055a09b77a62b5e7c73aac4506f374b7a2"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 394144,
+              "sha256": "26ce237a22cc814f57f19c5e17ceb47e53a824dc63c30c48b47291dab604bbb6"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 871621,
+              "sha256": "6fdab49aecc17d51ed32445ddf81248895ccfaa7028e94af762bfdb127b9f6f0"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 898380,
+              "sha256": "fabcc0148a009dc128ca3187a517c9d7ac914f1aac76c06a58144c412d765531"
+            },
+            {
+              "name": "A_Squire_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 255836,
+              "sha256": "528fc2f9d4a2de5cc6fa8ccabfa2c126ae39b7f0ed4ad5c48b03d1142d3b1a3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-scout": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:21.424Z",
+          "author": "claude",
+          "note": "Sets the bow upright and shades his eyes to look around",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleScout-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 299624,
+              "sha256": "893138370ca61134c0dbadb8cfe4cf7d0d8dd4ca0673cc2cd1cc42c104043faa"
+            },
+            {
+              "name": "IdleScout.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 231806,
+              "sha256": "ca742c61afe9ebaa729419060bfd036f9fdbdcb7d53e7ace1d56bac4b361b78a"
+            },
+            {
+              "name": "IdleScout-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 557609,
+              "sha256": "8122a5e3f8a7dfd3fb93a98d5bfe0b38ed4e5f185e0a487cd1bf9cdb6aea219a"
+            },
+            {
+              "name": "IdleScout.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 901460,
+              "sha256": "e6cceca2a51c230cbf58996a4537b427698493825eccc1b1dcc734457cbee0ca"
+            },
+            {
+              "name": "A_Squire_IdleScout.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 301740,
+              "sha256": "19ea635214a72178700c36220030c3d36397af6103994d5b84a0f2d3b0000be1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T00:49:21.896Z",
+          "author": "claude",
+          "note": "Struck, drops to his knees and falls on his face; the bow lands beside him",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 280084,
+              "sha256": "7c6a7572ca1ea455ce91747422210e4082bad38a409d6e0a428ad032075c2b1a"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 468260,
+              "sha256": "af420d783831f70b1eef442c945a28a1f32ffb41ee8b29c75c06374e66e39d44"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1080123,
+              "sha256": "2c4e6b568a7256ff600365d2025350312df6f4767fd9ba1477f6fe0f7f0758ae"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 901640,
+              "sha256": "f0aae0a3c0873359fb3ac0c959d09e3d4305361ce6c9ba24d0675157f24ae333"
+            },
+            {
+              "name": "A_Squire_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263644,
+              "sha256": "c0df6154254076c90ee1e520a54f1cf24f1c34fe69e456e8610e9473acfb64cf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:01.509Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 78522,
+              "sha256": "2f9b06a9a64271217e6530f543ff7777661dd2f6df94740803fe67826333df19"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "squire",
+              "art": "humans/squire",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:18.409Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 154142,
+              "sha256": "659dfb54489b5d60ae3bda49b40e32c788767f1927b0392e3a3e590d28320e3d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 202026,
+              "sha256": "373d3193c51e1b49f24e218fb63bd8d9ab5d5ce443cef313a599942a563a1d1e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/squire",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "squire",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T00:14:15.926Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T00:21:44.667Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T00:21:45.316Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T00:21:45.408Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T00:47:23.546Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T00:47:25.145Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-29T00:49:19.605Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T00:49:22.555Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-29T01:00:50.689Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-29T12:37:46.040Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

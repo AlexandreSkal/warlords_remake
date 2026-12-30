@@ -43,7 +43,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "speeds": known_speeds(u),
             "wheel": u.get("wheel"),
             "forward": u.get("capsule", {}).get("forward", 0),
-            "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "death", "get_up") if k in u},
+            "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "convert", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
 USAGE = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH

@@ -1,0 +1,661 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "stable",
+  "name": "Stable",
+  "kind": "building",
+  "unitId": "bpsb",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.044Z",
+          "author": "claude",
+          "note": "The original in real materials, as a solid; in-game.png is the real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2997580,
+              "sha256": "1806fe2df47fe5d05bfe17ec5e8ce1e1f8b4b8c08a4a5b864fa4eebbed9989fe"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3841135,
+              "sha256": "4446f0ea756fc5b5fd68c37de9c11bba93f540f890f230b5c9dcaea1dde5e231"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Torre e Pátio de Ameias Azuis"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.233Z",
+          "author": "claude",
+          "note": "Option A without changes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2997580,
+              "sha256": "1806fe2df47fe5d05bfe17ec5e8ce1e1f8b4b8c08a4a5b864fa4eebbed9989fe"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3841135,
+              "sha256": "4446f0ea756fc5b5fd68c37de9c11bba93f540f890f230b5c9dcaea1dde5e231"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Stable: conceito final"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.416Z",
+          "author": "claude",
+          "note": "Straight on; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1875663,
+              "sha256": "46429c873387d45a6f2e405afa4e5132171fb43615168fd28ea822e51f8315d8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1904016,
+              "sha256": "36d03c1ef0af020b0df7cf4a0f3a162a57f86c8c29885b59cc3d030c723dfa61"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1809692,
+              "sha256": "39ec6d57fdec21f55586dc8f8e9cb36afc38930e798f5c4e9fbd7e078aa0054c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1985611,
+              "sha256": "a14ad7fd8c73be1486c4a70e67d556882144b3d0e4cc453af92f1c8bab9770e3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.671Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2831811,
+              "sha256": "6d5ef0572fae12dd0e0d3add286abd6980eec1aa4058c9626447fb116cb1c384"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2511848,
+              "sha256": "9ada78efbb87eb976d5010dad012bd3092d7c423bb15ed3fcb0989db95b9b422"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.859Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1625135,
+              "sha256": "8aad87f1b3d04f7c2c69b67d3f75cd23764d544f58ee5234c16b0d2d7b835300"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1668914,
+              "sha256": "9299a4005e762fa5077a262a55bcd7c27fa5c0092c56314097569465a64017da"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1591159,
+              "sha256": "0a4b5ba559fdd4ee8ebfdf61df3e3a162b0656ed15db7831fad5eaae6a73dcf6"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1721723,
+              "sha256": "ff409538cf247b6444d641e1eb6b208fcccc136b03b9f6df759ecd7d369f0882"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.077Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2832995,
+              "sha256": "e0041d706ee613e03ea22a32bb8a3a2503d5dd2aa9b5d486e71b2395d448d9d8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2530062,
+              "sha256": "db9caa924c8863101e1fe41dbf28a79ee413907d6932312ea52996664ca0f689"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.270Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773301,
+              "sha256": "be348ae93cbbab16e80e5038218d41305a203e61877de36d8d9fb18eb5b4289b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1798047,
+              "sha256": "6dbdb733b47512314b9bb13fb9dd8636ed872776c6c433aca6b9d7b0907b63fb"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722144,
+              "sha256": "40126799c95af1130fe47a04c2903f7d1b627486ccd27c5ec445a73ed714f52a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863378,
+              "sha256": "86c421d90de59517b005989deb0716bc9293f2b12d5ad2a0491ba0cc3628a8d4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.627Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1846623,
+              "sha256": "ab93ba875c055d290f6e31a40e6aa0658c56280b2a3ff26b914c4c2b1e8619c2"
+            },
+            {
+              "name": "stable-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8118636,
+              "sha256": "8cdb50ecf79174bd15284b5baaed59b5bdaf95b13e49d3d8986b752d31941a0a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Stable: sólido"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.839Z",
+          "author": "claude",
+          "note": "2824 triangles, one shared picture set for all the buildings of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2594131,
+              "sha256": "5d5e95e03d6091f4fa728151abea0323fe6229e01ef17606ac4aa4a09cdf0e34"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1785966,
+              "sha256": "7723b7adc474ba30533b17d1572de258f3b7ecc9422eaa3113c4b663a830e7f9"
+            },
+            {
+              "name": "stable-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5873436,
+              "sha256": "a06d10e0ea6a273ecfed493fcbb7d8ddfccf18e4e82f8d8f51c3d3e5f30b2b87"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Stable pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.095Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2511848,
+              "sha256": "9ada78efbb87eb976d5010dad012bd3092d7c423bb15ed3fcb0989db95b9b422"
+            },
+            {
+              "name": "stable-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6637432,
+              "sha256": "26fff30d1be61181c0021dd00cf6c796753e8646fcd9b4cbd1328bf19bb5eb42"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.289Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2530062,
+              "sha256": "db9caa924c8863101e1fe41dbf28a79ee413907d6932312ea52996664ca0f689"
+            },
+            {
+              "name": "stable-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7065508,
+              "sha256": "e56bd4271e23d0c99b712dc2f666512aeefb0fd0ce7b44dd75f794ff109c348d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.498Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 720357,
+              "sha256": "5c18196c9f3ca2a62ca6bda905e3cbb605a8758128193030b560f55e09e37305"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.624Z",
+          "author": "claude",
+          "note": "In a match of the Humans, beside their units; built by key and by button in Warlords.Game.Humans.Screen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3841135,
+              "sha256": "4446f0ea756fc5b5fd68c37de9c11bba93f540f890f230b5c9dcaea1dde5e231"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "No jogo"
+    },
+    "upgrade/warhorse": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:51.154Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 169159,
+              "sha256": "74c6eb09faf9906cc162e399c178c4cc4a0d66f75b55275b853a52812929eaa5"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 204908,
+              "sha256": "ff9a3b02ab681f8521c1a96b7256337669f04cd16fe25de4e762d63488138f7b"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "warhorse",
+              "code": "PWAR"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Warhorse"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:14.824Z",
+          "author": "hub",
+          "note": "From model/light v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 126784,
+              "sha256": "0d96c4931df5e74f6f871809090567b9ac27576b7bef832306d0026468e650ae"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "stable",
+              "art": "humans/stable",
+              "turn": 285,
+              "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:18.629Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 140054,
+              "sha256": "5786cc1fdc685d30ff890ef631483459b529de4890730f2f6f52cd6cf3bf8c0d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 249762,
+              "sha256": "11e089dee288334c554af950dca28bc476f58f431fd4fc88caf445ec6699ce0a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/stable",
+              "turn": 285,
+              "up": 32,
+              "id": "stable",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  }
+}

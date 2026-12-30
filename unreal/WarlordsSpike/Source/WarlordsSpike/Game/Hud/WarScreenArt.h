@@ -32,6 +32,8 @@ struct FWarScreenArt
 	 */
 	void Wear(FName Race, TArray<TObjectPtr<UTexture2D>>& Pictures);
 	FName Wears() const { return Worn; }
+	/** The hero whom the pictures hero and body show: that of the race it wears, or the Dwarf, who stands in for a race without its own (T607). */
+	bool IsHero(FName Type) const { return Type == Hero; }
 	/** Its pages open under a frieze, with their tabs in the middle and the open one on a bright plate; without it, a strip. */
 	bool HasFrieze() const { return bFrieze; }
 
@@ -75,6 +77,7 @@ private:
 	TMap<FName, TSharedPtr<FSlateBrush>> Brushes;
 	TMap<FName, FSlateBrush> Bald; // the brushes as they are without a race
 	FName Worn;
+	FName Hero = TEXT("dwarf-hero");
 	bool bFrieze = false;
 	TMap<FName, TSharedPtr<FSlateBrush>> Faces;
 	TMap<const FSlateBrush*, TArray<TSharedPtr<FSlateBrush>>> Paintings;

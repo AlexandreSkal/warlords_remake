@@ -12,7 +12,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam, Magic };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight };
@@ -23,11 +23,15 @@ enum class EWarShock : uint8 { Ring, Creep };
 /** The colour of what a body bleeds; the materials know it by its number. */
 enum class EWarBlood : uint8 { Red, Black, Green };
 
+/** The colour of what a mage throws; the material knows it by its number (T607). */
+enum class EWarMagic : uint8 { Blue, White, Black };
+
 /** One puff as it is born. A Jet is a whole breath, from its first flame to the last: Speed is its way in cm, Falls how
  * many seconds it pours and Strength its length in parts of the 8 m its film shows. A Billow is a ball of fire that boils and turns to smoke.
  * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed.
  * A Beam is lightning that stands from At to At + Speed, straight as a rod, for as long as it lives.
  * A Bolt is one flash of lightning from At to At + Speed, on a card Size wide. An Orb is a ball of it, a Glow only its light; an Orb of Strength 2 bursts.
+ * Magic is a glowing wisp; its Strength is its EWarMagic and, behind the point, how strong it is.
  * A Spark of Strength 2 is blue. The graphics card does the rest until it is gone. */
 struct FWarPuff
 {
@@ -69,6 +73,10 @@ public:
 	/** Rings of lightning that open on the ground now. */
 	int32 Rings() const;
 	EWarBlood BloodOf(const UWarBody& Body) const;
+	/** The colour of the magic of a type, from the settings. */
+	EWarMagic MagicOf(FName Type) const;
+	/** Lights of lightning and magic that still go out. */
+	int32 Lights() const { return Flashes.Num(); }
 
 	/** What the player chose: 0 none, 1 some, 2 much. */
 	static int32 Blood();
@@ -87,6 +95,8 @@ public:
 	/** Where lightning strikes; a Ring wider than 0 opens on the ground, so many cm. */
 	void Strike(const FVector& At, float Size, float Ring);
 	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
+	/** Where the magic of a mage strikes. */
+	void Flare(const FVector& At, EWarMagic Colour, float Size = 1.f);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
@@ -109,7 +119,7 @@ private:
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
 	struct FOverload { FVector At, Ground; double Born = 0.0; float Seconds = 0.f, Owed = 0.f; int32 Stage = 0; };
 	/** A light that goes out by itself. */
-	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; };
+	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; FLinearColor Colour = FLinearColor(0.22f, 0.5f, 1.f); };
 	/** A lamp that shines on what stands around a breath or a flash. */
 	void Shine(const FVector& At, float Strength, const FLinearColor& Colour = FLinearColor(1.f, 0.36f, 0.08f), float Reach = 900.f);
 	/** One flash of lightning between two places. */
@@ -123,6 +133,8 @@ private:
 	bool Hidden(const FVector& At) const;
 	/** The arcs and the tail of a ball of lightning in the air. */
 	void Crackle(const FWarShot& Shot, float DeltaTime);
+	/** The heart and the tail of magic in the air. */
+	void Weave(const FWarShot& Shot, float DeltaTime);
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
@@ -152,6 +164,7 @@ private:
 	TMap<uint32, int32> Flying;  // the shots in the air, by the line of each
 	TArray<TWeakObjectPtr<AActor>> Fallen; // oldest first
 	TMap<FName, EWarBlood> BloodOfRace, BloodOfUnit;
+	TMap<FName, EWarMagic> MagicOfUnit;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
 	TArray<FCrumbling> Crumbles;

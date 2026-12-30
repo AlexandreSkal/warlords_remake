@@ -38,14 +38,35 @@ Some files named `.bmp` are really `RL`/`RS` sprites (`AEIXi.bmp`,
 sheet (large portrait on top, small buttons below); the top block is used as
 the icon. Other suffixes are animation sheets, 8 direction rows each: none =
 stand, `w` walk, `f` fight, `d` death, `a` ambient (seen in ADSX, T172;
-in ADIX he knocks the axe on the shield, T179); `c`
-and `z` are not mapped yet.
+in ADIX he knocks the axe on the shield, T179), `s` cast (heroes), `c` converts a
+building (T608); `z` is not mapped yet.
 
-`GameData/<CODE>.ani` (seen in ADSX, AEIX, ADIX, ADBX) has five 26-byte
-records in the order stand, walk, fight, death, ambient: byte 0 present, byte 1
+`GameData/<CODE>.ani` (seen in ADSX, AEIX, ADIX, ADBX) has nine 26-byte
+records in the order stand, walk, fight, death, ambient, one never present in the converters, convert, cast, interface (from the
+file sizes of the 27 converters, T608): byte 0 present, byte 1
 frame count, then u16 values with hotspot x/y and cell width/height. The last
 u16 of the fight record looks like the hit frame (ADSX 10, ADIX 8, ADBX 6,
 AEIX 5). Milliseconds per frame: not found.
+
+## The converting sheets (T608)
+
+27 units have a sheet `c`, and exactly the same 27 have a voice line `Conversion`; the manual names the generals and the
+Phoenix among them. They have the rule `conversion` in `content/balance/units/` (four heroes have no balance sheet). The
+sheet has one direction only, facing the player; it begins and ends standing.
+
+| Units | What they do |
+|---|---|
+| The 12 heroes: AAHX, ABHX, ADHX, AEHX, AFHX, AHHX, AKHX, AMHX, AOHX, AUHX, AVHX, AWHX | lift the standard, wave it to both sides, plant it again |
+| Dwarf Lord ADGX | lifts the poleaxe upright and swings it to both sides, 32 frames |
+| Reaver ABGX | lays his weapon down, stands up without it, takes it again |
+| Blackguard AKGX, Moonguard AEGX | raise the weapon; it glows (AEGX) or he burns (AKGX) |
+| Minotaur King AMGX | raises an arm high, then bends down |
+| Giant AOGX | lays the mace over his shoulders |
+| Bronze Golem AAGX, Banshee AFGX, Vampire AUGX | move or spread their arms, the Vampire his cloak |
+| Mages AHGB, AHGR, AHGW, Summoner AVGX, Dryad AWGX | a gesture of magic; sparks on the Dryad |
+| Phoenix AAPH | beats its wings among sparks |
+
+Seen in six frames of each, not in motion, but for ADHX and ADGX.
 
 ## Other icon sources
 

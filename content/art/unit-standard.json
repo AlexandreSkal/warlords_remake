@@ -10,7 +10,7 @@
     { "id": "tripo", "name": "High detail model", "tool": "Tripo", "rule": "Generate body and gear in high detail. This model is only the source of the detail; it never goes into the game.", "needs": [{"slot": "model/body"}] },
     { "id": "light", "name": "Light model", "tool": "Tripo or Blender", "rule": "Make a low poly version of the same shape.", "needs": [{"slot": "model/light"}] },
     { "id": "blender", "name": "Bake, join and rig", "tool": "Blender", "rule": "Bake the detail into the texture, join body and gear into one mesh with one material, use the shared skeleton without fingers, with root as the top bone, and keep walk clips in place. One mesh per gear tier.", "needs": [{"slot": "rig/body"}, {"slot": "model/assembled"}] },
-    { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, two ways to move (walk and run), attack and death, reused from units with the same skeleton when they fit. One of the two must fit the balance speed. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}] },
+    { "id": "animation", "name": "Animation", "tool": "Blender", "rule": "Idle, two ways to move (walk and run), attack and death, reused from units with the same skeleton when they fit. A hero, and every unit with the rule conversion, also needs the clip it plays while it converts a building (animation/convert). One of the two ways to move must fit the balance speed. Feet do not slide and gear stays in the hands.", "needs": [{"slot": "animation/idle"}, {"slot": "animation/walk"}, {"slot": "animation/attack"}, {"slot": "animation/death"}, {"slot": "animation/convert", "for": "converters"}] },
     { "id": "unreal", "name": "Far versions", "tool": "Unreal", "rule": "Import, make the lighter versions for far away, draw the unit with its army on the GPU (gpu_units.py), and reuse the skeleton and clips of similar units.", "needs": [{"unreal": "imported"}] },
     { "id": "audit", "name": "Check in the game", "tool": "Unreal and Hub", "rule": "Run art/pipeline/tools/ue_unit_audit.py and commit the result: no warning left in the Hub. The owner sees the unit in the game camera and approves model/assembled.", "needs": [{"unreal": "clean"}, {"slot": "model/assembled", "approved": true}] }
   ],
@@ -32,6 +32,7 @@
     "note": "Owner, 2026-12-23: every unit has two ways to move, and one fits its balance speed; more later. The speed is the one of the match: the WBC2 table in content/mechanics/move-speed.json with cells of 2 m (T248). A clip fits when it plays at 0.75 to 1.5 times its own speed."
   },
   "limitsNote": "Textures: approved by the owner (2026-12-23), in pixels per side; other means normal and ORM. Proposed limits (2026-12-23). To confirm with the first light unit in T151.",
+  "converting": "This unit takes over buildings: every hero does, and the units with the rule `conversion` in the balance. While it converts, the game plays `animation/convert` over and over (owner, 2026-12-28). It starts and ends as the unit stands. Look first at what this unit does in WBC2, sheet `c` (`GamePicts/<CODE>c.RLE`, one direction): every hero lifts his standard, waves it to both sides and plants it again; each general has a gesture of its own with weapon, arms or magic. So from the concept on, what it waves must be a piece of its own that the arm can lift clear of head and ground.",
   "heroes": "Common units use only the light model, also up close. Heroes may keep loose gear and more detail, with the high detail model as their nearest version (owner, 2026-12-23). Their limits are set with the first hero. Every hero carries a standard of its own, a separate piece with its own views and model (owner, 2026-12-27).",
   "art": {
     "/Game/Warlords/DwarfRunner/BP_DwarfRunnerUnit": "dwarves/dwarf-runner",
@@ -53,6 +54,11 @@
     "/Game/Warlords/Daemon/BP_DaemonUnit": "daemons/aade",
     "/Game/Warlords/DwarfBerserker/BP_DwarfBerserkerUnit": "dwarves/dwarf-berserker",
     "/Game/Warlords/Minotaur/BP_MinotaurUnit": "minotaurs/minotaur",
-    "/Game/Warlords/Peasant/BP_PeasantUnit": "humans/peasant"
+    "/Game/Warlords/Peasant/BP_PeasantUnit": "humans/peasant",
+    "/Game/Warlords/Pikeman/BP_PikemanUnit": "humans/pikeman",
+    "/Game/Warlords/Squire/BP_SquireUnit": "humans/squire",
+    "/Game/Warlords/WhiteMage/BP_WhiteMageUnit": "humans/white-mage",
+    "/Game/Warlords/RedMage/BP_RedMageUnit": "humans/red-mage",
+    "/Game/Warlords/BlackMage/BP_BlackMageUnit": "humans/black-mage"
   }
 }

@@ -5,6 +5,7 @@ uneven pieces; those at its foot stay as a ragged ring of walls, some of the oth
 
 --no-rods leaves out the thin things, as weapon racks and studs: made as thick as a wall they look like lumps (Workshop).
 Then scripts/headless.sh "scripts/ue/import_building.py <Name> --rubble"."""
+import json
 import math
 import os
 import random
@@ -20,6 +21,8 @@ args = sys.argv[sys.argv.index("--") + 1:]
 NO_RODS = "--no-rods" in args
 args = [a for a in args if a != "--no-rods"]
 SRC, NAME = args[0].rstrip("/"), os.path.basename(args[0].rstrip("/"))
+INFO = os.path.join(SRC, "building.json")
+PICTURES = json.load(open(INFO)).get("pictures", NAME) if os.path.exists(INFO) else NAME  # those it shares with others (T607)
 MOST = 7000        # triangles
 PIECES = 95        # cuts of the whole house
 THICK = .035       # of a wall, as a share of the width
@@ -256,7 +259,7 @@ if len(args) > 1:  # a look at it, with its own colours
     m.use_nodes = True
     shader = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
     t = m.node_tree.nodes.new("ShaderNodeTexImage")
-    t.image = bpy.data.images.load(os.path.abspath(os.path.join(SRC, f"T_{NAME}_color.png")))
+    t.image = bpy.data.images.load(os.path.abspath(os.path.join(os.path.dirname(SRC), PICTURES, f"T_{PICTURES}_color.png")))
     m.node_tree.links.new(t.outputs[0], shader.inputs["Base Color"])
     keep = list(heap.data.materials)
     heap.data.materials.clear()

@@ -1,4 +1,4 @@
-import { getRace, catalogGrid, destinations, regenerate } from './races.js';
+import { getRace, hasDesign, catalogGrid, destinations, regenerate } from './races.js';
 import { api } from '../api.js';
 import { main, el, cards, link, empty, list, display } from '../dom.js';
 import { heading, missing } from '../components/page.js';
@@ -40,22 +40,28 @@ export default async function render({ race: id, category }) {
   const data = await api('/api/content');
   const panels = category ? null : panelsLink(await api('/api/art').catch(() => []), id);
   const race = data.races.find(record => record.id === id);
-  if (category || !race) {
+  const catalog = await getRace(id);
+  if (category || !race || (catalog && !hasDesign(data, id))) {
     const { races } = await api('/api/navigation');
     const record = races.find(item => item.id === id);
     if (!record) return missing('Races', '/races');
     heading(category ? category[0].toUpperCase() + category.slice(1) : record.name);
-    const catalog = await getRace(id);
     if (!catalog) main.append(regenerate());
     else main.append(category === 'buildings' ? await styledGrid(catalog) : category ? catalogGrid(catalog, category) : destinations(record));
     const style = await raceStylePanel(id);
     if (style && category === 'units') main.querySelector('h1').after(el('p', {}, raceStyleLink(id)));
     else if (style && !category) main.append(style);
     if (!category) main.append(panels ?? '');
+    if (!category && race) main.append(el('details', { class: 'panel race-design' },
+      el('summary', {}, 'Design draft'), designRecord(race, data)));
     return;
   }
   heading(race.name, race.path, race.draft);
-  const style = await raceStylePanel(id);
+  main.append(catalog ? destinations(race) : '', designRecord(race, data, [await raceStylePanel(id), panels]));
+}
+
+function designRecord(race, data, art = []) {
+  const { id } = race;
   const hero = data.raceHeroes.find(record => record.race === id);
   const tiers = new Map();
   for (const unit of data.units.filter(record => record.race === id)) {
@@ -69,7 +75,7 @@ export default async function render({ race: id, category }) {
   const buildingsList = buildings.map(building => building.race
     ? link(building.name, buildingUrl(building))
     : building.name + ' (shared)');
-  main.append(entityColumns([
+  return entityColumns([
     entitySection(race, 'Identity', 'description', el('div', {},
       el('p', {}, race.description || 'No description recorded.'),
       race.playstyle ? el('p', {}, race.playstyle) : null,
@@ -77,7 +83,7 @@ export default async function render({ race: id, category }) {
         list(race.heroClasses.map(hero => link(hero, '/heroes/classes/' + hero)))) : null,
       race.schools?.length ? el('div', {}, el('h3', {}, 'Magic schools'),
         list(race.schools.map(school => link(school, '/magic/' + school)))) : null)),
-    style, panels,
+    ...art,
     entitySection(race, 'Economy', 'resources', race.resources ? display(race.resources) : null),
     entitySection(race, 'Roster', 'units', roster.length ? el('div', {}, roster) : null),
     entitySection(race, 'Buildings', null, buildingsList.length ? list(buildingsList) : null),
@@ -92,5 +98,5 @@ export default async function render({ race: id, category }) {
     referencePanel(race, 'hero-races'),
     entitySection(race, 'Design notes', null, list([link('Faction asymmetry', '/guide/factions-asymmetry')])),
     changesPanel(race),
-  ]));
+  ]);
 }

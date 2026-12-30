@@ -20,7 +20,7 @@ else, the standard wins.
 | 5 | High detail model (`tripo`) | Body and gear in Tripo: only the source of the detail, never in the game | `model/body` |
 | 6 | Light model (`light`) | A low poly version of the same shape | `model/light` |
 | 7 | Bake, join and rig (`blender`) | Bake the detail into the texture; one mesh with one material per gear tier; shared skeleton without fingers; walk clips in place | `rig/body` and `model/assembled` |
-| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same | `animation/idle`, `walk`, `attack`, `death` |
+| 8 | Animation (`animation`) | Idle, two ways to move, attack and death, reused when the skeleton is the same; for heroes and others that convert buildings also that | `animation/idle`, `walk`, `attack`, `death`, for who converts also `convert` |
 | 9 | Far versions (`unreal`) | Import; at least three versions by distance; reuse skeleton and clips | the unit in the Unreal audit, without a warning about this step |
 | 10 | Check in the game (`audit`) | Audit without warnings; the owner sees it in the game camera | a clean audit and `model/assembled` approved by the owner |
 
@@ -50,6 +50,11 @@ back that step and the ones after it.
   tell the owner and make a clip near that speed. The numbers are `movement`
   in the standard; "Check animations" on `/production/unit-standard` checks
   every unit in the game against the present balance (T189).
+- Step 8, who converts (owner, 2026-12-28, T608): every hero and every unit with the rule `conversion` in
+  `content/balance/units/` needs `animation/convert`, a loop that starts and ends as it stands. `art-cli.js step` says
+  "CONVERTS BUILDINGS" from the first step on, and so do the Hub and its prompts. The rule is
+  `converting` in the standard; "The converting sheets" in `reverse-engineering/notes/sprites.md` says what each one does. First
+  made for the Dwarf Hero: `Convert` in `art/models/dwarves/dwarf-hero/animation/make_clips.py`.
 - Step 9: write `unreal/units/<unit>.json` and follow "Light units" in
   `unreal/NOTES.md` (T177).
 - Step 10: run `unreal/scripts/headless.sh art/pipeline/tools/ue_unit_audit.py`
@@ -617,6 +622,17 @@ Only the building of the style the match shows (`gameStyle`) has them.
    Draw it again if not.
 5. `node hub/server/upgrade-cli.js add <race> <building> <slot> <drawing>` puts it on every step that shares it, as `upgrade/<id>`
    in the art of the building, and into `content/ui/pictures/<race>/<id>.png`. The game shows it from the next match on.
+
+**A race whose buildings have no art yet** (T625) has its pictures in the library, `content/ui/upgrade-drawings/`: 365 cards of WBC2
+are only 133 pictures, and one drawing serves every race that has the same one. Before drawing for a race run `upgrade-cli.js list <race>`:
+what another race has is there already. `node hub/server/upgrade-cli.js share <race> <CODE> <drawing>` puts a new one on the cards of
+all of them (it compares the WBC2 pictures, not the codes: Summon Mana has two pictures); `<race>/<building>/upgrade/<slot>` in place of
+the file takes a drawing that exists. The picture of the building's own art always wins. In `drawings.tsv` such a building has its WBC2 code.
+Where the WBC2 picture shows naked people, describe them dressed and do not attach the original (Training, Berserker, Gladiators).
+
+**Four cards in one drawing** (T626): on the page of Tripo Studio one free picture of 1024 pixels gave four cards of 512, as faithful as one
+by one, and the match shows 256. Prompt and tool to cut them at the real seam: `art/concepts/common/upgrades/`. `drawings.tsv` of the
+race that comes first has the text of what races share.
 
 A next level without a picture shows the building, a research its initials. Never add the WBC2 picture itself.
 

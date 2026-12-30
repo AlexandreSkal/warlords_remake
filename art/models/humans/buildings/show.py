@@ -1,0 +1,177 @@
+"""Pictures of a finished building (T607).
+
+    blender -b --factory-startup --python-exit-code 1 -P show.py -- <light.npz> <folder of the pictures> <out dir> [view …]
+    blender … -P show.py -- <going-up.npz or upgrade.npz> <folder of the pictures> <out dir> [view:]progress …   (pictures at-<progress>.png)
+
+Views: game (the camera of the match), front, back (38 degrees), eye, body-front, body-left, body-back, body-right."""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+BLUE = (.026, .106, .360)
+VIEWS = {"game": (38, 0, 1400, 1000), "front": (38, -28, 1000, 1000), "back": (38, 152, 1000, 1000), "eye": (6, -28, 1000, 1000),
+         "body-front": (0, 0, 1000, 1000), "body-left": (0, 90, 1000, 1000), "body-back": (0, 180, 1000, 1000), "body-right": (0, -90, 1000, 1000)}
+
+
+def picture(path, colour):
+    img = bpy.data.images.load(str(path), check_existing=True)
+    if not colour:
+        img.colorspace_settings.name = "Non-Color"
+    return img
+
+
+def material(tex):
+    m = bpy.data.materials.new("Building")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    b = next(x for x in n if x.type == "BSDF_PRINCIPLED")
+    img = {}
+    for k in ("color", "normal", "orm", "glow"):
+        img[k] = n.new("ShaderNodeTexImage")
+        img[k].image = picture(tex / f"humans_{k}.png", k in ("color", "glow"))
+    a = n.new("ShaderNodeAttribute"); a.attribute_name = "mark"
+    s = n.new("ShaderNodeSeparateColor"); l.new(a.outputs["Color"], s.inputs[0])
+    grey = n.new("ShaderNodeRGBToBW"); l.new(img["color"].outputs[0], grey.inputs[0])
+    k = n.new("ShaderNodeMath"); k.operation = "DIVIDE"; k.inputs[1].default_value = .11; l.new(grey.outputs[0], k.inputs[0])
+    dye = n.new("ShaderNodeVectorMath"); dye.operation = "SCALE"; dye.inputs[0].default_value = BLUE; l.new(k.outputs[0], dye.inputs["Scale"])
+    mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"
+    l.new(s.outputs[0], mix.inputs[0]); l.new(img["color"].outputs[0], mix.inputs[6]); l.new(dye.outputs[0], mix.inputs[7])
+    tone = n.new("ShaderNodeVectorMath"); tone.operation = "SCALE"
+    l.new(mix.outputs[2], tone.inputs[0]); l.new(s.outputs[1], tone.inputs["Scale"]); l.new(tone.outputs[0], b.inputs["Base Color"])
+    nm = n.new("ShaderNodeNormalMap"); l.new(img["normal"].outputs[0], nm.inputs["Color"]); l.new(nm.outputs[0], b.inputs["Normal"])
+    o = n.new("ShaderNodeSeparateColor"); l.new(img["orm"].outputs[0], o.inputs[0])
+    l.new(o.outputs[1], b.inputs["Roughness"]); l.new(o.outputs[2], b.inputs["Metallic"])
+    l.new(img["glow"].outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 2.0
+    return m
+
+
+def mesh(t, mark, mat):
+    n = len(t)
+    me = bpy.data.meshes.new("Building")
+    me.from_pydata(t[..., :3].reshape(-1, 3).tolist(), [], np.arange(n * 3).reshape(-1, 3).tolist())
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", t[..., 6:8].reshape(-1).astype(np.float32))
+    col = np.ones((n * 3, 4), np.float32)
+    col[:, 0], col[:, 1] = mark[..., 0].reshape(-1) > 6, mark[..., 1].reshape(-1)
+    me.color_attributes.new("mark", "FLOAT_COLOR", "CORNER").data.foreach_set("color", col.reshape(-1))
+    me.normals_split_custom_set(t[..., 3:6].reshape(-1, 3).tolist())
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("Building", me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def stage(light=3.2):
+    sc = bpy.context.scene
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    try:
+        sc.render.engine = "BLENDER_EEVEE"
+    except TypeError:
+        sc.render.engine = "BLENDER_EEVEE_NEXT"
+    sc.eevee.taa_render_samples = 24
+    sc.view_settings.view_transform = "AgX"
+    sc.world = sc.world or bpy.data.worlds.new("W")
+    sc.world.use_nodes = True
+    bg = next(x for x in sc.world.node_tree.nodes if x.type == "BACKGROUND")
+    bg.inputs[0].default_value, bg.inputs[1].default_value = (.62, .72, .85, 1), .75
+    sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
+    sun.data.energy, sun.data.angle, sun.data.color = light, .03, (1, .93, .82)
+    sun.rotation_euler = (math.radians(48), 0, math.radians(-38))
+    bpy.context.collection.objects.link(sun)
+    return sc
+
+
+def ground(colour=(.075, .10, .035)):
+    me = bpy.data.meshes.new("Ground")
+    me.from_pydata([(-300, -300, 0), (300, -300, 0), (300, 300, 0), (-300, 300, 0)], [], [(0, 1, 2, 3)])
+    m = bpy.data.materials.new("Ground"); m.use_nodes = True
+    next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (*colour, 1)
+    me.materials.append(m)
+    ob = bpy.data.objects.new("Ground", me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def camera(sc, low, high, tilt, turn, w, h, close=1.0, flat=False):
+    c, size = (low + high) / 2, high - low
+    e, a = math.radians(tilt), math.radians(turn)
+    back = np.array((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+    right = np.array((math.cos(a), math.sin(a), 0))
+    up = np.cross(back, right)
+    pts = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])]) - c
+    wide = max(np.ptp(pts @ right), np.ptp(pts @ up) * w / h) * 1.08 / close
+    cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
+    bpy.context.collection.objects.link(cam)
+    fov = math.radians(30)
+    cam.data.angle = fov
+    far = wide / 2 / math.tan(fov / 2) + (0 if flat else abs(pts @ back).max() * .5)
+    if flat:
+        cam.data.type, cam.data.ortho_scale = "ORTHO", wide * max(1, h / w)
+    from mathutils import Matrix
+    cam.matrix_world = Matrix(np.vstack([np.column_stack([right, up, back, c + back * far]), (0, 0, 0, 1)]).tolist())
+    cam.data.clip_end = 2000
+    sc.camera, sc.render.resolution_x, sc.render.resolution_y = cam, w, h
+    return cam
+
+
+def moment(d, crane, p):
+    """The triangles of the work at progress p, as t and mark."""
+    import work
+    co, there, _ = work.position(d, crane, p)
+    first = np.concatenate([[0], np.cumsum(d["size"])[:-1]])
+    f = np.flatnonzero(there)
+    tri = np.concatenate([np.stack([first[g], first[g] + i, first[g] + i + 1], 1) for i in range(1, int(d["size"].max()) - 1) for g in [f[d["size"][f] > i + 1]]])
+    t = np.concatenate([co, d["no"], d["uv"]], 1)[tri]
+    team = np.repeat(d["team"], d["size"])
+    return t, np.stack([team[tri] * 7.0, d["tone"][tri]], 2)
+
+
+def work_pictures(a):
+    import json
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import work
+    file, tex, out = Path(a[0]), Path(a[1]), Path(a[2])
+    out.mkdir(parents=True, exist_ok=True)
+    d = dict(np.load(file))
+    crane = work.saved_crane(json.loads(Path(str(file).replace("-going-up.npz", ".json").replace("-upgrade.npz", ".json")).read_text()))
+    sc, mat = stage(), material(tex)
+    floor = ground()
+    low, high = moment(d, crane, .9)[0][..., :3].reshape(-1, 3), None
+    low, high = low.min(0), low.max(0)
+    high[2] = max(high[2], crane.HEAD)
+    for v in a[3:]:
+        view, p = v.split(":") if ":" in v else ("game", v)
+        ob = mesh(*moment(d, crane, float(p)), mat)
+        body = view.startswith("body")
+        floor.hide_render = body
+        camera(sc, low, high, *VIEWS[view], close=1.0 if body else .84, flat=body)
+        sc.render.filepath = str(out / f"at-{p}{'' if view == 'game' else '-' + view}.png")
+        bpy.ops.render.render(write_still=True)
+        bpy.data.objects.remove(ob)
+
+
+def main():
+    a = sys.argv[sys.argv.index("--") + 1:]
+    if not a[0].endswith("-light.npz"):
+        return work_pictures(a)
+    d, tex, out = np.load(a[0]), Path(a[1]), Path(a[2])
+    out.mkdir(parents=True, exist_ok=True)
+    sc = stage()
+    mesh(d["t"], d["mark"], material(tex))
+    floor = ground()
+    p = d["t"][..., :3].reshape(-1, 3)
+    for v in a[3:] or ["game", "front", "back", "eye"]:
+        tilt, turn, w, h = VIEWS[v]
+        body = v.startswith("body")
+        floor.hide_render = body
+        sc.render.film_transparent = False
+        camera(sc, p.min(0), p.max(0), tilt, turn, w, h, flat=body)
+        sc.render.filepath = str(out / f"{v}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    main()

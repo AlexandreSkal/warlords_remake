@@ -14,7 +14,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parents[1]
 sys.path.insert(0, str(SCRIPTS))
-from seed_balance import RULES, build_sheets, write_sheets  # noqa: E402
+from seed_balance import CONVERTERS, RULES, build_sheets, write_sheets  # noqa: E402
 
 ALL_RACES = ["Humans", "Dwarves", "Undead", "Barbarians", "Minotaurs", "Orcs", "High Elves",
              "Wood Elves", "Dark Elves", "Fey", "Dark Dwarves", "Daemons"]
@@ -123,6 +123,31 @@ class SeedBalanceTests(unittest.TestCase):
             for rule in rules:
                 self.assertIn(rule["mechanic"], catalog, code)
                 self.assertLessEqual(set(rule.get("params", {})), catalog[rule["mechanic"]], code)
+
+
+GAME = ROOT / "reverse-engineering" / "extracted" / "xcr"
+
+
+class ConverterTests(unittest.TestCase):
+    """Who takes over buildings (T608)."""
+
+    def test_a_converter_gets_the_rule_once_and_first(self):
+        units = [record("ADGX", "Dwarf Lord", ["Dwarves"]), record("AHGR", "Red Mage", ["Humans"]), record("ADSX", "Dwarf Runner", ["Dwarves"])]
+        rules = [[rule["mechanic"] for rule in sheet.get("rules", [])] for sheet in build_sheets(units)]
+        self.assertEqual(rules, [["conversion"], ["conversion", "spellcaster"], []])
+
+    def test_the_balance_has_the_rule_for_all_of_them_and_nobody_else(self):
+        sheets = [json.loads(file.read_text(encoding="utf-8")) for file in (ROOT / "content/balance/units").glob("*.json")]
+        have = {sheet.get("reference") for sheet in sheets if any(rule["mechanic"] == "conversion" for rule in sheet.get("rules", []))}
+        self.assertEqual(have, {sheet.get("reference") for sheet in sheets} & set(CONVERTERS))
+
+    @unittest.skipUnless(GAME.is_dir(), "the extracted game is unavailable")
+    def test_the_game_has_a_sheet_and_a_voice_line_for_each(self):
+        sheets = {file.stem[:4].upper() for file in (GAME / "GamePicts").iterdir()
+                  if file.suffix.lower() == ".rle" and len(file.stem) == 5 and file.stem[4].lower() == "c"}
+        voices = {file.name[:4].upper() for file in (GAME / "English/GameSpeech").iterdir() if "conversion" in file.name.lower()}
+        self.assertEqual(sheets, set(CONVERTERS))
+        self.assertEqual(voices, set(CONVERTERS))
 
 
 APPENDIX = ROOT / "reverse-engineering" / "extracted" / "manuals-text" / "Battlecry_II_Appendix"

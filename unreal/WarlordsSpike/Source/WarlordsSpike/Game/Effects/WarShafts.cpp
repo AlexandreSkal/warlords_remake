@@ -114,6 +114,9 @@ UInstancedStaticMeshComponent* UWarShafts::Pool(FName Mesh, const TCHAR* Materia
 	Made->SetStaticMesh(Shape);
 	Made->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Made->SetCastShadow(true);
+	// Too thin to be missed there, and they cost 280 draws in every frame.
+	Made->bAffectDistanceFieldLighting = false;
+	Made->SetAffectDynamicIndirectLighting(false);
 	Made->SetReceivesDecals(false);
 	Made->SetNumCustomDataFloats(Numbers);
 	if (Look)

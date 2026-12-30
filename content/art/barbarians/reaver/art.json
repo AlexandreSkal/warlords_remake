@@ -1,0 +1,276 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "reaver",
+  "name": "Reaver",
+  "unitId": "reaver",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.864Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094598,
+              "sha256": "8a0dbbe42ab3e77444fd4ab10d4ccd8b0fa42cf6125cd25fc9f32f7471201f09"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2738402,
+              "sha256": "022f5e59c70b4523253e6c686ed9ad9831f321e2217fe68f8e3040d8e27fc7b0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Third drawing: the first two had modern jeans. Mane, V paint and double weapon as in WBC2"
+          },
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T21:55:04.481Z",
+          "author": "claude",
+          "note": "Machado maior, pedido do dono (2026-12-29)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2558309,
+              "sha256": "c74ac0a51b586d79466131e40c6e2f9dbcb3ebe9023fcd1b0f78202c93cbc0ef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653314,
+              "sha256": "4d8b89690d8ff2edae1a00eb968f026979aa862363f0380b894a15c5420bde2d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Axe head nearly twice as large, the same in the three views; the rest unchanged"
+          },
+          "code": "VA03"
+        }
+      ],
+      "title": "Fiel: Juba e Arma Dupla"
+    },
+    "concept/character": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T21:33:02.991Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1755991,
+              "sha256": "e4cd4532eab5412c78784156452ccd5a774b221275879b6825968170d9b3d84d"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3094598,
+              "sha256": "8a0dbbe42ab3e77444fd4ab10d4ccd8b0fa42cf6125cd25fc9f32f7471201f09"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2738402,
+              "sha256": "022f5e59c70b4523253e6c686ed9ad9831f321e2217fe68f8e3040d8e27fc7b0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; approved by the agent on the word of the owner (T627)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T21:55:04.603Z",
+          "author": "claude",
+          "note": "Machado maior, pedido do dono (2026-12-29)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1973923,
+              "sha256": "9c8fc1e547cf5f966d2318eec5479a40c217ffc48e71381fb626bb47f8ddaaa7"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2558309,
+              "sha256": "c74ac0a51b586d79466131e40c6e2f9dbcb3ebe9023fcd1b0f78202c93cbc0ef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653314,
+              "sha256": "4d8b89690d8ff2edae1a00eb968f026979aa862363f0380b894a15c5420bde2d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the new sheet, cut out"
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA04"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T23:53:27.774Z",
+          "author": "claude",
+          "note": "Eyes taken from the approved sheet",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1194481,
+              "sha256": "419f0bb7f44a14773f1a20187c9a170fa4660c0dbc5e62a4537960b772dd3f8f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, arms level, hands flat, no weapon, paint and clothes of the approved sheet"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T23:53:27.818Z",
+          "author": "claude",
+          "note": "Left side is the right one mirrored, strokes painted by script: the drawn one had its arm hanging",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1194481,
+              "sha256": "419f0bb7f44a14773f1a20187c9a170fa4660c0dbc5e62a4537960b772dd3f8f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 746219,
+              "sha256": "d25834968a050a5c59dd3e67d4e00bde7320d07cfe6ad77807b40b4173f15cfb"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1184988,
+              "sha256": "d87c9afe99fa4e78b2d0ea597283da756e8d8e81880b144be69955122fcda5fb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 743048,
+              "sha256": "2497f283a3c336d2d2ce9dacffe46fc8358093d0a573bd8eb986690413759151"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, three strokes on the left arm in front, left and back"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:03.162Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:03.211Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

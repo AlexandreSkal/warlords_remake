@@ -1,0 +1,859 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "archery-range",
+  "name": "Archery Range",
+  "kind": "building",
+  "unitId": "bpac",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.043Z",
+          "author": "claude",
+          "note": "The original in real materials, as a solid; in-game.png is the real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2862534,
+              "sha256": "66fd5aea9f432d35c3923702399e3ccf08f496815ad27af89f6925d494d41b67"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3881451,
+              "sha256": "a4c63b164cab327d48066d3a728b009e136648be415be90a8c29b3cbb46fd4a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Casa do Alpendre Azul"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.229Z",
+          "author": "claude",
+          "note": "Option A without changes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2862534,
+              "sha256": "66fd5aea9f432d35c3923702399e3ccf08f496815ad27af89f6925d494d41b67"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3881451,
+              "sha256": "a4c63b164cab327d48066d3a728b009e136648be415be90a8c29b3cbb46fd4a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Archery Range: conceito final"
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:20.410Z",
+          "author": "claude",
+          "note": "Straight on; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1715693,
+              "sha256": "a4c5766fcacedc7750a1e491ef80677d3cb615ada5e9d37d4d1f14b358f5ef07"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1986137,
+              "sha256": "bf89fc316ac4b5f69e9f587b0ec2026c26f8349b07be19c6acc0ed52b2d7aa66"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1637438,
+              "sha256": "ae9647213ae8b6acbb04359695defd3d418858eab6c71f979396aa783fba8d90"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2046658,
+              "sha256": "2913dc45336c05c7dc871184e8ccbb370b99d5a01971e7c570d188cf783fb443"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.726Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2730402,
+              "sha256": "4e7afb7edc2cc61e06e8a2c61dd76563a0295f68c352a2d3872a288076aba71b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2420817,
+              "sha256": "ae69ead4196eee82225f173a72ef97c7866a8cc167c46d0105d1e4636de69d5a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:21.917Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1574968,
+              "sha256": "d4c1a30a9ae38f278a86984d967b48af3257e38684101afade521fcecaae2227"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1584030,
+              "sha256": "c61c701140bc39f56ae00ca22429c48594b7412abd4710c1fb47c154b3b9246a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1540474,
+              "sha256": "5b988a7c1b9966e663c31a66153dbbb1dca825a27488149ca07f14e31b2fa53e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1593889,
+              "sha256": "513bbd1945882e80dce2a3fb1de3b44aa8874a8d48b2f42c41df4ed92de7557d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.191Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2739286,
+              "sha256": "75d0f1d84de0c333b84ca4126ad27287d7bbcff2c6dfb51b4021628288d30885"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2446577,
+              "sha256": "cab5fe1d430adeced176dfa78950d121fade5cef75ca1fec3327337efc7786f4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.383Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1694080,
+              "sha256": "f52872068f5e70f3dcbeaf85229c91dad444f482159f9894cb80b074ea55262b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1636353,
+              "sha256": "0f63b624a52854d371a03fd8bc921012c1ec79ad538348a437e9940238fb2322"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1632033,
+              "sha256": "ad0b4a8017684632d5de17afaf8b82e1ac501a193470993dd51719774ab9cb43"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1649684,
+              "sha256": "9da8aeddd6dce0e4ea640baa1e945c8115c6341cef2b34a230d0b628a2381c27"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.736Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1798741,
+              "sha256": "2dab13df8118c272527090ce3f19488f0646e3c904c4d359b1d6132e1dab2414"
+            },
+            {
+              "name": "archery-range-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7903932,
+              "sha256": "a1db6e18bbbb0a1b042700a5ae54584c53ef1f373e66901f70a21e9e48905881"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Archery Range: sólido"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:23.953Z",
+          "author": "claude",
+          "note": "1830 triangles, one shared picture set for all the buildings of the Humans",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2592557,
+              "sha256": "203ea3674b451a30abbb0d7e7dc404de5d8d31b80efdb92dd749f85684ee89c5"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1784272,
+              "sha256": "d294dc9625c13c6fb75fb10de883355f65786d3dce0ead4ed662286c3baf31bf"
+            },
+            {
+              "name": "archery-range-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5736292,
+              "sha256": "4659363d496ecb2fbe9595c1e777cdd31d19947d63628b20fd42e8d2f60aeb2c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Archery Range pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.215Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2420817,
+              "sha256": "ae69ead4196eee82225f173a72ef97c7866a8cc167c46d0105d1e4636de69d5a"
+            },
+            {
+              "name": "archery-range-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6075216,
+              "sha256": "5952829a71299539f49b1717926095a55ca116f3aa88a5770fc1c95c932e52a7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.401Z",
+          "author": "claude",
+          "note": "Cut from the light model, same picture",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2446577,
+              "sha256": "cab5fe1d430adeced176dfa78950d121fade5cef75ca1fec3327337efc7786f4"
+            },
+            {
+              "name": "archery-range-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6219292,
+              "sha256": "19c76588eecf836e2e2f4eb841768b1f21d149bd66b3238370ccafdc7fbbaa9b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.620Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 547108,
+              "sha256": "1dab62665fb8564bc5b18d463ef10778dd1af82b1f1036614fa5f2ff103693fb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/humans/buildings)"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:24.743Z",
+          "author": "claude",
+          "note": "In a match of the Humans, beside their units; built by key and by button in Warlords.Game.Humans.Screen",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3881451,
+              "sha256": "a4c63b164cab327d48066d3a728b009e136648be415be90a8c29b3cbb46fd4a0"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9, L_Match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          }
+        }
+      ],
+      "title": "No jogo"
+    },
+    "upgrade/flaming-arrows": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:47.267Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 171807,
+              "sha256": "d27c635aa144d422f30463dc88cede59cdfe35272ac8273e1b841fc91508a763"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 232192,
+              "sha256": "10de43dd5a3a6a077f9954bbc2d5bd3b5ee5538bda412bf77c6eb348503c0349"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "flaming-arrows",
+              "code": "PFLA"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Flaming Arrows"
+    },
+    "upgrade/fletcher": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:53.586Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 182672,
+              "sha256": "cdfda747ca48f3b4bf1f60126c533edc8bb0f8e79d0fa8d615d60bf0fc11faa5"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 168970,
+              "sha256": "35c74c98ca3266d584960fe1af0d1a37d7e6497045d4de1db98d48ff4adbbfd3"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "fletcher",
+              "code": "PFLE"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fletcher"
+    },
+    "upgrade/bowyer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:40:54.092Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 168678,
+              "sha256": "a4eeb88c7e4af1a12f238d0dd68266972dd06fe61b2a446f1a86acd61fa6e6a4"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 196184,
+              "sha256": "e08f2da5825b66c4473a422cdac5e4c8a668a577cc95f5eee85587c06abb8d92"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "bowyer",
+              "code": "PBOW"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Bowyer"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T12:41:15.710Z",
+          "author": "hub",
+          "note": "From model/light v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 102953,
+              "sha256": "ba9ed8a098363c2c25a789c3b2ae3631bc66d79c7249f31a54b754cbac57d59d"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "archery-range",
+              "art": "humans/archery-range",
+              "turn": 285,
+              "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-29T17:28:15.615Z",
+          "author": "claude",
+          "note": "Painted in the style of the set, with the place of its class (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 143588,
+              "sha256": "74b8f1c07e0342d96be361aeb3881f0ce86bf7dff8aec64dcdbd54150544b7be"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 262856,
+              "sha256": "95338a2cdbb65e95fc7a596afc5c8ae276d6cf3d6a7bcf5aebadba51d7b08d11"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/archery-range",
+              "turn": 285,
+              "up": 32,
+              "id": "archery-range",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:01.048Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1924442,
+              "sha256": "1708ae97e2c42d9218afc29350e895eb55da88cecf5ceb8041b4fb9d926bd3f8"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093607,
+              "sha256": "22b45584c770c39d37dab98dc519da7e0309211f8ca0eb815b6cd5949046cb15"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Cabana do Arqueiro"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T17:30:01.152Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2159542,
+              "sha256": "55ac11414cc4ed7eb92e654f19a1046cff61dbc19077e58c64c8242390e24c44"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3252374,
+              "sha256": "3ac610ed9d5e0c359ef1d958ff6956c128e9157f967d54e3cfcb20b7200f91b5"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Pavilhão de Tiro"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T17:30:01.263Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T17:30:01.313Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T17:30:01.360Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-29T17:30:01.416Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-29T17:30:01.467Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-29T17:30:01.519Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T17:30:01.569Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-29T17:30:01.624Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

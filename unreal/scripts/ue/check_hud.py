@@ -343,7 +343,7 @@ key Escape
 10
 key Escape
 5
-click 952 833
+click 952 864
 240
 expect layout 'Match' map 'Green Valley'
 click 1110 725
@@ -361,7 +361,7 @@ shot {OUT}/8-saved.png
 10
 click 1424 725
 10
-expect layouts 7
+expect layouts 8
 key Three
 10
 key Enter
@@ -370,7 +370,7 @@ shot {OUT}/9-units.png
 10
 key Escape
 10
-click 952 833
+click 952 864
 240
 key Two
 5
@@ -383,7 +383,7 @@ shot {OUT}/10-westeros.png
 10
 key Escape
 10
-click 952 833
+click 952 864
 240
 key Six
 10
@@ -800,8 +800,9 @@ def tick(_):
         if s["house"].get_editor_property("progress") < float(step[6:]):
             s["steps"].insert(0, step)
         return
-    if step.startswith("house "):  # a finished building of the player, told by the name of its class
-        s["house"] = next(b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__") and step[6:] in b.get_class().get_name())
+    if step.startswith("house "):  # a finished building of the player, told by the name of its class; the one closest to the last "at"
+        some = [b for b in unreal.ObjectIterator(unreal.RTSBuilding) if b.get_world() and not b.get_name().startswith("Default__") and step[6:] in b.get_class().get_name()]
+        s["house"] = min(some, key=lambda b: math.dist(s.get("spot", (0, 0)), (b.get_actor_location().x, b.get_actor_location().y))) if "spot" in s else some[0]
         return
     if step.startswith(("raised ", "lowered ")) or step == "finished":  # as far as the work for the next level is seen
         far, want = s["house"].get_editor_property("raised"), float(step.split()[1]) if " " in step else 0
@@ -833,7 +834,8 @@ def tick(_):
         return
     if step.startswith("at "):  # "at Type Side X Y": one of a type at a place of the map, in metres (T452)
         kind, side, x, y = step[3:].split()
-        first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and "DwarvenSmith" in c.get_class().get_name() and not c.get_name().startswith("Default__")), None))
+        s["spot"] = float(x) * 100, float(y) * 100
+        first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and any(n in c.get_class().get_name() for n in ("DwarvenSmith", "Peasant")) and not c.get_name().startswith("Default__")), None))
         unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {float(x) - first.x / 100:.2f} {float(y) - first.y / 100:.2f}")
         return
     if step.startswith("there "):  # "there X Y Z [right]": a click on what is seen at that place of the map, in metres
@@ -855,6 +857,13 @@ def tick(_):
         at, first = s["house"].get_actor_location(), s["smith"]
         x, y = (at.x - first.x) / 100 + up * math.cos(a) - right * math.sin(a), (at.y - first.y) / 100 + up * math.sin(a) + right * math.cos(a)
         unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {x:.2f} {y:.2f}")
+        return
+    if step.startswith("guests "):  # "guests Type Side Yaw Right Up [Right Up ...]": new units of a type, each so many metres from the building as seen on the screen (T607)
+        kind, side, yaw, *places = step[7:].split()
+        a, at = math.radians(135), s["house"].get_actor_location()
+        for right, up in zip(map(float, places[::2]), map(float, places[1::2])):
+            x, y = at.x + 100 * (up * math.cos(a) - right * math.sin(a)), at.y + 100 * (up * math.sin(a) + right * math.cos(a))
+            unreal.SystemLibrary.execute_console_command(world(), f"warlords.Guest {kind} {side} {x:.0f} {y:.0f} {yaw}")
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])

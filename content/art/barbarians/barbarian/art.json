@@ -1,0 +1,435 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "barbarians",
+  "unit": "barbarian",
+  "name": "Barbarian",
+  "unitId": "barbarian",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:48:57.668Z",
+          "author": "claude",
+          "note": "Drawn in Tripo Studio, T620",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3226640,
+              "sha256": "3068c71ab0fe5b91e8b48ad302ef243925c8d7a2ec0a4bd2f184568e5417479c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2639309,
+              "sha256": "9982f5b48d3a98820fec9d3f5f5a4176e5ec8c11ada58cd6f26fd17228d8e2ab"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of the WBC2 sheet is there"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Lança e Meia Pintura"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:48:57.853Z",
+          "author": "claude",
+          "note": "With spear and shield: the empty hands are in concept/body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2135323,
+              "sha256": "d499b9580ddcd4617ce0e9a30a997d69d9821ad8724e4a7addb82799e92a9ab6"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3226640,
+              "sha256": "3068c71ab0fe5b91e8b48ad302ef243925c8d7a2ec0a4bd2f184568e5417479c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2639309,
+              "sha256": "9982f5b48d3a98820fec9d3f5f5a4176e5ec8c11ada58cd6f26fd17228d8e2ab"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The front of the approved sheet, cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:51:16.057Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2009893,
+              "sha256": "962377e8e0ba2d507cf86c542e4414906ec40f9dcb49958a6076980064ec5ccd"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Strict front, arms level, hands flat, no gear, paint on the right half"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T13:58:06.697Z",
+          "author": "claude",
+          "note": "Right side drawn, not mirrored: the paint is on one half only",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1152588,
+              "sha256": "6e590bd6ef11aa510a6abc870646f21d00f550027042bd4be893f6026148b5e2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 686856,
+              "sha256": "e80eda6f323314c38b45d67c7d157d9b8a8a3d9bb67674974ec1a945f25bf215"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1151972,
+              "sha256": "ca70751b5a9ba7a5ea0117e7464a8a0d480c9efe8614ec78e6d004bb5cd77711"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 676955,
+              "sha256": "5b33cc1ca5a6fe8c5913450a04f057f10baec12d75e96d6dae82ae2e0e4989e5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height; exact profiles, same loincloth, whole paint, necklace and band on the right sides"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.286Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 953929,
+              "sha256": "b28234f2f1b3e0c661bfb6ca32010a6464c61a875209ce45ca91472a8c6d037f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline as the approved sheet (4.37 long to 1 wide), fur, fangs, forearm strap and grip"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/shield": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.329Z",
+          "author": "claude",
+          "note": "Right side is the left one mirrored: the shield is alike on both sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 953929,
+              "sha256": "b28234f2f1b3e0c661bfb6ca32010a6464c61a875209ce45ca91472a8c6d037f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 562006,
+              "sha256": "da8ee8ce54a3a78c1fe9235e1b6d5ec093011f6b887f1f900d4c856fc31c77ff"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 948022,
+              "sha256": "1a78f9dd714f9dbc09028991b21f1f86e93305a122c185c239bd1e838eb2ffc9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 563319,
+              "sha256": "942950145bbd1e34ebbbfa91e4f1f25b6ece883408f7b48f5596c24d78771cb5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same outline as the approved sheet (4.37 long to 1 wide), fur, fangs, forearm strap and grip"
+          },
+          "sources": [
+            "concept/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.509Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-spear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188668,
+              "sha256": "3695127ec20992de310a2af8df52160347c91bc774a0c37253cf3521a843f00c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head, leather binding, proportions of the approved sheet (18.2 long to 1 wide)"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T14:09:15.551Z",
+          "author": "claude",
+          "note": "Made thinner by scale to the proportions of the sheet; back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188668,
+              "sha256": "3695127ec20992de310a2af8df52160347c91bc774a0c37253cf3521a843f00c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152797,
+              "sha256": "22f7444514d8ce6fbb197b58cf458c056beaf0ec8dd105470ff781b97d96172a"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 188800,
+              "sha256": "63f9a6bdaf23c5a28fc979cebea8726ea1cc073bec11ba43770423d0e672f638"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152683,
+              "sha256": "ebcfab26c7c3ef581c8844c0adfdec88018506c486b491de899403bca1e001bf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head, leather binding, proportions of the approved sheet (18.2 long to 1 wide)"
+          },
+          "sources": [
+            "concept/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-29T20:20:20.877Z",
+          "author": "claude",
+          "note": "Pose A, approved by the owner (T623); air added above the spear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 150398,
+              "sha256": "961bf413cb6fdaeb1c1e8d20ad3268dfdcc949237bfc2f238901750d5545fed8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 168780,
+              "sha256": "c2830dabb3e7a574a4b97a59530738411dbed0240e8082abd3fa3ddedfdbaf02"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "picture": {
+              "id": "barbarian",
+              "art": "barbarians/barbarian",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-29T13:48:57.806Z",
+      "by": "claude",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-29T13:48:58.036Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-29T14:15:19.282Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-29T14:15:19.333Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

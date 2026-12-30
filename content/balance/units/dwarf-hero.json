@@ -36,5 +36,11 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "conversion",
+      "note": "WBC2: has the converting animation (sheet c) and voice line."
+    }
+  ],
   "notes": "A level 1 Dwarf hero as the WBC2 panel shows him (T250, content/mechanics-map/heroes.json): the panel adds 1 to his damage and shows view 10. Replaces the placeholder of the game record. Attributes: WBC2 reference card (T266). Unreal works out his skills, hits, combat, damage and speed from them (mechanics/hero-skills); the stats here are that result, and must be kept the same."
 }
