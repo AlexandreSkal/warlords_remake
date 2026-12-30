@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T18:31:39Z",
+  "audited": "2026-12-30T19:48:28Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -436,6 +436,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Giant/BP_GiantUnit",
+      "name": "BP_GiantUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5970,
+      "vertices": 5476,
+      "farVertices": 467,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 465,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 176
+        },
+        {
+          "clip": "Run",
+          "speed": 451
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Goblin/BP_GoblinUnit",
       "name": "BP_GoblinUnit",
       "meshes": 1,
@@ -701,6 +728,33 @@
         {
           "clip": "Run",
           "speed": 304
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Orc/BP_OrcUnit",
+      "name": "BP_OrcUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5967,
+      "vertices": 4870,
+      "farVertices": 411,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 465,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 462
         }
       ],
       "movingClips": []

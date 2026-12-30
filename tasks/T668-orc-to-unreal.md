@@ -27,8 +27,9 @@ effects of `orcs/orc`, approved by the agent `art-reviewer` in the place of the 
 
 - [x] Reuse check (reviewer: pass)
 - [x] High detail: body `model/body` v003, sword `model/sword` v002 (reviewer: pass). One Tripo run, about 45 credits
-- [ ] Light model: `model/light` v003 refused, the second new version that failed, so this run stopped here
-- [ ] Rig, animation, Unreal: they depend on the light model
+- [x] Light model: `model/light` v004 mended both points of v003 (2026-12-30, asked by the owner in the chat of T674); waits for the owner in the Hub
+- [x] Rig and clips: made on v004, `kit/verify.py` passes; `rig/body` v002 and the five clips v001 wait for the owner
+- [ ] Unreal: `unreal/units/orc.json`, his blow and the test `Warlords.Game.Orc.Blow` are written; import and tests to come
 - [x] Voice: `voice/lines` v001 (reviewer: pass; no person heard it)
 - [x] Picture: `picture/card` v001, in the game (reviewer saw the drawing: pass)
 - [x] Effects: none to make, the Orc strikes with a plain sword and has no spell
@@ -46,13 +47,7 @@ effects of `orcs/orc`, approved by the agent `art-reviewer` in the place of the 
 
 ## Next
 
-1. The owner decides: accept `model/light` v003 as it is, or let another version be made. Cause and commands for the wrist are in
-   `art/models/orcs/orc/light/README.md`. No Tripo credits are needed.
-2. Rig: `art/models/orcs/orc/rig/unit.py` is ready and passed `verify.py --rig` with v003 (5,967 triangles, 24 bones). `model/assembled` and
-   `rig/body` v001 in the Hub come from the refused v001: make them again.
-3. Clips: `art/models/orcs/orc/animation/keys.py` passes every check of `verify.py` (Idle, Walk, Run, Attack, Death); nobody reviewed them and they
-   are not in the Hub. Films to look at and the editable file: `~/Projects/warlords-media/orcs/t668/`.
-4. Then Unreal: `unreal/units/orc.json` is not written yet.
+Import into Unreal, pictures and film of a match, then the owner approves in the Hub.
 
 The kit of the Humans got new options for this (`thumb_at`, `pit`, `own`, `ahead`; `ground`, `cut` and `straight` in `mocap.py`); the old units keep
 their defaults: the clips of the Pikeman were made again and pass every check.

@@ -30,9 +30,9 @@ class Mocap:
     roll: how much more ground the sole covers than the ankle, as it rolls from heel to toes; bob: how much of the rise and fall of the hips stays; start: captured frame a loop begins at;
     head: mean lean of the head in degrees, 0 = looks ahead. Captured heads lean 18 to 45 degrees more than ours, whose T-pose already has the neck forward (T196);
     open: degrees the arms hang further from the body, clear of a bag or a wide coat;
-    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); mirror: left and right changed over (T674); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
-    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1, mirror=False):
-        self.d = [mirrored(load(f)) if mirror else load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
+    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); mirror: left and right changed over (T674); even: the back bends the same at each of its three joints, for a body whose skin tears where one takes it all (T673); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
+    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1, mirror=False, even=False):
+        self.even = even; self.d = [mirrored(load(f)) if mirror else load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
         self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * leg * reach * roll; self.leg, self.bob, self.mean = leg, bob, sum(p[2] for p in d['pelvis']) / len(d['pelvis']) * leg
 
         self.level = {b + s: Quaternion((0, 1, 0), math.radians(-open * o)) for b in ('upperarm', 'lowerarm', 'hand') for s, o in (('_l', 1), ('_r', -1))} if open else {}
@@ -62,6 +62,7 @@ class Mocap:
             turns[b] = self._turn(k, i, j, w)
             if b in self.back: turns[b] = turns[b].slerp(self.back[b], self.calm)
             if b in self.level: turns[b] = self.level[b] @ turns[b]
+        if self.even: turns['spine_01'], turns['spine_02'] = (turns['pelvis'].slerp(turns['spine_03'], part) for part in (1 / 3, 2 / 3))
         for k in ('pelvis', 'foot_l', 'foot_r'):
             v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * self.leg; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else self.side; v.z = self.mean + (v.z - self.mean) * self.bob if k == 'pelvis' else v.z * self.lift; v.z += self.up if k == 'pelvis' else 0; move[k] = v
         if self.home:                                                            # shifted until he is up, so that he rises where he fell
@@ -76,9 +77,11 @@ class Take:
     into, out: frames between which he goes over from the stance and back (out=None: he stays, a death); his feet step over one after the other.
     at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays;
     wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands;
-    planted: his feet stay flat where they stand: True = all the time, (a, b) = until frame a, and by frame b they go as captured (T673)."""
-    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), planted=False, **more):
-        self.planted, self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = planted, Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
+    planted: his feet stay flat where they stand: True = all the time, (a, b) = until frame a, and by frame b they go as captured (T673);
+    (a, b, c) = by b they turn as captured, over the toes, and only from b to c they leave their place;
+    ball: from the ball of the foot to its ankle, metres (0, back, up): with it the toes stay where they are and the heel goes up over them."""
+    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), planted=False, ball=None, **more):
+        self.ball = ball; self.planted, self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = planted, Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
 
     def share(self, f, first=0, last=1):
         """How much of him is in the deed: 0 = stands. first, last: the part of the going over in which a foot goes."""
@@ -95,7 +98,9 @@ class Take:
         if self.planted:
             t = 0 if self.planted is True else min(max((f - self.planted[0]) / (self.planted[1] - self.planted[0]), 0), 1); t *= t * (3 - 2 * t)
             for b in ('foot_l', 'foot_r', 'ball_l', 'ball_r'): turns[b] = q0[b].slerp(turns[b], t)
-            for k in ('foot_l', 'foot_r'): move[k] = m0[k].lerp(move[k], t)
+            if self.planted is not True and len(self.planted) > 2: t = min(max((f - self.planted[1]) / (self.planted[2] - self.planted[1]), 0), 1); t *= t * (3 - 2 * t)
+            for k in ('foot_l', 'foot_r'):
+                over = turns[k] @ Vector(self.ball) - q0[k] @ Vector(self.ball) if self.ball else Vector(); move[k] = (m0[k] + over).lerp(move[k], t)
         return turns, move
 
 

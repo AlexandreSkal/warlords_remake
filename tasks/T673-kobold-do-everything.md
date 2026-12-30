@@ -54,15 +54,8 @@ Passed: `model/assembled` v001, `idle`, `walk`, `run` and `attack` v003, voice a
 
 ## Next
 
-1. The owner decides about the two open points (`owner_action`). No Tripo credits are needed.
-2. Rig v005, if wanted: in `art/models/orcs/kobold/rig/unit.py` end each zone of `KNOBS` at its dark rim, spread the bend over the skin between and beside
-   them (`bend`), or take part of the stoop from pelvis and hips in `animation/keys.py`; measure the edges between the knobs too. Smaller: skin of the
-   neck in Death 36 to 42, heel in Death 33.
-3. Death v004, if wanted: `FALL` in `animation/keys.py`: bring the feet to the captured stance with a real lifted step while he rears up, or tip over the
-   toes; no toe on the ground may move over 2 cm a frame in 1 to 30. `kit/verify.py` has no check of the feet for Death yet. End with the legs closer.
-4. Unreal: `unreal/units/kobold.json`, his line in `unit-standard.json`, his blow in `attack-rate.json` and the test `Warlords.Game.Orcs.KoboldBlow` are
-   ready. A trial import in the worktree passed (5,928 triangles, 4 versions, 355 vertices in the last, walk 109 and run 423 cm/s); its audit was not
-   committed, because the rig is not approved. Missing: import and tests in the primary checkout, pictures and film of a match, steps `unreal` and `audit`.
-5. The base prompt of the Orcs (`art-cli.js prompt orcs`) still waits for the owner.
+Continued on 2026-12-30, asked by the owner in the chat of T674. Both open points are mended: rig v005 (joints of the back nearer to the spine, `even` bend,
+`light/gaps.py`) and Death v004 (he goes over his toes, `ball` in `Take`, kneels and lies down). `kit/verify.py` passes. They wait for the owner in the Hub.
+Missing: import and tests in the primary checkout, pictures and film of a match.
 
-New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `planted` in `Take` (feet stay where they stand).
+New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `planted` in `Take` (feet stay where they stand). `even` (Mocap), `ball` and three frames in `planted` (Take).
