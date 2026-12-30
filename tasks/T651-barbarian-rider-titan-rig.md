@@ -64,10 +64,11 @@ Art steps 7 (join and rig) and 8 (animation) of both units, by the direction bel
 - `kit/check_rig.py`: RESULT passed for both (blend and FBX: bones, triangles, one mesh, one material, weights, floor,
   texture sizes).
 - Bent by hand and looked at: neck, legs, tail, reins, wings (three joints, each side alone), arms with the spear.
-- Not run: the riders of the Humans were not built again with the changed `ride.py`; no independent reviewer.
+- Humans: the clips of the Mercenary keyed again with the changed kit on the rig of T649: `ride_verify.py` passes and
+  `clips.json` is the same. Its `ride.py` was not run again (the new keys are off without `wing` and `without`).
+- No independent reviewer.
 
 ## Next
 
 - Steps 9 and 10: both in Unreal (`unreal/units/*.json`, `import_light_unit.py`, far versions, audit). The lightning of the
   Titan leaves the point of the spear: a socket on `weapon_r` and the effect of the Dwarf Titan (`content/effects`).
-- The clips of the riders of the Humans were not made again with the changed kit; the new options are off for them.
