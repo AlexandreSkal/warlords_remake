@@ -104,6 +104,20 @@ namespace
 	bool IsOut(const UWarBody& Body) { return Body.IsAlive() && Body.IsOnMap(); }
 
 	/** The part of it that one at From strikes: the near side of a building. */
+	float SwingRoom(float Radius)
+	{
+		return FMath::Min(0.45f * Radius, 28.f);
+	}
+
+	void SetRoom(UWarBody& Body, bool bSwing)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(&Body);
+		if (Unit && Unit->Character())
+		{
+			Body.GetWorld()->GetSubsystem<URTSUnitMovement>()->SetSwingRoom(*Unit->Character(), bSwing ? SwingRoom(Body.Radius()) : 0.f);
+		}
+	}
+
 	FVector Front(const UWarBody& Body, const FVector& From) { return Body.IsA<UWarUnit>() ? Body.Place() : Body.EdgeFrom(From); }
 
 	bool IsWall(const UWarBody& Body)
@@ -662,7 +676,7 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Near(Centre, Ring + Radius + 350.f, [&](UWarBody& Other)
 		{
 			if (&Other == &Target || &Other == Unit || !Other.IsA<UWarUnit>()) { return; }
-			const float Gap = Radius + Other.Radius() + 0.35f * FMath::Min(Radius, Other.Radius());
+			const float Gap = Radius + Other.Radius() + SwingRoom(Radius) + SwingRoom(Other.Radius());
 			Taken.Add({Other.Place(), Gap});
 			const FState* Them = Known(Other);
 			if (Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
@@ -774,6 +788,10 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
 	Mine.Struck = &Target;
 	Mine.StruckAt = Target.Place();
+	if (By.Range <= 0 && !By.Arms->bFlies && Target.IsA<UWarUnit>())
+	{
+		SetRoom(Body, true);
+	}
 	Mine.bSwinging = true;
 	Mine.bClip = Mine.bLanded = false;
 	const int32 Roll = Match->Dice.RandRange(1, 100);
@@ -829,6 +847,7 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 	{
 		return true;
 	}
+	SetRoom(Body, false);
 	Mine.bSwinging = false;
 	if (Clips && Clips->Attack && Clips->Action == Clips->Attack)
 	{
@@ -845,6 +864,7 @@ void UWarCombat::Drop(UWarBody& Body, FState& Mine)
 	{
 		return;
 	}
+	SetRoom(Body, false);
 	Mine.bSwinging = false;
 	if (!Mine.bLanded)
 	{

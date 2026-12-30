@@ -439,6 +439,14 @@ void URTSUnitMovement::SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within,
 	Unit.Ground = FMath::FRand() * GroundEvery; // not all in one frame
 }
 
+void URTSUnitMovement::SetSwingRoom(const ACharacter& Character, float Extra)
+{
+	if (FUnit* Unit = Find(Character))
+	{
+		Unit->SwingRoom = Extra;
+	}
+}
+
 void URTSUnitMovement::Stop(ACharacter& Character)
 {
 	if (FUnit* Unit = Find(Character))
@@ -1093,7 +1101,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			continue;
 		}
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(),
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius() + Unit.SwingRoom,
 			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle});
 	}
 	TArray<FVector2D> Steps;

@@ -61,6 +61,22 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatShoulderTest, "Combat.Shoulder")
+bool FWarCombatShoulderTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("ogre"), 2, 0.f, 0.f);
+	UWarUnit* A = Test.Unit(TEXT("dwarf-infantry"), 1, -110.f, -46.f);
+	UWarUnit* B = Test.Unit(TEXT("dwarf-infantry"), 1, -110.f, 46.f);
+	Test.Order(*A, EWarOrder::Attack, Enemy);
+	Test.Order(*B, EWarOrder::Attack, Enemy);
+	Test.Run(1.f);
+	const double Gap = Test.Apart(*A, *B) - A->Radius() - B->Radius();
+	TestTrue(FString::Printf(TEXT("allies already in range leave space to swing: %.1f cm"), Gap), Gap > 20.f);
+	TestTrue(TEXT("both stay within striking distance"), Test.Combat.InReach(*A, *Enemy) && Test.Combat.InReach(*B, *Enemy));
+	return true;
+}
+
 WAR_TEST(FWarCombatRoomTest, "Combat.Room")
 bool FWarCombatRoomTest::RunTest(const FString&)
 {

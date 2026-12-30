@@ -134,6 +134,8 @@ public:
 	 */
 	ERTSWalk Walk(ACharacter& Unit, const FVector& To, float Within, bool bPaths);
 	void Stop(ACharacter& Unit);
+	/** Extra space for a melee swing. This does not change collision or weapon reach. */
+	void SetSwingRoom(const ACharacter& Character, float Extra);
 	/** Whether something closes every way to To; false without a nav mesh. */
 	bool IsShut(const ACharacter& Unit, const FVector& To) const;
 	bool IsWalking(const ACharacter& Unit) const;
@@ -169,6 +171,7 @@ private:
 		TArray<TWeakObjectPtr<UPrimitiveComponent>> Overlapping; // told the engine of overlaps before
 
 		// Asleep
+		float SwingRoom = 0.f;                    // extra radius while swinging, cm
 		float Stood = 0.f;                         // seconds at rest
 		bool bAsleep = false;
 		FVector Lay = FVector::ZeroVector;         // where it fell asleep
