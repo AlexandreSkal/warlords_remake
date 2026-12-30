@@ -1,6 +1,7 @@
 """Key the clips of a rider and his horse (T607).
 
 blender -b --factory-startup --python-exit-code 1 -P ride_clips.py -- <unit> <rig dir of ride.py> <out dir>
+`MOUNT` in unit.py instead of `RIDE`: no rider (mount.py, T703); what is said of him has no effect.
 The horse: hooves are placed on the ground and the legs follow them (front: shoulder, knee, fetlock; hind: hip, stifle, hock, fetlock). Its gaits are written as the
 order of the four hooves; the ground they push back in a stance gives the speed. The rider: his seat gives with the back of the horse, the arms follow what they hold.
 `lie` of Death: where the fallen weapon points and where its edge looks, for a head that is not flat as a sword is (T651). Every unit has the same movements (CLIPS); ../<unit>/animation/keys.py may change values: SPEED of the gaits in cm/s, CLIPS by name, KEYS single values of the keys of a clip: {clip: {frame: {...}}}.
@@ -26,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import horse
 from captured import curve
 
-unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; A = os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit); D = runpy.run_path(A + '/rig/unit.py'); U, D = D['U'], D['RIDE']; J = D['J']; O = runpy.run_path(A + '/animation/keys.py')
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; A = os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit); D = runpy.run_path(A + '/rig/unit.py'); U, D = D['U'], D.get('RIDE') or D['MOUNT']; J = D['J']; O = runpy.run_path(A + '/animation/keys.py')
 FPS, tau = 24, 2 * math.pi; sin, cos, rad = math.sin, math.cos, math.radians; SHIELD = bool(U.get('other')); V = lambda f, l, u: Vector((l, -f, u)); I = Matrix.Identity(3)
 rx, ry, rz = (lambda a: Matrix.Rotation(rad(a), 3, 'X')), (lambda a: Matrix.Rotation(rad(a), 3, 'Y')), (lambda a: Matrix.Rotation(rad(a), 3, 'Z'))
 LEGS = dict(fl=('l', horse.FRONT), fr=('r', horse.FRONT), hl=('l', horse.HIND), hr=('r', horse.HIND))
@@ -111,6 +112,11 @@ def main():
     os.makedirs(out, exist_ok=True); grip = json.load(open(os.path.join(src, 'grip.json'))); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '.blend')); rig, mesh, sc = bpy.data.objects['Armature'], bpy.data.objects[D['name']], bpy.context.scene; sc.render.fps = FPS; rig.animation_data_create()
     H = {b.name: b.head_local.copy() for b in rig.data.bones}; AX = {b.name: b.matrix_local.to_3x3() for b in rig.data.bones}; par = {b.name: b.parent.name if b.parent else None for b in rig.data.bones}; order = [b.name for b in rig.data.bones]
     for p in rig.pose.bones: p.rotation_mode = 'QUATERNION'
+    RIDER = grip.get('rider', True)
+    if not RIDER: CLIPS['Death'].pop('loose', None)
+    if not RIDER:                                                                # somebody who is not there: his bones have a place, no skin and no keys
+        for k, at, up_ in (('r_pelvis', (0, 0, .3), 'spine_01'), ('r_spine', (0, 0, .4), 'r_pelvis'), ('r_chest', (0, 0, .6), 'r_spine'), ('r_head', (0, 0, .9), 'r_chest'), *((f'r_{b}_{s}', (q * x, 0, z), u + (f'_{s}' if u.endswith('arm') else '')) for s, q in (('l', 1), ('r', -1)) for b, x, z, u in (('leg', .15, .2, 'r_pelvis'), ('upperarm', .2, .8, 'r_chest'), ('lowerarm', .5, .8, 'r_upperarm'), ('hand', .75, .8, 'r_lowerarm'))), ('weapon_r', (-.8, 0, .8), 'r_hand_r')): H[k] = H['spine_01'] + Vector(at); AX[k] = I.copy(); par[k] = up_
+        grip = dict(staff=dict(up=(0, -1, 0), front=(-1, 0, 0), at=H['weapon_r']), l=dict(along=(0, -1, 0), at=H['r_hand_l']))
     H.update({k: Vector(v) for k, v in grip.get('drop', {}).items()})            # joints without a bone
     par.update({k: v for k, v in dict(r_leg_l='r_pelvis', r_leg_r='r_pelvis', r_spine='r_pelvis', r_head='r_chest').items() if k not in par})      # a unit without these bones (T651)
     g, l = grip['staff'], grip['l']; sword0, left0 = basis(g['up'], g['front']).inverted(), basis(l['along'], (0, 0, 1)).inverted(); at_r, at_l = Vector(g['at']), Vector(l['at']); cq = Vector((0, H['r_chest'].y, H['r_upperarm_l'].z)); info = {}
@@ -165,11 +171,13 @@ def main():
             pa = par[b]; p = rig.pose.bones[b]; q = (AX[b].inverted() @ (R[pa].inverted() if pa else I) @ R[b] @ AX[b]).to_quaternion()
             if b in prev and q.dot(prev[b]) < 0: q.negate()
             prev[b] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
-        p = rig.pose.bones['pelvis']; p.location = P['pelvis'] - H['pelvis']; p.keyframe_insert('location', frame=f); p = rig.pose.bones['r_pelvis']; p.location = AX['r_pelvis'].inverted() @ R['spine_01'].inverted() @ (P['r_pelvis'] - (P['spine_01'] + R['spine_01'] @ (H['r_pelvis'] - H['spine_01']))); p.keyframe_insert('location', frame=f); w = rig.pose.bones['weapon_r']; base = P['r_hand_r'] + R['r_hand_r'] @ (H['weapon_r'] - H['r_hand_r']); w.location = AX['weapon_r'].inverted() @ R['r_hand_r'].inverted() @ ((wp if wp is not None else base) - base); w.keyframe_insert('location', frame=f)
+        p = rig.pose.bones['pelvis']; p.location = P['pelvis'] - H['pelvis']; p.keyframe_insert('location', frame=f)
+        if not RIDER: return
+        p = rig.pose.bones['r_pelvis']; p.location = AX['r_pelvis'].inverted() @ R['spine_01'].inverted() @ (P['r_pelvis'] - (P['spine_01'] + R['spine_01'] @ (H['r_pelvis'] - H['spine_01']))); p.keyframe_insert('location', frame=f); w = rig.pose.bones['weapon_r']; base = P['r_hand_r'] + R['r_hand_r'] @ (H['weapon_r'] - H['r_hand_r']); w.location = AX['weapon_r'].inverted() @ R['r_hand_r'].inverted() @ ((wp if wp is not None else base) - base); w.keyframe_insert('location', frame=f)
 
     def body(f): sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
     blade = [v.co - H['weapon_r'] for v, m in zip(mesh.data.vertices, main_) if m == 'weapon_r']
-    for name in [*GAITS, *(c for c in CLIPS if CLIPS[c]['source'] in U['sheets'] or CLIPS[c]['source'] in ('stand', 'own'))]:
+    for name in [*GAITS, *(c for c in CLIPS if CLIPS[c]['source'] in U.get('sheets', {}) or CLIPS[c]['source'] in ('stand', 'own'))]:
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; worst = {}; prev = {}; clip = GAITS.get(name) or CLIPS[name]; loop = name in GAITS or clip['loop']
         if name in GAITS: last = clip['frames'] + 1; states = {f: clip['beat']((f - 1) / clip['frames']) for f in range(1, last + 1)}
         else:
@@ -189,9 +197,10 @@ def main():
                 for f, k in states.items():
                     c = body(f)[:, 2]
                     for who, up, rest in ((mount, lifts, clip['settle']), (core, rises, clip['touch'])):
+                        if not who.any(): continue
                         if who is core and k['free'][0] < .999: continue
                         low = c[who].min(); w = min(max((f - rest + 5) / 5, 0), 1); low = low * (1 - w) + np.partition(c[trunk], 2)[2] * w if who is mount and clip.get('trunk') else low; air = first.setdefault((who is core, f), max(low, 0)); up[f] = up.get(f, 0) - (low - air * (1 - w) if w or low < 0 else 0)      # w: how much of his height over the ground is gone
-        n = {'stand': 1, 'own': 0, **U['sheets']}.get(clip.get('source', 'w'), 0) if name != 'Run' else 0      # a unit without sheets is not made after the sprites (T651)
+        n = {'stand': 1, 'own': 0, **U.get('sheets', {})}.get(clip.get('source', 'w'), 0) if name != 'Run' else 0      # a unit without sheets is not made after the sprites (T651)
         info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'loose', 'land', 'burst') if e in clip}} if {'hit', 'loose', 'land', 'burst'} & set(clip) else {}))
         if name in GAITS: info[name]['hooves'] = dict(order=clip['order'], duty=clip['duty'])
         print('CLIP', name, last, {k: v for k, v in worst.items() if v[0] > .004})

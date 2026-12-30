@@ -1297,6 +1297,487 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:35.477Z",
+          "author": "claude",
+          "note": "Rider, helmet, horse, cloth, mail, mask and saddle in one mesh with one texture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 116662,
+              "sha256": "8cdb613a4e019dd0901b8e445f75e138799badf49dd18ed5048bce5332fe2e47"
+            },
+            {
+              "name": "dragon-knight-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11346800,
+              "sha256": "6d95e1f42ee832820031eece3b4ebd9d1ab47f85fd1f631fe230eb0569d9633a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:35.610Z",
+          "author": "claude",
+          "note": "Skeleton of the kit's riders, 34 bones: the horse and the man on it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 510363,
+              "sha256": "542c2bcd213b68d80ea4958108e6bf5e1ed27f8abe255a2a2191f4db1709227f"
+            },
+            {
+              "name": "dragon-knight.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11374648,
+              "sha256": "25a653fdc9f4f4e498281c5f014bd321bccbdd59e22b404aa3982e9f8d96382f"
+            },
+            {
+              "name": "SK_DragonKnight.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9685468,
+              "sha256": "f3eb318d8153d3ba4dc89619edee14566035efc92d520921250fba2399f7d235"
+            },
+            {
+              "name": "dragon-knight.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10994492,
+              "sha256": "182e6c4af9633e4db6ec0590c7e4192b7d3b0adb7ef2e004f6ac92dd470ac919"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 894,
+              "sha256": "9e48fc9f0ae12b9067a185a5690e6afeb12cebd92c393a3588165405a2cfe2ec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:35.942Z",
+          "author": "claude",
+          "note": "sword upright, the long shield at his left side; the horse breathes, turns its winged mask and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 479556,
+              "sha256": "90aa5efe8abf9dad05af8cf2f27e9f2152b8f635fb8db8933a416e92bcfe4906"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 242928,
+              "sha256": "b4bd0c22ea57fd7c378fed3747e6e8f7c557490c44041cac019b7bbfac478494"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1252464,
+              "sha256": "d034dfa832b1fcea88a29853d56e253e28328cde5333b42c70db515ea91fc59e"
+            },
+            {
+              "name": "A_DragonKnight_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 404972,
+              "sha256": "eddfd61f9c0392613a32f3fb87d347736a72a6ec32d1ade293b9f6f062b6607a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:36.174Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; the hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 599341,
+              "sha256": "bdfaddd14d763a5eb295b4136582f412abcee0bc196d25d1dd1fa70d91c225d5"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 367541,
+              "sha256": "c8f1ae319d8e759d6710349fde061807c7fa49207436d5737dfc716dde4add0c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1236840,
+              "sha256": "cd4ff2bdce4d0e4b1e2b0611c9dfddbe556a8a80eacf9c24ac612d452acba4d2"
+            },
+            {
+              "name": "A_DragonKnight_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 307228,
+              "sha256": "7a83ea2b5fb5c415b6522de10a9c541915f149ab03a9c626b7f4ca541cd0fa1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:36.410Z",
+          "author": "claude",
+          "note": "gallop with a leap, 600 cm/s, fits his balance speed of 588; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 584549,
+              "sha256": "ab4c209df374af74171f645f36b308ba82998af709479c50280b38f20589f1f6"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 525182,
+              "sha256": "d5319cc791e2a9da33f178e6d8de949284aa47bbeb6f6f4637f9674035a1caf8"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1230528,
+              "sha256": "73e4a592001d4b71e49df03b12af06bdb43b0d48d80487b4f694a08de0f3ca68"
+            },
+            {
+              "name": "A_DragonKnight_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 265660,
+              "sha256": "95c4e6f3b9c2c56ea0309f51e4203f980d5d616485ba7dd470d1ecb8d2ccf781"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:36.649Z",
+          "author": "claude",
+          "note": "the sword back over the shoulder, then low and forward beside the horse; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 578752,
+              "sha256": "985b1fcc0dc178548aad859c26372e5a6955adfb8e9ba75e73cb94615276f0f3"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 513368,
+              "sha256": "fca628679123a37e0a15f0b3a434b4a6e970bac475e307104f2520f0205439f6"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1238408,
+              "sha256": "ef7a0a21024d131506a67721355797ffb80cf2deab96a39a3afab73235b0cb7f"
+            },
+            {
+              "name": "A_DragonKnight_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 314524,
+              "sha256": "935c3a4f6cd59d163c7a214f67f3609dcd7c08b03312c872f4138f9ec13fa6bb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-rear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:36.882Z",
+          "author": "claude",
+          "note": "now and then the horse rears and he lifts the sword",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600280,
+              "sha256": "83b0699cd1fc6650d44859686d9199e6a1a0f21ea79fb2ef96f484f21df778b3"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 558933,
+              "sha256": "dab9af8e96987cc4b88f6464a416dd03b55fa8c6f4868c4fb9e0eaa432bdcc51"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1246408,
+              "sha256": "8e84db9dc644cdb7755b07c07d8d28cd1f219d00c58725a48c409616e0359fc7"
+            },
+            {
+              "name": "A_DragonKnight_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 357372,
+              "sha256": "10460ea079c41f64865183fbfa8f7f50f06f041b20f8aea06eda25534a4bdfc4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:05:37.116Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the horse strikes the ground with its chest; he is thrown over its right shoulder, loses the sword and rolls on his back. The horse rolls on its left side, kicks once more and lies still",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 526892,
+              "sha256": "e656fe12976f16ed4d67b9b6c948195036732d6b1654d6def6c5ecb3aa4c690a"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 875191,
+              "sha256": "9098207a83a66de726886ec02bbd7b3df7887e56dc30202fd6496cb5bfd554dd"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1262412,
+              "sha256": "d2e2ceb086f1e7f2243029338f970e68cf97efd8f1c6e667d918da109de35acd"
+            },
+            {
+              "name": "A_DragonKnight_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 409340,
+              "sha256": "3a6ed39957e2873a7d33af05c739aa83f0b01935712a1eaec9889f1457a74f4c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T23:09:31.937Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the horse strikes the ground with its chest; he is thrown over its right shoulder, loses the sword and rolls on his back. The horse rolls on its left side, kicks once more and lies still",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 528489,
+              "sha256": "d999c7d33e0e560dcb68f6729c22a9b404e76234f9f7db1c91f787ca85990b65"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 886483,
+              "sha256": "43c46c621f921bc9211f42fd80bd32643c1644786c526fe19e14d2c880cbb082"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1262688,
+              "sha256": "e0d66b2a82310c11875cb2521eaa597dfba5802ca0a597937b7d8991af25afd1"
+            },
+            {
+              "name": "A_DragonKnight_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 409356,
+              "sha256": "91fede15e3831656c2d3995ce1d0a88e13a0ca71685afccc5fae006974535319"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

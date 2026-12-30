@@ -657,6 +657,439 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:32.178Z",
+          "author": "claude",
+          "note": "Body, horn, collar, bell and beard as one mesh with one texture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 83223,
+              "sha256": "9b3fff2ea39bb957bc009d425c1bec1f7e6f33e9a35b9c92a55b750cbd727dd7"
+            },
+            {
+              "name": "unicorn-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8910912,
+              "sha256": "ad00efc3b3c2946a68cd92f90714041f6b042fe3152d60f7d2cd4492d96425ab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:32.308Z",
+          "author": "claude",
+          "note": "22 bones: the horse skeleton shared by every rider, without a rider; the horn is on the head",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 352602,
+              "sha256": "bad3badabee3f6b26dd3aa7d4892baad90ef9c99047581d36cff7887f79c818c"
+            },
+            {
+              "name": "unicorn.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8923536,
+              "sha256": "8ef8580beee5ccafed60d96de4d5090a428762169c6cf3e39f3f3d984ec65ce2"
+            },
+            {
+              "name": "SK_Unicorn.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7858860,
+              "sha256": "27a607be454e26cd5267e6d2eb63e94ef876b7902d262e8e0ee9e52bfedfce4b"
+            },
+            {
+              "name": "unicorn.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8634918,
+              "sha256": "8d464a223394fb3c310e75eaac2af2569dcb50c7d2a8f75b28450333f41b2521"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 16,
+              "sha256": "fd54a3d79e481d3a02ca1278ced40dc02cff5336ba9a95906500dff843fca95b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:32.642Z",
+          "author": "claude",
+          "note": "he breathes, turns the head with the horn and swishes his tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409789,
+              "sha256": "f3be8c877db44bd135a960b88b8f945fc2f0ece4ea963651a1d204e9ba39e08f"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 193736,
+              "sha256": "2b6c1ffb96d3326925117e5f6f8fa00f56e863ecafccd552c6303d5e2653950d"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 753672,
+              "sha256": "b902c703a3bbe57d21c336218c4655c9115c2b2b6b44a65b56e77dfb53b3cb80"
+            },
+            {
+              "name": "A_Unicorn_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 270908,
+              "sha256": "2bb2b05351da43465254f2cb6b68cbf78e8abd1f47d4c2d465c65bb39b7b5c8e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:32.875Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; the hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 522407,
+              "sha256": "9e9d5600b6ff0b1a9958372283c9d60f1db36de3934d07ca35da174b63a19884"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 323625,
+              "sha256": "f659ef6ceb19002e278e81d0d2aff0943b633654265f6e0fcc8b3a01764d8915"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 742692,
+              "sha256": "eebcf7cc8dac67ae6a02bf2657ec0cab77256cdb6171f157140a6c1c366dc45a"
+            },
+            {
+              "name": "A_Unicorn_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205804,
+              "sha256": "1ea44ee1bce6fef02c7b763b9e7541984038e702ea177926f80dc1d95db69e33"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:33.101Z",
+          "author": "claude",
+          "note": "gallop with a leap, 606 cm/s, his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 510959,
+              "sha256": "90f06668987c6f469c2d8e673e66c208bc652a5398d96576f42f77b31c727209"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 485402,
+              "sha256": "83b420d9eebf27697a40a8634f9c57f8740e193defedf1a79b7ffa7d52dd99d9"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 738388,
+              "sha256": "168ddb28a985fcf0749e532426f9a174ad5668c8270e060de7914b1f54eff11d"
+            },
+            {
+              "name": "A_Unicorn_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 178476,
+              "sha256": "cd2b3abc944a0dc05c12362f962adf34f0edca3c89b12be7c3ec9d46e793112b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:33.341Z",
+          "author": "claude",
+          "note": "draws back, lowers the head until the horn is level, drives it forward and tosses it up; `hit` frame 16",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 514517,
+              "sha256": "9b97043c875c8c8208027f40ba7f46475bf48b99763a9a62590d498d451be6a6"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 464818,
+              "sha256": "0e1fa25a1f275a2bf508ec621e6f6b8664030d27754ecde3c0cef342c1d2e1e8"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 745044,
+              "sha256": "34e7bd88ccd5c680ac011ec979dfa40af656e122783a5a1002c52582b021bb46"
+            },
+            {
+              "name": "A_Unicorn_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 212860,
+              "sha256": "1c0040de08131b94dd58b3273eb5196e9de1478ffa0847c367c4ed4e75e4c81e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-rear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:33.568Z",
+          "author": "claude",
+          "note": "now and then he rears and beats the air with his forelegs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 525979,
+              "sha256": "d86b2cfea505fa4e84e6328e3611b6e18b426c884740de7da9ee0c1890fd359b"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 444125,
+              "sha256": "f50126fc59688f9755a60e94936830553e1af27e4d9a9edfdcd782d712b7261a"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 749972,
+              "sha256": "ea1aeba5d3fd31ba181463fcea1338f518614d4c3413086d44c730521533c170"
+            },
+            {
+              "name": "A_Unicorn_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 238220,
+              "sha256": "2ae57d72e699370a051094a4a26c22a6d64d683c16d7e90b502b52d4177dd7a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:09:33.799Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way, he strikes the ground with his chest, rolls on his left side, kicks once more and lies still",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 425871,
+              "sha256": "2826693e5c158e927859a7efad3231f76ba7c1c8aa0326feeddabb95c97c6396"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 596947,
+              "sha256": "c132b45a6b7e3bbcad5b34b915c97a7ad937c868935792449463268170b47428"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 756384,
+              "sha256": "ae518995ff22ead6a2533b419fc14fa4753c6217dc27c307836b1dc1b08ab568"
+            },
+            {
+              "name": "A_Unicorn_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271772,
+              "sha256": "e8aef63a1b4b14ec33049cfb91e406ee93bb21b4af646a66d4b89514b775471a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

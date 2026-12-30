@@ -6,7 +6,8 @@ croup. The horse has the bones of horse.py; the rider hangs on `spine_01` with h
 sits: he can leave the saddle, T649), r_spine, r_chest, r_head, r_upperarm, r_lowerarm, r_hand of each side, weapon_r and r_cape for a long cloak. 35 bones are the limit: the
 tail of the horse ends in tail_02, and `drop` names bones of the rider whose skin goes with the bone above. `wing`, `without`: a winged horse, and more bones done without (horse.py, T651).
 `tall`: metres to the ears, 2 for a horse; `level`: degrees it is turned to stand on all four; `face`: way the head looks (ahead, up as y, z); `jaw`: dict(at=joint, is_=which skin) gives a beast of prey a lower jaw; `elbow` True: its forelegs bend back at the elbow; `skin`: the light animal without its tack, a file
-beside the horse: the tack takes the weights of the skin under it (T677).
+beside the horse: the tack takes the weights of the skin under it (T677); `tall` then counts the ears of the skin, not a crest on its mask. `tack`: {number: bone} for pieces that go
+whole with one bone, by the number each point has in the attribute `_TACK` of the light animal; `hang`: below this height cloth and mail move as the skin above, not as the legs beside them (T703).
 Other races: KIT_UNITS, as join.py. The attribute `part` marks 0 rider, 1 horse; `piece` 1 sword, 2 shield. Writes <unit>-joined.blend/.glb, <unit>.blend/.glb, SK_<Name>.fbx.
 """
 import json, os, runpy, shutil, sys
@@ -45,15 +46,19 @@ if D.get('skin'):                                                               
     old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(os.path.dirname(mount), D['skin'])); fresh = [x for x in bpy.data.objects if x not in old]; bare = next(x for x in fresh if x.type == 'MESH'); t = bare.matrix_world.copy(); bare.parent = None; bare.data.transform(t); bare.matrix_world = Matrix(); ju.weld(bare)
     for x in fresh:
         if x != bare: bpy.data.objects.remove(x)
-t = ju.rot(D.get('level', 0), 'X') @ Matrix.Scale(D.get('tall', 2) / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min())); t = Matrix.Translation((0, 0, -min((t @ v.co).z for v in m.data.vertices))) @ t
+p = ju.points(bare) if 'tack' in D else p; t = ju.rot(D.get('level', 0), 'X') @ Matrix.Scale(D.get('tall', 2) / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min())); t = Matrix.Translation((0, 0, -min((t @ v.co).z for v in m.data.vertices))) @ t
 for x in {m, bare}: x.data.transform(t)
 worn, m = m, bare; hc = np.array([v.co for v in m.data.vertices])
 names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth'), look=D.get('face', (-.8, .35)), low=D.get('elbow'), brush=D.get('brush', .15)); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']
 if D.get('jaw'): w = D['jaw']['is_'](*hc.T).astype(float); HM = np.c_[HM * (1 - w[:, None]), w]; names_.append('jaw')      # a wolf bites (T677)
 if worn != m:
     F = [tuple(f.vertices) for f in m.data.polygons]; skin = BVHTree.FromPolygons([Vector(c) for c in hc], F); new_ = []
+    tack = np.array([round(d.value) for d in worn.data.attributes['_TACK'].data]) if 'tack' in D else np.zeros(len(worn.data.vertices), int); low_ = D.get('hang', 0)
     for v in worn.data.vertices:
-        at, _, f, _ = skin.find_nearest(v.co); w = np.array(poly_3d_calc([Vector(hc[i]) for i in F[f]], at)); new_.append(w @ HM[list(F[f])] / w.sum())
+        if tack[v.index] in D.get('tack', {}): new_.append(np.array([k == D['tack'][tack[v.index]] for k in names_], float)); continue
+        q = v.co.copy()
+        if tack[v.index] and q.z < low_: q.z = low_ - (low_ - q.z) * .2; q.x *= .85
+        at, _, f, _ = skin.find_nearest(q); w = np.array(poly_3d_calc([Vector(hc[i]) for i in F[f]], at)); new_.append(w @ HM[list(F[f])] / w.sum())
     bpy.data.objects.remove(m); m = worn; HM = np.array(new_); hc = np.array([v.co for v in m.data.vertices])
 horse.paint(m, names_, HM)
 more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), D.get('tall', 2) / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)
