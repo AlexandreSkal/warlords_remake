@@ -42,3 +42,18 @@ seguir a lógica das dos anões. Ter possibilidade de subir nos muros."
 - [ ] `art-cli.js validate` and the art tests of the Hub pass.
 
 ## Implementer report
+
+Drawn with the free pictures of the Tripo Studio page, no credits. Every picture was looked at against its design; what was wrong was drawn again.
+
+- **Corrections of T632**: nine battle scenes brighter (`concept/character` v002; same drawing, midtones up; the views are linked to it).
+  The four units the owner had approved stay as they were. Scorpion: `views/body` v002 has four rows of six bolts. No prompt changed the
+  seven columns, so the middle one was cut out of the front view (`scorpion/six-columns.py`).
+- **Walls**: `high-elves/walls`, the pieces, sizes and rules of `common/walls` v003 in the look of the race: walkway, steps to every block,
+  doors at the foot, archers on top (`in-game.png`), one place for every two sections (`slots.png`), gate of 4 cells, stages 1 and 2.
+  `shared-parts.json` says so. The section cut across is left out of the views: it came without its walkway; `common/walls` has it.
+- **White Tower levels 2 to 5** after `BKE1` to `BKE4`: second storey, roof, two turrets, a third one higher than the roof.
+- **Building sites**, stages 1 and 2 of the nine buildings. Wisps do the work. The Tree of Gold is grown, not built: no masonry.
+- `write_stages.py` writes the prompts and the queue, `publish_stages.py` cuts and publishes, as review.
+
+Known: the two side views of White Tower stage 2 have no steps (stage 1 and the finished building show them).
+Not done: 3D, building sites of the levels (made in Blender from the light models). No independent reviewer ran.

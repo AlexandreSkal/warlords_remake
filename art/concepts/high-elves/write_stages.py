@@ -78,7 +78,7 @@ Image 1 is the DESIGN of the site, three views: the site in the picture looks ex
 Image 2 is a picture of our game with the FINISHED building: take from it exactly the camera (38 degrees down), the ground, the light and the size and place of the building. The soldiers in it do NOT appear.
 Image 3 shows the BUILDERS, the Wisps: hovering glass balls in a golden frame with a blue cap, as big as a man's chest. Take only them from it.
 
-{'The building has exactly THREE towers: one at the left, one in the middle, one at the right.' if u=='merchant' else ''}
+{'The building has exactly THREE towers: one at the left, one in the middle, one at the right.' if u=='merchant' else 'The wall is a HORSESHOE: at the front, towards the viewer, it is WIDE OPEN, as wide as the steps in the middle.' if u=='dragonstone' else ''}
 PICTURE: wide 16:9. The site stands whole in the middle on trodden earth, wide open ground round it. Five Wisps of image 3 hover at chest height and higher round the walls, each at a job: each holds one squared stone or one beam in the air by a thin thread of pale light. There is exactly ONE crane, close to the building at its right; no crane at the left. No people. Overcast daylight, bright and even, soft shadows. Photographed realism. No other building, no interface, no text, no logo.
 '''
 # ---- levels of the White Tower: each keeps the level below
@@ -88,6 +88,7 @@ L3='over the second crown a wide eight-sided pointed roof of warm orange-brown w
 L4='two small round turrets of pale stone hang on stone brackets at the second storey, over the first crown: one at the front LEFT, a little lower, one at the back RIGHT, a little higher; each has one narrow dark window, a steep pointed roof of orange-brown shingles and a thin golden spire'
 L5='a third slim round turret of pale stone rises behind the main roof, at the back right, higher than the main spire: narrow dark windows, a steep pointed roof of orange-brown shingles, a golden spire; it is the highest point of the whole keep'
 LEVELS={2:([L2+', with a flat stone floor and a wooden trap door'],20),3:([L2,L3],24),4:([L2,L3,L4],24),5:([L2,L3,L4,L5],28)}
+BACK={5:'WHERE THE TURRETS ARE IN VIEW (3), FROM BEHIND: left and right change places. The tallest turret and the turret of the back right stand at the LEFT of the picture, nearest to the viewer; the low turret of the front left stands at the RIGHT, half hidden behind the tower. All spires are whole, with white space above them: draw the keeps a little smaller.\n'}
 def level(l):
     parts,h=LEVELS[l]
     return f'''SUBJECT: the WHITE TOWER OF THE HIGH ELVES at LEVEL {l} of 5, the main keep of the race raised higher, for a dark, realistic, grown-up fantasy real-time strategy game.
@@ -100,7 +101,7 @@ Image 2 is the ORIGINAL of level {l} in a strategy game of 2002, enlarged: it sh
 WHAT STAYS: {KEEP}.
 WHAT STANDS ABOVE IT AT THIS LEVEL, all of it:
 '''+'\n'.join('- '+p for p in parts)+f'''
-Nothing else is added. Size: 10 x 8 m on the ground as before, now {h} m high; the door is 2.5 m high. Another outline than level {l-1} at first sight.
+{BACK.get(l,'')}Nothing else is added. Size: 10 x 8 m on the ground as before, now {h} m high; the door is 2.5 m high. Another outline than level {l-1} at first sight.
 
 FOR ALL: {ALL}
 
