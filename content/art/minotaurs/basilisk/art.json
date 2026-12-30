@@ -127,6 +127,34 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:01:24.662Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-stand-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104782,
+              "sha256": "e43005c9781a6cf0e97dbf20dba88171b547bda2193b72373ccd88de2a6494e6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The lizard of the Titan of the Orcs, bare, with a blue stripe, as the owner asked; neutral stand"
+          },
+          "sources": [
+            "concept/option-e@v002"
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -183,6 +211,55 @@
             "concept/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:01:24.714Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 532263,
+              "sha256": "634735c1d61a22e1baec6b09ed7e9dba7553fe055e516e85da0758f498e13d25"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104782,
+              "sha256": "e43005c9781a6cf0e97dbf20dba88171b547bda2193b72373ccd88de2a6494e6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 547421,
+              "sha256": "33eac7c37304c0ed7dc22face40b24f8bd22a9c6d37a8f48a7a19becb6acd82d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1112800,
+              "sha256": "07498f4962d92d36cdee73daa9cfac13355ea61a1c81d794e67b68a0a7159717"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One scale and ground line; right side is the left one mirrored"
+          },
+          "sources": [
+            "concept/body@v002"
+          ],
+          "code": "VE01"
         }
       ]
     },
@@ -314,9 +391,41 @@
             "reason": "Same species as the lizard of the Titan of the Orcs, asked for by the owner; the blue has to grow, no battle picture yet"
           },
           "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:01:24.553Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2673221,
+              "sha256": "b5c33bf8ed80087ff8e60a3e5ba874b69abe103075494c183c36688f477b8138"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2672919,
+              "sha256": "f95929166289c74f59d139c966036b619731c04295831e46daff06e8e09667fa"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The lizard of the Titan of the Orcs, bare, with a blue stripe, as the owner asked"
+          },
+          "code": "VE02"
         }
       ],
-      "title": "Kin of the Orc lizard"
+      "title": "The lizard of the Orc Titan"
     }
   },
   "steps": {
