@@ -1,0 +1,178 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "phoenix",
+  "name": "Phoenix",
+  "unitId": "phoenix",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:44.950Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2461077,
+              "sha256": "a035f11e5058bdfa5f488bf1a59d4f8e73b093530487ca8bc1ca4949b7182b92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2899536,
+              "sha256": "7fcecad1662735ba4b4b8663124ce2290b6b50768ac51cdbdd8252224e3e1714"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: red and golden feathers, blue collar, flame crest"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Penas de Fogo"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.055Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1617079,
+              "sha256": "d20fe37ef1c8c5afb394eccf51fbc6fa54c8751094cdcf1e38bfb26205b33c21"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2461077,
+              "sha256": "a035f11e5058bdfa5f488bf1a59d4f8e73b093530487ca8bc1ca4949b7182b92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2899536,
+              "sha256": "7fcecad1662735ba4b4b8663124ce2290b6b50768ac51cdbdd8252224e3e1714"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: red and golden feathers, blue collar, flame crest"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.207Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1251534,
+              "sha256": "253db30be7e3abb626f66c18f4358d1a814f2db708d1106ff7e4184daef29298"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:22:45.259Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1251534,
+              "sha256": "253db30be7e3abb626f66c18f4358d1a814f2db708d1106ff7e4184daef29298"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 910043,
+              "sha256": "96954f265ab1201a411935d4c814d00ae11142e6611afcb842fc7f5d98f1b97f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1257323,
+              "sha256": "f7e44987238f97f5aeb82549f6b24814d382ba106636d671dfaefecfc291cc9d"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1461943,
+              "sha256": "1f0f6a91af218a2f67354e89893802587d244b7f7c991123896ed6641074570a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
