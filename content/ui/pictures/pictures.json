@@ -397,6 +397,14 @@
     "hovel": {
       "art": "orcs/hovel",
       "painted": true
+    },
+    "orc-wall": {
+      "art": "orcs/bone-walls",
+      "painted": true
+    },
+    "orc-wall-gate": {
+      "art": "orcs/bone-walls",
+      "painted": true
     }
   }
 }

@@ -486,6 +486,52 @@
         }
       ],
       "title": "Meia obra: quatro lados"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:43:39.004Z",
+          "author": "claude",
+          "note": "Style d, drawn from the light model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156605,
+              "sha256": "f214572135d25aab4d561ce3f98e27e276ea16e21821393387ab7bf61b95e5a0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 285984,
+              "sha256": "70989140ee001a53c6e9863d139227c4aefeaf016e03a0ee9484c6d89e87e300"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "id": "orc-wall",
+              "art": "orcs/bone-walls",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Parts, cornice, ropes and view match the model and WBC2; readable at 60 px",
+            "date": "2026-12-30T21:43:43.316Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
