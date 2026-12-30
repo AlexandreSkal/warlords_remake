@@ -31,6 +31,18 @@ Image 3 is the DESIGN of the soldiers, the Longbow of the High Elves, three view
 
 PICTURE: wide 16:9. The {n} stands whole in the middle, {size}, with wide open ground of trodden earth and short grass round it. Five Longbows of image 3 stand and walk before it at the right scale: a man of 1.85 m is less high than a door. Overcast daylight, soft shadows. Photographed realism. No other building, no interface, no health bars, no text, no logo.
 '''
+# What each side drawing must show: the first White Tower lost its steps and swapped its window and shield.
+SEEN={
+'WHITE TOWER':('the round steps, one sloping wall with its golden sphere and the edge of the blue arch stand out at the LEFT edge; the golden sphere in the wall is seen near the left; NO window','the round steps, the other sloping wall with its golden sphere and the edge of the blue arch stand out at the RIGHT edge; the dark window is seen near the right; NO golden sphere in the wall'),
+'TREE OF GOLD':('the plank stair and the edge of the door frame stand out from the trunk at the LEFT; no door seen from the front','the plank stair and the edge of the door frame stand out from the trunk at the RIGHT; no door seen from the front'),
+'HEALER':('the two steps stand out at the LEFT between the feet of the sloping piers','the two steps stand out at the RIGHT between the feet of the sloping piers'),
+'SHOOTING RANGE':('the whole LONG side wall with its blue signs: the open end at the LEFT, the round end with the golden hoops and the targets at the RIGHT','the whole LONG side wall with its blue signs: the open end at the RIGHT, the round end with the golden hoops and the targets at the LEFT; the table stands behind this wall near the open end'),
+'MERCHANT':('ONE lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the LEFT','the other lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the RIGHT'),
+'TOWER OF THE MOON':('the golden arch of the door stands out a little at the LEFT edge of the foot','the golden arch of the door stands out a little at the RIGHT edge of the foot'),
+'DRAGON SHRINE':('the golden crescent on top is seen on its EDGE, thin; the golden signs are on the face that points LEFT and are not seen','the golden crescent on top is seen on its EDGE, thin; the golden signs are on the face that points RIGHT and are not seen'),
+'DRAGONSTONE':('the golden crescent on top is seen on its EDGE, thin; the wall is open at the LEFT, where one block with a golden sphere ends it, and closed at the RIGHT','the golden crescent on top is seen on its EDGE, thin; the wall is open at the RIGHT, where one block with a golden sphere ends it, and closed at the LEFT'),
+'TOWER':('the golden frame of the door stands out a little at the LEFT edge of the foot','the golden frame of the door stands out a little at the RIGHT edge of the foot'),
+}
 def sides(n,parts):
     return f'''SUBJECT: four straight elevations of the {n} of the High Elves for a 3D game model: the SAME building four times.
 
@@ -42,10 +54,10 @@ PARTS, the same in every elevation:
 
 FOUR FIGURES in one row, from left to right, on one ground line, exactly the same scale and height, every edge, band and roof line at the same height in all four:
 (1) strict FRONT;
-(2) the side seen when standing at the building's OWN LEFT, that is with its front pointing to the LEFT edge of the picture;
+(2) the side seen when standing at the building's OWN LEFT, that is with its front pointing to the LEFT edge of the picture: {SEEN[n][0]};
 (3) strict BACK;
-(4) the side at its OWN RIGHT, its front pointing to the RIGHT edge of the picture.
-Orthographic elevations like an architect's drawing, camera level at half the height of the building: no perspective, not from above, no top surfaces seen. What stands on the left in the front stands on the right in the back.
+(4) the side at its OWN RIGHT, its front pointing to the RIGHT edge of the picture: {SEEN[n][1]}.
+Orthographic elevations like an architect's drawing, camera level at half the height of the building: no perspective, not from above, no top surfaces seen. What stands on the left in the front stands on the right in the back. Everything that stands out in front (steps, arch, stair, wall ends) is still seen from the side, in profile.
 
 PICTURE: a wide sheet, everything whole with a margin, clear white space between the figures. Plain pure white background, no ground, no loose things, no people, no shadow, flat even light. Photographed realism with worn materials, calm surfaces, no cracks pattern. No text, no labels, no lines.
 '''
