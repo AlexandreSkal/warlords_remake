@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The solid of an Orc building in the Hub, for review (the reviewer or the owner approves, never this script):
-#   publish.sh <building> <Name> <work dir> <views|stages|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage
+#   publish.sh <building> <Name> <work dir> <views|stages|models|films> [level …]     (default: level 1); STAGES="2": only that stage
 # CROP=<WxH+x+y>: that part of the pictures in the game camera, for a small building.
 #   AT1, AT2: the moments of the two stages, when the design has its own (`moments`)
 # <work dir>/hub/<solid>/ has the pictures of kit/run.py show, glb/<solid>/ the models, film/<solid>.mp4 the work; <solid> is the id, or id-<level>.
@@ -17,7 +17,7 @@ for l in "${@:-1}"; do
   n=$id$([ "$l" = 1 ] || echo "-$l"); h=$dir/hub/$n; g=$dir/glb/$n
   case $what-$l in
     views-1|stages-1) [ $what = stages ] || { sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png; }   # stages: the sides of the finished building are approved already
-      for s in 1 2; do p=$([ $s = 1 ] && echo "${AT1-0.3}" || echo "${AT2-0.56}"); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
+      for s in ${STAGES-1 2}; do p=$([ $s = 1 ] && echo "${AT1-0.3}" || echo "${AT2-0.56}"); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
         magick \( "$h/at-$p-sheet-front.png" "$h/at-$p-sheet-corner.png" "$h/at-$p-sheet-back.png" -background white -alpha remove -trim +repage -resize 1300x1300 -gravity center -extent 1400x1400 \) +append "$tmp/c$s/sheet.png"; magick "$h/at-$p.png" ${CROP:+-crop "$CROP" +repage} "$tmp/c$s/in-game.png"
         new concept stage-$s "$t" "The work at $p of the way, with scaffold, crane and stock; in-game.png is the camera of the match" "$tmp/c$s/sheet.png" "$tmp/c$s/in-game.png"
         sides s$s "at-$p-"; new views stage-$s "$t: quatro lados" "The same work from its four sides" "$tmp/s$s"/{front,left,back,right}.png; done ;;

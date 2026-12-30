@@ -1046,6 +1046,70 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:22:56.696Z",
+          "author": "claude",
+          "note": "Real match, built with its card, beside Goblins, a Wolfrider and an Ogre. in-game: the game camera close; in-match: with the screen of the match; in-game-stages: 12%, 30%, 56% and finished; in-game-ruin: what is left when destroyed; in-game-red: the colour of another side, set by script; in-game.mp4: the construction by Progress.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4182485,
+              "sha256": "2b5b984241a66134e90a5a9512b0d09966334b4eb275fc20929f3aa9f78acb0c"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3841659,
+              "sha256": "995c883e53a883b1f66fff047084392d7b861176dd236b8a242f5cb0d7e3e4ab"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4113701,
+              "sha256": "c8e4cd0982625a3c0553d56c1873ea61d4d2a6e44eda29622accb52946de5b0f"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4266144,
+              "sha256": "32b953fbdf59c5d13b44dfa9aa0092cc862bc71690fa23d7c07972a2f157d5a9"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299699,
+              "sha256": "aa58ef12b6e9cb5ccffcdb11b2882d1162d7a622adb4842d73821d5f2940e966"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2456903,
+              "sha256": "99786663bf1b0613d63b17b7463a9c1ec621949c10a99c1f80834d26c5788940"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Shaman's Hut no jogo"
     }
   }
 }
