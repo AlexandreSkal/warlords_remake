@@ -299,8 +299,8 @@
       "title": "Orcs: sol negro no couro"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -429,7 +429,12 @@
           "sources": [
             "model/assembled@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Match shows the approved design in all seven states, words as easy to read as in the design at 1280x720 and 1920x1080; the holes and white leftovers of v001 are gone, only a hairline rim is left when enlarged",
+            "date": "2026-12-30T22:35:48.904Z"
+          }
         }
       ],
       "title": "Na partida, herói bem recortado"
@@ -443,6 +448,11 @@
     },
     "concept": {
       "done": "2026-12-30T19:39:00.088Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:35:48.994Z",
       "by": "reviewer",
       "concept": "v001"
     }
