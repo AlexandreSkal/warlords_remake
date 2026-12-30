@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../pipeline/tools'))
 import pace
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../..')); unit, src, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import hang; ROOT = os.path.normpath(os.path.join(HERE, '../../../..')); unit, src, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
 U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; ONLY = out == '--rig'; C = {} if ONLY else runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py')); limit = load(ROOT + '/content/art/unit-standard.json')['limits']; shared = load(ROOT + '/art/pipeline/skeletons/humanoid.json')
 info = {} if ONLY else load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
@@ -23,7 +23,7 @@ def check(ok, text):
     if not ok: bad.append(text)
 
 
-M, F = ('l', 'r') if U.get('hand') == 'l' else ('r', 'l'); EXTRA = {} if not U.get('piece') else {f'weapon_{M}': f'hand_{M}', **({'string': f'weapon_{M}', 'arrow': 'spine_03'} if 'bow' in U else {}), **({f'weapon_{F}': f'hand_{F}'} if U.get('other') else {})}
+M, F = ('l', 'r') if U.get('hand') == 'l' else ('r', 'l'); EXTRA = {} if not U.get('piece') else {f'weapon_{M}': f'hand_{M}', **({'string': f'weapon_{M}', 'arrow': 'spine_03'} if 'bow' in U else {}), **({f'weapon_{F}': f'hand_{F}'} if U.get('other') else {}), **hang.parents(U)}
 def rigged(where):
     rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE']; meshes = [o for o in bpy.data.objects if o.type == 'MESH']; bones = {b.name: b.parent.name if b.parent else None for b in rigs[0].data.bones}
     check(len(rigs) == 1 and rigs[0].name == shared['object'] and len(meshes) <= limit['meshes'] and len(meshes[0].data.materials) <= limit['materials'], f'{where}: one armature, one mesh, one material')
@@ -79,6 +79,11 @@ gap = lambda a, b: max(np.abs(a[n] - b[n]).max() for n in a); at = lambda B, n: 
 data = {c: sample(c) for c in info}
 if 'Burst' in data: B, V, cuts = data['Burst']; k = info['Burst']['events']['burst']; check(V[k][:, 2].max() < -.5, 'Burst: nothing left above the ground after the burst'); data['Burst'] = (B[:k], V[:k], cuts[:k])
 stand = data['Idle'][0][0]
+if 'hang' in U:                                                                  # an apron: no leg comes through it, and it does not flap (T680)
+    strip = np.char.startswith(main.astype(str), 'apron'); ahead = [tuple(p.vertices) for p in mesh.data.polygons if strip[p.vertices[0]] and p.normal.y < -.8]
+    for c, (B, V, cuts) in data.items():
+        far = np.array([hang.through(U, mesh, v, ahead) for v in V]); check(far.max() < .035, f'{c}: a leg comes {far.max() * 100:.1f} cm through the apron at most (frame {far.argmax() + 1})')
+        turn_ = max(np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))) for a, b in zip(B, B[1:]) for n in hang.names(U)); check(turn_ < 30, f'{c}: the apron turns {turn_:.0f} degrees between two frames at most')
 top = lambda v: v.argmax() + 1
 for c, (B, V, cuts) in data.items():
     check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')

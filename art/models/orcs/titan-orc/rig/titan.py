@@ -38,6 +38,11 @@ def weights(co, edges, part, npz, skin):
     for i in np.where(part == 1)[0]:
         near = tree.find_n(co[i], 6); w = np.mean([V[j] for _, j, _ in near], 0)
         for k, v in zip(keys, w): M[i, to[k]] += v
+    # where a forearm touches belly or skirt the one skin runs from one to the other: the step is spread over the points round it, so no edge takes it all
+    er = edges[(part[edges] == 1).all(1)]; limb = M[:, [i for n, i in col.items() if n[:9] in ('r_lowerar', 'r_hand_l', 'r_hand_r')]].sum(1); step = er[np.abs(limb[er[:, 0]] - limb[er[:, 1]]) > .55]; near_ = np.zeros(len(co), bool); near_[step] = True
+    for _ in range(2): near_[er[near_[er].any(1)]] = True
+    for _ in range(8):
+        g, c = np.zeros_like(M), np.zeros(len(co)); [(np.add.at(g, er[:, x], M[er[:, 1 - x]]), np.add.at(c, er[:, x], 1)) for x in (0, 1)]; M[near_] = .4 * M[near_] + .6 * (g[near_] / np.maximum(c[near_], 1)[:, None])
     for p, n in ((2, 'standard'), (4, 'standard'), (5, 'standard'), (6, 'grip')): M[part == p, col[n]] = 1
     c = part == 3; t = ramp(HANG.z - co[:, 2], -.02, .16); M[c, col['banner']] = t[c]; M[c, col['standard']] = 1 - t[c]
     keep = np.argsort(-M, 1)[:, :4]; Q = np.zeros_like(M); np.put_along_axis(Q, keep, np.take_along_axis(M, keep, 1), 1); Q[Q < .02] = 0; return names, Q / Q.sum(1, keepdims=True)

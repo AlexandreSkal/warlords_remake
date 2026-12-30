@@ -26,6 +26,21 @@
       "done": "2026-12-30T16:59:20.078Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:57:30.354Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:57:30.501Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:57:30.666Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -687,8 +702,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -718,13 +733,107 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:58.682Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1824001,
+              "sha256": "eeb74ae138853bebd6223a3e5893490946919b3ccac0b87323e57251038ea6c8"
+            },
+            {
+              "name": "beast-pit-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10928176,
+              "sha256": "90f200fe8b7a7fa6fb849ab8ef39417ba838f4199688714c88d511d0a9b053cc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:38:12.394Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1828322,
+              "sha256": "55bc796c73a77b35dcc97e47a685562da6335954aaf43604ffdd5bd6a74e8893"
+            },
+            {
+              "name": "beast-pit-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10898704,
+              "sha256": "dde0f112b81399efe3df9dae00c6071a31b6bca2a2b4eefced67129db87c9788"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, loose tan straw in place of the grey discs, one material, inside 15,000 triangles, no holes",
+            "date": "2026-12-30T17:57:29.982Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:07:02.359Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1827819,
+              "sha256": "f2c263b4172401a7fc99d69270274f32a8013257f9874fe345a58c59f01803bb"
+            },
+            {
+              "name": "beast-pit-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10975984,
+              "sha256": "98f57b246551a608f5ed92c1b310f82904d8998997d4744469ce033b0d5d811b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.546Z"
+          }
         }
       ],
       "title": "Beast Pit: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -761,13 +870,128 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:58.916Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2715272,
+              "sha256": "0401e55d4a56761b416c11f726b6394c8b118a1dc5cbcf019ee134e132796760"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1781136,
+              "sha256": "d20c6d4de1d4bf3dfcfda035d047206e044f118d60b9382e05bdc5417f1b9dcb"
+            },
+            {
+              "name": "beast-pit-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7711044,
+              "sha256": "415661ee4ccf6ce353af3aa647982cfad7f96b237466ae9cd05b0c8d38f2eef6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:38:12.530Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2721014,
+              "sha256": "59cd7aad6213a2d936179d34152aec07fa0288c438f7bf582da212609720e741"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1780862,
+              "sha256": "0135b091a9d5115ca7ae58d38372f306ed4d38e5bcac40dfc9494119f2b564db"
+            },
+            {
+              "name": "beast-pit-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7734768,
+              "sha256": "4a8c3b33f22c8bbd148cdc5cbced7eb6d0f2bb8a72efca50c46c0cbcf4219344"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, loose tan straw in place of the grey discs, one material, inside 15,000 triangles, no holes",
+            "date": "2026-12-30T17:57:30.043Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:07:02.501Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2721966,
+              "sha256": "110fb42b0f6f7fcf068488af961b509e365b1e6e7b9cda3509a73753aed04263"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1781078,
+              "sha256": "ee6e8a1ef74b5483242ec0fdd82ce27cb0eaa55eec8557d99e0b840ea6018c03"
+            },
+            {
+              "name": "beast-pit-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7748980,
+              "sha256": "2813363acbd61c7baef81ac8edfc269dae31fa2a04ee11c0047fddee1f689e26"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.602Z"
+          }
         }
       ],
       "title": "Beast Pit pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -797,13 +1021,107 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.212Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2454305,
+              "sha256": "047d25e9a08876b737384b2f261e573310f7dc5b72b683de10e938ea530ab2b0"
+            },
+            {
+              "name": "beast-pit-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7724020,
+              "sha256": "9820356ea2d6aace00dc3551033225479f1961cd45933ae7bfca34b879169aa3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:38:12.738Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2455014,
+              "sha256": "7862c0941cb8ad95cd2cda7e7fe6a7bda9c109d65169c0f553da3196f94f7f92"
+            },
+            {
+              "name": "beast-pit-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7746224,
+              "sha256": "5aeb5a22e7853f75ceeb36f2ce8047a8d914614f309751e67a0bcb0715aec0e6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the approved stage drawing: ring, ramp and posts where the finished building has them, scaffold, crane and stock, inside the limits",
+            "date": "2026-12-30T17:57:30.109Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:07:02.763Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2455111,
+              "sha256": "d58956e50149df9423d54f04bff912b9a8147415201b5f5016f9f2ad13ff0ec1"
+            },
+            {
+              "name": "beast-pit-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7824056,
+              "sha256": "dae4a01fab54a0aabdfd8256b784cd646b2e2bd83939a48eb77878ba900192bf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.658Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -833,13 +1151,107 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.404Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459378,
+              "sha256": "54695a32b02fa3b87e564b7e80ca4d1642bd903641fed4b8a190b0ef0d4db05d"
+            },
+            {
+              "name": "beast-pit-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7949100,
+              "sha256": "e99d24644ffa76491dc6f3a15d50fa4ce1fa95feadcdbbeb863aa93302dba9bc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:38:12.881Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459102,
+              "sha256": "9e652b3413e5444c41fd9bf7c5112659ed47c63058ac21c330e1869135ce00ae"
+            },
+            {
+              "name": "beast-pit-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7971304,
+              "sha256": "bacf7efddb69ff49cdecf538e27839e0e168dbf31d73beea33084355a95a918b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the approved stage drawing: ring, ramp and posts where the finished building has them, scaffold, crane and stock, inside the limits",
+            "date": "2026-12-30T17:57:30.174Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:07:03.091Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459480,
+              "sha256": "f6d0a674589dc0cb415b6fdcf60e2589c44449320c2ec261c216b16bd64d2c55"
+            },
+            {
+              "name": "beast-pit-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8049136,
+              "sha256": "a18de1bb7e46e74788467d2c3850c458573bd2a0ffc0ca48d6ebbf706e86fadc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.709Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -862,9 +1274,137 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.606Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546070,
+              "sha256": "7fa1a0d06fb6b224d088bc7eb43a60840560d33d45655274e1d40f9d4dd49db3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:38:13.025Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 547676,
+              "sha256": "dc79e224550e835a554b024d98e3f987168808ce6ab662ff92773012e540282e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to the finished model, one progress number checked over 300 moments (0.02 mm), both faults of v001 gone",
+            "date": "2026-12-30T17:57:30.232Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:07:03.242Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 547567,
+              "sha256": "4586565caac2a28e302efa2b10038b347afc0f6f926903a6688e0e683c1e57ff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to the finished model v004, 0.02 mm over 300 moments, nothing touches the scaffold",
+            "date": "2026-12-30T18:21:42.765Z"
+          }
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T18:31:54.138Z",
+          "author": "claude",
+          "note": "Real match on L_Match with the Orcs: built by a Kobold by true clicks, beside Goblin, Ogre and Wolfrider, sides blue and red",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3698151,
+              "sha256": "776f203758144ce35ab24ffcd74f46e144ea51d7fed44e82575d64b38fc5705f"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3351370,
+              "sha256": "c3c477015287044bd57b3331e307f999dcab9b546e7d39b40941165bda72e83f"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3667766,
+              "sha256": "8c0e5e2c7d1ce57b69ba0496b31770bdfb0356f99fc154f5078793ec5fd58c0d"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 986430,
+              "sha256": "a900a5bf01edacf08fc9ec5cb50f90e5e000b9146d42505fdd5a49157ad8b668"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/light@v004",
+            "animation/construction@v004"
+          ],
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the concept reads in the match, both sides told apart, three versions by distance, five simple shapes, work follows Progress; nothing blocking",
+            "date": "2026-12-30T18:39:28.416Z"
+          }
+        }
+      ]
     }
   }
 }

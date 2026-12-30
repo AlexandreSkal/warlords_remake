@@ -1,0 +1,5 @@
+Walk: The Goblin's stooped, swaying stride, the staff level at his right side with its rings ahead, after sheet w; for when he is slowed
+Run: The way to move in the match at his balance speed; the Goblin's captured run, the staff level and high enough to clear the ground
+Idle: Stooped as WBC2 holds him, the staff level at his right side; the Goblin's captured stand, the apron of bones sways with his breath
+Attack: A cast: lifts the staff nearly upright before him with both hands, sinks and pushes its head at the enemy; the magic leaves it on frame 21 of 45; after sheet f, on the idea of the Dwarf RuneLord's push
+Death: Arms go up, the staff flies over his head, he staggers and falls on his face, the staff comes down before him at his right, after sheet d; captured fall-on-face as the Goblin

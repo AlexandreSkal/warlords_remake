@@ -17,6 +17,7 @@ Order: `mend_wolf.py`, `adapt_orc.py`; light bodies with `../../dwarves/hero-bod
 wolf:   body 2620 from=.79 face=.30 head=1.8 unwrap=45 more=.107,-.245,.085,1.7
 rider:  body 2420 from=.79 blue=3F5578 near=.8 more=0,.405,.085,1.75 more=.024,.419,.020,1.35 unwrap=45
         ../orc/light/touch_up.py ... eyes, then amber.py, then ../orc/light/tusks.py
+both:   team_blue.py, last: the game dyes what is clearly blue, so the fur is held grey and the cap and mantle are made bluer
 ```
 
 `make_tack.py` comes last and writes `horse-light.glb`, the wolf wearing it all: the mount `ride.py` takes. Beside it `wolf-light.glb`, the light wolf without tack: hide and

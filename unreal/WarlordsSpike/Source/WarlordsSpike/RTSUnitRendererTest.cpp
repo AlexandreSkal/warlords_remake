@@ -369,11 +369,6 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 		{
 			Clips->Wheels = Wheels;
 		}
-		else
-		{
-			Clips->Lies = Wheels;
-			Clips->Death = Idle; // any clip will do
-		}
 		Clips->RegisterComponent();
 		Unit->AddInstanceComponent(Clips);
 		Unit->FinishSpawning(At);
@@ -411,12 +406,6 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 	World->Tick(LEVELTICK_All, 0.05f);
 	Renderer->Tick(0.05f);
 	TestTrue(TEXT("a man stands upright on a slope"), Drawn(Man).GetUnitAxis(EAxis::Z).Equals(FVector::UpVector, 0.001));
-	URTSUnitClips* Dying = Man->FindComponentByClass<URTSUnitClips>();
-	Dying->Action = Dying->Death;
-	Renderer->Tick(0.05f);
-	TestTrue(TEXT("one who dies does not jump"), Drawn(Man).GetUnitAxis(EAxis::Z).Z > 0.99);
-	for (int32 i = 0; i < 60; ++i) { Renderer->Tick(0.05f); }
-	TestTrue(FString::Printf(TEXT("and lies on the slope: %.1f cm"), Off(Man)), Off(Man) < 3.0);
 	TestTrue(FString::Printf(TEXT("a machine has its wheels on it: %.1f cm"), Off(Machine)), Off(Machine) < 3.0);
 	TestTrue(FString::Printf(TEXT("also across it: %.1f cm"), Off(Across)), Off(Across) < 3.0);
 	double Worst = 0.0;
@@ -433,6 +422,34 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 	for (int32 i = 0; i < 40; ++i) { Renderer->Tick(0.05f); }
 	TestTrue(FString::Printf(TEXT("turned round it settles again: %.1f cm"), Off(Machine)), Off(Machine) < 3.0);
 	TestTrue(TEXT("its nose down now"), Drawn(Machine).GetUnitAxis(EAxis::X).Z < -0.2);
+
+	// A large body falls: it leans with the ground as it goes down, not in one step, and stands upright again when it gets up (T678).
+	URTSUnitClips* Mans = Man->FindComponentByClass<URTSUnitClips>();
+	UAnimSequence* Death = Clip(TEXT("Death"));
+	const auto Upright = [&] { return Drawn(Man).GetUnitAxis(EAxis::Z).Equals(FVector::UpVector, 0.001); };
+	const auto For = [&](int32 Frames) { for (int32 i = 0; i < Frames; ++i) { Renderer->Tick(0.05f); } };
+	Mans->Death = Death;
+	Mans->Action = Death;
+	For(20);
+	TestTrue(TEXT("without a word about it a dead man stays level"), Upright());
+	Mans->Action = nullptr;
+	Mans->Lies = Wheels;
+	For(20);
+	TestTrue(TEXT("alive he stands upright with it too"), Upright());
+	Mans->Action = Death;
+	double Last = 1.0, Step = 0.0;
+	for (int32 i = 0; i < 60; ++i)
+	{
+		Renderer->Tick(0.05f);
+		const double Z = FMath::Acos(FMath::Min(1.0, Drawn(Man).GetUnitAxis(EAxis::Z).Z));
+		Step = FMath::Max(Step, i ? FMath::Abs(Z - Last) : Z);
+		Last = Z;
+	}
+	TestTrue(FString::Printf(TEXT("dead he lies on the slope: %.1f cm"), Off(Man)), Off(Man) < 3.0);
+	TestTrue(FString::Printf(TEXT("and got there softly: %.1f degrees in a frame"), FMath::RadiansToDegrees(Step)), FMath::RadiansToDegrees(Step) < 4.0);
+	Mans->Action = nullptr;
+	For(20);
+	TestTrue(TEXT("up again he is upright"), Upright());
 
 	World->EndPlay(EEndPlayReason::Quit);
 	GEngine->DestroyWorldContext(World);

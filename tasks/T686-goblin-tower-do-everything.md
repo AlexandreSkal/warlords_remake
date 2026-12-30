@@ -1,7 +1,7 @@
 ---
 id: T686
 title: Goblin Tower of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T686-goblin-tower-do-everything
@@ -52,3 +52,14 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 - Pictures of the kit: `pole` is now 512 px; the room holds `wornlog`, `oxskull`, `paletip`, `oldshield1/2`. Nothing else moved.
 - Reuse check, stages v002 and `animation/construction` v001 passed. Remarks kept: the blue shield of the rack is almost hidden; the crane of the
   kit carries its load away again; the rack stands empty for a moment.
+- In the game: `/Game/Warlords/GoblinTower`, 8,041 / 4,020 / 1,447 triangles by distance, site 16,370, ruin 3,684, own colour on the blue shields.
+  `model/assembled` v001 refused: the skull hangs 5 cm past the plot and no test had run since the import. Answered by `over` 0.1 in
+  `content/balance/buildings/orcs.json` (the way of the Shaman's Hut) and by v002, with a red tower, the panel of the tower and the arrow slowed down.
+- Effects: plain arrows, already in the game (`arrows` in `content/effects/library.json` names the tower). Nothing made for `vfx/attack`.
+- Filming a match by script: `?Level=knight` in the map options answers "How strong is the computer?"; without it the match stands still and side 2
+  has no colour (grey). `War.Hud bring` counts from the first Dwarven Smith, also one of the computer.
+- `model/assembled` v002 approved. Tests in the primary checkout after the import: Orcs, Buildings and all other groups pass, except
+  `Wolfrider.Blow` (T677, not of this tower); the screen 38 of 38. Not run, for lack of memory (up to 20 GB): `Hud.Screen.Upgrade`,
+  `EyrieUpgrade`, `PalaceUpgrade` and `Level`, which are of other buildings.
+- For the owner: mark "Check in the game"; the blue of the shields; a tall crane beside a narrow tower.
+- Kept remarks: `check_backs.py` of the stages 0.12 % (limit 0.05 %) from crane and scaffold of `kit/site_orcs.py`, for a task of the kit.

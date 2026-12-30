@@ -89,6 +89,8 @@ public:
 	EWarBlood BloodOf(const UWarBody& Body) const;
 	/** The colour of the magic of a type, from the settings. */
 	EWarMagic MagicOf(FName Type) const;
+	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
+	FVector SeenAt(const FWarShot& Shot, float Time) const;
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
@@ -99,6 +101,8 @@ public:
 	/** Kept for the next match too. */
 	static void SetBlood(int32 Level);
 
+	/** The place the next puff gets: it moves on with each one. */
+	int32 NextPlace() const { return NextPuff; }
 	/** Its place in the pool, or none when nobody sees it. */
 	int32 Puff(const FWarPuff& New);
 	/** Radius in cm; it spreads for Spreads seconds. Seconds 0: as long as the settings say. */
@@ -111,12 +115,18 @@ public:
 	/** Where lightning strikes; a Ring wider than 0 opens on the ground, so many cm. */
 	void Strike(const FVector& At, float Size, float Ring);
 	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
+	void Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength = 1.f);
+	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
 	/** Where the magic of a mage strikes. */
 	void Flare(const FVector& At, EWarMagic Colour, float Size = 1.f);
 	/** A light that goes out by itself; Strength 1 is that of a Titan's blow. */
 	void Flash(const FVector& At, float Seconds, float Strength, const FLinearColor& Colour);
 	/** Somebody has gained a level: a pool of warm light round his feet and motes that rise from it (T657). */
 	void Ascend(const UWarUnit& Unit);
+	/** Loose dust under one wheel of a machine that jerks along Way as it shoots (T675). */
+	void Kick(const FVector& At, const FVector& Way);
+	/** A body falls into the earth there: a dark crown thrown up round it, without the clods (UWarStones::Clods). */
+	void Plunge(const FVector& Ground);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
@@ -143,8 +153,6 @@ private:
 	/** A lamp that shines on what stands around a breath or a flash. */
 	void Shine(const FVector& At, float Strength, const FLinearColor& Colour = FLinearColor(1.f, 0.36f, 0.08f), float Reach = 900.f);
 	/** One flash of lightning between two places. */
-	void Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength = 1.f);
-	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
 	/** The orb round a dying titan; false when it has burst. */
 	bool Grow(FOverload& Each, float DeltaTime);
 	/** The straight lightning of an attack, from the shooter to what it struck. */
@@ -185,6 +193,7 @@ private:
 	TArray<TWeakObjectPtr<AActor>> Fallen; // oldest first
 	TMap<FName, EWarBlood> BloodOfRace, BloodOfUnit;
 	TMap<FName, EWarMagic> MagicOfUnit;
+	TMap<FName, FVector2f> Staffs; // cm ahead of him and over the ground
 	TMap<FName, FWarGazer> Gazers;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;

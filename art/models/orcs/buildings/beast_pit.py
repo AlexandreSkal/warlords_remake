@@ -162,6 +162,8 @@ def wall(b):
             for d in DENS:
                 if ang[k[0]] < d < ang[k[-1]]:
                     faces += passage(d, f0, f1, ang)
+            for f in faces:
+                f.tint *= .84 if (f.mat or "clay") == "clay" and r else 1
             b.put("clay" if r else "mound", faces, "wall", HOURS[r] + .066 * e / len(parts))
 
 
@@ -187,8 +189,8 @@ def passage(d, f0, f1, ang):
     cut = []
     for f in faces:
         for g in halves(f):
-            g = g.cut(tall(g.co) * f1 - g.co[:, 2])
-            g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0) if f0 else g
+            g = g.cut(tall(g.co) * f1 + .03 - g.co[:, 2])            # the layers overlap a little: no slit between them
+            g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0 + .03) if f0 else g
             if g is not None:
                 cut.append(g)
     lid, h = [], [rim(t) * f1 for t in turns]                     # its top: all from the outer face to the pit but the opening itself
@@ -223,9 +225,9 @@ def stakes(b):
         b.log((*p[:2], .1), (*q[:2], rim(a) - .12 - g.uniform(0, .25)), .10, 0, (), "frame", "pole", n=5, at=.13 + .002 * i)
     for d in DENS:
         for x in (-1.9, 1.9):
-            p, n, s = den(d)
-            q = p + s * x - n * .5
-            b.log((*q[:2], .1), (*q[:2], rim(d) - .2), .10, 0, (), "frame", "pole", n=5, at=.18)
+            t = jamb(d, x)
+            q = (inner(t, rim(t) * .8) + outer(t, rim(t) * .8)) / 2
+            b.log((*q[:2], .1), (*q[:2], rim(t) - .35), .10, 0, (), "frame", "pole", n=5, at=.18)
 
 
 def dens(b):
@@ -235,18 +237,19 @@ def dens(b):
         end = np.array([p + s * x * .92 + UP * (z * .92 - .02) - n * .64 for x, z in ring])
         f = Face(end, .1 + .2 * np.array(ring), None, "void")
         f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
-        b.put("void", [f], "wall", HOURS[2] + .068 + .004 * i)       # the dark behind
-        way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
+        b.put("void", [f], "wall", HOURS[2] + .084 + .002 * i).way = (0, 0, 0)       # the dark behind, once the wall over it is closed
+        way = np.array([p + s * x + n * y + UP * z for y, z in ((.12, .05), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)
         # the thick round arch: the door frame of the kit in worn blue wood, its blocks pulled apart and uneven
         first, g = len(b.pieces), rnd(d, 5)
-        b.door(p + n * .32, n, 2 * HALF, LEGS + ARCH, "blue", .36, arch=ARCH / HALF, leaf=False)
+        b.door(p + n * .42, n, 2 * HALF, LEGS + ARCH, "blue", .36, arch=ARCH / HALF, leaf=False)
         for k, q in enumerate(b.pieces[first:]):
             c, push, size = q.middle(), n * g.uniform(-.08, .08), g.uniform(.95, .985)
             for f in q.faces:
                 f.co = c + (f.co - c) * size + push
-            q.phase, q.at = "wall", HOURS[2] + .012 + .004 * k + .012 * i
+                f.co = f.co - n * (((f.co - c) @ n < 0) * .30)[:, None]      # deep into the wall behind, which is round
+            q.phase, q.at = "wall", HOURS[2] + .072 + .004 * k + .012 * i
             tinted(q, g.uniform(.27, .43))
             for f in q.faces:
                 f.stay = True
@@ -285,7 +288,7 @@ def ramp(b):
     long, run, g = np.linalg.norm(C - A), 3.3, rnd(9, 9)
     high = lambda x, y: (1.98 + .10 * math.sin(x * 2.2)) * (1 - y / run) + (FLOOR + .02) * y / run  # noqa: E731
     nx, ny = 6, 4
-    grid = np.array([[A + along * long * i / nx + down * max(.30, run * j / ny) + UP * (high(long * i / nx, run * j / ny) - .10) for i in range(nx + 1)] for j in range(ny + 1)])
+    grid = np.array([[A + along * long * i / nx + down * max(.30, run * j / ny) + UP * (high(long * i / nx, run * j / ny) - .05) for i in range(nx + 1)] for j in range(ny + 1)])
     faces = sheet(grid, "stone")
     if faces[0].normal()[2] < 0:
         faces = sheet(grid[:, ::-1], "stone")
@@ -300,7 +303,7 @@ def ramp(b):
             q = np.array([grid[j][e] * (1, 1, 0), grid[j + 1][e] * (1, 1, 0), grid[j + 1][e], grid[j][e]])
             f = Face(q, np.stack([(q - A) @ down, q[:, 2]], 1), None, "stone")
             faces.append(f if f.normal() @ along * sign > 0 else Face(q[::-1], f.uv[::-1], None, "stone"))
-    tinted(b.put("stone", faces, "wall", .17), .58)
+    tinted(b.put("stone", faces, "wall", .17), .72)
     for r, (z, n) in enumerate(((0, 8), (.42, 9), (.84, 8), (1.26, 9), (1.62, 8))):    # the dry wall, row by row
         for i in range(n):
             x = long * (i + .5 + g.uniform(-.12, .12) + .25 * (r % 2)) / n
@@ -310,19 +313,20 @@ def ramp(b):
             s = long / n * .56
             b.stone((q[0], q[1], z + g.uniform(-.05, .05)), (s * g.uniform(.95, 1.2), s * g.uniform(.85, 1.1), .50), "stone", "base", .06 + .028 * r + .002 * i, n=5)
             tinted(b.pieces[-1], g.uniform(.46, .74))
-    for i in range(8):                                             # the cobbles of the slope
-        for j in range(5):
-            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.1, .1)) / 8, run * (j + .72 + g.uniform(-.1, .1)) / 5.3
+    for i in range(8):                                             # the cobbles of the slope, broad and flat, one against the other
+        for j in range(6):
+            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.08, .08)) / 8, run * (j + .66 + g.uniform(-.08, .08)) / 6.2
             q = A + along * x + down * y
-            b.stone((q[0], q[1], high(x, y) - .22), (.36 * g.uniform(.85, 1.15), .34 * g.uniform(.85, 1.1), .25 * g.uniform(.9, 1.2)), "stone", "ware", .20 + .002 * (i + 8 * j), n=5)
-            tinted(b.pieces[-1], g.uniform(.46, .74))
+            tall = .23 * g.uniform(.9, 1.15)
+            b.stone((q[0], q[1], high(x, y) - .20), (.44 * g.uniform(.92, 1.12), .42 * g.uniform(.92, 1.1), tall), "stone", "ware", .20 + .0017 * (i + 8 * j), n=6)
+            tinted(b.pieces[-1], g.uniform(.5, .74))
 
 
 def post(b, deg, i):
     z = rim(deg) + (1.45 if i != 2 else 1.1)
     p = spot(deg, -.12)
     p = p, z, b.log((p[0], p[1], -.15), (p[0], p[1], z), .47, 0, ((z - .62, 3),), "wall", at=(.19 if i % 2 == 0 else .33) + .008 * i, n=9, thin=.93, wobble=.04, mat="darklog")
-    tinted(p[2], .62, "darklog"), tinted(p[2], .50, "logend")
+    tinted(p[2], .62, "darklog"), tinted(p[2], .42, "logend")
     return p
 
 
@@ -338,24 +342,26 @@ def bone(b, c, turn, long, r, at):
 def litter(b):
     """Old straw and gnawed bones on the floor."""
     g = rnd(8, 2)
-    for i, (x, y, r) in enumerate(((-1.55, .55, 1.15), (1.9, -2.0, 1.35), (.3, 1.6, .7))):
-        n = 18
-        a = np.arange(n) * math.tau / n
-        q = r * g.uniform(.66, 1.0, n) * (1 + .22 * (np.arange(n) % 2))
-        edge = np.stack([x + np.cos(a) * q * 1.15, y + np.sin(a) * q * .8, np.full(n, FLOOR + .02)], 1)
-        mid = np.stack([x + np.cos(a) * q * .5, y + np.sin(a) * q * .4, FLOOR + .19 + g.uniform(-.04, .06, n)], 1)
-        top, faces = vec(x, y, FLOOR + .25), []
-        for k in range(n):
-            m = (k + 1) % n
-            for co in ([edge[k], edge[m], mid[m], mid[k]], [mid[k], mid[m], top]):
-                co = np.array(co)
-                far = np.linalg.norm((co[:, :2] - (x, y)) / (1.15, .8), axis=1)
-                on = np.stack([a[k] * r + (co[:, :2] - (x, y)) @ (-math.sin(a[k]), math.cos(a[k])), 1.36 - far / r * .95 / 1.15], 1)
-                f = Face(co, on, None, "straw", .50)
-                faces += halves(f)
-        b.put("straw", faces, "ware", .935 + .006 * i)
-        for k in range(5):
-            u, v = g.uniform(-.75, .75, 2)
+    for i, (x, y, r) in enumerate(((-1.55, .55, 1.15), (1.8, -1.5, 1.25), (.3, 1.6, .7))):
+        heap = {"straw": [], "pole": [], "bone": []}                            # loose blades every way, no outline: thick in the middle, single ones round it
+        for k in range(int(46 * r)):
+            a, q = g.uniform(0, math.tau), r * g.uniform(0, 1) ** .8
+            d = a + g.uniform(-1.3, 1.3)
+            way, wide, long = vec(math.cos(d), math.sin(d), 0), vec(-math.sin(d), math.cos(d), 0) * g.uniform(.035, .065), g.uniform(.5, 1.05)
+            low = FLOOR + .05 + .16 * (1 - q / r) + g.uniform(0, .05)
+            foot_ = vec(x + math.cos(a) * q * 1.1, y + math.sin(a) * q * .8, low) - way * long / 2
+            mid = foot_ + way * long * .5 + UP * g.uniform(.05, .11) + wide * g.uniform(-1.4, 1.4)
+            tip = foot_ + way * long - UP * .02
+            mat, u = ("pole", "bone", "bone", "straw", "bone")[k % 5], g.uniform(0, 4)      # pale and tan stalks; the thatch alone is as red as the clay
+            tint = g.uniform(.42, .68)
+            for co, on in (([foot_ - wide, foot_ + wide, mid + wide, mid - wide], [(0, 0), (.12, 0), (.12, .5), (0, .5)]), ([mid - wide, mid + wide, tip], [(0, .5), (.12, .5), (.06, 1)])):
+                f = Face(co, np.array(on) * (1, long) + (u, .2), None, mat, tint)
+                f = f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1], None, mat, tint)
+                heap[mat] += halves(f) if len(co) == 4 else [f]
+        for mat, faces in heap.items():
+            b.put(mat, faces, "ware", .935 + .006 * i)
+        for k in range(3):
+            u, v = g.uniform(.45, .85, 2) * g.choice((-1, 1), 2)
             bone(b, (x + u * r, y + v * r * .7, FLOOR + .27), g.uniform(0, math.tau), g.uniform(.65, 1.15), .075, .955 + .005 * i + .001 * k)
 
 
@@ -458,8 +464,11 @@ def make(level):
     ring = [spot(a, 1.55) for a in (24, 52, 84, 116, 148, 178)]
     b.scaffolds = [(*p[:2], *q[:2], 0, (1.9,) if i in (0, 4) else (1.7, 3.6), i == 1) for i, (p, q) in enumerate(zip(ring, ring[1:]))]
     b.goods, b.decks = "horns", (.10, .33)
+    b.dye = {"share": 1.2, "pure": .78}                       # the arches are tinted dark and lie in the shade of the pit: the colour of the side is lifted in the game
     b.leave = (.60, .64)                                     # the horns stand where the scaffold stood
     b.hull((-RX, RX), (-3.0, 3.2), (0, 2.6), .3)
     b.hull((-3.6, 3.6), (-RY + .1, RY + .35), (0, 2.4), .3)
     b.hull((-4.2, 4.2), (2.4, RY + .5), (0, 5.2), (.6, .3))
+    for side in (-1, 1):                                     # the wall to the left and to the right
+        b.hull(sorted((side * RX, side * (RX - 1.5))), (-1.5, 3.2), (0, 3.4), .2)
     return b

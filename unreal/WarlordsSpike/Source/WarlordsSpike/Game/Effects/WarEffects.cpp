@@ -149,6 +149,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	};
 	Magics(TEXT("white"), EWarMagic::White);
 	Magics(TEXT("black"), EWarMagic::Black);
+	for (const auto& [Id, Place] : Json->GetObjectField(TEXT("magic"))->GetObjectField(TEXT("staffs"))->Values)
+	{
+		Staffs.Add(FName(*FString(Id)), FVector2f(Place->AsArray()[0]->AsNumber(), Place->AsArray()[1]->AsNumber()));
+	}
 	for (const auto& Each : Json->GetObjectField(TEXT("gaze"))->Values)
 	{
 		const TSharedPtr<FJsonObject> Gaze = Each.Value->AsObject();
@@ -423,6 +427,47 @@ void UWarEffects::Blaze(const FVector& At, float Size)
 	Stain(EWarStain::Light, At, 520.f * Size, 1.f, 0.f, 0.8f);
 }
 
+void UWarEffects::Kick(const FVector& At, const FVector& Way)
+{
+	for (int32 Index = 0; Index < 11; ++Index)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = At + Aside(30.f, 14.f);
+		New.Speed = Way * FMath::FRandRange(-190.f, 90.f) + Aside(80.f, FMath::FRandRange(25.f, 95.f));
+		New.Seconds = FMath::FRandRange(0.8f, 1.4f);
+		New.Age = 0.12f; // to be seen on the first frame
+		New.Size = FMath::FRandRange(40.f, 62.f);
+		New.Grown = FMath::FRandRange(105.f, 170.f);
+		New.Strength = 2.98f; // rags of dust
+		Puff(New);
+	}
+}
+
+void UWarEffects::Plunge(const FVector& Ground)
+{
+	constexpr int32 Jets = 15;
+	for (int32 Index = 0; Index < Jets * 2; ++Index)
+	{
+		// Two rings of jets round him that lean outwards, so that he is seen between them.
+		const bool bTall = Index < Jets;
+		const float Turn = (Index + FMath::FRandRange(-0.35f, 0.35f)) * UE_TWO_PI / Jets;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = Ground + Out * (bTall ? FMath::FRandRange(48.f, 66.f) : FMath::FRandRange(40.f, 80.f)) - FVector(0.f, 0.f, 6.f);
+		New.Speed = (Out * FMath::FRandRange(0.5f, bTall ? 0.9f : 1.6f) + FVector(0.f, 0.f, 1.f)).GetSafeNormal() * 100.f; // only its way
+		New.Falls = 170.f;
+		New.Seconds = FMath::FRandRange(0.8f, 1.3f);
+		New.Size = bTall ? FMath::FRandRange(26.f, 40.f) : FMath::FRandRange(34.f, 52.f);
+		New.Grown = bTall ? FMath::FRandRange(95.f, 185.f) : FMath::FRandRange(45.f, 80.f);
+		New.Strength = 3.95f; // 3: a jet of earth
+		New.Age = 0.03f;
+		Puff(New);
+	}
+	Stain(EWarStain::Dent, Ground, 85.f, 0.35f);
+}
+
 void UWarEffects::Thud(const FVector& At, float Size)
 {
 	for (int32 Index = 0; Index < 16; ++Index)
@@ -513,6 +558,10 @@ void UWarEffects::Started(const FWarShot& Shot)
 	{
 		// A quicker Dragon shuts its mouth sooner: it holds still for 19 of the 43 steps of its clip.
 		Breathe(Shot.From, Shot.To, Shot.To, FMath::Min(BreathSeconds, WarRules::ClipSeconds(Shot.By.Speed) * 19.f / 43.f), Shot.Shooter.Get());
+	}
+	if (Shot.Kind->Id == TEXT("magic") && Shot.By.Sheet && Staffs.Contains(Shot.By.Sheet->Id) && !Hidden(Shot.From))
+	{
+		Flare(SeenAt(Shot, 0.f), MagicOf(Shot.By.Sheet->Id), 0.45f); // the head of the staff lights up
 	}
 	if (Shot.Kind->Id != LightningBall)
 	{
@@ -730,6 +779,22 @@ EWarMagic UWarEffects::MagicOf(FName Type) const
 	return Own ? *Own : EWarMagic::Blue;
 }
 
+FVector UWarEffects::SeenAt(const FWarShot& Shot, float Time) const
+{
+	const FVector Flies = Shot.At(Time);
+	const FVector2f* Staff = Shot.By.Sheet ? Staffs.Find(Shot.By.Sheet->Id) : nullptr;
+	const float Joins = FMath::Min(0.3f, Shot.Seconds * 0.7f); // seconds until it is on its way
+	if (!Staff || Time >= Joins)
+	{
+		return Flies;
+	}
+	const FVector Way = Shot.To - Shot.From;
+	FVector Head = Way.GetSafeNormal2D() * FMath::Min(Staff->X, float(Way.Size2D()) * 0.6f); // never beyond one who stands close
+	const UWarBody* By = Shot.Shooter.Get();
+	Head.Z = By ? UWarCombat::GroundOf(*By) + Staff->Y - Shot.From.Z : 0.f;
+	return Flies + Head * (1.f - FMath::SmoothStep(0.f, Joins, Time));
+}
+
 void UWarEffects::Weave(const FWarShot& Shot, float DeltaTime)
 {
 	const EWarMagic Colour = Shot.By.Sheet ? MagicOf(Shot.By.Sheet->Id) : EWarMagic::Blue;
@@ -745,13 +810,13 @@ void UWarEffects::Weave(const FWarShot& Shot, float DeltaTime)
 		New.Strength = float(Colour) + Strength;
 		Puff(New);
 	};
-	const FVector Way = (Shot.At(Shot.Seen + 0.01f) - Shot.At(Shot.Seen - 0.01f)).GetSafeNormal();
+	const FVector Way = (SeenAt(Shot, Shot.Seen + 0.01f) - SeenAt(Shot, Shot.Seen - 0.01f)).GetSafeNormal();
 	const FVector Across = FVector::CrossProduct(Way, FVector::UpVector).GetSafeNormal(), Up = FVector::CrossProduct(Across, Way);
 	const float Gap = 9.f / FMath::Max(Shot.Kind->Speed, 1.f); // close enough to be one tail
 	for (float Back = FMath::FRand() * Gap; Back < DeltaTime; Back += Gap)
 	{
 		const float Time = FMath::Max(Shot.Seen - Back, 0.f);
-		const FVector At = Shot.At(Time);
+		const FVector At = SeenAt(Shot, Time);
 		Piece(At, FVector::ZeroVector, 0.14f, 58.f, 26.f, 0.9f);
 		// Two strands that wind round its way and come apart behind it.
 		for (const float Turn : {0.f, UE_PI})

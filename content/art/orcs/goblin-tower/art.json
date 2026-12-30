@@ -43,9 +43,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:25:35.111Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1070,6 +1067,110 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:35:55.860Z",
+          "author": "claude",
+          "note": "In the Unreal game: a real match at the base of the Orcs, beside Goblins and Wolfriders; four moments of its building; three enemy Pegasus come and the tower shoots its arrows at them (film; arrow in the air enlarged). Boxes and cones are units and buildings that have no art yet.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3954733,
+              "sha256": "98f62a1b58ee704292c456a9dcf4308a47b4941e22d3c9a060a0f13f1b25295b"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4012854,
+              "sha256": "b7d9ad4c0dfacf039c95144bbd0822d115824cccd9c3de5fcf7bdc41584eed8b"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4169292,
+              "sha256": "a43a6177be63990d1f04b03adc5b5585a9d27361d892608f194703739638baa0"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2229557,
+              "sha256": "524b7d04ab58e91d6b7c2ba98c5cb58fa61efe77eb28340646c66f3b4ca7f612"
+            },
+            {
+              "name": "in-game-arrow.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 531173,
+              "sha256": "94a2bf031991404561a66a4ec41bddb292b6c35c2e4c04d2f05aa768cd675a16"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T18:13:29.308Z",
+          "author": "claude",
+          "note": "Answers v001: the plot of the tower now holds the skull (over 0.1 in the balance file) and Buildings and Orcs were tested after it. A real match: the tower chosen, with its panel; four moments of its building and a red one of the enemy; two arrows at three Pegasus, the first again slowed down at the end of the film. Boxes, cones and the pale balls are buildings, units and rocks of the game that have no art yet.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3963197,
+              "sha256": "4814163a26d3b9463db374dc596b713ce1dace5a0daba1bae89792f806522ccc"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3816872,
+              "sha256": "f597586f301057094f8343ed126a899d89c7e8ae10cbffa2079ab0512c06f055"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4149224,
+              "sha256": "05544e32079a525b58fe32b864f6c4ce82e5a0395e7eb4e00aec565554012ce7"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3545646,
+              "sha256": "756ff64ed6ea0e050b80208784a9992bca0c84afed8b5aafa1f47327ae36c020"
+            },
+            {
+              "name": "in-game-arrow.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 579052,
+              "sha256": "00783c53aac716de614638a6cddec86be7e133552bfba7c88139d0164911f365"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved tower in a real match: panel, stages, red enemy tower, arrow strikes a Pegasus; plot and tests of the refused v001 answered",
+            "date": "2026-12-30T18:15:08.134Z"
+          }
+        }
+      ]
     }
   }
 }

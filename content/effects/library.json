@@ -150,6 +150,25 @@
       ],
       "games": {}
     },
+    "goblin": {
+      "name": "Thrown goblin",
+      "state": "made",
+      "units": [
+        "orcs/gobshooter"
+      ],
+      "tells": "Who shoots, what flies, and where it lands.",
+      "ours": [
+        "The goblin himself leaps out of the seat, dust under both wheels, and flies head over heels to the target. He strikes with a low burst of earth, lies there for a while and sinks into the ground.",
+        "One in eight lands alive on free ground and fights on, as in WBC2 (T666): then no body lies there."
+      ],
+      "clips": [
+        {
+          "file": "gobshooter",
+          "label": "Two Gobshooters against a squad of dwarves, by the rules of the match; then the same slower"
+        }
+      ],
+      "games": {}
+    },
     "runestone": {
       "name": "Stones of the RuneLord",
       "state": "made",
@@ -194,7 +213,7 @@
       "clips": [
         {
           "file": "gaze",
-          "label": "On earth elementals, by the rules"
+          "label": "By the rules, on plain shapes: neither beast is in the game yet, so the eyes hang in the air"
         }
       ],
       "games": {}
@@ -372,6 +391,21 @@
           "label": "Black: Drain Mana, on two RuneLords"
         }
       ],
+      "games": {}
+    },
+    "shaman-magic": {
+      "name": "Magic of the Goblin Shaman",
+      "state": "idea",
+      "units": [
+        "orcs/goblin-shaman"
+      ],
+      "tells": "Who cast, whom it helps or hurts.",
+      "ours": [
+        "In the game, after his approved concept; not filmed with him, because his model is not ready yet (T680).",
+        "Attack: a pale blue heart leaves the head of his staff with two threads of light, as WBC2 throws it, and bursts softly on the target.",
+        "Lightning: a bent bolt falls from the sky on each enemy near him. Berserker: embers rise round him and his friends and stay as long as the rage. Light/Darkness: a column of gold for the day, of violet for the night."
+      ],
+      "clips": [],
       "games": {}
     },
     "magic": {
