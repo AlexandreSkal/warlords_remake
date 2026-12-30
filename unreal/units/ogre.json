@@ -8,6 +8,7 @@
   "move_fast": "Run",
   "attack": "Attack",
   "death": "Death",
+  "lies": [[35, -55], [35, 40], [-45, -105], [-140, -20], [-210, -95], [-195, 70]],
   "walk_speeds": "art/models/orcs/ogre/animation/clips.json",
   "size": 1.45,
   "capsule": {"radius": 65, "half_height": 135},

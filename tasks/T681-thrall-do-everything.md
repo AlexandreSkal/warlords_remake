@@ -31,7 +31,7 @@ Imported by T658; imported again here, because his chest had a hole (below).
 - [x] picture: `picture/card` v001, class worker, in the game (reviewer: pass)
 - [x] VFX: none. He strikes with bare hands; `reverse-engineering/notes/effects.md` names nothing for him
 - [x] voices imported into Unreal of the primary checkout (`import_voices.py`)
-- [ ] `art-cli.js auto barbarians thrall end`
+- [x] `art-cli.js auto barbarians thrall end`
 
 ## Reviews of the unit in the game
 
@@ -45,6 +45,12 @@ Cause of the hole: Unreal finds no valid bind pose in the FBX with clips and tak
 the fold of his belly became his resting shape and tore open in every clip. With `"rest": true` in `unreal/units/thrall.json` the mesh comes from a
 second file in the T-pose (`SK_Thrall_Rest.fbx`): he rests at 185 cm, before at 160. Model and clips did not change. The other light units still
 import the old way; set `rest` for one that shows such a tear ("Light units" in `unreal/NOTES.md`).
+
+## Tests in the primary checkout, after the merge and the new import
+
+`Warlords.Game` without the three building upgrades of the screen: 260 pass, 1 fails, `Wolfrider.Blow`. It failed at 15:11 too, before this
+import (15:19), and belongs to T677, still open. `Hud.Screen.EyrieUpgrade` and `PalaceUpgrade` (12 GB) and `Hud.Screen.Upgrade` (22 GB) did not
+run: no free memory. Nothing of this task touches them. Hub: 414 of 414.
 
 ## Left for the owner
 

@@ -32,6 +32,12 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Wheels;
 
+	/**
+	 * Where the body lies once Death has played, cm from its middle, front to +X. With them it sinks to the ground leaning as the
+	 * ground does, so that no arm or weapon of a large one ends inside a rise (T678); without, it stays level.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Lies;
+
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;

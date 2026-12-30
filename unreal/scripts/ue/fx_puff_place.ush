@@ -4,6 +4,15 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 1.5 && Shape.w < 2.5 && Seed.y > 3.0)
+{
+	// A jet of earth (T675): it stands with its foot at Birth and shoots up along Speed, Shape.z long, a fan that is Shape.y wide at its foot; its tip falls back.
+	float3 way = normalize(Speed.xyz), side = cross(way, View.ViewToTranslatedWorld[2].xyz);
+	side /= max(length(side), 0.25);
+	float grown = 1.0 - pow(1.0 - saturate(age * 2.6), 2.5);
+	float3 on = Birth.xyz + way * UV.y * Shape.z * grown + side * (UV.x - 0.5) * Shape.y * (1.0 + 1.5 * UV.y * (0.5 + age));
+	return on - float3(0, 0, 0.5 * Shape.x * t * t * UV.y) - P;
+}
 if (Shape.w > 14.5)
 {
 	// Light that stands round a body (T662): an upright card, Shape.y wide and Shape.z high, a little before the body so that it shines over it.

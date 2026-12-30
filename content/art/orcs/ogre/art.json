@@ -45,10 +45,12 @@
       "done": "2026-12-30T17:18:57.924Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T18:34:20.626Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
-  },
-  "auto": {
-    "started": "2026-12-30T14:38:52.219Z"
   },
   "slots": {
     "concept/option-a": {
@@ -809,7 +811,7 @@
       ]
     },
     "model/assembled": {
-      "approved": "v003",
+      "approved": "v005",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -928,6 +930,137 @@
             "by": "reviewer",
             "reason": "The thumb goes round the grip and meets the first finger, the right hand is a closed fist; same Ogre as the concept, 5,951 triangles, one mesh, one material. Remarks: club thumb thin, small hole in the right fist close up",
             "date": "2026-12-30T17:14:45.424Z"
+          }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:48:59.482Z",
+          "author": "claude",
+          "note": "In a real match beside Pikeman, Knight, Dwarf Infantry and Goblin, 2.6 m tall; the model is that of v003 with the five approved clips. Film: runs, kills a Peasant with one blow, dies by the Titan of the Dwarves on a meadow, then on a slope. In the high grass of the meadow the shaft of the dropped club is half hidden.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2603697,
+              "sha256": "b15912f0c3ce675d14657b237fe43001ba44869bf625f1b8467d063a70e6cdca"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2386876,
+              "sha256": "b70d882863b8ac136231dd933c0373700f5518c09fcbeb91321362d82edbd10b"
+            },
+            {
+              "name": "in-match-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2419064,
+              "sha256": "4844ac4a23f84df55b0277b5e97dd7b297d9b1cd37817b013aa01295eb3e18a5"
+            },
+            {
+              "name": "in-match-death-meadow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2404098,
+              "sha256": "91a2433795c57f7e93fd78a4145f9c9a4835a140888eac39a98ef0491975cbbb"
+            },
+            {
+              "name": "in-match-death-slope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2438923,
+              "sha256": "2d7524fa259aaefa58e92b1569e44040258eff649cc9e8f40da7aebf67ae9436"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3989488,
+              "sha256": "594c1b2421d646928eded1fbceb3d7cf797433a4ff4cd4f9d4d4db0c02179e37"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings: 5,951 triangles, 24 bones, 452 far points, 4 versions; seen running, striking and dying in a match"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T18:32:13.158Z",
+          "author": "claude",
+          "note": "Same model and clips as v004, in a real match beside Pikeman, Knight, Dwarf Infantry and Goblin. v004 was refused: dead on the rising meadow the left forearm and the shaft of the club sank into the ground, because units lie level. Now a fallen body leans with the ground under it (lies in unreal/units/ogre.json, test Warlords.RTSUnits.Rest). Meadow and slope were filmed again at the same places; the run, the blow and the beside pictures are those of v004.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4048895,
+              "sha256": "3c01dae60b3f4ee6315f939aa6c60955230d05cb6e6af8f670c0b8b9925b05e8"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3730175,
+              "sha256": "081c2f459261ef2c4fdbc83f77a20ad3d629cdeacced179bb8a1b497cd2589d9"
+            },
+            {
+              "name": "in-match-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3715309,
+              "sha256": "03878c055e634826cb6fe56daccbd975e1ce64c1d813b99b5b4d58563a2eaf52"
+            },
+            {
+              "name": "in-match-death-meadow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3699586,
+              "sha256": "d2ac563de8bd761f4b870e164f4c5f1565b4c73a14e05e2724750e268568ede3"
+            },
+            {
+              "name": "in-match-death-slope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3747178,
+              "sha256": "91cb6374604d344105c4bd87f8a5fa6729ce125a62a430a1d885865c4310085d"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3993844,
+              "sha256": "629659534cd50eb92c15f8ce3e2001db7f1583a7253924fc4adefcc7f6ec8c9c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings: 5,951 triangles, 24 bones, 452 far points, 4 versions; arm and club in sight on both grounds; tests in Unreal: Warlords.RTSUnits and Ogre, Orcs, Goblin, Barbarians, Humans, Voice, Sound, Combat, Battle, Base passed, Wolfrider.Blow failed, which waits for the Wolfrider's row in attack-rate.json (T677)"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA05",
+          "approval": {
+            "by": "reviewer",
+            "reason": "In a real match: same Ogre as the concept, clearly larger than dwarf and goblin, blow lands with the blood, dead with arm and club above the ground on meadow and slope; audit inside every limit. Remarks: skin close to the team blue, quick steps for such a heavy body",
+            "date": "2026-12-30T18:34:20.530Z"
           }
         }
       ]
