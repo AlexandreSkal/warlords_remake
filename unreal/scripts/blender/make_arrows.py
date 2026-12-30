@@ -1,4 +1,4 @@
-"""The shapes of the arrows (T611), into content/effects: an arrow, a bolt and
+"""The shapes of the arrows (T611), into content/effects: an arrow, a bolt, a spear and
 the band of air behind them. make_effects.py imports them.
   blender -b --factory-startup --python-exit-code 1 -P scripts/blender/make_arrows.py -- [look.png]
 An arrow is 1 m long, its tip at the origin and its nock at -X; the game gives
@@ -82,6 +82,15 @@ def bolt():
     return s.build("SM_FxBolt")
 
 
+def spear():
+    """The one the Barbarian holds (T658): 1.93 m in the game, a broad leaf of stone bound to a bare shaft, no feathers."""
+    s = Shape()
+    s.head(0.026, 0.008, 0.055, 0.095, 0.4)
+    s.rod(-0.080, -0.125, 0.0105, 0.0100, DARK)
+    s.rod(-0.125, -1.0, 0.0080, 0.0068, WOOD)
+    return s.build("SM_FxSpear")
+
+
 def band(parts=20):
     me = bpy.data.meshes.new("SM_FxBand")
     me.from_pydata([(i / parts - 0.5, j - 0.5, 0) for i in range(parts + 1) for j in (0, 1)], [], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(parts)])
@@ -121,7 +130,7 @@ def look(objects, path):
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-made = [arrow(), bolt(), band()]
+made = [arrow(), bolt(), spear(), band()]
 for each in made:
     bpy.ops.object.select_all(action="DESELECT")
     each.select_set(True)
@@ -130,4 +139,4 @@ for each in made:
     print("INFO", each.name, len(each.data.polygons), "faces")
 rest = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if rest:
-    look(made[:2], os.path.abspath(rest[0]))
+    look(made[:3], os.path.abspath(rest[0]))

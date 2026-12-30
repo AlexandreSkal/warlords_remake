@@ -1,0 +1,19 @@
+// The skin of a rock (T640, plain since T656): grey stone with darker hollows and cracks. The place on the rock comes with the corners.
+struct FRock
+{
+	float Hash(float3 p) { return frac(sin(dot(p, float3(127.1, 311.7, 74.7))) * 43758.5453); }
+	float Noise(float3 p)
+	{
+		float3 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		float4 a = float4(Hash(i), Hash(i + float3(1, 0, 0)), Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)));
+		float4 b = float4(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)));
+		float4 m = lerp(a, b, f.z);
+		return lerp(lerp(m.x, m.y, f.x), lerp(m.z, m.w, f.x), f.y);
+	}
+} rock;
+float3 far = (float3(XY, ZW.x) - 0.5) * 3.0 + Seed * 37.0;
+float broad = rock.Noise(far), fine = rock.Noise(far * 5.0), grain = rock.Noise(far * 17.0);
+float3 stone = lerp(Dark, Pale, saturate(broad * 0.6 + fine * 0.4 + grain * 0.25 - 0.12));
+float crack = abs(rock.Noise(far * 1.4 + 11.0) - 0.5);
+return stone * lerp(0.45, 1.0, smoothstep(0.0, 0.05, crack));

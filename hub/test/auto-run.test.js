@@ -86,7 +86,7 @@ test('what is left counts the stages and what goes beside them', () => {
   assert.deepEqual(leftOf(unit, { stages: stages('done') }, { vfx: vfx('done', 'now') }), ['VFX']);
   assert.deepEqual(leftOf({ kind: 'building' }, { stages: stages('done'), levels: [{ level: 1, stages: stages('done') }, { level: 2, stages: stages('now') }] }, { upgrades: { state: 'todo' } }),
     ['Stage 0', 'Upgrades'], 'a level above that is not made');
-  assert.equal(leftOf({ kind: 'screen' }, { stages: stages('now') }, {}), null, 'a screen has no 3D model');
+  assert.equal(leftOf({ kind: 'screen', race: 'ui' }, { stages: stages('now') }, {}), null, 'a screen has no 3D model');
 });
 
 test('the orders name only what is left, for each level of a building', async () => {

@@ -502,7 +502,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - `walk_speeds` (the Titan, T571) names the `clips.json` with the `walkSpeed` of clips whose feet are not `ball_l` and `ball_r`. With `size` the
   ways of the clips and these speeds change with the body, so the feet do not slide.
-- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546) or the Harpy (T566) yet. To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
+- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Harpy (T566), the Barbarian, the Reaver or the Thrall (T658) yet.
+  `shooters` in `content/effects/settings.json` gives a thrower a missile of its own look, as the spear of the Barbarian (`make_arrows.py`, `make_effects.py`). To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
 - Several Unreals and Blenders at once fill the 32 GB: Linux then kills some of them (T414). One at a time, with 6 GB free.
@@ -1235,7 +1236,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1271,6 +1272,11 @@ timed by itself.
   Keep these pools out of distance fields and indirect light: that cost 280 draws and 4 ms a frame.
 - The air behind them (T290, T611): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way, `fx_trail_look.ush` tears it. The CPU writes it at the start and at the end.
+- Stones of the RuneLord (T640, plain since T656): `UWarStones` (`Effects/WarStones.h`), one pool of rocks (`M_FxStone`, shape from
+  `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
+  `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
+  `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- New level (T657): `UWarExperience::OnLevel`, `UWarEffects::Ascend`: stain `GoldLight` (kind 5 of `fx_stain.ush`) and motes. Scene `level`.
 - `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
   `Effects`). 200 dead cost 3 to 8 ms while the engine ticked them; asleep, nothing that shows

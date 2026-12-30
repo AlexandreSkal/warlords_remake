@@ -25,6 +25,7 @@ The rules of a match. The server decides; clients see what is replicated.
   `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `breath`) stages one. The
   figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
 - `Effects/WarShafts`: arrows and bolts in the air, and those that missed and stick in the ground or a building (T611).
+- `Effects/WarStones`: the rocks the RuneLord lifts and throws, and those of his spells (T640).
 - A destroyed building leaves an `AWarRuins` (`Buildings/WarRuins.h`): it falls in and its own broken walls stay for a
   while. Only for show; the building itself is dead for the rules at once.
 - `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,
@@ -53,6 +54,12 @@ The rules of a match. The server decides; clients see what is replicated.
   `warlords.WeatherVolume 0.5`. It plays the rain too, and a thunder after each flash: near ones soon and loud (T547).
   In a match rain begins and ends by chance (T555): `FWarTestWorld` and `-WarSky=fine`, which the scripts of pictures
   pass, keep it fine, for rain changes Combat. `-WarSeed` brings the same weather again.
+- `Campaign/` (T659): `FWarEtheria` has the provinces of `content/world/etheria.json`, their shapes and the rules of who takes what, without
+  a screen; `UWarCampaign` is the map over the start menu and, in a match opened with `?Province=<id>`, waits for `UWarVictory`: a victory
+  takes the province, then the other races move, also after a defeat. Saved in `Saved/Campaign.json`; a run with `-unattended` uses
+  `CampaignOfChecks.json`. Drawn by `Hud/SWarCampaignMap`, the page around it is `Hud/SWarCampaign.cpp`. Chances, colours and battlefield:
+  `content/world/etheria/campaign.json`; a province can name its own map with `battlefield` in `etheria.json`. Check:
+  `unreal/scripts/play_match.sh --campaign <folder>`; in its steps `tap province-<id>` clicks on a province.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
@@ -152,7 +159,7 @@ without `/Game/Warlords/Walls` in Content plain shapes stand there. How they are
 A part that must not stand in the way needs `SetCanEverAffectNavigation(false)` before it gets its mesh:
 after it, the part stays on the nav mesh for good.
 
-`Cast` takes the spell in What: `doomstones`, `stonecall`. `Combat/`: `UWarCombat`
+`Cast` takes the spell in What: `doomstones` (a volley, `UWarCombat::Lift` and `Hurl`: each stone is a missile of its own), `stonecall`. `Combat/`: `UWarCombat`
 answers who fights whom, fear, mana and expected damage; `WarRules` has the
 numbers without a world; `UWarMissiles` flies the shots; `UWarExperience` gives
 units points and levels (`UWarUnit::MoreCombat` and so on, on top of the sheet). `warlords.Battle 30`

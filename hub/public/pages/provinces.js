@@ -4,7 +4,7 @@ import { commentButton } from '../components/comments.js';
 import { emptyPage } from '../components/empty-page.js';
 import { heading } from '../components/page.js';
 import { field, image, raceColor, swatch } from '../components/province-map.js';
-import { armies, slug, troopList } from '../components/troops.js';
+import { loadTable, realmList, slug } from '../components/realms.js';
 import { zoomMap } from '../components/zoom-map.js';
 
 // Our campaign map (T628): content/world/etheria.json, with the picture and the borders beside it.
@@ -29,8 +29,7 @@ export default async function render() {
   let map = null;
 
   main.append(el('p', {}, `${provinces.length} provinces, each one a stage. Click one on the map, or pick it from the list. `
-    + 'The chosen province is gold. Zoom with the wheel or the buttons, drag to move. '
-    + 'Each civilization has its castle at the capital and a troop to move.'));
+    + 'A banner shows who holds a province, and what glitters can be attacked. Zoom with the wheel or the buttons, drag to move.'));
   const details = el('section', { class: 'etheria-details', 'aria-label': 'Province details', 'aria-live': 'polite' },
     empty('No province selected.'));
   const select = el('select', { 'aria-label': 'Province' }, el('option', { value: '' }, 'Choose a province'),
@@ -38,47 +37,34 @@ export default async function render() {
   const option = (text, checked) => el('label', {}, el('input', { type: 'checkbox', ...(checked && { checked: '' }) }), ' ' + text);
   const names = option('Names of the regions', false);
   const capitals = option('Names of the capitals', true);
-  const reach = option('Attacks and distance', true);
-  const tint = option('Colour by race', false);
+  const flags = option('Banners', true);
+  const reach = option('What can be attacked', true);
+  const tint = option('Colour by holder', false);
   const on = node => node.querySelector('input').checked;
   const look = el('select', { 'aria-label': 'Picture' }, Object.entries(looks).map(([id, [name]]) => el('option', { value: id }, name)));
-  const army = armies(provinces);
-  const side = el('select', { 'aria-label': 'Play as' }, army.troops.map(troop => el('option', { value: troop.race }, troop.race)));
-  if (army.troops.some(troop => troop.race === 'Humans')) side.value = 'Humans';
-  // From the side of one civilization: its troop attacks the neighbours of where it stands, what it went through is taken.
-  const own = () => army.troops.find(troop => troop.race === side.value);
-  let steps = new Map();
-  const measure = () => { steps = own() ? army.steps(own()) : new Map(); };
+  const table = loadTable(provinces);
+  const side = el('select', { 'aria-label': 'Play as' }, table.realms.map(realm => el('option', { value: realm.race }, realm.race)));
+  if (table.realms.some(realm => realm.race === 'Humans')) side.value = 'Humans';
+  const own = () => table.realms.find(realm => realm.race === side.value);
+  const bannerOf = race => assets + `war/banner-${slug(race)}.png`;
+  let open = new Set();
+  const measure = () => { open = own() ? table.targets(own()) : new Set(); };
   measure();
-  function state(item) {
-    if (!own() || !on(reach) || marked) return null;
-    if (own().march.includes(item)) return 'yours';
-    const far = steps.get(item) ?? Infinity;
-    return far === 1 ? 'attack' : far === 2 ? 'near' : 'far';
-  }
-  function distance(item) {
-    if (!own()) return null;
-    const far = steps.get(item);
-    const troop = 'the troop of the ' + side.value;
-    if (own().march.includes(item)) return 'Taken by ' + troop;
-    return far === 1 ? 'Can be attacked now by ' + troop : far ? far + ' steps from ' + troop : 'Out of reach of ' + troop;
-  }
   const menu = el('details', { class: 'etheria-view' }, el('summary', {}, 'View'),
-    el('div', {}, names, capitals, reach, tint, el('label', {}, 'Play as ', side), el('label', {}, 'Picture ', look)));
+    el('div', {}, names, capitals, flags, reach, tint, el('label', {}, 'Play as ', side), el('label', {}, 'Picture ', look)));
   const paint = (test = null) => { marked = test; map?.paint(); };
 
   const pictures = await Promise.all([api(assets + 'borders.json'), image(looks.war[1])]).catch(() => null);
   if (pictures) {
-    map = zoomMap({ picture: looks.war[1], map: pictures[0], alt: 'Map of Etheria', provinces, choose, army, state, menu,
-      castles: new Map(provinces.filter(item => item.capital).map(item => [item, assets + `war/castle-${slug(item.owner)}.webp`])),
-      figure: troop => assets + `war/troop-${slug(troop.race)}.webp`,
-      march(troop, item) { army.move(troop, item); moved(); },
+    map = zoomMap({ picture: looks.war[1], map: pictures[0], alt: 'Map of Etheria', provinces, choose, menu,
+      castles: new Map(provinces.filter(item => item.capital).map(item => [item, assets + `war/castle-${slug(item.owner)}.png`])),
+      banner(item) { const realm = table.holder(item); return realm && bannerOf(realm.race); },
+      open: item => on(reach) && !marked && open.has(item),
+      chosen: () => selected, sword: assets + 'war/sword.png',
       fill(item) {
-        if (item === selected) return [255, 215, 0, 0.55];
-        if (marked?.(item)) return [255, 255, 255, 0.5];
-        if (selected && !marked && !on(reach) && [...selected.land, ...selected.sea].includes(item.id)) return [255, 255, 255, 0.3];
-        if (state(item) === 'yours') return [...raceColor(side.value), 0.4];
-        return on(tint) ? [...raceColor(item.race), look.value === 'war' ? 0.13 : 0.22] : null;
+        if (marked) return marked(item) ? [255, 226, 140, 0.45] : null;
+        const holder = on(tint) ? table.holder(item) : null;
+        return holder ? [...raceColor(holder.race), 0.4] : null;
       } });
     map.node.classList.add('war');
     look.addEventListener('change', () => {
@@ -89,21 +75,24 @@ export default async function render() {
     const written = () => {
       map.node.classList.toggle('no-names', !on(names));
       map.node.classList.toggle('no-capitals', !on(capitals));
+      map.node.classList.toggle('no-banners', !on(flags));
     };
     names.addEventListener('change', written);
     capitals.addEventListener('change', written);
+    flags.addEventListener('change', written);
     written();
   }
 
-  const list = troopList(army, {
-    move(troop, item) { army.move(troop, item); moved(); },
-    home() { army.home(); moved(); },
+  const list = realmList(table, { banner: bannerOf,
+    point: realm => paint(item => realm.lands.has(item)),
+    undo() { table.undo(); changed(); },
+    home() { table.home(); changed(); },
   });
-  function moved() {
+  function changed(events) {
     measure();
-    list.refresh();
+    list.refresh(events);
     if (selected) show(selected);
-    map?.settle();
+    paint();
   }
 
   const count = test => provinces.filter(test).length;
@@ -128,13 +117,16 @@ export default async function render() {
 
   function show(item) {
     const { stage } = item;
+    const holder = table.holder(item);
+    const attack = open.has(item) ? button('Attack with the ' + side.value, () => { changed(table.attack(own(), item)); select.focus(); }) : null;
     const ways = [...item.land.map(id => [id, '']), ...item.sea.map(id => [id, ' (by sea)'])];
     details.replaceChildren(
       el('div', { class: 'section-heading' }, el('h2', {}, item.name), commentButton(path, 'provinces.' + provinces.indexOf(item), item.name)),
       item.description ? el('p', {}, item.description) : null,
+      attack,
       el('dl', {},
-        field('Owner', [swatch(item.race), ' ' + owner(item)]),
-        field('Distance', distance(item)),
+        field('At the start', [swatch(item.race), ' ' + owner(item)]),
+        field('Holder', holder ? [el('img', { src: bannerOf(holder.race), alt: '', width: 16, height: 24 }), ' Held by the ' + holder.race] : 'Nobody'),
         field('Idea of the stage', stage.idea),
         field('Goal', goals[stage.goal]),
         field('Rules', stage.rules.join('; ')),
@@ -162,7 +154,7 @@ export default async function render() {
 
   select.addEventListener('change', () => choose(byId.get(select.value)));
   for (const node of [tint, reach]) node.addEventListener('change', () => paint());
-  side.addEventListener('change', () => { paint(); moved(); });
+  side.addEventListener('change', () => changed());
   const start = byId.get(new URLSearchParams(location.search).get('province'));
   if (start) choose(start);
   else paint();

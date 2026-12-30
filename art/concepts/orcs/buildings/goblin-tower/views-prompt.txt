@@ -1,0 +1,23 @@
+T633 goblin-tower views-prompt
+SUBJECT: the four sides of the GOBLIN TOWER, a shaky lookout and shooting platform, for a 3D game model: the SAME finished building four times.
+
+REFERENCE
+Image 1 is the DESIGN, three views of it (front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours. 
+
+PARTS:
+- four groups of long thin raw LOGS as legs at the corners, slightly spread at the foot, tied with rope, with a few slanted braces; between them air, no walls, one looks through under the tower
+- a lower square PLATFORM of dark planks at a little over half of the height
+- an upper square PLATFORM of planks near the top, with a dark square hatch in its floor and a ladder that comes up through it
+- the logs go on over the upper platform as posts with sharpened ivory-coloured tips, about ten all around, two crossed rails between them
+- round the edge of both platforms hang overlapping round old shields of wood and iron like scales
+- on the front side of the lower platform three larger round shields side by side with the sign of the horde, a black sun with a ring of ragged pale rays, painted by hand on worn BLUE
+- on the front corner of the upper platform a big pale skull of a horned beast
+
+FOUR FIGURES in one row, from left to right, on one ground line, same scale, foot, eaves and top at exactly the same heights:
+(1) the strict FRONT;
+(2) its LEFT side: the camera stands at the building's own left (the right hand of someone who looks at its front); the front of the building points to the LEFT edge of the picture;
+(3) exactly from BEHIND: left and right are swapped against the front;
+(4) its RIGHT side: the front of the building points to the RIGHT edge of the picture.
+Each part stands at the place that image 1 shows: a part at the left in the front view is at the right in the back view and hidden or near in the side views.
+
+PICTURE: orthographic elevations, camera at half height, straight on, no perspective, nothing seen from above. Clear white space between the figures; everything whole. No loose props. Plain pure white background, no ground, no shadow, soft neutral even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

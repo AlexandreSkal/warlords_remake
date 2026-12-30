@@ -1,0 +1,685 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "orchold",
+  "name": "Orchold",
+  "kind": "building",
+  "unitId": "bko0",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:48.723Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3158789,
+              "sha256": "92a8fca8d1205bd939aa5c07850a4648ca469409b7321acee56ca6471e40dd77"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3032640,
+              "sha256": "b08c1c358448ed6af04492b871ff8b6cb1d8544ae2bcfad446d7160704a4fe09"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Salão Aberto de Couro"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:48.815Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3158789,
+              "sha256": "92a8fca8d1205bd939aa5c07850a4648ca469409b7321acee56ca6471e40dd77"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3032640,
+              "sha256": "b08c1c358448ed6af04492b871ff8b6cb1d8544ae2bcfad446d7160704a4fe09"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:50.446Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2413075,
+              "sha256": "b6d1329dc9e1159a1c0f749df450133a967511a0f337b75fdde8d2c6090f7c58"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2684091,
+              "sha256": "0db434b7646ebea6f887e9b9601527b9a8a801d84e4f54126c23f93f1502cc66"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2490210,
+              "sha256": "cab888b6752b2b0191fcf26ea133fe9c3d2908aad4cf4ec6bb44b5227342ff68"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2606064,
+              "sha256": "61c0a49ee21b260aabcbd1d0f1e9d85b66d5ca68c7b8889970a4f7ad04fc1330"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The front has shields on its left only, the sides show them on both. The sheet counts for the model"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:51.669Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2789533,
+              "sha256": "e2a235201ec6c229e8f3a3d46783a2a8afca2da1104f1e20c119a540dab86449"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:53.267Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2499773,
+              "sha256": "b6c2e1b64306d5e8b41c0db5fe279322a857016766f96e3a980af5d51649d978"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1880198,
+              "sha256": "5a4ca16f95fa055b2d4913055bcb62bf6f59cfc8611e5da21368623398199247"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2197202,
+              "sha256": "d6084429780f259f69dc4a71051da3e866f9e89ed7287e5618cf4a094a0d8548"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2028425,
+              "sha256": "54bdef0e066916af5d7492f8991d2baee6415a83646594bf2ee57ce06ce9d239"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The two sides are nearly mirrored: the terrace on the left and the pergola on the right are not told apart. The sheet counts for the model"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:54.531Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3092624,
+              "sha256": "4a4d40e772c4b491853e1410cfddeddfb095fb264993b0e6d8d0be609342a655"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "sources": [
+            "concept/level-2@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:56.450Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3204727,
+              "sha256": "23b88e0a6ee51acb75c0c497ececebe741c9d6366c3ce376db79c5d4f51b121f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2918175,
+              "sha256": "70edb4b79aee07334f1fadd4c9a9e7a6a1b427ef218ccc31e71216b0bc5f3b09"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3068360,
+              "sha256": "1ccd0e00995db74d3863a772b2fb26d29eb644efce5da1010371d03c62784e3d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2970522,
+              "sha256": "b79f9d3cff6006c7a6c109ede01df132307c4f0adf02a2b926a24e08fa1fa464"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "The two sides are nearly mirrored: the terrace on the left and the pergola on the right are not told apart. The sheet counts for the model"
+          },
+          "sources": [
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:57.690Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3048814,
+              "sha256": "3364516b208be40383a84c755631beb135092911a15eb0dc509fc015c2c24dd5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "sources": [
+            "concept/level-3@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:14:59.350Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2751081,
+              "sha256": "e2be49ed524a56ffef80d4dee13cce7df8fd1c3b4262eab11fd233a4f82da2d7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2033819,
+              "sha256": "e70fe4f4903d7f19adb7f38d7f77cbcaa250da34c2ada641c718b7e1ec8f5321"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2300826,
+              "sha256": "de5d121e5dd50be40dbf78e53345483af5fe5a62ca8c26642932166100aa614b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2259615,
+              "sha256": "cba3769172d8d6d7d3499efe235d4e9da25680806efabc1f01be73b902e737b4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/level-4@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:00.561Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3323341,
+              "sha256": "63b489ddc3532cfc609c7ead6931cc32b2e2f9d9ed37848c41ed55ebd3361fbb"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "sources": [
+            "concept/level-4@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:02.134Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2724176,
+              "sha256": "e8daace8bff95c4412a00e444e7b82877ea0310bc0f5094aa97b6e36d871353b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2308261,
+              "sha256": "67fd9bc62eef1a124194efef2bb0f2a3607572d0edd05330777797231208600f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2301462,
+              "sha256": "66190bdab340f3ff6c2a2f9209c67a45f269445e670474d9d89eb7e9bf0848e8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2691217,
+              "sha256": "a3ba2afd4b83e980fe0a9cfd1a4b14c90e16d0742ef3fbb9f02449c96475e7c5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/level-5@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "upgrade/to-level-2": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:07.783Z",
+          "author": "claude",
+          "note": "Our Orchold at level 2 (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 154268,
+              "sha256": "04fbd434c556b5aad38aabaa3541240a1032ecb0ab647ab96b96b042dfc8dc28"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 151568,
+              "sha256": "15494fe03fea2d9a6a139b3b0734e6a6b30c225aae1228530db6cd2e94abf889"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "orchold-level-2",
+              "code": "BKO1"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Orchold Level 2"
+    },
+    "upgrade/to-level-3": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:08.024Z",
+          "author": "claude",
+          "note": "Our Orchold at level 3 (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 156046,
+              "sha256": "4460ae6dec854fb4662c94fac927773f40273417617c3ddd1ebee8311faca62f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 151410,
+              "sha256": "e597a7b761ad67622c745907520e277a0b7b05b8d22b11cd8ad56719a4a94eed"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "orchold-level-3",
+              "code": "BKO2"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Orchold Level 3"
+    },
+    "upgrade/to-level-4": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:08.269Z",
+          "author": "claude",
+          "note": "Our Orchold at level 4 (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 158976,
+              "sha256": "43483cce48f653cdc02e9e776309fcc1e59909015399960d30a2e020dd134e05"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 161278,
+              "sha256": "e4ac776a5b9f7a7f4ce4e866aa191b7c69d08c9443459ec627ccc1763ab4c8ec"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "orchold-level-4",
+              "code": "BKO3"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Orchold Level 4"
+    },
+    "upgrade/to-level-5": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T03:15:08.521Z",
+          "author": "claude",
+          "note": "Our Orchold at level 5 (T590)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 159670,
+              "sha256": "6119ce5a93042c6dd1abfd81e0a3662854a6ead3adb37cba89dffe3a2baf2791"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 167718,
+              "sha256": "97cd3c29ebc1e51ea6ef25258bc2a32bb6d70c1d19b73f2b507520291b871e26"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "orchold-level-5",
+              "code": "BKO4"
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Orchold Level 5"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:48.664Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:48.774Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

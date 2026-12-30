@@ -1,0 +1,166 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "battleyard",
+  "name": "Battleyard",
+  "kind": "building",
+  "unitId": "baby",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:33.405Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2989041,
+              "sha256": "3d62f1c5f291aa6dc8763f2d2db7a3500a3e4677a12de8d627ff5eef56081e58"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2920770,
+              "sha256": "863c44a6c43d9562148cde1132ce2a6d1b43221cc29b42d356e2858c901e4d6b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Torre de Palha e Pátio de Grades"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:33.496Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2989041,
+              "sha256": "3d62f1c5f291aa6dc8763f2d2db7a3500a3e4677a12de8d627ff5eef56081e58"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2920770,
+              "sha256": "863c44a6c43d9562148cde1132ce2a6d1b43221cc29b42d356e2858c901e4d6b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:35.010Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2192551,
+              "sha256": "8d599b3864e5e8dd4abd995f6c402035a064a4556329a3e8de2361d5b6438d5f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1785305,
+              "sha256": "8ad2b5db87e6ceb5a606594bc39724586cd3da981a7df64ac44ceb55b177af95"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2316322,
+              "sha256": "10a07f53a03b0aba679b954b2530d09c3a5dee5c54f11e0a7cbda7ae4f732ba8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1960329,
+              "sha256": "d2e71c5018b73bf9e37ad02f2f15f76e05beefa32612ec4b7d5768e53580a07c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:40.222Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:40.405Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:40.545Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

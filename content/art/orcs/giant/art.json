@@ -1,0 +1,291 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "giant",
+  "name": "Giant",
+  "unitId": "giant",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:39.948Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4360403,
+              "sha256": "fecdcb23074c0984f4e4a50213eead7e44adc1826ed61681bebbc99e498e5bd1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2729533,
+              "sha256": "154501d2ef40dfae1bd64bfc64ef55ab20187d8deaf23e6fea512937fe5956f2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Placas de Ouro e Chifres"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:40.043Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2480133,
+              "sha256": "eb052936eb266287d80609bac6e4b85dba619dade77bf38f33009cf0a819a8d0"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4360403,
+              "sha256": "fecdcb23074c0984f4e4a50213eead7e44adc1826ed61681bebbc99e498e5bd1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2729533,
+              "sha256": "154501d2ef40dfae1bd64bfc64ef55ab20187d8deaf23e6fea512937fe5956f2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:41.678Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1791645,
+              "sha256": "272bbd12b77397742d24f9f70aad5a4bb2159dd4f1c7fa8d2f729e7d8aa490bd"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:41.724Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1791645,
+              "sha256": "272bbd12b77397742d24f9f70aad5a4bb2159dd4f1c7fa8d2f729e7d8aa490bd"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 975553,
+              "sha256": "46e9976a36223d7a855ab67da80df2346bec00d56445d2b1f9db0e52cd19972b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1779160,
+              "sha256": "1d20f0920da3a2d55258cc34b3b30eb0dd4f18106bfd991393cae1996c953a5e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 991023,
+              "sha256": "c2141c25bfe21da90975511104a4d597ed16a5489afbacda58a8f0c7f8d60833"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/mace": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:43.010Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-mace.png",
+              "kind": "image",
+              "store": "content",
+              "size": 663719,
+              "sha256": "2eb9158c6076e7a4772bf9cd502d84888638696d5c12df772bf3a2ac2e551c88"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Mace"
+    },
+    "views/mace": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:43.054Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 663719,
+              "sha256": "2eb9158c6076e7a4772bf9cd502d84888638696d5c12df772bf3a2ac2e551c88"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 601242,
+              "sha256": "c103f490e1f89e2af8b3c2c33cf1099e455bccfc89384c3cd943ac81949ab4d0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/mace@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Mace"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:41.778Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:41.924Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:42.193Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:42.397Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

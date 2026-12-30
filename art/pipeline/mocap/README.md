@@ -20,11 +20,12 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `athlete-run.json` | CMU 16_45, run (T648) | CMU, see below |
 | `leaning-run.json` | CMU 16_55, run (T648) | CMU, see below |
 | `easy-run.json` | CMU 35_20, run (T648) | CMU, see below |
-| `wood-chop.json` | CMU 79_01, chopping wood with two hands (T648) | CMU, see below |
-| `lift-from-ground.json` | CMU 143_11, stoops, lays down and lifts (T648) | CMU, see below |
 | `slip-back.json` | CMU 90_18, falls on the back (T648) | CMU, see below |
-| `strong-stand.json`, `strong-stand-long.json`, `strong-stand-mirrored.json` | CMU 137_41, standing broad; three loops of it (T648) | CMU, see below |
 | `big-hook.json` | Quaternius Universal Animation Library 2, `Melee_Hook` and `Melee_Hook_Rec` (T648) | CC0 1.0 |
+| `fight-stand.json` | Quaternius Universal Animation Library, `Sword_Idle`, on guard with bent knees, a loop (T648) | CC0 1.0 |
+| `brute-stand.json` | Quaternius Universal Animation Library 2, `Zombie_Idle_Loop`, a heavy stoop, a loop (T648) | CC0 1.0 |
+| `leap-chop.json` | Quaternius Universal Animation Library 2, `Sword_Regular_C`, spins round in a leap and chops as he lands (T648) | CC0 1.0 |
+| `lean-back.json` | Quaternius Universal Animation Library 2, `Idle_Shield_Break`, chest out, leaning back, arms wide (T648) | CC0 1.0 |
 | `knocked-back.json` | Quaternius Universal Animation Library 2, `Hit_Knockback` (T648) | CC0 1.0 |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"

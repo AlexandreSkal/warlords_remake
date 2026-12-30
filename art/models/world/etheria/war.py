@@ -2,12 +2,13 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy", "pillow", "scipy"]
 # ///
-"""The war map of Etheria (T644): the drawn map fitted to the provinces, and the castle and the troop of each race cut out.
+"""The war map of Etheria (T644): the land of the satellite picture printed on an old sheet, and castles, banners and sword.
 
-    uv run art/models/world/etheria/war.py ~/Projects/warlords-media/world/etheria/war
+    uv run art/models/world/etheria/war.py ~/Projects/warlords-media/world/etheria
 
-The folder holds the three pictures from Tripo Studio: warmap.png, castles.png (on magenta) and troops.png (transparent).
-Writes content/world/etheria/war/: map.jpg, castle-<race>.webp and troop-<race>.webp.
+inside/tripo/tripo-far-sober.png is the land, seen as real and already on the provinces. war/ holds what Tripo Studio drew:
+warmap.png (a drawn map on a table, of which only sheet and table are used), castles.png (on magenta), banners.png and
+sword.png (transparent). Writes content/world/etheria/war/: map.jpg, castle-<race>.png, banner-<race>.png, sword.png and star.png: PNG, because Unreal reads no WebP.
 """
 import sys
 from pathlib import Path
@@ -96,6 +97,44 @@ def outer_coast(picture, land):
     return picture * (1 - coast[..., None]) + np.array([40, 32, 24]) * coast[..., None]
 
 
+def printed(real, sheet, land):
+    """The land as a print on the sheet, with a slate sea that wears off towards the edges, like the map of WBC2."""
+    rng = np.random.default_rng(1)
+    away, within = nd.distance_transform_edt(~land), nd.distance_transform_edt(land)
+    # How far a place lies outside the whole world, inner sea included.
+    small = np.pad(land[::8, ::8], 20)
+    hull = nd.distance_transform_edt(nd.distance_transform_edt(~small) < 14) > 14
+    out = nd.distance_transform_edt(nd.zoom(hull[20:-20, 20:-20].astype(float), 8, order=1) <= 0.5)
+    fibre = 1 + 0.035 * noise(land.shape, 0.8, rng) + 0.035 * noise(land.shape, 3, rng) + 0.05 * noise(land.shape, 28, rng)
+    ys, xs = np.mgrid[0:land.shape[0], 0:land.shape[1]]
+    fold = np.zeros(land.shape)
+    for middle, across, along in ((760, xs, ys), (522, ys, xs)):
+        line = across - middle - 15 * nd.gaussian_filter1d(rng.standard_normal(along.max() + 1), 30)[along]
+        fold += 0.16 * np.exp(-(line / 1.6) ** 2) - 0.13 * np.exp(-((line - 4) / 3) ** 2) - 0.04 * np.exp(-(line / 16) ** 2)
+    # The picture has a pale rim along its coasts: the land behind the rim takes its place.
+    iy, ix = nd.distance_transform_edt(within <= 5, return_distances=False, return_indices=True)
+    rim = np.clip((6 - within) / 2, 0, 1)[..., None]
+    real = real * (1 - rim) + real[iy, ix] * rim
+    paper = np.array([0.80, 0.665, 0.47])
+    ground = 0.5 + (real.mean(-1, keepdims=True) * 0.05 + real * 0.95 - 0.5) * 1.05
+    ground = ground * 0.64 + ground * paper / paper.max() * 0.36 + 0.035 * paper
+    shoal = np.exp(-away / 13)[..., None] * 0.75
+    sea = np.array([0.165, 0.225, 0.245]) * (1 - shoal) + np.array([0.34, 0.40, 0.38]) * shoal
+    sea = sea * (1 + 0.05 * noise(land.shape, 14, rng) + 0.03 * noise(land.shape, 40, rng))[..., None]
+    solid = nd.gaussian_filter(land.astype(float), 0.8)[..., None]
+    shadow = nd.shift(nd.gaussian_filter(land.astype(float), 3), (4, 4), order=1)[..., None] * 0.55
+    picture = sea * (1 - shadow) * (1 - solid) + ground * solid
+    coast = np.exp(-((np.where(land, within, away) - 0.5) / 1.1) ** 2)[..., None] * 0.55
+    picture = (picture * (1 - coast) + np.array([0.07, 0.055, 0.04]) * coast) * (fibre * (1 + fold))[..., None]
+    worn = out + 5 * noise(land.shape, 22, rng) + 4 * noise(land.shape, 1.0, rng) + 3 * noise(land.shape, 4, rng)
+    bare = np.clip((worn - 6) / 62, 0, 1) ** 0.8 * ~land * np.clip(out / 10, 0, 1)
+    table = np.clip((0.36 - nd.gaussian_filter(sheet.max(-1), 2)) / 0.05, 0, 1) * ~land * (out > 0)
+    bare = np.maximum(bare, table)[..., None]
+    light = nd.gaussian_filter(sheet.max(-1), 60)
+    light = 0.86 + 0.2 * (light - light.min()) / np.ptp(light)
+    return (picture * (1 - bare) + sheet * bare) * (1 - (1 - light[..., None]) * (1 - bare))
+
+
 def cells(sheet):
     """Each figure whole, also where it reaches into the cell beside it: the parts that touch, given to the nearest cell."""
     alpha = sheet[..., 3] > 40
@@ -114,6 +153,16 @@ def cells(sheet):
         yield race, Image.fromarray(cut[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
 
 
+def standing(cut):
+    """With its shadow, which would cost the page much more to draw. The foot stays the lowest row."""
+    room = round(cut.height * 0.03)
+    alpha = np.pad(np.asarray(cut.getchannel("A")).astype(float), ((0, 0), (room, room * 3)))
+    shadow = nd.gaussian_filter(nd.shift(alpha, (room * 0.7, room), order=1), room * 0.6) * 0.65
+    under = Image.fromarray(np.dstack([np.zeros((*alpha.shape, 3)), shadow]).astype(np.uint8))
+    under.alpha_composite(cut, (room, 0))
+    return under
+
+
 def without_magenta(picture):
     red, green, blue = (picture[..., i].astype(float) for i in range(3))
     spill = np.clip(np.minimum(red, blue) - green, 0, 255)
@@ -128,18 +177,40 @@ def without_magenta(picture):
     return np.dstack([colour, alpha * 255]).round().astype(np.uint8)
 
 
+def star():
+    """What glitters on a province that can be attacked, for the game; the Hub draws its own as SVG."""
+    size, big = 64, 256
+    ys, xs = (np.mgrid[0:big, 0:big] - (big - 1) / 2) / (big / 2) * 1.75
+    ray = np.clip((1.7 - np.abs(xs) - np.abs(ys)) / 1.7, 0, 1)
+    cross = np.abs(xs * ys) < 0.02 * ray ** 0.5
+    glow = np.exp(-(np.hypot(xs, ys) / 0.62) ** 2) * 0.6
+    alpha = np.maximum(cross * (ray > 0), glow)
+    middle = np.exp(-(np.hypot(xs, ys) / 0.35) ** 2)[..., None]
+    colour = np.array([255, 214, 60]) * (1 - middle) + np.array([255, 250, 220]) * middle
+    return Image.fromarray(np.dstack([colour, alpha * 255]).round().astype(np.uint8)).resize((size, size), Image.LANCZOS)
+
+
 def main(folder):
     out = content / "war"
     out.mkdir(exist_ok=True)
-    picture = np.asarray(Image.open(folder / "warmap.png").convert("RGB")).astype(float)
-    regions = Image.open(content / "regions.png").convert("RGB").getchannel(0).resize(picture.shape[1::-1], Image.NEAREST)
-    fitted = outer_coast(fit(picture), nd.binary_opening(np.asarray(regions) != 255))
-    Image.fromarray(fitted.clip(0, 255).astype(np.uint8)).save(out / "map.jpg", quality=92)
-    for kind, sheet in (("castle", without_magenta(np.asarray(Image.open(folder / "castles.png").convert("RGB")))),
-                        ("troop", np.asarray(Image.open(folder / "troops.png").convert("RGBA")))):
-        for race, cut in cells(sheet):
-            cut.thumbnail((300, 300), Image.LANCZOS)
-            cut.save(out / f"{kind}-{race}.webp", quality=88, method=4)
+    war = folder / "war"
+    drawn = np.asarray(Image.open(war / "warmap.png").convert("RGB")).astype(float)
+    size = drawn.shape[1::-1]
+    regions = Image.open(content / "regions.png").convert("RGB").getchannel(0).resize(size, Image.NEAREST)
+    land = nd.gaussian_filter((np.asarray(regions) != 255).astype(float), 1.6) > 0.5
+    real = np.asarray(Image.open(folder / "inside/tripo/tripo-far-sober.png").convert("RGB").resize(size)).astype(float)
+    sheet = outer_coast(fit(drawn), land).clip(0, 255)
+    Image.fromarray((printed(real / 255, sheet / 255, land).clip(0, 1) * 255).astype(np.uint8)).save(out / "map.jpg", quality=92)
+    for kind, picture, tall in (("castle", without_magenta(np.asarray(Image.open(war / "castles.png").convert("RGB"))), 300),
+                                ("banner", np.asarray(Image.open(war / "banners.png").convert("RGBA")), 180)):
+        for race, cut in cells(picture):
+            cut.thumbnail((tall, tall), Image.LANCZOS)
+            standing(cut).save(out / f"{kind}-{race}.png", optimize=True)
+    sword = Image.open(war / "sword.png").convert("RGBA")
+    sword = sword.crop(sword.getchannel("A").point(lambda value: 255 * (value > 20)).getbbox())
+    sword.thumbnail((260, 260), Image.LANCZOS)
+    standing(sword).save(out / "sword.png", optimize=True)
+    star().save(out / "star.png", optimize=True)
 
 
 if __name__ == "__main__":

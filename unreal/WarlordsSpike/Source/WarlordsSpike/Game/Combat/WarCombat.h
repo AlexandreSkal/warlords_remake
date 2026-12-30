@@ -11,6 +11,12 @@ class UWarMissiles;
 class UWarUnit;
 
 /** A blow arrives, well aimed or not, before it hurts. */
+/** Somebody begins an attack that leaves his hands in so many seconds, if nothing stops him. */
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnWindUp, const UWarBody& /*By*/, const UWarBody& /*Target*/, float /*Seconds*/);
+/** A spell worked: where, and how many cm around it. */
+DECLARE_MULTICAST_DELEGATE_FourParams(FWarOnCast, const UWarBody& /*By*/, FName /*Spell*/, const FVector& /*Ground*/, float /*Radius*/);
+/** A stone of Doomstones is lifted: to where, within Rises seconds, and after how many it flies if there is somebody to strike. */
+DECLARE_MULTICAST_DELEGATE_FourParams(FWarOnLift, const UWarBody& /*By*/, const FVector& /*Place*/, float /*Rises*/, float /*Flies*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnBlow, const UWarBody& /*By*/, const UWarBody& /*Target*/);
 
 /**
@@ -43,6 +49,8 @@ public:
 	float Resistance(const UWarUnit& Unit) const;
 	/** Mana of a unit that casts; 0 for others. */
 	float Mana(const UWarBody& Body) const;
+	/** Up to the most it can hold. */
+	void GiveMana(const UWarBody& Body, float Points);
 	void SetStance(UWarBody& Body, EWarStance Stance);
 
 	/** Whether By can strike Target from where it stands. */
@@ -53,6 +61,9 @@ public:
 	static float Reach(const UWarBody& Body);
 
 	FWarOnBlow OnBlow;
+	FWarOnWindUp OnWindUp;
+	FWarOnCast OnCast;
+	FWarOnLift OnLift;
 
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;
@@ -136,6 +147,14 @@ private:
 	EWarStep DoGuard(UWarUnit& Unit, FWarOrder& Order);
 	EWarStep DoCast(UWarUnit& Unit, FWarOrder& Order);
 	bool Cast(UWarUnit& Unit, FState& Mine, FName Spell);
+	/** Lifts Count stones round Unit, to be hurled one by one; false when nobody is within Reach. */
+	bool Lift(UWarUnit& Unit, FState& Mine, int32 Count, int32 Damage, float Reach);
+	/** The stones that are due. */
+	void Hurl();
+	/** The nearest enemy within Reach of the place, a unit if there is one. */
+	UWarBody* Nearest(const UWarBody& By, float Reach) const;
+	/** The middle of Target when a missile from From gets there. */
+	FVector Aim(const FVector& From, const UWarBody& Target, float Speed) const;
 	void CastByItself(UWarUnit& Unit, FState& Mine);
 
 	/** One step of the fight with Target: walks up, strikes. bWalk false stays where it is. */
@@ -166,6 +185,18 @@ private:
 	FIntPoint Morale(const UWarBody& Body, const FState* Mine) const;
 
 	void Gather() const;
+
+	/** The stones somebody has lifted and not hurled yet. */
+	struct FVolley
+	{
+		TWeakObjectPtr<UWarUnit> By;
+		TWeakObjectPtr<UWarBody> Target;
+		TArray<FVector> Places;   // where they hang; the first is the next to go
+		int32 Damage = 0;
+		float Reach = 0.f;        // cm
+		double NextAt = 0.0;
+	};
+	TArray<FVolley> Volleys;
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	/** The bodies of the step that is being played; a death or a spell may change the match's own list. */

@@ -1,0 +1,23 @@
+T633 orchold views-prompt
+SUBJECT: the four sides of the ORCHOLD, level 1, the seat of the warlord and heart of an orc camp, for a 3D game model: the SAME finished building four times.
+
+REFERENCE
+Image 1 is the DESIGN, three views of it (front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours. 
+
+PARTS:
+- a raised mound of dark grey-brown trodden earth and field stones, knee-high to chest-high, with a flat top: the floor of an open hall; rough boulders at its foot
+- over the REAR half a big sagging saddle-back ROOF of stitched ochre-orange hides over a ridge log, open at the front like a tent, held by eight thick upright logs with pointed tips and rope windings that stand higher than the edge of the roof
+- no walls: under the roof one sees the dark earth floor
+- on the open front half a big fireplace with charred logs
+- at the front edge a short broad RAMP of raw planks up to the mound, between two thick short round posts wound with rope and two slanted beams as hand rails
+- beside the top of the ramp two posts with a big pale beast skull on each
+- along the right side and front of the mound three short posts, on each a round shield with the sign of the horde, a black sun with a ring of ragged pale rays, painted by hand on worn BLUE
+
+FOUR FIGURES in one row, from left to right, on one ground line, same scale, foot, eaves and top at exactly the same heights:
+(1) the strict FRONT;
+(2) its LEFT side: the camera stands at the building's own left (the right hand of someone who looks at its front); the front of the building points to the LEFT edge of the picture;
+(3) exactly from BEHIND: left and right are swapped against the front;
+(4) its RIGHT side: the front of the building points to the RIGHT edge of the picture.
+Each part stands at the place that image 1 shows: a part at the left in the front view is at the right in the back view and hidden or near in the side views.
+
+PICTURE: orthographic elevations, camera at half height, straight on, no perspective, nothing seen from above. Clear white space between the figures; everything whole. No loose props. Plain pure white background, no ground, no shadow, soft neutral even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

@@ -1,0 +1,16 @@
+// A piece of rock (T640): the CPU writes where it is born, how it goes and when it stops;
+// this carries it, turns it, and takes it away. Birth: place, time. Way: cm/s, how fast it falls.
+// Life: when it stops, when it is gone, cm across, turns in radians a second.
+// Form: seed (above 1 for a splinter), 1 when it sinks into the ground at its end.
+float3 local = float3(XY, ZW.x) - 0.5; // the import turns y round, both the axis and the coordinate
+if (Time < Birth.w || Time >= Life.y || Life.z <= 0.0) return Birth.xyz - P;
+float lasts = max(Life.x - Birth.w, 0.001), t = clamp(Time - Birth.w, 0.0, lasts);
+float3 at = Birth.xyz + Way.xyz * t - float3(0, 0, 0.5 * Way.w * t * t);
+float3 odd = frac(Form.x * float3(7.31, 13.7, 23.9));
+local *= lerp(float3(0.74, 0.74, 0.74), float3(1.24, 1.24, 1.24), odd) * Life.z;
+float3 axis = normalize(odd * 2.0 - float3(0.9, 1.1, 0.6));
+float s, c;
+sincos(Form.x * 6.283 + Life.w * t, s, c);
+local = local * c + cross(axis, local) * s + axis * dot(axis, local) * (1.0 - c);
+float sinks = Form.y * saturate((Time - Life.y + 0.8) / 0.8);
+return at + local - float3(0, 0, sinks * Life.z) - P;

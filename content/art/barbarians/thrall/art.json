@@ -287,7 +287,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -324,6 +324,48 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T11:59:06.824Z",
+          "author": "claude",
+          "note": "In the Unreal game (T658): in-game.png standing; in-match.png and in-game.mp4: strikes a red Dwarven Smith",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1606202,
+              "sha256": "7aec25463fd2c8a9acbdc06c47940420120df6e691d1b3a4d7bfff5c93df2ebd"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1864533,
+              "sha256": "d67dba007425a310e9867a14a876749bc46d86b37d5d04c0de25bc299805d3f6"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 458522,
+              "sha256": "54b24b8e30a2ea571cc964570a5e2e0b2faaf52a8dd3398fb83cf75d02f323c7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/thrall.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; seen standing, fighting and dying or striking in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -391,8 +433,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -454,8 +496,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -510,8 +552,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -562,12 +604,61 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:29:10.749Z",
+          "author": "claude",
+          "note": "A heavy, stooped stance that breathes, arms hanging, feet under him; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 345287,
+              "sha256": "08cf5e1e20a7ce39d928793e74b78d12a57866da97816190d99a972e870ce748"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 167036,
+              "sha256": "8b1ea1a903a8162dd0e98915bd5097bf7884f0b1d0ab6091a4cbb1ceff76b33f"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 813580,
+              "sha256": "055f5ecbdbd96201d1c58da88221740456cc9ad54a4068e5f46696d0f938025e"
+            },
+            {
+              "name": "A_Thrall_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262236,
+              "sha256": "8963dbecb830745b20d589dfd1b9aad964ced0ab15885812af3cb517da6511cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -681,12 +772,68 @@
             "rig/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T02:29:10.941Z",
+          "author": "claude",
+          "note": "Draws back his fist and swings his whole body into a great blow with it, feet close together and knees little bent, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398337,
+              "sha256": "032d03762639c8be5fd8fbab5e0ee24e87c8249ca92b8a22a289ae8bc81ece3c"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 483696,
+              "sha256": "dfbf1ec4e4389b74aee168462466d21dd839c22e619b600a9c7f1bdbe0d092cf"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 841541,
+              "sha256": "8696d254a4c0aa6337098f0455fafa225742ad487fb27dc480c6f364998a7cf0"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812224,
+              "sha256": "736ff7c9e0d36e3b21ed2ce45ddb2da2e1074e661e3642856da9c66f8b00e6a9"
+            },
+            {
+              "name": "A_Thrall_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 237404,
+              "sha256": "a1afadaf9b917c70b6e5580fc51faf63f196329ed50e6f9f42958ba291c1f2b4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -744,6 +891,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:29:11.188Z",
+          "author": "claude",
+          "note": "Goes over backwards and lies on his back, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 402100,
+              "sha256": "52bab353215388e35993e48b7b487d97c61bf0a2e76ad9542354482906d393b3"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 578904,
+              "sha256": "2a9e3e5f162362079c175fd9050de65c025354759430b2357db645a2b817ec9e"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 996146,
+              "sha256": "77a9d94e77afed73ede685f577547985ee8c8657cc22327e62965e18c0b8d33d"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 814480,
+              "sha256": "a681606f7839ef505bc950aee970ce2c50bc0c9ea2e559623c4a7dd65ad192b2"
+            },
+            {
+              "name": "A_Thrall_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 244636,
+              "sha256": "12b8f53fe46effc79d8320c8076f30810164c8898e6fc0cdf32093c676b43c42"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     }
@@ -781,6 +984,16 @@
     },
     "blender": {
       "done": "2026-12-30T01:56:09.521Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T11:44:49.152Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T11:59:06.998Z",
       "by": "claude",
       "concept": "v001"
     }

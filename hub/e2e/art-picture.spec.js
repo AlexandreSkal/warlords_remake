@@ -6,7 +6,7 @@ test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true
 
 test('the owner makes the picture of the cards, turns it and sends it to the game (T534)', async ({ page: tab, request, hub }) => {
   await mkdir(join(hub.content, 'balance/units'), { recursive: true });
-  await writeFile(join(hub.content, 'balance/units/pebble.json'), JSON.stringify({ id: 'pebble' }));
+  await writeFile(join(hub.content, 'balance/units/pebble.json'), JSON.stringify({ id: 'pebble', name: 'Pebble', race: 'minotaurs' }));
   await request.post('/api/art', { data: { race: 'minotaurs', unit: 'pebble', name: 'Pebble' } });
   const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
   await tab.goto('/production/art/minotaurs/pebble');

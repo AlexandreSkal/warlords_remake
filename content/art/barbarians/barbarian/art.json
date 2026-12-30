@@ -612,7 +612,7 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -650,12 +650,54 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T11:59:06.236Z",
+          "author": "claude",
+          "note": "In the Unreal game (T658): in-game.png on guard; in-match.png and in-game.mp4: three of them throw their spears over the shoulder at red dwarves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1692644,
+              "sha256": "583c5b0bfe99550dedf2621c86b9641c4263e93060a1f238592baeb810a7eb43"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1893012,
+              "sha256": "2503947c524931a8684a880a6f7de8e72b61dcd415d8fd42760e893830f4d67b"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1487751,
+              "sha256": "305cd1c9a094cf58f94cb41b58ed9e353ffe6746b73e6d5658a7dbe6371bfd43"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/barbarian.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; seen standing, fighting and dying or striking in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -717,8 +759,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -888,12 +930,68 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:07.985Z",
+          "author": "claude",
+          "note": "Strides with the spear level at his side and the shield ahead; captured walk, 136 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 456005,
+              "sha256": "72619d6ad4914adcdab9f59333d0ebdd15d6cd9883b3c21cf8f24df75e85264d"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 372387,
+              "sha256": "55a7400ad17bd23ffe0cd76909bea8b8ffad50168476e1dc4cf26449b95fac6b"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 903674,
+              "sha256": "6d6adcfcd490159d486611f67271bdc3995217b9687c7033b823abce1da55495"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 679892,
+              "sha256": "1c4072256896826854fa1cda127d82eb2d4b6efaa5e3f3aa13d0236559de3238"
+            },
+            {
+              "name": "A_Barbarian_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 226492,
+              "sha256": "6460603c1af1667738209705ff1502de3ceddbdd9a144a7ba10d4f04db068866"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1042,12 +1140,61 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:08.232Z",
+          "author": "claude",
+          "note": "The way to move in the match: a captured athlete's run, 403 cm/s, played at 1.05; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 453430,
+              "sha256": "e4d915c69fa8f5ef077ae6f5e7d6c2d9d22fb5feed77c061eb338d11526974e5"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432648,
+              "sha256": "1fef9eb30158f2665f93374ece4424bcf53f07dad0334fe89e1c5fe41de0a68d"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 676192,
+              "sha256": "6f0730a023c9fd857af4a086a748d9c6554f24f58d1b0e9bca6664964a1412e4"
+            },
+            {
+              "name": "A_Barbarian_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 203788,
+              "sha256": "734668c3885138e3189a7d88308d54098408d0561c8c939da530111d481ac1dc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1196,12 +1343,61 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:08.438Z",
+          "author": "claude",
+          "note": "On guard: knees bent, the spear level at his hip, the shield close before him, elbow bent; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417384,
+              "sha256": "ffa9686ed0850510113030e7ac63868d43498b2f2edadc5c22ecf8eb532289ec"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 175720,
+              "sha256": "a18429b6558cd89558b37bcb861a737f1f2938ebcb6c484bad7203dca7e4aab6"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 683608,
+              "sha256": "195bd26164dce4cdbf7e8fee526a9a0aad7291fea5f41e110b1e2f4a64e0ea26"
+            },
+            {
+              "name": "A_Barbarian_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 260700,
+              "sha256": "9174b720db35cbae0432d019e955f0be3880b6f89291aa3629aa4fda6ae0339d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1371,12 +1567,68 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:08.638Z",
+          "author": "claude",
+          "note": "Draws the spear back over his shoulder, steps in and throws it over his head with the whole body (owner's demand); captured throw. It leaves the hand on frame 23 of 43, the shield closes in at his side, and he is on guard again with the next spear by frame 37",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 464986,
+              "sha256": "23f175c46aed16464df37b144d29e75f4e91fbb5cf78ac6074c186738719aa23"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 602644,
+              "sha256": "b9ff6ce95ca264a516706b8199162175419bfa9d5d535234167a28120f635b47"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 958905,
+              "sha256": "dfc6a0850931772833943970c1c7fca77169033dd4340f30a5d6f173d704781d"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 686276,
+              "sha256": "31eed4ac7bdbe99136235232c26f2d92b75cf192b9418462d3b4a241260b006d"
+            },
+            {
+              "name": "A_Barbarian_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 253948,
+              "sha256": "36e301377ea8d031a2491ba879fc63a90b03e493ef548ae3d4494993e0887445"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/idle-shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1546,12 +1798,68 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:08.886Z",
+          "author": "claude",
+          "note": "Now and then he dares the others: chest out, spear up, two shakes of spear and shield; captured",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleShield-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 470664,
+              "sha256": "3a5d07a48d41dbd4ec5ad0f299dc2a2b4cbb68f80e8aa9506e3b66c0c623c720"
+            },
+            {
+              "name": "IdleShield.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 421658,
+              "sha256": "40c7dc971a9133a6c504df479d76422c5f724546fb2506cc930f0a339dde84bf"
+            },
+            {
+              "name": "IdleShield-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 704752,
+              "sha256": "77d5f67fae94ddbde3ef4a139a37e6c511641e87e3775c3621fd00438fa2c6b6"
+            },
+            {
+              "name": "IdleShield.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 689368,
+              "sha256": "070315370c2e6ff149794ac2d28263841f878c4f08c26589c881d92c873fff90"
+            },
+            {
+              "name": "A_Barbarian_IdleShield.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 289228,
+              "sha256": "41712023e0ee04214ba37bfaeb04a895bf4d38125b4eb83b6eb576529f60273f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1721,6 +2029,62 @@
             "rig/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T02:29:09.138Z",
+          "author": "claude",
+          "note": "The blow knocks him off his feet onto his back; the shield flies over his head, the spear drops beside him; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 399725,
+              "sha256": "254e64b97fe60644b2bb1ec15a951d845181472b60d0f68a37e914f2a8e0b6ca"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 757609,
+              "sha256": "295c62baf3b3d4be755d3b251c196a56ba05346a625d9015144807e903bdb634"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1350392,
+              "sha256": "1b970d7b4d0993a48802f49e9c5de4e0d3ecfb803f8bd24ba8419db21e25e501"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 686540,
+              "sha256": "48c32a69198bf7f82f797286cd81c049068dcca76a659f06006fd6c1daa2746f"
+            },
+            {
+              "name": "A_Barbarian_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 254476,
+              "sha256": "4fdf6179992229def52dffc5b947fd7732df19287d9b79a8a39df48f4b656a6c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     }
@@ -1754,6 +2118,21 @@
     "light": {
       "done": "2026-12-30T00:50:36.627Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T11:44:48.687Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T11:44:48.847Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T11:59:06.450Z",
+      "by": "claude",
       "concept": "v001"
     }
   }

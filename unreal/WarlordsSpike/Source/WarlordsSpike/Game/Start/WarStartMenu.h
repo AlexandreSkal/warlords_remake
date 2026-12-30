@@ -95,6 +95,10 @@ public:
 	/** Why it cannot begin, or an empty text. */
 	FString WhyNot() const;
 	void Begin();
+	/** Opens something else than a layout, as a battle of the campaign (T659). */
+	void Leave(const FString& Map, const FString& Options);
+	/** The map of the campaign over this menu; its battle leaves the menu. */
+	void OpenCampaign();
 
 	/** Where own layouts are kept. */
 	FString OwnFile;

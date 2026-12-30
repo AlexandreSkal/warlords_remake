@@ -1,0 +1,13 @@
+{
+  "format": "warlords-campaign",
+  "version": 1,
+  "about": "What the campaign of the game needs besides the provinces (T659). chances: how often another race takes a province after a battle of the player, in percent, as in WBC2 (0x598da0): shared / races + each, and largest more for the race with most provinces.",
+  "first": "Dwarves",
+  "battlefield": "L_Match",
+  "chances": { "shared": 150, "each": 5, "largest": 65 },
+  "colours": {
+    "Humans": "4078ff", "Dwarves": "c88c3c", "Undead": "9696aa", "Barbarians": "dc4632",
+    "Minotaurs": "8c3c1e", "Orcs": "46aa3c", "High Elves": "f0f078", "Wood Elves": "1e6e28",
+    "Dark Elves": "823caa", "Fey": "f078dc", "Dark Dwarves": "3c3c3c", "Daemons": "c80028"
+  }
+}

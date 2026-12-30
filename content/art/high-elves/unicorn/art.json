@@ -1,0 +1,364 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "unicorn",
+  "name": "Unicorn",
+  "unitId": "unicorn",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.410Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2616658,
+              "sha256": "7ab8166abd8bc86ec02d29743daea1d1642ef094f7ba035c818edb5ee28afe4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2889637,
+              "sha256": "d1e5a7af2adbe6cd29ddd611b10191fb2ccbdd86ff1f639d94024fa74ccbc060"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: white coat, twisted horn, beard, collar with bell; horn, collar and beard apart for the shared horse"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Chifre Torcido e Guizo"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.535Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1713488,
+              "sha256": "2a0468190df0c0e78f93ede23a4e819baa4c8f242000e328537ec73296009259"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2616658,
+              "sha256": "7ab8166abd8bc86ec02d29743daea1d1642ef094f7ba035c818edb5ee28afe4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2889637,
+              "sha256": "d1e5a7af2adbe6cd29ddd611b10191fb2ccbdd86ff1f639d94024fa74ccbc060"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: white coat, twisted horn, beard, collar with bell; horn, collar and beard apart for the shared horse"
+          }
+        }
+      ]
+    },
+    "concept/beard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.699Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-beard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 892640,
+              "sha256": "9b1c851847b55e427683dbc43cf0f5677b7f1bae4ce4eb722fd9bd4f8b623572"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/beard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.757Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 892640,
+              "sha256": "9b1c851847b55e427683dbc43cf0f5677b7f1bae4ce4eb722fd9bd4f8b623572"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.816Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 712915,
+              "sha256": "7e1f7c1ab78cf4029909f8b9e9b76f0529a69b140524f2e5a2ac06bd6bf7b0e6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:18.868Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 712915,
+              "sha256": "7e1f7c1ab78cf4029909f8b9e9b76f0529a69b140524f2e5a2ac06bd6bf7b0e6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1587887,
+              "sha256": "9b88c70933633ac696d7af748c777224a26cc6fa1b27c04b4408f88313738d53"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 830042,
+              "sha256": "a49ecca6d7e31bf98ff83313f8fc14ba0bf8e799a3eba9d0826ab05528fa8808"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/collar": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.034Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-collar.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559360,
+              "sha256": "d2be858f147cc05558b63654f7497e44c86aff4172a17d08b3d1a7dabe548568"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/collar": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.102Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559360,
+              "sha256": "d2be858f147cc05558b63654f7497e44c86aff4172a17d08b3d1a7dabe548568"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1352962,
+              "sha256": "b15801966e1add94279b3423bc2c820c091bd6424fd94cdd7f69b228ea6079e6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/horn": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.214Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-horn.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415524,
+              "sha256": "9b541971ba10216993ca8a1f93de866076775d99bb18986f20c0e0c11898fb6a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/horn": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.277Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415524,
+              "sha256": "9b541971ba10216993ca8a1f93de866076775d99bb18986f20c0e0c11898fb6a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

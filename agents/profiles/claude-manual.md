@@ -9,7 +9,7 @@ That is the only way Claude works on Warlords.
 - Only the owner starts Claude: by opening a session and asking, or by pressing
   a Flow button in the Hub (owner, 2026-12-23; see "Runs from the Hub"). The
   request covers that session, not later ones.
-- Codex, the runner, scheduled tasks, hooks and scripts never start Claude.
+- Codex, the runner, scheduled tasks, hooks and scripts never start Claude. The Hub does it alone only in "Do the whole race" (below).
   When Codex reaches its limit it stops and waits for its next window.
 - Claude never starts Codex, schedules its own work, loops or wakes itself up.
   One exception (owner, 2026-12-23): inside a session the owner opened, Claude
@@ -63,6 +63,19 @@ chat, with voice, picture, upgrades and effects. In that run, and only for that 
 - Two failed new versions of the same thing: stop trying it and leave it for the owner.
 - It approves nothing of the whole race (base prompt, style), no limit and no other unit.
 
+## Do the whole race
+
+Owner, 2026-12-30 (T654): "Do the whole race", on the page of a race, makes all of it, many chats at once, and stops only when
+everything is finished. The Hub, not an agent, opens the chats (`hub/server/race-run.js`): first `base`, then a "Do everything" run
+for each unit, building and the panels, with `tech` beside them, and `final` at the end. This is the one place where a program
+starts Claude without a press for each chat: the owner pressed for the whole race, and "Stop opening chats" ends it.
+
+- One more chat opens each minute while memory is free, Claude is below 85% of its usage and fewer than 8 chats of the race work.
+- A chat that ended its turn with work left is told to go on after 10 minutes, six times at most; then it is "Stopped by itself".
+- The rules of "Do everything" hold for each unit. The reviewer may also approve the base prompt of this race (`approve-prompt`),
+  while the permission in its `reference.json` stands. `race <race> done <part>` ends a chat that is of no unit.
+- Agents of the race never start, stop or call it themselves, and do not wait for the owner: open questions go to the summary.
+
 ## How the owner switches
 
 - To Claude: open Claude Code in the repository and ask for the work, or press a
@@ -85,6 +98,7 @@ that no independent reviewer ran.
 - New tasks use `implementer: claude` and branch `claude/T<n>-<slug>`. The
   Codex coordinator skips tasks whose implementer is not codex. To continue a
   Codex task, keep its branch and worktree and change only `implementer`.
-- End: commit and push, then delete your own scratch files ("Scratch files" in `agents/README.md`). For unfinished work, write what is done and what is
+- End: commit and push, then delete your own scratch files ("Scratch files" in `agents/README.md`). A task that is `done`
+  is cleaned with `agents/finish-task.py T<n>`, also when the owner approves it later in the chat. For unfinished work, write what is done and what is
   next in the task file and set `implementer: codex`, so Codex can resume it
   on the same branch.

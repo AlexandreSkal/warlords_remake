@@ -91,12 +91,13 @@
     "fireball": {
       "name": "Fireball",
       "state": "made",
-      "units": ["dwarves/runelord",
-        "humans/red-mage"],
+      "units": [
+        "humans/red-mage"
+      ],
       "tells": "Who threw it, where it lands and how wide it burns.",
       "ours": [
         "A ball of flame with a trail of sparks and smoke, a burst, light on the ground and a burnt mark.",
-        "The film is staged: a Rune Lord stands in as the thrower and the deaths are timed by hand. In a match every fire shot of the rules looks like this."
+        "The film is staged: a Red Mage throws and the deaths are timed by hand. In a match every fire shot of the rules looks like this, but the stones of the RuneLord."
       ],
       "clips": [
         {
@@ -112,7 +113,10 @@
     "stone": {
       "name": "Thrown stone",
       "state": "made",
-      "units": ["dwarves/asca", "dwarves/mortar"],
+      "units": [
+        "dwarves/asca",
+        "dwarves/mortar"
+      ],
       "tells": "A heavy hit, and where.",
       "ours": [
         "A burst of dust and a dent in the ground. No flash: nothing burns."
@@ -127,10 +131,41 @@
         "aoe4": "Dust, rubble and walls that crumble into pieces. Cannons add a flash and white smoke."
       }
     },
+    "runestone": {
+      "name": "Stones of the RuneLord",
+      "state": "made",
+      "units": [
+        "dwarves/runelord"
+      ],
+      "tells": "Who throws, what is about to fly, and where the ground breaks.",
+      "ours": [
+        "As he winds up, a plain rock breaks out of the ground in front of him and rises; the shot is that rock. It bursts into splinters and dust. No rune, no light (owner, 2026-12-30).",
+        "Doomstones: he lifts six rocks round himself and hurls them one after the other at the nearest enemy. Each strikes the first one on its way; when he falls, the rocks still in hand go to the next.",
+        "Stonecall: rocks draw together where the Earth Elemental comes; he has no model yet, a cone stands in.",
+        "In WBC2 his shot is a fireball and Doomstones hurts everybody within 8 cells at once; the owner wanted it like this."
+      ],
+      "clips": [
+        {
+          "file": "runelord",
+          "label": "His shot, a real fight"
+        },
+        {
+          "file": "doomstones",
+          "label": "Doomstones on three in a file, by the rules"
+        },
+        {
+          "file": "stonecall",
+          "label": "Stonecall"
+        }
+      ],
+      "games": {}
+    },
     "breath": {
       "name": "Dragon breath",
       "state": "made",
-      "units": ["dwarves/aadr"],
+      "units": [
+        "dwarves/aadr"
+      ],
       "tells": "The danger is a line, not a point.",
       "ours": [
         "A thin, dense jet out of the throat of the Dragon, in line with its head. Where it strikes it bursts into balls of fire that boil and roll on, with dark creases and black smoke, and leaves small flames and black earth. Who is hit goes on burning, in flames that climb the body.",
@@ -153,11 +188,16 @@
     "arrows": {
       "name": "Arrows and bolts",
       "state": "made",
-      "units": ["dwarves/ballista", "dwarves/dwarf-crossbow", "dwarves/tower-dwarf"],
+      "units": [
+        "dwarves/ballista",
+        "dwarves/dwarf-crossbow",
+        "dwarves/tower-dwarf"
+      ],
       "tells": "Where the shots come from and how many.",
       "ours": [
         "A real arrow or bolt: iron head, wooden shaft and feathers in the colour of its player, with a shadow on the ground.",
-        "Behind it only a short breath of air that tears and is gone in a quarter of a second.",
+        "Behind it only a faint grey breath of air that tears and is gone in less than a fifth of a second (T640).",
+        "They fly at 28 cells a second; WBC2 has 40, too quick for the eye (owner, 2026-12-29).",
         "What misses stays in the ground, or in the building it struck, quivers and is gone after some 14 seconds; at most 300 of each shape.",
         "It costs the same however many frames it flies: the graphics card draws the whole flight.",
         "No unit of ours shoots arrows yet, only bolts; the film with arrows is staged, the one with bolts is a real fight."
@@ -172,16 +212,16 @@
           "label": "Volleys of arrows, staged"
         },
         {
-          "file": "arrows-slow",
-          "label": "The same at 15 cells a second, to compare"
-        },
-        {
           "file": "arrows-wall",
           "label": "At a tower"
         },
         {
+          "file": "arrows-t611",
+          "label": "Before: 40 cells a second, white trail (T611)"
+        },
+        {
           "file": "arrows-before",
-          "label": "Before (T611)"
+          "label": "At first (before T611)"
         }
       ],
       "games": {
@@ -205,7 +245,10 @@
     "lightning": {
       "name": "Lightning of the Titan",
       "state": "made",
-      "units": ["dwarves/atdx", "humans/titan-human"],
+      "units": [
+        "dwarves/atdx",
+        "humans/titan-human"
+      ],
       "tells": "Who struck, and when he dies: get away from him, friends too.",
       "ours": [
         "Attack: one straight beam of lightning from the hammer of the king to his target, at once, as WBC2 draws it; only faint stray bolts leave it on the way.",
@@ -260,6 +303,23 @@
         "sc2": "Each spell has its own shape and colour, never larger than what it does.",
         "westeros": "A thin ring on the ground and columns of golden light."
       }
+    },
+    "level": {
+      "name": "New level",
+      "state": "made",
+      "units": [],
+      "tells": "This one has just grown stronger.",
+      "ours": [
+        "A pool of warm light opens round his feet and golden motes rise along him; gone in two seconds.",
+        "One effect for every unit, as wide as the unit. Two levels at once are one light. Heroes and titans gain no level in a match."
+      ],
+      "clips": [
+        {
+          "file": "level",
+          "label": "Dwarf Infantry, RuneLord, Knight and Pikeman"
+        }
+      ],
+      "games": {}
     }
   },
   "games": {

@@ -1,6 +1,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
@@ -621,24 +622,65 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	FCombatWorld Test;
 	UWarUnit* Caster = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
 	Test.Combat.SetStance(*Caster, EWarStance::StandGround);
-	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1500.f);
-	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1900.f);
-	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, 1500.f, 0.f);
-	int32 Doom = 0;
-	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { Doom += Amount == 50.f || Amount == 40.f; });
-	FWarOrder Cast;
+	TMap<const UWarBody*, int32> Hits; // by his stones: 50, or 40 through the armor of a Citadel; his own shot does 30
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { Hits.FindOrAdd(&Body) += Amount == 50.f || Amount == 40.f; });
+	const UWarStones& Stones = *Test.World->GetSubsystem<UWarStones>();
+	FWarOrder Cast, Wait;
 	Cast.Kind = EWarOrder::Cast;
 	Cast.What = TEXT("doomstones");
-	Test.Match->Order(1, {Caster}, Cast, false);
-	Test.Run(0.5f);
-	TestEqual(TEXT("20 mana are not enough"), Doom, 0);
-	Test.Run(20.f);
+	Wait.Kind = EWarOrder::Garrison; // Dummy taught it: he stands there and does not shoot
+	const auto Throw = [&] { Test.Match->Order(1, {Caster}, Cast, false); Caster->Give(Wait, true); };
+	UWarUnit* Front = Test.Dummy(TEXT("dwarf-infantry"), 2, 900.f, 0.f);
+	UWarUnit* Behind = Test.Dummy(TEXT("dwarf-infantry"), 2, 1300.f, 0.f);
+	Throw();
+	Test.Run(3.f);
+	TestEqual(TEXT("20 mana are not enough"), Hits.FindRef(Front) + Hits.FindRef(Behind), 0);
+	Test.Run(18.f);
 	TestTrue(TEXT("a point every 2 s"), Test.Combat.Mana(*Caster) >= 30.f && Test.Combat.Mana(*Caster) < 31.f);
-	Test.Match->Order(1, {Caster}, Cast, false);
-	Test.Run(0.2f);
-	TestEqual(TEXT("50 to the unit and 40 through the Citadel's armor, not to one 9 cells away"), Doom, 2);
+	Throw();
+	Test.Run(0.6f);
+	TestEqual(TEXT("six stones rise round him"), Stones.Raised(), 6);
+	TestEqual(TEXT("and hurt nobody yet"), Hits.FindRef(Front) + Hits.FindRef(Behind), 0);
 	TestTrue(TEXT("it costs 30"), Test.Combat.Mana(*Caster) < 2.f);
-	TestTrue(TEXT("rocks fall"), Test.Missiles.InTheAir().Num() > 5);
+	Test.Run(3.f);
+	TestEqual(TEXT("all of them strike the one in front"), Hits.FindRef(Front), 6);
+	TestEqual(TEXT("none the one behind"), Hits.FindRef(Behind), 0);
+	TestEqual(TEXT("none is left in the air"), Stones.Raised(), 0);
+
+	Test.Run(60.f);
+	Hits.Reset();
+	Front->Hits = 50.f;
+	Throw();
+	Test.Run(4.f);
+	TestFalse(TEXT("one who falls to the first"), Front->IsAlive());
+	TestTrue(TEXT("leaves the rest to the one behind, but for those in the air already"), Hits.FindRef(Behind) >= 3 && Hits.FindRef(Behind) <= 5);
+
+	Behind->Hurt(1000000.f, nullptr);
+	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 2, 1500.f, 0.f);
+	Test.Run(60.f);
+	Hits.Reset();
+	Throw();
+	Test.Run(4.f);
+	TestEqual(TEXT("with nobody else they strike a building, 40 through its armor"), Hits.FindRef(Citadel), 6);
+
+	Citadel->Hurt(1000000.f, nullptr);
+	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1900.f);
+	Test.Run(60.f);
+	const float Mana = Test.Combat.Mana(*Caster);
+	Throw();
+	Test.Run(3.f);
+	TestTrue(TEXT("he keeps his mana when nobody is within 8 cells"), Hits.FindRef(Far) == 0 && Test.Combat.Mana(*Caster) >= Mana);
+
+	UWarUnit* Late = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 900.f);
+	Hits.Reset();
+	Throw();
+	Test.Run(0.5f);
+	UWarUnit* Dies = Caster;
+	Caster = Test.Unit(TEXT("runelord"), 1, -3000.f, 0.f);
+	Dies->Hurt(100000.f, nullptr);
+	Test.Run(3.f);
+	TestTrue(TEXT("when he falls so do they"), Hits.FindRef(Late) == 0 && Stones.Raised() == 0);
+	Test.Combat.SetStance(*Caster, EWarStance::StandGround);
 
 	Cast.What = TEXT("stonecall");
 	Test.Run(201.f);
