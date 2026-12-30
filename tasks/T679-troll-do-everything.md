@@ -34,7 +34,7 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [x] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [x] voice (nobody heard it)  - [x] picture  - [ ] VFX (concept approved, code written)
+- [x] 3D  - [x] rig  - [x] animation  - [ ] Unreal  - [x] voice (nobody heard it)  - [x] picture  - [ ] VFX (concept approved, code written)
 
 ## Reviews (`art-reviewer`)
 
@@ -45,3 +45,4 @@ result approved by a new `art-reviewer`.
 - Rig: v001 refused (skin and cloth tear at the hem and the throat), v002 refused (8 holes under the cloth, seen from behind in Death).
 - Animation v002: walk, run and attack passed; idle refused (floats with each breath), death refused (feet skid, the boulder slides without rolling).
 - Rig and joined model v003: approved. Animation v003: idle, walk, run and attack approved; death refused (hangs 10 cm over the ground, the boulder goes through the arm).
+- Death v004: approved.

@@ -40,6 +40,11 @@
       "done": "2026-12-30T16:56:57.723Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:16:57.516Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -1782,8 +1787,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2008,7 +2013,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Rears up, loses the boulder, knees first, ends flat on his face as sheet d; belly, hands and thighs on the ground, feet still, boulder clear of the arm",
+            "date": "2026-12-30T17:16:57.345Z"
+          }
         }
       ]
     },
