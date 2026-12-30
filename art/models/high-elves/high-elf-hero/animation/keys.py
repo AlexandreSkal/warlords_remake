@@ -23,8 +23,8 @@ LEAN = {**HIGH, 'hips': (0, 0, 0), 'chest': (8, -3, 0), 'head': (-6, -8, 0), 'ho
 
 
 def topple(deg, loose):
-    """The standard turns over its foot, which stays on the ground."""
-    a = math.radians(deg); return dict(loose2=(loose,), ride2=(0,), hold2=(.330, .400 + 1.050 * math.sin(a), 1.050 * math.cos(a) + .035 * math.sin(a)), up2=(0, math.sin(a), math.cos(a)), rune2=(1, .10 * math.cos(a), 0))
+    """The standard turns over its foot, which stays on the ground, and round its shaft, so that the cloth comes to lie flat."""
+    a = math.radians(deg); w = math.radians(90 * min(max((deg - 15) / 60, 0), 1)); c = math.cos(w); return dict(loose2=(loose,), ride2=(0,), hold2=(.330, .400 + 1.050 * math.sin(a), 1.050 * math.cos(a) + .035 * math.sin(a)), up2=(0, math.sin(a), math.cos(a)), rune2=(c, .10 * c * math.cos(a) - math.sin(w) * math.cos(a), math.sin(w) * math.sin(a)))
 
 
 CLIPS = {
@@ -47,7 +47,7 @@ CLIPS = {
         1: {}, 10: HIGH, 20: {**LEAN, 'hold2': (.500, .200, 1.480), 'up2': (.12, -.52, .85)}, 32: {**HIGH, 'hold2': (.440, .470, 1.460), 'up2': (.02, .55, .84)}, 44: {**LEAN, 'hold2': (.500, .200, 1.480), 'up2': (.12, -.52, .85)}, 56: {**HIGH, 'hold2': (.440, .470, 1.460), 'up2': (.02, .55, .84)}, 66: HIGH,
         76: dict(hold2=(.380, .400, 1.240), up2=(0, .06, 1), shoulders=(0, 0, 5, 0)), 84: {}}),
     # Struck, she rears up, sinks to her knees and falls on her face; the standard she lets go of topples over to her left from where it stood
-    'Death': dict(loop=False, source='own', settle=34, mocap=E.on_face, keys={
+    'Death': dict(loop=False, source='own', settle=34, lay=(28, 38, .04), nod=[(1, 0), (28, 0), (38, 14), (52, 14)], mocap=E.on_face, keys={
         1: {}, 8: dict(trace=(1,), up=(.50, -.40, .77), rune=(.86, 0, -.50)), 11: dict(trace=(1,), loose=(.6,), up=(.05, -.92, .39), rune=(.95, 0, -.12)),
         15: dict(AIR, hold=(-.150, -.780, 1.600), up=(-.10, -.45, .88), rune=(.90, -.3, .1)), 20: dict(AIR, hold=(-.020, -1.000, 1.050), up=(-.65, -.50, .50), rune=(.50, -.60, .60)),
         26: dict(AIR, hold=(-.150, -1.150, .250), up=(-.80, -.55, -.10), rune=(.45, -.88, .10)), **{f: dict(AIR, hold=(-.150, -1.200, .040), up=(-.82, -.57, 0), rune=(.57, -.82, 0), floor=(1,)) for f in (31, 52)}},

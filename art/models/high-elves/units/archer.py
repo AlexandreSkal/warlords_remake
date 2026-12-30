@@ -41,7 +41,7 @@ def clips(leg, shoulder, arm, brace, kneel=False, run=17):
             1: {}, 12: {**SIGHT, 'lu': (.36, -.52, -.62), 'lf': (.60, .22, .72), 'lt': (-.6, .7, .2), 'shoulders': (0, 0, 0, 0), 'chest': (14, 0, 0)}, 22: {**SIGHT, 'chest': (28, -1, 0), 'head': (14, -3, 0)}, 36: {**SIGHT, 'head': (-2, -3, 0)}, 50: {**SIGHT, 'chest': (8, -1, 0), 'head': (-24, -2, 0)},
             62: {**SIGHT, 'lu': (.36, -.52, -.62), 'lf': (.60, .22, .60), 'lt': (-.6, .7, .2), 'shoulders': (0, 0, 0, 0), 'head': (-6, 0, 0)}, 76: {}}),
         # Struck, he rears up, goes to his knees and falls on his face; the bow lands beside him
-        'Death': dict(loop=False, source='own', settle=34, mocap=E.on_face, keys={
+        'Death': dict(loop=False, source='own', settle=34, lay=(28, 38, .04), nod=[(1, 0), (28, 0), (38, 14), (52, 14)], mocap=E.on_face, keys={
             1: {}, 4: dict(hold=at(.240, .520, .980), up=(.86, .34, .38), rune=(.38, 0, -.86)), 8: dict(hold=at(.260, .640, 1.250), up=(.74, .45, .50), rune=(.50, 0, -.74)), 11: dict(loose=(.5,), hold=at(.120, .720, 1.450), up=(.40, .45, .80), rune=(.85, 0, -.42)), 15: dict(AIR, hold=at(-.250, .760, 1.500), up=(-.10, .45, .88), rune=(.90, .3, .1)), 20: dict(AIR, hold=at(-.200, .960, 1.000), up=(-.55, .60, .50), rune=(.50, .60, .60)),
             26: dict(AIR, hold=(-.150, 1.150, .280), up=(-.80, .55, .10), rune=(.57, .82, .10)), **{f: dict(AIR, hold=(-.150, 1.200, .040), up=(-.82, .57, 0), rune=(.57, .82, 0), floor=(1,), spread=(0, a)) for f, a in ((31, -25), (34, -30), (38, -20), (42, -10), (52, -10))}}),
     }

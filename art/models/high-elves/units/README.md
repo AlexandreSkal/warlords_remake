@@ -66,3 +66,21 @@ python3 publish.py <media folder> <runs.jsonl> [unit ...]
 - Wyvern, Phoenix and the Titan's dragon were made from drawings without wings (`drawn-*.jpg` in their `model/body`, `wing`, `dragon`).
 - `dwarf-infantry/light/verify.py` passes for all but the two Wisps, which fail only for their two materials and no relief picture.
 - For the rig: about 100 triangles are left in each unit to join pieces and close the hands.
+
+## Skeleton and clips (T703)
+
+Kit of the Humans (`art/models/humans/kit`) with `KIT_UNITS=<repo>/art/models/high-elves`; working files in `<media>/high-elves/t703/<unit>/`.
+Measures: `../<unit>/rig/unit.py`; what it does its own way: `../<unit>/animation/keys.py`; what each clip is: `notes.txt` beside it.
+
+```
+K=art/models/humans/kit; b="blender -b --factory-startup --python-exit-code 1"          # each through agents/with-ram.py 1.6 --
+$b -P $K/join.py -- <unit> <dir>/light <dir>; $b -P $K/rig.py -- <unit> <dir> <dir>
+$b -P $K/make_clips.py -- <unit> <dir> <dir>/clips; $b -P $K/export.py -- <unit> <Name> <dir>/clips
+$b -P $K/verify.py -- <unit> <dir> <dir>/clips <dir>/clips/A_*.fbx                      # RESULT passed
+$b ... render.py, film.py as in ../../barbarians/units/RIDERS.md; units/publish_rig.sh <unit> <Name> <dir>
+```
+
+- Before the join: `make_bow.py` gives a bow a loose string and its arrow; `make_sling.py` lays the strap of the Mystic round her.
+- `worn` in `unit.py` (new in the kit): helmet, quiver, cloak and bags are pieces with a bone of their own and keep their own pictures;
+  `cut` takes away what they hide or what would come through them.
+- `elf.py`: how every elf on foot stands, walks, runs and falls. `archer.py`: all clips of an archer; the Moonguard kneels as she shoots.

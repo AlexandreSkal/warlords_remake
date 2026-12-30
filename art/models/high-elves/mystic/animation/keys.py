@@ -28,5 +28,5 @@ CLIPS = {
     # Now and then he lifts the left hand and looks at what grows in it
     'IdleLight': dict(loop=False, source='own', mocap=E.during(70, 2), over=True, keys={1: {}, 14: LIGHT, 28: {**LIGHT, 'head': (10, 8, 3), 'lf': (.64, -.24, .73)}, 42: {**LIGHT, 'head': (6, 3, 0), 'lf': (.58, -.14, .80)}, 54: LIGHT, 70: {}}),
     # Struck, he rears up, sinks to his knees and falls on his face
-    'Death': dict(loop=False, source='own', settle=34, mocap=E.on_face, keys={1: {}, 8: dict(arms=(0, 0)), 52: dict(arms=(0, 0))}),
+    'Death': dict(loop=False, source='own', settle=34, lay=(28, 38, .02, .04), thick=(.17, .165, .165), nod=[(1, 0), (28, 0), (38, 26), (52, 26)], mocap=E.on_face, keys={1: {}, 8: dict(arms=(0, 0)), 52: dict(arms=(0, 0))}),
 }
