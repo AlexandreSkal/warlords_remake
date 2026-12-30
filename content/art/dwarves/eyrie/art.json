@@ -49,9 +49,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:22:34.923Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1727,8 +1724,8 @@
       "title": "Eyrie Level 3"
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1763,7 +1760,12 @@
               "painted": true
             }
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Eyrie, known at once from WBC2: six spotted eggs, golden nest, tilted slabs, nine root tufts, four stones with a blue band; night plain of the building cards; clear at 60 pixels. Remarks: bald patches under the nest missing, rock a little lighter.",
+            "date": "2026-12-30T16:23:29.708Z"
+          }
         }
       ],
       "title": "Picture on the cards"
