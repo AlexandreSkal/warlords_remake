@@ -12,6 +12,7 @@
   "walk_speeds": "art/models/orcs/giant/animation/clips.json",
   "size": 2.05,
   "capsule": {"radius": 85, "half_height": 200},
+  "top": 570,
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
 }
