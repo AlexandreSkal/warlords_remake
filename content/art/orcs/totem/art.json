@@ -1436,8 +1436,8 @@
       "title": "Picture on the cards"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1494,7 +1494,12 @@
             "provider": "unreal",
             "model": "Unreal Engine 5.9"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Whole building in a real match at a believable size, three versions by distance, work driven by Progress from empty ground to finished, own ruin, only the band takes the colour of the side",
+            "date": "2026-12-30T21:57:23.099Z"
+          }
         }
       ],
       "title": "Totem in the game"
