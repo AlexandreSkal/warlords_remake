@@ -1,7 +1,7 @@
 ---
 id: T688
 title: Shaman's Hut of the Orcs, from the four sides to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T688-shamans-hut-do-everything
@@ -57,14 +57,22 @@ Three reuse checks were refused. The marks were right in the third; it refused t
 
 - Views: body v002 and v003 refused by the reviewer (horn picture, pipe, flag, no holes in the wall; then kettle in the vat, window frames off the wall, logs through the wall). body v004 and stages v003 answer them.
 - Stages: `concept/stage-1`, `concept/stage-2`, `views/stage-1`, `views/stage-2` v003 approved by the reviewer.
-- **`views/body` v004 refused: the second failed new version, so it stops here and waits for the owner.** With it wait 3D, animation, Unreal and
-  `model/assembled`, all made from the finished building. Findings still open in `shamans_hut.py`:
+- **`views/body` v004 refused: the second failed new version, so it stopped here for the owner.** With it wait 3D, animation, Unreal and
+  `model/assembled`, all made from the finished building. Findings, answered by v005:
   1. Hole in the crown: the horn and its ropes stand off the middle of the last tier of straw, about 0.26 m2 open at the left, ground seen through
      it from the game camera. Centre the last tier on the horn (`at(t)`) or add a collar of straw; look from above.
   2. The straw reads as bark or shingles: finer, more golden fibres, soft edges on the dark tufts, a frayed eave. It is `straw` of the kit, which
      the Battleyard uses too.
   Remarks: worn blue on the horn hardly seen from the front; loose blue slivers at the flag; blue cleaner than #2F5FA8; log over the doorway a stub
   and bricks used up too early in stage 2.
+- **v005 (owner, 2026-12-30: "pode fazer as correções")** answers both: the straw closes round the foot of the horn (28,188 rays from above and from
+  eight sides, 4 fall through), and the roof has `round.thatch`, thin loose bundles after those of the Hovel, with a picture of its own, `thatch`.
+  Worn blue now seen from the front; no loose slivers at the flag. Light model 11,443 triangles; back faces 33 of 81,703 rays; scaffold touches nothing.
+  `straw` of the kit is as it was, so Orchold, Battleyard, Beast Pit, Goblin Tower, Prison and Hovel come out the same as before. `ember` is 128 x 64 px
+  now (only this hut uses it) and gave its place to `thatch`.
+- v005 read by a new reviewer as advice (the permission of the run is over, nothing approved): pass. It found an old gap beside the shoulders of the
+  door arch, seen only from corners: closed with brick after v005; the front changes by 0.09 %. Remarks left: soot at the back ends in hard blocks,
+  straw a little yellower than the concept, blue cleaner than #2F5FA8, brick browner than in the stages v003.
 - After v004 the crank and the side horn became 14 and 13 cm shorter, to stay on the plot; no picture of that is published.
 - `footprint.over` of the hut in `content/balance` (front 0.6, back 0.1 cells): path and vat reach past the 5 cells.
 - Game: `WarBuildingLook::AssetName` drops the apostrophe, so the model will be `/Game/Warlords/ShamansHut/BP_ShamansHut`.
@@ -72,5 +80,5 @@ Three reuse checks were refused. The marks were right in the third; it refused t
 - VFX: nothing to make; the hut does not attack and casts nothing. The green steam belongs to the building.
 - Tripo: no credit spent.
 - Checked in the primary checkout after the merge: `Warlords.Game.Buildings` and `Warlords.Game.Orcs` (20 tests) pass, Hub 414 of 414.
-- Unfinished: the light model has 9,851 triangles; the back face check gave 41 of 81,737 rays, just over its limit (0.05 %).
+
 

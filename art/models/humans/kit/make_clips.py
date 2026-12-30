@@ -20,6 +20,9 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   draw, nock, arrow, tip   (a bow) how far behind the bow the other hand is; 1 = the string is in it; 1 = the arrow is in it,
             else in the quiver; where the arrow points before it lies on the bow
   drop      (clip) lowers the hips of a captured walk, so that the straight leg still reaches the ground
+  reach     (clip) 1 = the hips never go higher than both legs reach the ground: no foot is pulled up by a breath (T679)
+  go        (clip) (from, to, metres): the hips go that much further forward than captured, so that a body falls over feet that stay (T679)
+  late      (clip) (from, to): from the first of these frames the piece is loose, the arm stays as it held it, and by the second it goes as captured (T679)
   bend      how far left and right hand are bent back, in degrees (palms ahead when a mage pushes)
   Without a piece both arms are free: lu, lf, lt and ru, rf, rt.
   hold2, up2, rune2, loose2   (`other` in unit.py) the same for what the other hand holds; its elbow is el, its loose arm lu, lf, lt
@@ -33,11 +36,12 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   own2      1 = the other piece turns as the captured hand does, up2 and rune2 no longer count
   turn      1 = hold, up and rune are seen from his chest and turn with it, for a blow in which he spins round
   other     (clip) keys of its own for the other piece, at other frames than those of the first
-  splay     (clip) (from, to, share): lying on his face the knees turn out to the sides, or they prop his belly off the ground (T669)
+  splay     (clip) (from, to, share) or (from, to, left, right): lying on his face the knees turn out to the sides, or they prop his belly off the ground (T669)
   steps     (clip) {'_l': [(from, to), ...], '_r': ...}: the frames in which a foot stands: its ball stays on one spot, also when the heel
             comes up. Between two of them it is lifted over (`lift` metres, .10), after the last one it goes as captured; so no foot slides (T669)
   nod       (clip) [(frame, degrees), ...]: the head bends that much further to the chest than the captured one, the neck half of it (T669)
   lay       (clip) (from, to, metres): lying on his face his feet go that much further back, for the same reason, and feet, elbows and hands come down to the ground (T673)
+  thick     (clip) with `lay`: (elbows, left wrist, right wrist), how high they lie over the ground, for arms thicker than .11 (T679)
   lock      (clip) the standing foot of a run stays on its spot of the ground
   toes      (clip) share of the captured bend of the toes, for a push-off that snaps (T669)
   over      (clip) pelvis, hips, chest, head and feet of the keys are added to the captured body, as far as they differ from REST: a mage who
@@ -112,6 +116,8 @@ def main():
     share = lambda v, *k: sum(g.weight for g in v.groups if names[g.group].startswith(k))
     trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 and not share(v, 'apron') for v in mesh.data.vertices])
     if 'rags' in U: trunk &= ~np.array([d.value == 3 and v.co.z < U['rags'] for v, d in zip(mesh.data.vertices, mesh.data.attributes['cloth'].data)])      # the loose points of a cloth do not hold a fallen body up (T673)
+    knees = np.array([part[v.index] == 0 and share(v, 'thigh', 'calf') > .8 and v.co.z > .2 for v in mesh.data.vertices])
+    if 'rags' in U: knees &= np.array([d.value != 3 for d in mesh.data.attributes['cloth'].data])
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
     g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip[F[1]]; info = {}
     home = Vector(g['at']); own = Matrix.Identity(3) if BARE else rig.data.bones['weapon' + M].matrix_local.to_3x3(); wood = [Vector()] if BARE else [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1 and share(v, 'weapon' + M) > .5]          # the staff, seen from the right hand
@@ -121,7 +127,7 @@ def main():
     def body():
         m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
 
-    twist = None
+    twist, kept = None, {}
 
     def limb(a, target, la, lb, pole):
         """Two bones from a to the target, bending towards pole: middle joint, end, hinge."""
@@ -176,6 +182,11 @@ def main():
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             P['pelvis'] = H['pelvis'] + W(*k['pelvis']).lerp(move.get('pelvis', Vector()), have) + Vector((0, 0, lift - clip.get('drop', 0))); R['pelvis'] = turn(*k['hips'])
+            if 'go' in clip: a, b, by = clip['go']; P['pelvis'] = P['pelvis'] + W(by * smooth((f - a) / (b - a)), 0, 0)
+            if clip.get('reach') and m:
+                for s, _ in SIDES:
+                    hip = P['pelvis'] + m['pelvis'].to_matrix() @ (H['thigh' + s] - H['pelvis']); v = H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) - hip
+                    far = ((H['calf' + s] - H['thigh' + s]).length + (H['foot' + s] - H['calf' + s]).length) * .995; P['pelvis'].z -= max(-v.z - math.sqrt(max(far * far - v.x * v.x - v.y * v.y, 0)), 0) * (1 - smooth((v.to_2d().length / far - .5) / .2))
             for i, b in enumerate(MIDDLE[1:4]): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(k['hips'], k['chest'])))
             R['head'] = turn(*k['head']); R['neck_01'] = R['spine_03'].to_quaternion().slerp(R['head'].to_quaternion(), .5).to_matrix()
             for b in MIDDLE: to(b)
@@ -200,7 +211,7 @@ def main():
                 if clip.get('over'): a = [x - y for x, y in zip(k['foot' + s], REST['foot' + s])]; ank = ank + W(a[0], a[1], a[2] if soles else 0)
                 if s in stands: ank = step(f, s, ank, m['foot' + s])
                 if 'lay' in clip: a, b, w_ = clip['lay']; back = ank - P['thigh' + s]; back.z = 0; low_ = smooth((f - a) / (b - a)); ank = ank + back.normalized() * w_ * low_; ank.z -= .09 * low_
-                if 'splay' in clip: a, b, w_ = clip['splay']; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
+                if 'splay' in clip: a, b, *w_ = clip['splay']; w_ = w_[0 if s == '_l' else -1]; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
                 legs(R, P, s, ank, pole)
                 for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
                 if 'toes' in clip: R['ball' + s] = R['foot' + s].to_quaternion().slerp(R['ball' + s].to_quaternion(), clip['toes']).to_matrix()
@@ -221,8 +232,13 @@ def main():
             if loose:                                                            # the arm goes its own way
                 if isinstance(source, Take):
                     was = {**R}
-                    for b in fallen: a = par[b]; R[b] = R[a] @ (was[a].inverted() @ was[b]).to_quaternion().slerp(m[a].inverted() @ m[b], loose).to_matrix()
-                    R['hand' + M] = R['lowerarm' + M] @ (was['lowerarm' + M].inverted() @ was['hand' + M]).to_quaternion().slerp(Quaternion(), loose).to_matrix()
+                    if 'late' in clip:                                          # held as it was, seen from the chest, while the piece leaves it
+                        a, b = clip['late']; m = dict(m); q0 = kept.setdefault(name, {b_: (was[par[b_]].inverted() @ was[b_]).to_quaternion() for b_ in (*fallen, 'hand' + M)}) if f >= a else {}; w_ = smooth((f - a) / (b - a))
+                        for b_ in fallen if q0 else (): R[b_] = R[par[b_]] @ q0[b_].slerp(m[par[b_]].inverted() @ m[b_], w_).to_matrix()
+                        if q0: R['hand' + M] = R['lowerarm' + M] @ q0['hand' + M].slerp(Quaternion(), w_).to_matrix()
+                    else:
+                        for b in fallen: a = par[b]; R[b] = R[a] @ (was[a].inverted() @ was[b]).to_quaternion().slerp(m[a].inverted() @ m[b], loose).to_matrix()
+                        R['hand' + M] = R['lowerarm' + M] @ (was['lowerarm' + M].inverted() @ was['hand' + M]).to_quaternion().slerp(Quaternion(), loose).to_matrix()
                 else:
                     for b, t in fallen.items(): R[b] = R[b].to_quaternion().slerp(m[b] if m else t(f).to_quaternion(), loose).to_matrix()
                 if not isinstance(source, Take): R['hand' + M] = R['hand' + M].to_quaternion().slerp(R['lowerarm' + M].to_quaternion(), loose).to_matrix()
@@ -255,11 +271,13 @@ def main():
                 w_ = smooth((f - clip['lay'][0]) / (clip['lay'][1] - clip['lay'][0]))
                 for s, _ in SIDES:
                     at_ = P['upperarm' + s]
-                    for i, (b, end, high) in enumerate((('upperarm' + s, 'lowerarm' + s, .11), ('lowerarm' + s, 'hand' + s, .11))):
+                    for i, (b, end, high) in enumerate((('upperarm' + s, 'lowerarm' + s, clip.get('thick', (.11, .11))[0]), ('lowerarm' + s, 'hand' + s, clip.get('thick', (.11, .11))[1 if s == '_l' else -1]))):
                         v = R[b] @ (H[end] - H[b]); d = v.copy(); d.z = min(max(high - at_.z, -.97 * v.length), .97 * v.length); flat_ = Vector((v.x, v.y, 0)); d = flat_.normalized() * math.sqrt(v.length ** 2 - d.z ** 2) + Vector((0, 0, d.z))
                         q = Quaternion().slerp(v.rotation_difference(d), w_).to_matrix()
                         for c in ('upperarm' + s, 'lowerarm' + s, 'hand' + s)[i:]: R[c] = q @ R[c]
                         at_ = at_ + R[b] @ (H[end] - H[b])
+                    if 'thick' in clip:                                          # and a big hand lies along the ground, its fingers not in it
+                        v = R['hand' + s] @ (H['hand' + s] - H['lowerarm' + s]); d = Vector((v.x, v.y, max(v.z, 0))); R['hand' + s] = Quaternion().slerp(v.rotation_difference(d), w_).to_matrix() @ R['hand' + s]
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
@@ -295,6 +313,9 @@ def main():
                 solve(f); sc.frame_set(f); co = body()
                 for s, _ in SIDES: feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
             soles.update(plant(low, feet, last, clip['loop'], source.stride, clip.get('grip', .35), getattr(source, 'press', False)))
+            for f in range(1, last + 1) if stands else ():                        # a leg that does not reach puts the foot elsewhere: out of the ground once more
+                solve(f); sc.frame_set(f); co = body()
+                for s, _ in SIDES: soles[f, s] += max(-co[sole[s], 2].min(), 0)
             for _ in range(3 if clip.get('lock') else 0):
                 for f in range(1, last + 1): solve(f); sc.frame_set(f); co = body(); feet.update({(f, s): co[sole[s]] for s, _ in SIDES})
                 for s, _ in SIDES: lock({f: feet[f, s] for f in range(1, last + 1)}, s, source.stride / (last - 1), last - 1, locks)
@@ -303,7 +324,7 @@ def main():
             solve(f)
             if 'settle' not in clip: continue
             for _ in range(3):                                                   # he comes to rest on the ground, never in it
-                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); low = body()[trunk, 2].min()
+                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
         if 'hang' in U: hung = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if clip['loop'] else still); still = hung if name == 'Idle' else still

@@ -2,6 +2,7 @@
 
 blender -b --python-exit-code 1 -P verify.py -- <unit> <rig dir> <out dir of make_clips.py> [A_*.fbx from export.py]
 ... -P verify.py -- <unit> <rig dir> --rig [SK_*.fbx]      only the rig, before it has clips (T643)
+`round` in unit.py: a piece like a boulder, that points nowhere and lies on one point (T679). `stands=False`: a unit that is off the ground in his Idle.
 The rig: shared bones, limits of the unit standard, weights, textures. The clips: ground, cuts, wrists, jumps, loops, feet, pace.
 """
 import json, os, runpy, sys
@@ -104,6 +105,7 @@ for c in (*GAITS, 'Idle'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
     check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f} cm)')
+for s in 'lr' if U.get('stands', True) else (): z = data['Idle'][1][:, np.isin(main, [f'foot_{s}', f'ball_{s}']) & skin, 2].min(1); check(np.abs(z).max() < .01, f'Idle: foot_{s} stands on the ground in every frame (off by {np.abs(z).max() * 100:.1f} cm at most, frame {np.abs(z).argmax() + 1})')
 for c in [c for c in info if c not in (*GAITS, 'Idle', 'Death', 'Burst')]: check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 if 'Burst' in data: check(gap(stand, data['Burst'][0][0]) < 1e-3, 'Burst: starts on Idle frame 1')
@@ -135,7 +137,7 @@ if HAS:
     event = info['Attack']['events']; B, V, cuts = data['Attack']; hit = list(event.values())[0] - 1; d = axis(V[hit])
     if 'release' in event and C['CLIPS']['Attack'].get('gone'):                  # thrown: it flies on where it pointed, and the hand is empty until he takes the next one
         size = np.array([np.linalg.norm(b[f'weapon_{M}'][:3, 0]) for b in B]); a, b = C['CLIPS']['Attack']['gone']
-        check(-d[1] > .88, f'Attack: the piece points ahead when he throws it, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
+        if not U.get('round'): check(-d[1] > .88, f'Attack: the piece points ahead when he throws it, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
         if C.get('OVERHAND'):                                                     # over the shoulder (owner, T648): drawn behind him and coming forward higher than his shoulder all the way
             hand = at(B, f'hand_{M}'); sh = at(B, f'upperarm_{M}'); back_ = (hand - sh)[:, 1].argmax(); check(back_ < hit and (hand - sh)[back_, 1] > .15 and (hand - sh)[back_:hit + 1, 2].min() > 0 and hand[back_:hit + 1, 2].max() > at(B, 'head')[back_:hit + 1, 2].max(), f'Attack: thrown over the shoulder: drawn {(hand - sh)[back_, 1] * 100:.0f} cm behind it (frame {back_ + 1}), then never lower than {(hand - sh)[back_:hit + 1, 2].min() * 100:.0f} cm above it')
         reach = -at(B, f'hand_{M}')[:, 1]; check(C.get('OVERHAND') or reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .03), f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
@@ -149,7 +151,11 @@ if not HAS and 'release' in event:                                              
 for c, (a, b) in C.get('BOTH', {}).items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < U.get('neck', .7 * U.get('flat', .50)) and high < U.get('flat', .50), f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
 
-if HAS: top_ = V[:, wood][:, :, 2].max(1); ball = U.get('ball', 0); check(top_[-1] < max(.24, 2 * ball + .02), f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(ends[0] < .03 and ends[1] < .03 + ball and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
+if 'RESTS' in C:                                                                  # his weight lies on the ground, he does not hang over it (T679)
+    cloth_ = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = {k: V[-1][skin & ~cloth_ & np.isin(main, v), 2].min() for k, v in dict(belly=['spine_01', 'spine_02', 'spine_03'], left_hand=['hand_l'], right_hand=['hand_r'], left_thigh=['thigh_l'], right_thigh=['thigh_r']).items()}
+    check(max(low.values()) < C['RESTS'], 'Death: he lies on the ground: ' + ', '.join(f'{k} {v * 100:.1f}' for k, v in low.items()) + ' cm')
+
+if HAS: top_ = V[:, wood][:, :, 2].max(1); ball = U.get('ball', 0); check(top_[-1] < max(.24, 2 * ball + .02, U.get('tall', 0) * 2.2 if U.get('round') else 0), f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(ends[0] < .03 and (U.get('round') or ends[1] < .03 + ball) and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}
 for path in fbx:
     if os.path.basename(path).startswith('SK_'): bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); rigged('fbx'); continue

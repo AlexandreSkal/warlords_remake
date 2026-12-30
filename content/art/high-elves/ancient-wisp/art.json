@@ -42,6 +42,38 @@
             "reason": "Looked at against the unit of WBC2: dark sphere, copper core, golden bands, blue crystal"
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:40:36.651Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2696829,
+              "sha256": "1df325f19bfe0c3b37edcc222714bdfb0ffd07ee4c78289840b56f4c2668344f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2819428,
+              "sha256": "2815c94fa53319bdcf87b9c91a3fc4ef7b2718c62c61113a71af4d3438165349"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Owner 2026-12-30: no metal round it. Glass, core and crystal only, as in WBC2"
+          },
+          "code": "VA02"
         }
       ],
       "title": "Fiel: Esfera Escura e Núcleo de Cobre"
@@ -49,7 +81,15 @@
     "concept/character": {
       "approved": null,
       "status": "review",
-      "requests": [],
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-30T19:26:50.829Z",
+          "note": "Owner 2026-12-30: no metal bands around it, they take its identity away; only the crystal over its head.",
+          "from": "v002",
+          "closedBy": "v003"
+        }
+      ],
       "versions": [
         {
           "id": "v001",
@@ -126,6 +166,48 @@
             "result": "pass",
             "reason": "Same drawing, the battle scene brighter"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:40:36.986Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2155911,
+              "sha256": "6345382f4ac598d20ad9ca5f1f962e9deb7dfe1b423734d37d78df88d191e0d0"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2696829,
+              "sha256": "1df325f19bfe0c3b37edcc222714bdfb0ffd07ee4c78289840b56f4c2668344f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2819428,
+              "sha256": "2815c94fa53319bdcf87b9c91a3fc4ef7b2718c62c61113a71af4d3438165349"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Owner 2026-12-30: no metal round it. Glass, core and crystal only, as in WBC2"
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -157,6 +239,34 @@
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:40:37.278Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1741671,
+              "sha256": "605ac53ebfad3583f83850125e88ba793d1020abf8f1e2f1110ca3bc7e6c3cf1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Owner 2026-12-30: no metal round it. Glass, core and crystal only, as in WBC2"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
         }
       ]
     },
@@ -212,6 +322,55 @@
           "sources": [
             "concept/character@v002"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:40:37.375Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1741671,
+              "sha256": "605ac53ebfad3583f83850125e88ba793d1020abf8f1e2f1110ca3bc7e6c3cf1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1736948,
+              "sha256": "1be945c6013738864ff659858f21e7ffae0b3c662d901d186346d1d0105e3a44"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1750176,
+              "sha256": "518bc21d9bc13c893377733052c69b6b6dc7d6537fd54ae2363c9ece66c57a72"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1742576,
+              "sha256": "301902fac39db7091fe7b4222c7d09984128321e87c1d588b01718896983853f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Owner 2026-12-30: no metal round it. Glass, core and crystal only, as in WBC2"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA01"
         }
       ]
     }
