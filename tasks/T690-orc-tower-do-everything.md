@@ -60,6 +60,6 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - `vfx/attack` v001 refused: at a close target the boulder went through the wall. Test `Orcs.TowerRim` failed first; now `rims` in `boulders` of
   `content/effects/settings.json` says how far out and how high it is clear of the tower, and `UWarBoulders::Drawn` takes it over the horns and
   down outside the wall. Only what is seen: time, damage, speed, range and who is hit stay.
-- `model/assembled` v001 refused: red was lost on the band. `b.dye` of the design (1.1, .85), as the Totem and the Prison.
+- `model/assembled` v001 refused: red was lost on the band. `b.dye` of the design (.55, .97): the painted wall is lighter than the shields the dye counts with, so more colour, not more light.
 - The tips of the horns are closed since the Totem (T691): 6,247 triangles, 70 fewer than the approved v003, nothing else changed.
 - Next: `vfx/attack` v002, `model/assembled` v002, the primary checkout.

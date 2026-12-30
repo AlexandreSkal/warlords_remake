@@ -286,8 +286,10 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			UWarUnit* Target = Scene.Unit(Infantry, 2, 450.f + FMath::Abs(Each) * 90.f, Each * 170.f, 180.f);
 			Target->Hits = Target->MaxHits = 100000.f;
 			Target->Stance = EWarStance::StandGround;
+			const TWeakObjectPtr<UWarBody> Gone(Target);
+			Scene.Later(5.f, [Gone] { if (Gone.IsValid()) { Gone->Hurt(1000000.f, nullptr); } });
 		}
-		Scene.Later(5.5f, [Scene, Infantry] // then at one who stands at its foot, over its rim
+		Scene.Later(5.2f, [Scene, Infantry] // then at one who stands at its foot, over its rim
 		{
 			UWarUnit* Close = Scene.Unit(Infantry, 2, -215.f, 40.f, 180.f);
 			Close->Hits = Close->MaxHits = 100000.f;

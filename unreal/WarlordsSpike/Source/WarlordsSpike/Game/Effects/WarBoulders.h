@@ -50,6 +50,7 @@ private:
 		double Since = 0.0;                                          // seconds of the world when State began
 		bool bSinks = false;
 		float Seen = 0.f;     // seconds of its way, while it flies
+		float Blow = 0.65f;   // how much dust and earth when it comes to the ground
 		bool bMissed = false; // it hit nobody and has not come to the ground yet
 	};
 
