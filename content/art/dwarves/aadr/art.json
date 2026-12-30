@@ -142,8 +142,8 @@
       "title": "Moderna: Asas de Borda Azul"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -730,8 +730,8 @@
       "title": "Light model"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1191,8 +1191,8 @@
       ]
     },
     "animation/attack": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1358,8 +1358,8 @@
       ]
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1481,8 +1481,8 @@
       "title": "Jato fino que explode no chão"
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1569,6 +1569,11 @@
     "unreal": {
       "done": "2026-12-27T13:03:51.438Z",
       "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T01:53:10.138Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

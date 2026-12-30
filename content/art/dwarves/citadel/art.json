@@ -1197,8 +1197,8 @@
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": "v006",
-      "status": "review",
+      "approved": "v007",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2427,8 +2427,8 @@
       "title": "Meia obra"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2831,6 +2831,16 @@
     },
     "light": {
       "done": "2026-12-25T12:03:26.123Z",
+      "by": "owner",
+      "concept": "v005"
+    },
+    "animation": {
+      "done": "2026-12-26T19:58:03.590Z",
+      "by": "owner",
+      "concept": "v005"
+    },
+    "game": {
+      "done": "2026-12-26T19:58:03.597Z",
       "by": "owner",
       "concept": "v005"
     }
