@@ -502,8 +502,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -544,8 +544,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -605,6 +605,370 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:11.119Z",
+          "author": "claude",
+          "note": "A swaggering stride with the great axe in both hands across his body, after sheet w; captured walk, 106 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 466285,
+              "sha256": "d37fc7cd4c8ec07b56dc88439c2dea524555fab9fa2800ef6856eed9b95ba87e"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 411984,
+              "sha256": "065b99cfeed2bd8f5894806c17478dd77d33d39b473b55170bc415e4d75d1768"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 858133,
+              "sha256": "1840ce9e203a92ce3a2abb9e5d4b681b85ef3d80605f7623be43b7d5a080db6e"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1059692,
+              "sha256": "8a4839760de0269987d093c47d8bd42bfaa2092f89534ea6f7f91ec73693e2d6"
+            },
+            {
+              "name": "A_Reaver_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218220,
+              "sha256": "acdd9c39a5365e949e3d8e9d01f7c6818f9a687eec944d8c37bff9587de05452"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:11.769Z",
+          "author": "claude",
+          "note": "The way to move in the match: leans into a captured run with the axe at his side, 501 cm/s, played at 1.14; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 444926,
+              "sha256": "72fadcf120ce685adafdc0705930f42384f750e88d0ea66d01e4989ebd3751bb"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 441028,
+              "sha256": "1553495e6b296448e1eccf2c64fa3221c5eb8a5275dae7002ce9ec038ad2b209"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1054984,
+              "sha256": "10936c87c76cf58540cce42c25818430415890a6ff3c75d05dd6130803c0cc40"
+            },
+            {
+              "name": "A_Reaver_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 190316,
+              "sha256": "4d4668152d292831543c8e9a421a396a7f4eb963c7a08b09cf6c7cd4018f7797"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:12.201Z",
+          "author": "claude",
+          "note": "The axe across his thighs, blades low at his right, the ball up at his left, as WBC2 holds it; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 450570,
+              "sha256": "e907187a39ad5de05e69f4d212acb037ddf442c5709c04fc474e97bc358adfc7"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 366857,
+              "sha256": "cf2cf404e4549f2ce48ba5557bc6ce0ad27b0dba24be8e8920b1340f35de0de8"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1076440,
+              "sha256": "589b602f3ed6a6fe46baad92b1238d8fd319f7c67dc1d8b3cea779f23ddaed83"
+            },
+            {
+              "name": "A_Reaver_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 325596,
+              "sha256": "cbe1c532d2b2401dc19cad19bbe98aa29c19b9990d21970247ce35a3b7affb45"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:12.594Z",
+          "author": "claude",
+          "note": "Swings the axe back and up over his head and brings it down with both hands, after sheet f; captured chop of wood. Hits on frame 25 of 50, then the right hand alone takes the axe back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 484958,
+              "sha256": "ecf1cfe2e3d38e6716541f97c2d994b73184828430c4ccf334f3dfd51508b138"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 828857,
+              "sha256": "504fd59de492d36b5ea228ac269ffae75b848c872d876fba8de94460b7480bdb"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1309325,
+              "sha256": "6f82fc6d7b1465890fc8925ea97c403d784b7a4df283fe40edd594b8efaa1277"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1066496,
+              "sha256": "acee20cd2a262fcd3670b0e1b70f3dc41c260a1c29207c76acc13292d1f2919c"
+            },
+            {
+              "name": "A_Reaver_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 258156,
+              "sha256": "cf3aec33445cba14e90fc5aa19966023ddd921cc31ae6a2f6ec7e402600c6f17"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:13.074Z",
+          "author": "claude",
+          "note": "Lays the axe on the ground, stands over it and takes it up again, after sheet c; captured lift from the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 427129,
+              "sha256": "248a2b7fee16fb682add80d69bc3293bad58b8a1fa826fd2566870b2ed128259"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 633709,
+              "sha256": "5bfb3fc7c309211ceeba3cf1d1adcf614f7bbe94f6ccf6c01f6ba1cafd65f8eb"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1222157,
+              "sha256": "65d8f7d3bb3189f7a8588b7a68689f57e786da359f578a20c3af8ffbfbbafa66"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1085344,
+              "sha256": "b7a5b23cc0ba15d438a056209345187b4782004ed31d940332000f54be12297a"
+            },
+            {
+              "name": "A_Reaver_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 353020,
+              "sha256": "bdee63a14b5b37c7ec8bcb3067e8ef63bf50032705324e148bb07e0cae3c3cb6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:13.335Z",
+          "author": "claude",
+          "note": "Thrown on his back; the axe flies up out of his hands and drops beside him, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 454629,
+              "sha256": "f579509fc9f22a7daf7b2d8e824f00a62084b813c88d34fcaf8804dc7f3390c7"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 816413,
+              "sha256": "1ae6b63a0e7c47303972e32ed1d67cef3950b46d7557413a32530a20f54e8d59"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1366000,
+              "sha256": "41b239e65773428db741262aeaa6568bc1351615c2f5f4ecbe5b614e3659490a"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1069256,
+              "sha256": "76fc3c51ffd5a21574adfdc89f7d7c7f4e90edc7f6d3ed70e8cbad7740270652"
+            },
+            {
+              "name": "A_Reaver_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 253836,
+              "sha256": "5f79637962976e6dfbac549bbfe747d45a470931e3b77dbd12dbb4bffab952e1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -635,6 +999,11 @@
     },
     "light": {
       "done": "2026-12-30T01:10:40.671Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "blender": {
+      "done": "2026-12-30T01:56:09.350Z",
       "by": "claude",
       "concept": "v002"
     }
