@@ -951,6 +951,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:53.719Z",
+          "author": "claude",
+          "note": "The solid with all its detail, by script; only the ogre skull comes from Tripo (one run, hd v3.5, task 01a2c852-2483-7854-99f8-2c751cb6d848), our embers in it. Trunk, horns, rope, stones, scaffold and crane reuse the Orc kit",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1712506,
+              "sha256": "f7839b35ffb377c8422b33098dabaf375b853dd291dc9aa960080670e7c5e953"
+            },
+            {
+              "name": "totem-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10713524,
+              "sha256": "4458d55050e7908311fa3f3dc8e62d5f69cc6b1c9edb426d81f32684498af341"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Totem: sólido"
@@ -1029,6 +1057,41 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:53.884Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2414674,
+              "sha256": "98e98e606ff1fd7639ac73da1b9679ef06c637bef9fa32c26400a4b9b3a9334d"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722598,
+              "sha256": "2493ad5f287a7919a5f69e4be8a9e2a890b057c24f61d79c3daab8ce5e159b17"
+            },
+            {
+              "name": "totem-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7791588,
+              "sha256": "fb051123c3aa766588efc087d10e1e78c13e275a561c5dbf6a8ffdf20af0a4d0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Totem pronto para o jogo"
@@ -1079,6 +1142,34 @@
               "store": "content",
               "size": 2325087,
               "sha256": "70887119a7d467b32bc5953edf643c6d16b2c8e2ef8539fe38248bb3b3089491"
+            },
+            {
+              "name": "totem-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7741760,
+              "sha256": "c36ede8e77f2137d57e217542dbd6c7d4fd2b3cb974c19ce17c68fc89a0edb60"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.141Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.205, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2325087,
+              "sha256": "c76ef88f3c8c8ab8e72653150bc73ac79406e094a05afb00ad030ab198950df3"
             },
             {
               "name": "totem-stage-1.glb",
@@ -1157,6 +1248,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.320Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.415, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2352058,
+              "sha256": "92749a81bc57cea6d3f43a888b8482f40cbad01245182f627e016048e6d98702"
+            },
+            {
+              "name": "totem-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7986848,
+              "sha256": "10df951f9333208a4b984a61809b0342884b4ad9b8ce133a8960e3cebe1cf6be"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
@@ -1207,9 +1326,74 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.587Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 329546,
+              "sha256": "c641dcbc6f619fa30bdd5c8fe744ee37f738c9b91af2099a3cd75c5a5a886078"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Construção"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:54:21.606Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 117460,
+              "sha256": "99ab559024f565c8a5943345557e2dba43add647ec9df8a26ec1ba4ca1e80bd9"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 152994,
+              "sha256": "0c50c3062b783efa15a424bf315c2fc3f396b817d12e7719802f33c424cd47e1"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "totem",
+              "art": "orcs/totem",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All WBC2 parts there, agrees with views/body v005, no ears, skull, red eyes, spikes, band and horns readable at 60 pixels; the night of the building class",
+            "date": "2026-12-30T19:54:21.696Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

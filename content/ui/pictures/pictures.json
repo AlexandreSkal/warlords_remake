@@ -397,6 +397,10 @@
     "hovel": {
       "art": "orcs/hovel",
       "painted": true
+    },
+    "totem": {
+      "art": "orcs/totem",
+      "painted": true
     }
   }
 }

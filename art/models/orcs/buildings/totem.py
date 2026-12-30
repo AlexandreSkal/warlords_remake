@@ -91,7 +91,7 @@ def knot(b, c, d, r, at, turns=2):
 def neck(b):
     """Two rings of spikes tied to the trunk, and the ropes that hold them, crossed from one to the other."""
     for i, (z, sway, phase) in enumerate(((7.42, .07, .3), (7.62, .10, 2.4), (7.84, .20, 1.0), (7.98, .20, 4.1), (8.30, .09, 5.0), (8.50, .10, 1.9), (8.72, .10, 3.6), (9.02, .20, .4), (9.28, .20, 3.5))):
-        k = 24
+        k = 22
         a = np.arange(k + 1) * math.tau / k
         waves = 3 if sway > .15 else 1
         path = np.array([way(math.degrees(v)) * (thick(z) + .055 + .012 * (i % 2)) + UP * (z + sway * math.sin(waves * v + phase) - (.62 * max(0, -math.sin(v)) ** .7 if z > 8.9 else 0)) for v in a])   # the last two dip in front, behind the jaw
@@ -170,10 +170,26 @@ def load_of(k):
 
     def skull_part(b, foot, hook):
         head(b, None, foot + vec(0, SKULL_Y, 0), False)
-        for i in range(4):               # under the cheeks and round the brain case
-            d = way(45 + 90 * i) * (1.18, 1.25, 0)
-            b.beam("hay", foot + d + vec(0, .0, 2.2), foot + UP * hook, .06)
-        path = np.array([foot + vec(math.cos(v) * 1.20, .02 + math.sin(v) * 1.42, 2.2) for v in np.arange(21) * math.tau / 20])
+        faces = head(Building("skull"), None, vec(0, SKULL_Y, 0), False).faces
+        points = np.concatenate([f.co for f in faces])
+        turns = np.arange(24) * math.tau / 24
+        way_of = np.stack([np.cos(turns), np.sin(turns)], 1)
+        middle = np.array((0, SKULL_Y + .02))
+
+        def outside(level, deg):
+            """Just outside the bone, on a cut that lies lower behind than in front by the slope of `level`."""
+            z, slope = level
+            at = points[abs(points[:, 2] - z + slope * (points[:, 1] - SKULL_Y)) < .16][:, :2] - middle
+            wide = (at @ way_of.T).max(0) + .05
+            d = way(deg)[:2]
+            q = middle + d * min(w / (d @ n) for w, n in zip(wide, way_of) if d @ n > .3)
+            return foot + vec(*q, z - slope * (q[1] - SKULL_Y))
+        levels = ((2.72, .34), (3.25, .10), (3.68, 0))       # over the brow and under the back of the head; the ropes run over the bone
+        for i in range(4):
+            line = [outside(v, 45 + 90 * i) for v in levels] + [foot + UP * hook]
+            for p, q in zip(line, line[1:]):
+                b.beam("hay", p, q, .06)
+        path = np.array([outside(levels[0], v) for v in np.linspace(0, 360, 25)])
         path[-1] = path[0]
         b.put("rope", ring_tube(path, .07, 5, "rope"))
     return skull_part if k == 4 else trunk_part
@@ -247,7 +263,9 @@ def make(level):
             p.faces = [g for g in (f.cut(f.co[:, 2] + .01) for f in p.faces) if g is not None]
     for p in b.pieces:                   # the tips of the horns and the eye holes: no ray finds their thin faces, and a gap shows
         for f in p.faces:
-            if p.mat == "horn":
+            if p.mat == "log":           # cracks of the neck: slits let the light through
+                f.stay = f.tint < .5 and f.co[:, 2].min() > 6.8
+            elif p.mat == "horn":
                 f.stay = f.uv[:, 1].max() > .6
             elif p.mat == "skull":
                 x, y, z = f.co.mean(0)       # and the round underside at the back, over the trunk
@@ -259,7 +277,7 @@ def make(level):
     b.while_working = site(b)
     b.stock = stock
     put = [JOINTS[0], *JOINTS[1:4], CHIN, 9, 9, 9]
-    cargo = []
+    cargo = [(bare, FIRST + .004)]       # the first length leaves the stock as it comes on the hook
     for k in range(5):
         cargo += [(load_of(k), down_at(k)), (bare, gone_at(k))]
     b.crane = dict(at=(5.9, .9), hook=(0, 0), head=17.2, cargo=cargo, sling=HOOK_AT, down=.640, put=put, over=[1.0, 3.8, 6.6, 8.9, 10.9, 11, 11, 11])
