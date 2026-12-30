@@ -1,6 +1,6 @@
 {
   "name": "GoblinShaman",
-  "folder": "/Game/Warlords/GoblinShamanShaman",
+  "folder": "/Game/Warlords/GoblinShaman",
   "blend": "orcs/goblin-shaman",
   "walk_speeds": "art/models/orcs/goblin-shaman/animation/clips.json",
   "size": 0.75,
