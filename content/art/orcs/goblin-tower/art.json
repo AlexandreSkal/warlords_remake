@@ -6,6 +6,26 @@
   "name": "Goblin Tower",
   "kind": "building",
   "unitId": "bagt",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:43.282Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:43.400Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:43.518Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:25:35.111Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,23 +164,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:43.282Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:43.400Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:43.518Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

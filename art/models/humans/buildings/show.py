@@ -31,7 +31,9 @@ def options(views):
     for v in [v for v in views if "=" in v]:
         views.remove(v)
         k, v = v.split("=", 1)
-        if k == "frame":
+        if k == "turn":                             # the building stands turned on its plot: its straight sides turn with it (T684)
+            VIEWS.update({n: (t, a + float(v), *size) for n, (t, a, *size) in VIEWS.items() if n.startswith(("body", "sheet"))})
+        elif k == "frame":
             FRAME = tuple(map(float, v.split(",")))
         else:
             v = v.split(",")
