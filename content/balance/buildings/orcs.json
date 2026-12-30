@@ -423,7 +423,8 @@
    "footprint": {
     "width": 7,
     "depth": 5,
-    "shape": [".######", "#######", "######.", "####...", ".###..."]
+    "shape": [".######", "#######", "######.", "####...", ".###..."],
+    "over": {"front": 0.6, "back": 0.1}
    },
    "trains": [
     {"unit": "goblin-shaman", "baseLevel": 4, "requires": []}

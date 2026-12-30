@@ -10,7 +10,7 @@ BP_<Name>, a thin Blueprint of RTSBuilding (C++). The match finds it by that nam
 the one in content/balance without spaces. Safe to run again.
 What a building has is in its building.json: `move` is the shader code of its
 work (without it, the rules of the Citadel, `SITE`), `side` how it takes the
-colour of its side (`also`: more kinds that do, as sheets in the crane; without it, `banner`), `smoke`, `lights`, and `flags`, false
+colour of its side (`also`: more kinds that do, as sheets in the crane; without it, `banner`), `smoke` (`smokeColour`: not the grey of a chimney), `lights`, and `flags`, false
 when it needs no stand-in flags to tell whose it is. `site` is false for a higher
 level that only has its finished look, as Citadel3Wbc2 (T419). `raise` is the work
 that turns the level below into this one (T436): SM_<Name>Raise, whose materials are
@@ -229,7 +229,7 @@ float n = .5 + .25 * sin(s.x * 4.1 + sin(s.y * 5.3 + F.x * 9)) + .25 * sin(s.y *
 return saturate(1 - dot(q, q)) * saturate(.35 + n) * saturate(a * 6) * (1 - a) * .6;""",
                    {"UV": (uv, ""), "F": (phase, ""), "T": (time, "")}, {"thick": 1})
     g.out(thick, P.MP_OPACITY)
-    g.out(g.vector("smoke", (.24, .23, .22)), P.MP_EMISSIVE_COLOR)
+    g.out(g.vector("smoke", tuple(INFO.get("smokeColour", (.24, .23, .22)))), P.MP_EMISSIVE_COLOR)
     matgraph.finish(m)
     return m
 

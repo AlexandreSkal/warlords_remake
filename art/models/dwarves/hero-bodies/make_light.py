@@ -11,6 +11,7 @@ the reduced body as they are; `flat` lays loose small things on the front, both 
 `band` makes one smooth sleeve of the wrists between y0 and y1 off the middle, rims and gaps under them too.
 `more` keeps more triangles in a ball on the front of both sides, y off the middle, one ball when y is 0, as often as
 needed (tusks, eyes and nose of the Orc, T668).
+`blue=keep` leaves the cloth as the high model has it, for a skin that is blue itself (Ogre, T678).
 Axes: front +X, up +Z. Writes <piece>-light.glb and .blend, prints STATS.
 """
 import os
@@ -38,7 +39,7 @@ target, body = int(target), piece == 'body'
 HEAD = float(option('head') or 1.6)  # how much larger each part counts when reducing
 WRIST, HANDS = (float(v) for v in ('.38:' + next((a[6:] for a in args if a.startswith('hands=')), '1.2')).split(':')[-2:])  # where the hands begin, for arms longer than usual (T673)
 TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
-if blue_of: TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
+if blue_of and blue_of != 'keep': TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
 os.makedirs(out, exist_ok=True)
 high = load_high(src)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-6); bpy.ops.object.mode_set(mode='OBJECT')
@@ -215,7 +216,7 @@ if option('skin'):
 
 img = next(i for i in bpy.data.images if i.name.endswith('_color')); a = _pixels(img); c = a[..., :3].copy()
 blue = np.clip((c[..., 2] - np.maximum(c[..., 0], c[..., 1]) * 1.25) / .06, 0, 1); sure = blue > .9
-if body and sure.sum() > 1000:
+if body and blue_of != 'keep' and sure.sum() > 1000:
     grey = c @ np.array([.3, .59, .11], np.float32)
     fold = np.clip(grey / grey[sure].mean(), .35, 1.7)[..., None]
     fold = np.where(fold < 1, 1 - (1 - fold) * .4, fold)  # the high model has dark stains on flat cloth: folds come from the relief

@@ -151,8 +151,9 @@ def edge_bricks(b, path, z, at, thick=.5, seed=0):
             t += .75
 
 
-def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0):
-    """tiers: (height, radius) of the lower edge of each tier from the eave up, and of the crown at the end."""
+def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0, hug=False):
+    """tiers: (height, radius) of the lower edge of each tier from the eave up, and of the crown at the end.
+    hug: every tuft lies along the straw since T684, so it changes nothing; Shaman's Hut still gives it."""
     c = np.asarray(c, float)
     z_, r_ = (np.array([t[i] for t in tiers], float) for i in (0, 1))
     a = np.arange(n + 1) * math.tau / n

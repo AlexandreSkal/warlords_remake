@@ -201,6 +201,11 @@ UClass* WarBuildingLook::ModelOf(const FString& Name)
 	return Class;
 }
 
+FString WarBuildingLook::AssetName(const FString& Name)
+{
+	return Name.Replace(TEXT(" "), TEXT("")).Replace(TEXT("'"), TEXT("")); // an apostrophe ends the path of an asset
+}
+
 FName WarBuildingLook::StyleOf(FName Race)
 {
 	static TMap<FName, FName> Known;
@@ -222,7 +227,7 @@ FName WarBuildingLook::StyleOf(FName Race)
 UClass* WarBuildingLook::ClassOf(FName Type, int32 Level, FName Style)
 {
 	const FWarBuildingType* Sheet = FWarCatalog::Get().Building(Type);
-	const FString Name = Sheet ? Sheet->Name.Replace(TEXT(" "), TEXT("")) : FString();
+	const FString Name = Sheet ? AssetName(Sheet->Name) : FString();
 	FString Suffix; // granite-iron is GraniteIron
 	TArray<FString> Words;
 	(Style.IsNone() ? FString() : Style.ToString()).ParseIntoArray(Words, TEXT("-"));
