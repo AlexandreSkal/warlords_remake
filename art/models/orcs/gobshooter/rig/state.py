@@ -39,7 +39,7 @@ class Machine:
             d = self.low_goblin(g)
             if d < .004: g = {n: T((0, 0, .004 - d)) @ a for n, a in g.items()}
         size = k['size'] if k['gob'] else 0
-        if size != 1: c = g['pelvis'].translation.copy(); g = {n: T(c) @ Matrix.Scale(max(size, .0001), 4) @ T(-c) @ a for n, a in g.items()}
+        if size != 1: c = g['goblin'].translation.copy(); g = {n: T(c) @ Matrix.Scale(max(size, .0001), 4) @ T(-c) @ a for n, a in g.items()}
         m.update(g)
         for n, b in self.b.items():                                                                 # by hand, so that no update of the scene is needed
             p = self.up[n]; b.rotation_mode = 'QUATERNION'; b.matrix_basis = (m[p] @ H[p].inverted() @ H[n]).inverted() @ m[n] if p else H[n].inverted() @ m[n]

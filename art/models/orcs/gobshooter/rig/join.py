@@ -27,7 +27,8 @@ def load(name):
 with bpy.data.libraries.load(os.path.join(src, 'goblin-seated.blend')) as (a, b): b.objects = [n for n in a.objects if n in ('goblin_light', 'Armature')]
 man, bones = (next(o for o in b.objects if o.type == t) for t in ('MESH', 'ARMATURE'))
 bpy.context.scene.collection.objects.link(man); bpy.context.scene.collection.objects.link(bones); bpy.context.view_layer.update(); man.data.uv_layers[0].name = 'src'; man.modifiers.clear(); man.parent = None; man.matrix_world = Matrix()
-rest = {q.name: (q.head_local.copy(), q.tail_local.copy(), q.matrix_local.col[2].to_3d()) for q in bones.data.bones}; above = {q.name: q.parent.name if q.parent else None for q in bones.data.bones}; bpy.data.objects.remove(bones)
+his = lambda k: 'goblin' if k == 'pelvis' else k
+rest = {his(q.name): (q.head_local.copy(), q.tail_local.copy(), q.matrix_local.col[2].to_3d()) for q in bones.data.bones}; above = {q.name: his(q.parent.name) if q.parent else None for q in bones.data.bones}; bpy.data.objects.remove(bones)
 o = ju.join([man if p == 'goblin' else load('wheel' if p == 'wheel_fl' else p) for p in PARTS if p != 'wheel_fr'], 'Gobshooter')
 SHARE = {'goblin': 2.0, 'seat': 1.25, 'body': .85, 'wheel_fl': .95, 'winch': .8, 'bow': 1.1}
 ju.one_texture(o, 'gobshooter', SIZE, SMALL, lambda c, part: SHARE[PARTS[part]] * (.45 if PARTS[part] != 'goblin' and c.z < LOW and abs(c.x) < .4 else 1.0))
@@ -43,12 +44,12 @@ bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True); bpy.context.
 for name, parent, at in BONES:
     e = data.edit_bones.new(name); e.head = at; e.tail = at + V((0, .15, 0)); e.align_roll(V((0, 0, 1)))
     if parent: e.parent = data.edit_bones[parent]
-for name in GOBLIN: head, tail, z = rest[name]; e = data.edit_bones.new(name); e.head = head; e.tail = tail; e.align_roll(z); e.parent = data.edit_bones['seat' if name == 'pelvis' else above[name]]
+for name in GOBLIN: head, tail, z = rest[name]; e = data.edit_bones.new(name); e.head = head; e.tail = tail; e.align_roll(z); e.parent = data.edit_bones['seat' if name == 'goblin' else above[name]]
 bpy.ops.object.mode_set(mode='OBJECT')
 
 # weights: every part stiff on its bone, but for the limbs of the bow, the string, the tow rope and the goblin
 me = o.data; n = len(me.vertices); co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); names = [b[0] for b in BONES] + GOBLIN; ix = {k: i for i, k in enumerate(names)}; W = np.zeros((n, len(names))); of = lambda k: part == PARTS.index(k)
-took = {'ball_l': 'foot_l', 'ball_r': 'foot_r', 'weapon_r': 'hand_r', 'root': 'pelvis'}; g = {x.index: x.name for x in o.vertex_groups}
+took = {'ball_l': 'foot_l', 'ball_r': 'foot_r', 'weapon_r': 'hand_r', 'root': 'goblin', 'pelvis': 'goblin'}; g = {x.index: x.name for x in o.vertex_groups}
 for i in np.flatnonzero(of('goblin')):
     for q in me.vertices[i].groups: W[i, ix[took.get(g[q.group], g[q.group])]] += q.weight
     keep = np.argsort(W[i])[:-4]; W[i, keep] = 0

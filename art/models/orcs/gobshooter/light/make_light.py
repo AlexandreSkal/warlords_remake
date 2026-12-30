@@ -23,9 +23,9 @@ def along(x_z, y0, y1):
 
 def body():
     b, g, top = BEAM + .012, GROOVE - .006, TOP + RAIL
-    along([(-b, LOW), (b, LOW), (b, top), (g, top), (g, FLOOR), (-g, FLOOR), (-g, top), (-b, top)], NOSE + .1, TAIL)
+    along([(-b, LOW), (b, LOW), (b, top), (g, top), (g, FLOOR), (-g, FLOOR), (-g, top), (-b, top)], NOSE + .1, TAIL + .010)
     for s in (-1, 1):
-        for y in LOZENGES:
+        for y, LOZENGE in zip(LOZENGES, PLATES):
             c = (TOP + LOW) / 2 - .035
             prism(sorted((s * (BEAM - .01), s * (BEAM + .024))), [(y + a, c + b) for a, b in LOZENGE])
         strap(sorted((s * .112, s * .193)), [(BOW_Y + GRIP, TOP), (BOW_Y + GRIP, BOW_Z + GRIP), (BOW_Y - GRIP, BOW_Z + GRIP), (BOW_Y - GRIP, BOW_Z - GRIP), (NOSE - .030, BOW_Z - GRIP - .02), (NOSE - .030, LOW - .06)][::-1], .032)
@@ -35,7 +35,7 @@ def body():
     rod((-.170, NOSE - .110, .790), (.170, NOSE - .110, .790), .046, 6); rod((0, NOSE - .06, LOW + .115), (0, NOSE - .125, LOW + .115), .054, 6)
     for s in (-1, 1): tube([V((s * x, NOSE + y, z)) for x, y, z in ((.150, -.045, .895), (.135, -.140, .850), (.110, -.158, .765), (.088, -.098, .708))], [.040, .036, .030, .014], 4); tube([V((s * x, NOSE + y, z)) for x, y, z in ((.142, -.035, .500), (.105, -.122, .552), (.066, -.100, .640))], [.034, .028, .011], 4)
     box((-AXLE, AXLE), (WHEEL_Y - .10, WHEEL_Y + .10), (R - .095, R + .095)); box((-BEAM - .06, BEAM + .06), (WHEEL_Y - .125, WHEEL_Y + .125), (R - .12, LOW + .10))
-    box((-.095, .095), (1.50, 1.56), (.02, .56)); box((-.20, .20), (1.40, 1.80), (0, .035)); box((-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .30))
+    box((-.095, .095), (1.50, 1.56), (.02, .56)); box((-.20, .20), (1.40, 1.80), (0, .035)); box((-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .15))
 
 
 def winch():

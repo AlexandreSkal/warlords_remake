@@ -98,7 +98,7 @@ for s in (-1, 1):                                                               
     S.box("cast", sorted((s * (BEAM - .004), s * (BEAM + .018))), (NOSE, TAIL), (TOP - .075, TOP + .004), (0, 1, 0), .008, .005)
     nails([(s * (GROOVE + BEAM) / 2, y, TOP + RAIL) for y in [NOSE + .30 + .165 * k for k in range(19)] if y < TAIL - .32], (0, 0, 1))
     nails([(s * (BEAM + .018), y, TOP - .036) for y in [NOSE + .22 + .165 * k for k in range(20)] if y < TAIL - .32], (s, 0, 0), .013)
-    for y in LOZENGES:                                                                            # lozenge plates on both sides
+    for y, LOZENGE in zip(LOZENGES, PLATES):                                                                            # lozenge plates on both sides
         c = (TOP + LOW) / 2 - .035
         plate("cast", sorted((s * (BEAM - .01), s * (BEAM + .022))), [(y + a, c + b) for a, b in LOZENGE], bevel=.008)
         nails([(s * (BEAM + .022), y + a * .80, c + b * .78) for a, b in LOZENGE] + [(s * (BEAM + .022), y - .01, c + .01)], (s, 0, 0), .018)
@@ -135,7 +135,7 @@ for s in (-1, 1):
     plate("cast", sorted((s * .075, s * .118)), LEG, (0, 0, 1), .008); nails([(s * .118, 1.60, .42), (s * .118, 1.62, .16)], (s, 0, 0), .018)
 S.box("cast", (-.095, .095), (1.50, 1.56), (.02, .56), (0, 0, 1), .008, .006)
 S.box("cast", (-.20, .20), (1.40, 1.80), (0, .035), (1, 0, 0), .008, .006); nails([(x, y, .035) for x in (-.155, .155) for y in (1.445, 1.755)], (0, 0, 1), .020)
-S.box("cast", (-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .30), (1, 0, 0), .012, .006); S.rod("iron", (-CHEEK, 1.12, TOP + .06), (CHEEK, 1.12, TOP + .06), .030, .006)
+S.box("cast", (-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .15), (1, 0, 0), .012, .006); S.box("cast", (-BEAM - .016, BEAM + .016), (TAIL - .05, TAIL + .016), (LOW - .012, TOP + .02), (1, 0, 0), .010, .005); nails([(x, TAIL + .016, z) for x in (-.13, .13) for z in (LOW + .06, TOP - .05)], (0, 1, 0), .018); S.rod("iron", (-CHEEK, 1.12, TOP + .06), (CHEEK, 1.12, TOP + .06), .030, .006)
 
 # ---------------------------------------------------------------- winch
 S.group("winch"); y, z = WINCH                                                                    # drum with two gear wheels: the roller of the Ore Mine (art/concepts/common/ore-mine/character.py, hoist) at .66; crank of the Ballista
@@ -150,6 +150,9 @@ S.tube("iron", [a, a.lerp(b, .5), b], [.036, .030, .034], 20); S.rod("iron", b -
 S.rod("iron", b + V((.03, 0, 0)), b + V((.27, 0, 0)), .036, .010); S.rod("cast", b + V((.25, 0, 0)), b + V((.285, 0, 0)), .046, .010)
 
 # ---------------------------------------------------------------- wheel: narrower than the drum of the Ballista, tread of iron, wood, iron
+keep = dict(S.M); muddy, S.Nodes.low = S.Nodes.low, lambda n, top: 0                                                # a wheel turns: no mud on one side of it only
+S.M.update(tyre=S.iron("tyre", (.019, .019, .020, 1), (.060, .059, .060, 1), .22), cast=S.iron("tread", (.024, .021, .020, 1), (.075, .064, .058, 1), .45), oak=S.wood("spoke", (.032, .018, .010, 1), (.150, .086, .046, 1), (.27, .17, .10, 1), mud=0),
+           iron=S.iron("hub", (.055, .056, .06, 1), (.16, .16, .163, 1), .5), worn=S.iron("rivet", (.13, .13, .13, 1), (.30, .295, .285, 1), .25)); S.Nodes.low = muddy
 S.group("wheel"); w, o = WHEEL_IN, WHEEL_OUT; at = lambda x: V((x, WHEEL_Y, R)); side = V((1, 0, 0))
 third = (o - w) / 3
 for a, b, m, r in ((w, w + third - .004, "cast", R), (w + third + .004, o - third - .004, "oak", R - .010), (o - third + .004, o, "cast", R)):
@@ -161,7 +164,7 @@ for face, k in [(f, k) for f in (o - .030, w + .070) for k in range(PLANKS)]:   
     ring = [(r0, a), (r1, a), (r1 + .008, (a + b) / 2), (r1, b), (r0, b)]; v = [(q, WHEEL_Y + r * math.cos(t), R + r * math.sin(t)) for q in (x - .05, x) for r, t in ring]; n = 5; m = (a + b) / 2
     S.finish(v, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], "oak", (0, math.cos(m), math.sin(m)), bevel=.006, uneven=.006)
 for x, d in ((o, 1), (w, -1)):
-    S.lathe("cast", at(x), side * d, [(-.03, R - .075), (.006, R - .075), (.012, R - .068), (.012, R - .012), (.004, R - .004), (-.03, R - .004)], 112, open_=True)
+    S.lathe("tyre", at(x), side * d, [(-.03, R - .075), (.006, R - .075), (.012, R - .068), (.012, R - .012), (.004, R - .004), (-.03, R - .004)], 112, open_=True)
 nails([(o + .010, WHEEL_Y + (R - .040) * math.sin(a), R + (R - .040) * math.cos(a)) for a in [2 * math.pi * k / 16 for k in range(16)]], (1, 0, 0), .017, .8)
 for k in range(20):                                                                               # nails round both iron bands of the tread, each pointing out of the wheel
     a = 2 * math.pi * (k + .5) / 20; out_ = V((0, math.sin(a), math.cos(a))); nails([at(x) + out_ * (R - .001) for x in (w + third * .5, o - third * .5)], out_, .017, .42)
@@ -170,7 +173,7 @@ S.rod("iron", at(o - .03), at(o + .110), .072, .014); S.rod("oak", at(o + .100),
 S.rod("cast", at(w - .012), at(w + .03), .150, .010)
 
 # ---------------------------------------------------------------- bow
-S.group("bow"); limb = spline(LIMB, 12)
+S.M.update(keep); S.group("bow"); limb = spline(LIMB, 12)
 half = [V(p[:3]) for p in limb]; thick = [p[3] for p in limb]; mirror = lambda p: V((-p.x, p.y, p.z))
 S.box("oak", (-.235, .235), (BOW_Y - GRIP, BOW_Y + GRIP), (BOW_Z - GRIP, BOW_Z + GRIP), (1, 0, 0), .014, 0)                       # square grip in the clamp
 for m in (lambda p: p, mirror):
@@ -194,12 +197,12 @@ soft = [[grid[i][j] + inward(i, j) * face * (pad(i) - .008) * (1 if 1 < j < 7 el
 for k in range(1, PANELS):                                                                        # stitches over the seams
     i = round(k * (N - 1) / PANELS); row = [V(p) for p in spline([tuple(grid[i][j] + inward(i, j) * face * .013) for j in range(1, 8)], 5)]; way = (grid[i + 1][4] - grid[i - 1][4]).normalized()
     for q in row[1:-1]: S.tube("hide", [q - way * .015, q + inward(i, 4) * face * .004, q + way * .015], .0045, 6)
-rim = [V(p) for p in seat_rim(12, 5)]; k = len(rim) - 5; rim = rim[k:-1] + rim[:k + 1]              # rolled edge: starts and ends in the middle of the front lip
-rim = [V(p) for p in rim]
-for _ in range(3): rim = [rim[0]] + [(a + b * 2 + c) / 4 for a, b, c in zip(rim, rim[1:], rim[2:])] + [rim[-1]]
+rim = [V(p) for p in seat_rim(12, 5)]; k = len(rim) - 5; rim = rim[k:-1] + rim[:k]                  # rolled edge, a loop from the middle of the front lip
+for _ in range(3): rim = [(rim[i - 1] + p * 2 + rim[(i + 1) % len(rim)]) / 4 for i, p in enumerate(rim)]
+rim = rim + rim[:3]                                                                               # it runs on over its own start, so no joint shows
 S.tube("seat", rim, .026, 16, caps=False)
 S.box("cast", (-GROOVE + .012, GROOVE - .012), (SEAT_Y - .24, SEAT_Y + .24), (FLOOR + .006, SEAT_Z - .02), (0, 1, 0), .010, .006)       # runner in the groove
-S.box("oak", (-.215, .215), (SEAT_Y - .22, SEAT_Y + .24), (TOP + RAIL + .004, SEAT_Z - .008), (0, 1, 0), .010, .008)
+S.box("oak", (-.215, .215), (SEAT_Y - .22, SEAT_Y + .24), (TOP + RAIL + .004, SEAT_Z + .004), (0, 1, 0), .010, .008)
 random.seed(3)
 cl = [[V(p) for p in r] for r in cloth_sheet(29, 9)]; cl = [[V(q) for q in c] for c in zip(*[spline([tuple(r[j]) for r in cl], 5) for j in range(29)])]; n = len(cl)
 hang = lambda i: max(0, i - 20) / (n - 21)

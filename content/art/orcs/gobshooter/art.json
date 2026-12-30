@@ -331,6 +331,90 @@
             "concept/character@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T14:28:06.894Z",
+          "author": "claude",
+          "note": "Tyre faces of black iron without mud, closed edge of the seat, drum open at the back, uneven plates, iron cap at the tail. Five sides of the whole machine and four of the bare frame",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 549615,
+              "sha256": "1362508152ca9a53f86c71deb968a19303024f29e81ec289e1fcb2cd8017e1c7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 745716,
+              "sha256": "ecd63eac84cc8ac038810eef320d64e07c470383588d6fb50bc2e9929a825800"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 552720,
+              "sha256": "55c8eb3808d3801bcb0dea1a6c6f221ab33621cdaef78f5225e89153e2047f3b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 747621,
+              "sha256": "876cb270487cd807188c7449795f51f91ea9a800cc14f6467611d7ad20275f71"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 956207,
+              "sha256": "ff93789b6ee22ba645e580414974fafe4d4439019a3163d7af0c8c4b7cdbb8eb"
+            },
+            {
+              "name": "frame-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 180303,
+              "sha256": "2c8a79b942076cf3a567195da8e3e6c309a6e5bf92938a8592e3bf9ad2827b34"
+            },
+            {
+              "name": "frame-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 191300,
+              "sha256": "6344cdd27d2222c6deb6d8c61e1569187f0d305ba564a42351e43f29ea2f44f3"
+            },
+            {
+              "name": "frame-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 455874,
+              "sha256": "38bd04b04f21a60a685aa1574cbb392687171aaa321821ffe862d677f64c635c"
+            },
+            {
+              "name": "frame-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 458927,
+              "sha256": "6840d91d1f6ec664d71188b9497b9a3bf660c6e9a0c7fadffc57d5b463ba1f8c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -508,6 +592,55 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:28:06.525Z",
+          "author": "claude",
+          "note": "Uneven lozenge plates, iron cap on the end of the beam, lower plate at the tail so that the drum is open",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 672532,
+              "sha256": "1d23ad4ef9f113312fccad36e2b8f53369196e6f1a4cc9a56a9867eff7b2cbfb"
+            },
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 191300,
+              "sha256": "6344cdd27d2222c6deb6d8c61e1569187f0d305ba564a42351e43f29ea2f44f3"
+            },
+            {
+              "name": "body-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 455874,
+              "sha256": "38bd04b04f21a60a685aa1574cbb392687171aaa321821ffe862d677f64c635c"
+            },
+            {
+              "name": "body-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 676477,
+              "sha256": "e254f5a176a0ed71f3f8edf15c8dfbfdf259083864e0bb0917b651f73f480cd4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -571,6 +704,34 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:28:07.932Z",
+          "author": "claude",
+          "note": "Faces of the tyre are black iron like the tread; no mud on a part that turns",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 707199,
+              "sha256": "59113fa4c0c8aff719f0ffc8b5e1aefdc94f1d77d5390ee0c5f4ffd25593c104"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -676,6 +837,55 @@
             "concept/wheel@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:28:08.078Z",
+          "author": "claude",
+          "note": "Faces of the tyre are black iron like the tread; no mud on a part that turns",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 713355,
+              "sha256": "240f4e21a6298b1bda1248195df019d1cafbd2a9938ad22cc9b0521046b1dc97"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1437757,
+              "sha256": "87abc1e12f20bd11822e7cb7638114b18e6b44664dab2efc49bd78aba5433cdd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 709316,
+              "sha256": "a662f8473ab5198601db0e248fcebf82049002c22340dc2754e18f9d9585c055"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1385721,
+              "sha256": "f62afcf3b66639c12eb44d58b44bd1ade0d52586865bc046a8b043bad4107826"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/wheel@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1075,6 +1285,34 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:28:08.736Z",
+          "author": "claude",
+          "note": "The rolled edge is one closed loop, no slit in the front lip; the shell sits on its wooden base",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "gear-seat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 576860,
+              "sha256": "998861c3cc8f6f47955e8eaf40ba68deb65a337038d190bd5a56afb3e6014458"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1180,6 +1418,55 @@
             "concept/seat@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:28:08.906Z",
+          "author": "claude",
+          "note": "The rolled edge is one closed loop, no slit in the front lip; the shell sits on its wooden base",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 648043,
+              "sha256": "220ad3c6310cf0ff1aadebc962d8643c2e21f9fa783be7e39a3e9e0a315e4db5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 576574,
+              "sha256": "58abda8d1a428eaff4a05ff02d299842d8fe802c03926c7609d46e066a42e76b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 709801,
+              "sha256": "ea29a947e3b1159138aead943e3c2a9e6395552e364f018dda26804ccc9da673"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 561766,
+              "sha256": "043c61baef428484b9e7dcf4fa1eadcab1bc5764b947a701824cabbdb8160bb3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/seat@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },

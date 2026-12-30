@@ -8,7 +8,7 @@ import json, math, os, sys
 from mathutils import Matrix, Quaternion, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, 'goblin-rest.json'); sys.path[:0] = [HERE]
 from machine import GOBLIN, SEAT_Y, SEAT_Z
-SIZE, CHAIN = .75, ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']
+SIZE, CHAIN = .75, ['goblin', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']
 
 SIT = dict(p=(0, .125, .135), lean=(10, 19, 26, 29, 14), turn=0, head=(-6, 0))
 for s in 'lr': SIT.update({'foot_' + s: (.105, -.225, .100), 'toe_' + s: (.20, -.86, -.30), 'sole_' + s: (0, .3, -1), 'knee_' + s: (.55, -.35, 1), 'hand_' + s: (.245, -.165, .245), 'elbow_' + s: (.9, .55, .1), 'finger_' + s: (-.10, -.50, -.86), 'palm_' + s: (-.45, .75, -.45)})
@@ -51,7 +51,7 @@ class Goblin:
             if i < 5: p = p + r @ (self.at[CHAIN[i + 1]] - self.at[k])
         for s, x in (('l', 1), ('r', -1)):
             w = lambda k: V((g[k + '_' + s][0] * x, *g[k + '_' + s][1:])); t, c, f, l, u, a, h = (n + '_' + s for n in ('thigh', 'calf', 'foot', 'clavicle', 'upperarm', 'lowerarm', 'hand'))
-            self.m[t] = self.under(t, 'pelvis'); self.m[l] = self.under(l, 'spine_03'); self.m[u] = self.under(u, l)
+            self.m[t] = self.under(t, 'goblin'); self.m[l] = self.under(l, 'spine_03'); self.m[u] = self.under(u, l)
             self.put(f, self.limb(t, c, f, o + w('foot'), w('knee'), V((0, -1, 0))), self.at['ball_' + s] - self.at[f], w('toe'), V((0, 0, -1)), w('sole'))
             self.put(h, self.limb(u, a, h, o + w('hand'), w('elbow'), V((0, 1, 0))), V((x, 0, 0)), w('finger'), V((0, 0, -1)), w('palm'))
         return self.m
@@ -60,5 +60,5 @@ class Goblin:
 if __name__ == '__main__' and '--' in sys.argv and sys.argv[-1].endswith('goblin.blend'):
     import bpy
     bpy.ops.wm.open_mainfile(filepath=sys.argv[-1]); b = bpy.data.objects['Armature'].data.bones
-    json.dump({k: [[round(x, 6) for x in r] for r in b[k].matrix_local] for k in GOBLIN + ['ball_l', 'ball_r']}, open(FILE, 'w'), indent=0)
+    json.dump({k: [[round(x, 6) for x in r] for r in b['pelvis' if k == 'goblin' else k].matrix_local] for k in GOBLIN + ['ball_l', 'ball_r']}, open(FILE, 'w'), indent=0)
     print('REST', len(GOBLIN), {k: [round(x * SIZE, 2) for x in b[k].head_local] for k in ('pelvis', 'head', 'upperarm_l', 'hand_l', 'foot_l')})
