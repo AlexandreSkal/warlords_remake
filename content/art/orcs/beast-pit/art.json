@@ -6,6 +6,26 @@
   "name": "Beast Pit",
   "kind": "building",
   "unitId": "babp",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:40.785Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:40.910Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:41.157Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:23:34.903Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,23 +164,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:40.785Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:40.910Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:41.157Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
