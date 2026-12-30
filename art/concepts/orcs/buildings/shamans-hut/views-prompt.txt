@@ -1,0 +1,22 @@
+T633 shamans-hut views-prompt
+SUBJECT: the four sides of the SHAMAN'S HUT, where goblin shamans brew and call the lightning, for a 3D game model: the SAME finished building four times.
+
+REFERENCE
+Image 1 is the DESIGN, three views of it (front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours. 
+
+PARTS:
+- at the left a round HUT of dark red mud brick, wide at the foot and narrow above like a bee hive, thick log ends sticking out under the roof, one barred square window on the right
+- a pointed ROOF of ochre-orange straw with dark red spiral ropes; from its top grows ONE enormous curved ivory HORN, as high as the hut itself
+- a dark plank door with two bone bars, before it a little path of flat pale stones between three big curved horns that stick out of the earth
+- behind at the right, touching the hut, a great round VAT of red clay with an iron rim, as high as a man, full to the edge with a black bubbling brew with green foam; a small barred fire hole at its foot
+- at the far right a smaller iron KETTLE on a round stand of curved bones with a wooden crank, joined to the vat by a thick clay pipe; its rim is painted worn BLUE
+- one long narrow flag of worn BLUE cloth hangs from the great horn
+
+FOUR FIGURES in one row, from left to right, on one ground line, same scale, foot, eaves and top at exactly the same heights:
+(1) the strict FRONT;
+(2) its LEFT side: the camera stands at the building's own left (the right hand of someone who looks at its front); the front of the building points to the LEFT edge of the picture;
+(3) exactly from BEHIND: left and right are swapped against the front;
+(4) its RIGHT side: the front of the building points to the RIGHT edge of the picture.
+Each part stands at the place that image 1 shows: a part at the left in the front view is at the right in the back view and hidden or near in the side views.
+
+PICTURE: orthographic elevations, camera at half height, straight on, no perspective, nothing seen from above. Clear white space between the figures; everything whole. No loose props. Plain pure white background, no ground, no shadow, soft neutral even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

@@ -1,0 +1,9 @@
+T633 orchold battle-prompt
+SUBJECT: a picture of our strategy game with the ORCHOLD, level 1, the seat of the warlord and heart of an orc camp.
+
+REFERENCES
+Image 1 is the DESIGN of the building, three views of it: the building looks exactly like that, seen from its front left corner as in the second view.
+Image 2 is an approved picture of our game: take from it exactly the camera (38 degrees down), the dark muddy ground with tufts of grass, the low warm light and the long shadows. Its people are not in this picture.
+Image 3 is the common Orc: every orc in the picture looks like that.
+
+PICTURE: wide 16:9, camera, ground and light of image 2. The building stands in the middle on trodden earth, whole, about a third of the picture wide; it is 10 m wide and 8 m deep, 6 m high, 5 to 6 orcs side by side. The fire burns with smoke. Two orcs guard the ramp, five orcs stand around the camp. The orcs are small, true to that scale. Photographed realism, natural proportions. No other building, no interface, no health bars, no blood, no text, no logo, no watermark.

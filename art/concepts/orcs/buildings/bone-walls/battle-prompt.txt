@@ -1,0 +1,9 @@
+T633 bone-walls battle-prompt
+SUBJECT: a picture of our strategy game with the BONE WALL of the evil races, in three pieces that lock together.
+
+REFERENCES
+Image 1 is the DESIGN of the building, three views of it: the building looks exactly like that, seen from its front left corner as in the second view.
+Image 2 is an approved picture of our game: take from it exactly the camera (38 degrees down), the dark muddy ground with tufts of grass, the low warm light and the long shadows. Its people are not in this picture.
+Image 3 is the common Orc: every orc in the picture looks like that.
+
+PICTURE: wide 16:9, camera, ground and light of image 2. The building stands in the middle on trodden earth, whole, about a third of the picture wide; it is the block 2 m wide, 2 m deep and 2.8 m high; the piece of wall 2 m long, 1 m thick and 2.4 m high. It is a longer straight wall of six wall pieces between two blocks, with a corner block and three more pieces that go to the back; five orcs stand behind and before it. The orcs are small, true to that scale. Photographed realism, natural proportions. No other building, no interface, no health bars, no blood, no text, no logo, no watermark.

@@ -1,0 +1,22 @@
+T633 prison views-prompt
+SUBJECT: the four sides of the PRISON, where captured enemies are kept as slaves and ogres are hired, for a 3D game model: the SAME finished building four times.
+
+REFERENCE
+Image 1 is the DESIGN, three views of it (front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours. 
+
+PARTS:
+- in the middle a thick round TOWER of dark red mud brick with rough boulders at its foot, one big barred window high on the front
+- its upper third is a ring of about eighteen thick ochre LOGS with sharpened tips standing side by side, tied round with two pale ropes; no roof, inside on the floor one sees a broad ring of worn BLUE paint
+- round the tower under the logs a wreath of curved ivory HORNS that point outward
+- at four sides, on heavy beams that stick out of the tower, hang four big square CAGES of rusty riveted iron bars and plates, one at the front left, one at the front right, two behind; they are empty, dark inside, a little over the ground
+- at the front a steep narrow STAIR of red bricks to a low barred door, between two rough pale rocks
+- on the ground round the front half three rows of short sharp ivory horn SPIKES that stick out of the earth
+
+FOUR FIGURES in one row, from left to right, on one ground line, same scale, foot, eaves and top at exactly the same heights:
+(1) the strict FRONT;
+(2) its LEFT side: the camera stands at the building's own left (the right hand of someone who looks at its front); the front of the building points to the LEFT edge of the picture;
+(3) exactly from BEHIND: left and right are swapped against the front;
+(4) its RIGHT side: the front of the building points to the RIGHT edge of the picture.
+Each part stands at the place that image 1 shows: a part at the left in the front view is at the right in the back view and hidden or near in the side views.
+
+PICTURE: orthographic elevations, camera at half height, straight on, no perspective, nothing seen from above. Clear white space between the figures; everything whole. No loose props. Plain pure white background, no ground, no shadow, soft neutral even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

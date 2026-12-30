@@ -1,0 +1,150 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "orcs",
+  "name": "Orcs",
+  "summary": "A horde of many kinds on the bad land. Raw logs, red mud brick, thatch, hide, rope, horn, bone and robbed iron. Green, broad, crude and cunning. A grown-up war game, never cartoonish.",
+  "basis": "Draft of T633, taken from WBC2 and the reference page; the owner has not approved it. WBC2 gives the design of each unit and its details; body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
+  "body": [
+    {
+      "name": "Height",
+      "value": "Orc 1.85 m stooped; goblin 1.35 m; kobold 1.75 m, bent; ogre 2.6 m; troll 2.9 m; giant 3.8 m; a human is 1.70 m"
+    },
+    {
+      "name": "Proportions",
+      "value": "Orc about 6.5 heads; goblins about 6 with long arms; the large kinds have small heads"
+    },
+    {
+      "name": "Shoulders",
+      "value": "Very broad, neck pushed forward"
+    },
+    {
+      "name": "Build",
+      "value": "Hard heavy belly over strong muscle; not a bodybuilder"
+    },
+    {
+      "name": "Skin",
+      "value": "Dull olive to moss green; the ogre dark blue-grey"
+    }
+  ],
+  "face": [
+    {
+      "name": "Test",
+      "value": "Cover clothes and skin colour: the jaw, tusks, flat nose and ears must still say orc. If it could be a man, draw it again"
+    },
+    {
+      "name": "Head",
+      "value": "Low, broad, long jaw; set before the shoulders and not on top of them"
+    },
+    {
+      "name": "Brow and eyes",
+      "value": "Sloping low brow, heavy ridge, small deep amber-red eyes"
+    },
+    {
+      "name": "Nose",
+      "value": "Short, broad, flat, open nostrils"
+    },
+    {
+      "name": "Cheeks and jaw",
+      "value": "Lower jaw pushed forward, two thick tusks from below, crooked small teeth"
+    },
+    {
+      "name": "Ears",
+      "value": "Long, pointed, torn, out to the sides and up"
+    },
+    {
+      "name": "Skin",
+      "value": "Thick and rough, warts, scars, dirt"
+    },
+    {
+      "name": "Hair",
+      "value": "Bald or a few coarse black strands; no beard"
+    },
+    {
+      "name": "Women",
+      "value": "As broad and scarred as the men; smaller tusks, no make-up"
+    }
+  ],
+  "sources": [
+    {
+      "name": "WBC2, orc portraits",
+      "file": "reverse-engineering/extracted/xcr/HeroFaces/Orc.bmp",
+      "take": "The first source: tusks, ears, brow"
+    },
+    {
+      "name": "WBC2, orc units",
+      "file": "reverse-engineering/extracted/reference-sheets/orcs/",
+      "take": "Design of each unit"
+    },
+    {
+      "name": "Uruks, Shadow of Mordor",
+      "url": "https://store.steampowered.com/app/241930/",
+      "take": "A person in each face, scars, iron nailed on leather"
+    },
+    {
+      "name": "Goblins, Return to Moria",
+      "url": "https://store.steampowered.com/app/2933130/",
+      "take": "Thin, quick, large ears"
+    },
+    {
+      "name": "Troll, War in the North",
+      "url": "https://store.steampowered.com/app/2523770/",
+      "take": "Heavy belly, small eyes, hide like stone"
+    }
+  ],
+  "palette": [
+    {
+      "name": "Team colour",
+      "hex": "#2F5FA8",
+      "use": "Caps, shoulders, loincloths, shields and signs; nothing else is blue"
+    },
+    {
+      "name": "Orc skin",
+      "hex": "#5E6E3A",
+      "use": "Dull olive to moss green"
+    },
+    {
+      "name": "Raw leather",
+      "hex": "#6B4A2E",
+      "use": "Caps, straps, shoes"
+    },
+    {
+      "name": "Thatch and hide roof",
+      "hex": "#A8702F",
+      "use": "Roofs of the buildings"
+    },
+    {
+      "name": "Red mud brick",
+      "hex": "#6A3B30",
+      "use": "Walls of the buildings"
+    },
+    {
+      "name": "Horn and bone",
+      "hex": "#D0C09A",
+      "use": "Horns, skulls, tusks"
+    },
+    {
+      "name": "Robbed iron",
+      "hex": "#6E6B66",
+      "use": "Mail, blades, nails; pitted and dark"
+    }
+  ],
+  "rules": [
+    {
+      "name": "Materials",
+      "text": "Raw logs, red mud brick, thatch, hide, hemp rope, horn, bone, robbed pitted iron. No cut stone, no polished metal."
+    },
+    {
+      "name": "Sign",
+      "text": "The black sun with a ring of ragged white rays, painted by hand on blue."
+    },
+    {
+      "name": "Shapes",
+      "text": "Few big shapes that read from the game camera (38 degrees): horns against the sky, broad backs, blue on cap and shoulders."
+    },
+    {
+      "name": "Avoid",
+      "text": "Cartoon looks, neon green, glossy skin, bodybuilders, fine ornament, runes, crackle over everything, gore."
+    }
+  ]
+}
