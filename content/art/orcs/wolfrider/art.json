@@ -947,7 +947,7 @@
     },
     "model/light": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1160,6 +1160,73 @@
             "reason": "Only the wolf with its tack changed: rim of fur, coat no longer through the girth",
             "date": "2026-12-30T17:14:50.529Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:44:46.270Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2825026,
+              "sha256": "ad566d13cd927a1afbe2c36d0b9097cdeda6436f3a9ebd93ee255afd7fcbcb96"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2932202,
+              "sha256": "7f9f7dfaafd69c804c7bb8f1065acf38d39a2e635eafa0bb29b6849f115f4ae6"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16944248,
+              "sha256": "02b669094b8e75a26f4c1b3e575a7836796b749e2132f22ddc71310585e03ed9"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21698944,
+              "sha256": "79c6952427bf6f6608fa9b546a0af1e38ba9a2d45bc4754d1ce1d4dc1b203cfc"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2981684,
+              "sha256": "a095c14ba93e61de158c2e333707d39691418e19d32706d0d1bde92f32926e78"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3379288,
+              "sha256": "4659416d76f0f704e4dcd807beef611562a1b300089cf0b4de05a71c88b75451"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, amber.py, tusks.py, team_blue.py, make_shield.py, make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "As v003, colours only: the fur of the wolf is grey enough that the game no longer dyes it for the side, his cap and mantle blue enough that it does"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wolf@v001",
+            "model/sword@v001",
+            "model/shield@v001",
+            "model/tack@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -1319,12 +1386,48 @@
             "rig/body@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:44:47.086Z",
+          "author": "claude",
+          "note": "Rider, wolf, tack, sword and shield in one mesh and one texture set: 5,905 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3178257,
+              "sha256": "eab058196d6181e4f8647990145834c046aa33d1a60673500beedc53ab19646d"
+            },
+            {
+              "name": "wolfrider-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11188352,
+              "sha256": "35b9970f82e4ad1cc1ff8da7929753e951ee7d1ce32c45de77d66f7dba4be8a5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "rig/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1445,6 +1548,63 @@
             "reason": "Shield clear of leg and wolf in all clips, chest strap whole in the howl, no fur through the hide; 35 bones, limits kept",
             "date": "2026-12-30T17:14:50.824Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:44:47.351Z",
+          "author": "claude",
+          "note": "35 bones: the wolf (23, its lower jaw too), the rider with legs of his own (11) and weapon_r; the shield goes with his left forearm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2611685,
+              "sha256": "4e5841c0a1692c00ffe1243a75ecfaf65874d9f7b69ac017955ef9161a84aec6"
+            },
+            {
+              "name": "wolfrider.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11210652,
+              "sha256": "4aee27769f81a5213ed7f49d880eab12cf05017ed7368fedda01dc47243b2180"
+            },
+            {
+              "name": "SK_Wolfrider.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9897580,
+              "sha256": "691c6bcb54cbfb7aab67d42b6e39d83d13f5ba35bb539a809ecf90a22e7b487d"
+            },
+            {
+              "name": "wolfrider.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10837935,
+              "sha256": "c72b99b2cbf76421aef1e3772aaa735f661fdc54126559b10c5f7fd70c44768e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 909,
+              "sha256": "2ae37063e093e67441fec6d5b7b2f1db3281596385e3151a9c96d23b5763d0bb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "model/assembled@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
