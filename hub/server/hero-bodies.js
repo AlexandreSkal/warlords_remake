@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { mediaUrl, readArt } from './art.js';
 
-const portraitsUnit = 'hero-portraits';
+export const portraitsUnit = 'hero-portraits';
 const filled = value => typeof value === 'string' && value.trim() !== '';
 const isId = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value ?? '');
 const once = list => new Set(list).size === list.length;

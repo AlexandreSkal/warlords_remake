@@ -163,6 +163,7 @@ const zoomable = (url, picture) => el('a', { href: url, target: '_blank', class:
 
 // A screen of the game (T538): each version has one picture for each state.
 export const isScreen = art => art.kind === 'screen';
+export const isPortraits = art => isScreen(art) && art.unit === 'hero-portraits'; // a set: all are approved (T700)
 
 // The sheet or model picture, and under it the unit in game where one belongs.
 export function versionMedia(art, key, version, label) {

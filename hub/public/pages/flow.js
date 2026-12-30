@@ -10,7 +10,7 @@ import { racesRunning } from '../components/race-run.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, pictureButton, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
-const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', finish: 'Approve it in the game', end: 'Finished' };
+const decisions = { pick: 'Choose a concept', approve: 'Approve the concept', finish: 'Approve it in the game', each: 'Approve the portraits', asked: 'New versions requested', end: 'Finished' };
 
 // The next thing to do on the building: of level 1, then of the first level that can go on (T372).
 const nextFlow = unit => (unit.action.type !== 'end' ? unit : unit.levels?.find(({ action }) => action.type !== 'end' && !action.wait) ?? unit);
@@ -99,7 +99,7 @@ export default async function render() {
       const open = [last(unit), last(unit, 'vfx'), last(unit, 'upgrades')].filter(run => run && isOpen(run));
       if (open.length) return open.some(run => run.state === 'needs-you') ? 'Needs you' : 'Claude is working';
       if (vfxWaits(unit)) return 'Needs you';
-      return { pick: 'Needs you', approve: 'Needs you', finish: 'Needs you', end: 'Finished' }[nextFlow(unit).action.type] ?? 'Next step';
+      return { pick: 'Needs you', each: 'Needs you', approve: 'Needs you', finish: 'Needs you', end: 'Finished' }[nextFlow(unit).action.type] ?? 'Next step';
     };
     board.replaceChildren(...['Claude is working', 'Needs you', 'Next step', 'Finished'].flatMap(name => {
       const group = units.filter(unit => place(unit) === name);

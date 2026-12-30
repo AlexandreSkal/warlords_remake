@@ -30,6 +30,26 @@
       "done": "2026-12-30T14:14:42.167Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:46:15.164Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T22:46:15.345Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:46:15.534Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:46:15.712Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {

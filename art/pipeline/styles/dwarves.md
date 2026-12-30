@@ -18,7 +18,7 @@ as a reference image. Never use historical runes. The Runelord carries
 ## Faces
 
 `face` and `sources` in `content/art/dwarves/style.json` (T601); how to use them: "Faces" in `art/pipeline/README.md`. The first Dwarf Hero
-bodies and portraits failed for want of it. T-pose: five heads tall, `art/concepts/dwarves/hero-looks/views/stocky.py` makes the guide.
+bodies and portraits failed for want of it. T-pose: from that of the Dwarf Hero, `art/concepts/dwarves/hero-looks/views/draw_hero.sh` (T700).
 
 ## Body classes
 

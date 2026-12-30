@@ -35,6 +35,21 @@
       "done": "2026-12-30T13:37:42.768Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T22:46:16.184Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:46:16.329Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:46:16.490Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {

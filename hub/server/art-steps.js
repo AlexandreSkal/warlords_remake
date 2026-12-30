@@ -3,6 +3,7 @@
 // `steps` of the unit's art.json. A step counts only when the ones before it
 // count, and the steps after the concept are about one approved concept.
 import { conceptOf, levelSteps, levelsOf } from '../public/building-levels.js';
+import { portraitsUnit } from './hero-bodies.js';
 import { reuseOf } from './shared-parts.js';
 import { converts, loadStandards } from './unit-standard.js';
 
@@ -105,8 +106,12 @@ export function approvedStep(standard, art, id) {
 // Buildings have their own steps (T173): no T-pose, gear or rig.
 export const standardFor = (standards, art) => standards[art.kind ?? 'unit'] ?? null;
 
-// Null when the content has no standard.
+// The faces a player can choose for a hero (T598): a set, not options of one design, so no steps (T700).
+export const isPortraits = art => art.kind === 'screen' && art.unit === portraitsUnit;
+
+// Null when the content has no standard, and for portraits.
 export async function artSteps(content, art, level = 1) {
+  if (isPortraits(art)) return null;
   const standard = standardFor(await loadStandards(content), art);
   if (!standard || level === 1) return standard && stepProgress(standard, art);
   const levels = levelsOf(standard, art);
