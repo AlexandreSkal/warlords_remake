@@ -205,6 +205,21 @@ audio { max-width: 100%; }
 .etheria-neighbours, .etheria-legend ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
 .etheria-legend li { display: flex; align-items: center; gap: 0.3rem; }
 .etheria-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; }
+.etheria-zoom svg { position: static; aspect-ratio: 4 / 3; background: #123; cursor: pointer; user-select: none; }
+.etheria-zoom svg.near { cursor: grab; }
+.etheria-zoom svg path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.etheria-zoom .province:hover { fill: rgb(255 255 255 / 0.4); }
+.etheria-zoom :is(.border, .casing) { fill: none; pointer-events: none; }
+.etheria-zoom .casing { stroke: rgb(0 0 0 / 0.45); stroke-width: 3; }
+.etheria-zoom .border { stroke: rgb(255 244 214 / 0.8); stroke-width: 1; }
+.etheria-zoom .border.realm { stroke: #ffd35c; stroke-width: 2.2; }
+.etheria-zoom .border.coast { stroke: rgb(255 244 214 / 0.45); }
+.etheria-zoom text { fill: #fff; stroke: rgb(0 0 0 / 0.85); stroke-width: 3px; vector-effect: non-scaling-stroke; paint-order: stroke; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.etheria-zoom .capital { fill: #ffd35c; font-weight: bold; }
+.etheria-zoom.no-names .names { display: none; }
+.etheria-buttons { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; gap: 0.3rem; align-items: center; }
+@media (max-width: 900px) { .etheria-buttons { position: static; margin-top: 0.4rem; } }
+.etheria-scale { padding: 0.2rem 0.5rem; border-radius: 4px; background: rgb(0 0 0 / 0.65); color: #fff; }
 .etheria-stages { overflow-x: auto; }
 .etheria-stages table { width: 100%; border-collapse: collapse; }
 .etheria-stages :is(th, td) { padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #8884; }
