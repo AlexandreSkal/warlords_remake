@@ -62,3 +62,5 @@ The first list called arches and chain new; the reviewer refused that, both line
 - Unreal: `/Game/Warlords/BeastPit` in the primary checkout, 10,364 / 5,181 / 1,866 triangles, five simple shapes, its own ruin (6,037). In a real
   match of the Orcs a Kobold built it by true clicks (`key B`, card, ground); its page K shows Wolfrider, Basilisk, Wolfpack and Rabies. Pictures
   and film: `model/assembled` v001. Building by card and by key is covered for all Orc buildings in `WarOrcsTest.cpp`.
+- Tests in the primary after the import: `Warlords.Game.Buildings` and `Warlords.Game.Orcs` all pass. The rest of `Warlords.Game`, with
+  `Hud.Screen.Upgrade` (22 GB), was not run by this task. Hub: 414 pass.
