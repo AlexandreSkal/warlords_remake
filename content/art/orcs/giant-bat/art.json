@@ -5,8 +5,12 @@
   "unit": "giant-bat",
   "name": "Giant Bat",
   "unitId": "aaba",
-  "auto": {
-    "started": "2026-12-30T13:11:27.364Z"
+  "steps": {
+    "options": {
+      "done": "2026-12-30T13:29:37.622Z",
+      "by": "reviewer",
+      "concept": null
+    }
   },
   "slots": {
     "concept/option-a": {
@@ -133,13 +137,226 @@
         }
       ],
       "title": "Moderna: Caçador Noturno"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T13:29:37.622Z",
-      "by": "reviewer",
-      "concept": null
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:44:42.158Z",
+          "author": "claude",
+          "note": "Refined option A: harder face with a heavy brow, small dull dark red eyes, small dark stub, one finger bone in each wing, single wrist thumbs, worn blue spindle; new battle picture with the head of the biting bat free",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 401157,
+              "sha256": "7d2cda03c9122d48d1a5175b1b794674016f9ac5f554eea2373d7e4274a562e9"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 469718,
+              "sha256": "9cf12e5bffd2acedce765b8f1f92b37a23c16f01762f85c5554532480f85628d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2636970,
+              "sha256": "23e298f1f716a4361d0269201f23b52b9a68e6f287b78b3221bb20a857b8b80b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/orcs/giant-bat/character-{front,sheet,battle}-prompt.txt + character-*-fix.txt, character-*-fix-2.txt, finish.py",
+            "references": [
+              "concept/option-a v001"
+            ]
+          },
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:55:10.507Z",
+          "author": "claude",
+          "note": "Answers the review of v001: one bat in every picture, painted over renders of the adapted model. Wedge head with a lowered brow of fur, small dull dark red eyes, tiny dull stub, calm leather, stripe in the fur; new larger head picture; battle with the posed model itself, two ears, thumbs, hinged jaw, own shadow",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 363257,
+              "sha256": "52984bbfe0fc7053b64872a6262456dd1da62a68bee32ef79fdd42a38becac4d"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 465437,
+              "sha256": "45145c59f973ba1e6f74eda53373574160c72999a38d5edd36e1be0da9f58df0"
+            },
+            {
+              "name": "head.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1624840,
+              "sha256": "8fa80a8f2a527247dd942edc29c801162f3f52ac47b8ad271288709135e764b4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2699405,
+              "sha256": "072a1fca00ea7052710b93aeb6c407889e8770169b54674e902ca3ba9a9a78b2"
+            }
+          ],
+          "tool": {
+            "provider": "codex + blender",
+            "prompt": "art/concepts/orcs/giant-bat/over-{front,sheet,head}.txt + over-common.txt; stub.py, finish.py; battle: battle_bats.py, battle_join.py on the battle of orcs/aari",
+            "references": [
+              "concept/option-a v001"
+            ]
+          },
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:14:55.536Z",
+          "author": "claude",
+          "note": "Answers the review of v002: a bat's face from the front too (fur down to the muzzle, no brows), dull red eyes in every view, larger views; new clean battle with whole fighters, the posed model painted into it, open jaw against free ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 343366,
+              "sha256": "189a5d78ff533cfa88b6b052b18a87a88fd534ac2e60577d88ee0942435f6a18"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 867121,
+              "sha256": "f6bfe04cf2fa3ec174d8db0c01bc14aad85128e022c37ff0601aa570b9d1e6ee"
+            },
+            {
+              "name": "head.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1685639,
+              "sha256": "eaf2a87507759a7af0afd504daedd6c15afda384cfadff23b0a1f89f52ef9cb4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2800844,
+              "sha256": "33d7be64cc5ac15434292f4c35a7e83ae866846840f4d986648c476a145bc18a"
+            }
+          ],
+          "tool": {
+            "provider": "codex + blender",
+            "prompt": "art/concepts/orcs/giant-bat/prompts/",
+            "settings": "pieces.py concept (guides), eyes.py, finish.py; battle: plate.txt, battle_bats.py, battle_crops.py",
+            "references": [
+              "concept/option-a v001"
+            ]
+          },
+          "verdict": null,
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA04"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:55:19.886Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 57640,
+              "sha256": "eff22ba1a6d348026ae02df5d2feb3833016577dee5968d6337311d6d512f1b1"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 28920,
+              "sha256": "ddad70896d41dbc244e8efd82d6fb3f326fc68cd4ad315fd3e2037dafa22fb7f"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 14296,
+              "sha256": "8945400b679908a817753989eb54411204db4b360af5755390879dc4f0c7c5eb"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 4044,
+              "sha256": "4573d2ed9c1676cf098a8626cd6f2328306dba0f04aea31741fd941e82fbfd76"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 134696,
+              "sha256": "ce6612287eb78194fcbcff9483d8dd46163ff5574a19420252fe4edd5b0d1516"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 67448,
+              "sha256": "d5011628569185781f37558457c4b8a54693ec20fa8979124de13ec1cfe5a898"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All three WBC2 squeaks kept, clean, same level as the other units; measured, nobody has heard it",
+            "date": "2026-12-30T13:57:48.085Z"
+          }
+        }
+      ],
+      "title": "Voice"
     }
   }
 }

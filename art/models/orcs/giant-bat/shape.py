@@ -9,7 +9,7 @@ import numpy as np
 AXIS = .160                                                                       # height of the line the body gets slimmer round
 #            y     half width of the Firebat, of the Giant Bat
 WIDTH = np.array([(-.20, .102, .102), (-.12, .127, .117), (-.02, .145, .116), (.08, .157, .110), (.18, .160, .100), (.28, .155, .086),
-                  (.38, .137, .067), (.45, .116, .050), (.50, .080, .033), (.54, .030, .015)])
+                  (.38, .137, .067), (.45, .116, .054), (.50, .080, .044), (.52, .050, .036), (.54, .030, .024)])
 
 
 def smooth(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -38,8 +38,13 @@ def noise(p, scale, seed):
 
 def lerp(a, b, t): return a + (np.asarray(b, 'f4') - a) * np.asarray(t)[..., None]
 def rgb(h): return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], 'f4') / 255
-EARTH, BLACK, TAN, OCHRE, RUST, BONE, BLUE, STUB, EYE, GUM = map(rgb, ('4a3322', '1d1612', '9a7147', 'bd8526', '6e3b16', '2a221d', '2f5fa8', '6b3526', '4a120c', '5a1814'))
+EARTH, BLACK, TAN, OCHRE, RUST, BONE, BLUE, STUB, EYE, GUM = map(rgb, ('4a3322', '1d1612', '9a7147', 'bd8526', '6e3b16', '2a221d', '2b5698', '4a2a20', '3a0d0a', '5a1814'))
 EYES = (.0585, -.4415, .1580)                                                      # middle of the left eye
+
+
+def matt_eyes(orm, pos):
+    """The eyes of the Firebat are wet and shine white; here they are dull. orm: its picture, roughness in green."""
+    d = np.sqrt((abs(pos[..., 0]) - EYES[0]) ** 2 + (pos[..., 1] - EYES[1]) ** 2 + (pos[..., 2] - EYES[2]) ** 2); t = 1 - smooth(d, .020, .028); orm[..., 1] = np.maximum(orm[..., 1], t * .92); return orm
 
 
 def paint(src, pos, part):
@@ -51,18 +56,22 @@ def paint(src, pos, part):
     c = np.broadcast_to(EARTH, src.shape).copy(); c = lerp(c, BLACK, smooth(-up, -.15, .75) * .85); c = lerp(c, BLACK, smooth(patch, .1, .9) * .45)
     c = lerp(c, BLACK, smooth(y, -.33, -.26) * (1 - smooth(y, -.22, -.12)) * .35); c = lerp(c, STUB, smooth(y, .47, .515))
     head = 1 - smooth(y, -.385, -.31); old = np.clip(light / .30, 0, 1.6)                                  # the drawing of the face: eyes, nostrils and lips stay dark
-    face = lerp(np.broadcast_to(EARTH * 1.25, src.shape), TAN, 1 - smooth(y, -.47, -.40)) * (np.clip(old, .12, 1.25) ** .8)[..., None]; c = lerp(c, face, head)
+    tip = (1 - smooth(y, -.492, -.448)) * (1 - smooth(z, .150, .178)) * (1 - .85 * smooth(ax, .018, .044))             # bare tan only at the end of the muzzle, fur everywhere else
+    face = lerp(np.broadcast_to(EARTH * 1.15, src.shape), TAN, tip) * (np.clip(old, .30, 1.15) ** .7)[..., None]; c = lerp(c, face, head)
+    crown = head * smooth(z, .165, .200); c = lerp(c, EARTH * .72, crown * .8)                                                  # a dark crown
+    lid = np.exp(-((ax - EYES[0]) / .020) ** 2 - ((z - EYES[2] - .011) / .010) ** 2) * (y > -.475) * (part == 0); c = c * (1 - .50 * head * lid)[..., None]      # the fur hangs over the upper edge of the eye, a soft shadow
     ear = smooth(z + .55 * ax, .245, .262) * (y < -.30) * (part == 0); inner = smooth(red, .20, .62)
     c = lerp(c, lerp(np.broadcast_to(EARTH * 1.05, src.shape), TAN * 1.05, inner) * np.clip(v / (.42 + .30 * inner), .35, 1.25)[..., None], ear)
     c = c * (1 + .30 * fur * (1 - .75 * ear) * (1 - .6 * head))[..., None]
-    eye = np.sqrt((ax - EYES[0]) ** 2 + (y - EYES[1]) ** 2 + (z - EYES[2]) ** 2); c = lerp(lerp(lerp(c, BLACK * .5, 1 - smooth(eye, .009, .013)), EYE, 1 - smooth(eye, .0055, .0085)), BLACK * .3, 1 - smooth(eye, .0025, .0045))
+    eye = np.sqrt((ax - EYES[0]) ** 2 + (y - EYES[1]) ** 2 + (z - EYES[2]) ** 2); c = lerp(lerp(lerp(c, BLACK * .5, 1 - smooth(eye, .0100, .0145)), EYE, 1 - smooth(eye, .0070, .0095)), BLACK * .3, 1 - smooth(eye, .0024, .0046))
     # the one stripe, a spindle from the shoulders to near the rear end
-    half = .040 * np.clip(smooth(y, -.215, -.02), 0, 1) * (1 - smooth(y, .18, .47)); edge = abs(q[..., 0]) + .004 * fur
+    half = .036 * np.clip(smooth(y, -.215, -.02), 0, 1) * (1 - smooth(y, .18, .47)); edge = abs(q[..., 0]) + .004 * fur
     c = lerp(c, BLUE[None, None] * (1 + .22 * fur[..., None]), (part == 0) * (1 - smooth(edge, half - .003, half + .003)) * (up > .1) * (half > .002))
     # wings: the leather keeps its veins and creases, red becomes ochre with rust; bones and rims go from grey to black brown
-    tone = np.clip(v / .90, .25, 1.12) ** 1.25; streak = noise(pos, (9, 3.5, 9), 5) * .6 + noise(pos, (28, 9, 28), 6) * .5
+    tone = np.clip(v / .90, .25, 1.12) ** 1.25; tone = np.where(red > .22, 1 - (1 - tone) * .62, tone);                      # calm leather: the creases of the Firebat stay, but faint
+    streak = noise(pos, (9, 3.5, 9), 5) * .6 + noise(pos, (28, 9, 28), 6) * .5
     skin = np.broadcast_to(OCHRE, src.shape); skin = lerp(skin, RUST, smooth(streak, .10, .75) * .75); skin = lerp(skin, RUST * .8, smooth(1 - tone, .10, .7) * .8) * (tone * (1 + .10 * noise(pos, (60, 60, 60), 7)))[..., None]
     bone = BONE * (np.clip(light / .26, .25, 1.9))[..., None]; w = lerp(bone, skin, smooth(red, .22, .38))
     under = abs(ax - (.712 - .10 * smooth(y, -.15, .36))) < .034; w = np.where((under & (y > -.17) & (v < .55))[..., None], BONE * np.clip(v / .30, .4, 1.7)[..., None], w)   # the finger seen from below was drawn dark red
-    thumb = (abs(ax - .715) < .085) * smooth(-y, .180, .192) * smooth(red + .6 * (light > .55), .15, .30); horn = lerp(TAN * np.clip(light / .42, .45, 1.15)[..., None], BLACK * 1.5, smooth(-y, .265, .30)); w = lerp(w, horn, thumb)
+    thumb = (abs(ax - .715) < .085) * smooth(-y, .160, .174) * smooth(red + .6 * (light > .55), .15, .30); horn = lerp(TAN * np.clip(light / .42, .45, 1.15)[..., None], BLACK * 1.5, smooth(-y, .265, .30)); w = lerp(w, horn, thumb)
     return np.clip(np.where((part > 0)[..., None], w, c), 0, 1)

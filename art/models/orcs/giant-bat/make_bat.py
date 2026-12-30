@@ -1,7 +1,7 @@
 """The rigged Giant Bat from the rigged Firebat: slimmer body, own colours, same mesh, weights and bones (T671).
 
 blender -b --factory-startup --python-exit-code 1 -P make_bat.py -- <dwarves/aafb rig/body v002 aafb.blend> <out dir>
-Writes giant-bat.blend, giant-bat.glb and SK_GiantBat.fbx. Seconds; no Tripo, no bake of detail: normal and ORM are the Firebat's.
+Writes giant-bat.blend, giant-bat.glb and SK_GiantBat.fbx. Seconds; no Tripo, no bake of detail: ORM is the Firebat's with dull eyes, normal too without the ridge of its stripes.
 """
 import os, sys
 import bpy
@@ -49,10 +49,19 @@ def mouth(me, have):
 def pixels(im): a = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a); return a.reshape(im.size[1], im.size[0], 4)
 
 
+def plain_flanks(im, src, pos, kind):
+    """The black stripes of the Firebat are a ridge in its normal picture; this bat has plain flanks."""
+    a = pixels(im); n = im.size[0]; k = src.shape[0] // n; dark = ((src[..., :3].max(-1) < .33) & (kind == 0) & (pos[..., 1] > -.22))[:k * n, :k * n].reshape(n, k, n, k).mean((1, 3))
+    for _ in range(10): dark = np.maximum(dark, sum(np.roll(dark, d, ax) for d in (1, -1) for ax in (0, 1)) / 4)
+    t = np.clip(dark * 2, 0, .85)[..., None]; a[..., :3] = a[..., :3] + (np.array((.5, .5, 1), 'f4') - a[..., :3]) * t; im.pixels.foreach_set(a.ravel()); im.update(); im.pack(); print('FLANKS', round(float((t > .4).mean()), 3))
+
+
 def main():
     src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=src)
     o, rig = bpy.data.objects['Firebat'], bpy.data.objects['Armature']; me = o.data; im = bpy.data.images['aafb_color']; a = pixels(im); size = im.size[0]
     pos, kind, have = places(o, size); new = a.copy(); c = shape.paint(a[..., :3], pos, kind); new[..., :3] = np.where(have[..., None], c, shape.EARTH); new[mouth(me, have)][..., :3] = shape.GUM
+    plain_flanks(bpy.data.images['aafb_normal'], a, pos, kind)
+    r = bpy.data.images['aafb_orm']; k = size // r.size[0]; r.pixels.foreach_set(shape.matt_eyes(pixels(r), np.where((kind == 0)[..., None], pos, 9)[k // 2::k, k // 2::k]).ravel()); r.update(); r.pack()
     im.pixels.foreach_set(new.ravel()); im.update(); im.pack()
     part = np.array([d.value for d in me.attributes['part'].data]); co = np.array([v.co for v in me.vertices]); co = np.where((part == 0)[:, None], shape.body(co), shape.wing(co)); me.vertices.foreach_set('co', co.ravel()); me.update()
     for i in bpy.data.images: i.name = i.name.replace('aafb', 'giant-bat')

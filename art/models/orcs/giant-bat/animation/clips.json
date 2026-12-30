@@ -1,0 +1,50 @@
+{
+ "Idle": {
+  "frames": [
+   1,
+   55
+  ],
+  "fps": 24,
+  "loop": true
+ },
+ "Walk": {
+  "frames": [
+   1,
+   43
+  ],
+  "fps": 24,
+  "loop": true,
+  "flySpeed": 400
+ },
+ "Run": {
+  "frames": [
+   1,
+   39
+  ],
+  "fps": 24,
+  "loop": true,
+  "flySpeed": 580
+ },
+ "Attack": {
+  "frames": [
+   1,
+   34
+  ],
+  "fps": 24,
+  "loop": false,
+  "events": {
+   "hit": 15
+  }
+ },
+ "Death": {
+  "frames": [
+   1,
+   50
+  ],
+  "fps": 24,
+  "loop": false,
+  "events": {
+   "land": 21
+  }
+ }
+}
