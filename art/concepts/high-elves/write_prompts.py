@@ -59,7 +59,7 @@ SK='skeleton warriors as in image 2'
 SC={
 'longbow':f'Six Longbows stand in a loose line at the left and shoot to the right with drawn bows, two of them are just taking an arrow, one is seen from behind. Four {SK} come from the right with shields up, a few arrows stand in the ground.',
 'moonguard':f'ONE Moonguard in the middle, his bow drawn with three arrows on the string at once, aims to the right at five {SK}. Two more Moonguards behind him at the left, one seen from behind.',
-'mystic':f'Three Mystics at the left with raised hands; before them a ring of jagged pale ice spikes as high as a knee has broken out of the ground round four {SK}, who are half frozen. The ice is real clear ice, no glow.',
+'mystic':f'Three Mystics at the left with both hands raised and EMPTY: no staff, no spear, no stick, no weapon anywhere on them; before them a ring of jagged pale ice spikes as high as a knee has broken out of the ground round four {SK}, who are half frozen. The ice is real clear ice, no glow.',
 'iceguard':f'Seven Iceguards in a close line, spears lowered to the right against five {SK}; one seen from behind. Two spears strike shields.',
 'high-elf-hero':f'ONE Hero in the middle, her banner high in the left hand, the sword pointing at five {SK} at the right. The banner is the highest thing in the picture.',
 'dragon-knight':f'Five Dragon Knights ride in a wedge from the left to the right, swords drawn in the right hand, shields before them, against five {SK}; one rider seen from behind.',
