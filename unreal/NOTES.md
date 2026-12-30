@@ -1260,8 +1260,15 @@ timed by itself.
   `content/effects/settings.json` lists the units of the white and of the black one, any other is blue. Scene `mages`: all three mages by the rules.
 - Fog: an effect in the fog is not drawn (`Hidden`), but what began in the player's sight is shown to its end (`Witnessed`). His own Titan's
   sight ends as he dies, and that hid the whole burst from his player (T582).
-- Trails (T290): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
-  band over the last piece of the way. The CPU writes it at the start and at the end.
+- Arrows and bolts (T611): `UWarShafts` (`Effects/WarShafts.h`); shapes from `scripts/blender/make_arrows.py` (`content/effects/*.fbx`),
+  brought in by `make_effects.py`. One instance for a whole flight, written at its start and end; `M_FxFlight` (`fx_flight_place.ush`)
+  carries it by the clock. Moved by the processor, the thin shaft vanished in the average over frames. What misses is `M_FxShaft`.
+  Which shape and length, by missile or by shooter, how many stay and how long: `shafts` in `content/effects/settings.json`, without a build.
+  They stick in the true shape of a building (complex trace): the plain ones are wider, and arrows hung in the air before them.
+  Keep these pools out of distance fields and indirect light: that cost 280 draws and 4 ms a frame.
+- The air behind them (T290, T611): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
+  band over the last piece of the way, `fx_trail_look.ush` tears it. The CPU writes it at the start and at the end.
+- `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
   `Effects`). 200 dead cost 3 to 8 ms while the engine ticked them; asleep, nothing that shows
   (`LOOK_CHECK=time_bodies.py scripts/capture_look.sh <folder>`). Both on a busy machine.
