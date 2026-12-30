@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "white-tower",
+  "name": "White Tower",
+  "kind": "building",
+  "unitId": "bke0",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:45.778Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4314461,
+              "sha256": "de2b6472c6a3a4a75903e581cc100fc2421f17848757656f5af9a9e6bd5537d2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3256683,
+              "sha256": "210e67b8b326db25462b5931eb682bc5f2e88fd7087dca1aa46819447f03132d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: round pale tower, golden battlement, blue arch, fin buttresses"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Coroa de Ameias Douradas"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:45.884Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4314461,
+              "sha256": "de2b6472c6a3a4a75903e581cc100fc2421f17848757656f5af9a9e6bd5537d2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3256683,
+              "sha256": "210e67b8b326db25462b5931eb682bc5f2e88fd7087dca1aa46819447f03132d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: round pale tower, golden battlement, blue arch, fin buttresses"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:45.994Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2667479,
+              "sha256": "da76c28e33d69f1976b83e23f7dde8f7170e92022e92026bbb940a76cce58090"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2550750,
+              "sha256": "57cda3194650090b65fe2af5221ee99fbd9d47a2528bc0c05c6ed8a5336b5b15"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2566820,
+              "sha256": "c508ba8ed9d030c1647e294a27c2fe2d473399ab0f2c25ff81266c6975cac4d9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562403,
+              "sha256": "cbefd55ea843b01319d9ad99a970e9526c9968e98705beb7032fb37cb169970a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
