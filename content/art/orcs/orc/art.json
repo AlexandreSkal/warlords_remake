@@ -25,10 +25,12 @@
       "done": "2026-12-30T11:49:48.468Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T14:14:42.167Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
-  },
-  "auto": {
-    "started": "2026-12-30T13:06:37.769Z"
   },
   "slots": {
     "concept/option-a": {
@@ -289,6 +291,655 @@
         }
       ],
       "title": "Sword"
+    },
+    "model/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:01.836Z",
+          "author": "claude",
+          "note": "One Tripo run; a spike behind the cap taken away in Blender; cloth on the right wrist only, as in the concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1034113,
+              "sha256": "57f45a9b07cc804da7de26e8c7eadefc9eb85663e7eee7097825f298c43bf4fc"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1952421,
+              "sha256": "4d61f63bd8b50350f9dcb772c3e81a67455e135d756a6a0d86ea39e356886911"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19989528,
+              "sha256": "3ddfd77c8636b1ad59ab8bd310929f23432f5c34155af34fd282041675973e4f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c712-d93b-7090-b181-01451328408b"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:54:58.858Z",
+          "author": "claude",
+          "note": "Eyes painted as in the concept (amber iris, black pupil), tips of the tusks without hooks, stains on ear and wrist cloth taken out; same Tripo run",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1175790,
+              "sha256": "b6802223f2da81466e9e83f279fbe789e7759f6a88940ff37fa2fea3476ce355"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3151397,
+              "sha256": "bde1de46f5033c7a7bf933367069b0cffa8a69a61f72c170579f0c0dd02e8bf6"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33045928,
+              "sha256": "93addff0b0c8fe7efe4a8b1353b783a65c5f5cbbc61d8977624d3c94c981127d"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:10:10.766Z",
+          "author": "claude",
+          "note": "Wrist cloth without the yellow stain, folds kept, no paint on the arm; eyes a deeper amber; no shine under the brow",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1016380,
+              "sha256": "34ba7dffb27e42972b131b0f10e1bc7b3d98c319c62a47496a7ec3f78cd55af2"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4821858,
+              "sha256": "1e8b886020fd155c4437101b4aa3c264e1eda68619b034d7dd008ba71ac4ef2f"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33043220,
+              "sha256": "18cff2dbd1746386f3d7a367cdc8a3736fd2bbead500ef23fd07ae96ac701bc1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c712-d93b-7090-b181-01451328408b"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Skin green up to both edges of the wrist cloth, folds back, eyes and tusks right; agrees with the approved views and concept; thin yellow threads in the folds are only a remark",
+            "date": "2026-12-30T14:14:41.864Z"
+          }
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:02.024Z",
+          "author": "claude",
+          "note": "Solid after the outline of the approved views, no credits",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943152,
+              "sha256": "3b0023dc5ffd08ef44d4b06395aba52e6e54b6c7baf9d57ecebf8994916d2056"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15335728,
+              "sha256": "b3fb429a2206e7c039b4182e3d9d64885d1d5c76b37d609ba80b7c118c9144d8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/orc/light/make_sword.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:54:59.658Z",
+          "author": "claude",
+          "note": "Faces of the guard and pommel with one calm patch of iron, no white areas and no copy of the ridge",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1553277,
+              "sha256": "2aef97b6367cc494c9a54c1b9fa0179a6ca1e490997ecdd6f54440e3696910a1"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14603348,
+              "sha256": "2cf109cbbdba54b3fe7f3543306e2f984d5a8817f338394e6d83da71b4e87c5c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Guard and pommel are calm iron now, no white areas, slivers or copy of the ridge; outline, notch, hooked point, round guard and grip follow the approved views; closed mesh, 7,464 triangles",
+            "date": "2026-12-30T13:59:46.166Z"
+          }
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:02.146Z",
+          "author": "claude",
+          "note": "5,828 of 6,000 triangles: body 5,440, sword 388",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1029715,
+              "sha256": "ba208f51ac514761ddd9ecf8a45d9f6c3c7ade6cbfa435ecc4d931bd8ab65ca4"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844748,
+              "sha256": "04efaf9188e75eb30dd9f5f5e8d2f183f0badd135fe8bb57061ab5eff9cc19cd"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1947596,
+              "sha256": "2385d4cfe98134d1ebe065cf850211005e71c710b6abdca0c6d227c9a92832d8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18275588,
+              "sha256": "6b978df2b7606f39c5b2fd472b2a233c5eff51aaf01dac365ca778448d7d1a58"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4592012,
+              "sha256": "2ac2fc8a2535f2f4a0c3a70fb9b059ddebe688cc6649690dc0b42549c126429f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_sword.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/sword@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:55:00.115Z",
+          "author": "claude",
+          "note": "New from the mended high models: more triangles on eyes, nose and cheeks, whole tusks, clean guard; body 5438 and sword 388 triangles",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1157765,
+              "sha256": "739aa0e2c3cfb7a6f3f9a2829eb8279f6f51f741c30d31fa0b91c5705168098d"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3028651,
+              "sha256": "40e6cd57549c5c4c7900ebb13117b1b29b7b8080540049675fe09ebf2393be43"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519744,
+              "sha256": "baa13400ea28e56796cb15e0dd21da0c0d0154f6de8270397ed4e43c84a4e90c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18085276,
+              "sha256": "de9c78c33f3125627a3b93e91489f755dcf5de83221b1ed78fc0bf20de4c9b36"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4345480,
+              "sha256": "68a1aab0ba8f3d1dee6d40559552133fe3977808e565e5cde16ccfe039416595"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/sword@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:10:11.675Z",
+          "author": "claude",
+          "note": "Hem of the hood with more triangles; hood, neck and ears coloured by what the high model shows from outside; folded faces have texels of their own; curved pointed tusks",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1002790,
+              "sha256": "d330e72e905ad21482f54562f18030c6c5093ec63c3b4736201c1d3db85567f7"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4704221,
+              "sha256": "0b7b7827d01768339b1afd5266cd3301d2dce2ba194ebb711e2ac4b7f535f1b8"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519744,
+              "sha256": "baa13400ea28e56796cb15e0dd21da0c0d0154f6de8270397ed4e43c84a4e90c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18474200,
+              "sha256": "f778061000d486cdd19d6bb74ab480b2e61402659720476eb0cf4e86178b2d4c"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4345480,
+              "sha256": "68a1aab0ba8f3d1dee6d40559552133fe3977808e565e5cde16ccfe039416595"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/sword@v002"
+          ],
+          "code": "VA03"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:06.675Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,967 triangles, his right hand closed round the sword",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9359924,
+              "sha256": "6d9d54d0203c63b009c3ac46bffb2a0bf1ec613396bdb029b305beb9e88ec26c"
+            },
+            {
+              "name": "orc-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11555096,
+              "sha256": "9e7be6ee1facd4c3c26ee4d6a57d1bf7285535945c9fdebd41832436b34971d3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:06.789Z",
+          "author": "claude",
+          "note": "The shared humanoid skeleton with weapon_r, 24 bones; T, blow, relaxed, squat and stride, from before and behind (rough poses, no animation)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1096091,
+              "sha256": "664339ed9269a52dec906181d382d9fa5beef966f47ddaf94cc140a48b4a9b92"
+            },
+            {
+              "name": "orc.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11576332,
+              "sha256": "343f036cdcdfc5d5336f2aee295d7134724334e1b7fc04c97be74c25dab9e726"
+            },
+            {
+              "name": "SK_Orc.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 10055068,
+              "sha256": "3e4b78384ae1194e452b981c7a49b03af591e4817045e18f45095e1751d7556a"
+            },
+            {
+              "name": "orc.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11221756,
+              "sha256": "61944cff46116bdc052fd6c7ef794b23d322dfb071bf1f06e723a1d8f4f074b8"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 810,
+              "sha256": "c5d712112d14f14b3369794450ae40cc2a9a6108113a83e5ac2ab5afee11d9e9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:52:52.822Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 84994,
+              "sha256": "4bf1151ed9ce43a2e33ccdade037a99b67bb1cf8b13227d9636a71d407c47857"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54752,
+              "sha256": "1df971f6e5c863287f22a8dc0cc169c36fa9d3ba8b005b56afd6b0d73e3d622a"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 220162,
+              "sha256": "ff92352dfc45b52115d955bf5d44049af2698e47bc8f5bfe1fbd1360076157c3"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 122162,
+              "sha256": "27ff54149913e0162b672bcedc5df5cd231275c430550148cfb6fb4f67adda56"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 219394,
+              "sha256": "5963871a46ea16f3a4b0ff387af996f855bcc1b5aa8ec0b12236734dd8182f60"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 125620,
+              "sha256": "df15a3a61f3088081012340ce47b6d11be8f1906031f59167591fa2f1dc793b7"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 114434,
+              "sha256": "96c079f729813fb944a0c6f2155c7d06dee8c51fa58571395c491e1b7b071a7d"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 65122,
+              "sha256": "2a7d81a82e55fc311187edd92b0e4c37b131c40832b092bf5f70b36817a389f6"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 123394,
+              "sha256": "33fd02868b65528c150b4e49adcd0f6768774e377fde267be5f0f0c715516e4e"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 72036,
+              "sha256": "17174ff389c0355a23fa65a0aa05568a7025f6ae525fae3cc918bbd318797cc5"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 205058,
+              "sha256": "c3318e35729bf6830ade92e8328b02e3576bb81d6c19539944340c42ba54ae31"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 118706,
+              "sha256": "28280c4422f48a2dc22daf5540ac7809e885c7f8f4833cd97dbcb010fe33b920"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 247082,
+              "sha256": "379636b325fe76f8ee6e399f4a0d11b0996dcd9dd851192951cc06cc9680c966"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 125562,
+              "sha256": "c1373d81c3014fd651cd7469ae448e2c5d549f121fd06e7ca510b73579544bc3"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 114946,
+              "sha256": "36da5e259973fa40fd1bd41ff99a814f6eb215511e6db4fe699134e13c3456a7"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 59614,
+              "sha256": "43a01388f9a2f243145d27812fc2f2dd661e350833bc22e9366674a2f1144e48"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All eight WBC2 lines, recipe D, -18 LUFS, no clipping, only quiet cut at the ends; no person heard it",
+            "date": "2026-12-30T13:59:46.221Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:14:46.877Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157900,
+              "sha256": "37fb8e348bf7bf77e509caabbf6666502c6dca7720ecbd763511f3bb8378bc34"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 266836,
+              "sha256": "3257b6c2dde298c340f008630a9f74b6093a3eca26518570360c59ae7bc9d9b0"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "orc",
+              "art": "orcs/orc",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The reviewer saw this drawing before it went in: same orc, sword and cloth on his right, place of infantry-orcs, clear at 60 pixels",
+            "date": "2026-12-30T14:15:35.124Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

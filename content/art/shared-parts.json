@@ -448,7 +448,7 @@
     {
       "id": "green-hunched",
       "name": "Kobolds and Troll",
-      "summary": "One hunched body with long arms, in two sizes.",
+      "summary": "One hunched body with long arms, in two sizes. The base wears the ragged blue cloth and the rope, drawn as one piece with the body; the Sniper has the same cloth in WBC2.",
       "base": {
         "art": "orcs/kobold",
         "slot": "model/body"
@@ -488,7 +488,7 @@
         {
           "unit": "orc-hero",
           "how": "motion",
-          "own": "yellow and blue plates, standard"
+          "own": "yellow and blue plates, standard; his sword can start from that of the Orc, `art/models/orcs/orc/light/make_sword.py`"
         },
         {
           "unit": "wolfrider",
@@ -1042,7 +1042,7 @@
           "building": "bwg0",
           "name": "Stone: Humans, Dwarves, High Elves",
           "how": "base",
-          "own": "made"
+          "own": "made; the High Elves keep every piece, size and rule and change only the look: `high-elves/walls`"
         },
         {
           "building": "bwe0",

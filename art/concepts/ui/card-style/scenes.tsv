@@ -53,4 +53,8 @@ human-palace-3	building	on dark open ground, low hills far behind.	d-citadel.png
 human-palace-4	building	on dark open ground, low hills far behind.	d-citadel.png
 human-palace-5	building	on dark open ground, low hills far behind.	d-citadel.png
 barbarian	archer-barbarians	on a snowy slope, dark crags behind, wind and drifting snow.	d-crossbow.png
+orc-kobold	worker-orcs	on the muddy road, a crude scaffold of rough logs far behind.	d-human-peasant.png
 basilisk	archer	on a bare rock between patches of snow, dark crags behind, thin cold mist.	d-crossbow.png
+orc-goblin	infantry-orcs	before the crude gate of black logs, one burning torch at each side.	d-infantry.png
+orc-orc	infantry-orcs	before a wall of rough stone and sharpened black logs, one low fire burning behind him at the side.	d-orc-goblin.png
+orc-giant	leader-orcs	before the seat of the chief, made of black logs. Only right behind his head and both horns the wall is plain and dark, without bones, tusks or posts, so that the pale horns stand out. At both edges thick log pillars, the seat and rough stone glow in warm golden fire light, as clear at the size of a stamp as the columns of the other leaders; the whole hall is lit old gold, not black. A few tusks and bones at the far sides, below his shoulders, seen well but darker than the horns. Warm light on his face.	d-lord.png

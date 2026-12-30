@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: dark sphere, copper core, golden bands, blue crystal"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:12.519Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2548337,
+              "sha256": "880ce101533de8e15752a59c58ceabbd18b6b20010c3b786408e39b2c8b6a2e0"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3160365,
+              "sha256": "026a5a40cf6c883cbb84c40f54dab5d8ad1d86f7421373595b5f10c675e5d4b1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2927572,
+              "sha256": "60aadd27f541402b00f1cf3e5a7c08e2ebbde55dc9be943cec96ccf40eda48a4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -170,7 +208,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }

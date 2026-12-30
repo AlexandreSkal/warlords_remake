@@ -1,0 +1,5 @@
+Walk: A slow, heavy stride, stooped, the long arms swinging low, after sheet w; captured walk, for when he is slowed
+Run: The way to move in the match: a stooped lope, arms swinging half open ahead of him, after the bounding stride of sheet w; captured run at his balance speed
+Idle: Stooped, breathing, the long arms hanging low beside his knees, head up; captured stance
+Attack: Feet planted, he sweeps his claw low across, draws it up and rakes it down from over his head, facing the enemy all the time, after sheet f; captured blow. Hits on frame 28 of 44. The hand stays half open: the light rig has no fingers
+Death: Rears up with his arms thrown up, his knees give way and he pitches forward on his face; belly, arms and feet end on the ground, after sheet d; captured fall

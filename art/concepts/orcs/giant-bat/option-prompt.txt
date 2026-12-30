@@ -1,0 +1,24 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape 4:3) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Make sheet.png first, then in-game.png with sheet.png as a further reference, so that both show the same animal. Look at each result and check it against the PARTS list; if a part is missing or wrong, regenerate that image once. Do nothing else.
+
+SUBJECT: the GIANT BAT, a big brown bat with ochre wings that fights by biting for the Orcs in a dark, realistic, grown-up fantasy real-time strategy game. It has no rider and it breathes no fire.
+
+REFERENCES
+Image 1 (original.png): the original giant bat of the old game, enlarged, from its front and above while it dives to the lower left. This is the DESIGN TO FOLLOW. Whoever knows the old game must recognise it at once.
+Image 2 (original-game.png): the same original seen in the game, enlarged: front, front corner, side, back corner, back, then wings up, wings down, and two pictures of its attack. Also the design to follow. The bright green stripe on its back is the team colour: BLUE here.
+Image 3 (original-body.png): the same original, head and body larger. Also the design to follow, for the ears, the SLIM body and its one stripe.
+Image 4 (sister-sheet.png): the approved sister unit of our game, a red bat, from above and from the side. The build of its wings, ears and head is the same as here. Its COLOURS and its FAT STRIPED EGG BODY are WRONG for this animal: this one has a slim brown body without black stripes.
+Image 5 (sister-game.png): the approved battle picture of the sister unit. Exact camera, framing and place of the two flying bats. Do not copy its red colour, its fire or its dwarves.
+Image 6 (orc-game.png): an approved picture of our game: its orcs, enemies, ground, light and realism.
+@STYLE@
+
+SCALE: wing span 1.7 m, muzzle to rear end 0.55 m, body 0.14 m wide; an orc is 1.85 m tall: the span of the bat is a little less than the height of an orc.
+
+PARTS of the original, and what to do with each one:
+@PARTS@
+OPTION:
+@OPTION@
+
+FOR ALL: a real animal, photographed: true skin, short fur, veins in the wing skin, real anatomy. Team colour one worn medium blue #2F5FA8, only on the back stripe; nothing else on the bat is blue. Exactly one head, two ears, two wings, ONE finger bone in each wing. No red, no black stripes on the body, no long tail, no hanging legs, no arms, no horns besides the ears, no rider, no saddle, no harness, no armour, no cartoon, no runes, no letters, no text, no fire, no glow. It is a bat, not a dragon.
+
+sheet.png: four views of the same animal, arranged two by two, same scale, not touching, whole wings in frame with margin, plain pure white background, no shadow, no ground, flat even light, no text. It hovers with its wings spread out level to both sides: (1) top left: strict front at eye level; (2) top right: strict side at eye level, head to the left, the wings edge-on; (3) bottom left: from the front, game camera pitched 38 degrees down, upper side of wings and body seen, muzzle towards the viewer; (4) bottom right: from behind, the same game camera, rear end towards the viewer.
+in-game.png: a battle of the game seen by the camera of image 5: high above, pitched 38 degrees down, small figures, open grass with trodden mud, overcast daylight. The giant bat flies at the place of the upper bat of image 5, turned the same way, with its shadow on the ground at the lower right. Six orcs exactly as in image 6, in blue caps and shoulders, stand where the dwarves of image 5 stand. At the lower left edge three skeleton warriors attack, and a second giant bat of the same kind and size, wings thrown high, head stretched forward and down, bites one of them. No other animals, no building, no interface, no text, no health bars.

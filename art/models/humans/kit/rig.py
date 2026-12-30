@@ -48,7 +48,7 @@ def only(**k):
 
 
 def band(a, w=.055): return (Z0[a] - w, Z0[a] + w)
-S1, S2, S3, NK, HD = band('spine_01'), band('spine_02'), band('spine_03'), band('neck_01', .025), band('head', .030)
+B_ = U.get('bend', .055); S1, S2, S3, NK, HD = band('spine_01', B_), band('spine_02', B_), band('spine_03', B_), band('neck_01', .025), band('head', .030)
 W = chain(Z, [('pelvis', None, S1), ('spine_01', S1, S2), ('spine_02', S2, S3), ('spine_03', S3, NK), ('neck_01', NK, HD), ('head', HD, None)])
 W[skin & (Z > Z0['head'] + .03)] = only(head=1.)[0]
 chin = skin & (Z > Z0['neck_01'] + .035) & (abs(X) < .15) & ((Y < -.035) | (np.hypot(X, Y - .03) > .085)); W[chin] = only(head=1.)[0]        # chin, and what hangs from cap or hood
@@ -70,11 +70,12 @@ no = np.array([v.normal for v in me.vertices])
 ARM_LOW, SLACK, END = U['low_sleeve'], U['slack'], U['sleeve_end']; A, B = J['lowerarm_l'][0], J['hand_l'][0]                                       # the cloth below this height is loose; how much of it stays with the chest
 sleeve = skin & (Z > 1.10) & (abs(X) > .15) & (abs(X) < END)
 BROAD, TOP = U.get('broad', 1), U.get('arm_top', 1.45)              # wide shoulders; how high the plates on them reach
+PIT, SIDE = U.get('pit', ((1.08, 1.22), (.17, .22)))                 # from which height the chest follows the arm, and from how far out below it: higher and wider for a barrel of a trunk (T668)
 for s, q in ((1, 'l'), (-1, 'r')):
     d = X * s / BROAD; A, B = J['lowerarm_l'][0] / BROAD, J['hand_l'][0] / BROAD; w = chain(d, [('spine_03', None, (.085, .165)), ('clavicle_' + q, (.085, .165), (.150, .235)), ('upperarm_' + q, (.150, .235), (A - .030, A + .035)), ('lowerarm_' + q, (A - .030, A + .035), (B - .025, B + .010)), ('hand_' + q, (B - .025, B + .010), None)])
     cloth = sleeve & (d > 0) & (d < END / BROAD)
     slack = np.where(cloth, SLACK * ramp(-Z, -ARM_LOW, -(ARM_LOW - .13)), 0)[:, None]; w = w * (1 - slack) + only(spine_03=1.) * slack
-    low = ramp(Z, 1.08, 1.22); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, .17, .22)))[:, None]; free = (skin & (Z > 1.0) & (Z < TOP))[:, None]
+    low = ramp(Z, *PIT); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, *SIDE)))[:, None]; free = (skin & (Z > 1.0) & (Z < TOP))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
@@ -128,6 +129,12 @@ for mask, bone in U.get('rigid', []):
     k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))
     if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
     W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
+if 'hump' in U:                                                                  # a back higher than the head: what is no head there goes with the back (T673)
+    k = skin & U['hump'](X, Y, Z); W[k, ix['spine_03']] += W[k][:, [ix['neck_01'], ix['head']]].sum(1); W[np.ix_(k, [ix['neck_01'], ix['head']])] = 0
+for where, times in U.get('melt', []):                                            # skin that goes over from one bone to the next too fast: the same weights over more rows (T673)
+    k = (skin & where(X, Y, Z))[:, None]
+    for _ in range(times): W = np.where(k, .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
+for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()
