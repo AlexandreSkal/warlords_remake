@@ -416,6 +416,31 @@
             "rig/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:53:34.383Z",
+          "author": "claude",
+          "note": "In a real match beside Goblin, Barbarian, Reaver and Dwarf Infantry, with his painted card in the panel; model and import of T658. Film: runs both ways, strikes an enemy Peasant twice, dies",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4073979,
+              "sha256": "c05a52bc53966a1566af212aae911648bc987ceb8171b045a444d476956fc27b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
