@@ -9,6 +9,7 @@ def art(*a):
     r=subprocess.run(['node','hub/server/art-cli.js',*a],cwd=W,capture_output=True,text=True)
     if r.returncode: sys.exit(' '.join(a)+'\n'+r.stderr+r.stdout)
     return r.stdout.strip()
+NOTE={'white-tower-stage-2':'The round steps are missing in the two side views: they are as in views/stage-1 and views/body'}
 def slots(u): return json.load(open(f'{W}/content/art/high-elves/{u}/art.json'))['slots']
 def put(u,stage,slot,files,reason,again=False,tool=TOOL):
     if f'{stage}/{slot}' in slots(u) and not again: return
@@ -22,7 +23,7 @@ def set_(u,name,reason):   # one stage or level: its drawing, its picture in the
     d=f'{M}hub/{u}/{name}'; p=f'{u}-{name}'
     subprocess.run([sys.executable,H+'/cut.py','views',u,p+'-sides.jpg',name,'front,left,back,right'],check=True)
     put(u,'concept',name,[picture(p,d+'/sheet.png',(2560,1460)),picture(p+'-in-game',d+'/in-game.png',(1672,954))],reason)
-    put(u,'views',name,[f'{d}/{n}.png' for n in ('front','left','back','right')],'Looked at against the sheet; crane and stock are loose and left out')
+    put(u,'views',name,[f'{d}/{n}.png' for n in ('front','left','back','right')],NOTE.get(p,'Looked at against the sheet; crane and stock are loose and left out'))
 k,*a=sys.argv[1:]
 if k not in ('stage','level','walls','bright','scorpion'): sys.exit('unknown: '+k)
 if k=='stage': set_(a[0],'stage-'+a[1],'Looked at against the finished building: same plot, less of it stands')

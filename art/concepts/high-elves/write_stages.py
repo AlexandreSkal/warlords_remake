@@ -78,6 +78,7 @@ Image 1 is the DESIGN of the site, three views: the site in the picture looks ex
 Image 2 is a picture of our game with the FINISHED building: take from it exactly the camera (38 degrees down), the ground, the light and the size and place of the building. The soldiers in it do NOT appear.
 Image 3 shows the BUILDERS, the Wisps: hovering glass balls in a golden frame with a blue cap, as big as a man's chest. Take only them from it.
 
+{'The building has exactly THREE towers: one at the left, one in the middle, one at the right.' if u=='merchant' else ''}
 PICTURE: wide 16:9. The site stands whole in the middle on trodden earth, wide open ground round it. Five Wisps of image 3 hover at chest height and higher round the walls, each at a job: each holds one squared stone or one beam in the air by a thin thread of pale light. There is exactly ONE crane, close to the building at its right; no crane at the left. No people. Overcast daylight, bright and even, soft shadows. Photographed realism. No other building, no interface, no text, no logo.
 '''
 # ---- levels of the White Tower: each keeps the level below
@@ -201,7 +202,7 @@ if __name__=='__main__':
         n=B[u][1]; seen=SEEN.get(n,ENTRY)
         for s in (1,2):
             write(f'{H}/{u}/stage-{s}-prompt.txt',site(u,s)); write(f'{H}/{u}/stage-{s}-in-game-prompt.txt',site_game(u,s))
-            write(f'{H}/{u}/stage-{s}-sides-prompt.txt',straight(n,f'the building site, stage {s} of 3,',ENTRY,'LEAVE OUT the crane, the stacks of stone, the timber pile and everything that lies on the ground: only the building itself and the scaffold that touches it.'+(' All four are seen LEVEL FROM THE GROUND: this field is flat and low, so in every figure only the outside of the low wall, the posts and what stands above the wall are seen, NEVER the earth of the field; front and back are low and wide.' if u=='shooting-range' else '')))
+            write(f'{H}/{u}/stage-{s}-sides-prompt.txt',straight(n,f'the building site, stage {s} of 3,',ENTRY,'NO CRANE in any of the four figures. LEAVE OUT the crane, the stacks of stone, the timber pile and everything that lies on the ground: only the building itself and the scaffold that touches it.'+(' All four are seen LEVEL FROM THE GROUND: this field is flat and low, so in every figure only the outside of the low wall, the posts and what stands above the wall are seen, NEVER the earth of the field; front and back are low and wide.' if u=='shooting-range' else '')))
     for l in LEVELS:
         p=f'{H}/white-tower/level-{l}'; write(p+'-prompt.txt',level(l)); write(p+'-in-game-prompt.txt',level_game(l))
         t=' The small turret of the front left stands nearer to the {} edge, that of the back right nearer to the {} edge.' if l>3 else '{}{}'
