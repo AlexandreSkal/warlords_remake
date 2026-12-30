@@ -25,6 +25,7 @@ NO_ROOM = 75
 # GB of each job. Correct them with peaks.tsv; where a number comes from is said beside it.
 JOBS = {
     'blender': 4,        # a guess: one light model or its clips
+    'blender-solid': 2,  # work, show, film, export and ruin of the building solids: 1.5 at most in 255 runs of peaks.tsv (T690)
     'blender-heavy': 10,  # a guess: high detail meshes, bakes
     'match': 4,          # play_matches.sh, one match without graphics
     'unreal': 8,         # a guess: editor or match with graphics, imports

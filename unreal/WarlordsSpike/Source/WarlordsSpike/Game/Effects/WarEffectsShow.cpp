@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|troll|orc-tower|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -86,7 +86,7 @@ static FName MageOf(FName Spell)
 	return Row && ((*Row)[0].EndsWith(TEXT("-mage")) || (*Row)[0] == TEXT("goblin-shaman")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|troll|orc-tower|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -276,6 +276,23 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 				if (Index) { Target->AddSpeed(TEXT("show"), 26.f); } // quick ones are missed now and then, to see that too
 			}
 		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("orc-tower")) // throws by the rules at some who come to it and can take it (T690)
+	{
+		World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("orc-tower"), 1, Scene.Ground(-450.f, 0.f), 0, true);
+		for (int32 Each = -1; Each <= 1; ++Each)
+		{
+			UWarUnit* Target = Scene.Unit(Infantry, 2, 450.f + FMath::Abs(Each) * 90.f, Each * 170.f, 180.f);
+			Target->Hits = Target->MaxHits = 100000.f;
+			Target->Stance = EWarStance::StandGround;
+		}
+		Scene.Later(5.5f, [Scene, Infantry] // then at one who stands at its foot, over its rim
+		{
+			UWarUnit* Close = Scene.Unit(Infantry, 2, -215.f, 40.f, 180.f);
+			Close->Hits = Close->MaxHits = 100000.f;
+			Close->Stance = EWarStance::StandGround;
+		});
 		Match->Begin();
 	}
 	else if (Args[0] == TEXT("gobshooter")) // by the rules, two machines against a crowd that can take it (T675)

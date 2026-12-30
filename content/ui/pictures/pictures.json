@@ -402,6 +402,10 @@
       "art": "orcs/totem",
       "painted": true
     },
+    "orc-tower": {
+      "art": "orcs/orc-tower",
+      "painted": true
+    },
     "orc-wall": {
       "art": "orcs/bone-walls",
       "painted": true

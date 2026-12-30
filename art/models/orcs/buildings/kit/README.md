@@ -66,5 +66,10 @@ The Hovel (`../hovel.py`, T689): `straw` lays about 1,000 thin tufts pointed at 
 makes a ring of flat field stones. `cargo` "straw" of `b.crane` and `sheaf` in `site_orcs.py` are bundles of straw. The camera of the match stands 45 degrees
 round a building that is not turned: among the views `camera=45` shows it so, and a design turned by 45 shows its front there.
 
+The Orc Tower (`../orc_tower.py`, T690) has `window` and `door` of timber set in a round wall, `floor` round with a hatch and `horn` on a stub.
+`shaped_wall` takes a list of heights as `rows`, and `upright=True` for openings that stand over each other. New pictures, all from `clodwall.png`, which is
+cut out of the approved back view of the tower: `redwall`, `footwall` (dirty, red again at 1.8 m) and `bluewall` (from 1.2 to 3.0 m under a worn coat in the
+colour of the side), 3.6 m wide. They stand in the room `terrace` and `skull` gave up: only the Orchold uses those two, and it is not in the game yet:
+same scale, half the pixels. A beam of `darklog` needs its picture turned (`lengthwise`), or the grain runs across it.
 `thatch(b, place, slope, count, edge, at)` of `round.py` (T688) covers any round roof with thin golden straw, material `thatch`; under it `straw_dome(…, mat="thatch", tufts=False)`.
 First used by `../shamans_hut.py`, which also closes the straw round a horn that stands beside the middle.

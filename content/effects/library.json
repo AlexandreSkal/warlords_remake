@@ -134,14 +134,16 @@
       }
     },
     "boulder": {
-      "name": "Boulder of the Troll",
+      "name": "Boulder of the Troll and of the Orc Tower",
       "state": "made",
       "units": [
-        "orcs/troll"
+        "orcs/troll",
+        "orcs/orc-tower"
       ],
       "tells": "Who throws, and which one it hit.",
       "ours": [
         "The boulder he holds is the one that flies: brown stone, turning, low, with a thin tail of dust, as in WBC2. It leaves his left hand on the frame his clip shows.",
+        "The Orc Tower throws the same one, a little bigger: up and out over the horns of its top, then down outside its wall, also at one who stands at its foot.",
         "Where it strikes it throws up dust and clods no wider than the one it hits, drops, rolls a little, lies for a second and sinks into the ground. No flash, and nobody beside is hurt."
       ],
       "clips": [

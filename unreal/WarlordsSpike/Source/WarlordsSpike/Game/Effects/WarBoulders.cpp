@@ -9,6 +9,7 @@
 #include "Game/Effects/WarShafts.h"
 #include "Game/WarCatalog.h"
 #include "Game/Vision/WarSight.h"
+#include "Game/WarBody.h"
 #include "Game/WarMatch.h"
 #include "Game/WarTiming.h"
 #include "Misc/FileHelper.h"
@@ -47,6 +48,15 @@ void UWarBoulders::Initialize(FSubsystemCollectionBase& Collection)
 	for (const auto& Each : (*Own)->GetObjectField(TEXT("shooters"))->Values)
 	{
 		SizeOf.Add(FName(*FString(Each.Key)), float(Each.Value->AsNumber()));
+	}
+	const TSharedPtr<FJsonObject>* Towers = nullptr;
+	if ((*Own)->TryGetObjectField(TEXT("rims"), Towers))
+	{
+		for (const auto& Each : (*Towers)->Values)
+		{
+			const TSharedPtr<FJsonObject> Rim = Each.Value->AsObject();
+			Rims.Add(FName(*FString(Each.Key)), FVector2f(Rim->GetNumberField(TEXT("out")), Rim->GetNumberField(TEXT("up"))));
+		}
 	}
 	Missiles->OnEnd.AddUObject(this, &UWarBoulders::Ended);
 }
@@ -93,6 +103,35 @@ TStatId UWarBoulders::GetStatId() const
 bool UWarBoulders::Draws(const FWarShot& Shot) const
 {
 	return Shot.By.Sheet && Shot.Kind && Shot.Kind->Id == TEXT("rock") && SizeOf.Contains(Shot.By.Sheet->Id);
+}
+
+const FVector2f* UWarBoulders::RimOf(const FWarShot& Shot) const
+{
+	const FVector2f* Rim = Shot.By.Sheet && Shot.By.Arms ? Rims.Find(Shot.By.Sheet->Id) : nullptr;
+	if (!Rim)
+	{
+		return nullptr;
+	}
+	const float Far = FVector::Dist2D(Shot.From, Shot.To), Up = Shot.From.Z - Shot.By.Arms->Leaves.Y + Rim->Y;
+	return Far > Rim->X && Shot.At(Shot.Seconds * Rim->X / Far).Z >= Up ? nullptr : Rim;
+}
+
+FVector UWarBoulders::Drawn(const FWarShot& Shot, float Time) const
+{
+	const FVector2f* Rim = RimOf(Shot);
+	if (!Rim)
+	{
+		return Shot.At(Time);
+	}
+	// Up and out over the rim, then down as a thing that falls. In the same time, however near, and never closer to the wall than its foot.
+	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
+	const float Out = Rim->X, Far = FMath::Max(float(FVector::Dist2D(Shot.From, Shot.To)), Out), Over = FMath::Min(Out / Far, 0.45f);
+	const float Top = Shot.From.Z - Shot.By.Arms->Leaves.Y + Rim->Y, Part = Shot.Seconds > 0.f ? FMath::Clamp(Time / Shot.Seconds, 0.f, 1.f) : 1.f;
+	const bool bUp = Part < Over;
+	const float Now = bUp ? Part / Over : (Part - Over) / (1.f - Over);
+	FVector At = Shot.From + Way * (bUp ? Out * Now : FMath::Lerp(Out, Far, Now));
+	At.Z = bUp ? FMath::Lerp(Shot.From.Z, double(Top), double(1.f - FMath::Cube(1.f - Now))) : FMath::Lerp(double(Top), Shot.To.Z, double(Now * Now));
+	return At;
 }
 
 int32 UWarBoulders::Seen() const
@@ -243,6 +282,19 @@ void UWarBoulders::Trail(const FBoulder& One, const FVector& Was)
 	}
 }
 
+void UWarBoulders::Trail(FBoulder& One, const FVector& Was, const FWarShot& Shot, float Before)
+{
+	const FVector There = One.At;
+	const int32 Pieces = RimOf(Shot) ? 8 : 1;
+	FVector Last = Was;
+	for (int32 Piece = 1; Piece <= Pieces; ++Piece)
+	{
+		One.At = Piece == Pieces ? There : Drawn(Shot, FMath::Lerp(Before, One.Seen, float(Piece) / Pieces));
+		Trail(One, Last);
+		Last = One.At;
+	}
+}
+
 void UWarBoulders::Tick(float DeltaTime)
 {
 	WAR_TIME(Boulders);
@@ -266,11 +318,13 @@ void UWarBoulders::Tick(float DeltaTime)
 		}
 		FBoulder& One = Boulders[Index];
 		const FVector Was = One.At, Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		One.At = Shot.At(Shot.Seen);
+		const float Before = One.Seen;
+		One.Seen = Shot.Seen;
+		One.At = Drawn(Shot, One.Seen);
 		One.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, Way).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Tumbles * DeltaTime) * One.Turn;
 		const bool bHidden = UWarSight::Hides(GetWorld(), One.At);
 		Show(Index, bHidden);
-		if (!bHidden) { Trail(One, Was); }
+		if (!bHidden) { Trail(One, Was, Shot, Before); }
 	}
 	bool bPushed = false;
 	for (int32 Index = 0; Index < Boulders.Num(); ++Index)
@@ -323,19 +377,29 @@ void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
 		return;
 	}
 	FBoulder& One = Boulders[Index];
-	const float Over = UWarShafts::SeenToStrike(Shot);
-	One.At = Shot.At(Over);
+	float Over = UWarShafts::SeenToStrike(Shot);
+	const bool bRim = RimOf(Shot) != nullptr;
+	if (const UWarBody* Hit = bRim && !Shot.Struck.IsEmpty() ? Shot.Struck.CreateConstIterator()->Get() : nullptr)
+	{
+		Over = Hit->DistanceTo(Shot.To) <= 60.f ? Shot.Seconds : Over; // from above it comes down on him, not on his near side
+	}
+	const FVector Was = One.At;
+	const float Before = One.Seen;
+	One.Seen = FMath::Max(Over, Before);
+	One.At = Drawn(Shot, Over);
+	if (bRim && !UWarSight::Hides(GetWorld(), One.At)) { Trail(One, Was, Shot, Before); }
 	One.State = EState::Falls;
 	One.Since = GetWorld()->GetTimeSeconds();
 	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
 	One.bMissed = Shot.Struck.IsEmpty();
 	if (One.bMissed) // the rule ends its way at the height of a breast; to be seen it goes on until it meets the ground
 	{
-		One.Speed = (Shot.At(Over) - Shot.At(Over - 0.02f)) / 0.02f;
+		One.Speed = ((One.At - Drawn(Shot, Over - 0.02f)) / 0.02f).GetClampedToMaxSize(3000.0);
 		return;
 	}
 	// Off somebody it drops before his feet.
-	One.Speed = Way * -FMath::FRandRange(50.f, 110.f) + Side * FMath::FRandRange(-90.f, 90.f) - FVector(0.f, 0.f, 60.f);
+	One.Speed = Way * FMath::FRandRange(50.f, 110.f) * (bRim && FVector::Dist2D(One.At, Shot.From) < 350.0 ? 1.f : -1.f) + // not back into the wall it came over
+		 Side * FMath::FRandRange(-90.f, 90.f) - FVector(0.f, 0.f, 60.f);
 	if (!UWarSight::Hides(GetWorld(), One.At))
 	{
 		Knock(One.At, Way, 1.f);

@@ -18,7 +18,7 @@ bool FWarTrollBlowTest::RunTest(const FString&)
 	return true;
 }
 
-/** What flies is his boulder: it falls where it strikes, lies there and sinks. The tower of the Orcs keeps its own stone. */
+/** What flies is his boulder: it falls where it strikes, lies there and sinks. */
 WAR_TEST(FWarTrollBoulderTest, "Troll.Boulder")
 bool FWarTrollBoulderTest::RunTest(const FString&)
 {
@@ -40,7 +40,7 @@ bool FWarTrollBoulderTest::RunTest(const FString&)
 	TestEqual(TEXT("one boulder for one throw"), Boulders.Seen(), 1);
 	TestEqual(TEXT("it hurts only where it strikes"), Foe->Hits, 100000.f);
 	Shot.By.Sheet = nullptr;
-	TestFalse(TEXT("a rock of a tower is not his"), Boulders.Draws(Shot));
+	TestFalse(TEXT("a rock nobody threw is not his"), Boulders.Draws(Shot));
 	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 4.f);
 	TestTrue(TEXT("it struck"), Foe->Hits < 100000.f);
 	Troll->Hurt(1000000.f, nullptr);

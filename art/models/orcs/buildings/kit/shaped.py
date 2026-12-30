@@ -12,6 +12,7 @@ import math
 
 import numpy as np
 
+import textures
 from kit import UP, Face, halves, polygon, rnd, tube, unit, vec
 
 
@@ -37,20 +38,30 @@ def edge_of(place, a, wide):
     return at
 
 
-def shaped_wall(b, place, top, rows, n, hours, thick=.42, parts=5, mat="brick", seed=0, turns=3, holes=()):
-    """Rows laid one on the other, each in parts that come one after the other round it, so that a wall half up ends in steps of brick.
+def shaped_wall(b, place, top, rows, n, hours, thick=.42, parts=5, mat="brick", seed=0, turns=3, holes=(), upright=False):
+    """rows: how many, or their heights from 0 to top. upright: the sides of a hole keep their angle, for holes over each other on a wall that leans. Rows laid one on the other, each in parts that come one after the other round it, so that a wall half up ends in steps of brick.
     holes: (a, half its width, from height, to height). turns: how often the picture goes round, a whole number."""
     g, tile = rnd(top, n, seed), 4.2
+    heights = None if isinstance(rows, int) else list(rows)
+    rows = rows if heights is None else len(heights) - 1
+    level = lambda h: top * h / rows if heights is None else heights[h]  # noqa: E731
     marks = []                                                      # (order, angle at a height, the hole that begins there)
-    for h, (a, half, _, _) in enumerate(holes):
+    wide = []                                                       # upright: the angles each hole takes
+    for h, (a, half, z0, z1) in enumerate(holes):
         l, r, m = edge_of(place, a, -half), edge_of(place, a, half), max(1, round(half * 2 / .8))
+        if upright:
+            wide.append((l((z0 + z1) / 2), r((z0 + z1) / 2)))
+            marks += [(v % math.tau, lambda z, v=v: v, None) for v in wide[-1]]
+            continue
         for k in range(m + 1):
             f = lambda z, l=l, r=r, t=k / m: mix(l(z), r(z), t)  # noqa: E731
             marks.append((f(0) % math.tau, f, h if k < m else None))
     clear = [(min(edge_of(place, a, -w)(z) for z in (0, top)), max(edge_of(place, a, w)(z) for z in (0, top))) for a, w, _, _ in holes]
+    if upright:                                                     # the columns go on through a hole, but for one close to its side
+        clear = [(v, v) for q in wide for v in q]
     for i in range(n):
         v = i * math.tau / n
-        if all((v - lo + .08) % math.tau > hi - lo + .16 for lo, hi in clear):
+        if all((v - lo + (.05 if upright else .08)) % math.tau > hi - lo + (.10 if upright else .16) for lo, hi in clear):
             marks.append((v, lambda z, v=v: v, None))
     marks.sort(key=lambda q: q[0])
     n = len(marks)
@@ -59,14 +70,24 @@ def shaped_wall(b, place, top, rows, n, hours, thick=.42, parts=5, mat="brick", 
     cut = [round(n * k / parts) for k in range(parts + 1)]
     jag = g.uniform(-.05, .05, (rows + 1, n))
     jag[0] = jag[-1] = 0
+    if heights:                                                     # level where the picture begins again: a face across it would be moved on it
+        step = textures.REGIONS[mat][4] / 2                      # and half way, where another picture may begin
+        jag[[i for i, h in enumerate(heights) if abs(h / step - round(h / step)) < 1e-6]] = 0
+
+    def hole_at(j, z):
+        """The hole that column j has between the heights z, two rows of two corners."""
+        if not upright:
+            return holes[marks[j % n][2]] if marks[j % n][2] is not None else None
+        v = angle(j % n, 0) / 2 + angle(j % n + 1, 0) / 2
+        return next((h for h, (l, r) in zip(holes, wide) if (v - l) % math.tau < r - l and h[2] < max(z[1]) and h[3] > min(z[0])), None)
     for r in range(rows):
         first = int(g.integers(n))
         for k in range(parts):
             faces = []
             for i in range(cut[k], cut[k + 1]):
                 j = (first + i) % n
-                z = [[top * h / rows + jag[h][q % n] for q in (j, j + 1)] for h in (r, r + 1)]
-                hole = holes[marks[j][2]] if marks[j][2] is not None else None
+                z = [[level(h) + jag[h][q % n] for q in (j, j + 1)] for h in (r, r + 1)]
+                hole = hole_at(j, z)
                 spans = [(z[0], z[1], False)]
                 if hole and hole[2] < max(z[1]) and hole[3] > min(z[0]):
                     spans = [([*z[0]], [hole[2]] * 2, False), ([hole[3]] * 2, [*z[1]], True)]
@@ -83,13 +104,13 @@ def shaped_wall(b, place, top, rows, n, hours, thick=.42, parts=5, mat="brick", 
                     faces.append(Face([out[3], out[2], inn[2], inn[3]], flat, None, mat))
                     if above:
                         faces.append(Face([inn[0], inn[1], out[1], out[0]], flat[::-1], None, mat))
-                    ends = marks[j - 1][2] is not None and not hole, marks[(j + 1) % n][2] is not None and not hole
+                    ends = hole_at(j - 1, z) is not None and not hole, hole_at(j + 1, z) is not None and not hole
                     if i == cut[k] or ends[0]:
                         faces.append(Face([inn[0], out[0], out[3], inn[3]], [(0, lo[0]), (thick, lo[0]), (thick, hi[0]), (0, hi[0])], None, mat))
                     if i == cut[k + 1] - 1 or ends[1]:
                         faces.append(Face([out[1], inn[1], inn[2], out[2]], [(0, lo[1]), (thick, lo[1]), (thick, hi[1]), (0, hi[1])], None, mat))
             if faces:                                               # laid on from below: nothing hangs in the air when the work stops
-                b.put(mat, faces, "wall", mix(*hours, (r + k / parts) / rows)).rise = top / rows - .02
+                b.put(mat, faces, "wall", mix(*hours, (r + k / parts) / rows)).rise = level(r + 1) - level(r) - .02
 
 
 def loop(b, mat, points, r, n=5, phase="trim", at=None):

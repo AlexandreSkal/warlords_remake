@@ -588,7 +588,8 @@
    "footprint": {
     "width": 3,
     "depth": 3,
-    "shape": [".#.", "###", ".#."]
+    "shape": [".#.", "###", ".#."],
+    "over": {"front": 0.45, "back": 0.45, "sides": 0.45}
    },
    "garrison": 4,
    "heroBuilds": false,

@@ -1316,7 +1316,8 @@
          "how": "part",
          "own": "cracked trunk in lengths, ogre skull with embers (ogre_skull.npz, one Tripo model; the Bone Walls can take it), blue band (totem.py)"
         },
-        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" }
+        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" },
+        { "building": "bwto", "name": "Orc Tower", "how": "part", "own": "lumpy round wall with openings over each other (kit/shaped.py), round floor with a hatch, timber window and door, horns on stubs (orc_tower.py); pictures redwall, footwall, bluewall" }
       ]
     }
   ]

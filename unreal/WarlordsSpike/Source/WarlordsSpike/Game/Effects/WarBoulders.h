@@ -22,6 +22,8 @@ class WARLORDSSPIKE_API UWarBoulders : public UTickableWorldSubsystem
 public:
 	/** Its shooter throws a boulder, so nobody else draws this shot. */
 	bool Draws(const FWarShot& Shot) const;
+	/** Where it is seen after Time. As the rules fly it, but one from a tower goes over its rim first and falls outside its wall (T690). */
+	FVector Drawn(const FWarShot& Shot, float Time) const;
 	/** Those in the air and on the ground. */
 	int32 Seen() const;
 	/** How deep two on the ground are in each other, cm; 0 when they only touch. */
@@ -47,6 +49,7 @@ private:
 		float Size = 55.f;                                           // cm across
 		double Since = 0.0;                                          // seconds of the world when State began
 		bool bSinks = false;
+		float Seen = 0.f;     // seconds of its way, while it flies
 		bool bMissed = false; // it hit nobody and has not come to the ground yet
 	};
 
@@ -56,8 +59,12 @@ private:
 	bool Part(int32 Index);
 	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
 	void Roll(FBoulder& One, float DeltaTime);
+	/** The rim it has to clear on this throw; null when it does by itself, or has none. */
+	const FVector2f* RimOf(const FWarShot& Shot) const;
 	/** The dirt that hangs on it in the air, on the way from Was. */
 	void Trail(const FBoulder& One, const FVector& Was);
+	/** The same along the way it is drawn, which bends: straight from frame to frame it would cut through a rim. */
+	void Trail(FBoulder& One, const FVector& Was, const FWarShot& Shot, float Before);
 	float GroundAt(const FVector& At) const;
 	/** The earth it presses up as it begins to sink. */
 	void Rim(const FBoulder& One);
@@ -69,6 +76,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<AActor> Host;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Look;
 	TMap<FName, float> SizeOf; // by the shooter, cm
+	TMap<FName, FVector2f> Rims; // of a building: how far out and how high over its foot a boulder is clear of it, cm
 	TArray<FBoulder> Boulders; // one for each instance
 	float LiesFor = 0.f, SinksFor = 0.f, LandedAt = -1.f;
 };

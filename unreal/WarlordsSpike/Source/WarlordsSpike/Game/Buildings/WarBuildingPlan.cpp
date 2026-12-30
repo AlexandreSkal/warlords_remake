@@ -70,6 +70,7 @@ namespace
 			{
 				(*Over)->TryGetNumberField(TEXT("front"), Plan.OverFront);
 				(*Over)->TryGetNumberField(TEXT("back"), Plan.OverBack);
+				(*Over)->TryGetNumberField(TEXT("sides"), Plan.OverSides);
 			}
 		}
 		const int32 Deep = Type.Footprint.Y;
@@ -221,7 +222,7 @@ void FWarPlot::Limit(const FWarPlot& Other, FVector4f& Free) const
 FWarPlot FWarBuildingPlan::Plot(const FVector& Place, int32 Turns) const
 {
 	FWarPlot Made;
-	Made.Half = (FVector2D(Size) + FVector2D(OverFront + OverBack, 0.0)) * War::BuildCell() * 0.5;
+	Made.Half = (FVector2D(Size) + FVector2D(OverFront + OverBack, 2.0 * OverSides)) * War::BuildCell() * 0.5;
 	Made.Middle = FVector2D(Place) + War::Turned(FVector2D(OverFront - OverBack, 0.0) * War::BuildCell() * 0.5, Turns);
 	Made.Turns = Turns;
 	return Made;

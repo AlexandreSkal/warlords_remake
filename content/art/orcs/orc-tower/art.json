@@ -21,6 +21,26 @@
       "done": "2026-12-30T11:49:47.693Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:31:32.170Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T21:49:23.476Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T21:49:23.638Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T21:49:23.821Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -164,6 +184,981 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:52.820Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 118790,
+              "sha256": "31f37b529eb92348e1ac5562acbfa586a1ae03cb3f9e6ea8084b17c593af49d2"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 191178,
+              "sha256": "0627fec730efbddd1d84fec79a7c6ce4cc812165be77f5474fe3a56ce621baf3"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "orc-tower",
+              "art": "orcs/orc-tower",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer passed the painted drawing: reads as the Orc Tower at card size; remarks: windows look like panes, no spike in the hatch",
+            "date": "2026-12-30T19:12:29.893Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "concept/stage-1": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:28.105Z",
+          "author": "claude",
+          "note": "The work at 0.175 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1481346,
+              "sha256": "3c2e44ac3c38cad8491bc4da91b07c0ac7bcf638935e8357ce92307876f95084"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558157,
+              "sha256": "ebbe410f27cbb6b180428b0c0bd541bc19e08f10328dc70b3e46877ac1e9d0cc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:28:20.145Z",
+          "author": "claude",
+          "note": "The work at 0.175 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1456033,
+              "sha256": "d055e16fd30dec04cc91812742897c08793882424b97363282cb539fb96a9a86"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 622995,
+              "sha256": "e7ec419b4b39c3bbd5d43b09a7b648aaa01b53bd6077a8b2f938126e2d4c4c67"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:31.885Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:28.264Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2668811,
+              "sha256": "aea4f7184035028ee7081c41470b65ab728fa3d04a01ab98f93f979d62d18086"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2551363,
+              "sha256": "f4eb0c1b471d02460a9f8e2157a0f31f281958dbb5da7bc155c670d1e520df68"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2627854,
+              "sha256": "09274532ad7cb8c5e7bdf56ee22472fa07d4d493311c44011d43e0414d75dc38"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2572665,
+              "sha256": "bdb9fce99e44b532b5b551460f52667b06840f41c521ed21b30437954dcf89e0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:28:20.444Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2699174,
+              "sha256": "28e6974d7a57d102c331827ffb643512a40223c10c15fc9b8bf1033adc6f671a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2556965,
+              "sha256": "0eda9ff65626b4ca1815aa28f6570a8abbca4bc79a938f80277c4f684709b465"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2656778,
+              "sha256": "e2c3d4c841a170e4b58996c33335481f2366cd9eb11b84e66b558e07e6caa24f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2571784,
+              "sha256": "159117ad3e71096650d38a338bdaef55c2e5857192e5ff9a8b9a93c534eb9d79"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:32.008Z"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:29.464Z",
+          "author": "claude",
+          "note": "The work at 0.337 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1883586,
+              "sha256": "69bc9e3aa213319bb6031c8d7eefd28159dc1b9ccebc7ef019568b216ffa0514"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 590549,
+              "sha256": "c43ed3116484598b7e3faedc709c48358e49f3b19f39f207265d868169c7e8b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:28:22.429Z",
+          "author": "claude",
+          "note": "The work at 0.337 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1825493,
+              "sha256": "bcd172709e975ad3846a5240ab5c021fd8272383ad58b8246d83045fc2a59aa1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 653602,
+              "sha256": "0df7cc5cd96e5560acf5d5f9050f4aca6de895732c88985a3ecadce196769811"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:31.952Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:29.618Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3185918,
+              "sha256": "950e8cf2ba864faa6dfa21b434d8a1e593760336eabb71b5383fc2863610791a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2780247,
+              "sha256": "fce6e8ef49e8fff7d701e7d57bfa3d12f77418cc211d976193342e2fde9a3549"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3125168,
+              "sha256": "891e2b1e7628bc5b712b8462d96e5b84266b43235ab8bb30519658349d95b3a1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2820924,
+              "sha256": "aeb4a82a6022641273e03723938113de7acf2d21982bddad35af709883701d5e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:28:22.653Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3184690,
+              "sha256": "b408b383b28bef7a9e9fbf873032eaf0fecbfbd1187daafd7bf4dc335d344b6c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2764537,
+              "sha256": "4c145c76ca96990a45d17ca5bfe57d27c4a2e81bd57c0eaad6138089d815ad9b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3122748,
+              "sha256": "f3cce4501e05744c6129e0ce791962c1eef80048cf13958da00dcba8fd72e663"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2794972,
+              "sha256": "f045474f70bb2ff48586fef2ac3434effbc70254402d25b470bff33ac6ebb710"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall, foot, grain and horns of v001 fixed; footprint, material and sides match. Remarks for the model: door frame narrower and more worn, no gaps between the bricks of the stock",
+            "date": "2026-12-30T19:31:32.067Z"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:13.088Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1820338,
+              "sha256": "5902aba4778e1f8ce7b35763557fb73417a8c32da569166b3f1800b12a964f11"
+            },
+            {
+              "name": "orc-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10300464,
+              "sha256": "67ae2f905e7980f360e99b0e9c66361a0089fbce82a4289db1484b2fae06e70a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:21:43.631Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1817450,
+              "sha256": "017bdcc3ba1bd6a823494f42d22b5b615b1c86aa0bb288afb3ba5ad21e6f1e1e"
+            },
+            {
+              "name": "orc-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10339656,
+              "sha256": "a445d0a8a5eccbfe90fad3b1c8e17c939b9a28d13f0908a963999fd920651247"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:01.696Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1818509,
+              "sha256": "1c37e23403ab2d27fad5e06830d07b36c38a2b63049cd2ecee42f922feb2a9fa"
+            },
+            {
+              "name": "orc-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10438216,
+              "sha256": "e76a73576771e66485eaf0902cf08c8d6672d8a1e639cf477630b010aeaac8a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.107Z"
+          }
+        }
+      ],
+      "title": "Orc Tower: sólido"
+    },
+    "model/light": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:13.227Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2552258,
+              "sha256": "cd5cda04e3e4a08393e9afee3b3a7634aefb70f121c40fa3529d4b386ab8a4e6"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1807936,
+              "sha256": "60fd0101d4ac61dd4341bbb0a9b01ee9f4d3eae01b2dc36febf510517c3b4614"
+            },
+            {
+              "name": "orc-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7116824,
+              "sha256": "56d3226c6c12d0954ebff1a84c8aae1a3f22faee7377dcfae9d328d40e63738e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:21:43.776Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2551080,
+              "sha256": "5a0685974959505cb717df61b24130eebaba8a2fc7122a4cdd0d0128921c3710"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 557285,
+              "sha256": "a14cde00382c47230106ee9ad8ddf90b76f082e0a4412cd48a011ecfb26f4fe7"
+            },
+            {
+              "name": "orc-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7108956,
+              "sha256": "2f81626bc2c23a574f752cb0f755b7132568cd85d9cc221b5ec74d60c66fc6e5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.063Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2550072,
+              "sha256": "40094ffb84280c43c3b9e883d80c20a20eb2a88763ab033f02a9c1196c14b5ec"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 556848,
+              "sha256": "bd5a98c40c8492712df1f05e5caf230e484c0ec833b375f41b62ec70205be125"
+            },
+            {
+              "name": "orc-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7162448,
+              "sha256": "fc1b206f21d3388439920724fbef9b7e73e17f3868a317d2ddeece1f7a0d4657"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.168Z"
+          }
+        }
+      ],
+      "title": "Orc Tower pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:13.558Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.175, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2334284,
+              "sha256": "a0d7aa46beebe3b291e7842f9691358f6e11c40156f8dcb35cb886b1c9d53a47"
+            },
+            {
+              "name": "orc-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7003524,
+              "sha256": "675390f0aab92d7f3f5c047a49dafa18feb5a03a9d51c00ae026c3a3f827fb8e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:21:44.066Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.175, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2334452,
+              "sha256": "d1bea35afddf18749ea97fa74fad70ca37f7e6cdf2ba5ac1ebc161f12830b9fc"
+            },
+            {
+              "name": "orc-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7004628,
+              "sha256": "f4d76e7f3e7af032e0f8bbb739d1f012295c82054ae7ae7675e5e897960aa4d7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.582Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.175, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2333602,
+              "sha256": "624654abb58473771ad3ebceabdfe479ffe066ab6d0189721a2c7010770c89c1"
+            },
+            {
+              "name": "orc-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7018236,
+              "sha256": "7da7cad21f59601ab6ca0e38d1aaae56b336d172fc87dd66880332f72229dd05"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.226Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:13.727Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.337, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2371922,
+              "sha256": "69d3b171c20aa8df1ee3ba3990806066f885a5d19722b4cd0ae79b77095b4ff5"
+            },
+            {
+              "name": "orc-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7350324,
+              "sha256": "b22eea94dd30a5aaaa501982f95aa628544f2b3d8e682ba0c4dba378f55ee097"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:21:44.235Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.337, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2375893,
+              "sha256": "0b2b850bf0562735a2f7068e57bcd59a8aaf0cb3a456a67473336dac7d78515f"
+            },
+            {
+              "name": "orc-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7351428,
+              "sha256": "95d53287f4660356a91e87307f6c81aa64ae1f862e6f39cc9ad6889dc3f8b668"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.914Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.337, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373930,
+              "sha256": "715f8e1ab20bcca342f9570243af097568dc5e01feb8b26c9df51a12995f4b8f"
+            },
+            {
+              "name": "orc-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7381596,
+              "sha256": "18be470b7880a19d116112630715833036cb24d2a11bba8b73d892bf13c88f45"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside the limits; holes of v001 and v002 gone, windows dark, parts and sides as the approved views",
+            "date": "2026-12-30T21:49:23.285Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:36:13.874Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 858094,
+              "sha256": "1f3d032c32b492e906a12b8b7e71d5e33b199c81076ac5e2559b3fd851fb3116"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:21:44.417Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 869681,
+              "sha256": "4cdbadb8296234f42d3da6cf3cbfd7c28d91d88b9278fa45d33b1bd2a982d836"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:03.233Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 867223,
+              "sha256": "5e31b97274eb7bcf75a5447b05c9829d9372a5b7a23376c91044ec8a7f4b6dbc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to finished tower, one progress number; the load of the crane touches neither wall nor stock",
+            "date": "2026-12-30T21:49:23.348Z"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:24:20.828Z",
+          "author": "claude",
+          "note": "The boulder of the Troll (T679), 60 cm, from over the rim; scene warlords.Effect orc-tower",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 699842,
+              "sha256": "b34465de284a9be7b1fc567fd87cb11d6d2f84002c9c11fd8b2a214f3c0d9c2c"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773358,
+              "sha256": "aad9fa06979fb4c6e744af0807a634cc5e0434af65f9374c3d531ac662b0827c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Pedra atirada do topo"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:24:20.949Z",
+          "author": "claude",
+          "note": "A real match, camera of the game; in-game.mp4 is the construction, in-game-throw.mp4 the tower throwing at Dwarves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4048286,
+              "sha256": "f688ae90edbaec3bd48f0e9b60a0394f22c13a8ebe51563d2dbc009d0d13d7ab"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3840740,
+              "sha256": "b39725e83998bdeb56916d98ff84e3e7b51358f3f95195504387c35dbc6d2da7"
+            },
+            {
+              "name": "in-match-throw.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3946483,
+              "sha256": "aa44f4291fea18bf6fcb8ee31a42cec4c3eb3e00425aa8e97f7f5a1278432069"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4185650,
+              "sha256": "72a131e3da2fbe449256b4b1badabb3c0b8e7ca91dfc906309ee67f8b85b9efd"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4150569,
+              "sha256": "32a12278bf29a5ac1424132eb22fa52eb1e6cb3e6a6b2a4c09f45bf928119345"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4251659,
+              "sha256": "f104986dae89efba9ed8f37d28dcac53a8097dbcd3c545dbd9721c096cbd1d2a"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1878135,
+              "sha256": "73e4c4a16a7522125ba48322038675d0f2b6d8f74d4f9aebb58b178a6edaf7d4"
+            },
+            {
+              "name": "in-game-throw.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1868813,
+              "sha256": "8635816ff75e25cf5bbe75af7ccfbbdb264daa7198e5af3e9d18fd743244dc7c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Torre no jogo"
     }
   }
 }

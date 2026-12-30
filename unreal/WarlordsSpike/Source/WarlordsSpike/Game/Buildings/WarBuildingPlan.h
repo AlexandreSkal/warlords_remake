@@ -61,6 +61,8 @@ struct WARLORDSSPIKE_API FWarBuildingPlan
 	/** Cells the finished model reaches past its box before and behind it (T569). */
 	double OverFront = 0.0;
 	double OverBack = 0.0;
+	/** Likewise at each of its two sides (T690). */
+	double OverSides = 0.0;
 	/** Its level is that of the side's base: a Citadel. */
 	bool bBase = false;
 	/** What a Citadel adds to the army limit when the side has a higher one. */

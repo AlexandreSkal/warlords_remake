@@ -3,6 +3,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarBoulders.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreen.h"
@@ -507,6 +508,79 @@ bool FWarOrcsTowersTest::RunTest(const FString&)
 		const FVector Off = Each - Totem->Place();
 		TestTrue(FString(TEXT("out of the eyes, not of the back of the head: ")) + Off.ToString(), Off.X > 40.f && FMath::Abs(Off.Y) < 70.f);
 	}
+	return true;
+}
+
+/** The rock of the Orc Tower is the boulder of the Troll to look at, a little larger, and leaves from the top of the tower (T690). */
+WAR_TEST(FWarOrcsTowerBoulderTest, "Orcs.TowerBoulder")
+bool FWarOrcsTowerBoulderTest::RunTest(const FString&)
+{
+	FOrcFight Test;
+	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	UWarBuilding* Tower = Test.Building(TEXT("orc-tower"), 1, 0.f, 9000.f);
+	UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 900.f, 9000.f);
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 12.f);
+	if (!TestFalse(TEXT("the tower throws"), Missiles.InTheAir().IsEmpty()))
+	{
+		return false;
+	}
+	const FWarShot Shot = Missiles.InTheAir()[0];
+	TestTrue(TEXT("a boulder is drawn"), Boulders.Draws(Shot));
+	TestTrue(TEXT("from over its walls"), Shot.From.Z - Tower->Place().Z > 300.f);
+	Test.Run(0.1f);
+	TestEqual(TEXT("one for one throw"), Boulders.Seen(), 1);
+	const float Before = Foe->Hits;
+	Test.Until([&] { return Foe->Hits < Before; }, 6.f);
+	TestTrue(TEXT("and it strikes as before"), Foe->Hits < Before);
+	return true;
+}
+
+WAR_TEST(FWarOrcsTowerRimTest, "Orcs.TowerRim")
+bool FWarOrcsTowerRimTest::RunTest(const FString&)
+{
+	// The drum is 1.5 m from its middle to its side and 6.1 m high, the horns reach 7.1 m; a boulder is 0.6 m across.
+	FOrcFight Test;
+	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	const UWarBuilding* Tower = Test.Building(TEXT("orc-tower"), 1, 0.f, 9000.f);
+	Test.Dummy(TEXT("dwarf-infantry"), 2, 215.f, 9000.f);
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 12.f);
+	if (!TestFalse(TEXT("the tower throws at one who stands at its foot"), Missiles.InTheAir().IsEmpty()))
+	{
+		return false;
+	}
+	const FWarShot Thrown = Missiles.InTheAir()[0];
+	const FVector Foot = Tower->Place();
+	int32 InWall = 0, InHorns = 0, Leaps = 0, Astray = 0;
+	for (const float Far : {120.f, 170.f, 215.f, 300.f, 450.f, 700.f, 1000.f, 1300.f, 1700.f, 2400.f})
+	{
+		for (int32 Turn = 0; Turn < 16; ++Turn)
+		{
+			FWarShot Shot = Thrown;
+			Shot.Struck.Reset();
+			Shot.To = Foot + FVector(Far, 0.f, 0.f).RotateAngleAxis(Turn * 22.5f, FVector::UpVector) + FVector(0.f, 0.f, 80.f);
+			Shot.Seconds = FVector::Dist2D(Shot.From, Shot.To) / Shot.Kind->Speed;
+			FVector Was = Boulders.Drawn(Shot, 0.f);
+			for (int32 Part = 0; Part <= 200; ++Part)
+			{
+				const FVector At = Boulders.Drawn(Shot, Shot.Seconds * Part / 200.f);
+				const double Out = FVector::Dist2D(At, Foot), Up = At.Z - Foot.Z;
+				InWall += Out < 178.0 && Up < 640.0;
+				InHorns += Out > 150.0 && Out < 188.0 && Up < 730.0;
+				Leaps += FVector::Dist(At, Was) > 60.0;
+				Was = At;
+			}
+			Astray += FVector::Dist2D(Was, Shot.To) > 80.0 || FMath::Abs(Was.Z - Shot.To.Z) > 1.0;
+		}
+	}
+	TestEqual(TEXT("never in the wall or under the rim"), InWall, 0);
+	TestEqual(TEXT("over the horns"), InHorns, 0);
+	TestEqual(TEXT("in one line"), Leaps, 0);
+	TestEqual(TEXT("down where it was thrown"), Astray, 0);
+	FWarShot Other = Thrown;
+	Other.By.Sheet = Test.Combat.Fighter(*Test.Unit(TEXT("troll"), 1, -9000.f, 0.f)).Sheet;
+	TestTrue(TEXT("that of a Troll flies as the rules say"), Boulders.Drawn(Other, Other.Seconds * 0.4f).Equals(Other.At(Other.Seconds * 0.4f)));
 	return true;
 }
 
