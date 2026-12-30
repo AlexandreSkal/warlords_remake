@@ -7,8 +7,8 @@
   "unitId": "giant",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Placas de Ouro e Chifres"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -96,8 +96,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -131,8 +131,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -187,8 +187,8 @@
       ]
     },
     "concept/mace": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -223,8 +223,8 @@
       "title": "Mace"
     },
     "views/mace": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -264,6 +264,28 @@
         }
       ],
       "title": "Mace"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:41.778Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:41.924Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:42.193Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:42.397Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

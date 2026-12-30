@@ -7,8 +7,8 @@
   "unitId": "gobshooter",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Besta que Atira Goblins"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -96,8 +96,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -150,6 +150,18 @@
           "code": "VA01"
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:44.570Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:44.694Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
