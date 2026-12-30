@@ -37,6 +37,9 @@ What is behind the panels, one set for each civilization, in the Hub as `content
 
 - Humans (T607): the same script with a look in front of the scene, `humans-lion/sheet` (chosen), `humans-rose/...`, `humans-cloth/...`; the folder of
   textures also needs `lion.png` of `art/models/humans/buildings/`. The cards of the mock-up stay those of the Dwarves, as stand-ins.
+- Orcs (T693): `relief_orcs.py`, called by `relief.py` for `orcs-sun/sheet` (chosen: the black sun on laced hides), `orcs-skull/...`, `orcs-palisade/...`.
+  It takes the pictures of the Orc building kit from `warlords-media` and needs no folder of textures (`-`). The sign never has blue behind it, for a panel does
+  not know the colour of its player. Its small sign in `well` and `army` stands in the corner that the words leave free.
 
 In the game (T554): copy the shades of `panels-<race>.css` to `content/ui/make_panel_art.py` (its metal colours go to `METAL`, its hero to `HERO`, a pale stone is darkened in `LIGHT`,
 its shades to `SHADES`), render `game-sheet` 860x772, for the hero sheet of the match has no bag, and run
