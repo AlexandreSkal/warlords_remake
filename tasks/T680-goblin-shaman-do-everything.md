@@ -1,7 +1,7 @@
 ---
 id: T680
 title: Goblin Shaman of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: blocked
 implementer: claude
 reviewer: owner
 branch: claude/T680-goblin-shaman-do-everything
@@ -13,8 +13,8 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: decide on the 3D of the Shaman, refused three times (hair, buckle); see "What the reviewer refused in v003"
 ---
 
 ## Goal
@@ -49,8 +49,13 @@ The reviewer passed this list. No Tripo run.
       The attack adapts `dwarves/runelord animation/attack@v002` (WBC2 sheet `AONXf`).
 - [ ] Unreal: waits for 3D, rig and animation.
 - [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
-- [ ] picture: waits for the image tool, which has been at its limit.
-- [ ] VFX: code of Lightning, Berserker, Light/Darkness and the shot from the staff written; see below.
+- [x] picture: `picture/card` v001 approved, in the game. Its first drawing was refused (feather cut by the edge, torn ears, no cord on the staff).
+- [ ] VFX: `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
+      (`Warlords.Game.Effects.Shaman`); `vfx/attack` waits for his model in Unreal, to be filmed with him. "Effects" in `unreal/NOTES.md`.
+      The place where the shot leaves the staff (`magic`, `staffs` in `content/effects/settings.json`) was measured on clips of v003: check it with the new rig.
+      Seen in the scenes `lightning`, `berserker` and `light-darkness` with a stand-in; time of a frame not measured.
+
+Editable files of the refused v003, a start for v004: `~/Projects/warlords-media/orcs/t680/`.
 
 The changed kit (`hang.py`, `rig.py`, `make_clips.py`, `verify.py`) was run again on the approved Goblin: `RESULT passed`, so other units keep theirs.
 
@@ -70,4 +75,4 @@ Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn
 
 ## Next
 
-New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, picture and effect in the order of the "Do everything" run.
+New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, then the film of the effect, in the order of the "Do everything" run.
