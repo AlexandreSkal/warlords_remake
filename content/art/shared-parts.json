@@ -827,21 +827,21 @@
     {
       "id": "four-legs",
       "name": "Beasts on four paws",
-      "summary": "One skeleton with paws and one set of clips. The War Dog is the first one to be rigged.",
+      "summary": "One skeleton with paws and one set of clips: the wolf of the Wolfrider (T677), riding kit with elbow, jaw and GAIT.",
       "base": {
-        "art": "barbarians/war-dog",
+        "art": "orcs/wolfrider",
         "slot": "rig/body"
       },
       "uses": [
         {
           "unit": "war-dog",
           "how": "motion",
-          "own": "first of the group"
+          "own": "stripes and spots, no rider"
         },
         {
           "unit": "wolfrider",
           "how": "motion",
-          "own": "the wolf, larger, with a rider"
+          "own": "first of the group; a rider on it"
         },
         {
           "unit": "basilisk",
