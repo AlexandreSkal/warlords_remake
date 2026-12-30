@@ -49,8 +49,8 @@ private:
 	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
 	void Roll(FBoulder& One, float DeltaTime) const;
 	float GroundAt(const FVector& At) const;
-	/** Dust and earth thrown up at At; Size 1 is a blow on somebody. */
-	void Knock(const FVector& At, float Size);
+	/** Dust and earth thrown up at At and back along Way; Size 1 is a blow on somebody. */
+	void Knock(const FVector& At, const FVector& Way, float Size);
 
 	UPROPERTY(Transient) TObjectPtr<UWarMissiles> Missiles;
 	UPROPERTY(Transient) TObjectPtr<UWarEffects> Effects;

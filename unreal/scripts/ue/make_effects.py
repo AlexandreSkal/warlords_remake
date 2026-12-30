@@ -282,7 +282,8 @@ def boulder():
     skin = matgraph.import_textures({"T_FxBoulder": (path, "color")}, FOLDER[:-1])["T_FxBoulder"]
     unreal.EditorAssetLibrary.save_loaded_asset(skin)
     look = g.node(unreal.MaterialExpressionTextureSample, texture=skin)
-    g.out(look, MP.MP_BASE_COLOR, "RGB")
+    # as the one in his hand looks in the match, which the light there makes less yellow
+    g.out(g.op(unreal.MaterialExpressionMultiply, look, g.vector("Tint", (0.70, 0.71, 0.76)), "RGB"), MP.MP_BASE_COLOR)
     g.out(g.scalar("Rough", 0.95), MP.MP_ROUGHNESS)
     matgraph.finish(m)
 

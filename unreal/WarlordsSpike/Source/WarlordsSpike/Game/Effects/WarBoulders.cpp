@@ -189,7 +189,7 @@ void UWarBoulders::Tick(float DeltaTime)
 			New.Seconds = FMath::FRandRange(0.22f, 0.42f);
 			New.Size = One.Size * 0.3f;
 			New.Grown = One.Size * 0.75f;
-			New.Strength = 0.22f;
+			New.Strength = 0.4f;
 			if (FMath::FRand() < 0.15f)
 			{
 				New.Falls = 980.f;
@@ -239,11 +239,11 @@ void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
 		: Way * FMath::FRandRange(200.f, 290.f) + Side * FMath::FRandRange(-40.f, 40.f) + FVector(0.f, 0.f, 130.f);
 	if (!UWarSight::Hides(GetWorld(), One.At))
 	{
-		Knock(bStruck ? One.At : FVector(One.At.X, One.At.Y, GroundAt(One.At) + 12.f), bStruck ? 1.f : 0.65f);
+		Knock(bStruck ? One.At : FVector(One.At.X, One.At.Y, GroundAt(One.At) + 12.f), Way, bStruck ? 1.f : 0.65f);
 	}
 }
 
-void UWarBoulders::Knock(const FVector& At, float Size)
+void UWarBoulders::Knock(const FVector& At, const FVector& Way, float Size)
 {
 	for (int32 Index = 0; Index < 14; ++Index)
 	{
@@ -252,23 +252,23 @@ void UWarBoulders::Knock(const FVector& At, float Size)
 		FWarPuff New;
 		New.Kind = EWarPuff::Dust;
 		New.At = At + Out * 16.f * Size;
-		New.Speed = Out * FMath::FRandRange(50.f, 125.f) * Size;
+		New.Speed = (Out * FMath::FRandRange(40.f, 125.f) - Way * 45.f) * Size;
 		New.Seconds = FMath::FRandRange(0.45f, 0.85f);
 		New.Size = 26.f * Size;
 		New.Grown = FMath::FRandRange(48.f, 82.f) * Size;
 		New.Strength = FMath::FRandRange(0.55f, 0.95f);
 		Effects->Puff(New);
 	}
-	for (int32 Index = 0; Index < 20; ++Index)
+	for (int32 Index = 0; Index < 26; ++Index)
 	{
 		const float Turn = FMath::FRand() * UE_TWO_PI;
 		FWarPuff New; // clods of earth, a few large ones and many small
 		New.Kind = EWarPuff::Dust;
 		New.At = At + FMath::VRand() * 12.f * Size;
-		New.Speed = FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * FMath::FRandRange(30.f, 150.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(120.f, 330.f) * Size);
+		New.Speed = FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * FMath::FRandRange(30.f, 150.f) * Size - Way * 70.f * Size + FVector(0.f, 0.f, FMath::FRandRange(120.f, 330.f) * Size);
 		New.Falls = 980.f;
 		New.Seconds = FMath::FRandRange(0.45f, 0.75f);
-		New.Size = New.Grown = (Index < 4 ? FMath::FRandRange(11.f, 16.f) : FMath::FRandRange(3.f, 8.f)) * Size;
+		New.Size = New.Grown = (Index < 3 ? FMath::FRandRange(8.f, 10.f) : FMath::FRandRange(2.f, 6.f)) * Size;
 		New.Strength = 2.f;
 		Effects->Puff(New);
 	}
