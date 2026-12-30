@@ -26,6 +26,21 @@
       "done": "2026-12-30T21:45:58.128Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:17:27.357Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:17:27.519Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:17:27.686Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -742,8 +757,8 @@
       "title": "Muro de ossos: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -821,14 +836,19 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Bones and ropes of the gate leaves whole on both faces, no holes, within the limits",
+            "date": "2026-12-30T22:17:27.151Z"
+          }
         }
       ],
       "title": "Muro de ossos pronto para o jogo"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -850,7 +870,12 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "One progress number, agrees with both stages, empty ground to finished wall",
+            "date": "2026-12-30T22:17:27.223Z"
+          }
         }
       ],
       "title": "Construção"
