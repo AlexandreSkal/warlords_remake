@@ -1045,6 +1045,120 @@
         }
       ],
       "title": "Construção"
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:24:20.828Z",
+          "author": "claude",
+          "note": "The boulder of the Troll (T679), 60 cm, from over the rim; scene warlords.Effect orc-tower",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 699842,
+              "sha256": "b34465de284a9be7b1fc567fd87cb11d6d2f84002c9c11fd8b2a214f3c0d9c2c"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773358,
+              "sha256": "aad9fa06979fb4c6e744af0807a634cc5e0434af65f9374c3d531ac662b0827c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Pedra atirada do topo"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:24:20.949Z",
+          "author": "claude",
+          "note": "A real match, camera of the game; in-game.mp4 is the construction, in-game-throw.mp4 the tower throwing at Dwarves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4048286,
+              "sha256": "f688ae90edbaec3bd48f0e9b60a0394f22c13a8ebe51563d2dbc009d0d13d7ab"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3840740,
+              "sha256": "b39725e83998bdeb56916d98ff84e3e7b51358f3f95195504387c35dbc6d2da7"
+            },
+            {
+              "name": "in-match-throw.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3946483,
+              "sha256": "aa44f4291fea18bf6fcb8ee31a42cec4c3eb3e00425aa8e97f7f5a1278432069"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4185650,
+              "sha256": "72a131e3da2fbe449256b4b1badabb3c0b8e7ca91dfc906309ee67f8b85b9efd"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4150569,
+              "sha256": "32a12278bf29a5ac1424132eb22fa52eb1e6cb3e6a6b2a4c09f45bf928119345"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4251659,
+              "sha256": "f104986dae89efba9ed8f37d28dcac53a8097dbcd3c545dbd9721c096cbd1d2a"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1878135,
+              "sha256": "73e4c4a16a7522125ba48322038675d0f2b6d8f74d4f9aebb58b178a6edaf7d4"
+            },
+            {
+              "name": "in-game-throw.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1868813,
+              "sha256": "8635816ff75e25cf5bbe75af7ccfbbdb264daa7198e5af3e9d18fd743244dc7c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Torre no jogo"
     }
   }
 }
