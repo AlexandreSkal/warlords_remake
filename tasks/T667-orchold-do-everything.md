@@ -44,8 +44,35 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orchold with its five levels, all 
 
 ## Done and next
 
-- [ ] Views 1 to 3, stages 1 and 2
-- [ ] Models, five levels
-- [ ] Animation, five levels
-- [ ] Unreal, five levels
-- [ ] Effects, if any
+| Part | State |
+|---|---|
+| Four sides, level 1 (`views/body` v004) | approved by the reviewer |
+| Half built (`concept/stage-2` v003) | approved by the reviewer |
+| Foundation (`concept/stage-1`, `views/stage-1` v003), sides of half built (`views/stage-2` v003) | refused a third time, **stopped**: a wedge missing in the mound, uneven top, treadwheel cut by the edge of the picture. All mended in the code since, not published |
+| Sides of levels 2 and 3 (`views/level-2`, `views/level-3` v004) | refused a third time, **stopped**, see "For the owner". Slits in the terrace, holes under the ridge and a floating brick corner are mended in the code, not published |
+| Model of level 1 | `body`, `light`, `stage-2` v003 approved by the reviewer; `stage-1` waits for its drawing |
+| Effects | none needed: no attack, no spells, its hearth is burnt out. `vfx/attack` stays empty |
+
+The code builds all five levels, their works and light models already (9,749 to 11,952 triangles, limit 15,000).
+
+## For the owner
+
+1. **Door of levels 2 to 5: front or left side?** The front drawings show door and pergola in front; the corner drawings and WBC2 have them on
+   the building's own left. The solids follow the front drawing. The answer decides the sides, models, works and Unreal of levels 2 to 5.
+2. The solids are plainer, cleaner and more orange than the painted sheets.
+3. Is level 1, 16 to 18 m wide, large enough beside the others?
+4. The skull is that of the Minotaur's staff made over: narrower than in the sheet.
+
+## Checks
+
+- `verify_move.py` on all five: worst 0.11 mm. `check_scaffold.py` levels 1 to 4: nothing touches; on level 5 only feet on the hides. `check_backs.py`
+  level 1: 67 of 194,059 rays, below the limit of 0.05 %.
+- The scripts of the Humans are shared and were changed: their Stables come out the same (points to 1e-14, pictures to 4e-5).
+- `npm test` in `hub/`: 414 pass.
+
+## How to go on
+
+1. `kit/run.py work orchold <level> <work>`, `show`, `export glb` (`kit/README.md`), then `art/concepts/orcs/buildings/publish.sh orchold Orchold <work> views 1`
+   for the mended stages.
+2. After the answer about the door: move it in `orchold.py`, sides of levels 2 and 3 again, then models and films, then Unreal ("Buildings of the Orcs" in
+   `unreal/NOTES.md`). T666 is on `main`, so the Orchold can be looked at in a match of the Orcs.

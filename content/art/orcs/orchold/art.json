@@ -1533,8 +1533,8 @@
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1619,14 +1619,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of concept and WBC2 is there, shields have a back, no pole through the hides, ridge log ends at its post",
+            "date": "2026-12-30T15:03:43.551Z"
+          }
         }
       ],
       "title": "Orchold: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1732,14 +1737,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "9,749 triangles, 1 material, same shape as the high model to the centimetre, no holes from the game camera",
+            "date": "2026-12-30T15:03:43.628Z"
+          }
         }
       ],
       "title": "Orchold pronto para o jogo"
     },
     "model/stage-2": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1829,7 +1839,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Mound, posts and rafters as in the finished light model, scaffold, ladders, crane and stock whole, 12,775 triangles",
+            "date": "2026-12-30T15:03:43.696Z"
+          }
         }
       ],
       "title": "Meia obra"
