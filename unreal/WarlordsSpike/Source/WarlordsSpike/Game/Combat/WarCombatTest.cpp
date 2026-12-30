@@ -1,6 +1,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarStones.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
@@ -638,7 +639,10 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	Test.Run(0.2f);
 	TestEqual(TEXT("50 to the unit and 40 through the Citadel's armor, not to one 9 cells away"), Doom, 2);
 	TestTrue(TEXT("it costs 30"), Test.Combat.Mana(*Caster) < 2.f);
-	TestTrue(TEXT("rocks fall"), Test.Missiles.InTheAir().Num() > 5);
+	const UWarStones& Stones = *Test.World->GetSubsystem<UWarStones>();
+	Test.Run(0.3f);
+	TestTrue(TEXT("rocks jump out of the ground"), Stones.Seen() > 5);
+	TestEqual(TEXT("which strike nobody once more"), Doom, 2);
 
 	Cast.What = TEXT("stonecall");
 	Test.Run(201.f);

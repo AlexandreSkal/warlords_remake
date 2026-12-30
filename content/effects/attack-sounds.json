@@ -28,7 +28,8 @@
     "lightning": {"unit": "Missile7", "building": "Missile25"},
     "lightning-ball": {"unit": "Missile7", "building": "Missile25"},
     "rock": {"unit": "Missile4", "building": "Missile22"},
-    "stone": {"unit": "Missile4", "building": "Missile22"}
+    "stone": {"unit": "Missile4", "building": "Missile22"},
+    "runestone": {"unit": "Missile4", "building": "Missile22"}
   },
   "buildings": { "made": "stone", "weapons": { "tower": "bow", "mortar": "fire" } },
   "units": {
@@ -129,7 +130,7 @@
     "reaver": ["blade", "flesh"],
     "red-mage": ["fire", "flesh"],
     "rider": ["spear", "flesh"],
-    "runelord": ["fire", "flesh"],
+    "runelord": ["throw", "flesh"],
     "scorpion": ["bow", "wood"],
     "scoutship": ["blade", "wood"],
     "shadow": ["claw", "spirit"],

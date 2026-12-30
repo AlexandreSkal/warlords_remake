@@ -24,8 +24,8 @@ class Mocap:
     roll: how much more ground the sole covers than the ankle, as it rolls from heel to toes; bob: how much of the rise and fall of the hips stays; start: captured frame a loop begins at;
     head: mean lean of the head in degrees, 0 = looks ahead. Captured heads lean 18 to 45 degrees more than ours, whose T-pose already has the neck forward (T196);
     open: degrees the arms hang further from the body, clear of a bag or a wide coat;
-    upright: degrees the back leans less forward; calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
-    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0):
+    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
+    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1):
         self.d = [load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
         self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * leg * reach * roll; self.leg, self.bob, self.mean = leg, bob, sum(p[2] for p in d['pelvis']) / len(d['pelvis']) * leg
 
@@ -35,7 +35,7 @@ class Mocap:
             lean = {b: sum(self._lean(self._turn(k, i, i, 0)) for i in range(self.n)) / self.n for k, b in enumerate(d['bones']) if b in ('spine_03', 'neck_01', 'head')}
             self.level |= {b: Quaternion((1, 0, 0), math.radians(to - lean[b])) for b, to in (('neck_01', (lean['spine_03'] - upright + head) / 2), ('head', head))}
 
-        self.calm, self.back = calm, {}
+        self.calm, self.back, self.up, self.side = calm, {}, up, side
         if calm:                                                                 # the mean turn of the back over the loop
             for k, b in enumerate(d['bones']):
                 if b.startswith(('spine', 'clavicle')):
@@ -57,7 +57,7 @@ class Mocap:
             if b in self.back: turns[b] = turns[b].slerp(self.back[b], self.calm)
             if b in self.level: turns[b] = self.level[b] @ turns[b]
         for k in ('pelvis', 'foot_l', 'foot_r'):
-            v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * self.leg; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else 1; v.z = self.mean + (v.z - self.mean) * self.bob if k == 'pelvis' else v.z * self.lift; move[k] = v
+            v = Vector(self.d[0][k][i]).lerp(Vector(self.d[0][k][j]), w) * self.leg; v.y *= self.reach; v.x *= self.sway if k == 'pelvis' else self.side; v.z = self.mean + (v.z - self.mean) * self.bob if k == 'pelvis' else v.z * self.lift; v.z += self.up if k == 'pelvis' else 0; move[k] = v
         if self.home:                                                            # shifted until he is up, so that he rises where he fell
             a, b, by = self.home; t = min(max((f - a) / (b - a), 0), 1); by *= 1 - t * t * (3 - 2 * t)
             for v in move.values(): v.y += by
@@ -68,9 +68,10 @@ class Take:
     """A captured deed that begins and ends as the unit stands (T648), used like Mocap.
     stand: the Mocap of the Idle clip, whose first frame is the stance; keys: (frame of the clip, captured frame), so that parts can be slowed down;
     into, out: frames between which he goes over from the stance and back (out=None: he stays, a death); his feet step over one after the other.
-    at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays."""
-    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, **more):
-        self.by, self.stand, self.into, self.out, self.at, self.follow, self.step = Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
+    at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays;
+    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands."""
+    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), **more):
+        self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
 
     def share(self, f, first=0, last=1):
         """How much of him is in the deed: 0 = stands. first, last: the part of the going over in which a foot goes."""
@@ -82,7 +83,7 @@ class Take:
             turns[b] = turns[up] @ (q0[up].inverted() @ q0[b]).slerp(q1[up].inverted() @ q1[b], w)
         move, home = {}, m1['pelvis'] * (1 - self.follow)
         for k, v in m1.items():
-            v = v - Vector((home.x, home.y, 0)) + Vector((self.at[1], -self.at[0], 0)); part = w if k == 'pelvis' else self.share(f, *((0, .6) if k == 'foot_l' else (.4, 1))); move[k] = m0[k].lerp(v, part)
+            v = v - Vector((home.x, home.y, 0)) + Vector((self.at[1], -self.at[0], 0)); v = Vector(a + (b - a) * w_ for a, b, w_ in zip(m0[k], v, (self.wide[1], self.wide[0], self.wide[2] if k == 'pelvis' else 1))); part = w if k == 'pelvis' else self.share(f, *((0, .6) if k == 'foot_l' else (.4, 1))); move[k] = m0[k].lerp(v, part)
             if k != 'pelvis': gap = v - m0[k]; gap.z = 0; move[k].z += min(gap.length * .5, self.step) * 4 * part * (1 - part)
         return turns, move
 

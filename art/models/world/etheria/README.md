@@ -38,3 +38,8 @@ uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 - Options B (first round) and D: the finish of Tripo Studio (GPT Image 2.5, image page, free pictures): our render goes in as image 1, "exact geography"; prompts in
   `tripo/` of the media folder. It keeps the land and adds dunes, surf and clouds, but it is a picture: small details differ from the 3D.
   The same account is used by other sessions: find your picture by its prompt.
+
+## War map (T644)
+
+`war.py ~/Projects/warlords-media/world/etheria` prints the satellite picture of T631 on an old sheet and cuts out castles, banners and
+sword, into `content/world/etheria/war/`. The pairs of points in `drawn_true` fit one drawn map, of which only sheet and table are seen.

@@ -67,11 +67,11 @@ export async function worldRoute(response, pathname, content, json) {
     return campaign ? json(response, 200, campaign) : json(response, 404, { error: 'No provinces yet.' });
   }
   const path = pathname.slice(pathname.indexOf('/', 1) + 1);
-  if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|world\/etheria\/(?:map\.jpg|regions\.png|borders\.json)|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
+  if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|world\/etheria\/(?:map\.jpg|regions\.png|borders\.json|war\/(?:map\.jpg|sword\.webp|(?:castle|banner)-[a-z-]+\.webp))|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
     return json(response, 404, { error: 'World asset not found' });
   }
   const bytes = await readLocal(root, path);
   if (!bytes) return json(response, 404, { error: 'World asset not found' });
-  response.writeHead(200, { 'Content-Type': assetTypes[path.split('/').at(-1)], 'X-Content-Type-Options': 'nosniff' });
+  response.writeHead(200, { 'Content-Type': path.endsWith('.webp') ? 'image/webp' : assetTypes[path.split('/').at(-1)], 'X-Content-Type-Options': 'nosniff' });
   return response.end(bytes);
 }

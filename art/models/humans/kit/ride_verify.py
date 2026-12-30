@@ -1,6 +1,7 @@
 """Check the clips of a rider and his horse (T607); the rig is checked by check_rig.py.
 
 blender -b --factory-startup --python-exit-code 1 -P ride_verify.py -- <unit> <out dir of ride_clips.py> [A_*.fbx of export.py]
+`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651).
 Ground, hooves that do not slide, loops, jumps, spins, stretched skin, the hand on the sword, the hit, the fall, the pace and the exported files.
 """
 import json, os, runpy, sys
@@ -8,7 +9,7 @@ import bpy
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../pipeline/tools')]
 import horse, pace
-unit, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; X = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py')); U, D = X['U'], X['RIDE']; info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
+unit, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; X = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py')); U, D = X['U'], X['RIDE']; info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
 
 
 def check(ok, text):
@@ -26,12 +27,12 @@ for name, c in info.items():
     for f in range(1, last + 1):
         sc.frame_set(f); B.append(np.array([rig.pose.bones[b].matrix for b in bones])); m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); a = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', a); C.append(a.reshape(-1, 3))
     B, C = np.array(B), np.array(C); poses[name] = B; ix = bones.index; low = C[:, :, 2].min(1)
-    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -.016, f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}, {main[C[low.argmin(), :, 2].argmin()]}')
+    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -max(.016, D.get('hair', 0)), f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}, {main[C[low.argmin(), :, 2].argmin()]}')
     if name in ('Idle', 'Walk', 'Run') or name == 'Attack': check(low.max() < (.012 if name != 'Run' else .16), f'{name}: a hoof on the ground{" or in a leap" if name == "Run" else ""}, highest {low.max() * 100:.1f} cm')
     grow = np.array([length(p) - rest for p in C]); w = np.unravel_index(grow.argmax(), grow.shape); check(grow.max() < (.26 if name == 'Death' else .20) and np.percentile(grow, 99, axis=1).max() < .075, f'{name}: skin grows at most {grow.max() * 100:.1f} cm (frame {w[0] + 1}, {main[E[w[1]][0]]} at {co0[E[w[1]][0]].round(2)}), 99% under {np.percentile(grow, 99, axis=1).max() * 100:.1f}')
     at = B[:, :, :3, 3]; step = np.linalg.norm(np.diff(at, axis=0), axis=2); fast = {'Run': .62, 'Attack': .45, 'Death': .42}.get(name, .30); j = np.unravel_index(step.argmax(), step.shape); check(step.max() < fast, f'{name}: no joint jumps ({step.max() * 100:.0f} cm, {bones[j[1]]} at frame {j[0] + 1})')
     rot = B[:, :, :3, :3]; tr = np.einsum('fbij,fbij->fb', rot[:-1], rot[1:]); spin = np.degrees(np.arccos(np.clip((tr - 1) / 2, -1, 1))); j = np.unravel_index(spin.argmax(), spin.shape); check(spin.max() < (72 if name == 'Run' else 60), f'{name}: no bone spins ({spin.max():.0f} degrees, {bones[j[1]]} at frame {j[0] + 1})')
-    h = B[:, ix('r_hand_r')]; g = np.array([np.linalg.inv(a) @ b for a, b in zip(h, B[:, ix('weapon_r')])]); free = c.get('events', {}).get('loose', last + 1); check(np.ptp(g[:free - 1, :3, 3], axis=0).max() < .002, f'{name}: the sword stays in his hand{f" until frame {free - 1}" if free <= last else ""}')
+    h = B[:, ix('r_hand_r' if 'r_hand_r' in bones else 'weapon_r')]; g = np.array([np.linalg.inv(a) @ b for a, b in zip(h, B[:, ix('weapon_r')])]); free = c.get('events', {}).get('loose', last + 1); check(np.ptp(g[:free - 1, :3, 3], axis=0).max() < .002, f'{name}: the sword stays in his hand{f" until frame {free - 1}" if free <= last else ""}')
     if c['loop']:
         k = last - 1; check(np.abs(B[0] - B[-1]).max() < 2e-3, f'{name}: last frame equals the first'); a = np.concatenate([at[:k], at[:2]]); acc = np.linalg.norm(a[2:] - 2 * a[1:-1] + a[:-2], axis=2).max(1); check(max(acc[-1], acc[-2]) <= max(1.15 * acc[:-2].max(), .004), f'{name}: no jerk where the loop closes')
     if 'hooves' in c:
@@ -45,7 +46,7 @@ for name, c in info.items():
     if name == 'Attack':
         h = c['events']['hit'] - 1; tip = np.flatnonzero(sword)[np.argsort(-np.linalg.norm(co0[sword] - np.array(rig.data.bones['weapon_r'].head_local), axis=1))[:4]]; q = C[:, tip].mean(1); s = np.linalg.norm(np.diff(q, axis=0), axis=1)
         check(q[h, 1] < -.75 and .3 < q[h, 2] < 1.6, f'Attack: at the hit, frame {h + 1}, the point is {-q[h, 1]:.2f} m ahead and {q[h, 2]:.2f} m up'); check(abs(int(s.argmax()) + 1 - h) <= 4, f'Attack: fastest at frame {s.argmax() + 2}, hit {h + 1}')
-    if not c['loop']: check(np.abs(B[0] - poses['Idle'][0]).max() < 2e-3 and (name == 'Death' or np.abs(B[-1] - poses['Idle'][0]).max() < 2e-3), f'{name}: joins Idle')
+    if not c['loop']: check(np.abs(B[0] - poses['Idle'][0]).max() < 2e-3 and (name in ('Death', 'Burst') or np.abs(B[-1] - poses['Idle'][0]).max() < 2e-3), f'{name}: joins Idle')
     if name == 'Death': check(np.abs(C[-1] - C[-6]).max() < .003, 'Death: lies still'); check(C[-1][:, 2].max() < 1.3 and C[-1][sword, 2].max() < .12, f'Death: lies low, {C[-1][:, 2].max():.2f} m, the sword flat on the ground ({C[-1][sword, 2].max() * 100:.0f} cm)'); check((C[-1][main == 'pelvis', 2].min() < .12), f'Death: the croup rests on the ground ({C[-1][main == "pelvis", 2].min() * 100:.1f} cm)')
 speed = {k: c['strideMetres'] / ((c['frames'][1] - 1) / c['fps']) * 100 for k, c in info.items() if 'strideMetres' in c}; check(len(speed) >= 2, f'{len(speed)} ways to move'); check(*pace.fitting(speed, pace.of_unit(unit)))
 for path in fbx:

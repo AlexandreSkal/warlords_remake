@@ -4,7 +4,8 @@ blender -b --factory-startup --python-exit-code 1 -P ride.py -- <unit> <dir of t
 Measures: RIDE in ../<unit>/rig/unit.py. seat: how far back and up he goes; knee, shin: where thigh and shin point (out, ahead, up); cape: a long cloak laid over the
 croup. The horse has the bones of horse.py; the rider hangs on `spine_01` with his own: r_pelvis, r_leg of each side (thigh to foot, bent as he
 sits: he can leave the saddle, T649), r_spine, r_chest, r_head, r_upperarm, r_lowerarm, r_hand of each side, weapon_r and r_cape for a long cloak. 35 bones are the limit: the
-tail of the horse ends in tail_02, and `drop` names bones of the rider whose skin goes with the bone above. The attribute `part` marks 0 rider, 1 horse; `piece` 1 sword, 2 shield. Writes <unit>-joined.blend/.glb, <unit>.blend/.glb, SK_<Name>.fbx.
+tail of the horse ends in tail_02, and `drop` names bones of the rider whose skin goes with the bone above. `wing`, `without`: a winged horse, and more bones done without (horse.py, T651).
+Other races: KIT_UNITS, as join.py. The attribute `part` marks 0 rider, 1 horse; `piece` 1 sword, 2 shield. Writes <unit>-joined.blend/.glb, <unit>.blend/.glb, SK_<Name>.fbx.
 """
 import json, os, runpy, shutil, sys
 import bpy
@@ -14,7 +15,7 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../pipeline/tools')]
 import horse, join_unit as ju
 
-unit, src, mount, out = sys.argv[sys.argv.index('--') + 1:][:4]; M_ = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py')); U, D = M_['U'], M_['RIDE']; J = D['J']; os.makedirs(out, exist_ok=True)
+unit, src, mount, out = sys.argv[sys.argv.index('--') + 1:][:4]; M_ = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py')); U, D = M_['U'], M_['RIDE']; J = D['J']; os.makedirs(out, exist_ok=True)
 SIZE, SMALL = (512, 512) if '--draft' in sys.argv else (2048, 1024); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '.blend')); rig0, o = bpy.data.objects['Armature'], bpy.data.objects[U['name']]
 H = {b.name: b.head_local.copy() for b in rig0.data.bones}; AX = {b.name: b.matrix_local.to_3x3() for b in rig0.data.bones}; S = Vector((0, *D['seat'])); me = o.data; n = len(me.vertices)
 names = {g.index: g.name for g in o.vertex_groups}; W = {k: np.zeros(n) for k in names.values()}
@@ -38,6 +39,7 @@ for x in fresh:
     if x != m: bpy.data.objects.remove(x)
 ju.weld(m); p = ju.points(m); m.data.transform(Matrix.Scale(2 / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min()))); hc = np.array([v.co for v in m.data.vertices])
 names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth')); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']; horse.paint(m, names_, HM)
+more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), 2 / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)
 
 # --- the weights of the rider: neck and collar bones go with the chest or the head -----------------
 TO = {'pelvis': 'r_pelvis', 'spine_01': 'r_spine', 'spine_02': 'r_spine', 'spine_03': 'r_chest', 'neck_01': 'r_head', 'head': 'r_head', 'weapon_r': 'weapon_r', 'weapon_l': 'r_lowerarm_l'}
@@ -58,8 +60,9 @@ if cape:                                                                        
 for v, c in zip(me.vertices, new): v.co = c
 o.modifiers.clear(); o.parent = None; horse.paint(o, list(R), np.stack(list(R.values()), 1)); bpy.data.objects.remove(rig0)
 for a in ('cloth',): me.attributes.remove(me.attributes[a]) if a in me.attributes else None
-me.attributes['part'].name = 'piece'; o = ju.join([o, m], D['name']); print('TRIANGLES', ju.count(o))
+me.attributes['part'].name = 'piece'; o = ju.join([o, m] + more, D['name']); print('TRIANGLES', ju.count(o))
 f, w_ = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: 1.6 if part == 0 and f + S.z < c.z < f + S.z + .22 and abs(c.x) < w_ and c.y < S.y else 1.25 if part == 0 else 1.2 if c.y < -.85 and c.z > 1.4 else 1.0, layout=lambda x: ju.charts(x, bend=.6))
+if more: horse.mirror(o, 2)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '-joined.glb'), export_format='GLB', export_tangents=True)
 
 g = json.load(open(os.path.join(src, 'grip.json'))); staff = g['staff']; up, front = Vector(staff['up']), Vector(staff['front']); B = [b for b in horse.bones(J) if b[0] != 'tail_03']
@@ -68,9 +71,10 @@ add('r_pelvis', 'spine_01', 'pelvis'); add('r_spine', 'r_pelvis', 'spine_01'); a
 for s in ('_l', '_r'): add('r_leg' + s, 'r_pelvis', 'thigh' + s); add('r_upperarm' + s, 'r_chest', 'upperarm' + s); add('r_lowerarm' + s, 'r_upperarm' + s, 'lowerarm' + s); 'r_hand' + s in D.get('drop', ()) or add('r_hand' + s, 'r_lowerarm' + s, 'hand' + s)
 if cape: B.append(('r_cape', 'r_chest', Vector((0, *cape['path'][0])), horse.LEVEL))
 B.append(('weapon_r', 'r_hand_r', Vector(staff['at']) + S, Matrix((up.cross(front), up, front)).transposed()))      # +Y to its point, +Z to where the fingers look
+B = horse.drop(o, B + (horse.wing_bones(D['wing']) if more else []), D.get('without', ()))                                          # `without`: more bones this unit does without (T651)
 used = {v.name for v in o.vertex_groups}; assert used <= {b[0] for b in B}, used - {b[0] for b in B}
 rig = horse.armature(B); o.parent = rig; o.modifiers.new('Armature', 'ARMATURE').object = rig
-g['drop'] = {k: list(H[k[2:]] + S) for k in D.get('drop', ())}
+g['drop'] = {k: list(H[k[2:]] + S) for k in D.get('drop', ())}; g['drop'].update({k: list(H[dict(r_leg_l='thigh_l', r_leg_r='thigh_r', r_spine='spine_01', r_head='neck_01').get(k, k[2:])] + S) for k in D.get('without', ()) if k.startswith('r_')})
 for k in ('at',):
     for q in ('staff', 'l', 'r', 'second'):
         if q in g: g[q][k] = list(Vector(g[q][k]) + S) if k in g[q] else None

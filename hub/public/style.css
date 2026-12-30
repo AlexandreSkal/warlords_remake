@@ -216,7 +216,38 @@ audio { max-width: 100%; }
 .etheria-zoom .border.coast { stroke: rgb(255 244 214 / 0.45); }
 .etheria-zoom text { fill: #fff; stroke: rgb(0 0 0 / 0.85); stroke-width: 3px; vector-effect: non-scaling-stroke; paint-order: stroke; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .etheria-zoom .capital { fill: #ffd35c; font-weight: bold; }
-.etheria-zoom.no-names .names { display: none; }
+.etheria-zoom.no-names .names text:not(.capital), .etheria-zoom.no-capitals .names .capital { visibility: hidden; }
+.etheria-zoom :is(.castle, .banner) { pointer-events: none; }        /* no filters here: the stars redraw the map all the time */
+.etheria-zoom .planted { transform-box: fill-box; transform-origin: 50% 100%; animation: etheria-plant 0.55s ease-out; }
+.etheria-zoom.no-banners .banner { visibility: hidden; }
+/* What can be attacked glitters, as in WBC2. */
+.etheria-zoom .province.open { stroke: rgb(255 214 110 / 0.75); stroke-width: 3; }
+.etheria-zoom .stars { pointer-events: none; }
+.etheria-zoom .star { animation: etheria-star 2.4s ease-in-out infinite; }
+.etheria-zoom .star path { fill: #ffe04a; stroke: #fff9d8; stroke-width: 0.12; vector-effect: none; }
+.etheria-zoom .star circle { fill: #ffc21f; opacity: 0.45; }
+.etheria-zoom .sword { pointer-events: none; }
+.etheria-zoom .sword ellipse { fill: rgb(0 0 0 / 0.55); }
+.etheria-zoom .sword > g { animation: etheria-turn 2.6s linear infinite; }
+.etheria-zoom.war .casing { stroke: rgb(20 10 5 / 0.35); stroke-width: 2.4; }
+.etheria-zoom.war .border { stroke: rgb(120 24 14 / 0.75); }
+.etheria-zoom.war .border.realm { stroke: rgb(150 26 14 / 0.9); stroke-width: 1.6; }
+.etheria-zoom.war .border.coast { stroke: rgb(40 28 18 / 0.5); }
+.etheria-zoom.war text { font-family: Georgia, "Times New Roman", serif; fill: #fbeecb; stroke: rgb(25 14 6 / 0.85); }
+.etheria-zoom.war .capital { fill: #ffd98a; }
+@keyframes etheria-star { 0%, 100% { transform: scale(0); } 50% { transform: scale(1); } }
+@keyframes etheria-turn { 0% { transform: scaleX(1); } 25% { transform: scaleX(0.12); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.12); } 100% { transform: scaleX(1); } }
+@keyframes etheria-plant { 0% { transform: translateY(-60%) scale(1.5); opacity: 0; } 70% { transform: translateY(0) scale(1); opacity: 1; } 85% { transform: scale(1.08, 0.92); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .etheria-zoom :is(.star, .sword > g, .planted) { animation: none; } }
+.etheria-realms { margin-top: 1rem; }
+.etheria-realms ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.4rem 1rem; }
+.etheria-realms li { display: flex; align-items: center; gap: 0.5rem; }
+.etheria-realms button { white-space: nowrap; }
+.etheria-realms .gone { opacity: 0.45; }
+.etheria-realms [role="status"] { min-height: 1.5em; }
+.etheria-view { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 1; color: #fff; background: rgb(0 0 0 / 0.7); border-radius: 4px; }
+.etheria-view summary { padding: 0.45rem 0.8rem; cursor: pointer; }
+.etheria-view > div { display: grid; gap: 0.5rem; padding: 0.3rem 0.8rem 0.7rem; }
 .etheria-buttons { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; gap: 0.3rem; align-items: center; }
 @media (max-width: 900px) { .etheria-buttons { position: static; margin-top: 0.4rem; } }
 .etheria-scale { padding: 0.2rem 0.5rem; border-radius: 4px; background: rgb(0 0 0 / 0.65); color: #fff; }
@@ -674,3 +705,7 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .reference-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--backdrop); padding: .8rem; border-radius: .35rem; }
 .reference-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .reference-add { display: grid; gap: .4rem; max-width: 34rem; margin-top: .8rem; }
+/* T654: a whole race */
+.race-group ul { margin: .2rem 0 .6rem; padding-inline-start: 1.2rem; }
+.race-group li { padding-block: .3rem; }
+.race-group summary { min-height: 44px; display: list-item; align-content: center; }

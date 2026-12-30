@@ -1,0 +1,42 @@
+// The skin of a rock (T640): grey stone with darker hollows, and while it is hot the
+// rune "stone" of our own (art/pipeline/styles/dwarves-runes.svg) carved on its four sides.
+// A splinter (Seed above 1) has no rune but cracks that glow. The place on the rock comes with the corners.
+struct FRock
+{
+	float Hash(float3 p) { return frac(sin(dot(p, float3(127.1, 311.7, 74.7))) * 43758.5453); }
+	float Noise(float3 p)
+	{
+		float3 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		float4 a = float4(Hash(i), Hash(i + float3(1, 0, 0)), Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)));
+		float4 b = float4(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)));
+		float4 m = lerp(a, b, f.z);
+		return lerp(lerp(m.x, m.y, f.x), lerp(m.z, m.w, f.x), f.y);
+	}
+	float Line(float2 p, float2 a, float2 b)
+	{
+		float2 v = b - a, w = p - a;
+		return length(w - v * saturate(dot(w, v) / dot(v, v)));
+	}
+	float Rune(float2 p)
+	{
+		float d = min(Line(p, float2(-0.21, 0.04), float2(0, 0.25)), Line(p, float2(0, 0.25), float2(0.21, 0.04)));
+		return min(d, min(Line(p, float2(-0.21, -0.08), float2(0.21, -0.08)), Line(p, float2(-0.21, -0.22), float2(0.21, -0.22))));
+	}
+} rock;
+float3 q = float3(XY, ZW.x) - 0.5;
+float3 far = q * 3.0 + Seed * 37.0;
+float broad = rock.Noise(far), fine = rock.Noise(far * 5.0);
+float3 stone = lerp(Dark, Pale, saturate(broad * 0.7 + fine * 0.5 - 0.1));
+float crack = abs(rock.Noise(far * 1.4 + 11.0) - 0.5);
+stone *= lerp(0.45, 1.0, smoothstep(0.0, 0.05, crack));
+bool bX = abs(q.x) > abs(q.y);
+float rune = rock.Rune(bX ? q.yz : q.xz);
+float side = smoothstep(0.16, 0.24, max(abs(q.x), abs(q.y))) * step(Seed, 1.0);
+float carved = (1.0 - smoothstep(0.017, 0.034, rune)) * side;
+float halo = exp(-rune * 16.0) * side;
+float hot = saturate(Heat);
+stone *= 1.0 - carved * 0.6;
+float veins = (1.0 - smoothstep(0.0, 0.028, crack)) * step(0.42, broad) * step(1.0, Seed);
+Glow = Ember * (carved * 4.5 + halo * 0.22 + veins * 2.6) * hot * hot;
+return stone;

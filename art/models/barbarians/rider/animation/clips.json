@@ -1,0 +1,93 @@
+{
+ "Walk": {
+  "frames": [
+   1,
+   29
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "w",
+  "wbc2Frames": [],
+  "strideMetres": 1.342,
+  "walkSpeed": 115,
+  "hooves": {
+   "order": [
+    0.75,
+    0.25,
+    0.5,
+    0
+   ],
+   "duty": 0.62
+  }
+ },
+ "Run": {
+  "frames": [
+   1,
+   16
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "strideMetres": 3.787,
+  "walkSpeed": 606,
+  "hooves": {
+   "order": [
+    0.52,
+    0.38,
+    0.12,
+    0
+   ],
+   "duty": 0.2
+  }
+ },
+ "Idle": {
+  "frames": [
+   1,
+   73
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "stand",
+  "wbc2Frames": [
+   1
+  ]
+ },
+ "Attack": {
+  "frames": [
+   1,
+   36
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "events": {
+   "hit": 15
+  }
+ },
+ "IdleRear": {
+  "frames": [
+   1,
+   52
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "own",
+  "wbc2Frames": []
+ },
+ "Death": {
+  "frames": [
+   1,
+   72
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "events": {
+   "loose": 15,
+   "land": 27
+  }
+ }
+}

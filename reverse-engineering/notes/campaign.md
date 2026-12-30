@@ -37,6 +37,16 @@ Elves, Wood Elves, Dark Elves, Fey, Dark Dwarves, Daemons (Army.cfg).
 A capital has bonus type 0 and leads to "Allows you to lead the <race>"
 (Game.txt [0794 + race]); that mapping is inferred from the data.
 
+## What the map draws, and the turn of the others
+
+- `FUN_00578ee0` lists the marks: a province with an owner gets `CampaignBanners` (12 races), a capital `CampaignCitadels` in the colour of
+  its owner, both from the owner at 0x144, so a neutral province has none. The chosen province gets `CampaignSword`, 8 frames of a turning
+  sword. Every province that is not the player's but has a neighbour that is gets `CampaignSparkle`: stars of 8 frames, growing and
+  shrinking, spread over its whole area with different phases.
+- `FUN_00598da0`: each other race attacks with a chance of 150 / races + 5 in 100, and 65 more for the race with most provinces
+  (`FUN_005787d0` counts them). It picks a neighbour that is not the player's, and draws again up to twice when somebody holds it.
+  Whether a capital can fall this way was not checked.
+
 ## Open points
 
 - 0x1048 and the byte flags at 0x14C-0x157 and 0x16C-0x1D0 are not decoded.
