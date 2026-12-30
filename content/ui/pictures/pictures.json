@@ -357,6 +357,10 @@
     "titan-orc": {
       "art": "orcs/titan-orc",
       "painted": true
+    },
+    "thrall": {
+      "art": "barbarians/thrall",
+      "painted": true
     }
   }
 }
