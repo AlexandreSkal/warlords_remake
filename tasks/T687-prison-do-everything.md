@@ -1,7 +1,7 @@
 ---
 id: T687
 title: Prison of the Orcs, from the approved sides to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T687-prison-do-everything
@@ -63,7 +63,7 @@ building. `vfx/attack` stays empty.
 - **For every building**: a model of the match asked for its shaders when it was first seen, so the frame in which a building was finished was drawn in
   the flat grey of the engine. `AskForShaders` in `WarBuildingLook.cpp` asks as the model is loaded. Measured frame by frame: grey in all of five
   matches before (also with the precaching of PSOs off), in neither of two after. No unit test: the tests draw nothing.
-- Tests of 2026-12-30: `Warlords.Game.Buildings+Warlords.Game.Orcs` 62 of 62; Hub 414 of 414.
+- Tests of 2026-12-30: `Warlords.Game.Buildings+Warlords.Game.Orcs` 62 of 62; after the merge, in the primary, these with Base, Humans, Economy and Combat: 125 of 125; Hub 414 of 414.
 
 ## Done and next
 
