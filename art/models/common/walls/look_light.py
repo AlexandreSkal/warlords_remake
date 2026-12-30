@@ -1,6 +1,6 @@
 """Pictures of the light walls (T592): what the game gets, in one line with its gate.
 
-    blender -b --factory-startup -P look_light.py -- <folder of make_light.py> <out> <stone|wood> <views,...> [pixels] [progress]
+    blender -b --factory-startup -P look_light.py -- <folder of make_light.py> <out> <stone|wood|bone> <views,...> [pixels] [progress]
 
 views as in look.py, and aslant (a line that turns aslant). With a progress (0 to 1) the building site stands there.
 film: the whole work, a picture for each of its FRAMES. glb: the line with its gate as one model, for the Hub.
@@ -8,6 +8,7 @@ card and card-gate: the pictures on the cards of the match, content/ui/pictures/
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -60,7 +61,7 @@ def model(name):
         co = np.empty(len(me.vertices) * 3, np.float32)
         me.vertices.foreach_get("co", co)
         k = np.clip((AT - own[:, 0]) / FALL, 0, 1)
-        co[2::3] += DROP * (1 - k) ** 2
+        co[2::3] += DROP * (1 - k) ** 2 * ("film" in VIEWS)                     # in a still what comes down lies already
         me.vertices.foreach_set("co", co)
         bm = bmesh.new()
         bm.from_mesh(me)
@@ -88,7 +89,7 @@ def put(what):
 def card(gate):
     m = kit.move
     if gate:
-        w = kit.OPEN if KIND == "stone" else kit.WIDE
+        w = kit.WIDE if KIND == "wood" else kit.OPEN
         return [("Post", m(-6)), ("Gate", m()), ("Post", m(6)), ("Leaf", m(-w, .35, turn=62)), ("Leaf", m(w, .35, turn=118))] + ([("Brazier", m(-6)), ("Brazier", m(6))] if KIND == "stone" else [])
     return [("Post", m(-4)), ("Section", m()), ("Section", m(4)), ("Section", m(8))] + ([("Steps", m(-4)), *(("Merlon", m(-4, turn=q)) for q in (0, 180, 270))] if KIND == "stone" else [])
 
@@ -115,6 +116,38 @@ scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.max_bounces = 12,
 scene.render.threads_mode, scene.render.threads = "FIXED", 8
 scene.view_settings.view_transform = "Standard"
 scene.render.film_transparent = True
+
+
+def ground():
+    """Dark earth with grass, for the pictures in the camera of the match; figures: FIGURE=<glb>,<metres of the art> in the environment."""
+    me = bpy.data.meshes.new("ground")
+    me.from_pydata([(-90, -90, 0), (90, -90, 0), (90, 90, 0), (-90, 90, 0)], [], [(0, 1, 2, 3)])
+    n = kit.solid.Nodes("ground")
+    c = n.mix(n.ramp(n.noise(.35, 6), .42, .60), (.075, .055, .036, 1), (.085, .095, .035, 1))
+    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(5, 8), .4, .7), .5), c, (.040, .036, .018, 1))
+    me.materials.append(n.finish(c, 1, 0, n.noise(4, 8), .8, .08))
+    made = [bpy.data.objects.new("ground", me)]
+    scene.collection.objects.link(made[0])
+    if os.environ.get("FIGURE"):
+        file, high = os.environ["FIGURE"].split(",")
+        old = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=file)
+        scene.frame_set(1)
+        posed = bpy.context.evaluated_depsgraph_get()                       # in the first pose of its clip
+        body = []
+        for o in [o for o in bpy.data.objects if o not in old]:
+            o.hide_render = True
+            if o.type == "MESH" and len(o.data.vertices) > 100:
+                body.append(bpy.data.objects.new("posed", bpy.data.meshes.new_from_object(o.evaluated_get(posed), depsgraph=posed)))
+                body[-1].matrix_world = o.matrix_world
+        co = np.array([o.matrix_world @ v.co for o in body for v in o.data.vertices])
+        for x, y, turn in ((-9, -7, -20), (0, -9, 25), (9.5, -4, 160), (-3, 6, 0)):
+            k = kit.move(x, y, 0, turn) @ Matrix.Scale(float(high) / np.ptp(co[:, 2]), 4) @ Matrix.Translation((-co[:, 0].mean(), -co[:, 1].mean(), -co[:, 2].min()))
+            for o in body:
+                c = bpy.data.objects.new("figure", o.data)
+                c.matrix_world = k @ o.matrix_world
+                scene.collection.objects.link(c)
+    return made
 
 
 def film():
@@ -148,6 +181,16 @@ for view in VIEWS:
         put(card(view == "card-gate"))
         pitch, turn = 28, 32 if view == "card-gate" else -38
         wide, tall, mid = (15.5, 15.5, (0, 0, 3.2)) if view == "card-gate" else (10, 10, (-2, 0, 3.1))
+    elif view.startswith("sheet") or view == "sides":  # as in look.py
+        turn = int(view[6:] or -45) if view != "sides" else 0
+        put(kit.sides() if view == "sides" else kit.sheet(turn))
+        pitch, wide, tall, mid = (0, 23, 8, (0, 0, 3.2)) if view == "sides" else (0 if turn == 0 else 34, 23, 12, (0, 0, 2.6))
+    elif view.startswith("yard"):  # yard:<turn>: a bent wall on the ground, in the camera of the match
+        turn = int(view[5:] or 0)
+        put(kit.yard())
+        ground()
+        pitch, wide, tall, mid = 38, 34, 21, (-1, 4.2, 1.5)
+        scene.render.film_transparent = False
     elif view == "aslant":
         put(aslant())
         pitch, wide, tall, mid = 38, 32, 18, (2, 5, 2.5)
@@ -163,6 +206,6 @@ for view in VIEWS:
     eye.data.ortho_scale = wide
     sun.rotation_euler = Vector((math.sin(s) * .7, -math.cos(s) * .7, .75)).to_track_quat("Z", "Y").to_euler()
     scene.render.resolution_x, scene.render.resolution_y = PIXELS, round(PIXELS * tall / wide)
-    scene.render.filepath = f"{OUT}/light-{KIND}-{view}{'' if AT is None else f'-{round(AT * 100):02d}'}.png"
+    scene.render.filepath = f"{OUT}/light-{KIND}-{view.replace(chr(58), chr(95))}{'' if AT is None else f'-{round(AT * 100):02d}'}.png"
     film() if view == "film" else bpy.ops.render.render(write_still=True)
     print("DRAWN", view, flush=True)

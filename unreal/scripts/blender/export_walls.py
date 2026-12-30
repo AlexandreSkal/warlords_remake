@@ -2,7 +2,7 @@
 
     blender -b --factory-startup --python-exit-code 1 -P export_walls.py -- <folder of make_light.py> <WarlordsSpike/SourceArt/Walls>
 
-SM_Stone<Piece>.fbx and SM_Wood<Piece>.fbx (<Piece>Site: with what stands there only while it is built), in cm of the art,
+SM_Stone<Piece>.fbx, SM_Wood<Piece>.fbx and SM_Bone<Piece>.fbx (<Piece>Site: with what stands there only while it is built), in cm of the art,
 which the match shows at half. Texture coordinates: 0 the picture, 1 the hours of the part (start, end), 2 its shade.
 SM_StoneFire.fbx is the fire of the brazier, upright cards as those of export_mine.py.
 The pieces were made along X with their front at -Y; here they run along Y with the front at +X.
@@ -59,17 +59,21 @@ def fire():
 
 fbx.fresh()
 told = {}
-for kind in ("stone", "wood"):
+for kind in [k for k in ("stone", "wood", "bone") if (LIGHT / k).is_dir()]:  # one wall alone may be written again
     wall = kind.capitalize()
     for file in sorted((LIGHT / kind).glob("*.glb")):
+        if file.stem == "End":  # of the bone wall, only for the pictures of the Hub
+            continue
         name = f"SM_{wall}{file.stem}"
         t, when, tone = read(file)
         fbx.write(str(OUT), name, [fbx.to_object(name, t, 1, [bpy.data.materials.new(wall)], extra=(when, tone))])
         told[name] = len(t)
     for picture in ("color", "normal", "orm"):
         shutil.copy(LIGHT / kind / f"mine_{picture}.png", OUT / f"T_{wall}_{picture}.png")
-t, hours, wide = fire()
-fbx.write(str(OUT), "SM_StoneFire", [fbx.to_object("SM_StoneFire", t, 1, [bpy.data.materials.new("Fire")], extra=(hours, wide))])
-told["SM_StoneFire"] = len(t)
-(OUT / "walls.json").write_text(json.dumps({"triangles": told}, indent=1))
+if (LIGHT / "stone").is_dir():
+    t, hours, wide = fire()
+    fbx.write(str(OUT), "SM_StoneFire", [fbx.to_object("SM_StoneFire", t, 1, [bpy.data.materials.new("Fire")], extra=(hours, wide))])
+    told["SM_StoneFire"] = len(t)
+listed = json.loads((OUT / "walls.json").read_text())["triangles"] if (OUT / "walls.json").exists() else {}
+(OUT / "walls.json").write_text(json.dumps({"triangles": listed | told}, indent=1))
 print("EXPORT", json.dumps(told))

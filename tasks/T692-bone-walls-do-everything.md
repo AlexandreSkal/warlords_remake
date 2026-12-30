@@ -31,10 +31,10 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Bone Walls, all that is left: stag
 
 | Part | Proposal | From |
 |---|---|---|
-| Big skull with fangs, one on each panel | adapt | skull of `orcs/titan-orc model/standard@v002` (Tripo, approved): horns and red eyes off, closed, fangs longer, paler |
+| Big skull with fangs, one on each panel | adapt | the ogre skull of the Totem (T691, Tripo, `warlords-media/art/orcs/totem/work/skull/skull-tripo.glb`): embers out, blunt chin, open mouth, fangs |
 | Small skulls of the bed on top and in the cornice | adapt | the same skull, small, with few faces |
 | Curved horns with a rope at the foot | adapt | `horn()` of `art/models/orcs/buildings/kit/kit.py`: its shape, made as a detailed solid; its picture `horn` |
-| Leg bones as pillars | new by script | nothing made with bone, femur; a lathe shape with four knobs |
+| Leg bones as pillars | new by script | nothing made with bone, femur; a shaft with four knobs, after `knob()` in `kit/round.py` |
 | Core of earth and pressed bone chips, foot of stones and bones | adapt | pictures `clay`, `earth` of the Orc kit; chips and stones by script (`solid.lumps`) |
 | Cornice with flat ledge | new by script | plain box with chips and small skulls of above |
 | Blue band | adapt | `band()` of the stone wall (`common/walls model/body@v002`) without rivets, worn paint |
@@ -44,5 +44,8 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Bone Walls, all that is left: stag
 | Bake, high model, export, import, putting together in the match | reuse | `make_light.py`, `make_high.py`, `export_walls.py`, `import_walls.py`, `WarWallLook.cpp` |
 | Rubble | reuse | `make_rubble.py` |
 | Whole wall from Tripo | no | loose pieces of one run would not lock, and all shapes exist or are simple |
+
+The first list started the skulls from the Titan's standard; the reviewer refused that (horn scars, filled eyes, no lower teeth) and passed the rest.
+The core of the site gets earth and bone in place of cut stone, as it asked.
 
 ## Done and next

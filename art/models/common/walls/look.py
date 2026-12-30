@@ -1,8 +1,8 @@
 """Pictures of the detailed walls (T592), from the pieces of kit.py.
 
-    blender -b --factory-startup -P look.py -- <textures> <out> <stone|wood> <views,...> [pixels] [samples]
+    blender -b --factory-startup -P look.py -- <textures> <out> <stone|wood|bone> <views,...> [pixels] [samples]
 
-views: front, left, back, right (straight on), game (38 degrees, gate open) or one-<Mesh> (a single piece).
+views: sheet:<turn> and sides (the bone wall), front, left, back, right (straight on), game (38 degrees, gate open) or one-<Mesh> (a single piece).
 """
 import math
 import sys
@@ -18,7 +18,7 @@ import kit  # noqa: E402
 args = sys.argv[sys.argv.index("--") + 1:]
 TEX, OUT, KIND, VIEWS = args[0], args[1], args[2], args[3].split(",")
 PIXELS, SAMPLES = int((args + ["1600"])[4]) if len(args) > 4 else 1600, int(args[5]) if len(args) > 5 else 24
-kit.materials(TEX)
+kit.materials(TEX, KIND)
 MESHES = kit.meshes(KIND)
 scene = bpy.context.scene
 for o in list(scene.collection.objects):  # the samples; only what is placed is seen
@@ -72,6 +72,13 @@ for view in VIEWS:
     if view.startswith("one-"):
         put([(view[4:], Matrix())])
         pitch, turn, wide, tall, mid = 30, 28, 11, 9, (0, 0, 3)
+    elif view.startswith("sheet"):      # sheet:<turn>, sides: the figures of the bone wall (T692)
+        turn = int(view[6:] or -45)
+        put(kit.sheet(turn))
+        pitch, wide, tall, mid = 0 if turn == 0 else 34, 23, 12, (0, 0, 2.6)
+    elif view == "sides":
+        put(kit.sides())
+        wide, tall, mid = 23, 8, (0, 0, 3.2)
     else:
         put(kit.scene(KIND, view != "game"))
         turn = {"left": 90, "back": 180, "right": 270}.get(view, 0)
@@ -86,6 +93,6 @@ for view in VIEWS:
     s = math.radians(turn - 40)
     sun.rotation_euler = Vector((math.sin(s) * .7, -math.cos(s) * .7, .75)).to_track_quat("Z", "Y").to_euler()
     scene.render.resolution_x, scene.render.resolution_y = PIXELS, round(PIXELS * tall / wide)
-    scene.render.filepath = f"{OUT}/{KIND}-{view}.png"
+    scene.render.filepath = f"{OUT}/{KIND}-{view.replace(chr(58), chr(95))}.png"
     bpy.ops.render.render(write_still=True)
     print("DRAWN", view, flush=True)
