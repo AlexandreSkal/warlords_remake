@@ -39,7 +39,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 | Platforms, hatch, ladder | new by script | boards and poles of the kit |
 | Scaffold, crane | reuse | `kit/site_orcs.py`; the crane lifts logs here |
 | Stock | adapt | logs, boards and shields in place of boulders and hides |
-| What a destroyed tower leaves | adapt | `ruin()` in `goblin_tower.py` with `kit/rubble.py` of the Prison (T687): cut up by `make_rubble.py` this open tower was only splinters |
+| What a destroyed tower leaves | adapt | `ruin()` in `goblin_tower.py` with `kit/ruin.py` of the Beast Pit (T685): cut up by `make_rubble.py` this open tower was only splinters |
 | Whole building in high detail | the solid, no Tripo | as the Orchold and the Humans |
 
 ## Done and next

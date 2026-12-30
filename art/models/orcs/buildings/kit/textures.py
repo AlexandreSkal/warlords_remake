@@ -15,7 +15,8 @@ DYE = {"kind": 7, "worn": .066, "share": .46, "pure": .60}  # told by main(): us
 SIZE, PAD = 4096, 12
 REGIONS = {
     "hide": (0, 0, 1024, 1024, 9.0), "brick": (1024, 0, 1024, 1024, 4.2), "straw": (2048, 0, 1024, 1024, 6.0), "mound": (3072, 0, 1024, 1024, 5.0),
-    "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "earth": (3072, 1024, 1024, 1024, 6.0),
+    "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "mudwall": (3072, 1024, 1024, 640, 6.0),
+    "earth": (3072, 1664, 512, 384, 6.0), "mud": (3584, 1664, 256, 384, 3.0), "oldiron": (3840, 1664, 256, 384, 2.0),   # the wall, clay and iron of the Prison (T687)
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
     "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
     "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
@@ -159,7 +160,9 @@ def main():
     tile("board", "log", turn=True, relief=6, tone=(122, 86, 56), keep=.35, crop=(0, 0, .5, 1))
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
-    tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
+    tile("clay", "earth", relief=7, tone=(120, 72, 46), keep=.1)
+    tile("mudwall", relief=10, tone=(110, 58, 47), keep=.25, flat=.5, deep=.8)
+    tile("mud", "earth", relief=6, tone=(108, 54, 44), keep=.1)
     tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("redrope", "rope", relief=9, rough=.95, deep=.8, tone=(112, 44, 32), keep=.0)
@@ -208,9 +211,16 @@ def main():
     a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
     rust = np.clip((b - .5) * 4, 0, 1)[..., None] * .5
     put("iron", np.array((74, 72, 72), np.float32) / 255 * (.7 + .5 * a)[..., None] * (1 - rust) + np.array((92, 56, 38), np.float32) / 255 * rust, relief=9, rough=.55, metal=.55)
+    w, h = inner("oldiron")                      # robbed and rusty: the cages of the Prison (T687)
+    a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
+    rust, fresh = np.clip((b - .34) * 3.2, 0, 1)[..., None] * .82, np.clip((clouds(w, h, (7, 23, 61), 3) - .60) * 5, 0, 1)[..., None] * .7
+    old = np.array((88, 82, 78), np.float32) * (1 - rust) + np.array((84, 54, 42), np.float32) * rust
+    put("oldiron", (old * (1 - fresh) + np.array((122, 66, 40), np.float32) * fresh) / 255 * (.72 + .5 * a)[..., None], relief=9, rough=.72, metal=.35)
     w, h = inner("blue")
     grain = load("plank", (w, h)) @ np.array((.3, .59, .11), np.float32)
-    put("blue", np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8, relief=6)
+    paint = np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8
+    worn = np.clip((clouds(w, h, (7, 19, 47, 97), 21) - .60) * 7, 0, 1)[..., None]      # rubbed off down to the wood, in patches
+    put("blue", paint * (1 - worn) + np.array((92, 66, 46), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * worn, relief=6)
     w, h = inner("ember")
     fire = np.clip(np.array((1.0, .40, .09), np.float32) * (.30 + clouds(w, h, (4, 9, 23), 5))[..., None], 0, 1)
     put("ember", fire, relief=2)

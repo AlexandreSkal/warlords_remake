@@ -212,8 +212,8 @@ def skull(b, c, size, at):
     return p
 
 
-def ruin():
-    """What is left of a destroyed tower (kit/rubble.py): four broken feet in their rope, the posts and boards across each other, shields and the skull."""
+def ruin(level=1):
+    """What is left of a destroyed tower (kit/ruin.py): four broken feet in their rope, the posts and boards across each other, shields and the skull."""
     b = Building("GoblinTower")
     for i, ((sx, sy), high) in enumerate(zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), (2.5, 1.5, 3.3, 2.0))):
         g = rnd(sx, sy, 3)

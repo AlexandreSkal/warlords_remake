@@ -7,6 +7,7 @@ import numpy as np
 from kit import UP, Building, rnd, unit, vec
 
 LIFT, OUT = 2.3, .95
+GOODS = "hides"                         # what lies beside stones and logs: rolled hides, or horns (`b.goods` of the design)
 
 
 def pole(b, p, q, r, ropes=(), n=5, mat="darklog", over=.0):
@@ -25,21 +26,24 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
     """[(piece, from, to)]: runs of scaffold (x0, y0, x1, y1, foot, heights of the decks, ladder), foot a height or a function of the place, the building at their left hand. The boards
     reach .73 m towards the building and the cross poles .85: a run stands that far from the outermost post or roof. The ladders stand outside."""
     b, hours = Building("scaffold"), []
+    leave = getattr(plan, "leave", None) or leave
     for e, (x0, y0, x1, y1, ground, decks, ladder) in enumerate(runs):
         a, c = np.array((x0, y0), float), np.array((x1, y1), float)
         d, long = unit(c - a), np.linalg.norm(c - a)
         inward = np.array((-d[1], d[0]))
         n = max(1, round(long / 4.2))
-        goes_on = e + 1 < len(runs) and np.allclose(runs[e + 1][:2], (x1, y1))
+        goes_on = lambda z: e + 1 < len(runs) and np.allclose(runs[e + 1][:2], (x1, y1)) and z in runs[e + 1][5]  # noqa: E731  the next run brings the last pole, if it has this deck
         level = ground if callable(ground) else lambda x, y: h0  # noqa: E731
         h0 = 0 if callable(ground) else ground
         for k, z in enumerate(decks):
             under = lambda p: decks[k - 1] if k else level(*p)  # noqa: E731
             t0 = max(.09, plan.wall(z - 1.4) - .03) if when is None else when[0] + (when[1] - when[0]) * k / len(decks)
             t1 = leave[1] - (leave[1] - leave[0]) * k / max(1, len(decks))
+            if when is None and getattr(plan, "decks", None):
+                t0 = plan.decks[k]
             first, g = len(b.pieces), rnd(*a, *c, z)
             last = k == len(decks) - 1
-            for j in range(n + (not goes_on)):
+            for j in range(n + (not goes_on(z))):
                 p = a + d * long * j / n
                 pole(b, (*p, under(p) - .05), (*(p - inward * g.uniform(0, .10)), z + (g.uniform(.95, 1.3) if last else .1)), .15, ((z - under(p) - .12, 3),))
                 pole(b, (*(p - inward * .35), z - .22), (*(p + inward * .85), z - .20), .10, n=4)
@@ -123,22 +127,34 @@ def crane_pieces(C, up=.045, down=.845):
     for f in rope.faces:
         f.uv = f.uv * .05  # one stretch from end to end: its two ends move on their own
     take(mid, up + .045, down - .005, (0, 0, 0), False)
-    if getattr(C, "cargo", None) == "logs":  # a bundle of short logs in two slings
-        for e in (-.55, .55):
-            b.beam("hay", h + vec(e, -.42, L + .3), h + UP * (L + 1.4), .055)
-            b.beam("hay", h + vec(e, .42, L + .3), h + UP * (L + 1.4), .055)
-        for i, (y, z) in enumerate(((-.36, .2), (0, .2), (.36, .2), (-.18, .5), (.18, .5))):
-            g = rnd(i, 5)
-            b.log(h + vec(-1.0 + g.uniform(-.1, .1), y, L + z), h + vec(1.0 + g.uniform(-.1, .1), y, L + z), .18, 0, ((.45, 1), (1.55, 1)), n=6)
-    else:
-        for i in range(4):                      # boulders in a sling of ropes, on two poles
+    def goods(cargo):
+        if cargo == "logs":                     # a bundle of short logs in two slings (T686)
+            for e in (-.55, .55):
+                b.beam("hay", h + vec(e, -.42, L + .3), h + UP * (L + 1.4), .055)
+                b.beam("hay", h + vec(e, .42, L + .3), h + UP * (L + 1.4), .055)
+            for i, (y, z) in enumerate(((-.36, .2), (0, .2), (.36, .2), (-.18, .5), (.18, .5))):
+                g = rnd(i, 5)
+                b.log(h + vec(-1.0 + g.uniform(-.1, .1), y, L + z), h + vec(1.0 + g.uniform(-.1, .1), y, L + z), .18, 0, ((.45, 1), (1.55, 1)), n=6)
+            return
+        for i in range(4):                      # boulders, or bricks, in a sling of ropes, on two poles
             a = i * math.pi / 2 + .5
             b.beam("hay", h + vec(math.cos(a) * .62, math.sin(a) * .5, L + .12), h + UP * (L + 1.4), .055)
         for y in (-.28, .28):
             pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)
-        for x, y, s in ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
+        for i in range(5 if cargo == "bricks" else 0):     # (T687)
+            x, z = (-.44 if i % 2 else .44) if i < 4 else .05, .16 + .34 * (i // 2)
+            b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .32), solid=False)
+        for x, y, s in () if cargo == "bricks" else ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
+            if GOODS == "horns" and s < .31:
+                b.horn(h + vec(-.75, .1, L + .62), h + vec(1.0, -.15, L + .78), .24, (0, 0, -.12), 7, 4, full=.6, root=True)
+                continue
             b.stone(h + vec(x, y, L + (.14 if s > .31 else .48)), (s, s * .85, s * 1.3), n=5)
-    take(KINDS["load"], up + .045, down - .005, (0, 0, 0), False)
+    cargo, since = getattr(C, "cargo", None), up + .045
+    for what, until in [(cargo, down - .005)] if cargo is None or isinstance(cargo, str) else cargo:      # one kind, or [(kind, until this hour)]: changed on the ground
+        goods(what)
+        out.extend((p, since + .0006 * i, until, KINDS["load"], (0, 0, 0), False) for i, p in enumerate(b.pieces))
+        b.pieces.clear()
+        since = until
     return out
 
 
@@ -159,6 +175,11 @@ def stock(at, wall):
             b.log((x + 6.4 + e[0], y - .5 + c * .46 + r * .23, .21 + r * .38), (x + 10.4 + e[1], y - .5 + c * .46 + r * .23, .21 + r * .38), .22, 0, (), mat="log", n=6)
     out += [(p, .04 + .002 * i, .30 + .28 * (8 - i) / 9) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
+    if GOODS == "horns":
+        for i in range(6):
+            p = vec(x + 11.9 + i * .78, y - 1.7, .30)
+            b.horn(p, p + (.25, 3.1 - .3 * (i % 3), -.18), .34, (-.22, 0, 0), 8, 4, full=.6, root=True)
+        return out + [(p, .05 + .002 * i, .64 + .17 * (5 - i) / 6) for i, p in enumerate(b.pieces)]
     for r, m in enumerate((3, 2)):
         for c in range(m):
             p = vec(x + 12.0 + c * .82 + r * .41, y - .85, .37 + r * .66)
