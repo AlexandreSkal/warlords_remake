@@ -944,6 +944,76 @@
             "model/light@v003"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T18:46:47.498Z",
+          "author": "claude",
+          "note": "Answers the review of v004. Film of a real match: he throws at Infantry, runs a clear stretch at his speed of the match and stops, dies on level ground and on a slope of 12 degrees; his dead body now leans with the ground (lies in units/troll.json). in-game.png: beside Infantry, Goblin and Barbarian. The model is that of v003",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3878789,
+              "sha256": "5d395abc1489b7a8c29d037e6d6d171b80f73d76644151ba28e5a0e4776df08d"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10948166,
+              "sha256": "a93d146e5f99b5fe115e4f3887d2d573cd24b97b7f0e5f0f9106d6f212105720"
+            },
+            {
+              "name": "in-match-run.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11293036,
+              "sha256": "396039b37102dc48e60a92016f3ce7c4ec3877f9ec2f2822bd70b29970dbf336"
+            },
+            {
+              "name": "in-match-death-level.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2447617,
+              "sha256": "ce2a12701a6cdfd765948db67ed76c6cbd8da1263a7d7e84cb3ca8fbd27c54f7"
+            },
+            {
+              "name": "in-match-death-slope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2164423,
+              "sha256": "bedc3e2e678935ec7afa2f21fb0d3dcb242d2eab09c583a60a1ab06cfccae2bf"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 6487734,
+              "sha256": "12d190b52de18a87042038282536ea354eaac09b34f9722e0ab5bb278f378c98"
+            },
+            {
+              "name": "troll-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10541252,
+              "sha256": "1f4fa2c0ab944ee5c3e3be4ce2239ab198bc9000f824b313af75460367ae27f6"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps steps_troll.txt, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings; body, hands and boulder lie on the ground in both deaths"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA05"
         }
       ]
     },
@@ -2235,6 +2305,41 @@
             "vfx/concept@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T18:46:47.986Z",
+          "author": "claude",
+          "note": "Answers the review of v001: the tail of dust is seen in the camera of the game, thin and gone in a third of a second; a boulder that lands pushes aside the one that lies there, none goes through another; a rim of earth where it sinks. Four throws of each Troll at the same target. Damage, speed, range and area are as before",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11779874,
+              "sha256": "224856bd15af685ffe07e9870a91255b11793fffee05531fea399fad9b12ad49"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1781560,
+              "sha256": "92aa587b5bd5086632feff4978357419dbeb4c47d4a4fcac0d70eac3c5a0aa7a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "film_effects.sh troll, 230 frames"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Warlords.Game.Troll, Effects and Combat pass, also Troll.Heap (no overlap) and Troll.Near (point blank)"
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA02"
         }
       ]
     }
