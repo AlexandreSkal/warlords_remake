@@ -1,7 +1,7 @@
 ---
 id: T679
 title: Troll of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T679-troll-do-everything
@@ -13,8 +13,6 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: look at the Troll in the Hub and in a match, hear his voice, mark "Check in the game"
 ---
 
 ## Goal
@@ -41,7 +39,8 @@ Reused: the ball of `dwarves/asca` for the boulder, the humanoid skeleton and th
 Other work this touched: the kit got clip options and two checks (feet stand in Idle, the dead lie on the ground);
 `time_battle.sh` takes another shooter (`LOOK_SHOOTER`); `check_hud.py` knows `look house`, the same lines as in T675.
 
-For the owner to judge: the base prompt of the Orcs, still not approved; the voice; the shade of the blue cloth; the belly over the
+Approved by the owner on 2026-12-30, step `audit` marked. The base prompt of the Orcs is an approval of its own and still open.
+What was left to the owner's eye when it went to review: the voice; the shade of the blue cloth; the belly over the
 band; how long the boulder lies (1.2 s); the strength of the hit; the weight of the run at 1.17; the next boulder just appears in his hand.
 
 ## Reviews (`art-reviewer`)
