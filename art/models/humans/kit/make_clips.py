@@ -324,7 +324,7 @@ def main():
             solve(f)
             if 'settle' not in clip: continue
             for _ in range(3):                                                   # he comes to rest on the ground, never in it
-                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low
+                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low; low -= clip.get('bed', 0)      # bed: metres of stiff armour under him
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
         if 'hang' in U: hung = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if clip['loop'] else still); still = hung if name == 'Idle' else still

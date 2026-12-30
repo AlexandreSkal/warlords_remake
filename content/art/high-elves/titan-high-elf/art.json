@@ -456,6 +456,316 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:57.967Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 244288,
+              "sha256": "1d6c6deea63a7c1d46b7be003c7783809cf8ceed7c2ccd49ee69e0a12a842e22"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15557656,
+              "sha256": "52387f18de12ab53bacda7678fcc885605f9e3b70243010c171761f77bca1b1d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "11321c50-a2ff-479b-a24e-ec05f290a696"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:58.454Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 158699,
+              "sha256": "03f4dd58949d0bfd59da2804ed378723c8b322a4088d41db33ad55ed0bce1789"
+            },
+            {
+              "name": "helmet-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 31392732,
+              "sha256": "d3421fb911944fb0886cb68bff46dba3f11ff535e9f1568e949b40ca21852d57"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "51cd675b-00fd-4e04-8590-7c742c8c7aa3"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ]
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:58.999Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 107194,
+              "sha256": "0ae0c7ee6bf2a6b6892f063355f3f3292ee459d5771ffba905605ab1cf729c8b"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6660440,
+              "sha256": "373c558028555b67e0662dcd200bb6d534772cfa983a4a906115653d11bd2e57"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "fd3b480f-f1c0-4f5d-aab9-8a30444d277f"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ]
+        }
+      ]
+    },
+    "model/dragon": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:51:59.519Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "dragon-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 148306,
+              "sha256": "866c4845efd3a4fe9de750c3dba7da7d91660c3d8a05f51c59602e2a11b12953"
+            },
+            {
+              "name": "dragon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9917408,
+              "sha256": "c6cce79fa165cf0052fbf6022ae0b462b2784be70fe82d827565cc711e6c00c1"
+            },
+            {
+              "name": "drawn-back.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 55707,
+              "sha256": "eb65fe2c1e8f81cd252a77bd5cc248324d1ac860a2b6c8c52d420d302fa4ef0a"
+            },
+            {
+              "name": "drawn-front.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 52605,
+              "sha256": "1bb5427920cf5fd4071e4247e45bcdeff881ddd191515a9f42a9ad69fa4bad64"
+            },
+            {
+              "name": "drawn-left.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 86043,
+              "sha256": "a5742f573619a905d809f20555e1a527e03db44f525aee4164b920d0b2831628"
+            },
+            {
+              "name": "drawn-right.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 86094,
+              "sha256": "10c83db68e7d4d9b4a8622825342a70844400e7d2e778f3e2795d2c51c438d35"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "860e6064-27ff-4625-88fd-ff9e8abc40b8"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Body without wings, straps and crest of the approved views"
+          },
+          "sources": [
+            "views/dragon@v001"
+          ]
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:52:00.713Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 103317,
+              "sha256": "417f52c4449a2a698e1a2948bb9878a7ba8c9537b6bdcf579b9029691025c5c1"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 49099276,
+              "sha256": "5d774bd97420c46692f148e2bfdfe7fde73cfbe371d6dcd471ffa46aae6fd3da"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "gold_wing.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Wing of the Dragon of the Dwarves in gold with blue bones; the left one"
+          },
+          "sources": [
+            "views/dragon@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:52:01.302Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 305139,
+              "sha256": "92062dd56df6277801f82a4f625dca6fd418edbb76279421446db19314b4e37e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16900736,
+              "sha256": "26d949c7e1a6cccda7e4f55eb65ea2de7cf28d05c1b6539f8f18e1ca839f6675"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4916568,
+              "sha256": "b362ed857c2fbe856c6641771fab3a88685706372e7436c26fa1e201662dffd9"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2785756,
+              "sha256": "e913acc76dfd372840ace70f08f2e4fad761a8b5faef119d012ac7df336bb3bc"
+            },
+            {
+              "name": "dragon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12834312,
+              "sha256": "1f581a129f25ae23999309190dbf21510a6e8673be9f80d3ea5435b8f0ed1f48"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2649088,
+              "sha256": "4e62130b89c5d3aeed353df44f4311a88477a5a05d4abb8846a75e4f67c3ee2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,870 of 6,000 triangles, the wing counted twice"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/sword@v001",
+            "model/dragon@v001",
+            "model/wing@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

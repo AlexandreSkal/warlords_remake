@@ -85,7 +85,7 @@
     },
     "concept/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -137,6 +137,84 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:54:09.063Z",
+          "author": "claude",
+          "note": "Option 1, broad, thicker fur and beard. Body of the Dwarf Hero in the game, from the approved concept (T700).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1622559,
+              "sha256": "885656bb566781750196a8c4a1184482091d18eb63b585219f33444dc81e1070"
+            },
+            {
+              "name": "beside-dwarf-hero.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446967,
+              "sha256": "0aeb32edc512d779265f64b7d7cd74c07c3413ae4e1bbefb94bfe367ff7f93af"
+            },
+            {
+              "name": "faces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3114599,
+              "sha256": "eb6e4b967128cedc4f62ef3272e151d131a4f57b2ebef696e6e176852f97267d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_hero.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:54:09.358Z",
+          "author": "claude",
+          "note": "Option 2, slimmer, thin fur. Body of the Dwarf Hero in the game, from the approved concept (T700).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1452319,
+              "sha256": "c6285072f81765d21f9877a2e69ece2c34deeeef071fefbd64202d31aef8ec0e"
+            },
+            {
+              "name": "beside-dwarf-hero.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446967,
+              "sha256": "0aeb32edc512d779265f64b7d7cd74c07c3413ae4e1bbefb94bfe367ff7f93af"
+            },
+            {
+              "name": "faces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3114599,
+              "sha256": "eb6e4b967128cedc4f62ef3272e151d131a4f57b2ebef696e6e176852f97267d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_hero.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Corpo em T-pose"
