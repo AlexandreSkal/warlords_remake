@@ -1165,7 +1165,7 @@
     },
     "model/assembled": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1249,6 +1249,76 @@
             "reason": "Matches the concept, no holes, left and right correct; 5,905 triangles, one mesh, one material",
             "date": "2026-12-30T17:14:50.660Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:32:18.522Z",
+          "author": "claude",
+          "note": "In a match of the game: beside knight, dwarf, goblin and pikeman; run, blow and fall in the film",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4010705,
+              "sha256": "814e0d4b31525875b052498a4aa20057fbd5ed28b56544d482263910069da682"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3851407,
+              "sha256": "127f0003bef071714b6c849675601224a71aab76dddad367e4d0ce20b1ce0898"
+            },
+            {
+              "name": "in-match-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3626990,
+              "sha256": "f00bc99a10b745141b0145e1bdb6d31382c43d57fef4926931534a0404fb7064"
+            },
+            {
+              "name": "in-match-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3569236,
+              "sha256": "756c47e7efde3f17cec1307b4d0dbfe69fd09e3aee5bc4986d33cea265589f27"
+            },
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3185947,
+              "sha256": "bb2de10cf23d94beeea5a551b2fffe7af4c7c9f10926619a68a5d717bd117cae"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3666163,
+              "sha256": "e3c8434e91c2227a9a5ebf4f2088786719d9854cbcb06a19dce289b1c637385e"
+            },
+            {
+              "name": "wolfrider-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11257468,
+              "sha256": "e0ad1aac33c0baa6bfb8f22af84b0899f20230b2f943beacd2c3fd6e95b6421e"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh --steps"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Reads as a wolf with an orc on it from the height of the game; walks, runs, strikes and falls"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
