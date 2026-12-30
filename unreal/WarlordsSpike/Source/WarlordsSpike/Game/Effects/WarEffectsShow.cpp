@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -86,7 +86,7 @@ static FName MageOf(FName Spell)
 	return Row && ((*Row)[0].EndsWith(TEXT("-mage")) || (*Row)[0] == TEXT("goblin-shaman")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -260,6 +260,29 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			for (UWarBody* Body : Match->Bodies()) { if (Body->IsAlive() && Body->DistanceTo(To) < 110.f) { Near.Add(Body); } }
 			for (UWarBody* Body : Near) { Body->Hurt(100000.f, nullptr); }
 		});
+	}
+	else if (Args[0] == TEXT("gobshooter")) // by the rules, two machines against a crowd that can take it (T675)
+	{
+		UWarUnit* Machines[2];
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			Machines[Index] = Scene.Unit(TEXT("gobshooter"), 1, -650.f, Index ? 260.f : -260.f, 0.f);
+			Machines[Index]->Stance = EWarStance::StandGround;
+		}
+		for (int32 Index = 0; Index < 8; ++Index)
+		{
+			UWarUnit* Foe = Scene.Unit(Infantry, 2, 1350.f + Index / 4 * 190.f, (Index % 4 - 1.5f) * 210.f, 180.f);
+			Foe->Hits = Foe->MaxHits = 100000.f;
+			Foe->Stance = EWarStance::StandGround;
+			if (Index % 3 == 0 && Index < 4) // each at an end of the row, or both goblins fall on one heap
+			{
+				FWarOrder Shoot;
+				Shoot.Kind = EWarOrder::Attack;
+				Shoot.Target = Foe;
+				Machines[Index / 3]->Give(Shoot);
+			}
+		}
+		Match->Begin();
 	}
 	else if (Args[0] == TEXT("runelord")) // by the rules, against some who can take it (T640)
 	{

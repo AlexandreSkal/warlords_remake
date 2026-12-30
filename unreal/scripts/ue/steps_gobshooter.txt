@@ -1,0 +1,56 @@
+move 960 60
+60
+at dwarf-runner 1 0 0
+bring gobshooter 1 -45 -20
+5
+around GobshooterUnit
+look house 0 0
+wide 14
+30
+beside goblin 1 -3.6 -1.4
+beside dwarf-infantry 1 -3.4 2.2
+beside barbarian 1 -5.2 .4
+20
+on gobshooter
+10
+expect selected 1
+look house -1 0
+10
+photo {OUT}/in-game.png
+10
+name drive
+reel 1
+click 760 880 right
+50
+click 1330 330 right
+75
+reel 0
+beside dwarf-runner 1 -12 0
+guests gobshooter 1 225 -.6 -5.2
+guests dwarf-infantry 2 45 21 1 21 -1 21 -3 21 -5 22.6 0 22.6 -2 22.6 -4 22.6 -6
+2
+look house 9.5 -2.5
+wide 27
+5
+name battle
+reel 1
+45
+reel 0
+1
+shot {OUT}/in-match-1.png
+2
+reel 1
+25
+reel 0
+1
+shot {OUT}/in-match-2.png
+2
+reel 1
+25
+reel 0
+1
+shot {OUT}/in-match-3.png
+2
+reel 1
+420
+reel 0

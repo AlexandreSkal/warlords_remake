@@ -76,3 +76,8 @@ Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn
 ## Next
 
 New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, then the film of the effect, in the order of the "Do everything" run.
+
+## Checks
+
+- Primary checkout, after the merge (2026-12-30): built; `Warlords.Game.Effects`, `.Orcs` and `.Combat` pass, `Effects.Shaman` among them.
+  The whole `Warlords.Game` was not run: `Hud.Screen.Upgrade` takes over 20 GB and other chats were using the memory.

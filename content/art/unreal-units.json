@@ -463,6 +463,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Gobshooter/BP_GobshooterUnit",
+      "name": "BP_GobshooterUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5870,
+      "vertices": 8906,
+      "farVertices": 565,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 286,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 148
+        },
+        {
+          "clip": "Run",
+          "speed": 295
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Griffon/BP_GriffonUnit",
       "name": "BP_GriffonUnit",
       "meshes": 1,

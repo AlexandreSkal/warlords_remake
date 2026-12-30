@@ -27,9 +27,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:07:53.575Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
