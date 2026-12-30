@@ -3,7 +3,8 @@
 blender -b --python-exit-code 1 -P join.py -- <unit> <dir with the *-light.glb> <out dir> [--draft] [--shape]
 The measures are in ../<unit>/rig/unit.py. Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
 the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
-the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture.
+the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture,
+--foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand.
 """
 import json, os, runpy, sys
 import bpy, bmesh
@@ -53,7 +54,8 @@ def held(o, g, by, twist):                                                      
 
 
 if piece: held(piece, g, U['hold'], U.get('twist', 0))
-if second: h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; held(second, h, T['hold'], T.get('twist', 0)); GRIP['second'] = {'up': h['along'], 'front': h['away'], 'at': h['at']}
+if second and 'strap' in T: second.data.transform(Matrix(((0, -1, 0, T['strap'][0]), (0, 0, -1, T['strap'][1]), (1, 0, 0, T['strap'][2]), (0, 0, 0, 1))) @ Matrix.Translation((0, 0, -T['hold'])))      # a shield on the back of his left forearm, its top where his thumb is
+elif second: h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; held(second, h, T['hold'], T.get('twist', 0)); GRIP['second'] = {'up': h['along'], 'front': h['away'], 'at': h['at']}
 GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.get('tall', 0) - U.get('hold', 0), 'foot': -U.get('hold', 0)}
 
 if U.get('hollow'): ju.drop_hidden([body], lambda c: U['hollow'][0] < c.z < U['hollow'][1] and abs(c.x) < .3, lowest=-.3)        # high between legs and cloth no game camera can see
@@ -61,6 +63,8 @@ if U.get('fold'):                                                               
     top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body)
     bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
 o = ju.join([x for x in (body, piece, second) if x], U['name'])
+if '--foot' in sys.argv:                                                         # a rider: kit/ride.py puts him on his horse and bakes both
+    json.dump(GRIP, open(os.path.join(out, 'grip.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); sys.exit()
 if '--shape' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'shape.blend')); sys.exit()
 def layout(o):
     """The pieces of the body as always; a standard, long and flat, lies there as it is seen from its front and from its back."""

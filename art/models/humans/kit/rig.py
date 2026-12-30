@@ -23,8 +23,9 @@ o = bpy.data.objects[N]; me = o.data; n = len(me.vertices)
 co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
 
 
+CLOAK = U['cloak'](X, Y, Z) if 'cloak' in U else np.zeros(n, bool)                # hangs behind him, not part of the limbs
 def middle(axis, at, keep, width=.03):
-    k = skin & keep & (abs(co[:, axis] - at) < width); assert k.sum() > 5, (axis, at); return (co[k].min(0) + co[k].max(0)) / 2
+    k = skin & ~CLOAK & keep & (abs(co[:, axis] - at) < width); assert k.sum() > 5, (axis, at); return (co[k].min(0) + co[k].max(0)) / 2
 
 
 leg, arm = (lambda z: middle(2, z, (X > U.get('leg_x', (.02, .3))[0]) & (X < U.get('leg_x', (.02, .3))[1]))), (lambda x: middle(0, x, Z > 1.2))
@@ -52,7 +53,7 @@ W = chain(Z, [('pelvis', None, S1), ('spine_01', S1, S2), ('spine_02', S2, S3), 
 W[skin & (Z > Z0['head'] + .03)] = only(head=1.)[0]
 chin = skin & (Z > Z0['neck_01'] + .035) & (abs(X) < .15) & ((Y < -.035) | (np.hypot(X, Y - .03) > .085)); W[chin] = only(head=1.)[0]        # chin, and what hangs from cap or hood
 # mean colour round every vertex: blue wool, ochre trousers
-px = _pixels(bpy.data.images[unit.replace('-', '_') + '_color']); size = px.shape[0]; rgb = np.zeros((n, 3)); cnt = np.zeros(n); uv = me.uv_layers[0].data
+px = _pixels(bpy.data.images[unit.replace('-', '_') + '_color']) if unit.replace('-', '_') + '_color' in bpy.data.images else np.zeros((4, 4, 4)); size = px.shape[0]; rgb = np.zeros((n, 3)); cnt = np.zeros(n); uv = me.uv_layers[0].data
 for p in me.polygons:
     q = [np.array(uv[l].uv) for l in p.loop_indices]; c = np.mean(q, axis=0)
     for l, u in zip(p.loop_indices, q):
@@ -154,7 +155,7 @@ for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if
 bpy.ops.object.mode_set(mode='EDIT')
 def extra(name, at, up, front, parent): e = rig.data.edit_bones.new(name); e.head = Vector(at); e.tail = e.head + Vector(up) * .08; e.align_roll(Vector(front)); e.parent = rig.data.edit_bones[parent]; e.use_connect = False
 if U.get('piece'): extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
-if U.get('other'): q = 'r' if MAIN == 'l' else 'l'; h = json.load(open(os.path.join(src, 'grip.json')))['second']; extra('weapon_' + q, h['at'], h['up'], h['front'], 'hand_' + q)
+if U.get('other') and 'strap' not in U['other']: q = 'r' if MAIN == 'l' else 'l'; h = json.load(open(os.path.join(src, 'grip.json')))['second']; extra('weapon_' + q, h['at'], h['up'], h['front'], 'hand_' + q)
 if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))
