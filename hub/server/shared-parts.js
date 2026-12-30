@@ -14,14 +14,14 @@ async function readJson(file) {
 }
 const list = folder => readdir(folder, { withFileTypes: true }).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
 
-async function loadUnits(content) {
+export async function loadUnits(content) {
   const folder = join(content, 'balance/units');
   const files = (await list(folder)).map(({ name }) => name).filter(name => name.endsWith('.json')).sort();
   return Promise.all(files.map(name => readJson(join(folder, name))));
 }
 
 // Every manifest that can be read; a broken one is reported by the art pages.
-async function loadManifests(content) {
+export async function loadManifests(content) {
   const base = join(content, 'art');
   const races = (await list(base)).filter(entry => entry.isDirectory());
   const found = await Promise.all(races.map(async ({ name: race }) => Promise.all((await list(join(base, race))).filter(entry => entry.isDirectory())
@@ -32,9 +32,9 @@ async function loadManifests(content) {
   return found.flat().filter(Boolean);
 }
 
-const namesOf = art => [art.unit, art.unitId].filter(Boolean).map(name => name.toLowerCase());
+export const namesOf = art => [art.unit, art.unitId].filter(Boolean).map(name => name.toLowerCase());
 const codesOf = unit => [unit.id, unit.reference?.toLowerCase()].filter(Boolean);
-const keyOf = art => art.race + '/' + art.unit;
+export const keyOf = art => art.race + '/' + art.unit;
 
 // Null when the content has no list.
 export async function loadShared(content) {

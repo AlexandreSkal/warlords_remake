@@ -29,7 +29,7 @@ const screenLabels = {
 };
 export const isScreen = art => art.kind === 'screen';
 // The pictures behind the panels of the match, one set for each civilization (T551): a screen that belongs to a race.
-const isPanels = art => isScreen(art) && art.race !== 'ui';
+export const isPanels = art => isScreen(art) && art.race !== 'ui';
 // And for a level above the first (T372).
 const levelLabels = {
   concept: { launch: 'Make the concept', redo: 'Change the concept' },
@@ -316,7 +316,7 @@ export const workRules = (first, stop, end = '') => [
 ];
 
 // What one stage of a unit or building orders, whoever approves it.
-export const stageGoal = (art, stage) => (isBuilding(art) ? buildingGoals : goals)[stage] + (stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : '');
+export const stageGoal = (art, stage) => (isPanels(art) ? panelGoals[stage] : (isBuilding(art) ? buildingGoals : goals)[stage] + (stage === 'options' ? optionRoles(art) : stage === 'concept' ? keepDetails(art) : ''));
 
 const ownerApproves = 'Never approve for the owner. ';
 export function howToWork(art, { level = 1, extra = '' } = {}) {
