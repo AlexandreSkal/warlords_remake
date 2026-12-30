@@ -424,6 +424,105 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:29.306Z",
+          "author": "claude",
+          "note": "High detail, 186,926 triangles, source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1472414,
+              "sha256": "ac9426a2c1e8104fe0376615a428d54ff90b2b6eb099d89942bbefda22db9d6e"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2052738,
+              "sha256": "90fd90269d2ce9c9795d9ee6920371a5610beee95145f76352e97036cfde8a0c"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10626768,
+              "sha256": "132cbe22f63bdfd1a79b06c9afa688bd16b0c72c362b2dfb1f19e4cb873766d6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c718-4fee-7a5b-b315-d86bac5168ea"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, knobs, cloth and colours of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:29.511Z",
+          "author": "claude",
+          "note": "5,849 of 6,000 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1458305,
+              "sha256": "d881cbd2b78e3378721f71b16939af0dc47dff9f36fb1ce68dd8d5d8b0a7d799"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1988212,
+              "sha256": "707214475b3dd8f036b21f46c80d9e89b21a69b07d0380198a36e2a2b8ffe700"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15792180,
+              "sha256": "d0b0881426c457f3d5c8e7acc6647675abe4319bffd15e4d9db62b6a85cc2f73"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model from every side"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
