@@ -49,7 +49,7 @@ import the old way; set `rest` for one that shows such a tear ("Light units" in 
 ## Tests in the primary checkout, after the merge and the new import
 
 `Warlords.Game` without the three building upgrades of the screen: 260 pass, 1 fails, `Wolfrider.Blow`. It failed at 15:11 too, before this
-import (15:19), and belongs to T677, still open. `Hud.Screen.EyrieUpgrade` and `PalaceUpgrade` (12 GB) and `Hud.Screen.Upgrade` (22 GB) did not
+import (15:19), and belongs to T677, merged since then. `Hud.Screen.EyrieUpgrade` and `PalaceUpgrade` (12 GB) and `Hud.Screen.Upgrade` (22 GB) did not
 run: no free memory. Nothing of this task touches them. Hub: 414 of 414.
 
 ## Left for the owner
