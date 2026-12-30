@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from kit import UP, Building, rnd, unit, vec
+from kit import UP, Building, rnd, tube, unit, vec
 
 LIFT, OUT = 2.3, .95
 GOODS = "hides"                         # what lies beside stones and logs: rolled hides, or horns (`b.goods` of the design)
@@ -73,6 +73,17 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
     return hours
 
 
+def sheaf(b, p, d, long=1.5):
+    """A bundle of straw tied twice, its ends spread out (T689)."""
+    d, g = unit(d), rnd(*p)
+    path = [p + d * long * t for t in (0, .22, .5, .78, 1)]
+    r = np.array((.40, .29, .33, .28, .42)) * g.uniform(.92, 1.06)
+    faces = tube(path, r, 8, "straw", 1.1, .3, cap="ab", cap_mat="cut")
+    for t in (.22, .78):
+        faces += b.rope(p + d * long * t, d, .29, 2, .08, 7)
+    return b.put("straw", faces)
+
+
 def crane_pieces(C, up=.045, down=.845):
     """(piece, start, end, kind, path, leaves) of the crane: a mast of one trunk, a jib tied to it, a wheel to walk in."""
     from work import KINDS
@@ -135,6 +146,13 @@ def crane_pieces(C, up=.045, down=.845):
             for i, (y, z) in enumerate(((-.36, .2), (0, .2), (.36, .2), (-.18, .5), (.18, .5))):
                 g = rnd(i, 5)
                 b.log(h + vec(-1.0 + g.uniform(-.1, .1), y, L + z), h + vec(1.0 + g.uniform(-.1, .1), y, L + z), .18, 0, ((.45, 1), (1.55, 1)), n=6)
+            return
+        if cargo == "straw":                    # three sheaves in two slings (T689)
+            for e in (-.42, .42):
+                for y in (-.45, .45):
+                    b.beam("hay", h + vec(e, y, L + .3), h + UP * (L + 1.4), .055)
+            for y, z in ((-.33, .32), (.33, .32), (0, .84)):
+                sheaf(b, h + vec(-.75, y, L + z), vec(1, 0, 0))
             return
         for i in range(4):                      # boulders, or bricks, in a sling of ropes, on two poles
             a = i * math.pi / 2 + .5
