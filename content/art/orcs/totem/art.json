@@ -1626,6 +1626,69 @@
             "model": "Unreal Engine 5.9"
           },
           "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:01:04.882Z",
+          "author": "claude",
+          "note": "Answers v003: the beam stays in the flier it struck until it is gone. in-game.mp4: four strikes by the rules, all hits, a Pegasus and a Griffon; in-match is the picture of v003, at the moment of a strike; in-game-building.mp4: the construction by Progress. Stages, ruin and red side as in v001.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1845565,
+              "sha256": "8cbe87ad948b50e42e22f5291e23e116eef08f4472768c2a06c6d2d32dbc6d92"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992277,
+              "sha256": "de9f94e9cc7de1f7aeca0dd94e24d5cc1fd94b43d8b57a545dae500e5585234c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3081608,
+              "sha256": "ecce20780c6fa27a69e35e3ee7e3eaf0080e370f8cf787a4883aa73ca9ba8b49"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220880,
+              "sha256": "9f2fe64728f66ce2b6b02cdfb804a09ee223585164d32603b61efbef674cb577"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4285390,
+              "sha256": "0af61f33ddabf8789a08411fb49f4885ac7fc3ade6369366fb9c747aeab968a2"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299560,
+              "sha256": "7a3aac50aeaaa7d3faf09c5defc57d27693a95b196d8f60cd646c52a88fe8ca5"
+            },
+            {
+              "name": "in-game-building.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1946278,
+              "sha256": "54db0983cacaf09acd481c8f3bf277780cc6af1d58b6754abe984a908a4fe76a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
         }
       ],
       "title": "Totem in the game"
@@ -1684,6 +1747,35 @@
               "store": "content",
               "size": 1840579,
               "sha256": "fcd24534c0d6df48515422ed26719f51aa68c33923f64f7851c9b909d3a820f3"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9",
+            "reused": "effects library: lightning (Lightning of the Titan)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T23:01:04.761Z",
+          "author": "claude",
+          "note": "Answers v002: end, flash and light of the beam stay in the chest of the flier for as long as they are seen, also while it falls (test Effects.Lightning moves and kills one under the beam). Two strikes at each of three Griffons. Damage, range, speed and the drawing of the lightning are unchanged. Cost: 2.7 microseconds a frame for each beam on a flier.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2235003,
+              "sha256": "dd1550695baf599e5bb6c949643b955c91fe484cedb9206474861d14b65418a8"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1838891,
+              "sha256": "d73af7ab5aadc4b63dc91efbae98239f39466b98ab23af1ad6675dfaa03b2b68"
             }
           ],
           "tool": {
