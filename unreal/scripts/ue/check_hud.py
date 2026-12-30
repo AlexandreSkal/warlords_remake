@@ -967,7 +967,7 @@ def tick(_):
     if step.startswith("at "):  # "at Type Side X Y": one of a type at a place of the map, in metres (T452)
         kind, side, x, y = step[3:].split()
         s["spot"] = float(x) * 100, float(y) * 100
-        first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and any(n in c.get_class().get_name() for n in ("DwarvenSmith", "Peasant")) and not c.get_name().startswith("Default__")), None))
+        first = s.setdefault("smith", next((c.get_actor_location() for c in unreal.ObjectIterator(unreal.Character) if c.get_world() and any(n in c.get_class().get_name() for n in ("DwarvenSmith", "Peasant", "Kobold")) and not c.get_name().startswith("Default__")), None))
         unreal.SystemLibrary.execute_console_command(world(), f"War.Hud bring {kind} {side} {float(x) - first.x / 100:.2f} {float(y) - first.y / 100:.2f}")
         return
     if step.startswith("there "):  # "there X Y Z [right]": a click on what is seen at that place of the map, in metres

@@ -672,7 +672,7 @@ How the pieces are made and exported: `art/models/common/walls/README.md`. A che
 
     scripts/headless.sh "scripts/ue/import_walls.py"
 
-once, 90 s (`--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
+once, 90 s (`Bone` only that wall, `--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
 the pieces plain shapes stand there. Each piece reads its progress and side colour from its custom data, as `RTSBuilding`.
 
 ### What is left of a destroyed building (T452)

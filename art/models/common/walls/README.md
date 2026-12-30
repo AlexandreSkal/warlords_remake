@@ -1,11 +1,17 @@
-# Walls and gates (T592)
+# Walls and gates (T592, T692)
 
 The two walls of the approved concept (`common/walls`, `concept/character` v003), made in Blender from code, without Tripo:
 stone that shooters stand on, and logs with roofed blocks. One picture set and one material for each wall.
 
+The third, `bone` (T692), is the wall of the evil races, after the approved `orcs/bone-walls`: earth, leg bones and skulls. Its pieces are in
+`bone.py`, on the same grid. Every block is whole on all its sides, so it has no `Merlon`, `Steps` or `Brazier`; `Free` and `FreeOne` are sections
+with open ends, only for pictures. Another race gets it with `"wall": {"of": "bone"}` in `content/balance/buildings/`.
+
 | File | What it does |
 |---|---|
 | `kit.py` | Every piece, each part twice: with all detail, and with few faces. Also when a part comes during the work. |
+| `bone.py` | The pieces of the bone wall, its materials, earth lumps and bound scaffold. |
+| `make_wall_skull.py` | The skull of that wall, from the ogre skull of the Totem: mouth open, no embers; `wall_skull.npz` is its light twin, the detailed ones are in `warlords-media/art/orcs/bone-walls/work/skull/`. |
 | `look.py` | Pictures of the detailed pieces: the four sides, the game camera. |
 | `make_light.py` | Bakes the detail onto the light parts: `mine_{color,orm,normal}.png`, `<Piece>.glb`, `<Piece>Site.glb`. About 2 min for each wall. |
 | `look_light.py` | Pictures, film, Hub models and card pictures of what the game gets, finished or at any progress. |
@@ -28,11 +34,13 @@ There is no crane as on the other sites: a piece is 2 m long and a line has many
 
 ## Into the game
 
-1. `make_light.py -- <textures> <light> stone` and `wood`.
+1. `make_light.py -- <textures> <light> stone`, `wood` and `bone` (this one takes 6 GB).
 2. `unreal/scripts/blender/export_walls.py -- <light> WarlordsSpike/SourceArt/Walls`.
-3. Rubble: for `StonePost`, `StoneGate`, `WoodPost` and `WoodGate` a folder of that name with its `SM_<name>.fbx`, then
+3. Rubble: for `StonePost`, `StoneGate`, `WoodPost`, `WoodGate`, `BonePost` and `BoneGate` a folder of that name with its `SM_<name>.fbx` and
+   the pictures of its wall as `T_<name>_{color,normal,orm}.png`, then
    `make_rubble.py -- <folder>`; copy `SM_<name>Rubble.fbx` to `SourceArt/Walls`.
-4. `unreal/scripts/headless.sh "scripts/ue/import_walls.py"`. `Buildings/WarWallLook.cpp` puts the pieces together.
+4. `unreal/scripts/headless.sh "scripts/ue/import_walls.py"`, or `"scripts/ue/import_walls.py Bone"` for one wall alone. `Buildings/WarWallLook.cpp` puts the pieces together.
 
 Triangles: a stone block 234, section 158, gate 280; a wooden block 1,679, section 606, gate 148; at most 1,774 on a site.
-The pictures on the cards are `look_light.py ... card,card-gate 512`, made smaller to 256.
+A bone block 4,542, section 3,396, gate about 5,200; about 5,650 on a site.
+The pictures on the cards of stone and wood are `look_light.py ... card,card-gate 512`, made smaller to 256; those of bone are painted (`art/concepts/ui/card-style/`).
