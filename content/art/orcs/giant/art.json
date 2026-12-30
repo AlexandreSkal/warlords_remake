@@ -468,6 +468,148 @@
         }
       ],
       "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.139Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1492121,
+              "sha256": "7f695b3fa881f2203910154956e2872306285496e37a13368a67fc7bc85688ca"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918284,
+              "sha256": "0d1b6f27bd9ee970653a835aec1db80d4d840e18ac554f6720f6a390cc0d2a9d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11665932,
+              "sha256": "b272fc8cb36fdcbdb98c372a2c0f0f32f1be21bc78ddfd3b59087260e36f5006"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, plates and paint of the approved views; gloss lowered, gold less orange, black of the hair taken off two spikes"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/mace": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.493Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mace-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 627484,
+              "sha256": "eb1d74444de8ca8364df985333126a352f209acc341614831706fd06f26e4aed"
+            },
+            {
+              "name": "mace-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10703780,
+              "sha256": "72bb08e1aa3d4265ac653202ea38876e4fb4c375af09bc57a79f090a4358a104"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Measures and materials read on the approved views"
+          },
+          "sources": [
+            "views/mace@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.728Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203895,
+              "sha256": "171548cd2e54e60e09e7a86b247d8ebf1357ab956ef4afe4d07ab66869fd2fe8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16961532,
+              "sha256": "8b4a41b5e065fcf46ebfca86d41223d200d20902d63f45be06348e952d0f718c"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,820 of 6,000 triangles, body 5,380 and mace 440"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/mace@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
