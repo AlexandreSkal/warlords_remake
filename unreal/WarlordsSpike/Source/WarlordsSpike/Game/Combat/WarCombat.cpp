@@ -104,6 +104,20 @@ namespace
 	bool IsOut(const UWarBody& Body) { return Body.IsAlive() && Body.IsOnMap(); }
 
 	/** The part of it that one at From strikes: the near side of a building. */
+	float SwingRoom(float Radius)
+	{
+		return FMath::Min(0.45f * Radius, 28.f);
+	}
+
+	void SetRoom(UWarBody& Body, bool bSwing)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(&Body);
+		if (Unit && Unit->Character())
+		{
+			Body.GetWorld()->GetSubsystem<URTSUnitMovement>()->SetSwingRoom(*Unit->Character(), bSwing ? SwingRoom(Body.Radius()) : 0.f);
+		}
+	}
+
 	FVector Front(const UWarBody& Body, const FVector& From) { return Body.IsA<UWarUnit>() ? Body.Place() : Body.EdgeFrom(From); }
 
 	bool IsWall(const UWarBody& Body)
@@ -624,6 +638,7 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 	}
 	if (InReach(Body, Target))
 	{
+		Mine.SeatUntil = 0.0;
 		if (Now() >= Mine.EndsAt)
 		{
 			Begin(Body, Mine, Target);
@@ -642,8 +657,72 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
 	}
-	if (Unit->WalkTo(Target, Reach) == EWarWalk::Blocked)
+	// Reserve the area of the body, not just a ray towards the target.
+	// Short-lived claims also cover the time between automatic combat updates.
+	const auto Approach = [&]()
 	{
+		const FVector Centre = Target.Place();
+		const FVector From = Unit->Place();
+		const float Radius = Unit->Radius();
+		const float Ring = Target.Radius() + Radius + Reach * 0.75f;
+		if (Self.Range > 0 || Self.Arms->bFlies || !Target.IsA<UWarUnit>() || FVector::Dist2D(From, Centre) >= Ring + 350.f)
+		{
+			Mine.SeatUntil = 0.0;
+			return Unit->WalkTo(Target, Reach);
+		}
+
+		struct FSpace { FVector At; float Radius; };
+		TArray<FSpace, TInlineAllocator<24>> Taken;
+		Near(Centre, Ring + Radius + 350.f, [&](UWarBody& Other)
+		{
+			if (&Other == &Target || &Other == Unit || !Other.IsA<UWarUnit>()) { return; }
+			const float Gap = Radius + Other.Radius() + SwingRoom(Radius) + SwingRoom(Other.Radius());
+			Taken.Add({Other.Place(), Gap});
+			const FState* Them = Known(Other);
+			if (Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
+			{
+				Taken.Add({Them->SeatTarget->Place() + Them->SeatOffset, Gap});
+			}
+		});
+		const auto Free = [&](const FVector& At)
+		{
+			return !Taken.ContainsByPredicate([&](const FSpace& Space)
+			{
+				return FVector::DistSquared2D(Space.At, At) < FMath::Square(Space.Radius);
+			});
+		};
+		const FVector Out = (From - Centre).GetSafeNormal2D();
+		if (Mine.SeatTarget != &Target || Mine.SeatUntil <= Now() || !Free(Centre + Mine.SeatOffset)
+			|| (Mine.SeatOffset | Out) < -0.1f * Ring)
+		{
+			Mine.SeatUntil = 0.0;
+			const FVector Side(-Out.Y, Out.X, 0.f);
+			for (float Angle : {0.f, 60.f, -60.f, 90.f, -90.f, 35.f, -35.f})
+			{
+				const float Radians = FMath::DegreesToRadians(Angle);
+				const FVector Offset = Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
+				if (Free(Centre + Offset))
+				{
+					Mine.SeatTarget = &Target;
+					Mine.SeatOffset = Offset;
+					Mine.SeatUntil = Now() + 0.4;
+					break;
+				}
+			}
+			if (Mine.SeatUntil == 0.0)
+			{
+				// Do not squeeze through a full front. The next look can pick a closer opponent.
+				Unit->Halt();
+				Mine.WaitUntil = Mine.LookAt = Now() + 0.25;
+				return EWarWalk::Walking;
+			}
+		}
+		Mine.SeatUntil = Now() + 0.4;
+		return Unit->Walk(Centre + Mine.SeatOffset, Reach * 0.2f);
+	};
+	if (Approach() == EWarWalk::Blocked)
+	{
+		Mine.SeatUntil = 0.0;
 		// The places around the target are taken: it asks for a way again in a while.
 		Unit->Halt();
 		Mine.WaitUntil = Now() + TryAgain;
@@ -700,7 +779,6 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	if (UWarUnit* Unit = Cast<UWarUnit>(&Body))
 	{
 		Unit->Halt();
-		Unit->Face(Front(Target, Body.Place()));
 	}
 	// Blow follows blow without losing the rest of a step.
 	const double Start = Match->Seconds() - Mine.EndsAt < War::StepSeconds ? Mine.EndsAt : Match->Seconds();
@@ -710,6 +788,10 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
 	Mine.Struck = &Target;
 	Mine.StruckAt = Target.Place();
+	if (By.Range <= 0 && !By.Arms->bFlies && Target.IsA<UWarUnit>())
+	{
+		SetRoom(Body, true);
+	}
 	Mine.bSwinging = true;
 	Mine.bClip = Mine.bLanded = false;
 	const int32 Roll = Match->Dice.RandRange(1, 100);
@@ -733,6 +815,20 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 		return false;
 	}
 	UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	// Turn during the wind-up without delaying the damage or moving the target of the blow.
+	if (Unit && Mine.Struck.IsValid() && !Mine.bLanded)
+	{
+		const FVector Way = Front(*Mine.Struck, Body.Place()) - Body.Place();
+		if (Way.SizeSquared2D() > 0.01)
+		{
+			const float Yaw = Body.GetOwner()->GetActorRotation().Yaw;
+			const float Next = FMath::FixedTurn(Yaw, float(Way.Rotation().Yaw), 720.f * War::StepSeconds);
+			if (!FMath::IsNearlyZero(FMath::FindDeltaAngleDegrees(Yaw, Next)))
+			{
+				Body.GetOwner()->SetActorRotation(FRotator(0.f, Next, 0.f));
+			}
+		}
+	}
 	URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
 	if (!Mine.bClip && Now() >= Mine.ClipAt)
 	{
@@ -751,6 +847,7 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 	{
 		return true;
 	}
+	SetRoom(Body, false);
 	Mine.bSwinging = false;
 	if (Clips && Clips->Attack && Clips->Action == Clips->Attack)
 	{
@@ -761,11 +858,13 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 
 void UWarCombat::Drop(UWarBody& Body, FState& Mine)
 {
+	Mine.SeatUntil = 0.0;
 	Mine.Victim = nullptr;
 	if (!Mine.bSwinging)
 	{
 		return;
 	}
+	SetRoom(Body, false);
 	Mine.bSwinging = false;
 	if (!Mine.bLanded)
 	{

@@ -61,6 +61,70 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatShoulderTest, "Combat.Shoulder")
+bool FWarCombatShoulderTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("ogre"), 2, 0.f, 0.f);
+	UWarUnit* A = Test.Unit(TEXT("dwarf-infantry"), 1, -110.f, -46.f);
+	UWarUnit* B = Test.Unit(TEXT("dwarf-infantry"), 1, -110.f, 46.f);
+	Test.Order(*A, EWarOrder::Attack, Enemy);
+	Test.Order(*B, EWarOrder::Attack, Enemy);
+	Test.Run(1.f);
+	const double Gap = Test.Apart(*A, *B) - A->Radius() - B->Radius();
+	TestTrue(FString::Printf(TEXT("allies already in range leave space to swing: %.1f cm"), Gap), Gap > 20.f);
+	TestTrue(TEXT("both stay within striking distance"), Test.Combat.InReach(*A, *Enemy) && Test.Combat.InReach(*B, *Enemy));
+	return true;
+}
+
+WAR_TEST(FWarCombatRoomTest, "Combat.Room")
+bool FWarCombatRoomTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	Test.Dummy(TEXT("dwarf-infantry"), 1, -130.f, 0.f);
+	UWarUnit* Left = Test.Unit(TEXT("dwarf-infantry"), 1, -400.f, -55.f);
+	UWarUnit* Right = Test.Unit(TEXT("dwarf-infantry"), 1, -400.f, 55.f);
+	Test.Order(*Left, EWarOrder::Attack, Enemy);
+	Test.Order(*Right, EWarOrder::Attack, Enemy);
+	Test.Run(0.4f);
+	TestTrue(FString::Printf(TEXT("split around the occupied front instead of both turning the same way: %.1f, %.1f"), Left->Place().Y, Right->Place().Y),
+		Left->Place().Y < -60.f && Right->Place().Y > 60.f);
+	TestTrue(TEXT("both find a place to strike"), Test.Until([&] { return Test.Combat.InReach(*Left, *Enemy) && Test.Combat.InReach(*Right, *Enemy); }, 8.f) >= 0.f);
+	return true;
+}
+
+WAR_TEST(FWarCombatFlankTest, "Combat.Flank")
+bool FWarCombatFlankTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	UWarUnit* Guard = Test.Dummy(TEXT("dwarf-infantry"), 1, -130.f, 0.f);
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, -360.f, 0.f);
+	Test.Order(*Axe, EWarOrder::Attack, Enemy);
+	Test.Run(0.2f);
+	TestTrue(FString::Printf(TEXT("starts going around the ally already fighting in front at %.2f %.2f"), Axe->Place().X, Axe->Place().Y), FMath::Abs(Axe->Place().Y) > 0.25f * (Axe->Place().X + 360.f));
+	TestTrue(TEXT("reaches the exposed side and lands a blow"), Test.Until([&] { return Enemy->Hits < Enemy->MaxHits; }, 8.f) >= 0.f);
+	TestTrue(TEXT("keeps clear of the front rank"), Test.Apart(*Axe, *Guard) >= Axe->Radius() + Guard->Radius() - 3.f);
+	return true;
+}
+
+WAR_TEST(FWarCombatTurnTest, "Combat.Turn")
+bool FWarCombatTurnTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* Enemy = Test.Dummy(TEXT("dwarf-infantry"), 2, -120.f, 0.f);
+	Axe->GetOwner()->SetActorRotation(FRotator::ZeroRotator);
+	Test.Order(*Axe, EWarOrder::Attack, Enemy);
+	Test.Run(War::StepSeconds);
+	const float Turn = FMath::Abs(Axe->GetOwner()->GetActorRotation().Yaw);
+	TestTrue(TEXT("starts turning without snapping backwards"), Turn > 0.f && Turn < 90.f);
+	Test.Run(0.4f);
+	TestTrue(TEXT("faces the opponent during the swing"), Axe->GetOwner()->GetActorForwardVector().X < -0.99f);
+	return true;
+}
+
 WAR_TEST(FWarCombatAttackTest, "Combat.Attack")
 bool FWarCombatAttackTest::RunTest(const FString&)
 {
