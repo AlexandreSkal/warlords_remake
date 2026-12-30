@@ -454,6 +454,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 
 - The clips blend of the Runner comes from
   `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
+- Unreal finds no valid bind pose in the file with the clips and takes the first frame of Idle for it ("rebind using the time zero
+  pose" in its log). A body stooped in Idle then carries that fold in every clip: the Thrall had a black hole in his chest (T681).
+  `"rest": true` in the unit's file sends his T-pose in a file of its own and imports the mesh from it. Only he has it so far; a unit
+  that shows a tear in the game which Blender does not is the next to try.
 - No Manny clips, no Anim Blueprint, no physics asset: `RTSUnitRenderer`
   plays the unit's own clips. With `warlords.GpuUnits 0` such a unit stands
   in its T-pose, because nothing animates it on the CPU.
