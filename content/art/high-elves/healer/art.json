@@ -136,6 +136,186 @@
           }
         }
       ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:38:07.786Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3382125,
+              "sha256": "154d08713e849e956a8d39c114000617de46aa5b12515fd15c1c9586ccc9a146"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3084067,
+              "sha256": "4c4fc237ccd32536012f0dda6f55ac009f9accec40525524fac9b61112571036"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the finished building: same plot, less of it stands"
+          }
+        }
+      ]
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:38:07.983Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2997114,
+              "sha256": "14c2b3807655dd49dd133a262e95e5a22e5b8128b2c4cc55602d42e4b57be59e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2133986,
+              "sha256": "303d13dabbfef04b99c725fbd6890b7f97292ec807ebfcd3451d9d119c4fa180"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3025707,
+              "sha256": "dbc12d2570fc1d2fdb8d0bb298d86ecc088a9914eb7c2b7dae97fb88cd79f7d8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2131246,
+              "sha256": "c523ad6c18c59e63fd5cff3d6fc67ef3cb0e2f8a49a0af0832a542ff65641e1f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet; crane and stock are loose and left out"
+          }
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:47:26.691Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2316019,
+              "sha256": "ee13013502e689131ef2233ac93523814b01d047e186705d560d41b32b896479"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3091229,
+              "sha256": "20a6592853d6aa3468e82b099dc953fa6029decd04727ed71cf06a70ea8d07c2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the finished building: same plot, less of it stands"
+          }
+        }
+      ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:47:26.873Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1629054,
+              "sha256": "29363ca6549e40856792d2c13f2abbb7e38edb28fa7eac1ee95c6116db41bb7d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1425674,
+              "sha256": "0c14defcfccddcf41c72c84c212c0aa7a47af6ed2885f37161131c77d0fa76de"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1551772,
+              "sha256": "b680e4300e0cda7da485c6a233c9701227c1b1a81e79ed0a2c0dfee8f4cb0d85"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1329848,
+              "sha256": "68fe48fcd0dde0b30260713f7e4e689dd07e2eb5d8f77d160290a421fa7a868b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet; crane and stock are loose and left out"
+          }
+        }
+      ]
     }
   },
   "steps": {
