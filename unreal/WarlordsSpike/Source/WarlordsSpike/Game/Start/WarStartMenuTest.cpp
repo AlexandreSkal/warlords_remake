@@ -185,6 +185,15 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	UWarStartMenu::Apply(TEXT("?") + Free.Options, *Free.Match->Side(1));
 	TestTrue(TEXT("with all four rules off"), Free.Match->Side(1)->Cheats == 15 && Free.Match->Side(1)->bTest);
 
+	FMenuWorld Woman;
+	Woman.Choose(TEXT("The Axe Woman"));
+	Woman.Menu.ChooseRace(TEXT("orcs"));
+	TestTrue(TEXT("another race has its own hero"), Woman.Menu.Now().Body.IsEmpty());
+	Woman.Choose(TEXT("The Axe Woman"));
+	Woman.Menu.Begin();
+	TestTrue(TEXT("a body of the hero"), Option(Woman.Options, TEXT("Body")) == TEXT("axe-woman") && UWarStartMenu::IsTest(TEXT("?") + Woman.Options));
+	TestTrue(TEXT("no other layout has one"), Option(Free.Options, TEXT("Body")).IsEmpty());
+
 	FMenuWorld Battle;
 	Battle.Choose(TEXT("Eight armies of 200"));
 	Battle.Menu.Begin();

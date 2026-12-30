@@ -165,6 +165,10 @@ void AWarGameMode::StartPlay()
 	{
 		const FName His = FirstOf(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))), 1);
 		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? Slot : FString());
+		if (UGameplayStatics::HasOption(OptionsString, TEXT("Body")))
+		{
+			Heroes.Wear(*UGameplayStatics::ParseOption(OptionsString, TEXT("Body")));
+		}
 	}
 	bool bPlayer = false, bComputer = false;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)
