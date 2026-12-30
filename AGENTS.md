@@ -135,7 +135,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   `warlords-hub`. See `hub/README.md`.
 - `agents/`: workflow (`README.md`) and work profiles (`profiles/`).
 - `tasks/`: task files, the contract between implementer and reviewer.
-- `.claude/agents/`: Claude subagents (`game-critic`).
+- `.claude/agents/`: Claude subagents (`game-critic`; `art-reviewer` approves art in a "Do everything" run of the Hub, T650).
 - `content/`: Warlords design content (races, units, worlds, models,
   feedback), all files. `content/balance/units/`, `content/mechanics/` and
   `content/attributes/` are the balance source of truth: edited in the Hub
@@ -166,6 +166,9 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 
 ## Rules
 
+- Before heavy work on this PC (Blender, Unreal, builds, bakes, anything of 2 GB or more), its estimated memory must be free
+  (owner, 2026-12-29): start it with `agents/with-ram.py <job or GB> -- <command>`. With room it runs; without, it waits 20
+  minutes, ends with 75, and you try again 20 minutes later. The Unreal scripts do it by themselves. "Memory of the PC" in `agents/README.md`.
 - Always test every building, unit recruitment and upgrade through both a
   screen button click and its keyboard shortcut, in the tests of the Unreal
   screen (`Game/Hud/WarScreenTest.cpp`). Verify the resulting structure, unit

@@ -40,12 +40,12 @@ U = dict(
            (lambda x, y, z, rgb: (z > .44) & (z < .520), lambda x, y, z: dict(calf_l=(x > 0) * 1., calf_r=(x < 0) * 1.))],
 )
 # His horse stands square, 2.0 m to the ears, bare. The wings are as long as the horse, level at rest. 35 bones are the limit: the horse keeps its legs and
-# two wing joints a side, so the tail ends in tail_02 and the rider has no bones for the low back, the head and the hands.
+# two wing joints a side, so the rider has no bones for the legs (he stays on it: a titan bursts when it dies), the low back, the head and the hands.
 RIDE = dict(
     name='Titan', seat=(.300, .650), knee=(.70, .38, -.58), shin=(-.16, -.25, -.96),
     J=dict(pelvis=(0, .60, 1.24), spine_01=(0, .20, 1.20), spine_02=(0, -.20, 1.22), neck_01=(0, -.52, 1.42), head=(0, -.86, 1.80), tail_01=(0, .86, 1.36), tail_02=(0, 1.02, .95), tail_03=(0, 1.10, .55),
            upperarm=(.17, -.42, 1.08), lowerarm=(.18, -.43, .56), hand=(.19, -.44, .20),
            thigh=(.17, .58, 1.14), calf=(.19, .56, .88), foot=(.19, .82, .60), ball=(.20, .74, .18)),
     wing=dict(root=(.20, -.42, 1.38), spread=1.0, joints=(.80, 1.55)),
-    drop=('tail_03', 'r_spine', 'r_head', 'r_hand_l', 'r_hand_r'),
+    drop=('r_hand_l', 'r_hand_r'), without=('r_leg_l', 'r_leg_r', 'r_spine', 'r_head'),
 )

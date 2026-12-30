@@ -776,6 +776,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:09.588Z",
+          "author": "claude",
+          "note": "Strides with the spear level at his side and the shield ahead, after sheet w; captured walk, 136 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 463272,
+              "sha256": "21e19990792ee8b6ed31645c748624f767741575166cde19ee1ff1a2a398cedd"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 371816,
+              "sha256": "d786c12e23cbffe7d3ef7a8b37cbea675bd02f1cab24b014bd56b035af662120"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 899767,
+              "sha256": "248642168e66e1ee52aa94784c676c2fe724d25d80fa4898858d5cccd0a9595e"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 679892,
+              "sha256": "e4c4b819be6293c3a59284b5e7c035f512f8fa9d516d4a00affb5936b3edb05b"
+            },
+            {
+              "name": "A_Barbarian_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 226492,
+              "sha256": "5ec260fa9eac232c01959d70656a4ab4d1a58a684324a4136704bfc565f7072e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -832,6 +888,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:09.817Z",
+          "author": "claude",
+          "note": "The way to move in the match: a captured athlete's run, 403 cm/s, played at 1.05; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 462076,
+              "sha256": "5b25a1810f3c1b924611435abe56287dd1ec1a94d1d4221a41f6c8682face3c9"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 435676,
+              "sha256": "5db4bbb56d36ec45992f943a93a3e7f18017cda4f97f8347c5cac4a75c198cda"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 676328,
+              "sha256": "e26080a3c364b3f2d07febb512c5fc14d598e8c0173fe7c2daf72a0488f1a556"
+            },
+            {
+              "name": "A_Barbarian_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 203788,
+              "sha256": "543b7ddf52ff7101aff149080e1ba02d71f81ab22dfcc289d39c5a5ef5e5d5a6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -888,6 +993,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:10.002Z",
+          "author": "claude",
+          "note": "The spear upright on the ground and the shield before his left shoulder, as WBC2 holds him; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 432421,
+              "sha256": "efb537e13943ec8aeb049a201f61e9eb293838ab7145e7259f99db8015977cfb"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 295655,
+              "sha256": "434b155fd4303029767e309210c2f9fb74d8029d3b7d5e4e4bab6fa21129521c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 696916,
+              "sha256": "7b4488f1e9aa4e1d9fdd56b7590a00f5a89d150a0baa25c5596a0bc06e2239e1"
+            },
+            {
+              "name": "A_Barbarian_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 337100,
+              "sha256": "ccf3a25b75673bd5bfc0108a621a786070bd5f0b5221485c74cd645e5aaec859"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -951,6 +1105,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:10.184Z",
+          "author": "claude",
+          "note": "Draws the spear back over his shoulder, steps in and throws it over his head with the whole body (owner's demand); captured throw. It leaves the hand on frame 23 of 48, the hand is empty until frame 41",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 466367,
+              "sha256": "9731ef4f0439a6663a3abedf2339d964e8e58ed9e9b64ea60aeecf23ce4194de"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 657577,
+              "sha256": "ada57d4ac45a42a5f111dc4607fd76388d6f3f66eaf85f4def5a65a2f7326062"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1029672,
+              "sha256": "2d2fca7fed6c9860f79f657f29bd55544a2294d08e48e1fd8e66b5dbbfa26d6c"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 689740,
+              "sha256": "7be6cd14e4aeb3f060c04ae5910ebbc07f504ab74eafbbef02e02b2636ef609f"
+            },
+            {
+              "name": "A_Barbarian_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264364,
+              "sha256": "748b44f0732a58e9230195bff33987a7a6de4389767eb40672f6f40d79000d50"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1014,6 +1224,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:10.417Z",
+          "author": "claude",
+          "note": "Now and then he lifts the shield over his head and leans on the spear, after sheet a",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleShield-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 444228,
+              "sha256": "1c121e8666feebef710a64a1d27568f2fe04156c93fc4d4ab889a50ecc02e944"
+            },
+            {
+              "name": "IdleShield.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 380792,
+              "sha256": "d70ebeee24a1bc03e6fef4d5d663c91a2e7d78ea7f23162a55af62f114905703"
+            },
+            {
+              "name": "IdleShield-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 697578,
+              "sha256": "d8a60f36bf662ee61b7302dc7cdc4a8dedc485169ae0154bfd86f63859bb65b5"
+            },
+            {
+              "name": "IdleShield.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 696916,
+              "sha256": "3b5285529c32523e3937945bb9df8d2370b752444ada80860c155c92de8bbfd9"
+            },
+            {
+              "name": "A_Barbarian_IdleShield.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 337244,
+              "sha256": "b1499980ec5a4ce9f6b6e9b14c909ac8d5ba8719aacc23e8f37fcb33c147fd53"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1077,6 +1343,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:56:10.663Z",
+          "author": "claude",
+          "note": "The blow knocks him off his feet onto his back; the shield flies over his head, the spear drops beside him, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 397719,
+              "sha256": "670113b8a41ab1a66b4348503a7968d072ad2f6fac0be2ee4a00a015f5848ceb"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 746927,
+              "sha256": "7fae3fe25e8be6c3ddb7567b53bab60ba9ad9d7f66cc23de9d1212a3759a52e3"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1347069,
+              "sha256": "907fd0a8c58bf40a555622190ff37b585d901a1f1e130d5433288487af7738d6"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 689940,
+              "sha256": "88075b145b4c012408dd6a59fa55672d9590dd5ba3a272f49a21a00e89f6e3cb"
+            },
+            {
+              "name": "A_Barbarian_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 254556,
+              "sha256": "613cf9aa5860c41738fb246cb473a4ba212e844ce92473515beb0290d7fc6403"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     }
