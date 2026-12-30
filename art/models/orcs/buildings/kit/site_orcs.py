@@ -122,6 +122,7 @@ def crane_pieces(C, up=.045, down=.845):
     """(piece, start, end, kind, path, leaves) of the crane: a mast of one trunk, a jib tied to it, a wheel to walk in."""
     from work import KINDS
     b, out = Building("crane"), []
+    down, sling = getattr(C, "down", None) or down, getattr(C, "sling", None) or 1.4      # when it goes; how high over the foot of its load the hook hangs (T691)
     B, H, W = C.BASE, C.HEAD, C.WHEEL
     side = 1 if W[0] > B[0] else -1
 
@@ -168,11 +169,13 @@ def crane_pieces(C, up=.045, down=.845):
     take(KINDS["jib"], up + .03, down)
     h, L = C.HOOK, C.LOAD
     mid = lambda p: KINDS["jib"] if p[2] > H - .6 else KINDS["load"]  # noqa: E731
-    rope = b.beam("bone", h + UP * (L + 1.35), h + UP * (H + .15), .07)
+    rope = b.beam("bone", h + UP * (L + sling - .05), h + UP * (H + .15), .07)
     for f in rope.faces:
         f.uv = f.uv * .05  # one stretch from end to end: its two ends move on their own
     take(mid, up + .045, down - .005, (0, 0, 0), False)
     def goods(cargo):
+        if callable(cargo):                     # a load of the building's own, (building, place of its foot, height of the hook) (T691)
+            return cargo(b, h + UP * L, sling)
         if cargo == "logs":                     # a bundle of short logs in two slings (T686)
             for e in (-.55, .55):
                 b.beam("hay", h + vec(e, -.42, L + .3), h + UP * (L + 1.4), .055)
@@ -202,7 +205,7 @@ def crane_pieces(C, up=.045, down=.845):
                 continue
             b.stone(h + vec(x, y, L + (.14 if s > .31 else .48)), (s, s * .85, s * 1.3), n=5)
     cargo, since = getattr(C, "cargo", None), up + .045
-    for what, until in [(cargo, down - .005)] if cargo is None or isinstance(cargo, str) else cargo:      # one kind, or [(kind, until this hour)]: changed on the ground
+    for what, until in [(cargo, down - .005)] if cargo is None or isinstance(cargo, str) or callable(cargo) else cargo:      # one kind, or [(kind, until this hour)]: changed on the ground
         goods(what)
         out.extend((p, since + .0006 * i, until, KINDS["load"], (0, 0, 0), False) for i, p in enumerate(b.pieces))
         b.pieces.clear()
