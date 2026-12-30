@@ -1253,6 +1253,83 @@
             "model": "Unreal 5.9, BP_Prison, camera of the match"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:13:23.139Z",
+          "author": "claude",
+          "note": "No grey frame as it is finished: the game now asks for the shaders of a building when its model is loaded. Real match (L_Match, played as the Orcs), camera of the match, with Goblins and a Wolfrider. in-game: finished; in-game-turned: placed with half a turn, so the back and the fourth cage show; in-match: selected, with the screen; in-game-stages: 15, 22, 34, 60, 86 and 100 % of the work; in-game-sides: blue and red player; in-game-far: 80 m across; in-game-ruin: after it was torn down (the dust is a second one that falls); in-game.mp4: the construction, about three times as fast; in-game-finish.mp4: the last moments with every frame, at real speed. Grey blocks and blue cones are stand-ins of other things without art.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3817176,
+              "sha256": "c0b2a1c29ef208e9f8888b8a20586becc77e675102f20d9d8b69e03c8ea34aa4"
+            },
+            {
+              "name": "in-game-turned.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4071789,
+              "sha256": "a831a2b5718a3e45c113ef27656a9c4e6cc4111b0aecab778c6c05ab85da830b"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3523226,
+              "sha256": "26f7714d3fdcc04de78f0b9e707bb69143165651aebab35f58bb798f78a09810"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 16713818,
+              "sha256": "dfc5343a1c9f5e7ac296b49ed64934199ea95605eddaa6145b241a09069639db"
+            },
+            {
+              "name": "in-game-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3894548,
+              "sha256": "d973bbbc434f0a3cda8130729cf6dd41b1bac1e29b0b79a2db3df146287e8bce"
+            },
+            {
+              "name": "in-game-far.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3682854,
+              "sha256": "945a0b8ee7d114be79a1ab65932ca35b2c015dd6c12205e78104a50073c00c5a"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3898453,
+              "sha256": "fb50957f9b84b68e3a0fa97096d6210f1b3271a8a5d471a2242a28fe2a7fd045"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1597295,
+              "sha256": "6e61d93c64deed63d31c7a17e60567a61677675709759d17e98cec467e670e6c"
+            },
+            {
+              "name": "in-game-finish.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 596447,
+              "sha256": "af91384fb9f4997ac2e4d83bbeb239442d9918ae7937e3d4887e5a11f1204c56"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal 5.9, BP_Prison, camera of the match"
+          },
+          "verdict": null
         }
       ],
       "title": "In the game"
