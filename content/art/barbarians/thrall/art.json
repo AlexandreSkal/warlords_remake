@@ -1164,6 +1164,50 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:24:39.677Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 170154,
+              "sha256": "416ec9d9b6ed1578782075960aeecf6cb2f988bf9d28612c0f63c9fbb9a72f0d"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 235252,
+              "sha256": "eb08cf503c1c835594e8734439926a62ca3f0ec9230872950f51c680fa56752f"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "thrall",
+              "art": "barbarians/thrall",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same man, clothes and rope as the approved concept, WBC2 pose, green dawn place of the workers, reads at 60 pixels",
+            "date": "2026-12-30T16:24:39.909Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
