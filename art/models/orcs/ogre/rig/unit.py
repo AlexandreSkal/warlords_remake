@@ -39,9 +39,9 @@ def cap(x, y, z, rgb):
 
 
 def drape(x, y, z):
-    """On the shoulder it goes with the arm, the hanging ends stay with the chest."""
-    t = (.18 + .67 * ramp(abs(x), .26, .44)) * (.35 + .65 * ramp(z, 1.16, 1.40)); left = (x > 0) * 1.; c = (1 - t) * .5
-    return dict(spine_03=c, clavicle_l=c * left, upperarm_l=t * left, clavicle_r=c * (1 - left), upperarm_r=t * (1 - left))
+    """On the shoulder it goes with the arm, the hanging ends stay with the chest; behind, where he lies on it, more so."""
+    t = (.18 + .67 * ramp(abs(x), .26, .44)) * (.35 + .65 * ramp(z, 1.16, 1.40)) * (1 - .35 * ramp(y, .12, .27)); left = (x > 0) * 1.; b = .5 * (1 - ramp(y, .12, .27)); c = (1 - t) * b
+    return dict(spine_03=(1 - t) * (1 - b), clavicle_l=c * left, upperarm_l=t * left, clavicle_r=c * (1 - left), upperarm_r=t * (1 - left))
 
 
 def hair(x, y, z, rgb):
@@ -51,7 +51,7 @@ def hair(x, y, z, rgb):
 
 HAND = dict(wrist=.880, knuckle=.962, mid=.085, r=.0355, slant=8, most=205, thumb=(0, 0), thumb_root=(.905, -.005), cuts=(.006, .048, .088), start=(.890, .920))
 U = dict(
-    wbc2='AOJX', stands=2, size=1.45, ball=.13, flat=.70, neck=.40, sheets={'w': 24, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
+    wbc2='AOJX', stands=2, size=1.45, ball=.13, flat=.76, neck=.40, sheets={'w': 24, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
     name='Ogre', slug='ogre', height=1.80, piece='club', hand='l',
     fit={'club': (.92, (0, 0, -.5))}, hold=.155, tall=.92,                                # the club comes 1 long, its knob at the foot
     thumb=lambda c: c.y < .012 and c.x < 1.0,

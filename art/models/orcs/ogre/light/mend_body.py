@@ -4,7 +4,7 @@ the lining of the shoulder flaps, and the hide of his skin, which Tripo left smo
     blender -b --factory-startup --python-exit-code 1 -P mend_body.py -- <in.glb> <out.glb> [<views/body dir>|eyes]
 
 `eyes`: only the eyes, for the light model, whose bake softens them. Front +X, up +Z, y to his left, 1 wide.
-Eyes after the approved concept (`concept/character` character-front.png): orange iris, black pupil, dark lids.
+Eyes after the approved concept (`concept/character` character-front.png): amber iris, black pupil, dark lids.
 """
 import sys
 import bpy
@@ -54,7 +54,7 @@ for side, e in LIDS.items():
     skin = np.array([.215, .222, .275]); a = px['color'][r, c, :3]; grey = np.clip(a.mean(1, keepdims=True) / .30, .75, 1.05)
     a = a * (1 - around[:, None]) + skin * grey * around[:, None]                                  # what Tripo smeared round them
     white = np.array([.34, .22, .13]) * (1 - .5 * soft(d, 80, 190))[:, None]
-    glow = np.array([.70, .27, .03]) + (np.array([1., .62, .14]) - np.array([.70, .27, .03])) * (soft(y, e['iris'][1] - 45, e['iris'][1] + 55) * soft(-d, -82, -35))[:, None]
+    glow = np.array([.62, .36, .04]) + (np.array([1., .74, .18]) - np.array([.62, .36, .04])) * (soft(y, e['iris'][1] - 45, e['iris'][1] + 55) * soft(-d, -82, -35))[:, None]
     k = soft(-d, -94, -82)[:, None]; col = white * (1 - k) + glow * k; k = (soft(d, 70, 82) * soft(-d, -94, -84))[:, None]; col = col * (1 - .7 * k)
     k = soft(-d, -40, -31)[:, None]; col = col * (1 - k) + np.array([.02, .012, .012]) * k;
     col = col * (1 - .5 * soft(-(y - top), -40, -8))[:, None]                                      # shadow of the brow
@@ -96,6 +96,27 @@ if not ONLY:
     # the lining of the front flaps under his arms: dark cloth, not skin
     r, c, p = texels((abs(mid[:, 1]) > .115) & (abs(mid[:, 1]) < .215) & (mid[:, 0] > .012) & (mid[:, 2] > .085) & (mid[:, 2] < .225)); a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02)
     k = (soft(p[:, 0], .017, .023) * soft(ratio, 1.02, 1.12) * soft(-ratio, -1.62, -1.45))[:, None]; g = np.clip(a.mean(1, keepdims=True) / .31, .6, 1.2); px['color'][r, c, :3] = a * (1 - k) + np.array([.130, .205, .315]) * g * k; print('lining', int((k > .5).sum()), 'texels')
+    # the ends of the flaps hang free below his armpits: every one of them is cloth, dark on the side that looks at him
+    low = np.flatnonzero((mid[:, 2] < .160) & (mid[:, 2] > .07) & (abs(mid[:, 1]) > .10) & (abs(mid[:, 1]) < .24) & (abs(mid[:, 0]) < .13)); key = np.unique(co.round(5), axis=0, return_inverse=True)[1].ravel(); up = {}
+
+    def root(i):
+        while up.setdefault(i, i) != i: up[i] = up[up[i]]; i = up[i]
+        return i
+    for a_, b_, c_ in key[tri[low]]: up[root(b_)] = root(a_); up[root(c_)] = root(a_)
+    of = np.array([root(k_) for k_ in key[tri[low, 0]]]); free = np.zeros(len(tri), bool)
+    for k_ in np.unique(of):
+        t = low[of == k_]; wide = np.ptp(mid[t, 0])
+        if len(t) > 30 and wide < .07 and np.median(mid[t, 2]) > .09: free[t] = True; print('flap', len(t), mid[t].mean(0).round(3))
+    r, c, p = texels(free); n = face[texels.of]; a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02); inner = soft(-(n * p * (1, 1, 0)).sum(1) / np.hypot(p[:, 0], p[:, 1]), -.1, .1)
+    k = np.maximum(inner, soft(-ratio, -1.75, -1.55))[:, None]; px['color'][r, c, :3] = a * (1 - k) + np.array([.112, .182, .290]) * (1 + .25 * np.clip(a.mean(1, keepdims=True) / .30 - 1, -.5, .5)) * k
+    # his side under the arm: Tripo left torn marks there, laid flat
+    import bmesh
+    pit = lambda p: soft(p[:, 0], -.058, -.044) * soft(-p[:, 0], -.036, -.020) * soft(p[:, 2], .122, .134) * soft(-p[:, 2], -.190, -.176) * (abs(p[:, 1]) > .10) * (abs(p[:, 1]) < .20)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); was = np.array([v.co for v in bm.verts]); bm.verts.ensure_lookup_table(); vs = [bm.verts[i] for i in np.flatnonzero(pit(was) > .3)]
+    for _ in range(40): bmesh.ops.smooth_vert(bm, verts=vs, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    tree = tree_of(was); now = np.array([v.co for v in me.vertices]); done = np.array([v.co for v in bm.verts])
+    for i in np.flatnonzero(pit(now) > .2): me.vertices[i].co = done[tree.find(now[i])[1]]
+    bm.free(); co = np.array([v.co for v in me.vertices]); mid = co[tri].mean(1); print('side under the arms', len(vs), 'points')
 
     # --- hide ---------------------------------------------------------------------------------------------------------------
     def blur(a, s):
@@ -115,6 +136,7 @@ if not ONLY:
     M_ = np.zeros((N, N)); M_[r, c] = skin; even = np.zeros((N, N, 3)); full = blur(M_, 9) + 1e-6
     for q in range(3): even[..., q] = blur(px['color'][..., q] * M_, 9) / full
     k = (skin * soft(y, .17, .19) * soft(-y, -.375, -.36))[:, None]; a = a * (1 - k) + even[r, c] * k                       # scratches on the arms go
+    w = pit(p) * (skin > .3); near = np.flatnonzero(w > .01); wide = np.median(a[near], 0); k = w[:, None]; a = a * (1 - k) + wide * k; px['normal'][r, c, :3] = px['normal'][r, c, :3] * (1 - k) + np.array([.5, .5, 1]) * k
     # what the views draw: their light and dark finer than 12 pixels, where they and the model both have skin
     drawn, weight = np.zeros(len(r)), np.zeros(len(r))
     for name, way, side in (('front', (1, 0, 0), 1), ('back', (-1, 0, 0), -1), ('left', (0, 1, 0), 0), ('right', (0, -1, 0), 0)):
