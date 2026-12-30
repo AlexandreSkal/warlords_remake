@@ -27,9 +27,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T13:19:40.838Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -289,6 +286,1031 @@
         }
       ],
       "title": "Mace"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:00.742Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 67586,
+              "sha256": "753aa72a448687f165a79d4a3e57c71ca93e1fd0e873b5e67a811a5c31d1740e"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 36548,
+              "sha256": "021b0fd0097d2db7cf583b036e072b6e082afd8993253463f03d2ef05ab4d34b"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 108760,
+              "sha256": "ff19faabfa91a7d44975f365dfa34fac6fa0c0160a070c3be834861906661c12"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 55100,
+              "sha256": "3c425e45e0d050590ba0117807697b428179d6ce862fa682f2e2f89f997b963b"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 137000,
+              "sha256": "bb4d6d199c407673f5beb8c2ac4725a52b99cf74a2d8e6d0404629e85a9d4737"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 68522,
+              "sha256": "c58f356bd224e316375381b73f91071c621f19e844947a0319773f1e92680c89"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 193282,
+              "sha256": "2888961f0944d93a252e8ed1da8fb23c52134099489016ec7ba493cc29db267f"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 101180,
+              "sha256": "87909874f25d1a56593408b73717a7727d589c31dea12d54d965ae650c2a323c"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 114434,
+              "sha256": "f88df665df06089e16682391ef7f57076b7356f5ef2a720d64c7497a1a3bc509"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 63480,
+              "sha256": "32a547fc4180cd700c969819f3d1b065d070d88fb04e53cae7e79f7d7c2107ce"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103682,
+              "sha256": "de7b9b9ca6a8e1dc8c18346dc8564d7af0d3c7058551f8cbf9e81f7fd4b616fa"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54260,
+              "sha256": "06fd33ae2ba85022b91b315c01c2a7b8d0772f92cbec76da1dfc113ef629f159"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 135258,
+              "sha256": "8067a1f27fc2614270b07fd248495b66b8f5ecb946e9650892f7ff60d4629983"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 68782,
+              "sha256": "61996fe23ddaec02a08f0b2085476081129d8e22fdfc1721b9b4a5fee0e55ac3"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 134402,
+              "sha256": "856abb8c8108d5d9adbb2b498dcfbe4aa019be65a5dcbd6df86b275f2c62cfa3"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69644,
+              "sha256": "5743f3762d614d9eae5479fb6689e8349e56f75d5939d1717f24bbdbeac25b0e"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 125186,
+              "sha256": "f534700b27b694ee214ef10e13c3c2134890401284196c95d8bc6bdbbe5a248c"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 64342,
+              "sha256": "f8a9e8df4c03fe63ee3cba64c4f0a7459e8c5597fd467b87248627d4f03f579b"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 229634,
+              "sha256": "c2b06ec933a1cad949948f3dd5ecc9530e47904cb595de217a371be802746176"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 118782,
+              "sha256": "5bafc31ef1c4e7857ce19108a803c1c241342653c571c931d935d4ee69e3a191"
+            },
+            {
+              "name": "conversion.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 277762,
+              "sha256": "77b158fc6b8be312dd40c8d2b55d2ee1cd185e8821c00b329f03d66014001055"
+            },
+            {
+              "name": "conversion-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 145852,
+              "sha256": "d0b1bbda097245cfef2cf05845d517ac3e7e29cb498f47907979399efa44ac46"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 11 WBC2 lines there and whole, same words, rhythm and loudness; recipe of the owner. Nobody heard them: the deathblow line was raised 7 dB",
+            "date": "2026-12-30T13:30:02.155Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.139Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1492121,
+              "sha256": "7f695b3fa881f2203910154956e2872306285496e37a13368a67fc7bc85688ca"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918284,
+              "sha256": "0d1b6f27bd9ee970653a835aec1db80d4d840e18ac554f6720f6a390cc0d2a9d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11665932,
+              "sha256": "b272fc8cb36fdcbdb98c372a2c0f0f32f1be21bc78ddfd3b59087260e36f5006"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, plates and paint of the approved views; gloss lowered, gold less orange, black of the hair taken off two spikes"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:50:10.158Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1477818,
+              "sha256": "1e663d48280ad9cb716eee5f73bc73fe07115ce426b49e3cdacfc4b40e7b66ed"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 752687,
+              "sha256": "dc89f42ea8744684fc72237c9ae94362d905893285013a8f5f1badf71ff6fd5d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12321324,
+              "sha256": "ffd2f1e0930040e8d216c915d6e6472a0892805f4969ff7532e0e448d4525a82"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9",
+            "mended": "art/models/orcs/giant/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo run, mended in Blender: shoulder horns set again as clean matt horn, right eye mirrored from the left, amber eyes, half the pits of the gold"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:05:54.637Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1475440,
+              "sha256": "7634d32ba9f6f971b78dca81ba40763cd02239ae0d09bd5619c65d5af99e52b6"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1042291,
+              "sha256": "fcf801fd17376ce56f3edc714a568844a7b1bf2eadae5074ceb3f0040ea90a0c"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12298952,
+              "sha256": "89c0bedeaa88c6989efa44a2e510d6bfaef1dace875f31558711850e1a3bc832"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c71d-b2f4-7ad6-ba65-86922ab50ba9",
+            "mended": "art/models/orcs/giant/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo run: melted lumps on the back edge of both plates taken off, torn rims round the horns closed, horns red-brown"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
+        }
+      ]
+    },
+    "model/mace": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.493Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mace-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 627484,
+              "sha256": "eb1d74444de8ca8364df985333126a352f209acc341614831706fd06f26e4aed"
+            },
+            {
+              "name": "mace-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10703780,
+              "sha256": "72bb08e1aa3d4265ac653202ea38876e4fb4c375af09bc57a79f090a4358a104"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Measures and materials read on the approved views"
+          },
+          "sources": [
+            "views/mace@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Ball, spikes, three-ring collar, blue spiral wrap and gold knob agree with both views and with WBC2",
+            "date": "2026-12-30T13:32:38.101Z"
+          }
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:28:45.728Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2203895,
+              "sha256": "171548cd2e54e60e09e7a86b247d8ebf1357ab956ef4afe4d07ab66869fd2fe8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16961532,
+              "sha256": "8b4a41b5e065fcf46ebfca86d41223d200d20902d63f45be06348e952d0f718c"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,820 of 6,000 triangles, body 5,380 and mace 440"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/mace@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:50:10.627Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773425,
+              "sha256": "3c10aacb9a6095c0fef30818bed2f54ac9450f5fcdda7ba7fd1b5b131c1fc368"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 843700,
+              "sha256": "98f81e2803372ca74e81cb17177933084b1b0ca8261358a9cbeb1d2f3338afc9"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16889516,
+              "sha256": "95c597e6b9e5b352e4b2a5f8134f328e1bb7142ba1ce7d9a84b4da5089065855"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "mend_body.py, make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,353 triangles of body and 440 of mace; whole neck, both eyes seen, five-sided horns, straps laid on the breastplate"
+          },
+          "sources": [
+            "model/mace@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:05:54.931Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1773616,
+              "sha256": "ea89f160af1e926c014d7907f36dfd9e13d9296dcdf60fe0e443883312925652"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 975862,
+              "sha256": "4202946a9107fb9922bf5b2bf4a00162e40297832f106f1815ca54804bc8b941"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16732256,
+              "sha256": "1b4a6c8f8b641d8a1b460d00c034c4a2152e8fd62a484ef7a2031f52221d3b23"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "mend_body.py, make_light.py, make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,365 triangles of body and 440 of mace; neck baked without the hair before it, wrist bands one smooth sleeve with the studs painted, clean backs of the plates"
+          },
+          "sources": [
+            "model/mace@v001"
+          ],
+          "code": "VA03"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.102Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 410687,
+              "sha256": "b028a5a7d070bb838c21010f71af93a88fe596c23e069902601c192b27d00d2d"
+            },
+            {
+              "name": "giant-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4799204,
+              "sha256": "905481e950dd7548d6660ec67ec0948792c3c108066399e8d211d0d851560716"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,994 triangles, one mesh, one texture set. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.212Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1260055,
+              "sha256": "69047c359262e6e36feea6b495eb194fd4519cbc8d77e08010dcda824417f785"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4827372,
+              "sha256": "28fcc2e588f0870b273d51cd3d9c1731c1e7b88d751b592b105f8d7732885c30"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 4246956,
+              "sha256": "49ad562ff0fdc2d9fd0d6150fba8d3f4583729baf48a2bff436e3e4d38161375"
+            },
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4573259,
+              "sha256": "61c7c5b17ef7c4b0123e8826d8149c5bdcc38d9d7b875e4f3d7affe65d01ce4b"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "bb65a628aaff2ecc173fbd7a24a4bf0b4a3a2af65c99197e7bb8593235bc6971"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shared humanoid skeleton and a bone for the mace; kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.488Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 434516,
+              "sha256": "bb3200b6dbbbe0a8e05e203413b11a5ceadadab800c4c908725e4e83c60eded9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 298483,
+              "sha256": "5a163f1aef3cb4d79f842f6d4af97c3f24967cc3700d17d77d8a196fdaa25172"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 721824,
+              "sha256": "49aaddc7ca6b8dd5461ef795defcb9b70216fb893d9eeec669ad7274951c6930"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 223516,
+              "sha256": "e7206fd5bdd2a8c0d05ace5b647272f1e707f293011d0c1c9285cadc95440f5e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 828432,
+              "sha256": "cfe2abc830387344f5e496fb516ef06aef5add6169e5a90f05e1aadad3e9f1f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A heavy, swaying stride, the mace low at his side, after sheet w; captured walk, for when he is slowed kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.747Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438207,
+              "sha256": "f40c92521fad62ba201dbcdf2019dfd3ff6b5d593350516dac3157583583b567"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 437567,
+              "sha256": "839c4ca410f1247f7e7b3df4d0ad7c22e9e3557033a146c2fc19baf832c9a75f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 717064,
+              "sha256": "93bacdbd8dffeab6e2ed670b9b64bbc89372bdd2638af1775f2199708ac04be6"
+            },
+            {
+              "name": "A_Giant_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 200700,
+              "sha256": "5fb4b07ea4da716d96308e510d653a8f52800f097cc17d3d4c1c8cacb4f10417"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The way to move in the match: a lumbering captured jog; WBC2 has only the walk kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.964Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415374,
+              "sha256": "582f6f4c1ab1b3e6e1e20a039db72f9787a11e4fcea99296f3e7c927d7b5f0df"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 211478,
+              "sha256": "9fdbc13b3523930872507731cb283de34b76e80e88ebe34352044f0d330c3332"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 728220,
+              "sha256": "22e1972d313fb61ef14ce4fb9b4e5a4f1b113da41599e18f2692210e49c96561"
+            },
+            {
+              "name": "A_Giant_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280860,
+              "sha256": "69d7899d6843716e4d191543518246d9c5e3ff693c646cc39342a595e03dfcec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stands broad and breathes, the mace hanging in his left hand, ball low before him; captured stance kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.167Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 437079,
+              "sha256": "deacf9e66de2dbb0f4541a7ecd90dc427208c3d284277f0a733ff3ba187454e7"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 413570,
+              "sha256": "f9fbda08207361085a941f37f2abf6ed63daaaa3306b3c7e91a614e6fb6b56b6"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 727096,
+              "sha256": "d6410159f338f1fd98d5bfd83be44972fc2a156ea7dde3dd2d738065d0a50c4c"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262908,
+              "sha256": "750f815cb3e83f84506c2e20b5553ff672b64c3c9ba55237bd578a8152c74a3f"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 910802,
+              "sha256": "fa52762c942641d25af1f77ef8c0d1ed5ad65d00ca6b199db6f4cf4e4b46a03e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The mace goes out and up over his head, his trunk turns back with it, and it comes down before him with all his weight, after sheet f; captured one-handed chop, mirrored for his left hand kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.433Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429482,
+              "sha256": "a9b5b6850be64b3a016c0f94f9c2d232df705699a8cd82428f6f7c510f99a421"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 533651,
+              "sha256": "0c8fd01a04d58592dc0808b57c681595370f8058f223515b948801e0192f55bc"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 737560,
+              "sha256": "040d1589e7fea8ebbc1e5f065a2be392cdf019563615a428995701b46f9da91a"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 306780,
+              "sha256": "9e97bd7d39cba825ce8ccae98a31fdeaeae6122b76b9068e008f9b1937a61c4e"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1139657,
+              "sha256": "2fe7e9794b6a395d4df794ba7d7fb561b7e98605522ef09a889b32b6b55f530f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Lifts the mace, lays it across his shoulders behind his head and roars, chest out, then brings it down again, after sheet c; starts and ends as he stands, so it plays over and over kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.692Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391267,
+              "sha256": "3e7e4e202c342c9815d056daff25df44b034383ad2808f72888230e0184c5cfa"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 498374,
+              "sha256": "28b31388e6c0d71de838fb64c2c8644f47de5098180b66300e1225fdae60a282"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 730452,
+              "sha256": "75716f1fcd194b23a1f8d15e2f0d0a4f8b650ab8fc7c178be2f22ffb196391ee"
+            },
+            {
+              "name": "A_Giant_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263068,
+              "sha256": "90517f8b4a6de77f91f29b71b9764f6beeb57aa15f042b15510da5da5c28e7b1"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 990944,
+              "sha256": "8d019b9542f1a6c23131da3987f5b4c361c19f12884505711ca738e7c96f0e8d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Doubles over the blow in his belly, then goes over backwards and lies on his back, the mace beside him, after sheet d; captured fall kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:18:27.797Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 162291,
+              "sha256": "495de170985448c45f9889103eac33d1e81b1beec46c0c9e85ef46705c960811"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 308554,
+              "sha256": "cc6b00efa035922ee961d310bdd135fe03769dc8a1d9c9c4d740e1ec7b63de2c"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "giant",
+              "art": "orcs/giant",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
