@@ -702,8 +702,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -821,14 +821,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.546Z"
+          }
         }
       ],
       "title": "Beast Pit: sólido"
     },
     "model/light": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -974,14 +979,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.602Z"
+          }
         }
       ],
       "title": "Beast Pit pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1099,14 +1109,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.658Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1224,14 +1239,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Only ramp and floor strips changed since v003: broader cobbles close together, no slab between them; same size, inside the limits, no hole",
+            "date": "2026-12-30T18:21:42.709Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1321,7 +1341,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to the finished model v004, 0.02 mm over 300 moments, nothing touches the scaffold",
+            "date": "2026-12-30T18:21:42.765Z"
+          }
         }
       ],
       "title": "Construção"
