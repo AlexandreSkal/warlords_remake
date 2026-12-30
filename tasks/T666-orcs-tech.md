@@ -54,6 +54,12 @@ chats; none of it is touched here.
 - **Guesses**: berserk leaves 1 hit; a site that was not finished gives no stone when razed.
 - **Seen, not changed**: Siegecraft of the Dwarves costs 200 stone, 300 in the program; Knightly Order, Paladin and Grand Paladin of the
   Humans take gold where the program takes metal; the four Elementals cause fear, not terror (this one is mended).
+- **Also mended**: a building without a model lay flat until it was finished, since T592. It rises again.
+- **Tests**: 258 pass in the primary on 2026-12-30, all of `Warlords.Game` but `Hud.Screen.Upgrade`, which needs 22 GB: see below. Seen failing
+  first: the tests of the rules and of the pictures; not that of the Harpy, Giant Bat and Basilisk. The whole run takes up to 17.4 GB, not the
+  12 `with-ram.py` counts for `unreal-tests`.
+- **Seen in the game**: the start of "Play the Orcs" (hero, Kobold, towers as plain figures). No whole match was played.
+- **`Hud.Screen.Upgrade`**: not run, there was no memory for it on 2026-12-30.
 
 For the owner:
 
