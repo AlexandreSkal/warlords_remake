@@ -24,7 +24,7 @@ co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me
 
 
 CLOAK = U['cloak'](X, Y, Z) if 'cloak' in U else np.zeros(n, bool)                # hangs behind him, not part of the limbs
-def middle(axis, at, keep, width=.03):
+def middle(axis, at, keep, width=U.get('slice', .03)):                 # slice: wider where a light arm has few points (T643)
     k = skin & ~CLOAK & keep & (abs(co[:, axis] - at) < width); assert k.sum() > 5, (axis, at); return (co[k].min(0) + co[k].max(0)) / 2
 
 
