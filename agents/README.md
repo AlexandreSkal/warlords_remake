@@ -85,8 +85,8 @@ Front matter fields (see `tasks/TEMPLATE.md`) drive review:
 the same one four times and mixed their files.
 
 - `--no-worktree` reserves only the number, for a task file whose work comes later. Whoever does that work creates branch
-  and worktree by hand, with the number of the file.
-- If the command fails, or `git worktree add` does, stop: never go on in a folder that exists. It belongs to another session.
+  and worktree with `agents/add-worktree.sh`, with the number of the file.
+- If the command fails, or `add-worktree.sh` does, stop: never go on in a folder that exists. It belongs to another session.
   Before the first commit, check that `git branch --show-current` is your branch.
 - A number is never used again; gaps are fine. The reservations are in `.git/warlords-tasks/reserved` of the primary checkout.
 - It works for the sessions of `pc-gamer`. Another clone sees only what was pushed.
@@ -102,7 +102,8 @@ Every finished task takes its leftovers with it (owner, 2026-12-30; T660). A wor
     agents/finish-task.py --done          the same for every worktree whose task is done
 
 - **Only `done` or `retired`.** A task in `review` keeps its worktree, because the owner may ask for changes. When the owner
-  approves, set `done`, commit, push and clean in the same turn.
+  approves, set `done`, commit, push and clean in the same turn. `--review` cleans one in review when the owner asks for it:
+  the branch stays, and `agents/add-worktree.sh ../warlords-T<n> <branch>` brings the folder back.
 - It deletes nothing when work is not committed, merged or pushed, when a process works in the folder, or when an ignored file
   (`Content/`, `SourceArt/`) exists only there. It says why: solve that, never delete the folder by hand or with `--force`.
 - Scratch with a `.blend`, `.glb` or `.fbx` that is not in `~/Projects/warlords-media/` stays. Copy what is worth keeping
@@ -110,6 +111,22 @@ Every finished task takes its leftovers with it (owner, 2026-12-30; T660). A wor
 - It never touches `warlords-media/`, the branch on GitHub, or `/tmp`: scratch there follows "Scratch files".
 - It compares ignored files by name, not by content: import into the primary checkout before closing the task.
 - Tests: `cd agents && python3 -m unittest test_finish_task`.
+
+## Worktrees that take no space
+
+`agents/add-worktree.sh <folder> <branch or commit>` makes a worktree that shares its files with the primary checkout (btrfs
+clone): 25 MB instead of 8.5 GB, measured on 2026-12-30 (T661). `new-task.sh` uses it. **Never use `git worktree add` by hand**,
+and never put a worktree in `/tmp`: that is memory and cannot share. The files are not links: a change in one side never
+reaches the other. Copy `Content/` and `SourceArt/` of Unreal the same way, `cp -a --reflink=always`.
+
+## Backup of the media
+
+`~/Projects/warlords-media/` is not in git. The systemd user timer `warlords-backup` (units in `runner/systemd/`) runs
+`agents/backup-media.sh` every day at 13:00, or when the PC is on again, and copies it to the second disk (T661):
+`~/Roms/warlords-backup/current`, with what was replaced or deleted in `changed/<date>/`. `last-ok` there says when the last
+good copy ended. To bring a file back, copy it from there. It is one PC: it does not help when the PC is lost.
+`warlords-media/rescued-2026-12-30/` holds what was worth keeping of 189 old scratch folders, under their old names: look there
+when an old task names a file in `~/.cache/warlords-T<n>/`.
 
 ## Memory of the PC
 

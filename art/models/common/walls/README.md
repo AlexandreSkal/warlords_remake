@@ -11,7 +11,7 @@ stone that shooters stand on, and logs with roofed blocks. One picture set and o
 | `look_light.py` | Pictures, film, Hub models and card pictures of what the game gets, finished or at any progress. |
 | `make_high.py` | The detailed line as a model for the Hub: worn shapes and baked materials, each stone in the shade it has in the light model (T605). About 3 min for each wall. |
 
-Textures: CC0 from Poly Haven, as the other common buildings (`~/.cache/warlords-T352/tex`).
+Textures: CC0 from Poly Haven, as the other common buildings (`~/Projects/warlords-media/rescued-2026-12-30/warlords-T352/tex`).
 
 ## The pieces
 

@@ -4,6 +4,7 @@
     agents/finish-task.py T660                    clean this task
     agents/finish-task.py T660 --check            only say what would go, delete nothing
     agents/finish-task.py --done [--check]        every worktree whose task is done
+    agents/finish-task.py T660 --review           also a task in `review`: folder and scratch go, the branch stays (T661)
     agents/finish-task.py T660 --scratch-checked  also a scratch folder with models that are not in warlords-media
 
 Run it from the primary checkout. It deletes only when the task is `done` on main, everything is committed, merged and pushed,
@@ -117,27 +118,28 @@ def models_not_in_media(scratch, media):
             if not any(digest(m) == digest(other) for other in by_size.get(m.stat().st_size, []))]
 
 
-def finish(number, repo, tasks, trees, check, scratch_checked):
+def finish(number, repo, tasks, trees, check, scratch_checked, review):
     """Clean one task. True when nothing of it stayed."""
     say = lambda text: print(f'{number}: {text}')
     status = tasks.get(number, {}).get('status')
-    if status not in ('done', 'retired'):
+    keep_branch = review and status == 'review'
+    if status not in ('done', 'retired') and not keep_branch:
         say(f'kept, its status on main is "{status}", not "done"')
         return False
     if number in trees:
         folder, branch = trees[number]
-        if why := list(reasons_to_keep(number, folder, branch, tasks, repo)):
+        if why := list(reasons_to_keep(number, folder, branch, {} if keep_branch else tasks, repo)):
             say('kept, ' + '; '.join(why))
             return False
         if check:
-            say(f'would remove {folder} and the branch {branch}')
+            say(f'would remove {folder}' + ('' if keep_branch else f' and the branch {branch}'))
         else:
-            for command in (['worktree', 'remove', str(folder)], ['branch', '-d', branch]):
+            for command in [['worktree', 'remove', str(folder)], ['branch', '-d', branch]][:1 if keep_branch else 2]:
                 done = git(*command, at=repo, check=False)
                 if done.returncode:
                     say(f'git {command[0]} refused: {done.stderr.strip()}')
                     return False
-            say(f'removed {folder} and the branch {branch}')
+            say(f'removed {folder}' + ('' if keep_branch else f' and the branch {branch}'))
     scratch = Path.home() / f'.cache/warlords-{number}'
     if scratch.is_dir() and not scratch.is_symlink():
         if busy := list(processes_in(scratch)):
@@ -160,16 +162,17 @@ def main():
     parser.add_argument('number', nargs='?')
     parser.add_argument('--done', action='store_true')
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--review', action='store_true')
     parser.add_argument('--scratch-checked', action='store_true')
     args = parser.parse_args()
-    if bool(args.number) == args.done or (args.done and args.scratch_checked):
+    if bool(args.number) == args.done or (args.done and (args.scratch_checked or args.review)):
         parser.error('give one task number, or --done alone')
     if args.number and not re.fullmatch(r'T\d{3,5}', args.number):
         parser.error(f'a task number is like T660, not {args.number!r}')
     repo = primary_checkout()
     tasks, trees = tasks_on_main(repo), worktrees(repo)
     numbers = [args.number] if args.number else sorted(n for n in trees if tasks.get(n, {}).get('status') in ('done', 'retired'))
-    results = [finish(n, repo, tasks, trees, args.check, args.scratch_checked) for n in numbers]
+    results = [finish(n, repo, tasks, trees, args.check, args.scratch_checked, args.review) for n in numbers]
     return 0 if all(results) else 1
 
 

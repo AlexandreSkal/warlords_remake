@@ -1,0 +1,9 @@
+[Unit]
+Description=Copy warlords-media to the second disk
+RequiresMountsFor=%h/Roms
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/bash %h/Projects/warlords/agents/backup-media.sh

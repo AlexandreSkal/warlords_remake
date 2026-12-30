@@ -28,6 +28,7 @@ timer `warlords-codex` (units in `agents/runner/systemd/`).
 Every owner request becomes a task file in `tasks/` before work starts. Its number,
 branch and worktree come from `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
 When a task is `done`, merged and pushed, clean it with `agents/finish-task.py T<n>` (owner, 2026-12-30; "When a task is done" there).
+Other worktrees: `agents/add-worktree.sh`, never `git worktree add` (25 MB instead of 8.5 GB, T661).
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.
@@ -120,6 +121,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   The match itself (rules, economy, buildings, combat, screen) is C++ in
   `Source/WarlordsSpike/Game/`; read its `README.md` first (T252). Values come
   from `content/`.
+- `~/Roms/warlords-backup/`: daily copy of `~/Projects/warlords-media/` on the second disk (T661), "Backup of the media" in `agents/README.md`.
 - `~/Projects/warlords-media/matches/`: a record of every match (T279), shown in the Hub at
   `/production/matches`; `node hub/server/match-cli.js` prints them, `unreal/scripts/play_matches.sh 10`
   lets computers play a batch without a window. How to read one: "Matches" in `hub/README.md`.
