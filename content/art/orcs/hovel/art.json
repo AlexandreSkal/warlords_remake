@@ -26,6 +26,21 @@
       "done": "2026-12-30T18:59:41.269Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T19:26:06.521Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T19:26:06.716Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T19:26:06.914Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -171,7 +186,7 @@
       ]
     },
     "concept/stage-1": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -235,12 +250,45 @@
             "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
             "date": "2026-12-30T18:59:40.949Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:12:53.445Z",
+          "author": "claude",
+          "note": "The work at 0.235 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2129333,
+              "sha256": "54ce8d35122126b9decafaff0d547791136811b84cc9c87432cb82e9e2a8d3cc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 605943,
+              "sha256": "93743b1aea920ff70068299f6f6c63cef7268f93eb94146fbc643fc68a66601d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.620Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -332,12 +380,59 @@
             "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
             "date": "2026-12-30T18:59:41.079Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:12:53.611Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2894012,
+              "sha256": "51ea1fb3c2a4ecbba718add876a4258f3b27792aa8b99651a9bceed0c7e8875f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2683567,
+              "sha256": "8cc9ac6e0ed064c528740d42214d2f143c501f71f6bcd8e87ed38cb297239dec"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2883580,
+              "sha256": "a745aa447cd9c8113d916ce9224daa06f7058073b2b41d65fb535810081acd36"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2735694,
+              "sha256": "ed7513735af8ed61ed29b2f51f21b9aa21bd590b56a043b86fa210ed0d6cb6fb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.792Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -401,12 +496,45 @@
             "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
             "date": "2026-12-30T18:59:41.015Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:12:55.012Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2458469,
+              "sha256": "c66e0283806d3b4de36f8d9f5062a281cc45924c90f7dc367ec1a1a10089ff66"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 624085,
+              "sha256": "3bf7375b027cdbdd0efe47a341e0c4bf17fae4bfcdc87aea2972f4dbeba3748a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.700Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -498,13 +626,60 @@
             "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
             "date": "2026-12-30T18:59:41.148Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:12:55.167Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3074612,
+              "sha256": "d3002a80e325c58d298c5c375dcb6fcd34e93d87a2acb5661dee7bf8ee6b73b2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2858041,
+              "sha256": "d5281acb4c8c26466681dce3f703340535d7b73748bd4e5c3ef4390dc5c57dd8"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3031258,
+              "sha256": "4bb9d5eb3bcdf569296c232001ed5af4ed91aa934ed35c127a197ebef270b4ab"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2913780,
+              "sha256": "c2af67b600d1341651a492507ea3f9964c599b0df39484041b3e7819b08c25b8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: stands on the final footprint, sides agree, the half built wall has the folds, cracks and lime of the approved sides",
+            "date": "2026-12-30T19:26:05.876Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -534,13 +709,46 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:12:55.515Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1925793,
+              "sha256": "0f5d16ed470217da04bbdfa34a31b135da0a7896f0b1c1dc30ff54d6b996cc67"
+            },
+            {
+              "name": "hovel-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11024444,
+              "sha256": "f12ac264569e212c352db274d70f3a05cde7d3afbe40356c5af8207d8ce7d200"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:05.974Z"
+          }
         }
       ],
       "title": "Hovel: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -577,13 +785,53 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:12:55.684Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2523461,
+              "sha256": "d3895182483fecb079b5b97b33b52fed71da8c65580ccab6f8322d303152d1f3"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918289,
+              "sha256": "28c37212dbead603dd520491563483049bdd6143e99d151dc71123b13909d481"
+            },
+            {
+              "name": "hovel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7978532,
+              "sha256": "bb70163a089a6e2e749d1ba7e507f89f31a50b5fa7bee5d22c817b04639bb3f7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.056Z"
+          }
         }
       ],
       "title": "Hovel pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -613,13 +861,46 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:12:55.926Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.235, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2313447,
+              "sha256": "46100e7820d11fab1f4f7a06e89bba242e137b590c355f0fbd678c74b613b613"
+            },
+            {
+              "name": "hovel-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7284392,
+              "sha256": "f5195cbda38fd7517f80fb4914918facfbab7c7cdad74035b61380ea251b1faf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.149Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -649,13 +930,46 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:12:56.102Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2335743,
+              "sha256": "740c69b97807a272fc97a6eeb54ed0d0d9e523d9853c91da2328a1ad2095123a"
+            },
+            {
+              "name": "hovel-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7764636,
+              "sha256": "4689806a397d09555efc5022c5a2d689d4d6266fd883ba92004fa3b6173583b6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: wall with the folds and lime of the approved sides, every part in its place, within the limits, no scaffold through it",
+            "date": "2026-12-30T19:26:06.234Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -678,6 +992,32 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:12:56.272Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 659642,
+              "sha256": "ba4d5ddb6bf9039f8c096aaf00e4ed65fd0ce6a50d5d895622905d7336c40dcf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: empty ground to finished house in a sensible order, crane and scaffold leave cleanly, movement check 0.02 mm",
+            "date": "2026-12-30T19:26:06.336Z"
+          }
         }
       ],
       "title": "Construção"
