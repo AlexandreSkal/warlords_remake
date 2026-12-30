@@ -1,7 +1,7 @@
 ---
 id: T666
 title: "Orcs: tech tree and rules"
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T666-orcs-tech
@@ -11,10 +11,10 @@ scope: [content/balance/**, content/mechanics/**, content/mechanics-map/**, cont
 validation: [unit]
 critics: []
 max_attempts: 2
-attempts: 1
+attempts: 2
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Play "Play the Orcs" in the start menu; answer the two questions in the report.
 ---
 
 ## Goal
@@ -32,9 +32,9 @@ chats; none of it is touched here.
 
 ## Acceptance checks
 
-- [ ] `Warlords.Game.Orcs.*`, seen failing first.
-- [ ] `node hub/server/schema/cli.js` passes.
-- [ ] Each building, unit, research and Slavehorde by key and by click.
+- [x] `Warlords.Game.Orcs.*`, seen failing first.
+- [x] `node hub/server/schema/cli.js` passes.
+- [x] Each building, unit, research and Slavehorde by key and by click.
 
 ## Implementer report
 
@@ -44,10 +44,12 @@ chats; none of it is touched here.
   (army limit of the Orchold at level 5: 30) the program wins.
 - **Rules in code**: poison, disease (one at a time), turning to stone, fear with power and radius by unit and race, the Shaman's spells and
   Cure, Slavehorde on the Prison (key S), Eagle Eye, Training, No Pain!, Cowards!, Rabies, no repair, stone for razed buildings, towers against
-  fliers only, a Wolfrider who may live on as an Orc.
+  fliers only, the Goblin a Gobshooter throws, who lives one time in eight.
 - **Race for fear, poison and disease** is the letter of `Army.cfg`, not the race that trains the unit (table `unit-race`).
 - **Names**: Orc Tower, Bone Wall and Bone Gate as in the art. The wood ones are Rampart, as with the other races. The walls show the shared
   meshes until the model of `bone-walls` is imported; `import_walls.py` makes sets by material, so that step needs a set for the Orcs.
+- **Sounds**: the thrown Goblin and the towers of Orcs and Humans had no sound of a blow; now those of WBC2 (`content/effects/attack-sounds.json`).
+- **Campaign**: whoever has a start can be played there, so the Orcs are now the third race of the campaign of Etheria.
 - **Not made**: the computer does not play the Orcs; Trolls do not throw sheep (no animals to pick up); Hunting is not in the game.
 - **Guesses**: berserk leaves 1 hit; a site that was not finished gives no stone when razed.
 - **Seen, not changed**: Siegecraft of the Dwarves costs 200 stone, 300 in the program; Knightly Order, Paladin and Grand Paladin of the
@@ -59,3 +61,10 @@ For the owner:
 2. Are the prices of the Dwarves and Humans above to follow the program?
 
 ## Review
+
+Two tries of `art-reviewer`, both failed; every finding is mended, but no third reviewer looked, so the owner decides.
+
+1. Race of Harpy, Giant Bat, Basilisk and others for poison and fear taken from the sheet, not from `Army.cfg`; mark M of four titans; Elementals
+   with terror for fear; names and old notes. Prices, times, levels, needs and trained units were right.
+2. The pictures of the Eyrie levels had a name the game does not look for (renamed, test `Orcs.Pictures`, seen failing first); a wrong line in
+   this report. All data compared by script with the sources again: right.

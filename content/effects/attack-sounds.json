@@ -30,9 +30,10 @@
     "rock": {"unit": "Missile4", "building": "Missile22"},
     "stone": {"unit": "Missile4", "building": "Missile22"},
     "runestone": {"unit": "Missile4", "building": "Missile22"},
-    "ice": {"unit": "Missile7", "building": "Missile25"}
+    "ice": {"unit": "Missile7", "building": "Missile25"},
+    "goblin": {"unit": "Missile36", "building": "Missile35"}
   },
-  "buildings": { "made": "stone", "weapons": { "tower": "bow", "mortar": "fire" } },
+  "buildings": { "made": "stone", "weapons": { "tower": "bow", "human-tower": "bow", "goblin-tower": "bow", "orc-tower": "throw", "totem": "spell", "mortar": "fire" } },
   "units": {
     "air-elemental": ["blunt", "spirit"],
     "ancient-wisp": ["great-spell", "spirit"],

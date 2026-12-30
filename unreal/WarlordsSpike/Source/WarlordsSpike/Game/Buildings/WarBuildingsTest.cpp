@@ -14,6 +14,7 @@
 #include "RTSUnitMovement.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "RTSBuilding.h"
@@ -756,6 +757,7 @@ WAR_TEST(FWarLookTest, "Buildings.Look")
 bool FWarLookTest::RunTest(const FString&)
 {
 	FTown Town;
+	Town.World->GetSubsystem<UWarSight>()->LookAs(War::Neutral); // in the fog a new building stays as it was first seen
 	TSet<FString> Outlines;
 	int32 Index = 0, Plains = 0;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
@@ -782,7 +784,7 @@ bool FWarLookTest::RunTest(const FString&)
 		Building->Show();
 		FBox Half(ForceInit);
 		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part) { Half += Part->Bounds.GetBox(); });
-		TestTrue(Each.Key.ToString() + TEXT(" stands half as high at half"), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
+		TestTrue(FString::Printf(TEXT("%s stands half as high at half: %.0f of %.0f"), *Each.Key.ToString(), Half.Max.Z, Shown.Max.Z), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
 	}
 	TestEqual(TEXT("no two look the same"), Outlines.Num(), Plains);
 

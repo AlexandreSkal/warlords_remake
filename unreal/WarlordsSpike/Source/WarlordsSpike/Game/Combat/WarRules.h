@@ -53,7 +53,7 @@ struct FWarArms
 	int32 Disease = 0;       // and of a disease
 	int32 Stone = 0;         // its side gets for each enemy unit it kills
 	float RestTimes = 1.f;   // recovers hits so many times as fast
-	bool bShoots = false;    // what the Cowards! of the Orcs is for: units that shoot and Giants, no titan
+	bool bShoots = false;    // what the Cowards! of the Orcs is for: those with the mark M in Army.cfg
 	FName Rider;             // its missile is a creature that may live where it lands,
 	int32 RiderOneIn = 0;    // one in so many
 	float KillMana = 0.f;    // for each enemy unit it kills

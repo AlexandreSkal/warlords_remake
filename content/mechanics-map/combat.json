@@ -655,7 +655,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "By the blows of the units whose sheet has the rule (T666): Kobold, Harpy, Quasit. Undead and Orcs are immune, by the table of the program and Tips.txt."
+        "note": "By the blows of the units whose sheet has the rule (T666): Kobold, Harpy, Quasit. Undead are immune (Tips.txt), and with us the Orcs too: the table of the program marks them, but its blow never reads the mark. Waits for the owner."
       }
     },
     {

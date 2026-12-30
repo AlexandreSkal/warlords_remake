@@ -6,6 +6,7 @@
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreen.h"
+#include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
@@ -209,6 +210,24 @@ bool FWarOrcsResearchTest::RunTest(const FString&)
 	TestTrue(TEXT("Cowards!: twice the damage to who shoots"), Blow(Hard, Bow) >= 2 * OnBow - 1 && Blow(Hard, Bow) <= 2 * OnBow + 1 && Blow(Hard, Giant) >= 2 * OnGiant - 1);
 	TestTrue(TEXT("not to others, nor to a Titan"), Blow(Hard, Axe) == OnAxe && Blow(Hard, Titan) == OnTitan && Blow(Hard, Free) == Blow(Orc, Free));
 	TestEqual(TEXT("Wolfpack: +4 speed so far"), Test.Works.Learned(1, TEXT("speed"), Test.Unit(TEXT("wolfrider"), 1, 0.f, 0.f)), 4.0);
+	return true;
+}
+
+WAR_TEST(FWarOrcsPicturesTest, "Orcs.Pictures")
+bool FWarOrcsPicturesTest::RunTest(const FString&)
+{
+	TArray<TObjectPtr<UTexture2D>> Kept;
+	const TSharedRef<FWarScreenArt> Art = FWarScreenArt::Load(Kept);
+	int32 Upgrades = 0;
+	const auto Has = [&](FName Look) { ++Upgrades; TestNotNull(FString::Printf(TEXT("%s has its picture"), *Look.ToString()), Art->Face(Look)); };
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		if (Each.Value.Race != Orcs) { continue; }
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
+		for (const FWarOffer& Offer : Plan.Researches) { Has(WarHud::LookOfUpgrade(Orcs, Offer.Id)); }
+		for (int32 Level = 2; Level <= Plan.Levels.Num(); ++Level) { Has(WarHud::LookOfLevel(Orcs, Each.Key, Level)); }
+	}
+	TestEqual(TEXT("the upgrades of WBC2"), Upgrades, 22);
 	return true;
 }
 
