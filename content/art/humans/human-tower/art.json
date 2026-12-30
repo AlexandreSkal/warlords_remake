@@ -552,7 +552,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -577,6 +577,41 @@
               "art": "humans/human-tower",
               "turn": 285,
               "up": 32
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:00.973Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 112332,
+              "sha256": "e001bae12c5c6f2d7d9ee7637ed98e234085ebe86f0309de2eb7f85eb6111536"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 127996,
+              "sha256": "53e11ab4edc7522737b5dcdc8ca47c4c3bce8cc8d395056760cf78d395e0c53c"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/human-tower",
+              "turn": 285,
+              "up": 32,
+              "id": "human-tower",
+              "painted": true
             }
           },
           "verdict": null
