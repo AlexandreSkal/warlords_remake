@@ -45,7 +45,8 @@ RIDE = dict(
     name='Titan', seat=(.300, .650), knee=(.70, .38, -.58), shin=(-.16, -.25, -.96),
     J=dict(pelvis=(0, .60, 1.24), spine_01=(0, .20, 1.20), spine_02=(0, -.20, 1.22), neck_01=(0, -.52, 1.42), head=(0, -.86, 1.80), tail_01=(0, .86, 1.36), tail_02=(0, 1.02, .95), tail_03=(0, 1.10, .55),
            upperarm=(.17, -.42, 1.08), lowerarm=(.18, -.43, .56), hand=(.19, -.44, .20),
-           thigh=(.17, .58, 1.14), calf=(.19, .56, .88), foot=(.19, .82, .60), ball=(.20, .74, .18)),
+           thigh=(.17, .60, 1.14), calf=(.19, .58, .87), foot=(.19, .81, .57), ball=(.20, .72, .16)),      # `ball` is low in the pastern: with the joint at the fetlock the long hoof made the hock jump in the walk
+    toe=(9, .13), hair=.03,     # the hind hooves turn about a point this far ahead of the fetlock: about their long tips the hock jumped in the walk. Known: as a heel lifts, the tip of that hoof dips this deep into the ground
     wing=dict(root=(.20, -.42, 1.38), spread=1.0, joints=(.80, 1.55)),
     without=('r_leg_l', 'r_leg_r', 'r_spine', 'r_head', 'r_hand_l', 'r_hand_r'),
 )

@@ -115,7 +115,7 @@ def main():
     part = np.array([d.value for d in mesh.data.attributes['part'].data]); names = {x.index: x.name for x in mesh.vertex_groups}; main_ = np.array([names[max(v.groups, key=lambda q: q.weight).group] for v in mesh.data.vertices]); co0 = np.array([v.co for v in mesh.data.vertices])
     toe = {}                                                                     # the front edge of each hoof on the ground
     for n, (s, leg) in LEGS.items(): k = np.isin(main_, [f'{b}_{s}' for b in leg]) & (co0[:, 2] < .045); c = co0[k]; toe[n] = Vector((c[:, 0].mean(), c[:, 1].min() + .02, 0))
-    for n, (s, leg) in LEGS.items(): toe[n].y = max(toe[n].y, H[f'{leg[-1]}_{s}'].y - D.get('toe', 9))               # `toe` in RIDE: at most so far ahead of the fetlock, for hooves under long hair (T651)
+    for n, (s, leg) in LEGS.items(): toe[n].y = max(toe[n].y, H[f'{leg[-1]}_{s}'].y - float(np.broadcast_to(D.get('toe', 9), 2)[int(n[0] == 'h')]))      # `toe` in RIDE: at most so far ahead of the fetlock, or (front, hind): hooves under long hair, long hooves (T651)
     mount, core = part == 1, (part == 0) & np.isin(main_, ['r_pelvis', 'r_spine', 'r_chest', 'r_head', 'r_leg_l', 'r_leg_r', 'r_upperarm_l', 'r_upperarm_r', 'r_lowerarm_l', 'r_lowerarm_r'])      # each of them comes to rest on the ground by itself
 
     def solve(k, lift, rise=0):
@@ -187,7 +187,7 @@ def main():
                         if who is core and k['free'][0] < .999: continue
                         low = c[who].min(); w = min(max((f - rest + 5) / 5, 0), 1); air = first.setdefault((who is core, f), max(low, 0)); up[f] = up.get(f, 0) - (low - air * (1 - w) if w or low < 0 else 0)      # w: how much of his height over the ground is gone
         n = {'stand': 1, 'own': 0, **U['sheets']}.get(clip.get('source', 'w'), 0) if name != 'Run' else 0      # a unit without sheets is not made after the sprites (T651)
-        info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'loose', 'land') if e in clip}} if {'hit', 'loose', 'land'} & set(clip) else {}))
+        info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'loose', 'land', 'burst') if e in clip}} if {'hit', 'loose', 'land', 'burst'} & set(clip) else {}))
         if name in GAITS: info[name]['hooves'] = dict(order=clip['order'], duty=clip['duty'])
         print('CLIP', name, last, {k: v for k, v in worst.items() if v[0] > .004})
     rig.animation_data.action = bpy.data.actions['Idle']; sc.frame_start, sc.frame_end = 1, info['Idle']['frames'][1] - 1; sc.frame_set(1); json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-clips.blend'), compress=True)
