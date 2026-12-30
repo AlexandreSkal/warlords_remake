@@ -20,7 +20,7 @@ photo {OUT}/in-game.png
 10
 beside dwarf-runner 1 -14 0
 guests UNIT 1 225 -.6 -2.4 -1.6 2.6
-guests dwarf-infantry 2 45 6 1 6 -1 6 -3 7.6 2 7.6 0 7.6 -2 7.6 -4
+guests dwarf-infantry 2 45 ENEMIES
 2
 look house 2.5 0
 wide 18
