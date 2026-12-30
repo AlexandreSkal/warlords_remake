@@ -1,0 +1,50 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "titan-minotaur",
+  "name": "Titan (Minotaur)",
+  "unitId": "titan-minotaur",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:38:14.813Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3623807,
+              "sha256": "d4874f093a6f777fa4b03a4c071e0e83ae5b66cfc51b926962570b5010205857"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2641488,
+              "sha256": "610f312841e4111d044069ff34aede13edb3078b8b0cf273330fae46e0260bc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second drawing: clear blue crown ring. The bearers still wear boots; in the battle three Minotaurs, not four"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Caldeirão de Crânio"
+    }
+  }
+}
