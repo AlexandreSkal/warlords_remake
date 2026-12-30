@@ -363,8 +363,8 @@ class Building(base.Building):
             faces.append(Face([ring[i] - o * .05, ring[j] - o * .05, ring[j] + o * .06, ring[i] + o * .06], [(.2 * i, 0), (.2 * i + .2, 0), (.2 * i + .2, .1), (.2 * i, .1)], None, "iron"))
         return self.put("shield", faces, phase, at)
 
-    def skull(self, c, out, size=1.0, phase="ware", at=None):
-        """The beast skull; c: where it sits on its post, size: metres from brow to teeth."""
+    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False):
+        """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark."""
         f = np.load(HERE / "skull.npz") if (HERE / "skull.npz").exists() else None
         o = unit(out)
         s = np.cross(UP, o)
@@ -375,6 +375,11 @@ class Building(base.Building):
             q.at = at
             return q
         faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, "skull") for t in f["t"].astype(float)]
+        if soot:
+            for t, face in zip(f["t"].astype(float), faces):
+                x, y, z = t[:, :3].mean(0)
+                if y < 0 and ((x + .02) / .13) ** 2 + ((z - .40) / .24) ** 2 < 1:
+                    face.uv, face.mat = t[:, [0, 2]] * .8 % 1 * .8 + .1, "coal"
         return self.put("skull", faces, phase, at)
 
     def rail(self, pts, z, high=1.7, step=2.6, r=.24, phase="ware", at=None, ends=(True, True)):

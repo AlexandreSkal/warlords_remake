@@ -20,6 +20,7 @@ REGIONS = {
     "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
+    "terrace": (1024, 3584, 1024, 512, 4.0),
 }
 TEAM = ("shield", "blue")
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
@@ -113,8 +114,15 @@ def main():
         m, want = a.mean((0, 1)), np.array(rgb, np.float32) / 255
         return np.clip(a * (keep + (1 - keep) * want / np.maximum(m, .01)), 0, 1)
 
-    def tile(name, source=None, tone=None, keep=.0, gain=1.0, flat=.35, crop=None, turn=False, **k):
-        """turn: a quarter, so that the grain runs along u, as `along` in the kit wants it for boards."""
+    def clouds(w, h, cells, seed):
+        g, total = np.random.default_rng(seed), np.zeros((h, w), np.float32)
+        for k, c in enumerate(cells):
+            im = Image.fromarray(np.tile(g.random((c, c), np.float32), (3, 3))).resize((w * 3, h * 3), Image.BICUBIC)
+            total += np.asarray(im)[h:2 * h, w:2 * w] * .5 ** k
+        return (total - total.min()) / np.ptp(total)
+
+    def tile(name, source=None, tone=None, keep=.0, gain=1.0, flat=.35, crop=None, turn=False, sooty=0, **k):
+        """sooty: how black its scattered dark patches get; turn: a quarter, so that the grain runs along u, as `along` in the kit wants it for boards."""
         w, h = inner(name)
         a = load(source or name, (int(w * 1 / .9) // 2 * 2, int(h * 1 / .9) // 2 * 2), crop)
         a = np.rot90(load(source or name, a.shape[:2], crop)).copy() if turn else a
@@ -123,13 +131,16 @@ def main():
         a = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
         if tone:
             a = toned(a, tone, keep)
+        if sooty:
+            c = clouds(w, h, (3, 7, 17, 41), len(name) + 40)
+            a = a * (1 - sooty * np.clip((c - .52) * 3.2, 0, 1))[..., None]
         put(name, a * gain, **k)
 
-    tile("hide", flat=.6, relief=5, rough=.78)
-    tile("brick", relief=7, tone=(112, 48, 40), keep=.35)
+    tile("hide", flat=.6, relief=5, rough=.78, tone=(176, 98, 46), keep=.45, sooty=.55)
+    tile("brick", relief=7, tone=(96, 44, 38), keep=.3)
     tile("straw", relief=7, tone=(176, 112, 52), keep=.5, flat=.5)
     tile("mound", relief=8)
-    tile("log", relief=6, tone=(134, 88, 52), keep=.45)
+    tile("log", relief=6, tone=(112, 74, 47), keep=.2)
     tile("darklog", "log", relief=6, tone=(104, 72, 48), keep=.2)
     tile("pole", "log", relief=5, tone=(160, 116, 72), keep=.2)
     tile("plank", turn=True, relief=8, tone=(112, 80, 54), keep=.4)
@@ -137,6 +148,7 @@ def main():
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
     tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
+    tile("terrace", "earth", relief=9, tone=(98, 88, 76), keep=.1, crop=(0, 0, 1, .5), sooty=.35)
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
     tile("cut", "logend", relief=5, crop=(.25, .25, .75, .75), tone=(172, 128, 82), keep=.3)
@@ -151,13 +163,6 @@ def main():
     drawing("horn", relief=4, rough=.5)
     if (src / "skull.png").exists() or (src / "skull" / "tile.png").exists():
         drawing("skull", relief=5, rough=.65)
-
-    def clouds(w, h, cells, seed):
-        g, total = np.random.default_rng(seed), np.zeros((h, w), np.float32)
-        for k, c in enumerate(cells):
-            im = Image.fromarray(np.tile(g.random((c, c), np.float32), (3, 3))).resize((w * 3, h * 3), Image.BICUBIC)
-            total += np.asarray(im)[h:2 * h, w:2 * w] * .5 ** k
-        return (total - total.min()) / np.ptp(total)
 
     w, h = inner("iron")
     a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
