@@ -298,8 +298,8 @@
       "title": "Banner between the skulls"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -443,7 +443,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 9 ATOX lines, words and timing of the originals, even -18 LUFS, no clipping; remark: Gornak may be a little less crisp; no person heard it",
+            "date": "2026-12-30T14:33:13.351Z"
+          }
         }
       ],
       "title": "Voice"
