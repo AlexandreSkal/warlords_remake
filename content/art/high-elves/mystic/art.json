@@ -369,8 +369,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -411,8 +411,8 @@
       ]
     },
     "model/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -453,8 +453,8 @@
       ]
     },
     "model/bag": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -495,8 +495,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -571,6 +571,16 @@
     "views": {
       "done": "2026-12-30T19:27:16.103Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:51.330Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:51.585Z",
+      "by": "agent",
       "concept": "v002"
     }
   }
