@@ -80,6 +80,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `art/models/humans/buildings/`: the buildings of the Humans as Blender solids written by script, without Tripo (T607); their concepts and the
   scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
+  Riders: `horse.py`, `ride.py`, `ride_clips.py`, `ride_verify.py`; `make_gear.py` for loose gear, `check_rig.py` for a pose test.
 - `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 grown inside its own mountains (T618); plan in `plan.py`.
 - `content/world/etheria.json`: the 117 provinces of the campaign: owner, neighbours, bonus, idea of each stage (T628), page `/world/provinces`.
   Edit it by hand; after a change of the map `art/models/world/etheria/provinces.py` fills the map fields again.

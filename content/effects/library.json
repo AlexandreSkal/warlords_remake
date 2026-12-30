@@ -218,6 +218,10 @@
           "label": "Death: the orb, ten balls and their rings"
         },
         {
+          "file": "human-titan-death",
+          "label": "Death of the Titan of the Humans, by the same rule"
+        },
+        {
           "file": "titan",
           "label": "Attack on a group of dwarves, by the rules"
         }

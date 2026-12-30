@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|breath|dragon|titan|titan-death> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -75,7 +75,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|breath|dragon|titan|titan-death> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -176,6 +176,21 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		Falls->Stance = EWarStance::StandGround;
 		Match->Begin();
 	}
+	else if (Args[0] == TEXT("humans")) // They run in, strike by the rules, and fall (T607)
+	{
+		const FName Types[] = {TEXT("titan-human"), TEXT("human-hero"), TEXT("mercenary"), TEXT("knight"), TEXT("knight-lord"), TEXT("pegasus")};
+		for (int32 Index = 0; Index < 6; ++Index)
+		{
+			const float Y = (Index - 2.5f) * 420.f;
+			UWarUnit* Human = Scene.Unit(Types[Index], 1, -800.f, Y, 0.f);
+			UWarUnit* Target = Scene.Unit(Infantry, 2, 200.f, Y, 180.f);
+			Human->Hits = Human->MaxHits = Target->Hits = Target->MaxHits = 100000.f;
+			Target->Stance = EWarStance::StandGround;
+			const TWeakObjectPtr<UWarBody> Falls(Human);
+			Scene.Later(7.f, [=] { if (Falls.IsValid()) { Falls->Hurt(1000000.f, nullptr); } });
+		}
+		Match->Begin();
+	}
 	else if (Args[0] == TEXT("fireball"))
 	{
 		Scene.Unit(TEXT("runelord"), 1, -750.f, 0.f, 0.f);
@@ -241,9 +256,9 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		}
 		Match->Begin();
 	}
-	else if (Args[0] == TEXT("titan-death"))
+	else if (Args[0].EndsWith(TEXT("titan-death")))
 	{
-		const TWeakObjectPtr<UWarBody> King(Scene.Unit(TEXT("titan-dwarf"), 2, 0.f, 0.f, -45.f));
+		const TWeakObjectPtr<UWarBody> King(Scene.Unit(Args[0] == TEXT("titan-death") ? TEXT("titan-dwarf") : TEXT("titan-human"), 2, 0.f, 0.f, -45.f));
 		Scene.Group(Infantry, 1, 1150.f, 800.f, 225.f, 3, 2);
 		Scene.Group(Infantry, 2, -1000.f, 1000.f, -45.f, 3, 2);
 		for (UWarBody* Body : Match->Bodies())
