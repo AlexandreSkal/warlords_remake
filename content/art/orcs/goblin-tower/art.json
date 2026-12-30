@@ -26,6 +26,21 @@
       "done": "2026-12-30T16:55:18.848Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:14:45.431Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:14:45.874Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:14:46.274Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -171,8 +186,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -262,14 +277,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:44.140Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -401,14 +421,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:44.281Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -498,14 +523,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:44.461Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -637,7 +667,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:44.618Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
@@ -687,8 +722,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -745,14 +780,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:43.434Z"
+          }
         }
       ],
       "title": "Goblin Tower: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -823,14 +863,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:43.626Z"
+          }
         }
       ],
       "title": "Goblin Tower pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -887,14 +932,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:43.790Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -951,14 +1001,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:43.990Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1006,7 +1061,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Foot ropes closed, rack side by side with the blue shield seen, check_backs 0.03 %; every part of the approved views is there",
+            "date": "2026-12-30T17:14:44.816Z"
+          }
         }
       ],
       "title": "Construção"
