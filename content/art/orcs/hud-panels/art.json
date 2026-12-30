@@ -222,8 +222,8 @@
       "title": "Paliçada e crânio de boi"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -288,7 +288,12 @@
           "sources": [
             "concept/option-a@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "All five requests of the option review are met: calm hide under every text, a hand-painted whole sun away from the words, ochre hide and paler rope; numbers at 14:1; told apart at once from Dwarves and Humans",
+            "date": "2026-12-30T19:38:59.950Z"
+          }
         }
       ],
       "title": "Orcs: sol negro no couro"
@@ -299,6 +304,11 @@
       "done": "2026-12-30T19:31:40.287Z",
       "by": "reviewer",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-30T19:39:00.088Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   }
 }
