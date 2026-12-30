@@ -151,12 +151,14 @@
       }
     },
     "arrows": {
-      "name": "Arrow trails",
+      "name": "Arrows and bolts",
       "state": "made",
       "units": ["dwarves/ballista", "dwarves/dwarf-crossbow", "dwarves/tower-dwarf"],
       "tells": "Where the shots come from and how many.",
       "ours": [
-        "A thin pale line behind each arrow and bolt, some ten metres long, gone a moment after it lands.",
+        "A real arrow or bolt: iron head, wooden shaft and feathers in the colour of its player, with a shadow on the ground.",
+        "Behind it only a short breath of air that tears and is gone in a quarter of a second.",
+        "What misses stays in the ground, or in the building it struck, quivers and is gone after some 14 seconds; at most 300 of each shape.",
         "It costs the same however many frames it flies: the graphics card draws the whole flight.",
         "No unit of ours shoots arrows yet, only bolts; the film with arrows is staged, the one with bolts is a real fight."
       ],
@@ -168,10 +170,22 @@
         {
           "file": "arrows",
           "label": "Volleys of arrows, staged"
+        },
+        {
+          "file": "arrows-slow",
+          "label": "The same at 15 cells a second, to compare"
+        },
+        {
+          "file": "arrows-wall",
+          "label": "At a tower"
+        },
+        {
+          "file": "arrows-before",
+          "label": "Before (T611)"
         }
       ],
       "games": {
-        "aoe4": "Thin trails behind arrows, easy to read from far.",
+        "aoe4": "Trails behind large, bright arrows, easy to read from far; many players found them too fat.",
         "westeros": "Thin pale trails."
       }
     },
@@ -191,7 +205,7 @@
     "lightning": {
       "name": "Lightning of the Titan",
       "state": "made",
-      "units": ["dwarves/atdx"],
+      "units": ["dwarves/atdx", "humans/titan-human"],
       "tells": "Who struck, and when he dies: get away from him, friends too.",
       "ours": [
         "Attack: one straight beam of lightning from the hammer of the king to his target, at once, as WBC2 draws it; only faint stray bolts leave it on the way.",
@@ -202,6 +216,10 @@
         {
           "file": "titan-death",
           "label": "Death: the orb, ten balls and their rings"
+        },
+        {
+          "file": "human-titan-death",
+          "label": "Death of the Titan of the Humans, by the same rule"
         },
         {
           "file": "titan",

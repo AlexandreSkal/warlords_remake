@@ -94,6 +94,486 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.625Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1169377,
+              "sha256": "eb09193634e0f0a3cc5f25ed388adca5e0ced2cda88114202890348109bb31a4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.674Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1169377,
+              "sha256": "eb09193634e0f0a3cc5f25ed388adca5e0ced2cda88114202890348109bb31a4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 726070,
+              "sha256": "d8ff9352c828e8d2f58f8c094b4e7c51ebe013ce2619031675b87c10902919bd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1130399,
+              "sha256": "5f5cabe5399f6263dca226bc3877ac5647be84a31146f703101532f26312a98d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 731020,
+              "sha256": "5736d1c1e9a89520ccdd302610be449e324a3fd2ff6bec5814169fd5dda9253a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.855Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2333388,
+              "sha256": "578fe60c1165cb181294570caad3e9e60a3a6190a16ed3d2b00e465f29260326"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, saddle and blue cloth of the approved sheet; the mane falls to the left side only"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.899Z",
+          "author": "claude",
+          "note": "Right side drawn, not mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1086843,
+              "sha256": "91476b09ebe64f8a6686cf4be93519b2c6c3c9268098ceef7c015d41af420b44"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2333388,
+              "sha256": "578fe60c1165cb181294570caad3e9e60a3a6190a16ed3d2b00e465f29260326"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1134425,
+              "sha256": "568015a8d39590dbc1f153b68b394ba5cc64612c1420a4bf05a95841e3d9332b"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2402618,
+              "sha256": "1b40d1283baa03fc584fd6949d92bf95b278d94d2720a6a37749cc6e4765e3ee"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, saddle and blue cloth of the approved sheet; the mane falls to the left side only"
+          },
+          "sources": [
+            "concept/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.074Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-spear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 248193,
+              "sha256": "fba72ec7c3afa219bbc8e50f3f94b1f2edf6bc4d2e5dafa647644b6b3ff8960c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head and binding of the approved sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.117Z",
+          "author": "claude",
+          "note": "Back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 248193,
+              "sha256": "fba72ec7c3afa219bbc8e50f3f94b1f2edf6bc4d2e5dafa647644b6b3ff8960c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 219653,
+              "sha256": "e8e90a6f5474c81fbf30dab77fe9a3319deca009041b12b0f53e9e7c141a6642"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 247897,
+              "sha256": "36ac784c538ce795aa1a7ee87a44d3518da538c5cc8b82c827a9446e3a4be149"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 219185,
+              "sha256": "3ca31b244c07783e2342e2c661ece8ac219fa3098cf6c3279d9a63c2ff5222e3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stone head and binding of the approved sheet"
+          },
+          "sources": [
+            "concept/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.681Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1069346,
+              "sha256": "9d3885343c9aa3e54406ccecec13f86deb8da9c5f083201ece2faf947e3cef61"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 927131,
+              "sha256": "1a8505feb3702fe6169f68942ec3545844a159751344d3f9a40e29339faa0150"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30236756,
+              "sha256": "ad41dcc3e98ffd9f89b2f653676e50c7d799c7839cceffe6981f84bea9fc75f3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-b928-7486-be9b-0d4e910f67fc"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.934Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1391780,
+              "sha256": "db63abbe41ea9a7f227f196079b62c26a755ab5e36450a56f8c54930458f1e86"
+            },
+            {
+              "name": "horse-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 905104,
+              "sha256": "689e3428add1faa34a9f3b7636ead772e6c0e0458a61bbd86cc445bd2d802c49"
+            },
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30663060,
+              "sha256": "ffcbb7a27fa5625b7d9c9a5941d10617ff8a6f7b3531e6a5708d1f4f736b23df"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-c526-702a-aa15-9da77ca20b50"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, bridle, saddle and cloth of the approved views"
+          },
+          "sources": [
+            "views/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.153Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409704,
+              "sha256": "9550f1478a995e60e25e4f9262f936f91148c4cf1747349e871c170c19d2533b"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1914864,
+              "sha256": "cb2179480642369af21284cffbe30118e5e8d47221f995669dfc436782cee663"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:49.028Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1061451,
+              "sha256": "95f8c0bd5f95bfb97bb09c47a68a46f274a9966e0ceccb4502bb0c681f69faae"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1790160,
+              "sha256": "98076b68b6328dfa885199704f20f60002eceacc273c4eaf118ef633681b0f86"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14802632,
+              "sha256": "6467add7bc02c836601283460d499df84c185efb8537e317e4902d89787ae159"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14034928,
+              "sha256": "b3fbec6b27b7a908facf033ba43a02697a6dae4410d23980620d5ea36c7bf00e"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1151864,
+              "sha256": "8a10c485a02c076002b261ac136c03793f0c0caf6268c3b877fa71171ad84ec9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,839 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/horse@v001",
+            "model/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -104,6 +584,26 @@
     },
     "concept": {
       "done": "2026-12-29T21:33:03.641Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:27.394Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:27.480Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:41.148Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:41.212Z",
       "by": "claude",
       "concept": "v001"
     }

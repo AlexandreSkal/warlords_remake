@@ -552,7 +552,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -580,9 +580,166 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:00.973Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 112332,
+              "sha256": "e001bae12c5c6f2d7d9ee7637ed98e234085ebe86f0309de2eb7f85eb6111536"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 127996,
+              "sha256": "53e11ab4edc7522737b5dcdc8ca47c4c3bce8cc8d395056760cf78d395e0c53c"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/human-tower",
+              "turn": 285,
+              "up": 32,
+              "id": "human-tower",
+              "painted": true
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:12:08.052Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1154473,
+              "sha256": "55fb9f5726761341acdf0cd890c836352af09c316f5b4ab12e72aabc0a994656"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3110336,
+              "sha256": "8696c1be12399dc73a64e7ef74348c27807f3ccf72755039f7f2337438e02d1f"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Atalaia de Aldeia"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:12:08.165Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1232840,
+              "sha256": "aa0fd150fa2a65501f94e08cf90b29fa12eb0b974909f017370e7b47bed91c19"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2947793,
+              "sha256": "f1e9334d5c488206772dc807954934d0966a414d49a34a96458c20ba9ac5b3c7"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Torre de Vigia com Balestreiros"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

@@ -6,6 +6,7 @@ const assetTypes = {
   'preview.png': 'image/png',
   'map.jpg': 'image/jpeg',
   'regions.png': 'image/png',
+  'borders.json': 'application/json',
   'thumbnail.png': 'image/png',
   'model.glb': 'model/gltf-binary',
 };
@@ -66,7 +67,7 @@ export async function worldRoute(response, pathname, content, json) {
     return campaign ? json(response, 200, campaign) : json(response, 404, { error: 'No provinces yet.' });
   }
   const path = pathname.slice(pathname.indexOf('/', 1) + 1);
-  if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|world\/etheria\/(?:map\.jpg|regions\.png)|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
+  if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|world\/etheria\/(?:map\.jpg|regions\.png|borders\.json)|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
     return json(response, 404, { error: 'World asset not found' });
   }
   const bytes = await readLocal(root, path);

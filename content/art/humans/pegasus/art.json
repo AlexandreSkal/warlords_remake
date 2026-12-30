@@ -415,6 +415,545 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:51.327Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42235208,
+              "sha256": "52e85fab9efb2f2d9d6932319c575742a6e494dd59e44264c319ea7b6d4a1ce9"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1215556,
+              "sha256": "b5f2b1b97a3472c30bffc519b71fc028ce83646656322791785f85215455d574"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1243739,
+              "sha256": "579acf5285b853539e7e75d2592412b888257457698a3f0b53e608d8684b13d9"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1223908,
+              "sha256": "c53d46ae27615d133d40d354575a963d7924a571a87d4cb8172d836052195988"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1208881,
+              "sha256": "d9e2cb19e2ddbbe546bac103f9fa88090e77bc4015d762a63799bba6264f8bee"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1216020,
+              "sha256": "7019393295a76ff02d3a65bd6ad763399ab81d26806d992b3404c8ad45d99af8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:52.930Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13150260,
+              "sha256": "6e3f30110657d235f264bfb60524c18c7218c8ef5efde309968cb9b77f57f8d4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 743590,
+              "sha256": "d1ecc5b1612ef0c867a5743229741054404fba3c5ea7183f8e1f2337c7a4f802"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 706405,
+              "sha256": "e125d631b30cc3af7be8cc6f5ac058d1f779718d216b2dfac51b79a33aa2422e"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 655321,
+              "sha256": "ab912489329c252d88371b1d84f79b72289bcdc29ec341804fe7609bda167084"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 669819,
+              "sha256": "c218759776719c2f5fb8c7fb1c4285c955257a8622cc4de73ed0be5c555e5d19"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:04.704Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3552136,
+              "sha256": "02fdc11c267e015271bfc7f95e959d01b7f706c481af69f145103d93dd6caf35"
+            },
+            {
+              "name": "pegasus-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9144908,
+              "sha256": "a0674ef70f7e7a2cd01490fe969817f87ab4c74f79afdfee15ff5b5410885f7b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:04.900Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 906362,
+              "sha256": "976b4c2a7c49bde738737634c24b029dbe8195359656463ecd325e01e9b8a273"
+            },
+            {
+              "name": "pegasus.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9168388,
+              "sha256": "523310673252c54b89179c44dc3f213456c187d0e1accac694194c368e6e297a"
+            },
+            {
+              "name": "SK_Pegasus.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8065372,
+              "sha256": "704bf2abfed82bf0c2cacec016090abec40561f6ceff6633edf3d837cce46f2f"
+            },
+            {
+              "name": "pegasus.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8784328,
+              "sha256": "bc7a13683cfb58139f27f82a79f44abe939ddd228da6a67ba2323edf8a6cea08"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:05.269Z",
+          "author": "claude",
+          "note": "hangs on two shallow beats, the second softer, treads the air with its legs, looks round",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487058,
+              "sha256": "8af914c8f8bc932ef467aa0e750985804044e435d08d1d7b8b452bdf10d65606"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 450952,
+              "sha256": "a541bc457acb3c4d5ab8c0ae9d7e6a2b4f1bdea7667545a8a404481f14ab2ac4"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 819960,
+              "sha256": "0d5f3856860a6eadf4407e2884840d8c56d656672956e89bd17acb4dbf1d5e95"
+            },
+            {
+              "name": "A_Pegasus_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 420428,
+              "sha256": "b53f3391c87f1cdb20571a3b5cbc054b8f677722f4b1cb16aeee9aaecdce735e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:05.567Z",
+          "author": "claude",
+          "note": "easy flight, two beats, front legs folded ahead, hind legs trailing; `flySpeed` 400 cm/s",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 504369,
+              "sha256": "28bcf5aae7f0fe7e78d14c17688e93eab20cb72bb6fb67e8c2449e785daa08b5"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 487548,
+              "sha256": "411ebc48765769002d4c2c7473997156413bd794e8852193ae4aeef0e304694e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 835148,
+              "sha256": "ead75bc853a55016ce678446f22937ce18038f10d46398e61f8d82e69944bad2"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 810352,
+              "sha256": "8fbe9b531285f6785b4f2a1b4c1b292a93b615759e4a6bde5a2e22238fa9ae82"
+            },
+            {
+              "name": "A_Pegasus_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 372796,
+              "sha256": "cc32d5dbba884c1e2091cb8bb6cb26254995b05f61a77177411abe53d61cd91a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:05.943Z",
+          "author": "claude",
+          "note": "deep beats, the legs gallop on the air, tail streaming; `flySpeed` 606 cm/s, its balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 520311,
+              "sha256": "a2d2a2ce74332d6455eb4c6b941fc597d90a21221dc55b7b119ffc48c222e0d3"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 433948,
+              "sha256": "5543c62a0d26d5fd511a33e656f429548fbf99c666b372acec1cacc6e75e555b"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 709807,
+              "sha256": "c105fe20c9616aef59f62e898d880f32aed1d736c1cc3023a2c7d557d0cafd06"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 798552,
+              "sha256": "1c1b13236957b48a1a57e9f84ff2c82ab0b98349c052fd3357ba79dfdfd30f3d"
+            },
+            {
+              "name": "A_Pegasus_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 309532,
+              "sha256": "910f8d68e3cfef73d0c6970bd363698bfd347f6b8ef94b9cb0068aacfae86fda"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:06.286Z",
+          "author": "claude",
+          "note": "drops before the enemy rearing and strikes with the left hoof (`swipe`, frame 10), then harder with the right one (`hit`, frame 17), wings up between them. AAPEf rears the same way",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521641,
+              "sha256": "bfbafbf9a689c7e7c886362bfc20d39c6d06a355803497d728b3a672f3cf03d1"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 616826,
+              "sha256": "31a59a6d8c8d07a70b4653ac8be34b2ea848e34c4f66692557b7c3aa6ac18092"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1082324,
+              "sha256": "37462b38f9d5e36fddd073dc98308f5b84f2d85be8cc1e8bb86f37e1f5766d83"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 793640,
+              "sha256": "a86c7b028543b9ec3c96ed3d758ebcd66a2f8d4f5a73ce7cad2fe1e6cc5154b4"
+            },
+            {
+              "name": "A_Pegasus_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 291644,
+              "sha256": "f4455b42a63bff6dbe9ec094737f9d2e8e0cc29d912dd976602dc259c756e522"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:55:06.607Z",
+          "author": "claude",
+          "note": "struck, tips to its left, drops with the legs folding under it, one small bounce, head and wings come down last (`land`, frame 25). AAPEd is only a cloud of light; the fall is ours, as with the Griffon",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438857,
+              "sha256": "857b67aa2308522d1346938efbf96cf69639148aec03b6a14e8e7d7a2445a7d3"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 584496,
+              "sha256": "1a6585dc55365140c316b81ace2021eef637e3176cc9be82d6bb55277fe0d020"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 666447,
+              "sha256": "9da90042a166527d163f3900646cba5beacb64d1e1fe205960e53551fd458d3a"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 808308,
+              "sha256": "68d58b54102e70b5abc54395866b143957dffc6840aa164be72a45b29f74827b"
+            },
+            {
+              "name": "A_Pegasus_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 337100,
+              "sha256": "55e1d0b1b4cf2900ab8a36afc4da4aac6e496c9f35c3aa64cb80b6ca902d6942"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -435,6 +974,36 @@
     },
     "views": {
       "done": "2026-12-29T12:24:28.355Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T00:54:52.771Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T00:54:53.858Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T00:55:05.219Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T00:55:06.966Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T01:08:09.279Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T01:08:09.346Z",
       "by": "claude",
       "concept": "v001"
     }

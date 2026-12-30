@@ -2,6 +2,7 @@
 
 blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <dir of rig/body: griffon.blend> <out dir>
 Writes griffon-clips.blend and clips.json. In place, 24 fps; it never stands, so the height is in the clips.
+The Pegasus imports this file with its own LOOPS and KEYS (../../../humans/pegasus/animation, T607).
 
 Idle, Walk and Run are wing beats written as waves, two beats in a loop, the second one softer. Attack and Death are a few
 keys for each part on its own frames, with smooth curves that do not stop at a key. Parts, degrees and metres:
@@ -115,9 +116,9 @@ def turns(k):
     return r
 
 
-def main():
-    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'griffon.blend'))
-    rig, mesh, sc = bpy.data.objects['Armature'], bpy.data.objects['Griffon'], bpy.context.scene; sc.render.fps = FPS; rig.animation_data_create(); info = {}
+def main(name_, title):
+    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, name_ + '.blend'))
+    rig, mesh, sc = bpy.data.objects['Armature'], bpy.data.objects[title], bpy.context.scene; sc.render.fps = FPS; rig.animation_data_create(); info = {}
     for b in rig.pose.bones: b.rotation_mode = 'QUATERNION'
     def key(f, k, prev):
         t = turns(k)
@@ -128,7 +129,7 @@ def main():
         p = rig.pose.bones['pelvis']; p.location = Vector(k['at']); p.keyframe_insert('location', frame=f)
     def lowest(f):
         sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co[2::3].min()
-    for name in ('Idle', 'Walk', 'Run', 'Attack', 'Death'):
+    for name in (*LOOPS, *KEYS):
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; loop = name in LOOPS; clip = LOOPS[name] if loop else KEYS[name]
         last = clip['frames'] + 1 if loop else clip['last']; states = {f: clip['beat']((f - 1) / (last - 1)) for f in range(1, last + 1)} if loop else table(clip); prev = {}
         for f, k in states.items(): key(f, k, prev)
@@ -139,7 +140,7 @@ def main():
             prev = {}; [key(f, k, prev) for f, k in states.items()]
         info[name] = dict(frames=[1, last], fps=FPS, loop=loop, **({'flySpeed': clip['speed']} if clip.get('speed') else {}), **({'events': clip['events']} if 'events' in clip else {}))
     rig.animation_data.action = bpy.data.actions['Idle']; sc.frame_start, sc.frame_end = info['Idle']['frames'][0], info['Idle']['frames'][1] - 1; sc.frame_set(1)
-    json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'griffon-clips.blend'), compress=True); print('CLIPS', info)
+    json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, name_ + '-clips.blend'), compress=True); print('CLIPS', info)
 
 
-main()
+if __name__ == '__main__': main('griffon', 'Griffon')

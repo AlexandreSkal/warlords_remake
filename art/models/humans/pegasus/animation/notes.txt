@@ -1,0 +1,5 @@
+Idle: hangs on two shallow beats, the second softer, treads the air with its legs, looks round
+Walk: easy flight, two beats, front legs folded ahead, hind legs trailing; `flySpeed` 400 cm/s
+Run: deep beats, the legs gallop on the air, tail streaming; `flySpeed` 606 cm/s, its balance speed
+Attack: drops before the enemy rearing and strikes with the left hoof (`swipe`, frame 10), then harder with the right one (`hit`, frame 17), wings up between them. AAPEf rears the same way
+Death: struck, tips to its left, drops with the legs folding under it, one small bounce, head and wings come down last (`land`, frame 25). AAPEd is only a cloud of light; the fall is ours, as with the Griffon

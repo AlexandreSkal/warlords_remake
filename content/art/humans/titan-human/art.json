@@ -464,6 +464,741 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:51.384Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sword.png",
+              "kind": "image",
+              "store": "content",
+              "size": 817307,
+              "sha256": "f595cf2ff7c4a303e9149ea7d77dcc970a044fa982207097b0600f642909e6ac"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/kit/make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The sword apart"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:51.660Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 818592,
+              "sha256": "f791070ac024a45bad699a6ab97a1c091bebfb3d95728cf67b067d0d8237f0d7"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 817307,
+              "sha256": "f595cf2ff7c4a303e9149ea7d77dcc970a044fa982207097b0600f642909e6ac"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 770592,
+              "sha256": "cffd4271e998aad8fee1ca59bde2df9c493ecf0df1e38e482b2d87cd1020c2ed"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 771161,
+              "sha256": "27f0df3dd43b0242d23652dc88390ab90438a10bda8350e6d9addb605ab469b7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/kit/make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every side of the sword"
+          },
+          "sources": [
+            "concept/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:52.842Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 45958088,
+              "sha256": "613f70d0de0a70435f77108d27aa650f188c460cb832d56c666558584f8ca9c0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1282107,
+              "sha256": "7d7d0bfc795d5946919f751e38d871f1c252d52c5000116c1029980cd8a710d2"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1291052,
+              "sha256": "9983dcd5cad90c2b32bf26e6ceeb4a5982452ae88e61bbe5ab4ba42fbb6bc98a"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1298657,
+              "sha256": "4f385d41e3f012527b514b3b44db11ab998b840ce471695e00ada2d8d831c1d5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1214774,
+              "sha256": "88403790eb0fc9b9ba84081caf742df6c458ab18f4d1833e1bbbf8f8a7bf8f64"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1207406,
+              "sha256": "a204cef1c954b7655b73896dbd88f2c1005b5cc978c9630a03c901d8d80e31c1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:54.153Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1875092,
+              "sha256": "49daae9bc1a0a4a4da8d87b3904e47f587ea1686e7065a3a4f68db38f8e43997"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/kit/make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like its views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:54.600Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16674736,
+              "sha256": "41d2b4156931009e540d758b5ee8faa6a9fb37de8f75214b41c2ba9401c2b39e"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1869540,
+              "sha256": "5a52a07a3a39ba33ec05455bd26774616a66c20ba06b3e342a1570874258f88e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1279371,
+              "sha256": "9253ab369f1aa6ddb5a284302c367049247748d818aeda3d0f6ab441d706ffff"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1289081,
+              "sha256": "92419f5d266e7d2fe8f8c94441fed1000ebd610a924733426c1b813430371d35"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1296569,
+              "sha256": "9d5c15e060196c48b037d6107ae61449362bb16a8663064bfcdcbf89da30767a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1213019,
+              "sha256": "764429e25767a78946fbf5d208ab0449b2b518b976ccfc032f2cdcfd81f05188"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1205584,
+              "sha256": "9c7521813efd4ae0db609f73803a124e0ed5da4cf8edef96b8f5f3453add9e52"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:55.801Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 676448,
+              "sha256": "767338725565ec676f6e1a7411b8855d756f857e1bed74465caf20b07c9702c2"
+            },
+            {
+              "name": "titan-human-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9663344,
+              "sha256": "6eec3df4c9ceae7f5d2426739a13995d8f9fa82b38e68a3ea266f8b9b034bb77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:56.149Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 779751,
+              "sha256": "8cce628b73a9ba0d5c14d387f0e13cc5f95d7fcdfa8c7c969ce4bd7ce008b84a"
+            },
+            {
+              "name": "titan-human.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9690428,
+              "sha256": "ed91943f830882b37f5b5b40cf53eb6c6c2c2c1e3c72119904c7e9b04368547e"
+            },
+            {
+              "name": "SK_TitanHuman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8319964,
+              "sha256": "134ea096a610a40ebaf4f6d0980505cd309cf73adb05d99aac8a6cbfa5dbad8f"
+            },
+            {
+              "name": "titan-human.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9404645,
+              "sha256": "53860d173de770ffdb973da501e2218754c7c3fce3d2b6accd04daa83594e57b"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 803,
+              "sha256": "483cc54d15a8a73db8ac1b8af0d684aa71eeeafd2f326325c9b1117996453ecc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:56.792Z",
+          "author": "claude",
+          "note": "Heavy strides with the sword upright in both hands, after sheet w; 301 cm/s at his size, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438372,
+              "sha256": "40f2bec74ab23e52ea0d2e38d582377acf4ca0e047aa84de74006e1f3189bf72"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 284482,
+              "sha256": "5f283da1dad20433512b3c0dd4c9fee96f6873ede5b3d191a40d5dd7dafc0a62"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 670594,
+              "sha256": "05708028f66d3b490dc7696c3d7bdc7aa5c6e97275fe4e4c6a0249dc5424ea59"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 936812,
+              "sha256": "7587c5c1d07d3597fc57508c0ead677990a8e737960286c17ada79f0d7993859"
+            },
+            {
+              "name": "A_TitanHuman_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 222700,
+              "sha256": "4ee8a5eab1886bccb964501f8923f95cc85f04837de2fbf42122ffd28024f649"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.228Z",
+          "author": "claude",
+          "note": "The way to move in the match, long quick strides, 440 cm/s played at 1.34; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 453467,
+              "sha256": "3ae7b382b49579a43b2c1d8a8d84f5b4b4f9d413aafeb8927c4d40c9399f4ac9"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 471964,
+              "sha256": "1eeba64e79a79b60530ec54e8476da48917b14edd6f635698593efe3728a29c7"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 933432,
+              "sha256": "6613f7efb10d4c30483bd9790c847adfb3a41cb7e68283826f19c376dea1110f"
+            },
+            {
+              "name": "A_TitanHuman_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 203356,
+              "sha256": "7892c487da3428e0c794d6f65c0ebe8841ce87dc4e0f36fcbfd058870ed81df0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.551Z",
+          "author": "claude",
+          "note": "The sword upright before his right shoulder, as WBC2 holds him; the slow breathing is ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 365671,
+              "sha256": "52b499b7abfa6eedfd3464c5f882067c950f9fa5e5aa23dbf80c6fab82564a19"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 169414,
+              "sha256": "d203bbd3fa81a80108fcb2e64974f42156617c54ba82d6e3bd6a8ef0f9795c14"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 949328,
+              "sha256": "a3b21cdabb44b2a6e3fe162ad51a203c00cf45cbca6b80ad36d8b0da551eba63"
+            },
+            {
+              "name": "A_TitanHuman_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 297836,
+              "sha256": "1afc78c0344f944cf221b5b68ae39728515035f0046f02a98e7194b5ed86f33e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.841Z",
+          "author": "claude",
+          "note": "Heaves the sword up over the right shoulder, steps in and brings it down before him; hits on frame 22 of 42",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 449472,
+              "sha256": "e0d171698519b07d94fffaab6b463adb317694521a14f778421c4e9a0979305b"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 569223,
+              "sha256": "ae810b8e6c20be6186de37345027c1b8fc65b1e39477119d214163e442f16924"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1132981,
+              "sha256": "e86228c488f820116d4a568caa30ee6fa048933315118038035f18fff575ab56"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 940652,
+              "sha256": "f27fe16a7a0303377e7534dbebe566d32314a6b13991cc79a84766cbdfc94972"
+            },
+            {
+              "name": "A_TitanHuman_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 240444,
+              "sha256": "6437e876e050457678a19957dbe1461263372ee88a2e556ec39194ce5e5ba448"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:58.227Z",
+          "author": "claude",
+          "note": "Staggers back and falls full length on his back, the sword beside him; WBC2 has only the burst",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 385195,
+              "sha256": "ca65644d44971ebda7c790a026a082c55ad35d3b02a4a57d320a0aca6d3b8189"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 751194,
+              "sha256": "52762b488079ae5f2cec35dc3a4005e34531d3d361347126c78a41004032aa6e"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 944760,
+              "sha256": "48227a78a4c4c728131f963fa7d73056508cff76d269070e43e5a1036d393b8e"
+            },
+            {
+              "name": "A_TitanHuman_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250476,
+              "sha256": "3ef5ea84629adf115e0bd66409581434b4713e719b4a956b73716cb6a26311ee"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/burst": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:58.537Z",
+          "author": "claude",
+          "note": "Sinks on one knee behind his sword, throws the head back and bursts on frame 28; nothing is left of him, as in WBC2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 285126,
+              "sha256": "b396342416ad77e7b64d250536f75d7b59a4ef408eacf4576fd9cf66b6be2789"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 285440,
+              "sha256": "6963f326a7379db74c329d4bc60ba17b627dba7d4440320f97558e87986f515f"
+            },
+            {
+              "name": "Burst-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 693183,
+              "sha256": "6af2f284bd6a57c51934a2bee85c12cb263cf0b79e41e4bdac81476d703b1967"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 946996,
+              "sha256": "346b685c506cdfc039ed1bbc3c9ba87ca4f986fa75c72494c797418af0153029"
+            },
+            {
+              "name": "A_TitanHuman_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272812,
+              "sha256": "2c4207ec1b0f1c681134c70a07604b5321666de8e14ed35b515f6cbdd85e7978"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -484,6 +1219,36 @@
     },
     "views": {
       "done": "2026-12-29T00:58:17.833Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T00:54:54.476Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T00:54:55.670Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T00:54:56.723Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T00:54:58.885Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T01:08:08.943Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T01:08:09.003Z",
       "by": "claude",
       "concept": "v001"
     }

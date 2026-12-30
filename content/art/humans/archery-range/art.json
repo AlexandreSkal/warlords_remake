@@ -729,6 +729,41 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T01:13:59.858Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 132067,
+              "sha256": "d5827784fb13d9c84edab2f7a5f64ad1ce9e1d86c783ad68bfba572e3bf427ed"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 217200,
+              "sha256": "7b19df820ee7d3b8cfe1b24b68d877c133448d3538ce5d708e5ec1571143723b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/archery-range",
+              "turn": 285,
+              "up": 32,
+              "painted": true,
+              "id": "archery-range"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"

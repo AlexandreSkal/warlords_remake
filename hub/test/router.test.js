@@ -44,6 +44,7 @@ const paths = {
   '/heroes/classes/warden': 'hero-class',
   '/heroes/abilities/rally': 'ability',
   '/heroes/skills/leadership': 'skill',
+  '/heroes/items': 'items',
   '/heroes/items/compass': 'item',
   '/magic': 'magic',
   '/magic/air': 'school',

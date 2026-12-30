@@ -1,0 +1,7 @@
+// An arrow that sticks (T611): it quivers when it strikes, most at its feathers,
+// and sinks away at its end. Life: when it struck, when it is gone.
+float since = max(Time - Life.x, 0.0);
+if (Time < Life.x) return float3(0.0, 0.0, -400.0); // it is still seen in the air
+float shakes = sin(since * 95.0) * exp(-since * 6.5) * 7.0 * UV.x * UV.x;
+float sinks = saturate((Time - Life.y + 1.6) / 1.6);
+return float3(0.0, 0.0, shakes - sinks * sinks * 130.0);

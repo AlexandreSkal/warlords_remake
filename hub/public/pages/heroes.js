@@ -77,6 +77,7 @@ export default async function render() {
   pageTitle('Heroes');
   main.append(...(rules ? fields(rules, { levelCap: 'Level cap', stats: 'Stats meaning', deathRule: 'Death rule' })
     : [panel('Progression rules', missingContent('systems/progression.json', 'hero-classes'))]));
+  main.append(panel('Item pictures', link('All items by slot', '/heroes/items')));
   for (const [title, id, path, reference] of heroGroups) {
     main.append(catalogList(title, id, groups[id], '/heroes/' + id + '/', path, reference));
   }

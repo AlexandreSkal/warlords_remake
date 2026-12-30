@@ -1,0 +1,303 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "horned-skull",
+  "name": "Horned Skull",
+  "unitId": "horned-skull",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:42:04.392Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3748792,
+              "sha256": "260931a243de0ce7f082afe4057b1650dfbd0f12b692dbd0d066865b4fe8260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562466,
+              "sha256": "6c50d92f17e9e9feb729277a36dc6e8c6ec7c90439a3d70cbcad69793f4d0a55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second drawing: head of an old minotaur, no longer of a deer. In the battle two common Minotaurs, not three"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Galhadas e Cajado de Crânio"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:49.626Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1863243,
+              "sha256": "8cf5bfde976f3a191b9555ae7543ac026f826f428f00f1bd955e2b9d5c6d0df9"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3748792,
+              "sha256": "260931a243de0ce7f082afe4057b1650dfbd0f12b692dbd0d066865b4fe8260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562466,
+              "sha256": "6c50d92f17e9e9feb729277a36dc6e8c6ec7c90439a3d70cbcad69793f4d0a55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.126Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367637,
+              "sha256": "f43f118b8515d81e0e2864f32f9329d4fa09751a28f39d7636a957ecd0daa9f9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.202Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367637,
+              "sha256": "f43f118b8515d81e0e2864f32f9329d4fa09751a28f39d7636a957ecd0daa9f9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 842654,
+              "sha256": "bbe5411d7a20032505981f4656dba0906b15eefbb20dad4afee191637b4c5a45"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1368071,
+              "sha256": "b2c8a6a2dff273a3d0619f1806b4f35c480f8f0ed3b029932645e7ab87d28d50"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 854101,
+              "sha256": "7ef5281cf38ce57e7285bc9b3d45382634b3a33a41b9fd22adf79a293f5327db"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/staff": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.544Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-staff.png",
+              "kind": "image",
+              "store": "content",
+              "size": 349781,
+              "sha256": "13d2ba2cefca74ce204e249e5dbd5b542ce830c0be3a4eff6927e3f7136cd5df"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/staff": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:13.604Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 349781,
+              "sha256": "13d2ba2cefca74ce204e249e5dbd5b542ce830c0be3a4eff6927e3f7136cd5df"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 339410,
+              "sha256": "ecb96a4e03466ccffa10d7736f7b1f1249ab5c4a97988290f0c954e0287fee49"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 342961,
+              "sha256": "fbd6584f2552bb3bceb6c3c300ed539ba510dfe6bf6234c53784d2335f18ddcb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 340412,
+              "sha256": "6f433afb85e7490f836a4dd8028bb4695d84e00651c8fd40913e48b057482034"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:49.828Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:49.879Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T01:17:32.479Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:17:32.558Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

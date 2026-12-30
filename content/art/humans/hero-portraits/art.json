@@ -1,0 +1,126 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "humans",
+  "unit": "hero-portraits",
+  "name": "Human Hero: portraits",
+  "kind": "screen",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:56:12.938Z",
+          "author": "claude",
+          "note": "Portrait of the hero, in the style of the cards and after the faces of the race (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1741412,
+              "sha256": "53718514b9fa5d90d25392faa209fe6b00015b48373cffbafad81bbb460993cd"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)"
+          },
+          "verdict": null,
+          "code": "VA01"
+        }
+      ],
+      "title": "Veterano"
+    },
+    "concept/option-b": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:56:13.058Z",
+          "author": "claude",
+          "note": "Portrait of the hero, in the style of the cards and after the faces of the race (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1830730,
+              "sha256": "8aef053d513c3ac4ba59823558b7676ff09a7d92f599d6d96daeca47e1b4bfcf"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)"
+          },
+          "verdict": null,
+          "code": "VB01"
+        }
+      ],
+      "title": "Jovem Herdeiro"
+    },
+    "concept/option-c": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:56:13.183Z",
+          "author": "claude",
+          "note": "Portrait of the hero, in the style of the cards and after the faces of the race (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1833946,
+              "sha256": "c90469bd758e951b8275984ccf9ab6304452d138bb63098439dfa697afdb97d0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)"
+          },
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Velho Capitão"
+    },
+    "concept/option-d": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:56:13.382Z",
+          "author": "claude",
+          "note": "Portrait of the hero, in the style of the cards and after the faces of the race (T607)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1807477,
+              "sha256": "70c1d8afb4584b50c66eda4cb856bbb70021eca73ac482d2b69caf1786989ae4"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)"
+          },
+          "verdict": null,
+          "code": "VD01"
+        }
+      ],
+      "title": "Ferreiro Promovido"
+    }
+  }
+}

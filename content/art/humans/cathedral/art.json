@@ -883,6 +883,41 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T01:14:00.447Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 125973,
+              "sha256": "b47e26ef0be225a05ffb2bea505c1b2d4856e0a4e94cd60378e90f4936bda99b"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 185024,
+              "sha256": "8f97862883fdbb9bcc79858d56c287e590f7ac0bef4eab5704f5ddae16dcd84d"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/cathedral",
+              "turn": 285,
+              "up": 32,
+              "painted": true,
+              "id": "cathedral"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
