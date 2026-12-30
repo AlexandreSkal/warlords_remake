@@ -59,6 +59,7 @@ const newPages = [
   ['/heroes/classes/warden', 'Hero class'],
   ['/heroes/abilities/rally', 'Ability'],
   ['/heroes/skills/leadership', 'Skill'],
+  ['/heroes/items', 'Hero items', false],
   ['/heroes/items/compass', 'Item'],
   ['/magic', 'Magic', false],
   ['/magic/air', 'School'],

@@ -382,8 +382,8 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "Seven worn slots and a backpack of four. An ordinary item adds up to three skill bonuses and works only while worn. Only heroes carry items. When he dies worn items stay his and the backpack drops in a chest.",
-        "source": "0x408380; manual p. 30",
+        "rule": "Seven worn slots and a backpack of four: head (helm or crown), body (armor or necklace), weapon (sword or staff), other hand (shield or banner), two rings, boots. An ordinary item adds up to three skill bonuses and works only while worn. Only heroes carry items. When he dies worn items stay his and the backpack drops in a chest.",
+        "source": "0x408380, slots 0x557c80; manual p. 35",
         "certainty": "confirmed"
       },
       "links": [
@@ -404,7 +404,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "24 artifacts in eight sets of three; each gives +6 to one skill. The whole set adds a power: Sirian doubles experience, Snake gives 10% assassination, Elvenkind makes mana return in a third of the time, Vampiric gives life drain, Dwarven triples what the hero adds to a building he stands in, Elcor speeds the hero's recovery to a third of the time and stops poison and disease. The powers of the Flame and Ice sets were not settled.",
+        "rule": "24 artifacts in eight sets of three; each gives +6 to one skill. The whole set adds a power: Sirian doubles experience, Snake gives 10% assassination, Elvenkind makes mana return in a third of the time, Vampiric gives life drain, Dwarven triples what the hero adds to a building he stands in, Elcor speeds the hero's recovery to a third of the time and stops poison and disease. By the text of Item.cfg the Flame set makes immune to fire damage and the Ice set to magic damage; their code was not found.",
         "source": "Item.cfg; 0x4082f0 and its callers 0x511fc0, 0x512360, 0x5130b0, 0x51d610, 0x51d730, 0x520520",
         "certainty": "confirmed"
       },

@@ -16,6 +16,16 @@ test('Heroes shows progression rules and links professions and classes', async (
   await fitsPhone(page);
 });
 
+test('Hero items shows every item in its place, with its picture', async ({ page }) => {
+  await page.goto('/heroes');
+  await page.getByRole('main').getByRole('link', { name: 'All items by slot' }).click();
+  await expect(page).toHaveURL('/heroes/items');
+  const group = page.getByRole('main').getByRole('region', { name: 'Without a slot (1)' });
+  await expect(group.getByRole('link', { name: 'Waystone' })).toHaveAttribute('href', '/heroes/items/waystone');
+  await expect(group.locator('img')).toHaveAttribute('src', '/model-assets/heroes/items/waystone/picture.jpg');
+  await fitsPhone(page);
+});
+
 const heroDetails = [
   ['/heroes/professions/pathfinder', 'Pathfinder', 'Classes', 'Trail Warden', 'link'],
   ['/heroes/classes/trail-warden', 'Trail Warden', 'Abilities by level', 'Trail Mark', 'link'],

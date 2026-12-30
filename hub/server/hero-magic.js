@@ -53,6 +53,13 @@ export async function heroMagicRoute(pathname, { content, response, json, serve,
     json(response, 404, { error: 'Race hero model asset not found' });
     return true;
   }
+  const itemPicture = /^\/model-assets\/heroes\/items\/([a-z0-9-]+)\/picture\.jpg$/.exec(pathname);
+  if (itemPicture) {
+    const file = await inside(await realpath(content), 'heroes/items/' + itemPicture[1] + '/picture.jpg');
+    if (file && (await lstat(file)).isFile()) await serve(response, file, modelTypes['.jpg']);
+    else json(response, 404, { error: 'Item picture not found' });
+    return true;
+  }
   const schoolRoute = /^\/api\/hero-magic\/schools\/([a-z0-9-]+)$/.exec(pathname);
   if (schoolRoute) {
     const root = await realpath(content);
