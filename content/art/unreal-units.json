@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T17:17:07Z",
+  "audited": "2026-12-30T18:31:39Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -458,6 +458,33 @@
         {
           "clip": "Run",
           "speed": 393
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Gobshooter/BP_GobshooterUnit",
+      "name": "BP_GobshooterUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5870,
+      "vertices": 8906,
+      "farVertices": 565,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 286,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 148
+        },
+        {
+          "clip": "Run",
+          "speed": 295
         }
       ],
       "movingClips": []
@@ -982,9 +1009,9 @@
       "materials": 1,
       "bones": 35,
       "topBone": "root",
-      "triangles": 5883,
-      "vertices": 5659,
-      "farVertices": 456,
+      "triangles": 5905,
+      "vertices": 5668,
+      "farVertices": 471,
       "versions": 4,
       "colorTexture": 2048,
       "otherTexture": 1024,

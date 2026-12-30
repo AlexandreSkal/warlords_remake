@@ -868,6 +868,10 @@ def tick(_):
         keys = step[4:].split("+")
         s["steps"][:0] = [f"keydown {k}" for k in keys] + ["2"] + [f"keyup {k}" for k in reversed(keys)] + ["3"]
         return
+    if step.startswith("look house "):  # "look house Right Up": the view goes so many metres from it, as seen on the screen (T675)
+        a, (right, up), at, pawn = math.radians(135), map(float, step[11:].split()), s["house"].get_actor_location(), player().get_controlled_pawn()
+        pawn.set_actor_location(unreal.Vector(at.x + 100 * (up * math.cos(a) - right * math.sin(a)), at.y + 100 * (up * math.sin(a) + right * math.cos(a)), pawn.get_actor_location().z), False, False)
+        return
     if step in ("look house", "on house"):  # the building of this check, not the first of its type
         at = s["house"].get_actor_location()
         if step == "look house":  # a little up, so that a high one is in the middle

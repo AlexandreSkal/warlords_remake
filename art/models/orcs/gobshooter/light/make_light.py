@@ -16,6 +16,17 @@ from machine_plan import *
 V = Vector
 
 
+def cull():
+    """As that of the Ballista, but it looks at a point for every 4 cm of a face and into its corners: a long strip that shows only in its middle must stay."""
+    tree = BVHTree.FromBMesh(bm); rays = [V((math.cos(a) * math.sqrt(1 - h * h), math.sin(a) * math.sqrt(1 - h * h), h)) for j in range(5) for h in [.12 + .2 * j] for a in [2 * math.pi * k / 12 + j for k in range(12)]]; gone = []
+    for f in bm.faces:
+        turn = Z.rotation_difference(f.normal); ways = [turn @ r for r in rays]; co = [v.co for v in f.verts]; m = f.calc_center_median(); spots = [m] + [m.lerp(p, k) for p in co for k in (.5, .93, .985)]
+        for a, b, c in [(co[0], co[i], co[i + 1]) for i in range(1, len(co) - 1)]:
+            n = min(max(2, math.ceil(max((a - b).length, (b - c).length, (c - a).length) / .04)), 60); spots += [a + (b - a) * ((i + .33) / n) + (c - a) * ((j + .33) / n) for i in range(n) for j in range(n - i)]
+        if not any(tree.ray_cast(p + f.normal * .003, r)[0] is None for p in spots for r in ways): gone.append(f)
+    bmesh.ops.delete(bm, geom=gone, context='FACES'); return len(gone)
+
+
 def along(x_z, y0, y1):
     """An outline in (x, z) drawn out along y."""
     n = len(x_z); solid([(x, y, z) for y in (y0, y1) for x, z in x_z], [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)])
@@ -23,7 +34,7 @@ def along(x_z, y0, y1):
 
 def body():
     b, g, top = BEAM + .012, GROOVE - .006, TOP + RAIL
-    along([(-b, LOW), (b, LOW), (b, top), (g, top), (g, FLOOR), (-g, FLOOR), (-g, top), (-b, top)], NOSE + .1, TAIL + .010)
+    along([(-b, LOW), (b, LOW), (b, top), (g, top), (g, FLOOR), (-g, FLOOR), (-g, top), (-b, top)], NOSE + .1, TAIL - .03)
     for s in (-1, 1):
         for y, LOZENGE in zip(LOZENGES, PLATES):
             c = (TOP + LOW) / 2 - .035
@@ -35,7 +46,7 @@ def body():
     rod((-.170, NOSE - .110, .790), (.170, NOSE - .110, .790), .046, 6); rod((0, NOSE - .06, LOW + .115), (0, NOSE - .125, LOW + .115), .054, 6)
     for s in (-1, 1): tube([V((s * x, NOSE + y, z)) for x, y, z in ((.150, -.045, .895), (.135, -.140, .850), (.110, -.158, .765), (.088, -.098, .708))], [.040, .036, .030, .014], 4); tube([V((s * x, NOSE + y, z)) for x, y, z in ((.142, -.035, .500), (.105, -.122, .552), (.066, -.100, .640))], [.034, .028, .011], 4)
     box((-AXLE, AXLE), (WHEEL_Y - .10, WHEEL_Y + .10), (R - .095, R + .095)); box((-BEAM - .06, BEAM + .06), (WHEEL_Y - .125, WHEEL_Y + .125), (R - .12, LOW + .10))
-    box((-.095, .095), (1.50, 1.56), (.02, .56)); box((-.20, .20), (1.40, 1.80), (0, .035)); box((-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .15))
+    box((-.095, .095), (1.50, 1.56), (.02, .56)); box((-.20, .20), (1.40, 1.80), (0, .035)); box((-CHEEK, CHEEK), (1.60, 1.70), (TOP - .01, TOP + .15)); box((-BEAM - .016, BEAM + .016), (TAIL - .05, TAIL + .016), (LOW - .012, TOP + .02)); rod((-CHEEK, 1.12, TOP + .06), (CHEEK, 1.12, TOP + .06), .032, 5)
 
 
 def winch():
@@ -61,7 +72,7 @@ def bow():
     box((-.237, .237), (BOW_Y - GRIP, BOW_Y + GRIP), (BOW_Z - GRIP, BOW_Z + GRIP))
     for m in (lambda p: p, mirror):
         p = [m(q) for q in line]; bound = [i for i, q in enumerate(line) if BOUND[0] <= q.x <= BOUND[1]]; at = [bound[round(k * (len(bound) - 1) / 4)] for k in range(5)]; e0, e1 = (p[at[0]] - p[at[1]]).normalized(), (p[at[-1]] - p[at[-2]]).normalized()
-        tube([p[at[0]] + e0 * .020] + [p[i] for i in at] + [p[at[-1]] + e1 * .020], [thick[at[0]] + .005] + [thick[i] + .036 for i in at] + [thick[at[-1]] + .005], 10)
+        tube([p[at[0]] + e0 * .045] + [p[i] for i in at] + [p[at[-1]] + e1 * .020], [thick[at[0]] + .005] + [thick[i] + .036 for i in at] + [thick[at[-1]] + .005], 10)
         d = (p[-1] - p[-3]).normalized(); turned([(m(KNOB) + d * BALL * h, d, BALL * r) for h, r in ((-.97, .22), (-.66, .75), (0, 1.0), (.62, .78), (.96, .25))], 9)
         turned([(p[-1] + d * k, d, r) for k, r in ((-.050, .060), (-.030, .083), (.016, .078), (.024, .055))], 8)
         a, b = m(TIP), m(RING); t = (b - a).normalized(); tube([a - t * .01, a + t * .09, b - t * .09, b], [.036, STRING + .003, STRING + .003, .034], 5)
@@ -76,7 +87,7 @@ def seat():
         for j in range(m - 1): q = [i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j]; f += [tuple(q), tuple(a + n * m for a in q)]
     edge = [i * m for i in range(n)] + [(n - 1) * m + j for j in range(1, m)] + [i * m + m - 1 for i in range(n - 2, -1, -1)] + list(range(m - 2, 0, -1)); f += [(a, b, b + n * m, a + n * m) for a, b in zip(edge, edge[1:] + edge[:1])]
     solid(v, f)
-    c = cloth_sheet(3, 9); rows = (0, 3, 5, 7, 8); k = len(rows); v = [V(c[i][j]) + V((0, d, 0)) for d in (-.007, .008) for i in rows for j in range(3)]; q = lambda i, j: i * 3 + j; f = []
+    c = cloth_sheet(3, 9); rows = (2, 3, 5, 7, 8); k = len(rows); v = [V(c[i][j]) + V((0, d, 0)) for d in (-.007, .008) for i in rows for j in range(3)]; q = lambda i, j: i * 3 + j; f = []
     for i in range(k - 1):
         for j in range(2): a = [q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)]; f += [tuple(a), tuple(x + 3 * k for x in a)]
     edge = [q(i, 0) for i in range(k)] + [q(k - 1, 1)] + [q(i, 2) for i in range(k - 1, -1, -1)] + [1]; f += [(a, b, b + 3 * k, a + 3 * k) for a, b in zip(edge, edge[1:] + edge[:1])]; solid(v, f)
