@@ -149,6 +149,28 @@
           },
           "verdict": null,
           "code": "VC02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:53:18.377Z",
+          "author": "claude",
+          "note": "New face, after the one the owner approved for the body of the Axe Woman: the owner found v002 very ugly (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1825285,
+              "sha256": "d1a4e9fe1526d6c186fda0cd7887c621c3453f5b7514b9b90224b219635603d5"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/women-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VC03"
         }
       ],
       "title": "Guerreira do Machado"
@@ -510,6 +532,28 @@
           },
           "verdict": null,
           "code": "VO02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:53:18.438Z",
+          "author": "claude",
+          "note": "New face, after the one the owner approved for the body of the Axe Woman: the owner found v002 very ugly (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1786343,
+              "sha256": "3503427dd60b8006b86ff4b062dc19698cf114836d574de03de694b2227833f2"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/women-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VO03"
         }
       ],
       "title": "Guerreira: Jovem Lâmina"
@@ -562,6 +606,28 @@
           },
           "verdict": null,
           "code": "VP02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:53:18.493Z",
+          "author": "claude",
+          "note": "New face, after the one the owner approved for the body of the Axe Woman: the owner found v002 very ugly (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1921129,
+              "sha256": "e17452f8ccdbeb45156c12d4c3a6d63615535818ad0d5c99d33f6ced1f6c2f4d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/women-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VP03"
         }
       ],
       "title": "Guerreira: Matriarca"
@@ -614,6 +680,28 @@
           },
           "verdict": null,
           "code": "VQ02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:53:18.551Z",
+          "author": "claude",
+          "note": "New face, after the one the owner approved for the body of the Axe Woman: the owner found v002 very ugly (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "portrait.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1797799,
+              "sha256": "8970711d7998021bd1b367ce035364d2df7828eded24722620e634bc7195109a"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/women-faces/draw.sh"
+          },
+          "verdict": null,
+          "code": "VQ03"
         }
       ],
       "title": "Guerreira: Filha da Forja"

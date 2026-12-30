@@ -7,7 +7,7 @@
   "basis": "Taken from the approved Dwarf Infantry (concept/character v005). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
   "body": [
     { "name": "Height", "value": "1.40 m, a little shorter than a human (1.70 m)" },
-    { "name": "Proportions", "value": "About 5.2 heads tall, never more: more reads as a short human. Heavy and compact, belt low, short thick legs" },
+    { "name": "Proportions", "value": "Those of the Dwarf Hero in the game: give his T-pose (dwarf-hero, views/body) to the image tool and do not count heads, which gave big heads and squat bodies (T700). Heavy and compact, belt low, short thick legs" },
     { "name": "Shoulders", "value": "Wide: with clothes, about half of the height" },
     { "name": "Belt", "value": "A little above the middle of the body" },
     { "name": "Arms", "value": "Fingertips reach the upper thigh; broad, strong hands" },
@@ -22,7 +22,7 @@
     { "name": "Ears", "value": "A little large and thick, longer with age; close to the head, round, never pointed" },
     { "name": "Skin", "value": "Weathered and worn: soot, burst veins, scars, small burns. Every skin colour" },
     { "name": "Beard", "value": "A dense mass, wider than the face, with a heavy moustache; it hides the neck. Never trimmed. Braids and iron rings show rank" },
-    { "name": "Women", "value": "The same heavy bones, brow, nose and jaw, but still a woman; short fine hair in front of the ears, no full beard" }
+    { "name": "Women", "value": "Wide cheekbones, firm rounded jaw, slightly broad nose, large living eyes and natural eyebrows; sturdy, and good-looking. No heavy brow, scowl, huge jaw, double chin or hair on the face: the owner refused those as very ugly (T700)" }
   ],
   "sources": [
     { "name": "WBC2, dwarf portraits", "file": "reverse-engineering/extracted/xcr/HeroFaces/HeroPic{0,14,27,30,31,32,33}.bmp", "take": "The first source: build of the head, brow, nose and mass of beard. Attach them to every prompt with a face" },
