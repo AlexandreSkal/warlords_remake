@@ -717,3 +717,7 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .reference-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--backdrop); padding: .8rem; border-radius: .35rem; }
 .reference-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .reference-add { display: grid; gap: .4rem; max-width: 34rem; margin-top: .8rem; }
+/* T654: a whole race */
+.race-group ul { margin: .2rem 0 .6rem; padding-inline-start: 1.2rem; }
+.race-group li { padding-block: .3rem; }
+.race-group summary { min-height: 44px; display: list-item; align-content: center; }

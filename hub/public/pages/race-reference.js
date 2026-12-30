@@ -46,7 +46,7 @@ export default async function render({ race }) {
     const section = el('section', { class: 'panel', 'aria-label': 'Base prompt' });
     section.append(el('h2', {}, 'Who they are'),
       ...(board.background ? board.background.split(/\n{2,}/).map(text => el('p', {}, text)) : [empty('Not written yet.')]),
-      el('h2', {}, 'Base prompt ', board.prompt ? el('span', { class: 'status-badge' + (approved ? ' status-verified' : ' status-accepted') }, approved ? 'Approved ' + board.approved.date : 'Waits for you') : null),
+      el('h2', {}, 'Base prompt ', board.prompt ? el('span', { class: 'status-badge' + (approved ? ' status-verified' : ' status-accepted') }, approved ? 'Approved ' + board.approved.date + (board.approved.by ? ' by the reviewer' : '') : 'Waits for you') : null),
       board.prompt ? el('pre', { class: 'reference-prompt' }, board.prompt) : empty('Not written yet. Nothing is drawn for this race without it.'),
       el('div', { class: 'reference-actions' },
         board.prompt && !approved ? button('Approve the prompt', () => attempt(() => api(url + '/approve', { hash: state.hash }), 'Approved.')) : null,
