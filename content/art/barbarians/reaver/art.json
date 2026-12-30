@@ -259,6 +259,97 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/axe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.178Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-axe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646934,
+              "sha256": "3ec658e5485753ff5f0a294d382bcfefb7a433e404cfc46b22bbdc47941bad53"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crescent blades, socket, spear point and ball of the approved sheet; the side shows the blade edge-on along the shaft"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/axe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.224Z",
+          "author": "claude",
+          "note": "Back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646934,
+              "sha256": "3ec658e5485753ff5f0a294d382bcfefb7a433e404cfc46b22bbdc47941bad53"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 250537,
+              "sha256": "4a318ebbdfc76d3499ebcfae66de32c17a402374f6026bf83e057bbb790f5ae6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 647728,
+              "sha256": "85f1fc820461335570c4a2ae367f0fb26e1caf547fed46734c3dbb6dfafba139"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 250446,
+              "sha256": "f5f6f64454487b29637d249d9c044ed314a9f3a3dd8f0c25f1eaf07dffef6587"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crescent blades, socket, spear point and ball of the approved sheet; the side shows the blade edge-on along the shaft"
+          },
+          "sources": [
+            "concept/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

@@ -94,6 +94,97 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.297Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-stand-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2213378,
+              "sha256": "53c7fa7d01bce18a56ec60d469709fcdb134361a5899ded21e20332cdd0e1cec"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Neutral stand, the row of blue plates agrees in all views"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.342Z",
+          "author": "claude",
+          "note": "Right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 898538,
+              "sha256": "1db34f63f66c678b07552f050f538b91dd2d395f5b8efe5a0b8be87600bd3189"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2213378,
+              "sha256": "53c7fa7d01bce18a56ec60d469709fcdb134361a5899ded21e20332cdd0e1cec"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1075707,
+              "sha256": "e3ca14dbfa10ba07a9660d282bae1707ec4ff3f4784ba3fd7c3ebc7db7509cf7"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2200449,
+              "sha256": "61ec150a2e8bdc407cf5bd841713daa324abe6591ded12fe8a2d965ee66fb7af"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Neutral stand, the row of blue plates agrees in all views"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
