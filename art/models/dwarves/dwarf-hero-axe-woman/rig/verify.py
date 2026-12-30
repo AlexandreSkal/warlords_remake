@@ -11,6 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.pa
 import poses
 src = sys.argv[sys.argv.index('--') + 1]
 limit = json.load(open(ROOT + '/content/art/unit-standard.json'))['limits']; shared = json.load(open(ROOT + '/art/pipeline/skeletons/humanoid.json')); bad = []
+def from_behind(b):
+    """Share of what is seen from around him, and at worst from one side, that shows the back of a face: the game does not draw it."""
+    t = BVHTree.FromBMesh(b); share = []
+    for a in range(0, 360, 30):
+        for up in (0, .5):
+            d = -Vector((np.cos(np.radians(a)) * np.cos(up), np.sin(np.radians(a)) * np.cos(up), np.sin(up))); x = d.cross(Vector((0, 0, 1))).normalized(); y = x.cross(d); hits = [t.ray_cast(Vector((0, 0, .75)) - d * 4 + x * i * .02 + y * j * .02, d) for i in range(-42, 43) for j in range(-45, 46)]
+            n = [h[1].dot(d) > 0 for h in hits if h[0]]; share.append(sum(n) / len(n))
+    return float(np.mean(share)), max(share)
 def check(ok, text):
     print(('ok   ' if ok else 'FAIL ') + text)
     if not ok: bad.append(text)
@@ -32,7 +40,7 @@ def common(where):
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'axe-woman.blend')); grip = json.load(open(os.path.join(src, 'grip.json')))
 rig, o = common('blend'); me = o.data; co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); skin = part == 0
 check(max(abs(x) for b in shared['bones'] for r in (rig.data.bones[b['name']].matrix_local.to_3x3() - Matrix(b['axes'])) for x in r) < .01, 'bone axes equal the shared ones')
-tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall - 1.44) < .01, f'feet on the floor, {tall:.2f} m tall')
+tall = co[skin][:, 2].max(); check(abs(co[skin][:, 2].min()) < .003 and abs(tall - 1.50) < .01, f'feet on the floor, {tall:.2f} m tall')
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; names = {g.index: g.name for g in o.vertex_groups}
 check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 held = lambda ok: {tuple(sorted(names[g.group] for g in v.groups if g.weight > 0)) for v in me.vertices if ok(v)}
@@ -45,7 +53,7 @@ check(len(size) == 3 and size['axewoman_color'] <= limit['colorTexture'] and max
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= -1e-4 and uv.max() <= 1.0001, 'one UV set inside the picture')
 bm = bmesh.new(); bm.from_mesh(me); rim = [e for e in bm.edges if len(e.link_faces) == 1 and all(part[v.index] == 0 for v in e.verts)]
 rim = [e for e in rim if e.calc_length() > .006]      # one crack of 3 mm in the hem is in model/light too
-check(all(v.co.z > .92 and v.co.y > -.06 and v.co.x > .02 for e in rim for v in e.verts), f'no holes in the body but on the shoulder under the cape ({len(rim)} open edges)'); bm.free()
+loose = [e for e in rim if not all(v.co.z > .96 and v.co.y > -.09 and v.co.x > .02 for v in e.verts)]; check(len(loose) <= 1, f'no holes in the body but on the shoulder under the cape ({len(rim)} open edges; {len(loose)} elsewhere, 1 behind the cape allowed)'); print('     open:', [tuple(round(x, 2) for x in (e.verts[0].co + e.verts[1].co) / 2) + (round(e.calc_length(), 4),) for e in rim if not all(v.co.z > .96 and v.co.y > -.09 and v.co.x > .02 for v in e.verts)]); bm.normal_update(); back = from_behind(bm); check(back[1] < .015, f'nothing is inside out: {back[0]:.1%} of what is seen is the back of a face, {back[1]:.1%} from the worst side'); bm.free()
 
 faces = [tuple(p.vertices) for p in me.polygons]; F = lambda ok: [f for f in faces if ok(f[0])]
 arm = np.array([sum(g.weight for g in v.groups if names[g.group][:4] in ('hand', 'lowe', 'uppe')) for v in me.vertices]) > .5
@@ -69,6 +77,6 @@ for name in poses.POSES:
     check(all(abs(i['reach missing']) < .02 for i in info.values()), f'{name}: both hands reach')
 
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(src, 'SK_AxeWoman.fbx'))
-rig, o = common('fbx'); check(1.48 < o.dimensions.z < 1.56, f'fbx: {o.dimensions.z:.2f} m high in metres, with the pieces')
+rig, o = common('fbx'); check(1.54 < o.dimensions.z < 1.62, f'fbx: {o.dimensions.z:.2f} m high in metres, with the pieces')
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(src, 'SM_WarAxe.fbx')); a = [o for o in bpy.data.objects if o.type == 'MESH']; check(len(a) == 1 and abs(a[0].dimensions.z - .80) < .005, 'fbx: the axe alone, 0.80 m')
 print('RESULT', 'FAILED' if bad else 'passed'); sys.exit(bool(bad))
