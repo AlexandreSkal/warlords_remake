@@ -2378,7 +2378,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2427,6 +2427,45 @@
             "reason": "All parts of concept and WBC2, 5,870 triangles, one mesh and one material, every piece where the light model has it",
             "date": "2026-12-30T15:11:00.866Z"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:44:22.698Z",
+          "author": "claude",
+          "note": "In a real match on the map of the game: driving beside an orc, a dwarf and a goblin, then two machines shooting at a squad of Dwarf Infantry",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3915491,
+              "sha256": "27874f238d25b2b4cdd5725dd1822f59274e3083dfe01f6ee7931fc1bd84cf49"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3374158,
+              "sha256": "d9c23e60e6f4ffb2f863b69e0935c58aafdb15989662ee4913556d707dcdea19"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3774904,
+              "sha256": "877fbc83b5ce36f2562d13fdc2f56bef36f5b7e088c5c4b64be80f0e3abd51d9"
+            }
+          ],
+          "tool": {
+            "name": "Unreal",
+            "version": "5.9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "code": "VA02"
         }
       ]
     },
