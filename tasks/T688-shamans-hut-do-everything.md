@@ -68,5 +68,8 @@ Three reuse checks were refused. The marks were right in the third; it refused t
 - After v004 the crank and the side horn became 14 and 13 cm shorter, to stay on the plot; no picture of that is published.
 - `footprint.over` of the hut in `content/balance` (front 0.6, back 0.1 cells): path and vat reach past the 5 cells.
 - Game: `WarBuildingLook::AssetName` drops the apostrophe, so the model will be `/Game/Warlords/ShamansHut/BP_ShamansHut`.
+- Card: `picture/card` v001 painted, passed by the reviewer and in the game (WBC2 view, night of the buildings). Remark: the blue flag leans to violet.
+- VFX: nothing to make; the hut does not attack and casts nothing. The green steam belongs to the building.
+- Tripo: no credit spent.
 - Unfinished: the light model has 9,851 triangles; the back face check gave 41 of 81,737 rays, just over its limit (0.05 %).
 

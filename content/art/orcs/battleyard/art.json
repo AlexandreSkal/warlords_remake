@@ -26,6 +26,21 @@
       "done": "2026-12-30T17:04:44.543Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:32:56.315Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:32:56.486Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:32:56.653Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -643,8 +658,8 @@
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -701,14 +716,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:55.838Z"
+          }
         }
       ],
       "title": "Battleyard: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -779,14 +799,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:55.918Z"
+          }
         }
       ],
       "title": "Battleyard pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -843,14 +868,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:56.000Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -907,14 +937,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of WBC2 and the approved concept is there from all sides; light model 12,902 triangles and stages 7,761 and 13,909, one mesh and one material each, on the same footprint",
+            "date": "2026-12-30T17:32:56.090Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -957,7 +992,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to finished building in the right order, the arch standing before the courses over it and the bank closed inside; one number drives it, verified at 300 moments, so it stops anywhere and runs backwards",
+            "date": "2026-12-30T17:32:56.168Z"
+          }
         }
       ],
       "title": "Construção"

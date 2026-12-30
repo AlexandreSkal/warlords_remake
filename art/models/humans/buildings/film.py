@@ -24,7 +24,7 @@ crane = work.saved_crane(json.loads(Path(str(file).replace("-going-up.npz", ".js
 sc, mat = show.stage(), show.material(tex)
 sc.eevee.taa_render_samples = 12
 show.ground()
-p = show.moment(d, crane, .8)[0][..., :3].reshape(-1, 3)
+p = np.concatenate([show.moment(d, crane, t)[0][..., :3].reshape(-1, 3) for t in (.15, .8)])      # the stock in front too
 low, high = p.min(0), p.max(0)
 high[2] = max(high[2], crane.HEAD, show.moment(d, crane, 1)[0][..., 2].max())
 show.camera(sc, low, high, 38, 0, 1120, 800, close=.84)

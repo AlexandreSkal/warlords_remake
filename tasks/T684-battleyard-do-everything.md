@@ -40,7 +40,7 @@ approved by a new `art-reviewer`.
 | Straw dome with ropes | new by script, picture reused | `straw_cone` of the kit is a pointed cone for the turrets of the Orchold 5; this one is a shaggy dome |
 | Knob of bone on each crossing, squared log ends | new by script | nothing like them in `art-cli.js parts bone knob tusk` |
 | Plank door with two iron bands and ring | new by script | the drawn `archdoor` of the kit is dark with a horn for a handle; the sheet shows light planks and an iron ring |
-| What a destroyed one leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
+| What a destroyed one leaves | new by script | `make_rubble.py` gave loose shards; `ruin()` in `battleyard.py`, from the same pieces (`kit/ruin.py`) |
 
 No Tripo run, no credits.
 
@@ -48,6 +48,10 @@ No Tripo run, no credits.
 
 | Part | State |
 |---|---|
-| Solid, work, checks | done: 12,071 triangles (limit 15,000) |
-| Construction stages | next: review |
-| 3D, animation, Unreal, picture, VFX | open |
+| Solid, work, ruin, checks | done: 12,902 triangles (limit 15,000), ruin 6,059 |
+| Construction stages | v003 approved by the reviewer. v001 refused (cut wall tops looked like clay), v002 (walls grew without their windows) |
+| 3D | v002 approved by the reviewer |
+| Construction film | v002 approved. v001 refused: brick over the empty doorway before the arch, bank without an inner side |
+| Unreal | imported in the primary (`BP_Battleyard`); match pictures next |
+| Card | words in `cards.tsv` (`orc-battleyard`); the image tool is at its limit |
+| VFX | none: it has no attack and no spells |
