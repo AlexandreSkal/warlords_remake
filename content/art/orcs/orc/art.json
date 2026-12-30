@@ -334,6 +334,42 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:54:58.858Z",
+          "author": "claude",
+          "note": "Eyes painted as in the concept (amber iris, black pupil), tips of the tusks without hooks, stains on ear and wrist cloth taken out; same Tripo run",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1175790,
+              "sha256": "b6802223f2da81466e9e83f279fbe789e7759f6a88940ff37fa2fea3476ce355"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3151397,
+              "sha256": "bde1de46f5033c7a7bf933367069b0cffa8a69a61f72c170579f0c0dd02e8bf6"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33045928,
+              "sha256": "93addff0b0c8fe7efe4a8b1353b783a65c5f5cbbc61d8977624d3c94c981127d"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -373,6 +409,35 @@
             "views/sword@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:54:59.658Z",
+          "author": "claude",
+          "note": "Faces of the guard and pommel with one calm patch of iron, no white areas and no copy of the ridge",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1553277,
+              "sha256": "2aef97b6367cc494c9a54c1b9fa0179a6ca1e490997ecdd6f54440e3696910a1"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14603348,
+              "sha256": "2cf109cbbdba54b3fe7f3543306e2f984d5a8817f338394e6d83da71b4e87c5c"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -434,6 +499,57 @@
             "model/sword@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:55:00.115Z",
+          "author": "claude",
+          "note": "New from the mended high models: more triangles on eyes, nose and cheeks, whole tusks, clean guard; body 5438 and sword 388 triangles",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1157765,
+              "sha256": "739aa0e2c3cfb7a6f3f9a2829eb8279f6f51f741c30d31fa0b91c5705168098d"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3028651,
+              "sha256": "40e6cd57549c5c4c7900ebb13117b1b29b7b8080540049675fe09ebf2393be43"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1519744,
+              "sha256": "baa13400ea28e56796cb15e0dd21da0c0d0154f6de8270397ed4e43c84a4e90c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18085276,
+              "sha256": "de9c78c33f3125627a3b93e91489f755dcf5de83221b1ed78fc0bf20de4c9b36"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4345480,
+              "sha256": "68a1aab0ba8f3d1dee6d40559552133fe3977808e565e5cde16ccfe039416595"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/sword@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -535,6 +651,143 @@
           "code": "VA01"
         }
       ]
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:52:52.822Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 84994,
+              "sha256": "4bf1151ed9ce43a2e33ccdade037a99b67bb1cf8b13227d9636a71d407c47857"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 54752,
+              "sha256": "1df971f6e5c863287f22a8dc0cc169c36fa9d3ba8b005b56afd6b0d73e3d622a"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 220162,
+              "sha256": "ff92352dfc45b52115d955bf5d44049af2698e47bc8f5bfe1fbd1360076157c3"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 122162,
+              "sha256": "27ff54149913e0162b672bcedc5df5cd231275c430550148cfb6fb4f67adda56"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 219394,
+              "sha256": "5963871a46ea16f3a4b0ff387af996f855bcc1b5aa8ec0b12236734dd8182f60"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 125620,
+              "sha256": "df15a3a61f3088081012340ce47b6d11be8f1906031f59167591fa2f1dc793b7"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 114434,
+              "sha256": "96c079f729813fb944a0c6f2155c7d06dee8c51fa58571395c491e1b7b071a7d"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 65122,
+              "sha256": "2a7d81a82e55fc311187edd92b0e4c37b131c40832b092bf5f70b36817a389f6"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 123394,
+              "sha256": "33fd02868b65528c150b4e49adcd0f6768774e377fde267be5f0f0c715516e4e"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 72036,
+              "sha256": "17174ff389c0355a23fa65a0aa05568a7025f6ae525fae3cc918bbd318797cc5"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 205058,
+              "sha256": "c3318e35729bf6830ade92e8328b02e3576bb81d6c19539944340c42ba54ae31"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 118706,
+              "sha256": "28280c4422f48a2dc22daf5540ac7809e885c7f8f4833cd97dbcb010fe33b920"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 247082,
+              "sha256": "379636b325fe76f8ee6e399f4a0d11b0996dcd9dd851192951cc06cc9680c966"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 125562,
+              "sha256": "c1373d81c3014fd651cd7469ae448e2c5d549f121fd06e7ca510b73579544bc3"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 114946,
+              "sha256": "36da5e259973fa40fd1bd41ff99a814f6eb215511e6db4fe699134e13c3456a7"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 59614,
+              "sha256": "43a01388f9a2f243145d27812fc2f2dd661e350833bc22e9366674a2f1144e48"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   }
 }

@@ -29,6 +29,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   In a captured clip (T648):
   ride      1 = hold goes with the chest, 0 = it stays where it is in the world (a spear on the ground); ride2 for hold2
   trace     1 = the hand with the piece goes where the captured hand goes, hold no longer counts; up and rune still turn the piece. trace2: the other piece
+  own       1 = the piece turns as the captured hand does, up and rune no longer count (a captured blow with a sword, T668)
   own2      1 = the other piece turns as the captured hand does, up2 and rune2 no longer count
   turn      1 = hold, up and rune are seen from his chest and turn with it, for a blow in which he spins round
   other     (clip) keys of its own for the other piece, at other frames than those of the first
@@ -50,7 +51,7 @@ from humanoid_rig import BONES
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py'))
-FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'ride': (1,), 'trace': (0,), 'ride2': (1,), 'trace2': (0,), 'own2': (0,), 'spread': (0, 0), 'round': (0,), 'turn': (0,), 'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
+FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'ride': (1,), 'trace': (0,), 'ride2': (1,), 'trace2': (0,), 'own2': (0,), 'own': (0,), 'spread': (0, 0), 'round': (0,), 'turn': (0,), 'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
 M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
 BARE, TWO = not U.get('piece'), bool(U.get('other'))
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
@@ -171,6 +172,7 @@ def main():
             hold, piece = W(*k['hold']), aimed(f)
             if m:                                                              # rides on the chest, with some of the captured swing
                 y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold = hold.lerp(P['spine_03'] + Matrix.Rotation((.6 + .4 * k['turn'][0]) * yaw, 3, 'Z') @ (hold - H['spine_03']) + (wrist(m) - middle) * clip.get('swing', 0), k['ride'][0]); piece = Matrix.Rotation((.35 + .65 * k['turn'][0]) * yaw * k['ride'][0] * (1 - k['trace'][0]), 3, 'Z') @ piece
+                piece = piece.to_quaternion().slerp((m['hand' + M].to_matrix() @ staff0.inverted()).to_quaternion(), k['own'][0]).to_matrix()
                 hold = hold.lerp(P['upperarm' + M] + wrist(m) + piece @ staff0 @ (Vector(g['at']) - H['hand' + M]), k['trace'][0])
             low = min((piece @ v).z for v in wood) + hold.z; touch = min(max(k['floor'][0], 0), 1)
             hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it

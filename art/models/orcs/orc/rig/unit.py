@@ -31,6 +31,7 @@ U = dict(
     trunk={'pelvis': (0, .010, 1.010), 'spine_01': (0, .010, 1.105), 'spine_02': (0, .010, 1.220), 'spine_03': (0, .025, 1.350), 'neck_01': (0, .050, 1.530), 'head': (0, .015, 1.620), 'clavicle_l': (.040, .030, 1.495), 'upperarm_l': (.250, .050, 1.480), 'thigh_l': (.150, .015, .975)},
     hem=.80, waist=1.07, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,
     legs=lambda x, y, z, rgb: (z < .60) | ((z < 1.02) & bare(rgb)),
-    stretch=.17,
+    stretch=.19,
+    ball=.07, flat=.62,                                                         # the round guard keeps the sword off the ground; a belly this thick lies higher
     rigid=[(lambda x, y, z, rgb: (z > .60) & (z < 1.06) & ~bare(rgb), swing)],
 )

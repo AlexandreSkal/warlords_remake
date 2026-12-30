@@ -29,6 +29,7 @@ def at(e, t): return float(np.interp(t * LONG, np.arange(len(e)), e))
 def top(t): return (AXIS - at(FRONT[4], t)) / LONG              # +Y: the back of the blade
 def low(t): return (AXIS - at(FRONT[5], t)) / LONG              # -Y: the cutting edge
 def thick(t): return (at(SIDE[5], t) - at(SIDE[4], t)) / 2 / LONG
+CALM_Y, CALM = top(.55) + (low(.55) - top(.55)) * .50, (top(.55) - low(.55)) * .20 / .085      # iron of the blade between ridge and bevel, for the round faces of guard and pommel: nothing white, no line of the blade
 S = np.linspace; POMMEL, GRIP, GUARD = (.0, .030), (.032, .176), (.177, .205); BLADE = .2
 
 
@@ -41,10 +42,11 @@ def build(name, sides, blade, grip):
         bm.faces.new(rows[0]); bm.faces.new(rows[-1])
     def ring(t, r): return [(r * math.cos(q), r * math.sin(q), t - .5) for q in (2 * math.pi * i / sides for i in range(sides))]
     def section(t):                                               # blunt back, ridge a third below it, one long bevel to the cutting edge
-        a, b = top(t), low(t); w = max(thick(t) * .8, .0012); ridge = a + (b - a) * .22; z = t - .5
+        q = max(t, .214); a, b = top(q), low(q); w = max(thick(q) * .8, .0012); ridge = a + (b - a) * .22; z = t - .5      # nearer to the guard the drawing gives the guard
         return [(w * .55, a, z), (w, ridge, z), (w * .62, a + (b - a) * .74, z), (0, b, z), (-w * .62, a + (b - a) * .74, z), (-w, ridge, z), (-w * .55, a, z)]
     big = lambda a, b: max((top(t) - low(t)) / 2 for t in S(a + .004, b - .004, 9))
-    r = big(*POMMEL) ; loft([ring(.0005, r * .82), ring(.008, r), ring(.024, r), ring(.0315, r * .82)])
+    if sides < 20: big = lambda a, b, big=big: big(a, b) / math.cos(math.pi / sides) ** .5      # few sides: half inside, half outside the round one, or the bake misses the rim
+    r = big(*POMMEL); loft([ring(.0005, r * .82), ring(.008, r), ring(.024, r), ring(.0315, r * .82)])
     loft([ring(t, (top(min(t, .165)) - low(min(t, .165))) / 2) for t in grip])
     r = big(*GUARD); loft([ring(GUARD[0], r * .9), ring(GUARD[0] + .006, r), ring(GUARD[1] - .006, r), ring(GUARD[1], r * .9)])
     loft([section(t) for t in blade])
@@ -66,7 +68,7 @@ def paint(o):
             disc = abs(p.normal.z) > .8 and p.center.z + .5 < .215
             for i in p.loop_indices:
                 c = me.vertices[me.loops[i].vertex_index].co; t = min(max(c.z + .5, .003), .997)
-                if disc: uv.data[i].uv = ((900 + c.x * 1800) / N, 1 - (1130 - c.y * 1800) / N) if k == 'front' else ((900 + c.x * 300) / N, 1 - (1023 - c.y * 200) / N); continue
+                if disc: uv.data[i].uv = ((X0 + (.55 + c.x * CALM) * LONG) / N, 1 - (AXIS - (CALM_Y + c.y * CALM) * LONG) / N) if k == 'front' else ((X0 + .55 * LONG + c.x * 300) / N, 1 - (1023 - c.y * 100) / N); continue
                 uv.data[i].uv = ((e[2] + t * LONG) / N, 1 - inside(mid - c[axis] * LONG * .96, e, t, 5) / N)
         u = Q.new('ShaderNodeUVMap'); u.uv_map = k; t = Q.new('ShaderNodeTexImage'); t.image = e[0]; L.new(u.outputs[0], t.inputs[0]); pick.append(t.outputs[0])
     geo = Q.new('ShaderNodeNewGeometry'); xyz = Q.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['True Normal'], xyz.inputs[0])
