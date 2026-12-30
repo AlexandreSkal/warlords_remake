@@ -2383,7 +2383,7 @@
     },
     "model/assembled": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2476,6 +2476,55 @@
             "reason": "In a real match every part of the concept is there, nothing torn, strings end at the knobs, within all limits; asks for a drive over free ground and the death in the next film",
             "date": "2026-12-30T18:01:34.676Z"
           }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T18:27:00.076Z",
+          "author": "claude",
+          "note": "The game with the attack effect of vfx/attack v003 and the clip of animation/attack v006: driving beside a barbarian, a dwarf and a goblin; two machines shooting at a squad of Dwarf Infantry; one machine breaking down",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3914784,
+              "sha256": "19cf047936bbbd6272e644130895d47c106d54cfd35da16105658268382ad06a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3372073,
+              "sha256": "19af4682cfac1412a45c3f2eb9b8f2a7a850cb5e89f08935738258fab48dda5d"
+            },
+            {
+              "name": "in-match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3341729,
+              "sha256": "080eba5c6130445a6170f71e14902cb99281056e27f25849100b0d27e3610d65"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 5792053,
+              "sha256": "b85d637933bb85c03dba152c5468fdf395849fe30e42430edffa17c588f58509"
+            }
+          ],
+          "tool": {
+            "name": "Unreal",
+            "version": "5.9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "vfx/attack@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -4038,8 +4087,8 @@
       ]
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -4145,7 +4194,12 @@
           "sources": [
             "vfx/concept@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The faults of v001 and v002 are gone: jets of earth rooted round him, when and where he is down; he is seen between them; empty seat as he leaves",
+            "date": "2026-12-30T18:26:11.646Z"
+          }
         }
       ]
     }
