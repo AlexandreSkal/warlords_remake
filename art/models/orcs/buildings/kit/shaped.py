@@ -162,8 +162,9 @@ def flat_stone(b, x, y, r, at=None, high=.17):
     return b.put("stone", faces, "base", at)
 
 
-def cloth(b, start, end, wide, side, sway=.3, seed=0, at=None, n=10, m=4):
-    """Hangs from start to end in m folds, seen from both sides; side: the way its width lies (x, y). Torn along the edges and at its end."""
+def cloth(b, start, end, wide, side, sway=.3, seed=0, at=None, n=10, m=4, loose=True):
+    """Hangs from start to end in m folds, seen from both sides; side: the way its width lies (x, y). Torn along the edges and at its end;
+    loose: threads at the torn end too, where they may seem to float."""
     g, t = rnd(*start, seed), np.linspace(0, 1, n + 1)
     start, end, side = np.asarray(start, float), np.asarray(end, float), unit(vec(*side, 0))
     deep, long = unit(np.cross(side, UP)), np.linalg.norm(end - start)
@@ -192,7 +193,7 @@ def cloth(b, start, end, wide, side, sway=.3, seed=0, at=None, n=10, m=4):
                 q = q[1:] if g.random() < .5 else [q[0], q[2], q[3]]
             for j in [(0, 1, 2), (0, 2, 3)][:len(q) - 2]:
                 two([grid[q[e]] for e in j], [(u(q[e][1]), 9 - t[q[e][0]] * long) for e in j], [way[q[e]] for e in j])
-        if i > 1:                                                       # threads along both edges
+        if 1 < i < n - (not loose):                                                       # threads along both edges
             for k, s in ((0, -1), (m, 1)):
                 p, q = mix(grid[i, k], grid[i + 1, k], g.uniform(0, .4)), mix(grid[i, k], grid[i + 1, k], g.uniform(.6, 1))
                 tip = mix(p, q, .8) + side * s * g.uniform(.05, .17) - UP * g.uniform(.08, .30)
