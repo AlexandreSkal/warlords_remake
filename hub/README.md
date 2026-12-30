@@ -120,6 +120,13 @@ sends it back; the panel lists what it approved and why, and "Request new versio
 from where the unit is, so pressing it again continues a run that stopped. It uses Tripo credits. Nothing else runs on that unit
 meanwhile. Not for screens. Code: `server/auto-run.js`; rules: "Do everything" in `../agents/profiles/claude-manual.md`.
 
+**Do the whole race** (T654), on `/races/<race>`, does that for every unit, hero, building and the panels of a race, with its
+base prompt first, its tech tree beside them and a match with all of it at the end. The Hub opens the next chat by itself, one a
+minute, while there is room; the page says what each one does and what it waits for. What another race made or shares is not made
+twice, and a unit made from another waits for it. It goes on after a restart of the Hub; "Stop opening chats" ends it, and a new
+press takes up what is left. State: `state/race-runs.json`. Code: `server/race-run.js` (the queue), `race-items.js` (what a race
+is made of), `race-prompts.js`, `room.js` (memory and usage).
+
 "Make the voice" (T267) stands beside the stages: the Hub makes the WBC2 lines of the unit
 itself in a few seconds, without a chat, and one approval covers all of them. See
 `art/pipeline/voice/README.md`.
@@ -165,6 +172,8 @@ browser and the address used.
 | `HUB_VOICE_PYTHON` | `~/.local/opt/warlords/voice/.venv/bin/python` | Python of the voice step |
 | `HUB_BLENDER` | `blender` | Blender of the pictures |
 | `HUB_MAX_RUNS` | 10 | Runs open at the same time |
+| `HUB_RACE_RUNS` | 8 | Chats of a whole race at the same time |
+| `HUB_RACE_USAGE` | 85 | Percent of the Claude usage above which a race opens no chat |
 | `HUB_STATE_DIR` | `state/` | Paired devices and list of runs |
 | `ORCA_BIN` | `~/.orca/cli/bin/orca` | Orca command |
 
