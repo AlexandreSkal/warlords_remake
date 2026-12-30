@@ -1,7 +1,7 @@
 ---
 id: T648
 title: Clips of the Reaver and the Thrall, and the Barbarian's made again
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T648-barbarian-reaver-thrall-clips
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the clips of the Barbarian, Reaver and Thrall on their art pages
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,3 +38,4 @@ da lanca por cima o resto pode pegar ate Modelo pronto para ter um movimento mai
   body in the throw and in the taunt. The six Humans were built again with the old and the new kit: every bone is the same.
 - The Thrall has no building clip: in WBC2 he disappears while he builds.
 - Not seen in Unreal. No independent reviewer ran.
+- Approved by the owner on 2026-12-30, with the rig of the Barbarian. In Unreal: T658.

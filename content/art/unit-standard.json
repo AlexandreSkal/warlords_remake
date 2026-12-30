@@ -65,6 +65,9 @@
     "/Game/Warlords/Pegasus/BP_PegasusUnit": "humans/pegasus",
     "/Game/Warlords/Mercenary/BP_MercenaryUnit": "humans/mercenary",
     "/Game/Warlords/Knight/BP_KnightUnit": "humans/knight",
-    "/Game/Warlords/KnightLord/BP_KnightLordUnit": "humans/knight-lord"
+    "/Game/Warlords/KnightLord/BP_KnightLordUnit": "humans/knight-lord",
+    "/Game/Warlords/Barbarian/BP_BarbarianUnit": "barbarians/barbarian",
+    "/Game/Warlords/Reaver/BP_ReaverUnit": "barbarians/reaver",
+    "/Game/Warlords/Thrall/BP_ThrallUnit": "barbarians/thrall"
   }
 }

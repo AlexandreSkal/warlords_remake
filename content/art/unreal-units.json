@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T02:00:23Z",
+  "audited": "2026-12-30T11:49:26Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -26,6 +26,33 @@
         {
           "clip": "Run",
           "speed": 298
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Barbarian/BP_BarbarianUnit",
+      "name": "BP_BarbarianUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 25,
+      "topBone": "root",
+      "triangles": 5950,
+      "vertices": 5402,
+      "farVertices": 445,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 138
+        },
+        {
+          "clip": "Run",
+          "speed": 399
         }
       ],
       "movingClips": []
@@ -679,6 +706,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Reaver/BP_ReaverUnit",
+      "name": "BP_ReaverUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5835,
+      "vertices": 6750,
+      "farVertices": 483,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 107
+        },
+        {
+          "clip": "Run",
+          "speed": 502
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/RedMage/BP_RedMageUnit",
       "name": "BP_RedMageUnit",
       "meshes": 1,
@@ -755,6 +809,33 @@
         {
           "clip": "Run",
           "speed": 436
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Thrall/BP_ThrallUnit",
+      "name": "BP_ThrallUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5831,
+      "vertices": 4752,
+      "farVertices": 388,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 381,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 342
         }
       ],
       "movingClips": []
