@@ -55,4 +55,4 @@ effects of `orcs/orc`, approved by the agent `art-reviewer` in the place of the 
 4. Then Unreal: `unreal/units/orc.json` is not written yet.
 
 The kit of the Humans got new options for this (`thumb_at`, `pit`, `own`, `ahead`; `ground`, `cut` and `straight` in `mocap.py`); the old units keep
-their defaults, but were not made again to prove it.
+their defaults: the clips of the Pikeman were made again and pass every check.
