@@ -52,9 +52,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:21:34.829Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -336,8 +333,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -493,7 +490,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Chest whole in the wind-up and the death; blows reach the Peasant and the Goblin; run and death on level ground shown; size right beside the others",
+            "date": "2026-12-30T18:20:11.877Z"
+          }
         }
       ]
     },
