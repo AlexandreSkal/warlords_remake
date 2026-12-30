@@ -42,8 +42,8 @@ HERO = {"humans": "content/art/humans/human-hero/concept/character/v001/characte
 STANDS = {"orcs": (.440, (.312, .112, .248))}
 GAPS = {"orcs": ((1272, 642), (678, 912), (960, 1794, 200), (576, 1806, 200), (780, 1842, 200), (540, 1872, 200))}  # 200: with the shadow on the floor
 PAINT = {"orcs": ((1200, 230, 1540, 640), (860, 460, 950, 540))}  # white that is paint, and the ring in his nose; what is as white elsewhere is paper seen through mail, ears and cloth
-# How bright the stone stays under the words: that of the Humans is pale
-LIGHT = {"humans": .80}
+# How bright the stone stays under the words: that of the Humans is pale, and the poles of the Orcs lie under small letters
+LIGHT = {"humans": .80, "orcs": .85}
 
 
 def rgb(code):
