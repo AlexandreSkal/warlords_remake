@@ -94,7 +94,7 @@ export function autoForm(art, left, done) {
   const id = 'auto-' + art.race + '-' + art.unit;
   const note = el('textarea', { id, rows: '3', maxlength: '4000', placeholder: 'What matters to you in this one' });
   return el('details', { class: 'run-redo' }, el('summary', {}, 'Do everything, up to Unreal'),
-    el('p', {}, 'Claude makes all that is left: ' + left.join(', ') + '. Another agent reviews each result and approves it for you. It takes hours and uses Tripo credits.'),
+    el('p', {}, 'Claude makes all that is left: ' + left.join(', ') + '. Another agent reviews each result and approves it for you, and first looks for models that can be used again. It takes hours and uses Tripo credits.'),
     el('label', { for: id }, 'What should Claude know? (optional)'), note,
     runButton('Do everything', () => ({ race: art.race, unit: art.unit, auto: true, note: note.value }), done));
 }

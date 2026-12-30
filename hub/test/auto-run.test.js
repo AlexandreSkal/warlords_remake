@@ -52,6 +52,22 @@ test('the reviewer approves only while the owner lets it, and says why', async t
   assert.equal((await art()).slots['concept/option-a'].versions[0].approval, undefined);
 });
 
+test('what is made already is found by name in every unit, with its picture and model', async t => {
+  const { add, cli } = await folder(t);
+  await add('concept', 'sword');
+  await add('model', 'sword', { name: 'sword-high.glb', note: 'Long blade\nTripo task 1' });
+  await add('model', 'shield', { name: 'shield.glb', verdict: { result: 'hard_fail', reason: 'Melted' } });
+  await add('model', 'light', { name: 'light.glb' });
+  const all = await cli('parts');
+  assert.match(all, /wood-elves\/archer model\/sword@v001 \(in review\): Long blade$/m);
+  assert.match(all, /picture: .*concept\/sword\/v001\/sheet\.png/);
+  assert.match(all, /model: .*model\/sword\/v001\/sword-high\.glb/);
+  assert.doesNotMatch(all, /model\/(shield|light)/, 'a failed one and the whole unit are not parts');
+  assert.match(await cli('parts', 'Sword', 'blade'), /model\/sword/);
+  assert.match(await cli('parts', 'spear'), /^Nothing made/);
+  assert.match(await cli('parts', 'word'), /^Nothing made/, 'a pike is not a spike');
+});
+
 test('a version that failed its check is not approved by the reviewer either', async t => {
   const { content, add, cli } = await folder(t);
   await setAuto(content, { ...archer, on: true });
@@ -83,6 +99,9 @@ test('the orders name only what is left, for each level of a building', async ()
   assert.match(orders, /voice-cli\.js dwarves citadel/);
   assert.match(orders, /picture-cli\.js dwarves citadel --painted/);
   assert.match(orders, /make level 2/);
+  assert.match(orders, /reuse check/i, 'level 2 still needs its model');
+  const last = { stages: [state('model', 'done'), state('game', 'now')] };
+  assert.doesNotMatch(buildAutoPrompt(art, { flows: last, left: ['game'] }), /reuse check/i, 'nothing is modelled any more');
   assert.doesNotMatch(orders, /Base prompt of the race|VFX:|From the sides, make the high detail model of the finished building/);
 });
 
@@ -102,7 +121,7 @@ test('one press orders everything that is left, with a reviewer, and nothing els
   assert.deepEqual([data.auto, data.stage, data.name], [true, null, 'Archer · Everything']);
   assert.ok((await art()).auto.started);
   const prompt = promptOf((await calls('launch')).at(-1));
-  for (const part of [/art-reviewer/, /Green cloak/, /concept\/option-a/, /Tripo/, /ue_unit_audit\.py/, /`vfx\/attack`/, /--by reviewer/, /auto wood-elves archer end/, /agents\/new-task\.sh claude/]) assert.match(prompt, part);
+  for (const part of [/art-reviewer/, /art-cli\.js parts/, /reuse check/i, /Green cloak/, /concept\/option-a/, /Tripo/, /ue_unit_audit\.py/, /`vfx\/attack`/, /--by reviewer/, /auto wood-elves archer end/, /agents\/new-task\.sh claude/]) assert.match(prompt, part);
   assert.doesNotMatch(prompt, /Never approve for the owner|the owner starts the next one there|owner accepted the stages/);
 
   for (const other of [{ stage: 'options' }, { vfx: 'concept' }, { auto: true }]) {
@@ -114,6 +133,7 @@ test('one press orders everything that is left, with a reviewer, and nothing els
   await approveVersionOf(await art());
   assert.equal((await call('/api/runs', { ...archer, auto: true })).status, 201);
   const second = promptOf((await calls('launch')).at(-1));
+  assert.match(second, /reuse check/i);
   assert.doesNotMatch(second, /Make the three options/);
   assert.match(second, /`concept\/character`/);
 
