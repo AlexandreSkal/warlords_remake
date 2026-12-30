@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: pale robe with brown fur hem, blue mantle, satchel, ice"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:23.726Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1656535,
+              "sha256": "f58e4d80da41675bd2d5ae386e680df1df04624989771b7a949f50adc70c1e9c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3470109,
+              "sha256": "72a9e80bdfca6b6890e6ccd043440e7fc2f0522000ec7d50a8c1fb82c5ed0688"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3185021,
+              "sha256": "7338a04efe4dc30418a32c69192c2c2059c4137508068a85eded73255e489013"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -156,7 +194,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
@@ -239,7 +280,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
@@ -308,7 +352,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }

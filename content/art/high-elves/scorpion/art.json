@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: rack of bolts, spring arms, winch and lever. The views show seven bolts in a row: the model gets four rows of six, as on the sheet"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:13.709Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3068447,
+              "sha256": "57f6204da2bbad87828202678a80f98ffbc4474264ff27da336913658c3a1787"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3322450,
+              "sha256": "2d3322ad94f46a395791575f00e710197adb214297a2c44c8b5dd19977916972"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3033407,
+              "sha256": "651ce52e6931f08fae7a9da75e70b81aa5af0f457ccf235e3ab8ab9cad10b165"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -170,7 +208,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }
