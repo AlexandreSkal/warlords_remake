@@ -1,7 +1,7 @@
 ---
 id: T697
 title: Choose starting race and spawn units for either side
-status: review            # todo | in-progress | review | changes | blocked | done | retired
+status: done            # todo | in-progress | review | changes | blocked | done | retired
 implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T697-test-menu
@@ -38,3 +38,5 @@ Choose any race, add any unit at either base and toggle fog during tests.
 ## Review
 
 Independent Codex review requested campaign isolation and restoration of the 3D fog pass. Fixed both and prevented stale building ghosts while revealed. Re-review approved.
+
+Primary build and the same six tests passed after merge. Warlords.Game could not reserve 22 GB in 20 minutes. The user timer warlords-t697-validation retries after 20 minutes on exit 75, logging to /tmp/t697full.
