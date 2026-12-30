@@ -896,6 +896,50 @@
           }
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T18:01:14.582Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 158708,
+              "sha256": "9085e94737b4a3a834505ecfe29f397bd298f901dbe3ef333aa191f9254aa8cf"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 265750,
+              "sha256": "3286a1197bac55a53f7baaf27ea30bb21b433831f10ba931355b7e7463534890"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "goblin-shaman",
+              "art": "orcs/goblin-shaman",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Crown whole with wall above it, clean ears, cord in both gaps of the staff, eight bones; reads at 60 pixels and is not confused with the Goblin",
+            "date": "2026-12-30T18:01:14.723Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
