@@ -584,6 +584,9 @@ the initials. **The pictures are paintings in the style of the upgrades, and the
    first picture gives the pose: the 3D one below is good for that) and to `scenes.tsv`, with a finished card of its class.
 2. `draw.sh d <name> <folder>` draws it with Codex ImageGen; the finished cards `d-*.png` must be in that folder, copied from
    `~/Projects/warlords-media/ui/card-style/`. Exit code 75 is the image limit. Compare it with the design of the unit.
+   **A building begins with the WBC2 one** (owner, 2026-12-29, T642): `wbc2:<CODE>` as its first picture in `cards.tsv` gives the view
+   and the parts, our light model as the second gives the materials. Drawn from our sheet at eye level it is not known again.
+   In a worktree set `HUB_REFERENCE_DIR` to the `reverse-engineering/extracted` of the primary checkout.
 3. `node hub/server/picture-cli.js <race> <unit> --painted <drawing>` keeps it as `picture/card` and puts it into the game. Copy
    the drawing to the media folder of step 2 too. A painting covers its card; what is cut out is seen whole.
 

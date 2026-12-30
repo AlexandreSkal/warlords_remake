@@ -1735,6 +1735,41 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T01:13:58.711Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 149882,
+              "sha256": "6ade509a232b9eb361aa627cb896f9157f3e9a348d902ebfeeda6c1e12f83795"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 268298,
+              "sha256": "e20d23902336ce9a7b26fb4a7260129c553885ccbd708125aaa8198a59860ff0"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/palace",
+              "turn": 285,
+              "up": 32,
+              "painted": true,
+              "id": "palace"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
@@ -1778,27 +1813,29 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-30T00:08:25.222Z",
-          "author": "agent",
-          "note": "",
+          "created": "2026-12-30T01:14:01.324Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
           "basedOn": null,
           "files": [
             {
               "name": "card.png",
               "kind": "image",
               "store": "content",
-              "size": 145820,
-              "sha256": "260d5bf37efc30200723b040984b3010836b2a32ebd3c9b386ffda09d8620f73"
+              "size": 152627,
+              "sha256": "b321fc2b20cdd6be85cf5e791b7fa0e2ebeef8a1d58e0bc9e66d409416b5b2b1"
             },
             {
               "name": "drawing.webp",
               "kind": "image",
               "store": "content",
-              "size": 255884,
-              "sha256": "09ccb3165fef310649b59bcec577d84d5f84650d33c2b771e75ea9525b2c7808"
+              "size": 310858,
+              "sha256": "9afa684794b6a17f5fa66cc134fd869030f5184ab0139dc52fdc501069e07b02"
             }
           ],
           "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-2",
               "code": "BKP1"
@@ -1848,27 +1885,29 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-30T00:08:25.471Z",
-          "author": "agent",
-          "note": "",
+          "created": "2026-12-30T01:14:01.666Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
           "basedOn": null,
           "files": [
             {
               "name": "card.png",
               "kind": "image",
               "store": "content",
-              "size": 137505,
-              "sha256": "c8c1040d1e9b9942703c7f8d2bdedea5de10fb0a3eeb901dde4b56b59e56bb34"
+              "size": 149610,
+              "sha256": "4ff0249fdbd55cd5620ebd3e869d50c2c6b126a28dfcd33f792799c4caf46f43"
             },
             {
               "name": "drawing.webp",
               "kind": "image",
               "store": "content",
-              "size": 208302,
-              "sha256": "8f99fec5107e09a747acec630d63efa2e13a9357bb8a2eecc3785e162dda6746"
+              "size": 252016,
+              "sha256": "4f8a38d7d219845ae2511914825553d8db34ceed65b8563d950cdd07c77568ff"
             }
           ],
           "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-3",
               "code": "BKP2"
@@ -1918,27 +1957,29 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-30T00:08:25.723Z",
-          "author": "agent",
-          "note": "",
+          "created": "2026-12-30T01:14:01.997Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
           "basedOn": null,
           "files": [
             {
               "name": "card.png",
               "kind": "image",
               "store": "content",
-              "size": 137037,
-              "sha256": "c0e40fd1f111775ca9d9397cdc32d32682dfdc8022ea917c2eccfac669088c03"
+              "size": 146239,
+              "sha256": "c5607bdd1eabdac43cf413390f5ea72ee37a6b078baa04d5721153ad6bf9e9c7"
             },
             {
               "name": "drawing.webp",
               "kind": "image",
               "store": "content",
-              "size": 202622,
-              "sha256": "2b4d9cd800894d4748e7faa653753b21f7c29bf06dc6f7915d4c4e3adb6f6e0b"
+              "size": 234352,
+              "sha256": "aa79bffb1b572167b5ca6df6449dfe118edf55c9e933840df03813e073498a88"
             }
           ],
           "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-4",
               "code": "BKP3"
@@ -1988,27 +2029,29 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-30T00:08:25.983Z",
-          "author": "agent",
-          "note": "",
+          "created": "2026-12-30T01:14:02.337Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
           "basedOn": null,
           "files": [
             {
               "name": "card.png",
               "kind": "image",
               "store": "content",
-              "size": 146992,
-              "sha256": "f9512131d3d52735b738265191ed9accc2581bb0569379260ef5e27f5413d407"
+              "size": 140627,
+              "sha256": "74cbc5a261adcba9213eb30bf734310ede36c70b0796d70d48b2b676ccc5439f"
             },
             {
               "name": "drawing.webp",
               "kind": "image",
               "store": "content",
-              "size": 257148,
-              "sha256": "0c169d8c745e8bc8550fdf0bced93857dc7cee79524fb30af5c71adec8b93f18"
+              "size": 220654,
+              "sha256": "65f4de78c1b26b6a38fe831b3b672747e7f1e720e09c4257d3bedefffdd26e0e"
             }
           ],
           "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-5",
               "code": "BKP4"

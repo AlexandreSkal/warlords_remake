@@ -653,6 +653,41 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T01:13:59.584Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 139200,
+              "sha256": "35134b9b8c13e738992f0e936b82307b1394e358ae2930bc135073cb775fa1da"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 252870,
+              "sha256": "85efdb54a8f434f40cb666b150ae49293d445c8a2c146c12480ead5ae357282b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/stable",
+              "turn": 285,
+              "up": 32,
+              "painted": true,
+              "id": "stable"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"

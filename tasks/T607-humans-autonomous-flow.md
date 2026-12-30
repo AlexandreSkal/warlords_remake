@@ -74,6 +74,7 @@ there are any, pictures.
 | 2026-12-29 | Stables, Market, Tower: options B and C drawn, every step closed on option A; cards of the Tower and of Palace levels 2 to 5 | same building in each picture |
 | 2026-12-29 | Mercenary, Knight, Knight Lord, Pegasus, Titan, Hero: models from Tripo, light set, rig, clips | 5,380 to 5,934 triangles, 24 to 34 bones; `kit/verify.py`, `ride_verify.py`, `check_rig.py` pass; strips and films seen beside the WBC2 sheets |
 | 2026-12-29 | The same six in Unreal | audit without warnings; filmed in the game camera |
+| 2026-12-29 | Cards of the buildings | replaced by those of T642, after the WBC2 buildings, as the owner asked |
 | 2026-12-29 | Four portraits of the Hero | a leader of this race, the four are different men |
 
 ## Open
