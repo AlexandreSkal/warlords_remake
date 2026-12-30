@@ -422,7 +422,7 @@
     {
       "id": "green-small",
       "name": "Goblins",
-      "summary": "One goblin body.",
+      "summary": "One goblin body with its vest, belt, breeches, flaps and shoulder patches.",
       "base": {
         "art": "orcs/goblin",
         "slot": "model/body"
@@ -431,7 +431,7 @@
         {
           "unit": "goblin",
           "how": "base",
-          "own": "leather vest, club"
+          "own": "leather cap, fur collar, club"
         },
         {
           "unit": "goblin-shaman",

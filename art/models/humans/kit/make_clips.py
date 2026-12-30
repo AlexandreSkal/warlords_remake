@@ -33,6 +33,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   own2      1 = the other piece turns as the captured hand does, up2 and rune2 no longer count
   turn      1 = hold, up and rune are seen from his chest and turn with it, for a blow in which he spins round
   other     (clip) keys of its own for the other piece, at other frames than those of the first
+  splay     (clip) (from, to, share): lying on his face the knees turn out to the sides, or they prop his belly off the ground (T669)
   lock      (clip) the standing foot of a run stays on its spot of the ground
   spread    degrees the captured arms go further from the trunk (left, right)
   loose     the arm goes as captured, not along ru and rf
@@ -164,6 +165,7 @@ def main():
                 if isinstance(source, Take):                                     # the knee goes where the captured one goes, also when he leaps
                     shin = m['calf' + s] @ (H['foot' + s] - H['calf' + s]); knee = m['thigh' + s] @ (H['calf' + s] - H['thigh' + s]); line = (knee + shin).normalized(); bent = bent.lerp((bent * .03 + knee - line * knee.dot(line)).normalized(), source.share(f))
                 if m: pole = pole.lerp(bent, have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) + locks.get((f, s), Vector()), have)
+                if 'splay' in clip: a, b, w_ = clip['splay']; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
                 legs(R, P, s, ank, pole)
                 for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
             for (s, o), a in zip(SIDES, k['spread'] if m else ()):

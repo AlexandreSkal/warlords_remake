@@ -17,7 +17,7 @@ python3 -I ../../../barbarians/units/tune.py plain.glb tuned.glb
 blender -b --factory-startup -P smooth_cap.py -- tuned.glb body-high.glb
 blender -b --factory-startup -P touch_up.py -- body-high.glb body-high2.glb                 # model/body
 blender -b --factory-startup -P tusks.py -- out body-high2.glb bare.glb tusks.json
-blender -b --factory-startup -P ../../../dwarves/hero-bodies/make_light.py -- bare.glb <out> body 5370 from=.79 blue=3F6396 more=.024,.419,.020,1.35 more=0,.405,.085,1.75
+blender -b --factory-startup -P ../../../dwarves/hero-bodies/make_light.py -- bare.glb <out> body 5370 from=.79 blue=3F6396 more=0,.405,.085,1.75 more=.024,.419,.020,1.35
 blender -b --factory-startup -P touch_up.py -- <out>/body-light.glb eyes.glb eyes
 blender -b --factory-startup -P tusks.py -- in eyes.glb body-light.glb tusks.json              # model/light
 blender -b --factory-startup -P make_sword.py -- <views/sword> <out>
