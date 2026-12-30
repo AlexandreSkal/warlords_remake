@@ -1,7 +1,7 @@
 ---
 id: T691
 title: Totem of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T691-totem-do-everything
@@ -54,3 +54,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Totem, all that is left: stages, 3
 | Effect | the lightning of the Titan, `lightning` in the library; ours is only where it leaves: the eyes of the skull, row `totem` in `leaves` of `missile-flight.json` |
 | Unreal | `/Game/Warlords/Totem`: 10,381 / 5,190 / 1,868 triangles by distance, five simple shapes, work by `Progress`, own ruin, colour of the side on the band (lifted with `b.dye`, red was lost on the brown wood). `model/assembled` v001 approved by the reviewer |
 | Lightning | `vfx/attack` v001 and `model/assembled` v002 refused: the beam crossed the skull at a target to the side, ended over a flier, and stopped in the air when it missed. Now a building's missile leaves along its own front, on the side of its target (third column of `leaves`, `UWarCombat::LeavesAt`, test `Orcs.Towers`, 24 directions); the beam ends in the chest as the clip shows it and stays there until it is gone (`URTSUnitRenderer::Chest`, `UWarEffects::Hold`, 2.7 microseconds a frame for each beam; the next versions, v002 and v003, were refused because the end stood still) or in the ground (`UWarEffects::BeamEnd`, test `Effects.Lightning`). The end holds for the Titans at fliers too. Damage, range and speed are as they were |
+| Match | `vfx/attack` v003 and `model/assembled` v004 approved by the reviewer |
+| Next | the owner looks at it in the game and marks the step `game` |
+
+Remarks of the reviewers, not blocking: hair-thin slits at the neck between jaw and rope; the embers of the eyes are dim by day; the forehead burns to white
+for a moment at each strike; the glow of the beam shows a straight edge on the cheek as it fades; the light on the ground shows one frame before the beam.
+The frame time of a whole battle was not measured (`time_battle.sh` wants the machine for itself); only the new code was, 2.7 microseconds for each beam.
