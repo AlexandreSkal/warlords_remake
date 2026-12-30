@@ -141,7 +141,7 @@ def stock(at, wall):
     for i in range(18 if wall == "loose bricks" else 0):       # raw mud bricks, `b.stock_of` of the design
         r, c = divmod(i, 6)
         g = rnd(i, x, y, 7)
-        b.beam("brick", (x + .1 + c * .84 + g.uniform(-.04, .04), y - .35 + g.uniform(-.06, .06), .2 + r * .38), (x + .1 + c * .84 + g.uniform(-.06, .06), y + .45 + g.uniform(-.06, .06), .2 + r * .38), .70, .36, across=(1, 0, 0))
+        b.beam("clay", (x + .1 + c * .84 + g.uniform(-.04, .04), y - .35 + g.uniform(-.06, .06), .2 + r * .38), (x + .1 + c * .84 + g.uniform(-.06, .06), y + .45 + g.uniform(-.06, .06), .2 + r * .38), .70, .36, across=(1, 0, 0))
     for i in range(9 if wall != "loose bricks" else 0):
         r, c = divmod(i, 5)
         g = rnd(i, x, y)

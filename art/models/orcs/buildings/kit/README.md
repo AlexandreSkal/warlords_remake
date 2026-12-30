@@ -7,7 +7,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 |---|---|
 | `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
 | `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
-| `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of rope, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip and `straw_cone` can be `torn` |
+| `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of clay, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
@@ -38,3 +38,8 @@ Phase `frame` is seen only during the work: what has to stay (poles under a roof
 
 Look at the straight sides (`body-*`) before a review: gaps between roof and wall only show there.
 The Hub gets it with `art/concepts/orcs/buildings/publish.sh`.
+
+Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` courses with a doorway, `straw_dome` shaggy tiers with red ropes, `hug=True` lays the tufts along a flat roof; `brownrope` is a thin brown rope (T688).
+`knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
+among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
+`publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.

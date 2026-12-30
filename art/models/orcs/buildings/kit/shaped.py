@@ -1,7 +1,7 @@
 """Pieces of the Orc buildings that are not logs (T688), first used by the Shaman's Hut. b: a kit.Building.
 
 shaped_wall  courses of mud brick on any closed plan that changes with the height, with holes for doors and windows cut through it
-loop         a closed ring of rope or clay
+loop         a closed ring of clay, as thick as told at each place; ropes are round.ring_tube
 cloth        a torn length of cloth that hangs
 flat_stone   a slab of a path
 drop         a tusk that hangs by its root

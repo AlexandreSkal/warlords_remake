@@ -353,6 +353,10 @@
     "wolfrider": {
       "art": "orcs/wolfrider",
       "painted": true
+    },
+    "thrall": {
+      "art": "barbarians/thrall",
+      "painted": true
     }
   }
 }

@@ -22,8 +22,8 @@ REGIONS = {
     "ember": (3584, 2048, 256, 256, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3712, 2432, 128, 64, 1.0),
     "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3584, 2560, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
-    "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
-    "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
+    "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
+    "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4), "brownrope": (3840, 2048, 256, 256, .72),
 }
 TEAM = ("shield", "blue", "paint", "cloth")
 RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
@@ -142,7 +142,7 @@ def main():
 
     tile("hide", flat=.6, relief=5, rough=.78, tone=(158, 92, 40), keep=.30, sooty=.55)
     tile("brick", relief=7, tone=(96, 44, 38), keep=.3)
-    tile("straw", relief=7, tone=(176, 112, 52), keep=.5, flat=.5)
+    tile("straw", relief=7, tone=(164, 102, 46), keep=.5, flat=.5, sooty=.3)
     tile("mound", relief=8, tone=(98, 74, 60), keep=.45)
     tile("greylog", "log", relief=6, tone=(132, 120, 104), keep=.1)
     tile("log", relief=6, tone=(112, 74, 47), keep=.2)
@@ -155,6 +155,18 @@ def main():
     tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
     tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
     tile("rope", relief=9, rough=.95, deep=.8)
+    tile("redrope", "rope", relief=9, rough=.95, deep=.8, tone=(112, 44, 32), keep=.0)
+    tile("brownrope", "rope", relief=7, rough=.95, deep=.8, tone=(104, 68, 40), keep=.0)
+    # the brick again, smeared with pale clay from the foot to half its height: goes over into the clean one above without a seam
+    x, y, w, h, _ = REGIONS["brick"]
+    a = color[y + PAD:y + h - PAD, x + PAD:x + w - PAD]
+    light = (a @ np.array((.3, .59, .11), np.float32))[..., None]
+    up = np.linspace(1, 0, len(a), dtype=np.float32)[:, None]
+    much = np.interp(up, (0, .14, .30, .62, .85), (.86, .72, .60, .50, 0)).astype(np.float32)
+    smear = np.clip((clouds(a.shape[1], len(a), (5, 11, 29, 67), 684) - (1 - much)) * 5, 0, 1)[..., None] * np.clip(light / light.mean() * 1.1, .25, 1)
+    mud = np.array((134, 116, 100), np.float32) / 255 * np.clip(light / light.mean(), .45, 1.5) ** .7
+    b = np.clip(a * (1 - smear * .85) + mud * smear * .85, 0, 1)
+    put("daub", np.asarray(Image.fromarray((b * 255).astype(np.uint8)).resize(inner("daub"), Image.LANCZOS), np.float32) / 255, relief=7)
     tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
     tile("cut", "logend", relief=5, crop=(.25, .25, .75, .75), tone=(172, 128, 82), keep=.3)
 

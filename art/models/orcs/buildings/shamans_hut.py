@@ -7,18 +7,19 @@ import math
 import numpy as np
 
 from kit import UP, Building, Face, rnd, tube, unit, vec
+from round import ring_tube, straw_dome
 from shaped import across, cloth, drop, edge_of, flat_stone, loop, mix, open_turned, ring, shaped_wall
 
 HUT = (-2.55, .25)
 WALL = 4.45                                    # top of its wall
-VAT, VAT_R, VAT_TOP = (1.95, 3.0), 2.05, 4.15
-KETTLE = (5.05, 2.55)
+VAT, VAT_R, VAT_TOP = (1.55, 3.1), 2.05, 4.15
+KETTLE = (5.50, 2.2)                           # clear of the vat: only the pipe joins them
 ROWS = 7
 
 
-DOOR = (0.0, 1.5, -.1, 3.4)                     # holes in the wall: the way it looks, half its width, from height, to height
+DOOR = (0.0, 1.5, -.1, 3.2)                     # holes in the wall: the way it looks, half its width, from height, to height
 WINDOWS = ((math.radians(78), .72, 1.45, 2.65), (math.radians(272), .58, 1.48, 2.62))
-FIRES = ((.02, .42, 1.03, 1.87), (2.35, .42, 1.03, 1.87))
+FIRES = ((.24, .42, 1.03, 1.87), (2.35, .42, 1.03, 1.87))
 
 
 def hut(a, z, out=0.0):
@@ -37,6 +38,11 @@ def vat(a, z, out=0.0):
     return vec(VAT[0] + math.sin(a) * r, VAT[1] - math.cos(a) * r, z)
 
 
+def tied(b, path, r, at, phase="top", mat="rope"):
+    """A rope round something."""
+    b.put(mat, ring_tube(np.array([*path, path[0]]), r, 5, mat), phase, at)
+
+
 def the_hut(b):
     x, y = HUT
     foot = [hut(math.tau * i / 26, 0, .22 + .10 * math.sin(i * 2.7))[:2] for i in range(26)]
@@ -51,11 +57,11 @@ def the_hut(b):
         p, q = posts[i], posts[(i + 1) % 6]
         b.log(p + UP * (WALL + .26) - unit(q - p) * .25, q + UP * (WALL + .26) + unit(q - p) * .25, .12, 0, ((.25, 3),), "frame", at=.44 + .005 * i, n=5, mat="pole")
     shaped_wall(b, hut, WALL, ROWS, 30, (.14, .66), turns=5, holes=(DOOR, *WINDOWS))
-    l, r_ = (hut(edge_of(hut, 0, e)(3.4), 3.4) for e in (-1.85, 1.85))    # the log over the doorway
-    b.log(l + vec(0, .16, .12), r_ + vec(0, .16, .12), .17, phase="wall", at=.50, n=6, mat="darklog")
+    l, r_ = (hut(edge_of(hut, 0, e)(3.36), 3.36) for e in (-1.8, 1.8))    # the log over the doorway
+    b.log(l + vec(.08, .26, 0), r_ + vec(-.08, .26, 0), .13, phase="wall", at=.50, n=6, mat="darklog")
     for (a, half, _, z) in WINDOWS:
-        l, r_ = (hut(edge_of(hut, a, e)(z), z) - across(hut, a, z) * .16 + UP * .08 for e in (-half - .3, half + .3))
-        b.log(l, r_, .10, phase="wall", at=.45, n=5, mat="darklog")
+        l, r_ = (hut(v, z + .1) - across(hut, v, z + .1) * .24 for v in (edge_of(hut, a, e)(z) for e in (-half - .22, half + .22)))    # inside the wall
+        b.log(l, r_, .09, phase="wall", at=.45, n=5, mat="darklog")
     n = 11
     for i in range(n):                                                  # the ends of the beams, out under the straw
         a = math.tau * (i + .32) / n
@@ -66,20 +72,21 @@ def the_hut(b):
         b.log(p + o * (far - 1.1), p + o * (far + g.uniform(1.42, 1.66)) - UP * .10, .29, phase="wall", at=.665 + .004 * i, n=8, thin=1.0)
         q = vec(x, y, 7.2) + o * .55
         b.put("pole", tube([p + o * 2.45 + UP * .10, q], [.11, .09], 5, "pole", 2.9), "frame", .47 + .006 * i)
-    loop(b, "rope", ring(HUT, .60, 7.16, 10, .04), .13, 5, "frame", .538)
+    tied(b, ring(HUT, .60, 7.16, 10, .04), .13, .538, "frame")
     top, r = 7.75, 3.55
-    b.straw_cone((x, y, 0), r, WALL + .02, top, rows=5, n=18, torn=True, hours=(.67, .815))
-    bulge = lambda z: r * max(0, 1 - (z - WALL - .02) / (top - WALL - .02)) ** .72  # noqa: E731
-    for k, z in enumerate((5.02, 5.78, 6.46)):                          # thin brown ropes round the straw
-        path = [vec(x, y, 0) + vec(math.cos(a) * (bulge(z + d) + .24), math.sin(a) * (bulge(z + d) + .24), z + d) for i in range(20) for a in [i * math.tau / 20] for d in [.07 * math.sin(a * 2 + k * 1.7)]]
-        loop(b, "rope", path, .062, 5, "trim", .835 + .006 * k)
+    tiers = [(WALL + .02 + (top - WALL) * t, r * (1 - t) ** .72 + .10) for t in (0, .19, .38, .57, .76)] + [(7.14, 1.00)]
+    straw_dome(b, HUT, tiers, n=30, at=lambda t: .67 + .145 * t, ropes=False, hug=True)
+    for k in (1, 2, 3):                                                 # thin brown ropes round the straw, a little askew
+        z, q = tiers[k]
+        tied(b, [vec(x + math.cos(a) * (q + .17), y + math.sin(a) * (q + .17), z + .10 + .07 * math.sin(a * 2 + k * 1.7)) for a in np.arange(24) * math.tau / 24], .05, .835 + .006 * k, mat="brownrope")
     # the great horn, out of the top of the straw
     a, tip, bend = vec(x + .28, y, 6.7), vec(x - 1.45, y - .15, 11.5), vec(.50, 0, .2)
     at = lambda t: a * (1 - t) ** 2 + ((a + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t ** 2  # noqa: E731
     thick = lambda t: .84 * (1 - .74 * t)   # noqa: E731
     b.horn(a, tip, .84, bend, 12, 13, at=.86, sink=.16, blunt=.26)          # its worn tip is round
-    for r_, z in ((.93, 7.36), (.88, 7.50)):
-        loop(b, "rope", ring((x + .32, y), r_, z, 14, .03), .11, 5, "top", .885)
+    for t in (.135, .175):
+        q = at(t)
+        tied(b, ring(q, thick(t) + .09, q[2], 14, .02), .11, .885)
     d = unit(at(.86) - at(.80))
     faces = b.rope(at(.80), d, thick(.80), 3, .13, 9)
     b.put("rope", faces, "ware", .90)
@@ -89,10 +96,10 @@ def the_hut(b):
     cloth(b, knot, knot + vec(-1.25, -.15, -4.4), 1.0, (.55, -.83), .32, 1, .92)
     cloth(b, knot + vec(.05, .10, 0), knot + vec(-.42, .30, -3.5), .75, (.95, .35), .26, 2, .93, n=8, m=3)
     # worn blue paint on the horn: patches that lie on it
-    m = 24
+    m = 36
     turn_ = np.arange(m + 1) * math.tau / m
-    lo = .655 + .030 * np.sin(turn_ * 2 + .6) + .018 * np.sin(turn_ * 5 + 2) + .010 * np.sin(turn_ * 11)
-    hi = .765 + .014 * np.sin(turn_ * 3 + 1) + .010 * np.sin(turn_ * 7)
+    lo = .655 + .030 * np.sin(turn_ * 2 + .6) + .020 * np.sin(turn_ * 5 + 2) + .026 * np.abs(np.sin(turn_ * 8.5)) + .012 * np.sin(turn_ * 18 + 1)
+    hi = .765 + .016 * np.sin(turn_ * 3 + 1) + .014 * np.sin(turn_ * 7) + .012 * np.sin(turn_ * 18)
     bare = np.clip((np.cos(turn_ - 3.6) - .55) * .5, 0, 1)                 # rubbed off on one side
     lo = lo + bare * .5
     first = unit(np.cross(d, UP))
@@ -100,7 +107,7 @@ def the_hut(b):
         e = unit(at(t + .01) - at(t - .01))
         s = unit(first - e * (first @ e))
         o = math.cos(q) * s + math.sin(q) * np.cross(e, s)
-        return at(t) + o * (thick(t) + .020), o
+        return at(t) + o * (thick(t) + .016), o
     for i in range(m):
         if hi[i] - lo[i] < .01 or hi[i + 1] - lo[i + 1] < .01:
             continue
@@ -108,8 +115,8 @@ def the_hut(b):
         for lo0, lo1, hi0, hi1 in [(lo[i], lo[i + 1], hi[i], hi[i + 1])]:
             c = [on(lo0, q[0]), on(lo1, q[1]), on(mix(lo1, hi1, .5), q[1]), on(hi1, q[1]), on(hi0, q[0]), on(mix(lo0, hi0, .5), q[0])]
             for j in ((0, 1, 2), (0, 2, 5), (5, 2, 3), (5, 3, 4)):
-                f = Face([c[k][0] for k in j], [(q[k in (1, 2, 3)] * .3, (lo0, lo1, (lo1 + hi1) / 2, hi1, hi0, (lo0 + hi0) / 2)[k] * 4) for k in j], [c[k][1] for k in j], "cloth")
-                b.put("cloth", [f if f.normal() @ c[0][1] > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "cloth")], "ware", .91)
+                f = Face([c[k][0] for k in j], [(q[k in (1, 2, 3)] * .3, (lo0, lo1, (lo1 + hi1) / 2, hi1, hi0, (lo0 + hi0) / 2)[k] * 4) for k in j], [c[k][1] for k in j], "paint")
+                b.put("paint", [f if f.normal() @ c[0][1] > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "paint")], "ware", .91)
 
 
 def front(b):
@@ -117,8 +124,8 @@ def front(b):
     x, y = HUT
     wide, high = 3.0, 3.25
     lean = lambda s, z, o=0.0: np.array((x + s, min(hut(0, z)[1], hut(.25, z)[1]) - .10 - o, z))  # noqa: E731
-    hole = [lean(e * (wide / 2 + .25), z, -.52) for e, z in ((-1, 0), (1, 0), (1, 3.6), (-1, 3.6))]
-    b.put("void", [Face([hole[0], hole[i], hole[i + 1]], np.full((3, 2), .5), None, "void") for i in (1, 2)], "trim", .68)
+    hole = [lean(e, z, -.52) for e, z in ((-1.6, 0), (1.6, 0), (1.6, 2.4), (1.15, 3.35), (-1.15, 3.35), (-1.6, 2.4))]    # inside the wall, which bends away above
+    b.put("void", [Face([hole[0], hole[i], hole[i + 1]], np.full((3, 2), .5), None, "void") for i in range(1, 5)], "trim", .68)
     g = rnd(8, 1)
     n = 7
     for i in range(n):                                                  # crooked raw planks
@@ -144,18 +151,20 @@ def front(b):
 
 def window(b, a, z, wide, high, at):
     """A square hole behind plates and bars of iron, on the wall of the hut."""
-    o = across(hut, a, z)
-    p = hut(a, z) + o * .10
-    s = unit(np.cross(UP, o))
-    u = np.cross(o, s)
-    q = lambda i, j, k=0.0: p + s * i * wide / 2 + u * j * high / 2 + o * k  # noqa: E731
-    b.put("void", [Face([q(-1.1, -1.1, -.42), q(1.1, -1.1, -.42), q(1.1, 1.1, -.42), q(-1.1, 1.1, -.42)], [(0, 0), (.9, 0), (.9, .9), (0, .9)], None, "void")], "trim", at)
-    for i, j, k, l in ((-1.3, 1.08, 1.3, 1.04), (-1.25, -1.05, 1.25, -1.08)):
-        b.beam("iron", q(i, j), q(k, l), .24, .34, across=u, phase="trim").at = at
-    for i, w in ((-1.22, .40), (1.22, .40)):
-        b.beam("iron", q(i, -1.15, .10), q(i, 1.12, .10), w, .16, across=s, phase="trim").at = at + .004
+    def q(i, j, k=0.0):                                                 # on the wall, whatever way it leans and turns there
+        h = z + j * high / 2
+        v = edge_of(hut, a, i * wide / 2)(h) if i else a
+        return hut(v, h) + across(hut, v, h) * k
+    u, s = unit(q(0, .5) - q(0, -.5)), unit(q(.5, 0) - q(-.5, 0))
+    n = (-1.06, -.36, .36, 1.06)
+    for i, k in zip(n, n[1:]):
+        b.put("void", [Face([q(i, -1.06, -.30), q(k, -1.06, -.30), q(k, 1.06, -.30), q(i, 1.06, -.30)], [(0, 0), (.9, 0), (.9, .9), (0, .9)], None, "void")], "trim", at)
+        for j in (1.08, -1.06):
+            b.beam("iron", q(i * 1.2, j, .02), q(k * 1.2, j - .03 * k, .02), .24, .22, across=u, phase="trim").at = at
+    for i in (-1.2, 1.2):
+        b.beam("iron", q(i, -1.18, .05), q(i, 1.18, .05), .34, .22, across=s, phase="trim").at = at + .004
     for i, w, t in ((-.50, .13, .03), (.02, .30, -.03), (.55, .13, .02)):
-        b.beam("iron", q(i, -1.05, .06), q(i + t, 1.05, .08), w, .08, across=s, phase="trim").at = at + .006
+        b.beam("iron", q(i, -1.05, .02), q(i + t, 1.05, .02), w, .08, across=s, phase="trim").at = at + .006
 
 
 def fire(b, a, z, at):
@@ -213,7 +222,7 @@ def the_vat(b):
     for i in range(5):                                                  # meat and roots in the brew
         a, d = i * 1.3 + .5, r * (.35 + .1 * i)
         b.stone((x + math.cos(a) * d, y + math.sin(a) * d, 3.78), (.22, .15, .20), "darklog", "ware", .90, n=5)
-    for a in (-.35, .30, 1.75, 2.45, 3.35):
+    for a in (-.10, .58, 1.98, 2.72, 3.35):
         o = vec(math.sin(a), -math.cos(a), 0)
         drop(b, "bone", vec(x, y, 3.14) + o * (VAT_R + .24), 1.15, .19, o, at=.925)
     for i, (a, _, z0, z1) in enumerate(FIRES):
@@ -240,9 +249,11 @@ def the_kettle(b):
             p = [c + vec(math.cos(a) * r * (1 + .10 * math.sin((a - a0) / (a1 - a0) * math.pi)), math.sin(a) * r * (1 + .10 * math.sin((a - a0) / (a1 - a0) * math.pi)), z + .05 * (i % 2)) for a in np.linspace(a0, a1, 5)]
             b.put("bone", tube(p, [.13, .105, .10, .105, .13], 5, "bone", cap="ab", cap_mat="bone"), "ware", .77 + .004 * i + .02 * k)
     open_turned(b, "clay", (x, y, 0), [(1.46, .0), (1.52, .26), (1.70, .42), (2.05, .47), (2.40, .50), (2.52, .66)], 14, "trim", solid=False).at = .785
-    b.put("clay", tube([vec(VAT[0] + VAT_R - .25, y + .12, 1.98), vec(x - .9, y + .05, 1.98), vec(x - .2, y, 1.98)], [.38, .35, .34], 10, "clay"), "trim", .79)
-    for q, r in ((VAT[0] + VAT_R + .10, .50), (VAT[0] + VAT_R + .42, .46)):
-        open_turned(b, "iron", (q, y + .11, 1.98), [(-.09, r - .06), (-.07, r), (.07, r), (.09, r - .06)], 10, "trim", axis=(1, 0, 0), solid=False).at = .80
+    v = vec(*VAT, 1.98)
+    d = unit(c + UP * 1.98 - v)                                         # the pipe from the vat, with its two iron flanges
+    b.put("clay", tube([v + d * (VAT_R - .25), c + UP * 1.98 - d * .9, c + UP * 1.98 - d * .2], [.38, .35, .34], 10, "clay"), "trim", .79)
+    for q, r in ((VAT_R + .10, .52), (VAT_R + .58, .47)):
+        open_turned(b, "iron", v + d * q, [(-.09, r - .06), (-.07, r), (.07, r), (.09, r - .06)], 10, "trim", axis=d, solid=False).at = .80
     out = [(2.30, .30), (2.42, .62), (2.72, .98), (3.15, 1.20), (3.52, 1.25), (3.60, 1.33)]
     open_turned(b, "iron", (x, y, 0), out, 18, "trim", solid=False).at = .81
     open_turned(b, "paint", (x, y, 0), [(3.60, 1.33), (3.67, 1.36), (3.73, 1.28), (3.70, 1.13), (3.55, 1.08)], 18, "trim", solid=False).at = .82
@@ -252,7 +263,7 @@ def the_kettle(b):
     b.put("iron", tube([a, a + vec(.62, 0, 0)], [.10, .10], 6, "iron", cap="b", cap_mat="iron") + tube([a + vec(.55, 0, .16), a + vec(.55, 0, -.62)], [.10, .09], 6, "iron", cap="ab", cap_mat="iron")
           + tube([a + vec(.50, 0, -.52), a + vec(.90, 0, -.52)], [.07, .07], 6, "iron"), "ware", .84)
     e = a + vec(.85, 0, -.52)
-    b.log(e, e + vec(.62, 0, .02), .15, phase="ware", at=.842, mat="pole", n=8, thin=1.15)
+    b.log(e, e + vec(.50, 0, .02), .15, phase="ware", at=.842, mat="pole", n=8, thin=1.15)
 
 
 def make(level):
