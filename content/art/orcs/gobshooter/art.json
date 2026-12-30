@@ -112,7 +112,7 @@
     },
     "views/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -158,6 +158,671 @@
           "verdict": {
             "result": "pass",
             "reason": "No right side: it is the left one mirrored but for the crank, which is only on the left. Its goblin is the Goblin"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:09:17.929Z",
+          "author": "claude",
+          "note": "Whole machine from five sides without perspective, one size for all, and four sides of the bare frame, all from one solid. Wheel 0.94 m, bow 2.8 m, 4.0 m long: v001 did not agree with itself on the length",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 604725,
+              "sha256": "0604075ef3cd09bd1a4ee764924db678eba0a0e973d5f7d2c6f4f6a494912855"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 828308,
+              "sha256": "bac085adeee38b75c6a4cb22fb6ebbd31f851d03ff5080a08f478f9d716b3573"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 605850,
+              "sha256": "442e7ab43328962983d48ad93f1e97aaf1799f62ca87086f7d90b9a2e62c4eae"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 830608,
+              "sha256": "a892c0aab34ccf580129f404b5db9f566c2ad743f09cc9e0bad366d4fd58969c"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1040042,
+              "sha256": "9db23e68f27c502ec1c965c9db7ef6d9298d2e93db990442c8bb31051bc6b181"
+            },
+            {
+              "name": "frame-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 223028,
+              "sha256": "e86c31071ebdc4b7d82447ce891803532a20cec78d50f715c9050a2fd167879c"
+            },
+            {
+              "name": "frame-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 229343,
+              "sha256": "507faa8250428d976ba46b84661be710558944f4cb01ef805125f438aa90b735"
+            },
+            {
+              "name": "frame-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527695,
+              "sha256": "d8c53258730cc47de8e9258dd85dabe791b6a87f0a05dd97d9e70a65c76c7c69"
+            },
+            {
+              "name": "frame-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 535870,
+              "sha256": "f9037914fed170f5e3da7bd27bea546a993f1142cd60fe78e29bbdbfe2915735"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:54:06.654Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189266,
+              "sha256": "ad280f87b793afab75a916abe5d38c59a446bcf25b8da523b98e56eb78b773ea"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94968,
+              "sha256": "f496eab8a654c021ac8408ea8c046d6fe2ede74ff7aff06c2641b53538d9eb03"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69672,
+              "sha256": "497bfc76b8d57826c37466aa2fc91e2d0ffb2f434836876ef2d3af9e98f67f54"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 34936,
+              "sha256": "ad0c25c3e9e3b4389a34d3cd4fec0e57f0579e2014c03fdf9c39d6da3916ae6b"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 131842,
+              "sha256": "671744d59aed9940e17247632e9283b81a76f35b7980ad763edb768aa4395097"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 69722,
+              "sha256": "c7f8d5fd6877621441f8376a86b9e107e917ef076d8b5e74063df63e048ce0bc"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All three WBC2 lines, recipe D, words, lengths and loudness fit the originals and the other units; no person heard it",
+            "date": "2026-12-30T13:56:31.522Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:17.308Z",
+          "author": "claude",
+          "note": "The frame without its moving parts: beam with groove, bow clamp, axle, cheeks of the winch, tail foot",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 773886,
+              "sha256": "31600e1851bd152e60bbfe69cedf31af796ffed6b3fad5195b722e4b8a32734d"
+            },
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 229343,
+              "sha256": "507faa8250428d976ba46b84661be710558944f4cb01ef805125f438aa90b735"
+            },
+            {
+              "name": "body-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527695,
+              "sha256": "d8c53258730cc47de8e9258dd85dabe791b6a87f0a05dd97d9e70a65c76c7c69"
+            },
+            {
+              "name": "body-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 783271,
+              "sha256": "85239a9754c247522933da7564ee77e587ce7154bd5c28973b29141a830a9242"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:19.395Z",
+          "author": "claude",
+          "note": "The left wheel; the right one is a copy turned round. Inner face ours",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1217726,
+              "sha256": "637c371ca3fb173c8828111bc7f979a262049ad7c1c20e6dccd3016cd1e477f8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:19.570Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1212422,
+              "sha256": "129b4ac2398e99759f9b81e9591ed4361683fd6fa0a77b8d3219121fb950373e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2427313,
+              "sha256": "5ee44737e7f60bf6b474c53e913c313eb8213fb139776b63edbaf2d7354cf619"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1205654,
+              "sha256": "fb7a464dd5ffa314f39500591d95f607d7f1bfd0edfd48f759aba72dea7cd841"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2335090,
+              "sha256": "8644916c06ff47ac993ef5d242ce9a7c5f0d49225ff2ccf7c01e0d2dece37d8e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/bow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:20.285Z",
+          "author": "claude",
+          "note": "Horn limbs, hemp bindings, balls and both strings, drawn back to the seat",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 298634,
+              "sha256": "7b266ff01ca4f118e53b7e6f4c8587fc92ebd980c07359bde062f10858de4f70"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/bow": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:20.524Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 300175,
+              "sha256": "b98e00361d248bf32be456671355464c124c176ccc9a51267d0da7243201aee6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 170068,
+              "sha256": "fb404b6a4a672fab5847788dfb6dac501f13cc58172a2bdf971920a360d760dd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 310130,
+              "sha256": "e2d76784f52371c7c1306c8c286acd15edb823ccd9dce09547a5b64f6536b7f4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 173778,
+              "sha256": "d520e0953a8c5742f1ff8c9f9b047633d7296d6d82907000984f7af66704edf5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/bow@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/winch": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:21.179Z",
+          "author": "claude",
+          "note": "Drum with hemp rope, two toothed wheels, one crank on the left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-winch.png",
+              "kind": "image",
+              "store": "content",
+              "size": 643767,
+              "sha256": "3ad55f6af4d1010949011c95e3d52822f2057a07d1aa1b679f570f8de1d6bccd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/winch": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:21.384Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 521924,
+              "sha256": "54e651381ca7dad395f3e4374a60ac380f05b99aa46c027733e4ca19cf7b3692"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 388685,
+              "sha256": "697a901c3057f067cecac63ad1452dad7ee21ba25a9625c974eba7ceb01f34b0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 517765,
+              "sha256": "7df66ecb17856a6c9fea9ca7b8b9679016e5de307805c587a40d93584de65c99"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 372503,
+              "sha256": "8c64df420bce3b55dac086452f992ac2843fa94d7f53a3980a44fa305f5f86b8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/winch@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/seat": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:22.165Z",
+          "author": "claude",
+          "note": "Leather seat with its blue cloth, on the block that slides in the groove, with the tow rope",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-seat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 929433,
+              "sha256": "9aa779e9e72375c04fea903d7674ba9c2fafa889142a6ea93986ba644bcb3bef"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/seat": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:22.350Z",
+          "author": "claude",
+          "note": "Four sides without perspective, one size for all, from the same solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1077980,
+              "sha256": "5cf4ae6dc7808c8f886ab520f5a73b520ae0887402b0bc60332a76ce7f957fc6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 958879,
+              "sha256": "4f173ee0a7d2153d8a742c8b957bed074e5fc3050437f7bf1a3fe7589a8a88df"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1082098,
+              "sha256": "d716bc2657c945260ca8ed13358c20a94fea2a010a1a8b80a42ffc616ab31cf0"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 949882,
+              "sha256": "ed1369facef85cdcf3ac442decff821bf7ac60eed5f024e76bfaf8cf95f48b1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/seat@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/goblin": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:22.978Z",
+          "author": "claude",
+          "note": "The body of the Goblin, unchanged; here he sits, without his club",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1161275,
+              "sha256": "82497b4514f6575e8bde3d1a80cb9178c2d691415f34167d19e8a5a0fc4606b8"
+            }
+          ],
+          "tool": {
+            "reused": "orcs/goblin concept/body@v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/goblin": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:09:23.183Z",
+          "author": "claude",
+          "note": "The four sides of the Goblin, unchanged",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1161275,
+              "sha256": "82497b4514f6575e8bde3d1a80cb9178c2d691415f34167d19e8a5a0fc4606b8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 781564,
+              "sha256": "37145db41fdc50a708cd2162db810943466c09d810af665c2edfac94d07c0385"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1146786,
+              "sha256": "2ed13f3f9928b8d55d3f7a9c8b625938f3f3b37727e21a7f5546d213194d5fc2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807674,
+              "sha256": "1ec7e3016296e0dbcc7df311f0e691a38b6d5dcc2eeae150840ecdad5765ca46"
+            }
+          ],
+          "tool": {
+            "reused": "orcs/goblin views/body@v001"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
           },
           "sources": [
             "concept/character@v001"

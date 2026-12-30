@@ -28,7 +28,7 @@ result approved by a new `art-reviewer`.
   high detail model and its renders are the four views, so the sides agree by construction. No Tripo credits.
 - `views/body` v001 (approved by the owner) has no right side, and its pictures disagree: the machine is 4.3 wheels long from the side and
   6.7 from above. Ours: wheel 0.94 m, bow 2.8 m (3 wheels, as its front and top say), 4.0 m long (as its side says).
-- WBC2 shot (`ASGSf.RLE`): the goblin throws up his arm, the bow closes, the seat runs down the groove to the bow, the whole machine tips over
+- WBC2 shot (`ASGSf.RLE`): the goblin waves his club over his head (the approved concept has no club: he waves his fist), the bow closes, the seat runs down the groove to the bow, the whole machine tips over
   its wheels, the goblin is gone, it falls back, the empty seat is pulled back and a goblin sits there again. Death is a cloud of dust.
 
 ## Reuse check
@@ -37,12 +37,15 @@ result approved by a new `art-reviewer`.
 |---|---|---|
 | Goblin with cap, jerkin, shoulder flaps, back patch, belt, breeches | reuse, seated by his bones, fewer triangles | `orcs/goblin model/body@v003` (detail), `model/light@v003`, `rig/body@v001` |
 | Two wheels | adapt in Blender | shape of `dwarves/ballista model/wheel@v001`: narrower, tread of iron, wood, iron, radial planks, big iron hub with the end of the axle |
-| Bow of horn with rope rings, knobs and string | new, in Blender, no credits | limb, binding and string built the way of `dwarves/ballista model/bow@v001`; horn, balls at the tips and size are its own |
-| Winch: two gear wheels, drum with rope, crank | new, in Blender, no credits | no gear wheel exists; `ballista` and `asca model/winch` have only a roller |
+| Bow of horn with rope rings, knobs and string | new, in Blender, no credits | code for limb, binding and string of `dwarves/ballista model/bow@v001`; horn, balls at the tips and size are its own |
+| Winch: two gear wheels, drum with rope, crank | adapt | `common/ore-mine model/body@v001`, group `roller` of `hoist()` (drum and two wheels of 20 teeth), scaled .66, pitted iron, hemp on the drum; crank of `dwarves/ballista model/winch@v001` |
 | Beam with rails, lozenge plates and nails, nose with bow clamp, axle, tail foot | new, in Blender, no credits | nothing like it exists |
 | Seat of orange leather with the blue cloth | new, in Blender, no credits | no seat exists |
 | Bones and clips of the machine | adapt | `dwarves/ballista rig/body` (`root`, `body`, `wheel_*`, `winch`, `bow_*`, `string`), clips in `animation/` |
 | Goblin in flight | adapt | the same light goblin in a flying pose |
+
+Reviewer: every part agreed but the winch, proposed as `new`; it became `adapt`, as they asked (that row was not reviewed again). The string is tied to the sides of the seat, as in
+the approved views.
 
 ## State
 
