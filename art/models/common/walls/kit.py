@@ -671,7 +671,10 @@ def sides():
     return [("Post", move(-10.2)), ("Free", move(-3.2)), ("Free", move(3.4, turn=-90)), ("Post", move(10.2, turn=90))]
 
 
-def yard():
+def yard(gate=False):
     """A bent wall as on the in-game picture of the approved concept of the bone wall; a block turns with its wall, as in the match."""
+    if gate:
+        w = OPEN
+        return [("Post", move(-14)), ("Section", move(-10)), ("Post", move(-6)), ("Gate", move()), ("Leaf", move(-w, .35, turn=62)), ("Leaf", move(w, .35, turn=118)), ("Post", move(6)), ("Section", move(6, 4, turn=90)), ("Section", move(6, 8, turn=90)), ("Post", move(6, 12, turn=90))]
     made = [("Post", move(-10)), ("Post", move(6)), ("Post", move(6, 12, turn=90))]
     return made + [("Section", move(x)) for x in (-6, -2, 2)] + [("Section", move(6, y, turn=90)) for y in (4, 8)]

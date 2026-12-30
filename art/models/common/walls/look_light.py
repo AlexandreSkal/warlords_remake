@@ -76,7 +76,7 @@ def model(name):
 
 
 def put(what):
-    for o in [o for o in scene.collection.objects if o.type == "MESH"]:
+    for o in [o for o in scene.collection.objects if o.type == "MESH" and not o.name.startswith(("ground", "figure"))]:
         bpy.data.objects.remove(o)
     for name, matrix in what:
         me = model(name)
@@ -152,13 +152,16 @@ def ground():
 
 def film():
     global AT
+    land = None  # the bone wall is filmed on the ground, bent and with its gate
     scene.cycles.samples, scene.render.film_transparent = 8, False
     back.inputs[0].default_value, back.inputs[1].default_value = (.5, .6, .45, 1), .6
-    for frame in range(FRAMES):
+    first, last = map(int, os.environ.get("FILM", f"0 {FRAMES}").split())  # a part of it, to draw two side by side
+    for frame in range(first, last):
         AT = min(1, frame / (FRAMES * .75))
         AT = None if AT == 1 else AT
         DATA.clear()
-        put(kit.scene(KIND, False))
+        put(kit.yard(True) if KIND == "bone" else kit.scene(KIND, False))
+        land = land or (KIND == "bone" and ground())
         scene.render.filepath = f"{OUT}/film-{KIND}/{frame:03d}.png"
         bpy.ops.render.render(write_still=True)
 
@@ -204,6 +207,8 @@ for view in VIEWS:
         wide = 14 if view in ("left", "right") else 42
         if view in ("game", "film"):
             pitch, tall, mid = 38, 16, (0, 0, 2.5)
+        if view == "film" and KIND == "bone":
+            turn, wide, tall, mid = -25, 40, 22.5, (-3, 6, 1.5)
     a, p, s = math.radians(turn), math.radians(pitch), math.radians(turn - 40)
     way = Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p)))
     eye.location, eye.rotation_euler = Vector(mid) + way * 60, way.to_track_quat("Z", "Y").to_euler()
