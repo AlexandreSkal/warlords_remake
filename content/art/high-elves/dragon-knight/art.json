@@ -1,0 +1,730 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "dragon-knight",
+  "name": "Dragon Knight",
+  "unitId": "dragon-knight",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.419Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3885294,
+              "sha256": "1b7da018125971f584150d1d81a6dd2027cd1cba5e29d2b18e3f7e82b8d86ec2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2846288,
+              "sha256": "2c94a886ecb134e8ea61ba67bb289f6e34f66afab324ada8d408ffed80a36149"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: winged mask and mail on the horse, blue crest, kite shield; armour of the horse apart for the shared horse"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Cavalo de Elmo Alado"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.531Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2200619,
+              "sha256": "1b6f59da480160a881720e06ffb49d4c04a1371c87e585600ce56edf4f438f00"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3885294,
+              "sha256": "1b7da018125971f584150d1d81a6dd2027cd1cba5e29d2b18e3f7e82b8d86ec2"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2846288,
+              "sha256": "2c94a886ecb134e8ea61ba67bb289f6e34f66afab324ada8d408ffed80a36149"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: winged mask and mail on the horse, blue crest, kite shield; armour of the horse apart for the shared horse"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.694Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1260831,
+              "sha256": "0c8fb7eebaf360288285c95b1ee0e278a5d1b8f634ab03e2b9e522e1111c5dc1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.752Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1260831,
+              "sha256": "0c8fb7eebaf360288285c95b1ee0e278a5d1b8f634ab03e2b9e522e1111c5dc1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 791826,
+              "sha256": "f866fd989a26e7976b009b3129ada8a5800ff75e6429e055bd11445ad24ba6ea"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1184920,
+              "sha256": "616492293f15db3e0fcf9fc4d4132a363af710ea45b4aa242cc659598a83bf94"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 790469,
+              "sha256": "622b193717de93bcd7822f7b1ed6d85bb40f0abdd4f1cd22c348a888013fa899"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:19.999Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-helmet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1250767,
+              "sha256": "c83ed46c54bad969550e9aee328db2c4b57897847e4701ceb48a7205c90a15ae"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/helmet": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.060Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1250767,
+              "sha256": "c83ed46c54bad969550e9aee328db2c4b57897847e4701ceb48a7205c90a15ae"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2176766,
+              "sha256": "8aa79d53c03ab3bdf48f1e076fc8eead5ddfb204c56e0c0c3559828b4c1dee49"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/horse": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.178Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-horse.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1052804,
+              "sha256": "04e566f956610cba6f8621824ce7443a8eeb6bc474b06144fdc08bf5bd2184c4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/horse": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.236Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1052804,
+              "sha256": "04e566f956610cba6f8621824ce7443a8eeb6bc474b06144fdc08bf5bd2184c4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2051847,
+              "sha256": "bce64308638f7aabf104db83c78523713d9b0988ce1e324e35da0c4fc7199ca8"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1012935,
+              "sha256": "40ace99eef9ce2fdd3d7ccb6b5cea2b7ba1dad7575c4b6b144d44d1428f9ed11"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/horse-cloth": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.420Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-horse-cloth.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1502409,
+              "sha256": "8b5d66c21c6ecb7e073069ee7e99694a5912ac7976548264c75d6539b463cadf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/horse-cloth": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.471Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1502409,
+              "sha256": "8b5d66c21c6ecb7e073069ee7e99694a5912ac7976548264c75d6539b463cadf"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1411748,
+              "sha256": "21b7a2439d2871f2d63787f716a5e5b94cab6b33cf2e7207328d234430dba5f0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/horse-mail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.597Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-horse-mail.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1738974,
+              "sha256": "475abf0c8ee808b0786255e920df4e9fb905c18b7dc21b89b4dd3a460e40bdcc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/horse-mail": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.656Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1738974,
+              "sha256": "475abf0c8ee808b0786255e920df4e9fb905c18b7dc21b89b4dd3a460e40bdcc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1677004,
+              "sha256": "b94afd63aaae94327c6e069d5411c63994c4af706fe2b0d4516fb49d7c51e041"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/horse-mask": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.797Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-horse-mask.png",
+              "kind": "image",
+              "store": "content",
+              "size": 785479,
+              "sha256": "777b82896ed953b4937fbd2e2e34fd415cf7f1c746a194197caaad303aa4d15a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/horse-mask": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.866Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 785479,
+              "sha256": "777b82896ed953b4937fbd2e2e34fd415cf7f1c746a194197caaad303aa4d15a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 799714,
+              "sha256": "59364fda2223ad3b50de9ddb0abc68b815f4583b02e3f3f650d776de4691e471"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/saddle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:20.984Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-saddle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1516301,
+              "sha256": "5ecf38e4a04e4a1506e1ad776b1753da52703dfd8a65c80055f296b65ba07bb9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/saddle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:21.050Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1516301,
+              "sha256": "5ecf38e4a04e4a1506e1ad776b1753da52703dfd8a65c80055f296b65ba07bb9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:21.115Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1359189,
+              "sha256": "0f57dbd658ff4cc172d53715d57a711767285f1874d631091d52efcacda40a87"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:21.174Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1359189,
+              "sha256": "0f57dbd658ff4cc172d53715d57a711767285f1874d631091d52efcacda40a87"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347633,
+              "sha256": "624ca20cbf6353356dfa674764c7542f75546e2c5cba521173a8508b355bff96"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1516146,
+              "sha256": "7e891dca5ef65fc234b37a4d52aa6c73c98732fd31ed09880f6c3539744ec948"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:21.370Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sword.png",
+              "kind": "image",
+              "store": "content",
+              "size": 316109,
+              "sha256": "baa1fd77603324753ac91b57c09117e9299890fe34bb86e8b020cc91ad76f145"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:21.433Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 316109,
+              "sha256": "baa1fd77603324753ac91b57c09117e9299890fe34bb86e8b020cc91ad76f145"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
