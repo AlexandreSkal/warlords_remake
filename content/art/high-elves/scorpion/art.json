@@ -157,6 +157,30 @@
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:51:11.850Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 956725,
+              "sha256": "702b2556bded155d5ac1271c533d761388acbbebba9bc031d21032079e6f99e3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four rows of six bolts"
+          }
         }
       ]
     },
@@ -212,6 +236,51 @@
           "sources": [
             "concept/character@v002"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:51:11.628Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 956725,
+              "sha256": "702b2556bded155d5ac1271c533d761388acbbebba9bc031d21032079e6f99e3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1452131,
+              "sha256": "3db2ea8fc294d5455e3a036cb642ce4dbf1a36d297969220a4749ddde155aa21"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 907396,
+              "sha256": "b1849cdc4d60d1b5cb64bd74d0135dda1a27660d985f65a10a5bd6ed45224c9f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367570,
+              "sha256": "c592d4b4d5384e00b61303d7fcaa0dccb0ec1c59fb115571d397473038d73a90"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four rows of six bolts, as on the sheet"
+          }
         }
       ]
     }

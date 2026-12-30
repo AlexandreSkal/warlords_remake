@@ -42,6 +42,5 @@ else:   # corrections of T632: a new version of the concept, the views stay and 
             for s,x in slots(u).items():
                 if s.startswith('views/'): art('link','high-elves',u,*s.split('/'),x['versions'][-1]['id'],'concept/character@'+v)
         else:
-            subprocess.run([sys.executable,H+'/cut.py','views',u,'scorpion-views-count.jpg','body','front,left,back,right'],check=True)
             put(u,'views','body',[f'{M}hub/{u}/body/{n}.png' for n in ('front','left','back','right')],'Four rows of six bolts, as on the sheet',True)
             shutil.copy(f'{M}hub/{u}/body/front.png',f'{M}hub/{u}/body-tpose-front.png'); put(u,'concept','body',[f'{M}hub/{u}/body-tpose-front.png'],'Four rows of six bolts',True)

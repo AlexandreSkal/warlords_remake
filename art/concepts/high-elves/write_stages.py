@@ -29,7 +29,10 @@ SITE={
  'the slim round tower stands to two thirds of its height, open at the top and dark inside, without golden bands; the small pointed door frame in bare stone with a timber support, no leaf; two level rings of plank walkway on few thick poles with two ladders; NO roof, NO blue ring; the golden spire lies on a wooden cradle at the left')}
 EDGE='Unfinished walls END IN STONES: the open top is a clean stepped edge of single squared pale limestone blocks, seen from above as two stones thick with mortar between. Never torn, melted or crumbling.'
 def site(u,s):
-    code,n,what,size,_=B[u]
+    code,n,what,size,_=B[u]; tree=u=='tree-of-gold'
+    edge='NOTHING IS BUILT OF STONE HERE: no wall, no ring of masonry, no foundation, no steps of stone. The tree grows out of plain trodden earth; the only stones are the five standing stones.' if tree else EDGE
+    crane=CRANE.replace('a net of cut stones','one of the standing stones hanging in straps') if tree else CRANE
+    stock='squared timber in one straight pile at the front left; no cut stones, no heaps, no debris' if tree else STOCK
     return f'''SUBJECT: a CONSTRUCTION STAGE of the {n} OF THE HIGH ELVES, {what}, for a dark, realistic, grown-up fantasy real-time strategy game. A real, well-run medieval building site by master masons: believable and ORDERLY.
 
 REFERENCE
@@ -37,9 +40,9 @@ Image 1 is the FINISHED building, three views. The unfinished one has the same f
 
 {FAM}
 THIS IS STAGE {s} OF 3, {'FOUNDATION, one third of the work' if s==1 else 'HALF BUILT, two thirds of the work'}: {SITE[u][s-1]}.
-{EDGE}
-CRANE: {CRANE}.
-STOCK: {STOCK}.
+{edge}
+CRANE: {crane}.
+STOCK: {stock}.
 NOTHING BLUE yet: the team colour comes last.
 Size: about {size} when finished; a man is 1.85 m. Few big clear shapes that read from high above.
 
@@ -189,10 +192,6 @@ Orthographic elevations like an architect's drawing: camera level, no perspectiv
 
 PICTURE: wide 16:9, everything whole with a margin and clear white space between. Plain pure white background, no ground, no people, no shadow, flat even light, no text, no labels.
 '''}
-SCORPION='''Edit image 1, four straight views of one war machine. Keep everything exactly as it is: the four figures, their places, sizes, wood, wheels, winch, lever, bolts seen from the side, white background.
-
-ONE CHANGE ONLY, in the figure at the upper left (the FRONT view): the bolts in the rack. Now they stand in rows of seven. They must stand in FOUR rows of SIX: 24 steel points in all, a regular grid of 6 columns and 4 rows, all columns at the same distance, the outer columns where the outer columns are now. Count them: six across, four down.
-'''
 def write(p,t):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(t)
 if __name__=='__main__':
@@ -206,12 +205,10 @@ if __name__=='__main__':
         t=' The small turret of the front left stands nearer to the {} edge, that of the back right nearer to the {} edge.' if l>3 else '{}{}'
         write(p+'-sides-prompt.txt',straight('WHITE TOWER',f'level {l}',[SEEN['WHITE TOWER'][0]+t.format(*(('left','right') if l>3 else ('',''))),SEEN['WHITE TOWER'][1]+t.format(*(('right','left') if l>3 else ('','')))],'Every storey, crown and roof line at the same height in all four.'))
     for k,t in walls.items(): write(f'{H}/walls/{k}-prompt.txt',t)
-    write(f'{H}/scorpion/views-count-prompt.txt',SCORPION)
     if sys.argv[1:2]==['jobs']:
         M=sys.argv[2].rstrip('/'); R=M+'/refs'; second=sys.argv[3]=='second'
         def job(tag,prompt,refs): print(f'{tag}|{H}/{prompt}-prompt.txt|{M}/{tag}.jpg|'+' '.join(refs))
         if not second:
-            job('scorpion-views-count','scorpion/views-count',[M+'/scorpion-views.jpg'])
             job('walls-sheet','walls/sheet',[R+'/wall-sheet.jpg',R+'/white-tower-sheet.jpg'])
             job('white-tower-level-2','white-tower/level-2',[R+'/white-tower-sheet.jpg',R+'/BKE1.jpg'])
             for u in NAMES:
