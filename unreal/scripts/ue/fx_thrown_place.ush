@@ -11,6 +11,10 @@ float turns = Form.w * part, after = saturate((Time - Birth.w - ends) / Falls);
 float slide = 1.0 - (1.0 - after) * (1.0 - after);
 at = lerp(at, Rest.xyz, float3(slide, slide, after * after)) + float3(0, 0, 45.0 * after * (1.0 - after));
 turns = lerp(turns, round(turns), slide);
+// He sits when he is shot: he leaves upright, over the back of the seat, and stretches out at once.
+float stands = 1.0 - smoothstep(0.0, 0.16, Time - Birth.w);
+turns -= 0.25 * stands;
+at.z += 38.0 * stands;
 // He becomes limp: legs, chest, head and arms sink from the pose of the flight to the ground.
 float sink = 19.0 * smoothstep(10.0, 40.0, -local.y) + 11.0 * smoothstep(0.0, 45.0, local.y) + 13.0 * smoothstep(12.0, 24.0, abs(local.x)) * smoothstep(15.0, 35.0, local.y);
 local.z = max(local.z - sink * slide, min(local.z, -25.5));

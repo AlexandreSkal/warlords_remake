@@ -9,14 +9,14 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
-/** The Gobshooter throws a goblin on the frame his seat is empty, 22 of 51, and he bursts as a stone (T675). */
+/** The Gobshooter throws a goblin on the last frame he sits there, 21 of 51, and he bursts as a stone (T675). */
 WAR_TEST(FWarGobshooterShotTest, "Gobshooter.Shot")
 bool FWarGobshooterShotTest::RunTest(const FString&)
 {
 	FWarTestWorld Test;
 	UWarUnit* Machine = Test.Unit(TEXT("gobshooter"), 1, 0.f, 0.f);
 	const FWarFighter Now = Test.World->GetSubsystem<UWarCombat>()->Fighter(*Machine);
-	TestTrue(TEXT("he leaves with its clip"), FMath::IsNearlyEqual(Now.Arms->Contact, 21.f / 50.f, 0.001f));
+	TestTrue(TEXT("he leaves with its clip"), FMath::IsNearlyEqual(Now.Arms->Contact, 20.f / 50.f, 0.001f));
 	if (!TestTrue(TEXT("a goblin is what flies"), Now.Arms->Missile && Now.Arms->Missile->Id == TEXT("goblin"))) { return false; }
 	TestTrue(TEXT("7 cells a second, in an arc"), FMath::IsNearlyEqual(Now.Arms->Missile->Speed, 7.f * War::Cell, 0.1f) && Now.Arms->Missile->Arc > 0.f);
 	TestTrue(TEXT("he hurts those around him too, and nobody who flies"), Now.Arms->Missile->bBursts && !Now.Arms->bAir);
