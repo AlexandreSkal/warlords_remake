@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048] [head=1.6] [bake=high.glb] [add=parts.glb] [flat=y0:y1:z0:z1] [skin=y:z0:z1] [band=y0:y1] [more=y,z,radius,gain] [near=.8] [face=.15] [hands=1.2 or .38:1.2]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048] [head=1.6] [bake=high.glb] [add=parts.glb] [flat=y0:y1:z0:z1] [skin=y:z0:z1] [band=y0:y1] [more=y,z,radius,gain ...] [near=.8] [face=.15] [hands=1.2 or .38:1.2]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -9,7 +9,8 @@ the cloth of the team gets the blue of the race. A weapon is reduced as it is an
 the reduced body as they are; `flat` lays loose small things on the front, both sides, on what is behind them, in the measures of the model (T674).
 `skin` bakes the neck up to y off the middle, between two heights, without what is black: locks of hair before it leave torn patches on it.
 `band` makes one smooth sleeve of the wrists between y0 and y1 off the middle, rims and gaps under them too.
-`more` keeps more triangles in a ball on the front of both sides, y off the middle, for tusks that would break (Orc, T668).
+`more` keeps more triangles in a ball on the front of both sides, y off the middle, one ball when y is 0, as often as
+needed (tusks, eyes and nose of the Orc, T668).
 Axes: front +X, up +Z. Writes <piece>-light.glb and .blend, prints STATS.
 """
 import os
@@ -130,7 +131,7 @@ if body:
 for a in args:
     if a.startswith('more='):
         y, z, radius, gain = map(float, a[5:].split(',')); v = np.array([v.co for v in low.data.vertices])
-        for o in (1, -1): k = np.hypot(v[:, 1] - o * y, v[:, 2] - z) < radius / 3; warps.insert(0, Ball((v[k, 0].max() - radius / 4, o * y, z), radius, gain))
+        for o in (1, -1) if y else (1,): k = np.hypot(v[:, 1] - o * y, v[:, 2] - z) < radius / 3; warps.insert(0, Ball((v[k, 0].max() - radius / 4, o * y, z), radius, gain))
 for q in warps: move(q.go)
 m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)
 bpy.ops.object.modifier_apply(modifier='d')

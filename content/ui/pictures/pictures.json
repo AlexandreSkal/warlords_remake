@@ -337,6 +337,10 @@
     "giant": {
       "art": "orcs/giant",
       "painted": true
+    },
+    "orc": {
+      "art": "orcs/orc",
+      "painted": true
     }
   }
 }
