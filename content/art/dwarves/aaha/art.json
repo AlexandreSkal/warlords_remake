@@ -57,9 +57,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T13:12:36.714Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -229,8 +226,8 @@
       "title": "Conceito final"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -360,7 +357,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 8 WBC2 lines are there with the same words; rhythm as the originals, all at -18 LUFS, nothing clipped, recipe D. Measured, not heard by a person.",
+            "date": "2026-12-30T13:17:07.735Z"
+          }
         }
       ],
       "title": "Voice"
