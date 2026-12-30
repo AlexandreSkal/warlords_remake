@@ -14,7 +14,6 @@
 #include "RTSUnitMovement.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
-#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "RTSBuilding.h"

@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: red and golden feathers, blue collar, flame crest"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:14.035Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1617079,
+              "sha256": "d20fe37ef1c8c5afb394eccf51fbc6fa54c8751094cdcf1e38bfb26205b33c21"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2461077,
+              "sha256": "a035f11e5058bdfa5f488bf1a59d4f8e73b093530487ca8bc1ca4949b7182b92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2994495,
+              "sha256": "54d7868001d318b1a7d978aab842ae32c7686ed7c44d1610612f4a2bb6794f03"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -170,7 +208,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }

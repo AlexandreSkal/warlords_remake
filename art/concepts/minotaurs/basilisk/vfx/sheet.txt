@@ -1,0 +1,8 @@
+A sheet for the special effect of one attack in our strategy game: the GAZE of the Basilisk, a stone lizard whose look turns enemies to stone. Wide 16:9, plain dark grey-brown ground and backdrop, one row of FOUR moments from left to right, all in one and the same scale and from the same side, thin even gaps between them, no frames.
+subject-1.png is the DESIGN of the Basilisk: every one looks exactly like it. subject-2.png is an approved battle picture: take from it the kind of effect, the narrow pale gaze and the skeleton warriors.
+1. BORN: the Basilisk lifts its head and stares; both eyes flare strongly red, a small red glow on the snout, no beam yet.
+2. TRAVELS: a narrow streak of pale grey-white light goes from the eyes, thin as a finger at the eye and as wide as a hand at its front, red only in the first hand's breadth at the eye; fine stone dust drifts out of it.
+3. HITS: it strikes the breast of a skeleton warrior: a short pale flash, grey stone dust and small stone chips fly off, a grey crust spreads from the place that was hit. Not wider than the warrior. The warrior can still be read.
+4. LEAVES: the warrior who is killed stands as grey stone for a moment, cracks and falls apart into a small heap of grey stones and dust, no wider than he was.
+Photographed realism, natural proportions, warm low light on the figures, the effect the brightest thing. No flames, no lightning, no smoke clouds, no text, no numbers, no logo, no interface.
+Save the picture as out.png in this folder, 1672 x 941 or larger.
