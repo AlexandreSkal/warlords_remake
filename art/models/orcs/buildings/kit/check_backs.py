@@ -31,11 +31,11 @@ for file in sys.argv[sys.argv.index("--") + 1:]:
             for u in np.arange(-16, 16, .16):
                 for v in np.arange(-16, 16, .16):
                     start = np.array((0, 0, 5.0)) + x * u + y * v - look * 40
-                    _, _, i, _ = tree.ray_cast(Vector(start), Vector(look))
+                    spot, _, i, _ = tree.ray_cast(Vector(start), Vector(look))
                     if i is None:
                         continue
                     rays += 1
-                    if normal[i] @ look > .02 and i not in both:
+                    if normal[i] @ look > .02 and i not in both and not any(normal[j] @ normal[i] < -.99 for _, _, j, _ in tree.find_nearest_range(spot, 1e-4)):   # cut otherwise, the same strand
                         hits[i] = hits.get(i, 0) + 1
     n = sum(hits.values())
     bad += n > rays * .0005

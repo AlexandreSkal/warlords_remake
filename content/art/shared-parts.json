@@ -1290,7 +1290,8 @@
           "name": "Orchold",
           "how": "part",
           "own": "first user"
-        }
+        },
+        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"}
       ]
     }
   ]
