@@ -27,7 +27,7 @@ result approved by a new `art-reviewer`.
 | Part of the approved concept | Proposal | From |
 |---|---|---|
 | Lizard with amber horns | adapt | `minotaurs/basilisk model/body@v003`: blue stripe painted out as stone, dull eyes, gigantic; the light one is reduced anew for a smaller share of the triangles |
-| Rider: body, cap with bone yoke, shoulder plates, jerkin, belts, skirt, boots, one figure in the approved T-pose | new | one Tripo run. No Orc body fits: `orcs/orc` is a lean fighter in mail with a hood, `orcs/giant` has other armour and a mace |
+| Rider: body, cap with bone yoke, shoulder plates, jerkin, belts, skirt, boots, one figure in the approved T-pose | new | one Tripo run. No Orc body fits: `orcs/orc` has hood and mail fused to his body, `orcs/giant` has other armour and a mace |
 | Two horned skulls with red eyes, four horns and a lower jaw each | new | one Tripo run of one skull, used twice, mirrored. Nearest: `minotaurs/titan-minotaur model/body@v001`, a cauldron: its crown cuts the cranium off, no lower jaw, four other horns |
 | Two poles with lashings, cords | new, Blender, no credits | plain bent cylinders; `dwarves/atdx model/pole` is squared and shod with iron |
 | Blue banner with the black sun | new, Blender, no credits | cloth cut on the outline of `views/standard`, painted from it; other banners carry signs of other races |

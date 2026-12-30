@@ -17,7 +17,7 @@ dep = bpy.context.evaluated_depsgraph_get(); skin = BVHTree.FromObject(beast, de
 
 # --- one picture, four fields of 1024: iron, leather, hide, bone; each is a cutting laid mirrored side by side, with coarse stains over it so that nothing repeats
 F = 1024; front = Image.open(os.path.join(sw, 'front.png')).convert('RGB'); k = 2048 / 1932
-CUT = dict(iron=((645, 432, 738, 496), 2, .95), leather=((1000, 917, 1240, 950), 4, .95), hide=((700, 725, 850, 835), 2, .72), bone=((735, 262, 865, 308), 2, .80)); CELL = dict(iron=(0, 0), leather=(1, 0), hide=(0, 1), bone=(1, 1)); sheet = Image.new('RGB', (2 * F, 2 * F))
+CUT = dict(iron=((645, 432, 738, 496), 2, .80), leather=((1000, 917, 1240, 950), 4, .95), hide=((700, 725, 850, 835), 2, .72), bone=((735, 262, 865, 308), 2, .80)); CELL = dict(iron=(0, 0), leather=(1, 0), hide=(0, 1), bone=(1, 1)); sheet = Image.new('RGB', (2 * F, 2 * F))
 def cloud(cells): return np.array(Image.fromarray((rnd.random((cells, cells)) * 255).astype(np.uint8)).resize((F, F), Image.BICUBIC), float) / 255
 for n, (box, times, light) in CUT.items():
     c = front.crop([round(v * k) for v in box]); c = c.resize((F // times, max(1, round(F // times * c.height / c.width))), Image.LANCZOS); a = np.array(c, float); row = np.concatenate([a, a[:, ::-1]], 1); t = np.concatenate([row, row[::-1]], 0); t = np.tile(t, (F // t.shape[0] + 1, F // t.shape[1] + 1, 1))[:F, :F]
@@ -26,9 +26,10 @@ for n, (box, times, light) in CUT.items():
     sheet.paste(Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)), (CELL[n][0] * F, CELL[n][1] * F))
 img = bpy.data.images.new('harness_Color', 2 * F, 2 * F); img.pixels.foreach_set((np.dstack([np.array(sheet, np.float32)[::-1] / 255, np.ones((2 * F, 2 * F), np.float32)])).ravel()); img.pack()
 mats = {}
-for n, metal, rough in (('iron', .75, .5), ('leather', 0, .75), ('hide', 0, .85), ('bone', 0, .6)):
+for n, metal, rough in (('iron', .45, .55), ('leather', 0, .75), ('hide', 0, .85), ('bone', 0, .6)):
     m = mats[n] = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; b = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
-order = list(mats)
+dark = bpy.data.images.new('rim_Color', 2 * F, 2 * F); dark.pixels.foreach_set((np.dstack([np.array(sheet, np.float32)[::-1] / 255 * .42, np.ones((2 * F, 2 * F), np.float32)])).ravel()); dark.pack()      # the worn dark edge of the iron, so that each sheet is told from the stone and the next one
+m = mats['rim'] = mats['iron'].copy(); m.name = 'rim'; next(x for x in m.node_tree.nodes if x.type == 'TEX_IMAGE').image = dark; CELL['rim'] = CELL['iron']; order = list(mats)
 
 
 class Piece:
@@ -36,9 +37,9 @@ class Piece:
     def face(self, vs, uv, kind):
         f = self.bm.faces.new(vs); f.smooth = True; f.material_index = order.index(kind); cx, cy = CELL[kind]
         for l, (u, v) in zip(f.loops, uv): u, v = (abs((t + 1) % 2 - 1) * .98 + .01 for t in (u, v)); l[self.lay].uv = ((cx + u) / 2, 1 - (cy + v) / 2)
-    def sheet(self, P, N, thick, kind, keep=None, size=1.0, at=(0, 0), bulge=0):
+    def sheet(self, P, N, thick, kind, keep=None, size=1.0, at=(0, 0), edge=False):
         """A grid of points P[i][j] with normals N becomes a sheet of that thickness; keep(i, j) leaves out faces, which gives ragged hems. size: metres of one field."""
-        a, b = P.shape[:2]; off = np.array(at); du = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, b // 2], axis=0), axis=1))]; dv = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[a // 2], axis=0), axis=1))]; top = {}; low = {}; ok = [[keep is None or keep(i, j) for j in range(b - 1)] for i in range(a - 1)]
+        a, b = P.shape[:2]; base = kind; off = np.array(at); du = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, b // 2], axis=0), axis=1))]; dv = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[a // 2], axis=0), axis=1))]; top = {}; low = {}; ok = [[keep is None or keep(i, j) for j in range(b - 1)] for i in range(a - 1)]
         q = lambda i, j: ((du[i]) / size + off[0], dv[j] / size + off[1])
         def v(d, i, j, h):
             if (i, j) not in d: d[i, j] = self.bm.verts.new(P[i, j] + N[i, j] * h)
@@ -46,7 +47,7 @@ class Piece:
         for i in range(a - 1):
             for j in range(b - 1):
                 if not ok[i][j]: continue
-                c = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; self.face([v(top, *x, thick) for x in c], [q(*x) for x in c], kind); self.face([v(low, *x, 0) for x in c[::-1]], [q(*x) for x in c[::-1]], kind)
+                c = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; kind = 'rim' if edge and (min(i, a - 2 - i) < 1 or min(j, b - 2 - j) < 1) else base; self.face([v(top, *x, thick) for x in c], [q(*x) for x in c], kind); self.face([v(low, *x, 0) for x in c[::-1]], [q(*x) for x in c[::-1]], kind)
                 for (x, y), (s, t) in zip(zip(c, c[1:] + c[:1]), ((0, -1), (1, 0), (0, 1), (-1, 0))):
                     if not (0 <= i + s < a - 1 and 0 <= j + t < b - 1 and ok[i + s][j + t]): self.face([v(top, *y, thick), v(top, *x, thick), v(low, *x, 0), v(low, *y, 0)], [q(*y), q(*x), q(*x), q(*y)], kind)
     def nail(self, p, n, r, kind='iron'):
@@ -93,7 +94,7 @@ for s in (1, -1):
 
 def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0):
     """A piece of cloth or iron on the skin. hem: how uneven the front and rear edge (metres) and the two others (degrees) are; the corners are round."""
-    noise = lambda t, s: .5 * math.sin(t * 7.3 + s) + .3 * math.sin(t * 17.1 + 2.3 * s) + .2 * math.sin(t * 37 + 4.1 * s); U, V = np.linspace(-1, 1, ny), np.linspace(-1, 1, na); Q = np.zeros((ny, na, 2))
+    noise = lambda t, s: .7 * math.sin(t * 4.1 + s) + .3 * math.sin(t * 9.3 + 2.3 * s); U, V = np.linspace(-1, 1, ny), np.linspace(-1, 1, na); Q = np.zeros((ny, na, 2))
     for i, u in enumerate(U):
         for j, v in enumerate(V):
             f = 1 - .10 * abs(v) ** 5; g = 1 - .13 * abs(u) ** 5; uu, vv = u * f, v * g; y = (y0 + y1) / 2 + (y1 - y0) / 2 * uu + hem[0] * noise(v * 1.7 + 3, seed + (9 if u > 0 else 0)) * abs(u) ** 3
@@ -108,10 +109,10 @@ def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0):
 flank = lambda a: .42 if abs(math.degrees(a)) > 50 else .55
 P, N = patch(-.655, -.100, -76, 76, 64, 90, .010, flank, 8, (.016, 5, 5), 1.7); h.sheet(P, N, .014, 'hide', size=.7)
 for s in (1, -1):                                                                                            # iron sheets lie on the cloth and the flank; each overlaps the next
-    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 92, .034), (-.43, -.16, 50, 101, .044), (-.19, .075, 48, 93, .030))):
-        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 20, (.012, 1.0 if s > 0 else 5, 5 if s > 0 else 1.0), i * 2.1 + s); P = P[:, ::1]
-        h.sheet(P, N, .010, 'iron', size=.42, at=(rnd.random(), rnd.random()))
-        for a, b in ((4, 3), (13, 3), (26, 3), (35, 3), (3, 15), (36, 15), (4, 27), (35, 27), (13, 35), (26, 35)): b = b if s > 0 else b; h.nail(P[a, b] + N[a, b] * .009, N[a, b], .013)
+    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 97, .036), (-.43, -.15, 50, 107, .050), (-.20, .060, 44, 88, .034))):
+        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 34, (.012, 1.0 if s > 0 else 5, 5 if s > 0 else 1.0), i * 2.1 + s); P = P[:, ::1]
+        h.sheet(P, N, .016, 'iron', edge=True, size=.42, at=(rnd.random(), rnd.random()))
+        for a, b in ((4, 3), (13, 3), (26, 3), (35, 3), (3, 15), (36, 15), (4, 27), (35, 27), (13, 35), (26, 35)): b = b if s > 0 else b; h.nail(P[a, b] + N[a, b] * .015, N[a, b], .013)
 harness = h.done()
 
 # --- the grip: a thick beast bone, worn, a little bent, cord at both fists

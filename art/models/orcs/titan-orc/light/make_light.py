@@ -66,11 +66,11 @@ def reduce(o, target, swell=()):
 B, S = put.BIG, put.SEAT; on = lambda x, y, z: (S.x + x * B, S.y + y * B, S.z + z * B)
 lizard = closed(high['mount-metres'] + high['harness-high'], .0085, 'lizard'); smooth(lizard, 3, lambda c: c.y > -.95)
 reduce(lizard, 2560, [((0, -1.10, .46), .42, 1.55)] + [((s * .28, y, .04), .16, 1.25) for s in (1, -1) for y in (-.82, -.02)])
-rider = closed(high['seated-high'], .0055, 'rider'); smooth(rider, 4, lambda c: c.z < on(0, 0, .62)[2])
+rider = closed(high['seated-high'], .0055, 'rider', .013); smooth(rider, 4, lambda c: c.z < on(0, 0, .62)[2])         # open sheets with a thickness: what is inside goes away again by rays
+reduce(rider, 16000); whole = lizard.data.copy(); ju.drop_hidden([rider, lizard], lambda c: c.z > S.z - .42 * B, 160); lizard.data = whole; keep_large(rider, .02)
 reduce(rider, 2060, [(on(0, -.10, .92), .27, 1.75)] + [(on(s * .19, -.42, .34), .11, 1.35) for s in (1, -1)])
 skulls = []
 for k in (1, -1): q = closed(named(f'skull{k}'), .006, f'low-skull{k}'); reduce(q, 330); skulls.append(q)
-if len(skulls) == 2 and False: pass
 
 
 def tube(name, line, n, caps=True):

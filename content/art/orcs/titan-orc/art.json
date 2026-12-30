@@ -523,6 +523,53 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:13.725Z",
+          "author": "claude",
+          "note": "Answers v001: shoulder plates turn as iron and are thick; hide breeches to under the knee; the skirt was let fall by the cloth solver over thighs and saddle; arm and shoulder are one skin. The T-pose is that of v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16135780,
+              "sha256": "df80c68fcaede9640a43d9dbe2f344ece1c5cbb3716ba71ec69a829feb73eb22"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2025133,
+              "sha256": "451fcad640dcf4633cbdd00e4fdeffd99e8eda7aede4c751fc9b75631fe0ef5e"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1757766,
+              "sha256": "610c2863881411798e57c602c55923150010e8cba9628d612f296ffc00ed5a35"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3477428,
+              "sha256": "f60ee04581f5b256c0dcc59f59b98438b81a6931c57553042fffb668cdc22205"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stiff plates, breeches with cuffs, skirt fallen as cloth, one skin at the shoulder"
+          }
         }
       ]
     },
@@ -615,6 +662,39 @@
             "views/standard@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:14.575Z",
+          "author": "claude",
+          "note": "Answers v001: the cords reach poles and cloth, the torn outline is smooth, no black blocks; backs of the skulls from the back view; paler bone, brighter eyes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 22787400,
+              "sha256": "ecdce618ff143c22a5e532534b029e0d6e624774d6c2f603286c94fe6514eb51"
+            },
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 900148,
+              "sha256": "e6af7b04ce19316fd6b53b12eece19310d289a77b56d225d0162139a51571cdf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-a236-769c-a2d4-caabb80c14a5",
+            "script": "orcs/titan-orc/high/make_standard.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Cords tied to cloth and poles, smooth torn edge, backs of the skulls painted"
+          }
         }
       ]
     },
@@ -672,8 +752,97 @@
             "model/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:41:15.019Z",
+          "author": "claude",
+          "note": "Answers v001: hems without steps, no diamonds, cloth ends before the rear horn, rear sheets lie on the flank, grip is a bent bone",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11330888,
+              "sha256": "4bf5d9f23abae03f4602374264916952367ac56d527cd31c95fca4f99b21ef9a"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5530064,
+              "sha256": "3dd46d44463c5fa13c22897ec5aa365473e3ec4a596bde96cd26a2de8c30aaee"
+            },
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1337556,
+              "sha256": "eff4fc58c3aeee27a66a10b31dcd7bbb7132756040d3fa32b75fd9ec169a6e1b"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 294191,
+              "sha256": "a0782c7394fa8929cb97a6771b69ea43cc2c3c163c0b1ec63fa7627f963288b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Even torn iron sheets with dark worn edges, close to the flanks; cloth ends before the horn; grip bent, thick, corded"
+          }
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:31:38.503Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 165358,
+              "sha256": "cf96fa40fbd60afff98ef39c29ed2a6eea8b372eddc9b35efa652196930c89b8"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 230946,
+              "sha256": "7a4cf90d2ad7a89882f9830d184eea3cbfba02a005b99f7e647fcf3ced76ea36"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "titan-orc",
+              "art": "orcs/titan-orc",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same rider, beast and standard as the approved sheet, place of the titans, reads at 60 pixels",
+            "date": "2026-12-30T16:31:38.575Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
