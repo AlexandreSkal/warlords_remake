@@ -1563,6 +1563,69 @@
             "model": "Unreal Engine 5.9"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:49:47.203Z",
+          "author": "claude",
+          "note": "Answers v002: start, end and misses of the lightning, see vfx/attack v002. in-game and in-match: a Pegasus and a Griffon struck in a real match; in-game.mp4: five strikes by the rules, the second and third pictures of a miss go into the ground beside the Griffon; in-game-building.mp4: the construction by Progress. Stages, ruin and red side as in v001.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1842140,
+              "sha256": "6b15c86e43f1bbfc3737c6032fe67969341898512d429bd21e3362ee32a073f2"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992277,
+              "sha256": "de9f94e9cc7de1f7aeca0dd94e24d5cc1fd94b43d8b57a545dae500e5585234c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3414266,
+              "sha256": "615f623b2ca200240fc076ac83643a11e569a5208b25d1d9775cf5f606712081"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220880,
+              "sha256": "9f2fe64728f66ce2b6b02cdfb804a09ee223585164d32603b61efbef674cb577"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4285390,
+              "sha256": "0af61f33ddabf8789a08411fb49f4885ac7fc3ade6369366fb9c747aeab968a2"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4299560,
+              "sha256": "7a3aac50aeaaa7d3faf09c5defc57d27693a95b196d8f60cd646c52a88fe8ca5"
+            },
+            {
+              "name": "in-game-building.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1946278,
+              "sha256": "54db0983cacaf09acd481c8f3bf277780cc6af1d58b6754abe984a908a4fe76a"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
         }
       ],
       "title": "Totem in the game"
@@ -1592,6 +1655,35 @@
               "store": "content",
               "size": 1842107,
               "sha256": "9bc8adc253f7b89ec6e0c56df603fb1d329f26d08958931b8b4de38bc9bf73f1"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9",
+            "reused": "effects library: lightning (Lightning of the Titan)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:49:47.080Z",
+          "author": "claude",
+          "note": "Answers v001: the beam starts in front of the eye on the side of its target and clears the cheek at every angle (test of 24 directions in Orcs.Towers); it ends in the chest of the flier as its clip shows it in that moment; one that misses goes on into the ground. Two strikes at each of three Griffons, all in the picture. Damage, range, speed and the drawing of the lightning are unchanged. Cost: one look at the clip for each strike, 2.7 microseconds.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2209920,
+              "sha256": "8ae6f2c25b7fe8d51151e9befddeb7ed16fab34d099d6e4b8a983e4c018184e0"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1840579,
+              "sha256": "fcd24534c0d6df48515422ed26719f51aa68c33923f64f7851c9b909d3a820f3"
             }
           ],
           "tool": {
