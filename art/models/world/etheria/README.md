@@ -41,5 +41,5 @@ uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 
 ## War map (T644)
 
-`war.py <folder with warmap.png, castles.png, troops.png>` fits a drawn map to the provinces and cuts out the miniatures, into
-`content/world/etheria/war/`. The pairs of points in `drawn_true` belong to that one picture: a new drawing needs new ones.
+`war.py ~/Projects/warlords-media/world/etheria` prints the satellite picture of T631 on an old sheet and cuts out castles, banners and
+sword, into `content/world/etheria/war/`. The pairs of points in `drawn_true` fit one drawn map, of which only sheet and table are seen.
