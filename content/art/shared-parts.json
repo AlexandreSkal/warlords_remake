@@ -1270,6 +1270,12 @@
           "how": "part",
           "own": "first user"
         },
+        {
+          "building": "basm",
+          "name": "Shaman's Hut",
+          "how": "part",
+          "own": "wall with holes, flat stones and cloth (kit/shaped.py), brew and foam (kit/textures.py); vat and kettle are in shamans_hut.py"
+        },
         {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
         {"building": "bagt", "name": "Goblin Tower", "how": "part", "own": "open platforms, ladder, old shields of pale and black wedges (goblin_tower.py)"},
         {"building": "bapr", "name": "Prison", "how": "part", "own": "round mud wall, clay collar, iron cages on chains, barred window, stair; pictures mudwall, mud, oldiron"},
