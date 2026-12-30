@@ -86,12 +86,13 @@ def material():
     return mi
 
 
-def read_fbx(folder, **settings):
+def read_fbx(folder, file=f"SK_{NAME}", **settings):
     task = unreal.AssetImportTask()
     ui = unreal.FbxImportUI()
     for key, value in dict(import_materials=False, import_textures=False, create_physics_asset=False, **settings).items():
         ui.set_editor_property(key, value)
-    for key, value in dict(filename=os.path.join(SRC, f"SK_{NAME}.fbx"), destination_path=folder, automated=True,
+    for key, value in dict(filename=os.path.join(SRC, f"{file}.fbx"), destination_path=folder,
+                           destination_name="" if file == f"SK_{NAME}" else f"SK_{NAME}", automated=True,
                            replace_existing=True, save=True, options=ui).items():
         task.set_editor_property(key, value)
     tools.import_asset_tasks([task])
@@ -99,8 +100,10 @@ def read_fbx(folder, **settings):
 
 def import_mesh():
     kind = unreal.FBXImportType
-    read_fbx(ROOT, import_mesh=True, import_as_skeletal=True, mesh_type_to_import=kind.FBXIT_SKELETAL_MESH, import_animations=False)
+    body = f"SK_{NAME}_Rest" if SPEC.get("rest") else f"SK_{NAME}"  # see export_light_unit.py
+    read_fbx(ROOT, body, import_mesh=True, import_as_skeletal=True, mesh_type_to_import=kind.FBXIT_SKELETAL_MESH, import_animations=False)
     mesh = eal.load_asset(f"{ROOT}/SK_{NAME}")
+    print(f"SK_{NAME} stands {2 * mesh.get_imported_bounds().box_extent.z:.0f} cm tall in its bind pose" if mesh else "no mesh")
     if not isinstance(mesh, unreal.SkeletalMesh):
         raise RuntimeError(f"no mesh; the folder has {eal.list_assets(ROOT)}")
     # Apart from the mesh: a second import of a mesh leaves its clips as they were.
