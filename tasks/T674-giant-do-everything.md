@@ -32,13 +32,13 @@ effects of `orcs/giant`, approved by the agent `art-reviewer` in the place of th
 ## Progress
 
 - [x] Reuse check: passed by the reviewer
-- [x] Voice: `voice/lines` v001 approved by the reviewer; no person heard it
+- [x] Voice: `voice/lines` v001 approved by the reviewer; no person heard it. Imported into Unreal in the primary checkout (11 lines, 2026-12-30)
 - [x] Mace: `model/mace` v001 approved by the reviewer
 - [x] Picture: `picture/card` v001 passed the reviewer (two drawings refused before: bones behind the horns, then too dark) and is in the game files, but it is
       not marked approved: the permission of the run was ended by mistake before `approve`. The owner approves it in the Hub; `content/ui/pictures/giant.png`
 - [ ] **Body: stopped.** `model/body` and `model/light` v001, v002 and v003 refused. v003 has six digits on each hand (not seen in the reviews before)
       and still a thorn and a lump on the back edge of each shoulder plate. Two new versions failed, so it waits for the owner. What
-      to repair, and the recipe: `art/models/orcs/giant/README.md`, "Open". No new Tripo run is needed
+      to repair, and the recipe: `art/models/orcs/giant/README.md`, "Open". No new Tripo run is needed: `~/Projects/warlords-media/orcs/t674/raw/` has the model of Tripo (`dec.glb` is what `mend_body.py` reads)
 - [ ] Rig and clips: made on the refused light model, `kit/verify.py` passes; in the Hub to look at, not approved and not shown to a reviewer
 - [ ] Unreal: not begun but for `unreal/units/giant.json`, not tried. Then the line in `unit-standard.json`, import, audit, pictures of a match
 - [ ] Effects: he "causes fear, does splash damage". Fear shows nothing in WBC2; the splash is a larger puff of dust. The dust burst of `stone` in
