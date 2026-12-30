@@ -16,6 +16,11 @@
       "done": "2026-12-30T11:49:48.774Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T14:34:49.232Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -105,8 +110,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -282,7 +287,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All parts of the approved sheet are there, the four sides agree, left is the building's own left, same scale and ground line",
+            "date": "2026-12-30T14:34:48.997Z"
+          }
         }
       ],
       "title": "Orchold: quatro lados"
@@ -1292,8 +1302,8 @@
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1378,7 +1388,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same building, footprint and wall as the finished one; bare rafters, two decks clear of the posts, ladder and crane; hides, skulls and shields rightly missing",
+            "date": "2026-12-30T14:34:49.080Z"
+          }
         }
       ],
       "title": "Meia obra"
