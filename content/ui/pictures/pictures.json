@@ -329,6 +329,10 @@
     "basilisk": {
       "art": "minotaurs/basilisk",
       "painted": true
+    },
+    "goblin": {
+      "art": "orcs/goblin",
+      "painted": true
     }
   }
 }
