@@ -49,6 +49,14 @@ public:
 	FString WhyNotUpgrade(const UWarBuilding& Building, FName What = NAME_None) const;
 	FString WhyNotRepair(const UWarBuilding& Building, bool bFast) const;
 	FWarCost RepairPrice(const UWarBuilding& Building, bool bFast) const;
+	/** Why this race never repairs; empty for all but the Orcs. */
+	static FString NeverRepairs(FName Race);
+	/** The research that lets a building of this type call units at once, or None (content/mechanics/instant-summons.json). */
+	static FName CallOf(FName Building);
+	FString WhyNotCall(const UWarBuilding& Building, FName What) const;
+	/** How many would come now, for how much. */
+	int32 CallCount(const UWarBuilding& Building, FName What) const;
+	FWarCost CallPrice(const UWarBuilding& Building, FName What) const;
 
 	// The side
 	/** What the side pays for something with this price on its sheet: its hero's Merchant skill counts. */
@@ -64,6 +72,8 @@ public:
 	 * unit, or for "buildings", "mines" or "side" when Unit is null.
 	 */
 	double Learned(int32 Side, FName Stat, const UWarUnit* Unit, FName For = NAME_None) const;
+	/** What its researches add to the View number of all its units, or of its buildings; kept, for it is asked for every body. */
+	int32 LearnedView(int32 Side, bool bUnits) const;
 	/** Army points one unit takes; heroes take none. */
 	static double ArmyPoints(FName Unit);
 
@@ -90,6 +100,12 @@ private:
 	FString Place(AWarSide& Side, const FWarCommand& Command);
 	FString Cancel(AWarSide& Side, UWarBuilding& Building, int32 Index);
 	FString StartRepair(AWarSide& Side, UWarBuilding& Building, bool bFast);
+	/** Many units at once, for nothing but gold. */
+	FString Call(AWarSide& Side, UWarBuilding& Building, FName What);
+	/** A new unit comes out and goes where the building sends it. */
+	UWarUnit* Release(AWarSide& Side, UWarBuilding& Building, FName What);
+	/** What some races get for a building brought down (content/mechanics/raze-reward.json). */
+	void Reward(int32 Side, const UWarBuilding& Razed) const;
 	void Add(AWarSide& Side, UWarBuilding& Building, FName What, const FWarCost& Price, float Seconds);
 
 	// Each step
@@ -112,4 +128,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	/** What each side got of things that have a Most. */
 	TMap<TPair<int32, FName>, int32> Given;
+	/** When a side may call again. */
+	TMap<TPair<int32, FName>, double> CallAt;
+	struct FView { int32 Count = 0, Units = 0, Buildings = 0; };
+	mutable TMap<int32, FView> Views;
 };

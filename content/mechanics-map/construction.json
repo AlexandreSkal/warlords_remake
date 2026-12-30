@@ -327,7 +327,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "What each building adds comes from its sheet; the Dwarves and the Humans (T607) have one."
+        "note": "What each building adds comes from its sheet; the Dwarves, the Humans (T607) and the Orcs (T666) have one."
       }
     },
     {
@@ -353,7 +353,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "As recommended: paid, slow or fast, ordered on the building. A right click of a builder also orders the slow one on arrival."
+        "note": "As recommended: paid, slow or fast, ordered on the building. A right click of a builder also orders the slow one on arrival. Orcs never repair (T666)."
       }
     },
     {
@@ -546,7 +546,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Mortar can be built and shoots; no Totems or Spires."
+        "note": "The Mortar and the Totem of the Orcs, against fliers only (T666); no Spires."
       }
     },
     {
@@ -638,7 +638,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Humans have all theirs, with models, building work, researches and five Palace levels, for the player (T607). The other ten races have none, and the computer plays only Dwarves."
+        "note": "The Humans have all theirs, with models, building work, researches and five Palace levels, for the player (T607). The Orcs have all their rules (T666); their models are being made. The other nine races have none, and the computer plays only Dwarves."
       }
     }
   ]

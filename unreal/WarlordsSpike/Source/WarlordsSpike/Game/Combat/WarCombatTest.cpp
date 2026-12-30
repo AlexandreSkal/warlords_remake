@@ -569,7 +569,7 @@ bool FWarCombatDreadTest::RunTest(const FString&)
 		Test.Run(0.1f);
 		Then(Test, *Victim, *Beast);
 	};
-	Meet(TEXT("dragon"), TEXT("dwarf-infantry"), TEXT("terror"), [&](FCombatWorld& Test, UWarUnit& Victim, UWarUnit& Beast)
+	Meet(TEXT("titan-human"), TEXT("dwarf-infantry"), TEXT("terror"), [&](FCombatWorld& Test, UWarUnit& Victim, UWarUnit& Beast)
 	{
 		TestTrue(TEXT("terror drops the order"), !Victim.Now());
 		TestEqual(TEXT("2 Speed less"), Test.Combat.Fighter(Victim).Speed, 2.f);

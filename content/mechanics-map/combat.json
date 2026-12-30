@@ -293,7 +293,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Without No Pain and the Hunting research."
+        "note": "With No Pain! of the Orcs, by research (T666). Without the Hunting research."
       }
     },
     {
@@ -373,8 +373,8 @@
       "values": "mechanics/splash-damage",
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Circles of 1.5 and 2.5 cells. The Gobshooter is not built."
+        "state": "done",
+        "note": "Circles of 1.5 and 2.5 cells. The goblin of a Gobshooter bursts the same way (T666)."
       }
     },
     {
@@ -452,7 +452,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": ""
+        "note": "Trolls throw rocks; there are no animals on our maps yet (T666)."
       }
     },
     {
@@ -490,7 +490,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Read from the sheets; filled in for the Dwarves, Ram and Pikeman."
+        "note": "Read from the sheets; filled in for the Dwarves, Ram and Pikeman. Cowards! of the Orcs doubles the damage to units that shoot and to Giants, not to titans (T666)."
       }
     },
     {
@@ -565,7 +565,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Power 10 and radius 8 cells of the sources are guesses: WBC2's were not found. The hero's Resistance and that of levels count (T268). The Resistance of a unit is known for the Dwarves only."
+        "note": "Power and radius of each unit are those of the game record (T666). The Resistance of a unit is known for the Dwarves and the Orcs only."
       }
     },
     {
@@ -600,8 +600,8 @@
       "values": "mechanics/fear-effect",
       "firstPlayable": false,
       "unreal": {
-        "state": "partial",
-        "note": "Built, but no unit sheet spreads it yet and it has no test. The longer fear of Orcs is missing."
+        "state": "done",
+        "note": "Spread by Giants; Orcs stay afraid three times as long (T666)."
       }
     },
     {
@@ -654,8 +654,8 @@
       "values": "mechanics/poison",
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "By the blows of the units whose sheet has the rule (T666): Kobold, Harpy, Quasit. Undead and Orcs are immune, by the table of the program and Tips.txt."
       }
     },
     {
@@ -674,8 +674,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "By the blows of Goblins, of Wolfriders after Rabies, and of whoever caught it (T666)."
       }
     },
     {
@@ -731,8 +731,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Berserker of the Goblin Shaman (T666); the unit is left with 1 hit (guessed). No Dwarven Brew."
       }
     },
     {
@@ -773,7 +773,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "18 s, or 10 s under the level 1 hero. Trolls, Undead and researches are missing."
+        "note": "18 s, or 10 s under the level 1 hero; Trolls four times as fast (T666). Undead and researches are missing."
       }
     },
     {
@@ -828,7 +828,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Titan of the Dwarves throws ten balls of lightning: 150 less armor in a circle of 4 cells, on every side (T582). The other titans are not built."
+        "note": "The Titans of the Dwarves, the Humans and the Orcs throw ten balls of lightning: 150 less armor in a circle of 4 cells, on every side (T582). That of the Orcs turns to stone (T666). The other titans are not built."
       }
     },
     {

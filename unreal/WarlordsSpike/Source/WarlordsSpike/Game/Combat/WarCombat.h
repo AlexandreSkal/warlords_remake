@@ -53,6 +53,14 @@ public:
 	float Mana(const UWarBody& Body) const;
 	/** Up to the most it can hold. */
 	void GiveMana(const UWarBody& Body, float Points);
+	/** poison or disease; None when it is well. */
+	FName Illness(const UWarBody& Body) const;
+	/** Points of Combat and of Speed a disease has taken so far. */
+	int32 Weakened(const UWarBody& Body) const;
+	/** A Goblin Shaman drove it wild. */
+	bool Berserk(const UWarBody& Body) const;
+	/** What a blow or shot of By brings besides the damage, once it hurt: poison, disease, stone. Side is that of By, who may have fallen. */
+	void Follow(const FWarFighter& By, int32 Side, UWarBody& Body);
 	/** Resist Fire is on it. */
 	bool Fireproof(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
@@ -111,6 +119,11 @@ private:
 		double DreadUntil = 0.0;
 		double SafeUntil = 0.0;
 		double FireproofUntil = 0.0;
+		FName Ill;                    // poison or disease
+		double IllUntil = 0.0, IllAt = 0.0; // ends; takes the next point
+		float IllEvery = 1.f;
+		int32 IllPoints = 0;          // of Combat and Speed
+		double BerserkUntil = 0.0, BerserkAt = 0.0; // ends; costs the next hits
 		double MoraleUntil = 0.0;
 		int32 MoraleSkill = 0;        // of the hero who gave it; it outlives him
 		float Rest = 0.f;             // part of the next hit recovered
@@ -128,9 +141,9 @@ private:
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */
-	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0; };
+	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0, ResistsMissiles = 0, AgainstShooters = 0, Disease = 0; };
 	/** Whom a unit counts before it casts by itself. */
-	enum class EWhom : uint8 { Enemies, Hurt, Afraid, Fire, Mana };
+	enum class EWhom : uint8 { Enemies, Hurt, Afraid, Fire, Mana, Both };
 	/** When it casts one of its spells: with so many of them within reach (cm), or any when it is weak itself. */
 	struct FSelfCast { FName Spell; EWhom Whom; int32 Count; float Within, Weak, Price; };
 	struct FMana { float Most, Start, Seconds; TArray<FSelfCast> Self; };
@@ -147,6 +160,8 @@ private:
 	void Tower(UWarBody& Body, FState& Mine);
 	void Flee(UWarUnit& Unit, FState& Mine, const FVector& From);
 	void Wander(UWarUnit& Unit, FState& Mine);
+	/** Poison and disease go on; Berserk costs its hits. */
+	void Suffer(UWarUnit& Unit, FState& Mine);
 	void BackToPost(UWarUnit& Unit, FState& Mine);
 	void Condition(UWarUnit& Unit, FState& Mine, float Seconds);
 
