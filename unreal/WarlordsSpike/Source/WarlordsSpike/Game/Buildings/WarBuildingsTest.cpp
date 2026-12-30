@@ -757,7 +757,6 @@ WAR_TEST(FWarLookTest, "Buildings.Look")
 bool FWarLookTest::RunTest(const FString&)
 {
 	FTown Town;
-	Town.World->GetSubsystem<UWarSight>()->LookAs(War::Neutral); // in the fog a new building stays as it was first seen
 	TSet<FString> Outlines;
 	int32 Index = 0, Plains = 0;
 	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
