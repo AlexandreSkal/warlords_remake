@@ -439,8 +439,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -584,7 +584,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All nine WBC2 lines of AONX, each matched to its own original, same sounding length within 0.05 s, even loudness, no clipping, recipe D applied. Nobody heard it: listen to select-4 and order-4 first.",
+            "date": "2026-12-30T16:54:18.808Z"
+          }
         }
       ],
       "title": "Voice"

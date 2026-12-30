@@ -5,12 +5,12 @@ What is his own: the staff, the apron of bones with two bones of its own, the cr
 import os, runpy
 
 U = dict(runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../goblin/rig/unit.py'))['U'])
-APRON = lambda x, y, z: (y < -.0765) & (z > .39) & (z < .955) & (abs(x) < .122)
+APRON = lambda x, y, z: (y < -.0777) & (z > .39) & (z < .955) & (abs(x) < .122)
 GEM = lambda x, y, z: (y < -.099) & (z > 1.23) & (z < 1.395) & (abs(x) < .024)
 U.update(
     wbc2='AONX', name='GoblinShaman', slug='goblin-shaman', height=2.2563, piece='staff', view=4.6,
     fit={'staff': (2.20, (0, 0, -.4985))}, hold=.86, tall=2.19,                   # metres and origin of the light staff: its foot
-    hang=dict(mask=APRON, joints=[(0, -.0839, .945), (0, -.0839, .6733), (0, -.0839, .405)], half=.12),
+    hang=dict(mask=APRON, joints=[(0, -.0858, .945), (0, -.0858, .6733), (0, -.0858, .405)], half=.12),
     keep=lambda x, y, z: APRON(x, y, z) or GEM(x, y, z),                          # small pieces the folds are not merged with
     lumps=[GEM],
 )
