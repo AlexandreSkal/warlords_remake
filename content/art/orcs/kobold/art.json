@@ -849,6 +849,62 @@
             "model/assembled@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T14:19:23.008Z",
+          "author": "claude",
+          "note": "After the review of v003: each bony knob of the spine is taken with its whole rim and keeps its shape in every clip; below the hips only the two hanging sheets of the cloth follow the cloth, the legs keep all their skin; the skin under the jaw goes over in more rows. Shared humanoid skeleton, 23 bones. The poses are a test; the last column is his stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1563696,
+              "sha256": "176d20b47a34c374281a58a670f017b15726abb9606cf0c9069973ad6559449c"
+            },
+            {
+              "name": "kobold.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8709248,
+              "sha256": "418bf997a3e13ad12c43719e078bc5bfd544faa6a7ce3b6eaeb718778ad1a096"
+            },
+            {
+              "name": "SK_Kobold.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7771340,
+              "sha256": "c638a996ee7ea7fc5012a4f764a17c1592864d62bd4e9a97a358cd3ff506e99f"
+            },
+            {
+              "name": "kobold.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8419201,
+              "sha256": "15b6a856066af2e08c836d9b850d8524694b2a3388a9e8df24c5fcc55662eec3"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 792,
+              "sha256": "352c4b1bf9a94b65894883504ac5b05c062beafc9408bbc97da6ce2f4aaec476"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; knobs measured in the clips (they do not stretch); every frame of Run looked at from behind"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -968,6 +1024,62 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:31.379Z",
+          "author": "claude",
+          "note": "A slow, heavy stride, stooped, the long arms swinging low, after sheet w; captured walk, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 559529,
+              "sha256": "59e1f3fe41ff35ebcf845c796c3cb976cbbcbab048a9d9cd43e1331cceac061c"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 563488,
+              "sha256": "c253dd6753fded6c91ad906ad27874ce5aa59b781f6a91f633708b330f76e31d"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1056098,
+              "sha256": "6acb656d17b68ff4dd434cc09d91932dd7efafc3608d842303d6aaddc0aa2e0f"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 779812,
+              "sha256": "93d5841d48dc5ede473c39fdf3c07c5e79dfe51a34cd5e344dd38b6f80a2720b"
+            },
+            {
+              "name": "A_Kobold_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 205164,
+              "sha256": "2d496487ed958bfac5bc9bdd7a0529c1f233af834140e9a935b2c17686218d50"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from four sides; feet measured: they do not slide in Attack nor in Death before he falls"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1073,6 +1185,55 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:31.755Z",
+          "author": "claude",
+          "note": "The way to move in the match: a stooped lope, arms swinging half open ahead of him, after the bounding stride of sheet w; captured run at his balance speed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 533058,
+              "sha256": "0e37ee9619cad9696735d38d63ed5ad80313cbe0068eeba2c980295cee1b94a1"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 618249,
+              "sha256": "f5d2d3a8023b8c3e3a908a2731ed4d68bbcaf5fd8aefd8c1ca8495191e2023ae"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 776904,
+              "sha256": "9c3a8ba3b0a26b519f41c1443e7d9eee333e7e568214299165576723042e558f"
+            },
+            {
+              "name": "A_Kobold_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 185724,
+              "sha256": "b1ae0f10d04f718b99e06de03263de7267601925e61e771f1af8a6e168c3287c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from four sides; feet measured: they do not slide in Attack nor in Death before he falls"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1178,6 +1339,55 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:32.013Z",
+          "author": "claude",
+          "note": "Stooped, breathing, the long arms hanging low beside his knees, head up; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 505811,
+              "sha256": "f9596673312d21e1e2c9561f216a3e735af8c5b10c3c2b3f34650a54622b6861"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 209972,
+              "sha256": "58e0acd69d75da873831ea9e840aa6efffdf2708b6603c91f910d213dd432a57"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 785888,
+              "sha256": "fc9336b010cdc70490b2888ef78246590e8d1578851ec55dab6c15a5cf59708d"
+            },
+            {
+              "name": "A_Kobold_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 245692,
+              "sha256": "4ef3f90fac4ee75b6062c505bbb9971c5fb7e4af412d510b23fca5ed21cf0bb0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from four sides; feet measured: they do not slide in Attack nor in Death before he falls"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1297,6 +1507,62 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:32.289Z",
+          "author": "claude",
+          "note": "Feet planted, he sweeps his claw low across, draws it up and rakes it down from over his head, facing the enemy all the time, after sheet f; captured blow. Hits on frame 28 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 564594,
+              "sha256": "5ce334f5f1eb5f27077de32bb40e564ef2bee9e7fd4deab5b7ebead6d95f5c1b"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 701622,
+              "sha256": "ca5807c8af8365257a2aaff0eab9d5ffa483e7b5f83246f4cc0ae3931327a4ca"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1241652,
+              "sha256": "0666f066c603204871f4f82691b0ebc4ecc231177c22bdf2f5a9509fd37132ae"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 785856,
+              "sha256": "ecc5deb610ab16252b6bcbb0f127ba1c1c811a330c4294b99b1ff7b7f40dc02b"
+            },
+            {
+              "name": "A_Kobold_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 236444,
+              "sha256": "293acb3d233043c6dce1d3a3064f06cc9abb273e913b1d7f3cccf7f7ae98528d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from four sides; feet measured: they do not slide in Attack nor in Death before he falls"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1416,6 +1682,62 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:32.628Z",
+          "author": "claude",
+          "note": "Rears up with his arms thrown up, his knees give way and he pitches forward on his face; belly, arms and feet end on the ground, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 386118,
+              "sha256": "a7ab6b8c56af725e876b3ac5d0233a3509d901fa7968acf5d7790c3194ffaf48"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 453698,
+              "sha256": "82f5d46f0ec68667f9651225f05e4f7212a4ebbb301ea4df28999673e7a85d63"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 892956,
+              "sha256": "bd8f2c906dbb2b18303724a55d6f32b59d314c204bfce6b90381a7d0f1db78bb"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 790428,
+              "sha256": "5091666761b2112269897aea0d295c95eff93f215fc0eeac3246dfc648a7f98e"
+            },
+            {
+              "name": "A_Kobold_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248092,
+              "sha256": "66105fac77254648a46353406cea719d5ad6a321bac88b84a005127baed2ec4c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from four sides; feet measured: they do not slide in Attack nor in Death before he falls"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     }
