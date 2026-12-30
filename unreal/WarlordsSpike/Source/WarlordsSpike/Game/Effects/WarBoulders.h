@@ -24,6 +24,8 @@ public:
 	bool Draws(const FWarShot& Shot) const;
 	/** Those in the air and on the ground. */
 	int32 Seen() const;
+	/** How deep two on the ground are in each other, cm; 0 when they only touch. */
+	float Overlap() const;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	/** The mesh is loaded before the first throw, or that one would hold the game. */
@@ -42,13 +44,18 @@ private:
 		FQuat Turn = FQuat::Identity;
 		float Size = 55.f;                                           // cm across
 		double Since = 0.0;                                          // seconds of the world when State began
+		bool bSinks = false;
 	};
 
 	void Ended(const FWarShot& Shot, const FVector& At);
 	int32 Free();
+	/** Those on the ground do not go through each other: the one that comes pushes the other aside. */
+	void Part(int32 Index);
 	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
 	void Roll(FBoulder& One, float DeltaTime) const;
 	float GroundAt(const FVector& At) const;
+	/** The earth it presses up as it begins to sink. */
+	void Rim(const FBoulder& One);
 	/** Dust and earth thrown up at At and back along Way; Size 1 is a blow on somebody. */
 	void Knock(const FVector& At, const FVector& Way, float Size);
 

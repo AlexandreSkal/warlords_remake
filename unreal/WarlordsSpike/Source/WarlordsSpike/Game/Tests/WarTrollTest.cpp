@@ -51,4 +51,45 @@ bool FWarTrollBoulderTest::RunTest(const FString&)
 	return true;
 }
 
+/** One after the other at the same enemy: a boulder that lands pushes aside the one that lies there. */
+WAR_TEST(FWarTrollHeapTest, "Troll.Heap")
+bool FWarTrollHeapTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
+	UWarUnit* Foe = Test.Unit(TEXT("dwarf-infantry"), 2, 750.f, 0.f);
+	Foe->Hits = Foe->MaxHits = 100000.f;
+	Foe->Stance = EWarStance::StandGround;
+	for (const float Y : {-120.f, 120.f}) { Test.Unit(TEXT("troll"), 1, 0.f, Y)->Stance = EWarStance::StandGround; }
+	float Deepest = 0.f;
+	int32 Together = 0;
+	Test.Until([&] { Deepest = FMath::Max(Deepest, Boulders.Overlap()); Together = FMath::Max(Together, Boulders.Seen()); return false; }, 14.f);
+	TestTrue(TEXT("several lie there at a time"), Together >= 3);
+	TestTrue(FString::Printf(TEXT("none goes through another: %.1f cm"), Deepest), Deepest < 6.f);
+	return true;
+}
+
+/** At somebody who stands at his knees the boulder starts before that one, not behind. */
+WAR_TEST(FWarTrollNearTest, "Troll.Near")
+bool FWarTrollNearTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	UWarUnit* Troll = Test.Unit(TEXT("troll"), 1, 0.f, 0.f);
+	UWarUnit* Foe = Test.Unit(TEXT("dwarf-infantry"), 2, 150.f, 0.f);
+	Foe->Hits = Foe->MaxHits = 100000.f;
+	Troll->Stance = Foe->Stance = EWarStance::StandGround;
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 6.f);
+	if (!TestFalse(TEXT("he throws"), Missiles.InTheAir().IsEmpty()))
+	{
+		return false;
+	}
+	const FWarShot Shot = Missiles.InTheAir()[0];
+	const FVector From = Troll->Place(), At = Foe->Place();
+	TestTrue(TEXT("on this side of him"), FVector::Dist2D(From, Shot.From) < FVector::Dist2D(From, At));
+	Test.Until([&] { return Foe->Hits < 100000.f; }, 4.f);
+	TestTrue(TEXT("and it strikes him"), Foe->Hits < 100000.f);
+	return true;
+}
+
 #endif

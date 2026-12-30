@@ -23,7 +23,8 @@ namespace
 	constexpr float Bounce = 0.22f;     // of its fall
 	constexpr float Drag = 330.f;       // cm/s2 it loses while it rolls
 	constexpr float Tumbles = 7.f;      // radians a second in the air
-	constexpr float DustEvery = 0.028f; // seconds, of its tail
+	constexpr float DustEvery = 0.005f; // seconds, of its tail: closer than a puff is wide, or it falls apart into dots
+	constexpr float Wide = 0.47f;       // its radius, of its size
 }
 
 void UWarBoulders::Initialize(FSubsystemCollectionBase& Collection)
@@ -132,7 +133,7 @@ void UWarBoulders::Show(int32 Index, bool bHidden, float Sunk)
 
 void UWarBoulders::Roll(FBoulder& One, float DeltaTime) const
 {
-	const float Radius = One.Size * 0.47f;
+	const float Radius = One.Size * Wide;
 	One.Speed.Z -= Heavy * DeltaTime;
 	One.At += One.Speed * DeltaTime;
 	const float Floor = GroundAt(One.At) + Radius;
@@ -147,6 +148,56 @@ void UWarBoulders::Roll(FBoulder& One, float DeltaTime) const
 	}
 	const FVector Flat(One.Speed.X, One.Speed.Y, 0.f);
 	One.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, Flat).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Flat.Size() / Radius * DeltaTime) * One.Turn;
+}
+
+float UWarBoulders::Overlap() const
+{
+	float Deepest = 0.f;
+	for (int32 A = 0; A < Boulders.Num(); ++A)
+	{
+		for (int32 B = A + 1; B < Boulders.Num(); ++B)
+		{
+			const auto Down = [](const FBoulder& One) { return One.State == EState::Falls || (One.State == EState::Lies && !One.bSinks); };
+			if (Down(Boulders[A]) && Down(Boulders[B]))
+			{
+				Deepest = FMath::Max(Deepest, (Boulders[A].Size + Boulders[B].Size) * Wide - float(FVector::Dist(Boulders[A].At, Boulders[B].At)));
+			}
+		}
+	}
+	return Deepest;
+}
+
+void UWarBoulders::Part(int32 Index)
+{
+	FBoulder& One = Boulders[Index];
+	for (int32 Each = 0; Each < Boulders.Num(); ++Each)
+	{
+		FBoulder& Other = Boulders[Each];
+		if (Each == Index || (Other.State != EState::Falls && Other.State != EState::Lies))
+		{
+			continue;
+		}
+		const float Apart = (One.Size + Other.Size) * Wide;
+		const FVector Between = One.At - Other.At;
+		if (Between.SizeSquared() >= FMath::Square(Apart))
+		{
+			continue;
+		}
+		const FVector Off = Between.GetSafeNormal2D(UE_SMALL_NUMBER, One.Speed.GetSafeNormal2D(UE_SMALL_NUMBER, FVector::RightVector));
+		const float Short = FMath::Sqrt(FMath::Max(FMath::Square(Apart) - FMath::Square(float(Between.Z)), 0.f)) - float(Between.Size2D());
+		const float Share = Other.bSinks ? 1.f : 0.5f; // the one in the ground stays where it is
+		One.At += Off * Short * Share;
+		One.Speed += Off * FMath::Max(40.f - float(FVector::DotProduct(One.Speed, Off)), 0.f);
+		if (!Other.bSinks)
+		{
+			const float Radius = Other.Size * Wide;
+			Other.At -= Off * Short * Share;
+			Other.At.Z = FMath::Max(float(Other.At.Z), GroundAt(Other.At) + Radius);
+			Other.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, -Off), Short * Share / Radius) * Other.Turn;
+			Show(Each, UWarSight::Hides(GetWorld(), Other.At));
+		}
+	}
+	One.At.Z = FMath::Max(float(One.At.Z), GroundAt(One.At) + One.Size * Wide);
 }
 
 void UWarBoulders::Tick(float DeltaTime)
@@ -186,11 +237,12 @@ void UWarBoulders::Tick(float DeltaTime)
 			New.Kind = EWarPuff::Dust;
 			New.At = FMath::Lerp(Was, One.At, (Each + FMath::FRand()) / Puffs) + FMath::VRand() * One.Size * 0.2f;
 			New.Speed = Way * 60.f + FMath::VRand() * 18.f;
-			New.Seconds = FMath::FRandRange(0.22f, 0.42f);
-			New.Size = One.Size * 0.3f;
-			New.Grown = One.Size * 0.75f;
-			New.Strength = 0.4f;
-			if (FMath::FRand() < 0.15f)
+			New.Seconds = FMath::FRandRange(0.28f, 0.5f);
+			New.Size = One.Size * 0.55f;
+			New.Grown = One.Size * 1.05f;
+			New.Strength = 0.95f;
+			New.Age = 0.04f; // a puff is seen a little after its birth, and by then the boulder is far
+			if (FMath::FRand() < 0.04f)
 			{
 				New.Falls = 980.f;
 				New.Size = New.Grown = FMath::FRandRange(3.f, 6.f);
@@ -204,19 +256,27 @@ void UWarBoulders::Tick(float DeltaTime)
 		FBoulder& One = Boulders[Index];
 		if (One.State == EState::Falls)
 		{
-			for (float Left = FMath::Min(DeltaTime, 0.25f); Left > 0.f; Left -= 0.02f) { Roll(One, FMath::Min(Left, 0.02f)); }
+			for (float Left = FMath::Min(DeltaTime, 0.25f); Left > 0.f; Left -= 0.02f)
+			{
+				Roll(One, FMath::Min(Left, 0.02f));
+				Part(Index);
+			}
 			Show(Index, UWarSight::Hides(GetWorld(), One.At));
 			if (One.Speed.IsNearlyZero(1.0) || Now - One.Since > 4.0)
 			{
 				One.State = EState::Lies;
+				One.bSinks = false;
 				One.Since = Now;
 			}
 		}
 		else if (One.State == EState::Lies && Now > One.Since + LiesFor)
 		{
-			const float Part = float(Now - One.Since - LiesFor) / SinksFor;
-			if (Part >= 1.f) { One.State = EState::None; }
-			Show(Index, UWarSight::Hides(GetWorld(), One.At), One.Size * Part);
+			const float Gone = float(Now - One.Since - LiesFor) / SinksFor;
+			const bool bHidden = UWarSight::Hides(GetWorld(), One.At);
+			if (!One.bSinks && !bHidden) { Rim(One); }
+			One.bSinks = true;
+			if (Gone >= 1.f) { One.State = EState::None; }
+			Show(Index, bHidden, One.Size * Gone);
 		}
 	}
 }
@@ -240,6 +300,27 @@ void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
 	if (!UWarSight::Hides(GetWorld(), One.At))
 	{
 		Knock(bStruck ? One.At : FVector(One.At.X, One.At.Y, GroundAt(One.At) + 12.f), Way, bStruck ? 1.f : 0.65f);
+	}
+}
+
+void UWarBoulders::Rim(const FBoulder& One)
+{
+	const float Radius = One.Size * Wide;
+	for (int32 Index = 0; Index < 18; ++Index)
+	{
+		const float Turn = (Index + FMath::FRand()) / 18.f * UE_TWO_PI;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		const bool bEarth = Index % 3 != 0;
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = One.At + Out * Radius * 0.8f - FVector(0.f, 0.f, Radius * 0.85f);
+		New.Speed = Out * FMath::FRandRange(10.f, 30.f) + FVector(0.f, 0.f, bEarth ? 60.f : 12.f);
+		New.Falls = bEarth ? 300.f : 0.f;
+		New.Seconds = SinksFor * FMath::FRandRange(0.5f, 0.9f);
+		New.Size = bEarth ? FMath::FRandRange(3.f, 6.f) : 14.f;
+		New.Grown = bEarth ? New.Size : 30.f;
+		New.Strength = bEarth ? 2.f : 0.5f; // above 1: earth, not dust
+		Effects->Puff(New);
 	}
 }
 
