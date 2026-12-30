@@ -10,8 +10,8 @@
   },
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -73,7 +73,12 @@
           ],
           "tool": null,
           "verdict": null,
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The black sun with white rays is the sign of the Orc Hero's banner in WBC2 and of the shields of the Orchold, no other race has it; hide, poles and rope are its materials; the quietest of the three behind the words, no blue",
+            "date": "2026-12-30T19:31:40.190Z"
+          }
         }
       ],
       "title": "Sol Negro no couro"
@@ -215,6 +220,13 @@
         }
       ],
       "title": "Paliçada e crânio de boi"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:31:40.287Z",
+      "by": "reviewer",
+      "concept": null
     }
   }
 }
