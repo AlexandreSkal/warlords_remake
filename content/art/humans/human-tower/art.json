@@ -702,43 +702,43 @@
   },
   "steps": {
     "options": {
-      "done": "2026-12-30T00:12:08.279Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "concept": {
-      "done": "2026-12-30T00:12:08.337Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "views": {
-      "done": "2026-12-30T00:12:08.394Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "construction": {
-      "done": "2026-12-30T00:12:08.450Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "tripo": {
-      "done": "2026-12-30T00:12:08.511Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "light": {
-      "done": "2026-12-30T00:12:08.578Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "animation": {
-      "done": "2026-12-30T00:12:08.635Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     },
     "game": {
-      "done": "2026-12-30T00:12:08.689Z",
-      "by": "claude",
+      "done": "2026-12-30T01:05:46.016Z",
+      "by": "owner",
       "concept": "v001"
     }
   }
