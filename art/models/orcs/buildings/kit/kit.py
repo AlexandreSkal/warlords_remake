@@ -21,17 +21,17 @@ UP, COURSE, vec, unit, Piece, polygon, flat_uv, corners_of, inset = (getattr(bas
 
 
 class Face(base.Face):
-    __slots__ = ("mat",)
+    __slots__ = ("mat", "tint", "stay")          # tint: how bright its picture is, 1 as it comes; stay: never left out as unseen
 
-    def __init__(self, co, uv, no=None, mat=None):
+    def __init__(self, co, uv, no=None, mat=None, tint=1.0):
         super().__init__(co, uv, no)
-        self.mat = mat
+        self.mat, self.tint, self.stay = mat, tint, False
 
     def cut(self, value):
         value = np.asarray(value, float)
         f = _cut(self, np.where(np.abs(value) < 1e-6, 0, value))    # a corner a hair off the line was lost, and its triangle with it
         if f is not None and f is not self:
-            f.mat = self.mat
+            f.mat, f.tint = self.mat, self.tint
         return f
 
 
@@ -41,7 +41,18 @@ _on = base.on_picture
 
 
 def on_picture(face, mat, most=3.0):
-    return _on(face, getattr(face, "mat", None) or mat, most)
+    parts = _on(face, getattr(face, "mat", None) or mat, most)
+    for f in parts:
+        f.tint, f.stay = getattr(face, "tint", 1.0), getattr(face, "stay", False)
+    return parts
+
+
+def tinted(piece, tint, mat=None):
+    """The piece darker or brighter; mat: only its faces of this material."""
+    for f in piece.faces:
+        if mat is None or (f.mat or piece.mat) == mat:
+            f.tint = tint
+    return piece
 
 
 def rnd(*key):
@@ -99,7 +110,7 @@ def halves(f):
     if len(f.co) != 4:
         return [f]
     a = 0 if np.linalg.norm(f.co[0] - f.co[2]) <= np.linalg.norm(f.co[1] - f.co[3]) else 1
-    return [Face(f.co[k], f.uv[k], None if f.no is None else f.no[k], f.mat) for k in ([a, a + 1, a + 2], [a, a + 2, (a + 3) % 4])]
+    return [Face(f.co[k], f.uv[k], None if f.no is None else f.no[k], f.mat, f.tint) for k in ([a, a + 1, a + 2], [a, a + 2, (a + 3) % 4])]
 
 
 class Building(base.Building):
@@ -155,12 +166,12 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0):
-        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line."""
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75):
+        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
         t = np.linspace(0, 1, k + 1)
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
-        rad = r * (1 - t) ** .75 * (1 + .06 * np.cos(t * 9))
+        rad = r * (1 - t) ** full * (1 + .06 * np.cos(t * 9))
         rad[-1] = .01
         faces = tube(path, rad, n, "horn")
         long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))
@@ -180,6 +191,38 @@ class Building(base.Building):
             p.append(h)
         root = self.stone(c - UP * .25 * size, (.55 * size, .5 * size, .55 * size), "bone", phase, at)
         return p + [root]
+
+    # ---- iron
+    def chain(self, p, q, sag=.4, step=.50, phase="ware", at=None, long=.64, wide=.40, rod=.078):
+        """A heavy chain that hangs from p to q, in one piece. Its link is that of the Minotaur's flail (T653): 8 steps of 4 corners, every
+        second one turned."""
+        p, q = np.asarray(p, float), np.asarray(q, float)
+        t = np.linspace(0, 1, 60)
+        way = p + (q - p) * t[:, None] - UP * (sag * 4 * t * (1 - t))[:, None]
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
+        count, faces = max(2, round(far[-1] / step)), []
+        place = lambda v: np.array([np.interp(v * far[-1], far, way[:, c]) for c in range(3)])  # noqa: E731
+        r, straight = (wide / 2 - rod) * 1.04, (long - wide) / 2
+        for i in range(count):
+            a, c = place(i / count), place((i + 1) / count)
+            d, m = unit(c - a), (a + c) / 2
+            x = unit(np.cross(d, UP))
+            turn = .4 + i % 2 * math.pi / 2
+            s = x * math.cos(turn) + np.cross(x, d) * math.sin(turn)
+            u, rows = np.cross(s, d), []
+            for k in range(9):
+                v = math.pi / 4 * (k + .5)
+                o = s * math.cos(v) + d * math.sin(v)
+                mid = m + o * r + d * math.copysign(straight, math.sin(v))
+                rows.append([(mid + e * rod * 1.28, e) for e in (o * math.cos(w) + u * math.sin(w) for w in (math.pi / 4 + math.pi / 2 * j for j in range(5)))])
+            for k in range(8):
+                for j in range(4):
+                    f = [rows[k][j], rows[k + 1][j], rows[k + 1][j + 1], rows[k][j + 1]]
+                    f = Face([v[0] for v in f], [(k * .2, j * .12), (k * .2 + .2, j * .12), (k * .2 + .2, j * .12 + .12), (k * .2, j * .12 + .12)], [v[1] for v in f], "iron")
+                    if f.normal() @ f.no.mean(0) < 0:
+                        f = Face(f.co[::-1], f.uv[::-1], f.no[::-1], "iron")
+                    faces += halves(f)
+        return self.put("iron", faces, phase, at)
 
     # ---- stone and earth
     def stone(self, c, size, mat="stone", phase="base", at=None, n=6, turn=None):

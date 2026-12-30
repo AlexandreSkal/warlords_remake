@@ -7,6 +7,7 @@ import numpy as np
 from kit import UP, Building, rnd, unit, vec
 
 LIFT, OUT = 2.3, .95
+GOODS = "hides"                         # what lies beside stones and logs: rolled hides, or horns (`b.goods` of the design)
 
 
 def pole(b, p, q, r, ropes=(), n=5, mat="darklog", over=.0):
@@ -25,6 +26,7 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
     """[(piece, from, to)]: runs of scaffold (x0, y0, x1, y1, foot, heights of the decks, ladder), foot a height or a function of the place, the building at their left hand. The boards
     reach .73 m towards the building and the cross poles .85: a run stands that far from the outermost post or roof. The ladders stand outside."""
     b, hours = Building("scaffold"), []
+    leave = getattr(plan, "leave", None) or leave
     for e, (x0, y0, x1, y1, ground, decks, ladder) in enumerate(runs):
         a, c = np.array((x0, y0), float), np.array((x1, y1), float)
         d, long = unit(c - a), np.linalg.norm(c - a)
@@ -151,6 +153,11 @@ def stock(at, wall):
             b.log((x + 6.4 + e[0], y - .5 + c * .46 + r * .23, .21 + r * .38), (x + 10.4 + e[1], y - .5 + c * .46 + r * .23, .21 + r * .38), .22, 0, (), mat="log", n=6)
     out += [(p, .04 + .002 * i, .30 + .28 * (8 - i) / 9) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
+    if GOODS == "horns":
+        for i in range(6):
+            p = vec(x + 11.9 + i * .78, y - 1.7, .30)
+            b.horn(p, p + (.25, 3.1 - .3 * (i % 3), -.18), .34, (-.22, 0, 0), 6, 4, full=.6)
+        return out + [(p, .05 + .002 * i, .64 + .17 * (5 - i) / 6) for i, p in enumerate(b.pieces)]
     for r, m in enumerate((3, 2)):
         for c in range(m):
             p = vec(x + 12.0 + c * .82 + r * .41, y - .85, .37 + r * .66)
