@@ -1,18 +1,23 @@
-"""Seat the rider: legs astride, skirt spread over the saddle, both fists on the bone grip (T676).
+"""Seat the rider: legs astride in short breeches, skirt fallen over thighs and saddle, both fists on the bone grip (T676).
 
-    blender -b --factory-startup --python-exit-code 1 -P seat.py -- <rider-high.glb, T-pose> <out dir>
+    blender -b --factory-startup --python-exit-code 1 -P seat.py -- <rider-high.glb, T-pose> <swatches> <mount-metres.glb> <harness-high.glb> <out dir>
 
 Writes seated-high.glb (front -Y, metres, 0 = the lowest point of the seat) and seated.npz: for each point its share in every bone of the rider, by which the
 light model is weighted. He is 1.82 m tall in the T-pose. His own arms are short, so they are drawn out a little (LONGER) to reach past the belly, as in the approved sheet.
+The shoulder plates turn as stiff iron, with a shoulder of skin under them. What Tripo never saw, his thighs, are the breeches of the approved sheet. The skirt is let fall by the
+cloth solver over breeches, lizard and saddle, and the skirt of the high model follows that sheet.
 """
 import math, os, sys
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools')]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../../pipeline/tools')]
 import join_unit as ju
 from bake import _pixels
-src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
+import put, bmesh
+from mathutils.kdtree import KDTree
+from PIL import Image
+src, SW, MOUNT, HARNESS, out = sys.argv[sys.argv.index('--') + 1:][:5]; os.makedirs(out, exist_ok=True)
 TALL, LONGER = 1.95, 1.17
 J = dict(shoulder=(.300, .070, 1.400), elbow=(.530, .072, 1.390), wrist=(.765, .060, 1.392), hip=(.195, .040, .800), knee=(.255, .040, .475), waist=(0, .020, .930), neck=(0, .040, 1.490))
 GRIP = Vector((.185, -.405, 1.030)); PITCH = 24                                                               # the left fist on the bar; hands tipped down
@@ -39,8 +44,26 @@ rgb[loop] = px[(uv[:, 1] * size).astype(int) % size, (uv[:, 0] * size).astype(in
 # --- shares: arm, plate, leg, skirt, head
 W = {}; side = np.where(X >= 0, 1, -1); A = abs(X)
 arm = ramp(A, .275, .385) * ramp(Z, 1.10, 1.26); arm = np.where(A > .42, 1, arm) * (Z < 1.59)
-plate = soften(((Z < 1.59) & (A > .20) & (A < .62) & (Z > 1.375) & grey).astype(float), 8); plate = ramp(plate, .35, .65)
-legs = (Z < HEM) & (A > .05) | (Z < .60) & green; legs = ((soften(legs.astype(float), 6) > .5) & (Z < .492)).astype(float)
+plate = soften(((Z < 1.59) & (A > .15) & (A < .62) & (Z > 1.33) & grey).astype(float), 10) > .45
+
+
+def pieces(mask):
+    """The connected pieces of the points in mask, largest first."""
+    to = np.arange(n); e = E[mask[E[:, 0]] & mask[E[:, 1]]]
+    while True:
+        lo = np.minimum(to[e[:, 0]], to[e[:, 1]]); new_ = to.copy(); np.minimum.at(new_, e[:, 0], lo); np.minimum.at(new_, e[:, 1], lo); new_ = new_[new_]
+        if (new_ == to).all(): break
+        to = new_
+    ids, count = np.unique(to[mask], return_counts=True); return [np.where(mask & (to == i))[0] for i in ids[np.argsort(-count)]]
+
+
+keep = np.zeros(n, bool)
+for s in (1, -1):
+    keep[pieces(plate & (side == s))[0]] = True
+for hole in pieces(~keep)[1:]:                                                                               # nails and rust inside the plate are plate too
+    if len(hole) < 3000 and Z[hole].min() > 1.33 and A[hole].min() > .15 and A[hole].max() < .44: keep[hole] = True
+plate = keep.astype(float); print('plate', int(plate.sum()))
+legs = (Z < HEM) & (A > .05) | (Z < .60) & green; legs = ((soften(legs.astype(float), 6) > .5) & (Z < .462)).astype(float)
 skirt = (Z < BELT + .02) * (1 - legs)
 R3 = lambda a, b: Vector(a).rotation_difference(Vector(b)).to_matrix()
 
@@ -50,7 +73,7 @@ def limb(p, a, r, b, k=1):
     q = p - np.array(a); q = q * np.array([k, 1, 1]); return q @ np.array(r).T + np.array(b)
 
 
-new = co.copy(); knees = {}
+new = co.copy(); knees = {}; arms = {}
 for s, name in ((1, 'l'), (-1, 'r')):
     M = np.array([s, 1, 1]); p = co * M; own = side == s                                                      # the right side is worked out as if it were the left
     S, L, H = (Vector(J[k]) for k in ('shoulder', 'elbow', 'wrist')); hand = Matrix.Rotation(math.radians(-90), 3, 'Z'); hand = Matrix.Rotation(math.radians(PITCH), 3, 'X') @ hand
@@ -59,29 +82,80 @@ for s, name in ((1, 'l'), (-1, 'r')):
     up, low = R3((1, 0, 0), L1 - S1), None; low = Matrix.Rotation(0, 3, 'X'); fore = up.copy(); fore = R3(up @ Vector((1, 0, 0)), goal - L1) @ up
     P_up, P_low, P_hand = limb(p, S, up, S1, LONGER), limb(p, L, fore, L1, LONGER), limb(p, H, hand, goal)
     e, w = ramp(p[:, 0], J['elbow'][0] - .06, J['elbow'][0] + .06), ramp(p[:, 0], J['wrist'][0] - .05, J['wrist'][0] + .035)
-    turn = lambda f: limb(p, S, Matrix.Identity(3).to_quaternion().slerp(up.to_quaternion(), f).to_matrix(), S1 + Vector((-.01, 0, .012)))
-    f = ramp(p[:, 0], .22, .52)[:, None]; P_plate = turn(.45) * (1 - f) + turn(.96) * f                            # by the neck it stays, over the arm it goes with it
+    P_plate = limb(p, S, Matrix.Rotation(math.radians(21), 3, 'Y') @ Matrix.Rotation(math.radians(8), 3, 'X'), S1 + Vector((-.012, .016, .012)))
     P_arm = P_up * ((1 - e))[:, None] + (P_low * (1 - w)[:, None] + P_hand * w[:, None]) * e[:, None]; k = arm * own * (1 - plate); q = p + (P_arm - p) * k[:, None]; k2 = plate * own; q = q + (P_plate - q) * k2[:, None]
-    W['upperarm_' + name] = k * (1 - e) + k2 * .55; W['lowerarm_' + name] = k * e * (1 - w); W['hand_' + name] = k * e * w
+    W['upperarm_' + name] = k * (1 - e) + k2 * .4; W['lowerarm_' + name] = k * e * (1 - w); W['hand_' + name] = k * e * w
     # legs: thigh out and ahead, shin down
-    T, C = Vector(J['hip']), Vector(J['knee']); C1 = T + KNEE * .335; r2 = R3((.12, .02, -1), SHIN); knees[s] = (T, C1)
+    T, C = Vector(J['hip']), Vector(J['knee']); C1 = T + KNEE * .335; r2 = R3((.12, .02, -1), SHIN); knees[s] = (T, C1); arms[s] = (S1, L1)
     P_leg = limb(p, C, r2, C1); q = q + (P_leg - q) * (legs * own)[:, None]; new = np.where(own[:, None], q * M, new)
-# --- the skirt opens like a tent over thighs and saddle: each point goes out from the belt as far as it hung under it
-drop = np.maximum(BELT - Z, 0); phi = np.arctan2(X, -Y); flat = abs(np.sin(phi)) ** 2; lean = np.radians(74 * (1 - flat) + 47 * flat) * ramp(drop, 0, .10); long = drop * (.62 + .16 * flat); r = np.maximum(np.hypot(X, Y), .05); out_ = np.stack([X / r, Y / r], 1)
-core = ramp(r, .06, .22); tent = np.c_[co[:, :2] * (1 - .10 * ramp(drop, 0, .2))[:, None] + out_ * (long * np.sin(lean) * core)[:, None], BELT - np.where(drop > 0, long * np.cos(lean) * 1.0, Z * 0 + BELT - Z)]
-
-for s, (a, b) in knees.items():                                                                            # over the thighs it lies on them
-    a, b = (np.array([v[0] * s, v[1], v[2]]) for v in (a, b)); t = np.clip((tent - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1.25); q = tent - a - t[:, None] * (b - a); up_ = np.cross(np.cross(b - a, [0, 0, 1]), b - a); up_ /= np.linalg.norm(up_)
-    side_ = np.linalg.norm(q - (q @ up_)[:, None] * up_, axis=1); need = np.sqrt(np.maximum((THIGH * 1.13) ** 2 - side_ ** 2, 0)) * (1 - ramp(t, 1.05, 1.25)); have = q @ up_; tent = tent + up_ * (np.where((need > 0) & (drop > .03), np.maximum(need - have, 0), 0) * ramp(drop, .03, .12))[:, None]
-k = skirt * ramp(BELT + .02 - Z, 0, .03); new = new + (tent - new) * k[:, None]
-# --- the hip side of a leg lies under the skirt; head and chest lean a little
+# --- the pieces the picture hid: breeches to under the knee, and the shoulder under each plate
 new[:, 2] -= SEAT; W['head'] = ramp(Z, 1.44, 1.53) * (1 - plate) * (1 - arm); W['pelvis'] = (1 - ramp(Z, .90, 1.02)) * (1 - W['head']); rest = 1 - sum(W.values()); W['chest'] = np.maximum(rest, 0)
+S_ = 512; extra = []
+
+
+def material(name, img):
+    img = np.clip(img, 0, 1); pic = bpy.data.images.new(name + '_Color', S_, S_); pic.pixels.foreach_set(np.dstack([img, np.ones((S_, S_))]).astype(np.float32).ravel()); pic.pack(); mat = bpy.data.materials.new(name); mat.use_nodes = True; tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = pic
+    bs = next(x for x in mat.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); mat.node_tree.links.new(tex.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .75; return mat
+
+
+skin = np.where((legs > .5) & green & (Z > .36) & (Z < .46))[0]; tree = KDTree(len(skin)); ang = np.arctan2(co[skin, 1] - .05, co[skin, 0] * side[skin] - .25) * .1; [tree.insert((ang[i], Z[v], 0), i) for i, v in enumerate(skin)]; tree.balance()
+small = np.array([[rgb[skin[[f[1] for f in tree.find_n(((x / 128 * 2 - 1) * math.pi * .1, .455 - abs((y / 64) % 2 - 1) * .08, 0), 8)]]].mean(0) for x in range(128)] for y in range(128)]); SKIN = material('skin', np.asarray(Image.fromarray((small * 255).astype(np.uint8)).resize((S_, S_), Image.BICUBIC), float) / 255)
+k_ = 2048 / 1932; cut = Image.open(os.path.join(SW, 'front.png')).convert('RGB').crop([round(v * k_) for v in (1140, 1060, 1285, 1290)]).resize((S_ // 2, S_ // 2), Image.LANCZOS); q = np.asarray(cut, float) / 255; q = np.concatenate([q, q[:, ::-1]], 1); HIDE = material('hide', np.concatenate([q, q[::-1]], 0) * .92)
+
+
+def sleeve(name, line, mat, bone, folds=0., open_end=False):
+    """A tube along points (place, radius); ends round, or as an open cuff with a thickness."""
+    P = np.array([p for p, _ in line], float); r = np.array([v for _, v in line], float); t = np.linspace(0, len(P) - 1, 64); i = np.minimum(t.astype(int), len(P) - 2); f = (t - i)[:, None]; P = P[i] * (1 - f) + P[i + 1] * f; r = np.interp(t, np.arange(len(r)), r)
+    for _ in range(22): P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
+    D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; u = np.cross(D[0], [0, 1, 0]); u /= np.linalg.norm(u); rings = []; long = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; n_ = 72; bm = bmesh.new(); lay = bm.loops.layers.uv.new('UVMap')
+    def ring(c, d, u, rad, cuff=0):
+        w = np.cross(d, u); return [bm.verts.new(c + (u * math.cos(a) + w * math.sin(a)) * rad * (1 + folds * (math.sin(5 * a + 9 * rad * 8) * .5 + math.sin(3 * a + long[j] * 40) * .5)) + d * cuff * (.5 * math.sin(4 * a + 1) + .5 * math.sin(9 * a))) for a in np.arange(n_) * 2 * math.pi / n_]
+    for j in range(64):
+        u = u - D[j] * (u @ D[j]); u /= np.linalg.norm(u); cap = lambda x: math.sqrt(max(1 - (1 - min(x / r[j], 1)) ** 2, .0004)); rad = r[j] * cap(long[j] + 1e-4) * (1 if open_end else cap(long[-1] - long[j] + 1e-4)); rings.append(ring(P[j], D[j], u, rad, .012 * (j > 60) if open_end else 0))
+    if open_end: rings.append(ring(P[-1] - D[-1] * .004, D[-1], u, r[-1] - .012, .012)); rings.append(ring(P[-1] - D[-1] * .05, D[-1], u, r[-1] - .016)); long = np.r_[long, long[-1] + .012, long[-1] + .06]
+    for j in range(len(rings) - 1):
+        for i in range(n_):
+            f = bm.faces.new([rings[j][i], rings[j + 1][i], rings[j + 1][(i + 1) % n_], rings[j][(i + 1) % n_]]); f.smooth = True
+            for l, (x, y) in zip(f.loops, ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))): l[lay].uv = (x / n_, long[y] / .5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); d_ = bpy.data.meshes.new(name); bm.to_mesh(d_); bm.free(); d_.materials.append(mat); d_.transform(Matrix.Translation((0, 0, -SEAT))); q = bpy.data.objects.new(name, d_); bpy.context.scene.collection.objects.link(q); extra.append((q, bone)); return q
+
+
+mir = lambda v, s: np.array([v[0] * s, v[1], v[2]]); breeches = []
+for s, name in ((1, 'l'), (-1, 'r')):
+    T, C1 = (Vector(v) for v in knees[s]); down = C1 + SHIN * .135; breeches.append(sleeve('breeches_' + name, [(mir(T - KNEE * .10, s), .118), (mir(T + KNEE * .10, s), .122), (mir(C1 - KNEE * .06, s), .126), (mir(C1 + SHIN * .035 + Vector((0, .010, 0)), s), .138), (mir(down + Vector((0, .022, 0)), s), .146)], HIDE, 'pelvis', .035, True))
+    a, b = (Vector(v) for v in arms[s]); a = a + Vector((-.02, .010, -.005)); sleeve('shoulder_' + name, [(mir(a - (b - a) * .15 + Vector((-.02, .035, 0)), s), .104), (mir(a + (b - a) * .3 + Vector((0, .018, 0)), s), .112), (mir(a + (b - a) * .74, s), .076)], SKIN, 'upperarm_' + name)
+    sleeve('yoke_' + name, [((s * .085, .060, 1.430), .070), ((s * .17, .070, 1.415), .096), ((s * .25, .072, 1.355), .100)], HIDE, 'chest')
+    sleeve('blade_' + name, [((s * .15, .140, 1.43), .070), ((s * .25, .160, 1.36), .088), ((s * .33, .125, 1.25), .080)], SKIN, 'chest')
+
+# --- the skirt: a plain sheet falls over breeches, lizard and saddle, and the skirt of the high model follows it
+NU, NV, LONG_ = 128, 24, .385; mid = np.array([0, .02]); r = np.hypot(X - mid[0], Y - mid[1]); phi = np.arctan2(X - mid[0], -(Y - mid[1])); fu = (phi / (2 * math.pi)) % 1 * 72; below = (Z < BELT + .02) & (legs < .5); zi = np.clip(((BELT + .02 - Z) / .41 * 20).astype(int), 0, 19); outer = np.zeros((72, 20))
+for i in range(72):
+    for j in range(20): v = r[below & (fu.astype(int) == i) & (zi == j)]; outer[i, j] = np.percentile(v, 85) if len(v) > 3 else 0
+for j in range(1, 20): outer[:, j] = np.where(outer[:, j] < outer[:, j - 1] * .97, outer[:, j - 1], outer[:, j])
+for _ in range(3): outer = (np.roll(outer, 1, 0) + 2 * outer + np.roll(outer, -1, 0)) / 4
+r0 = outer[fu.astype(int) % 72, zi]; skirt = below & (Z < BELT) & (r > r0 - .055) & ~(green & (Z < .62)); lost = below & (Z < BELT - .02) & ~skirt; ring = outer[:, 1]; print('skirt', int(skirt.sum()), 'inside dropped', int(lost.sum()))
+sheet = bpy.data.meshes.new('sheet'); V = []; F_ = []
+for j in range(NV):
+    for i in range(NU): a = 2 * math.pi * i / NU; q = np.interp(i / NU * 72, np.arange(73), np.r_[ring, ring[0]]); s_ = LONG_ * j / (NV - 1); th = math.radians(80 - 22 * math.cos(a) ** 2 * (math.cos(a) < 0)); g = min(s_, .03); rr = q + (s_ - g) * math.sin(th) + g * .2; V.append((mid[0] + rr * math.sin(a), mid[1] - rr * math.cos(a), BELT - SEAT - g - (s_ - g) * math.cos(th)))
+F_ = [(j * NU + i, (j + 1) * NU + i, (j + 1) * NU + (i + 1) % NU, j * NU + (i + 1) % NU) for j in range(NV - 1) for i in range(NU)]; sheet.from_pydata(V, [], F_); cl = bpy.data.objects.new('sheet', sheet); sc = bpy.context.scene; sc.collection.objects.link(cl); g = cl.vertex_groups.new(name='pin'); g.add(list(range(2 * NU)), 1, 'ADD'); start = np.array(V)
+back = put.PLACE['seated-high'].inverted(); solid = []
+for f in (MOUNT, HARNESS):
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); q = next(x for x in bpy.data.objects if x not in old and x.type == 'MESH'); w = back @ q.matrix_world; q.parent = None; q.matrix_world = Matrix(); q.data.transform(w); solid.append(q)
+    if len(q.data.polygons) > 60000: bpy.context.view_layer.objects.active = q; d = q.modifiers.new('d', 'DECIMATE'); d.ratio = 40000 / len(q.data.polygons); bpy.ops.object.modifier_apply(modifier='d')
+for q in solid + breeches: c = q.modifiers.new('c', 'COLLISION'); q.collision.thickness_outer = .006; q.collision.cloth_friction = 12; q.collision.use_culling = False
+c = cl.modifiers.new('cloth', 'CLOTH'); t = c.settings; t.quality = 10; t.mass = .5; t.tension_stiffness = t.compression_stiffness = 12; t.shear_stiffness = 4; t.bending_stiffness = 1.2; t.vertex_group_mass = 'pin'; t.air_damping = 3; c.collision_settings.distance_min = .010; c.collision_settings.collision_quality = 4; c.collision_settings.use_self_collision = True; c.collision_settings.self_distance_min = .008
+sc.frame_start, sc.frame_end = 1, 70; c.point_cache.frame_start, c.point_cache.frame_end = 1, 70
+for f in range(1, 71): sc.frame_set(f); dep = bpy.context.evaluated_depsgraph_get(); dep.update()
+G_ = np.array([v.co for v in cl.evaluated_get(dep).data.vertices]).reshape(NV, NU, 3); print('cloth fell', np.abs(G_.reshape(-1, 3) - start).max().round(2), 'lowest', G_[..., 2].min().round(2)); assert np.isfinite(G_).all()
+for _ in range(2): G_[1:-1] = (G_[:-2] + 2 * G_[1:-1] + G_[2:]) / 4; G_ = (np.roll(G_, 1, 1) + 2 * G_ + np.roll(G_, -1, 1)) / 4
+[bpy.data.objects.remove(q) for q in solid + [cl]]; du, dv = np.roll(G_, -1, 1) - np.roll(G_, 1, 1), np.gradient(G_, axis=0); N_ = np.cross(dv, du); N_ /= np.linalg.norm(N_, axis=2, keepdims=True); N_ *= np.sign((N_[2, :, :2] * np.stack([np.sin(2 * math.pi * np.arange(NU) / NU), -np.cos(2 * math.pi * np.arange(NU) / NU)], 1)).sum())
+fu2, fv = (phi / (2 * math.pi)) % 1 * NU, np.clip((BELT - Z) / LONG_, 0, 1) * (NV - 1); i, j = fu2.astype(int) % NU, np.minimum(fv.astype(int), NV - 2); a, b = (fu2 % 1)[:, None], (fv - j)[:, None]; at = lambda M: (M[j, i] * (1 - a) + M[j, (i + 1) % NU] * a) * (1 - b) + (M[j + 1, i] * (1 - a) + M[j + 1, (i + 1) % NU] * a) * b
+fallen = at(G_) + at(N_) * (np.clip(r - r0, -.02, .03) + .008)[:, None]; k = skirt * ramp(BELT - Z, 0, .03); new = new + (fallen - new) * k[:, None]
+for key in W: W[key] = np.where(skirt, 1. if key == 'pelvis' else 0., W[key])
 for v, c in zip(me.vertices, new): v.co = c
-# --- the skirt hid his thighs, so the model has none: the faces between skirt and leg go and a thigh comes in, its skin that of the calf mirrored at the knee
-import bmesh
-from mathutils.kdtree import KDTree
-bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[f for f in bm.faces if len({legs[v.index] for v in f.verts}) > 1 or all(green[v.index] and not legs[v.index] and Z[v.index] < .62 for v in f.verts)], context='FACES_ONLY')
-seen = set()
+cls = plate * 1 + (legs > .5) * 2 + skirt * 4; free = ~(skirt | (abs(Z - BELT) < .05)); bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+hard = lambda x, y: x != y and not {x, y} <= {0, 4}                                                          # skirt and belt stay one
+gone = [f for f in bm.faces if any(lost[v.index] for v in f.verts) or len({cls[v.index] for v in f.verts} - ({4} if 0 in {cls[v.index] for v in f.verts} else set())) > 1]; long_ = {e for e in bm.edges if not skirt[e.verts[0].index] and e.calc_length() > max(.016, 3.2 * float(np.linalg.norm(co[e.verts[0].index] - co[e.verts[1].index])))}; gone = list(set(gone) | {f for e in long_ for f in e.link_faces}); print('drawn out', len(long_)); bmesh.ops.delete(bm, geom=gone, context='FACES_ONLY'); seen = set(); crumbs = []
 for v in bm.verts:                                                                                          # crumbs left by the cut
     if v in seen: continue
     part, todo = {v}, [v]
@@ -90,31 +164,22 @@ for v in bm.verts:                                                              
             for x in e.verts:
                 if x not in part: part.add(x); todo.append(x)
     seen |= part
-    if len(part) < 400 and v.co.z < BELT - SEAT + .1:
-        for x in part: x.tag = True
-bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.verts[0].tag], context='FACES_ONLY')
+    if len(part) < 1500: crumbs += [f for f in bm.faces if f.verts[0] in part] if len(part) > 2 else []
+bmesh.ops.delete(bm, geom=list(set(crumbs)), context='FACES_ONLY')
+rim = {v: [e.other_vert(v) for e in v.link_edges if len(e.link_faces) == 1] for v in bm.verts if cls[v.index] == 1}; rim = {v: q for v, q in rim.items() if len(q) == 2}
+for i in range(40):                                                                                         # the cut edge of the iron is even, and iron has a thickness
+    move = {v: (q[0].co + q[1].co) / 2 - v.co for v, q in rim.items()}
+    for v, d in move.items(): v.co += d * (.5 if i % 2 == 0 else -.48)
+bm.normal_update(); iron = [f for f in bm.faces if all(cls[v.index] == 1 for v in f.verts)]; bmesh.ops.solidify(bm, geom=iron, thickness=.013); bm.verts.index_update(); bm.verts.ensure_lookup_table(); near_ = KDTree(len(iron) * 4); old_ = {v for v in bm.verts if v.index < n and cls[v.index] == 1 and v.link_faces}; [near_.insert(v.co, v.index) for v in old_]; near_.balance()
+for v in bm.verts:                                                                                          # at sharp corners the thickness shoots out: hold it
+    if v.index >= n:
+        c, _, d = near_.find(v.co)
+        if d > .015: v.co = c + (v.co - c) * (.013 / d)
 bm.to_mesh(me); bm.free()
-S_, R_ = 512, 72; thighs = []
-for s, name in ((1, 'l'), (-1, 'r')):
-    skin = np.where((legs > .5) & green & (side == s) & (Z > .36) & (Z < .52))[0]; mid = co[skin].mean(0); ang = np.arctan2(co[skin, 1] - mid[1], (co[skin, 0] - mid[0]) * s); rad = np.hypot(*(co[skin, :2] - mid[:2]).T); fat = THIGH
-    tree = KDTree(len(skin) * 3)
-    for i, v in enumerate(skin):
-        for k in (-1, 0, 1): tree.insert(((ang[i] + k * 2 * math.pi) * .1, Z[v], 0), i)
-    tree.balance(); a = s * 1; img = np.ones((S_, S_, 4), np.float32)
-    small = np.array([[rgb[skin[[f[1] for f in tree.find_n(((x / 128 * 2 - 1) * math.pi * .1, .50 - abs((y / 128 * 2) % 2 - 1) * .11, 0), 6)]]].mean(0) for x in range(128)] for y in range(128)])
-    img[..., :3] = small.repeat(4, 0).repeat(4, 1)
-    for ax in (0, 1): img[..., :3] = sum(np.roll(img[..., :3], k, ax) for k in range(-3, 4)) / 7
-    pic = bpy.data.images.new('thigh_Color_' + name, S_, S_); pic.pixels.foreach_set(img.ravel()); pic.pack(); mat = bpy.data.materials.new('thigh_' + name); mat.use_nodes = True; tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = pic
-    bs = next(x for x in mat.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); mat.node_tree.links.new(tex.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .7
-    M = Vector((s, 1, 1)); hip, knee = (Vector([a * b for a, b in zip(v, M)]) for v in knees[s]); d = (knee - hip); L_ = d.length; d.normalize(); u = d.cross(Vector((0, 0, 1))).normalized(); w = u.cross(d); rows = 40; bm = bmesh.new(); lay = bm.loops.layers.uv.new('UVMap'); grid = []
-    for j in range(rows + 1):
-        t = j / rows; along = -.06 + (L_ + .06 + fat * .92) * t; end = max(0, (along - L_) / (fat * .92 + 1e-6)); r = fat * (1.10 - .24 * ramp(along, .0, L_)) * min(1, .5 + 5 * t) * math.sqrt(max(1 - end * end, .0004)); swell = 1 + .05 * math.sin(math.pi * min(t * 1.2, 1))
-        grid.append([bm.verts.new(hip + d * along + (u * math.cos(2 * math.pi * i / R_) + w * math.sin(2 * math.pi * i / R_)) * r * swell) for i in range(R_)])
-    for j in range(rows):
-        for i in range(R_):
-            f = bm.faces.new([grid[j][i], grid[j + 1][i], grid[j + 1][(i + 1) % R_], grid[j][(i + 1) % R_]]); f.smooth = True
-            for l, (x, y) in zip(f.loops, ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))): l[lay].uv = (x / R_, y / rows)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); d_ = bpy.data.meshes.new('thigh_' + name); bm.to_mesh(d_); bm.free(); d_.materials.append(mat); d_.transform(Matrix.Translation((0, 0, -SEAT))); t_ = bpy.data.objects.new('thigh_' + name, d_); bpy.context.scene.collection.objects.link(t_); thighs.append(t_)
-T_ = sum(W.values()); np.savez(os.path.join(out, 'seated.npz'), co=new.astype(np.float32), **{k: (v / T_).astype(np.float32) for k, v in W.items()}, shoulder=np.array(S1) - (0, 0, SEAT), elbow=np.array(L1) - (0, 0, SEAT), wrist=np.array(goal) - (0, 0, SEAT), grip=np.array(GRIP) - (0, 0, SEAT))
-bpy.ops.object.select_all(action='DESELECT'); [x.select_set(True) for x in [o] + thighs]; bpy.context.view_layer.objects.active = o; bpy.ops.object.shade_smooth()
+now = np.array([v.co for v in me.vertices]); own_ = KDTree(n); [own_.insert(c, i) for i, c in enumerate(new)]; own_.balance(); from_ = np.array([own_.find(c)[1] for c in now]); T_ = sum(W.values()); C_ = [now]; WW = {k: [(v / T_)[from_]] for k, v in W.items()}
+for q, bone in extra:
+    c = np.array([v.co for v in q.data.vertices]); C_.append(c); [WW[k].append(np.full(len(c), float(k == bone))) for k in WW]
+np.savez(os.path.join(out, 'seated.npz'), co=np.concatenate(C_).astype(np.float32), **{k: np.concatenate(v).astype(np.float32) for k, v in WW.items()}, shoulder=np.array(S1) - (0, 0, SEAT), elbow=np.array(L1) - (0, 0, SEAT), wrist=np.array(goal) - (0, 0, SEAT), grip=np.array(GRIP) - (0, 0, SEAT))
+if 'custom_normal' in me.attributes: me.attributes.remove(me.attributes['custom_normal'])
+me.update(); bpy.ops.object.select_all(action='DESELECT'); [x.select_set(True) for x in [o] + [q for q, _ in extra]]; bpy.context.view_layer.objects.active = o; bpy.ops.object.shade_smooth()
 bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'seated-high.glb'), export_format='GLB', use_selection=True); print('SEATED', new.min(0).round(2), new.max(0).round(2))

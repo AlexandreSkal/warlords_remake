@@ -17,7 +17,7 @@ dep = bpy.context.evaluated_depsgraph_get(); skin = BVHTree.FromObject(beast, de
 
 # --- one picture, four fields of 1024: iron, leather, hide, bone; each is a cutting laid mirrored side by side, with coarse stains over it so that nothing repeats
 F = 1024; front = Image.open(os.path.join(sw, 'front.png')).convert('RGB'); k = 2048 / 1932
-CUT = dict(iron=((612, 405, 742, 505), 3, .95), leather=((1000, 917, 1240, 950), 4, .95), hide=((700, 725, 905, 865), 3, .72), bone=((735, 262, 865, 308), 2, .80)); CELL = dict(iron=(0, 0), leather=(1, 0), hide=(0, 1), bone=(1, 1)); sheet = Image.new('RGB', (2 * F, 2 * F))
+CUT = dict(iron=((645, 432, 738, 496), 2, .95), leather=((1000, 917, 1240, 950), 4, .95), hide=((700, 725, 850, 835), 2, .72), bone=((735, 262, 865, 308), 2, .80)); CELL = dict(iron=(0, 0), leather=(1, 0), hide=(0, 1), bone=(1, 1)); sheet = Image.new('RGB', (2 * F, 2 * F))
 def cloud(cells): return np.array(Image.fromarray((rnd.random((cells, cells)) * 255).astype(np.uint8)).resize((F, F), Image.BICUBIC), float) / 255
 for n, (box, times, light) in CUT.items():
     c = front.crop([round(v * k) for v in box]); c = c.resize((F // times, max(1, round(F // times * c.height / c.width))), Image.LANCZOS); a = np.array(c, float); row = np.concatenate([a, a[:, ::-1]], 1); t = np.concatenate([row, row[::-1]], 0); t = np.tile(t, (F // t.shape[0] + 1, F // t.shape[1] + 1, 1))[:F, :F]
@@ -91,28 +91,41 @@ for s in (1, -1):
     for i in range(3, n - 2, 5): h.nail((P[i, 1] + P[i, 2]) / 2 + N[i, 1] * .010, N[i, 1], .009)
 
 
-def patch(y0, y1, a0, a1, ny, na, up, most=lambda a: .55, times=3):
-    Ys, As = np.linspace(y0, y1, ny), np.radians(np.linspace(a0, a1, na)); R = np.array([[radius(y, a, 0, .50, most(a)) for a in As] for y in Ys]); pad = np.max([np.take(np.take(R, np.clip(np.arange(ny) + i, 0, ny - 1), 0), np.clip(np.arange(na) + j, 0, na - 1), 1) for i in (-1, 0, 1) for j in (-1, 0, 1)], 0)
+def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0):
+    """A piece of cloth or iron on the skin. hem: how uneven the front and rear edge (metres) and the two others (degrees) are; the corners are round."""
+    noise = lambda t, s: .5 * math.sin(t * 7.3 + s) + .3 * math.sin(t * 17.1 + 2.3 * s) + .2 * math.sin(t * 37 + 4.1 * s); U, V = np.linspace(-1, 1, ny), np.linspace(-1, 1, na); Q = np.zeros((ny, na, 2))
+    for i, u in enumerate(U):
+        for j, v in enumerate(V):
+            f = 1 - .10 * abs(v) ** 5; g = 1 - .13 * abs(u) ** 5; uu, vv = u * f, v * g; y = (y0 + y1) / 2 + (y1 - y0) / 2 * uu + hem[0] * noise(v * 1.7 + 3, seed + (9 if u > 0 else 0)) * abs(u) ** 3
+            Q[i, j] = y, (a0 + a1) / 2 + (a1 - a0) / 2 * vv + (hem[1] if v < 0 else hem[2]) * noise(u * 1.9 + 5, seed + 4) * abs(v) ** 3
+    R = np.array([[radius(Q[i, j, 0], math.radians(Q[i, j, 1]), 0, .50, most(math.radians(Q[i, j, 1]))) for j in range(na)] for i in range(ny)]); pad = R.copy()
+    for _ in range(2): q = np.pad(pad, 1, mode='edge'); pad = np.max([q[1 + i:ny + 1 + i, 1 + j:na + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], 0)
     for _ in range(times): q = np.pad(pad, 1, mode='edge'); pad = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 4 * pad) / 8
-    R = pad + up; P = np.array([[(math.sin(a) * R[i, j], y, .50 + math.cos(a) * R[i, j]) for j, a in enumerate(As)] for i, y in enumerate(Ys)]); N = normals(P); N = -N if N[ny // 2, na // 2] @ np.array([math.sin(As[na // 2]), 0, math.cos(As[na // 2])]) < 0 else N; return P, N
+    for _ in range(3): pad = np.maximum(pad, R + .002); q = np.pad(pad, 1, mode='edge'); pad = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 4 * pad) / 8
+    pad = np.maximum(pad, R - .004) + up; A = np.radians(Q[..., 1]); P = np.stack([np.sin(A) * pad, Q[..., 0], .50 + np.cos(A) * pad], -1); N = normals(P); mid = A[ny // 2, na // 2]; N = -N if N[ny // 2, na // 2] @ np.array([math.sin(mid), 0, math.cos(mid)]) < 0 else N; return P, N
 
 
-wave = lambda j, seed: .5 + .5 * math.sin(j * .9 + seed) * math.sin(j * .37 + seed * 2)
 flank = lambda a: .42 if abs(math.degrees(a)) > 50 else .55
-P, N = patch(-.655, -.005, -78, 78, 60, 72, .012, flank, 8); h.sheet(P, N, .014, 'hide', keep=lambda i, j: min(j, 70 - j) >= round(5 * wave(i, 1.3)) and min(i, 58 - i) >= round(2 * wave(j, 4.1)), size=.7)
-for s in (1, -1):                                                                                            # iron sheets hang from the cloth; each overlaps the next
-    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 92, .040), (-.43, -.17, 50, 100, .050), (-.19, .10, 46, 92, .040))):
-        P, N = patch(y0, y1, s * a0, s * a1, 26, 26, up, flank, 14); lean = np.linspace(0, 1, 26) ** 2 * .035; P = P + N * lean[None, :, None]; seed = i * 2.1 + s; hem = lambda i, j, z=seed: j <= 24 - round(4 * wave(i, z)) and not (min(i, 24 - i) + (24 - j) < 5) and not (min(i, 24 - i) + j < 2)
-        h.sheet(P, N, .010, 'iron', keep=hem, size=.42, at=(rnd.random(), rnd.random()))
-        for a, b in ((3, 2), (9, 2), (16, 2), (22, 2), (3, 10), (22, 10), (4, 16), (21, 16)): h.nail(P[a, b] + N[a, b] * .009, N[a, b], .013)
+P, N = patch(-.655, -.100, -76, 76, 64, 90, .010, flank, 8, (.016, 5, 5), 1.7); h.sheet(P, N, .014, 'hide', size=.7)
+for s in (1, -1):                                                                                            # iron sheets lie on the cloth and the flank; each overlaps the next
+    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 92, .034), (-.43, -.16, 50, 101, .044), (-.19, .075, 48, 93, .030))):
+        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 20, (.012, 1.0 if s > 0 else 5, 5 if s > 0 else 1.0), i * 2.1 + s); P = P[:, ::1]
+        h.sheet(P, N, .010, 'iron', size=.42, at=(rnd.random(), rnd.random()))
+        for a, b in ((4, 3), (13, 3), (26, 3), (35, 3), (3, 15), (36, 15), (4, 27), (35, 27), (13, 35), (26, 35)): b = b if s > 0 else b; h.nail(P[a, b] + N[a, b] * .009, N[a, b], .013)
 harness = h.done()
 
 # --- the grip: a thick beast bone, worn, a little bent, cord at both fists
-g = Piece('grip'); A = np.linspace(0, 2 * math.pi, 33)[:-1]; T = np.linspace(-1, 1, 61); rings = []
+bow, rise = (lambda t: -.022 * (1 - (t / .57) ** 2)), (lambda t: .055 * max(0, abs(t) - .57) ** 1.2 * 2.2 + .012 * (1 - (t / .57) ** 2) * (abs(t) < .57)); g = Piece('grip'); A = np.linspace(0, 2 * math.pi, 33)[:-1]; T = np.linspace(-1, 1, 61); rings = []
 for t in T:
-    r = .030 + .007 * math.cos(t * math.pi) ** 2 * (abs(t) < .5) + .010 * max(0, (abs(t) - .72) / .28) ** 1.5; r *= math.sqrt(max(1 - max(0, (abs(t) - .93) / .07) ** 2, .02)); c = Vector((t * .335, -.012 * (1 - t * t), .018 * t * t - .012)); rings.append([g.bm.verts.new(c + Vector((0, math.cos(a), math.sin(a))) * r * (1 + .06 * math.sin(3 * a + t * 5) + .03 * math.sin(11 * t + 2 * a))) for a in A])
+    r = .031 + .011 * math.exp(-(t / .30) ** 2) + .013 * max(0, (abs(t) - .70) / .30) ** 1.4; r *= math.sqrt(max(1 - max(0, (abs(t) - .93) / .07) ** 2, .02)); c = Vector((t * .335, bow(t), rise(t))); rings.append([g.bm.verts.new(c + Vector((0, math.cos(a), math.sin(a))) * r * (1 + .06 * math.sin(3 * a + t * 5) + .03 * math.sin(11 * t + 2 * a))) for a in A])
 for i, (a, b) in enumerate(zip(rings, rings[1:])):
     for j in range(32): m = (j + 1) % 32; g.face([a[j], a[m], b[m], b[j]], [(i / 30, j / 32), (i / 30, (j + 1) / 32), ((i + 1) / 30, (j + 1) / 32), ((i + 1) / 30, j / 32)], 'bone')
+for q in range(9):                                                                                           # a cord bound round the middle
+    t0 = (q - 4) * .030; ring = []
+    for a in np.linspace(0, 2 * math.pi, 29)[:-1]: t = t0 + .012 * math.sin(a); c = Vector((t * .335, bow(t), rise(t))); d = Vector((0, math.cos(a), math.sin(a))); ring.append([g.bm.verts.new(c + d * (.0425 + .0052 * math.cos(w)) + Vector((.0052 * math.sin(w), 0, 0))) for w in np.arange(6) * math.pi / 3])
+    for i in range(28):
+        for j in range(6): a, b, m = ring[i], ring[(i + 1) % 28], (j + 1) % 6; g.face([a[j], a[m], b[m], b[j]], [(i / 20, q * .1 + j / 60), (i / 20, q * .1 + (j + 1) / 60), ((i + 1) / 20, q * .1 + (j + 1) / 60), ((i + 1) / 20, q * .1 + j / 60)], 'leather')
+g.bm.normal_update()
 grip = g.done()
 for o, f in ((harness, out), (grip, out_grip)):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.material_slot_remove_unused(); bpy.ops.export_scene.gltf(filepath=f, export_format='GLB', use_selection=True); print('HARNESS', o.name, len(o.data.polygons), [round(v, 2) for v in o.dimensions])

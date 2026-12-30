@@ -24,7 +24,10 @@ def spread(im):
     m = np.asarray(Image.fromarray(((a.min(-1) < 215) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(7))) > 128; m = (m | sun) & ~(hole & ~sun); n = 2048; col, w, todo, out, k = a * m[..., None], m.astype(np.float32), ~m, a.copy(), 1
     while todo.any() and k < n:
         k *= 2; col = col.reshape(n // k, 2, n // k, 2, 3).sum((1, 3)); w = w.reshape(n // k, 2, n // k, 2).sum((1, 3)); up = np.repeat(np.repeat(w, k, 0), k, 1); here = todo & (up > 0); big = np.repeat(np.repeat(col / np.maximum(w, 1e-6)[..., None], k, 0), k, 1); out[here] = big[here]; todo &= ~here
-    inside = np.asarray(im.filter(ImageFilter.GaussianBlur(12))).min(-1) < 170; out[hole & ~sun & inside] *= .45                          # holes in the cloth stay as dark worn spots
+    # small holes and their dark rims become cloth: the colour of the blue round them, softly
+    cloth2 = np.zeros(sun.shape, bool); cloth2[400:1160, 770:1278] = True; good = (a[..., 2] > a[..., 0] + 14) & (a[..., 2] > a[..., 1] + 8) & (a.max(-1) > 52) & (a.min(-1) < 120); g = lambda x, r: np.asarray(Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r)), float)
+    w = g(good * 255, 9)[..., None]; mean = g(a * good[..., None], 9) * 255 / np.maximum(w, 1); bad = cloth2 & ~good & (np.hypot(gx - 1026, gy - 660) > 262) & (w[..., 0] > 105)
+    soft_ = g(bad * 255, 2.0)[..., None] / 255 * cloth2[..., None]; out = out * (1 - soft_) + mean * .94 * soft_
     return Image.fromarray(out.astype(np.uint8))
 sheet = Image.new('RGB', (4096, 2048)); sheet.paste(spread(front), (0, 0)); sheet.paste(spread(back), (2048, 0)); png = OUT[:-4] + '-paint.png'; sheet.save(png)
 mat = bpy.data.materials.new('standard'); mat.use_nodes = True; nt = mat.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(png); t.image.pack(); nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .78
@@ -51,7 +54,7 @@ def tube(name, line, n=40):
     def uv(p):
         k = [v % n for v in p.vertices]; mid = np.angle(np.mean([np.exp(2j * np.pi * q / n) for q in k])) if len(k) == 4 else 0; behind = abs(mid) > np.pi / 2; res = []
         for v, q in zip(p.vertices, k):
-            a = 2 * np.pi * q / n; a = (a + np.pi) % (2 * np.pi) - np.pi; e = (a if not behind else np.sign(a if a else mid) * np.pi - a if abs(a) > 1e-6 else 0) / (np.pi / 2); e = np.clip(e, -1, 1) * .86; x, y, sx, sy = Q[v]; res.append(paint(x + sx * e, y + sy * e if y > 500 or n < 40 else 500 + (500 - y) * .5, behind) if y > 500 or n < 40 else paint(x + sx * e + np.sign(1023 - x) * .3005 * (500 - y) * 1.5, 500 + (500 - y) * .5, behind))
+            a = 2 * np.pi * q / n; a = (a + np.pi) % (2 * np.pi) - np.pi; e = (a if not behind else np.sign(a if a else mid) * np.pi - a if abs(a) > 1e-6 else 0) / (np.pi / 2); e = np.clip(e, -1, 1) * .70; x, y, sx, sy = Q[v]; res.append(paint(x + sx * e, y + sy * e if y > 500 or n < 40 else 500 + (500 - y) * .5, behind) if y > 500 or n < 40 else paint(x + sx * e + np.sign(1023 - x) * .3005 * (500 - y) * 1.5, 500 + (500 - y) * .5, behind))
         return res
     o = build(name, P, F_, uv); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
 
@@ -70,7 +73,7 @@ for k in (-1, 1):
         line.append((c, y, k * -10 * np.clip((y - 1100) / 300, 0, 1), r))
     line += [(1023 + k * 52, 1475, -k * 10, 42), (1023 + k * 38, 1500, -k * 12, 40), (1023 + k * 33, 1560, -k * 12, 37), (1023 + k * 31, 1620, -k * 10, 33), (1023 + k * 31, 1735, -k * 8, 31), (1023 + k * 33, 1750, -k * 8, 32), (1023 + k * 35, 1800, -k * 8, 28), (1023 + k * 38, 1860, -k * 8, 22), (1023 + k * 40, 1915, -k * 8, 11), (1023 + k * 41, 1938, -k * 8, 3)]
     line = np.array(line); line[1:-12, 3] = (line[:-13, 3] + line[1:-12, 3] + line[2:-11, 3]) / 3; parts.append(tube(f'pole{k}', line))
-    s = [(1023 + k * 372, 296, 0, 12), (1023 + k * 302, 318, 0, 12), (1023 + k * 285, 330, 0, 13), (1023 + k * 262, 348, 0, 13), (1023 + k * 245, 362, 0, 21), (1023 + k * 232, 374, 0, 20)]; parts.append(tube(f'cord{k}', s, 16))
+    s = [(1023 + k * 384, 326, -6, 14), (1023 + k * 340, 318, -8, 14), (1023 + k * 302, 324, -4, 14), (1023 + k * 285, 330, 0, 13), (1023 + k * 262, 348, 0, 13), (1023 + k * 245, 362, 0, 21), (1023 + k * 226, 378, 0, 24), (1023 + k * 206, 388, 4, 23), (1023 + k * 196, 392, 4, 12)]; parts.append(tube(f'cord{k}', s, 16))
 # the lashing where they cross: a belt round both, thick bands on it
 for y0, y1, w, d in ((1412, 1445, 92, 48), (1440, 1478, 90, 50), (1476, 1510, 80, 50), (1508, 1556, 74, 46)):
     n = 48; P, Q, F_ = [], [], []; ys = np.linspace(y0, y1, 7)
@@ -101,8 +104,14 @@ for j, i in cells:
         if (j + dj, i + di) not in have: F_.append((vert(*a, 0), vert(*b_, 0), vert(*b_, 1), vert(*a, 1)))
 px = {v: (k[1] * C, k[0] * C, k[2]) for k, v in ids.items()}
 o = build('banner', P, F_, lambda p: [paint(px[v][0], px[v][1], all(px[q][2] for q in p.vertices)) for v in p.vertices]); parts.append(o)
-edge = {v for f in F_[2 * len(cells):] for v in f}; bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
-for _ in range(6): bmesh.ops.smooth_vert(bm, verts=[bm.verts[i] for i in edge], factor=.5, use_axis_x=False, use_axis_y=True, use_axis_z=True)
+# the outline came from square cells: walk along it and draw it even, then the points beside it
+near = {}
+for f in F_[2 * len(cells):]:
+    for q in ((f[0], f[1]), (f[2], f[3])): near.setdefault(q[0], []).append(q[1]); near.setdefault(q[1], []).append(q[0])
+co = np.array([v.co for v in o.data.vertices]); e = np.array([i for i in near if len(near[i]) == 2]); n1, n2 = (np.array([near[i][k] for i in e]) for k in (0, 1))
+for k in range(26): co[e] += (.5 if k % 2 == 0 else -.52) * ((co[n1] + co[n2]) / 2 - co[e])                             # Taubin: even, and not smaller
+o.data.vertices.foreach_set('co', co.ravel()); bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); fixed = set(near); ring = {x.index for i in near for x in [e_.other_vert(bm.verts[i]) for e_ in bm.verts[i].link_edges]} - fixed
+for _ in range(4): bmesh.ops.smooth_vert(bm, verts=[bm.verts[i] for i in ring], factor=.5, use_axis_x=False, use_axis_y=True, use_axis_z=True)
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
 
 if SKULL != '-':
@@ -114,6 +123,19 @@ if SKULL != '-':
         q.data.transform(Matrix.Translation(at(1023 + k * 352, 480, 0)) @ (Matrix.Scale(-1, 4, (0, 1, 0)) if k == -1 else Matrix()) @ Matrix.Scale(275 / S, 4)); q.name = f'skull{k}'
         if k == -1: q.data.flip_normals()
         parts.append(q)
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1
+    for q in parts[-2:]:                                                                                       # one picture for each skull, so the two are not the same bone twice
+        src = q.data.materials[0].copy(); q.data.materials[0] = src; nt = src.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); old_t = b.inputs['Base Color'].links[0].from_node; me = q.data; uv = me.uv_layers.new(name='view').data; base = me.uv_layers[0].name
+        for l in me.loops: c = me.vertices[l.vertex_index].co; uv[l.index].uv = paint(c.y * S + CX, CY - c.z * S, True)
+        me.update(); fac = me.attributes.new('fac', 'FLOAT', 'POINT'); nx = np.array([v.normal.x for v in me.vertices]); t_ = np.clip((-nx - .22) / .38, 0, 1); inside = np.asarray(Image.fromarray(((np.asarray(back).min(-1) < 238) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(5)), float) / 255; c = np.array([v.co for v in me.vertices]); t_ *= np.clip(inside[np.clip(CY - c[:, 2] * S, 0, 2047).astype(int), np.clip(2039 - (c[:, 1] * S + CX), 0, 2047).astype(int)] * 2 - 1, 0, 1); fac.data.foreach_set('value', (t_ * t_ * (3 - 2 * t_)).astype(np.float32))
+        n = nt.nodes.new; u = n('ShaderNodeUVMap'); u.uv_map = 'view'; p2 = n('ShaderNodeTexImage'); p2.image = t.image; p2.extension = 'EXTEND'; at_ = n('ShaderNodeAttribute'); at_.attribute_name = 'fac'; mix = n('ShaderNodeMix'); mix.data_type = 'RGBA'; em = n('ShaderNodeEmission'); mo = next(x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL')
+        ins = [x for x in mix.inputs if x.enabled]; nt.links.new(u.outputs[0], p2.inputs[0]); nt.links.new(at_.outputs['Fac'], ins[0]); nt.links.new(old_t.outputs[0], ins[1]); nt.links.new(p2.outputs[0], ins[2]); nt.links.new([x for x in mix.outputs if x.enabled][0], em.inputs[0]); nt.links.new(em.outputs[0], mo.inputs[0])
+        new = bpy.data.images.new(q.name + '_Color', 2048, 2048); aim = n('ShaderNodeTexImage'); aim.image = new; nt.nodes.active = aim; [setattr(x, 'select', x == aim) for x in nt.nodes]; me.uv_layers.active_index = 0; me.uv_layers[0].active_render = True
+        bpy.ops.object.select_all(action='DESELECT'); q.select_set(True); bpy.context.view_layer.objects.active = q; bk = sc.render.bake; bk.use_selected_to_active = False; bk.margin = 8; bpy.ops.object.bake(type='EMIT')
+        a = np.empty(2048 * 2048 * 4, np.float32); new.pixels.foreach_get(a); a = a.reshape(-1, 4); r_, g_, b_ = a[:, 0], a[:, 1], a[:, 2]; red = np.clip((r_ - 2.2 * np.maximum(g_, b_)) / .12, 0, 1); grey = a[:, :3] @ np.array([.3, .59, .11], np.float32); pale = (a[:, :3] * .72 + grey[:, None] * .28) * np.array([1.06, 1.06, 1.08]); hot = np.stack([np.clip(r_ * 1.9, 0, 1), np.clip(r_ * r_ * .55, 0, 1), g_ * .5], 1)
+        a[:, :3] = pale * (1 - red[:, None]) + hot * red[:, None]; new.pixels.foreach_set(np.clip(a, 0, 1).ravel()); new.pack(); nt.links.new(aim.outputs[0], b.inputs['Base Color']); nt.links.new(b.outputs[0], mo.inputs[0])
+        for x in (u, p2, at_, mix, em): nt.nodes.remove(x)
+        me.uv_layers.remove(me.uv_layers['view']); me.attributes.remove(me.attributes['fac'])
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts: o.select_set(True)
 bpy.context.view_layer.objects.active = parts[0]
