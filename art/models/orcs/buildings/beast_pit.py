@@ -341,24 +341,26 @@ def bone(b, c, turn, long, r, at):
 def litter(b):
     """Old straw and gnawed bones on the floor."""
     g = rnd(8, 2)
-    for i, (x, y, r) in enumerate(((-1.55, .55, 1.15), (1.9, -2.0, 1.35), (.3, 1.6, .7))):
-        n = 18
-        a = np.arange(n) * math.tau / n
-        q = r * g.uniform(.66, 1.0, n) * (1 + .22 * (np.arange(n) % 2))
-        edge = np.stack([x + np.cos(a) * q * 1.15, y + np.sin(a) * q * .8, np.full(n, FLOOR + .02)], 1)
-        mid = np.stack([x + np.cos(a) * q * .5, y + np.sin(a) * q * .4, FLOOR + .19 + g.uniform(-.04, .06, n)], 1)
-        top, faces = vec(x, y, FLOOR + .25), []
-        for k in range(n):
-            m = (k + 1) % n
-            for co in ([edge[k], edge[m], mid[m], mid[k]], [mid[k], mid[m], top]):
-                co = np.array(co)
-                far = np.linalg.norm((co[:, :2] - (x, y)) / (1.15, .8), axis=1)
-                on = np.stack([a[k] * r + (co[:, :2] - (x, y)) @ (-math.sin(a[k]), math.cos(a[k])), 1.36 - far / r * .95 / 1.15], 1)
-                f = Face(co, on, None, "greylog", .70)
-                faces += halves(f)
-        b.put("greylog", faces, "ware", .935 + .006 * i)
-        for k in range(5):
-            u, v = g.uniform(-.75, .75, 2)
+    for i, (x, y, r) in enumerate(((-1.55, .55, 1.15), (1.8, -1.5, 1.25), (.3, 1.6, .7))):
+        heap = {"straw": [], "pole": [], "bone": []}                            # loose blades every way, no outline: thick in the middle, single ones round it
+        for k in range(int(46 * r)):
+            a, q = g.uniform(0, math.tau), r * g.uniform(0, 1) ** .8
+            d = a + g.uniform(-1.3, 1.3)
+            way, wide, long = vec(math.cos(d), math.sin(d), 0), vec(-math.sin(d), math.cos(d), 0) * g.uniform(.035, .065), g.uniform(.5, 1.05)
+            low = FLOOR + .05 + .16 * (1 - q / r) + g.uniform(0, .05)
+            foot_ = vec(x + math.cos(a) * q * 1.1, y + math.sin(a) * q * .8, low) - way * long / 2
+            mid = foot_ + way * long * .5 + UP * g.uniform(.05, .11) + wide * g.uniform(-1.4, 1.4)
+            tip = foot_ + way * long - UP * .02
+            mat, u = ("pole", "bone", "bone", "straw", "bone")[k % 5], g.uniform(0, 4)      # pale and tan stalks; the thatch alone is as red as the clay
+            tint = g.uniform(.42, .68)
+            for co, on in (([foot_ - wide, foot_ + wide, mid + wide, mid - wide], [(0, 0), (.12, 0), (.12, .5), (0, .5)]), ([mid - wide, mid + wide, tip], [(0, .5), (.12, .5), (.06, 1)])):
+                f = Face(co, np.array(on) * (1, long) + (u, .2), None, mat, tint)
+                f = f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1], None, mat, tint)
+                heap[mat] += halves(f) if len(co) == 4 else [f]
+        for mat, faces in heap.items():
+            b.put(mat, faces, "ware", .935 + .006 * i)
+        for k in range(3):
+            u, v = g.uniform(.45, .85, 2) * g.choice((-1, 1), 2)
             bone(b, (x + u * r, y + v * r * .7, FLOOR + .27), g.uniform(0, math.tau), g.uniform(.65, 1.15), .075, .955 + .005 * i + .001 * k)
 
 
@@ -465,4 +467,6 @@ def make(level):
     b.hull((-RX, RX), (-3.0, 3.2), (0, 2.6), .3)
     b.hull((-3.6, 3.6), (-RY + .1, RY + .35), (0, 2.4), .3)
     b.hull((-4.2, 4.2), (2.4, RY + .5), (0, 5.2), (.6, .3))
+    for side in (-1, 1):                                     # the wall to the left and to the right
+        b.hull(sorted((side * RX, side * (RX - 1.5))), (-1.5, 3.2), (0, 3.4), .2)
     return b
