@@ -153,6 +153,12 @@ def front(b):
     lean = lambda s, z, o=0.0: np.array((x + s, min(hut(0, z)[1], hut(.25, z)[1]) - .10 - o, z))  # noqa: E731
     hole = [lean(e, z, -.52) for e, z in ((-1.6, 0), (1.6, 0), (1.6, 2.4), (1.15, 3.35), (-1.15, 3.35), (-1.6, 2.4))]    # inside the wall, which bends away above
     b.put("void", [Face([hole[0], hole[i], hole[i + 1]], np.full((3, 2), .5), None, "void") for i in range(1, 5)], "trim", .68)
+    for e in (-1, 1):                                                   # brick behind the shoulders of the arch, where the hole of the wall is square
+        spot = lambda s_, z: hut(edge_of(hut, 0, e * s_)(z), z, -.06)  # noqa: E731
+        co = [spot(1.95, 2.0), spot(1.95, 3.5), spot(.80, 3.5), spot(1.25, 2.6)]
+        for k in ((0, 1, 2), (0, 2, 3)):
+            f = Face([co[i] for i in k], [((1.95, 1.95, .80, 1.25)[i] * e + 2, (2.0, 3.5, 3.5, 2.6)[i]) for i in k], None, "brick")
+            b.put("brick", [f if f.normal()[1] < 0 else Face(f.co[::-1], f.uv[::-1], None, "brick")], "trim", .685)
     g = rnd(8, 1)
     n = 7
     for i in range(n):                                                  # crooked raw planks

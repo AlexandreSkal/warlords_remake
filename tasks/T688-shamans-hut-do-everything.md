@@ -70,6 +70,9 @@ Three reuse checks were refused. The marks were right in the third; it refused t
   Worn blue now seen from the front; no loose slivers at the flag. Light model 11,443 triangles; back faces 33 of 81,703 rays; scaffold touches nothing.
   `straw` of the kit is as it was, so Orchold, Battleyard, Beast Pit, Goblin Tower, Prison and Hovel come out the same as before. `ember` is 128 x 64 px
   now (only this hut uses it) and gave its place to `thatch`.
+- v005 read by a new reviewer as advice (the permission of the run is over, nothing approved): pass. It found an old gap beside the shoulders of the
+  door arch, seen only from corners: closed with brick after v005; the front changes by 0.09 %. Remarks left: soot at the back ends in hard blocks,
+  straw a little yellower than the concept, blue cleaner than #2F5FA8, brick browner than in the stages v003.
 - After v004 the crank and the side horn became 14 and 13 cm shorter, to stay on the plot; no picture of that is published.
 - `footprint.over` of the hut in `content/balance` (front 0.6, back 0.1 cells): path and vat reach past the 5 cells.
 - Game: `WarBuildingLook::AssetName` drops the apostrophe, so the model will be `/Game/Warlords/ShamansHut/BP_ShamansHut`.
