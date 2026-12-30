@@ -577,8 +577,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -622,13 +622,18 @@
           "sources": [
             "views/body@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Face, tusks, cap, mantle, mail, strap, belt and boots match the sheet; hands whole; the reuse follows the approved list. Wrist band a little redder than the sheet",
+            "date": "2026-12-30T16:23:58.715Z"
+          }
         }
       ]
     },
     "model/wolf": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -673,13 +678,18 @@
           "sources": [
             "views/wolf@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Head, mane, fangs, torn ears, sloping back, tail and four clawed paws are there, no holes. Forepaws 5 cm higher: the rig levels them",
+            "date": "2026-12-30T16:23:58.808Z"
+          }
         }
       ]
     },
     "model/sword": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -716,13 +726,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Curved blade, round guard and pitted iron of the sheet. The back of the blade is darker than the edge",
+            "date": "2026-12-30T16:23:58.923Z"
+          }
         }
       ]
     },
     "model/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -758,13 +773,18 @@
           "sources": [
             "views/shield@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Front and back match the views. The outer edge of the rim shows some stretched stripes",
+            "date": "2026-12-30T16:23:59.027Z"
+          }
         }
       ]
     },
     "model/tack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -808,12 +828,59 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:31:11.335Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tack-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1535154,
+              "sha256": "9f4194dde3336e39d7a042a472b472b5ad5eb86e66f7110defcfec4753f8ae58"
+            },
+            {
+              "name": "tack-high-worn.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3035735,
+              "sha256": "1f7ed6ca5e80570df2525a31e7b992d134015122f60cf927a60d74f26c8e8c77"
+            },
+            {
+              "name": "tack-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19767128,
+              "sha256": "8a3b0d61e44bbd044b61b5856bb74729f7594daaa3ec95db9aacd803f2d2976b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Fur in short tufts that lie over one another, paler and greyer; the chest strap goes under the hide; buckle flat on the strap, nearer the chest; darker leather"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Short pale overlapping tufts, shaggy edge, strap under the hide, flat buckle, darker leather: the findings of v001 are answered",
+            "date": "2026-12-30T16:41:37.979Z"
+          }
         }
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -882,12 +949,84 @@
             "model/tack@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:31:11.647Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2823315,
+              "sha256": "5dca664944df1d06c7ce65eda8e9e4c0b48703cdc6c86be8aea70ce8dfc62e32"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2935852,
+              "sha256": "732f56e59db016cac81e0b533fd40068e24727c3c769ac5912a0a2930d73fc08"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16871316,
+              "sha256": "61f083ab37b4ed18fa50a2f6e7b84328f3b8a0012ae7b9f20e076e630014226b"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21867520,
+              "sha256": "59379e8e1f8bb93efc92a2cc8b40cf3a8028e87ad00af05b47c5cb624a0154b2"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2981684,
+              "sha256": "a095c14ba93e61de158c2e333707d39691418e19d32706d0d1bde92f32926e78"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3379288,
+              "sha256": "4659416d76f0f704e4dcd807beef611562a1b300089cf0b4de05a71c88b75451"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, amber.py, tusks.py, make_shield.py, make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "New tack: it has the pictures of the high one on the same places, so no edge is missed; a ragged outline, a closed buckle. Rider, sword and shield are those of v001"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wolf@v001",
+            "model/sword@v001",
+            "model/shield@v001",
+            "model/tack@v002"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "No broken edges, ragged outline, closed buckle; rider, sword and shield as passed before. Small remarks: striped rim of the hide, coat through the girth, both to fix at the join",
+            "date": "2026-12-30T16:41:38.043Z"
+          }
         }
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -924,7 +1063,12 @@
           "sources": [
             "model/light@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Orc and wolf with all their gear, left and right correct, no holes, clean texture, 5,883 triangles",
+            "date": "2026-12-30T16:23:59.165Z"
+          }
         }
       ]
     },
