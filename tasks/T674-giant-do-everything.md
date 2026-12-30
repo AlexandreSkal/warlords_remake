@@ -1,7 +1,7 @@
 ---
 id: T674
 title: Giant of the Orcs, from 3D to the Unreal game ("Do everything")
-status: in_progress
+status: blocked
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T674-giant-do-everything
@@ -31,4 +31,20 @@ effects of `orcs/giant`, approved by the agent `art-reviewer` in the place of th
 
 ## Progress
 
-- [ ] Reuse check
+- [x] Reuse check: passed by the reviewer
+- [x] Voice: `voice/lines` v001 approved by the reviewer; no person heard it
+- [x] Mace: `model/mace` v001 approved by the reviewer
+- [ ] **Body: stopped.** `model/body` and `model/light` v001, v002 and v003 refused. v003 has six digits on each hand (not seen in the reviews before)
+      and still a thorn and a lump on the back edge of each shoulder plate. Two new versions failed, so it waits for the owner. What
+      to repair, and the recipe: `art/models/orcs/giant/README.md`, "Open". No new Tripo run is needed
+- [ ] Rig and clips: made on the refused light model, `kit/verify.py` passes; in the Hub to look at, not approved and not shown to a reviewer
+- [ ] Unreal: not begun but for `unreal/units/giant.json`, not tried. Then the line in `unit-standard.json`, import, audit, pictures of a match
+- [ ] Effects: he "causes fear, does splash damage". Fear shows nothing in WBC2; the splash is a larger puff of dust. The dust burst of `stone` in
+      `content/effects/library.json` fits: play it where the ball lands (frame 29 of `Attack`). No concept needed. It needs him in Unreal first
+
+## Tools changed
+
+- `hero-bodies/make_light.py`: options `head`, `bake`, `add`, `flat`, `skin`, `band`; without them nothing changes. Merged by hand with `more`,
+  `near` and `hands` of T668 and T669; the merged file was only compiled, not run.
+- `art/pipeline/tools/captured.py`: a captured motion can be mirrored, for who fights with the left hand.
+- `kit/verify.py`: limit of the head in a death from `neck` of the unit.

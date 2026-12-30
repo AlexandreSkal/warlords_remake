@@ -806,6 +806,475 @@
           "code": "VA03"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.102Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 410687,
+              "sha256": "b028a5a7d070bb838c21010f71af93a88fe596c23e069902601c192b27d00d2d"
+            },
+            {
+              "name": "giant-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4799204,
+              "sha256": "905481e950dd7548d6660ec67ec0948792c3c108066399e8d211d0d851560716"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,994 triangles, one mesh, one texture set. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.212Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1260055,
+              "sha256": "69047c359262e6e36feea6b495eb194fd4519cbc8d77e08010dcda824417f785"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4827372,
+              "sha256": "28fcc2e588f0870b273d51cd3d9c1731c1e7b88d751b592b105f8d7732885c30"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 4246956,
+              "sha256": "49ad562ff0fdc2d9fd0d6150fba8d3f4583729baf48a2bff436e3e4d38161375"
+            },
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 4573259,
+              "sha256": "61c7c5b17ef7c4b0123e8826d8149c5bdcc38d9d7b875e4f3d7affe65d01ce4b"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "bb65a628aaff2ecc173fbd7a24a4bf0b4a3a2af65c99197e7bb8593235bc6971"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shared humanoid skeleton and a bone for the mace; kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.488Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 434516,
+              "sha256": "bb3200b6dbbbe0a8e05e203413b11a5ceadadab800c4c908725e4e83c60eded9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 298483,
+              "sha256": "5a163f1aef3cb4d79f842f6d4af97c3f24967cc3700d17d77d8a196fdaa25172"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 721824,
+              "sha256": "49aaddc7ca6b8dd5461ef795defcb9b70216fb893d9eeec669ad7274951c6930"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 223516,
+              "sha256": "e7206fd5bdd2a8c0d05ace5b647272f1e707f293011d0c1c9285cadc95440f5e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 828432,
+              "sha256": "cfe2abc830387344f5e496fb516ef06aef5add6169e5a90f05e1aadad3e9f1f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A heavy, swaying stride, the mace low at his side, after sheet w; captured walk, for when he is slowed kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.747Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438207,
+              "sha256": "f40c92521fad62ba201dbcdf2019dfd3ff6b5d593350516dac3157583583b567"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 437567,
+              "sha256": "839c4ca410f1247f7e7b3df4d0ad7c22e9e3557033a146c2fc19baf832c9a75f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 717064,
+              "sha256": "93bacdbd8dffeab6e2ed670b9b64bbc89372bdd2638af1775f2199708ac04be6"
+            },
+            {
+              "name": "A_Giant_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 200700,
+              "sha256": "5fb4b07ea4da716d96308e510d653a8f52800f097cc17d3d4c1c8cacb4f10417"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The way to move in the match: a lumbering captured jog; WBC2 has only the walk kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:19.964Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415374,
+              "sha256": "582f6f4c1ab1b3e6e1e20a039db72f9787a11e4fcea99296f3e7c927d7b5f0df"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 211478,
+              "sha256": "9fdbc13b3523930872507731cb283de34b76e80e88ebe34352044f0d330c3332"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 728220,
+              "sha256": "22e1972d313fb61ef14ce4fb9b4e5a4f1b113da41599e18f2692210e49c96561"
+            },
+            {
+              "name": "A_Giant_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280860,
+              "sha256": "69d7899d6843716e4d191543518246d9c5e3ff693c646cc39342a595e03dfcec"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stands broad and breathes, the mace hanging in his left hand, ball low before him; captured stance kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.167Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 437079,
+              "sha256": "deacf9e66de2dbb0f4541a7ecd90dc427208c3d284277f0a733ff3ba187454e7"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 413570,
+              "sha256": "f9fbda08207361085a941f37f2abf6ed63daaaa3306b3c7e91a614e6fb6b56b6"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 727096,
+              "sha256": "d6410159f338f1fd98d5bfd83be44972fc2a156ea7dde3dd2d738065d0a50c4c"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262908,
+              "sha256": "750f815cb3e83f84506c2e20b5553ff672b64c3c9ba55237bd578a8152c74a3f"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 910802,
+              "sha256": "fa52762c942641d25af1f77ef8c0d1ed5ad65d00ca6b199db6f4cf4e4b46a03e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The mace goes out and up over his head, his trunk turns back with it, and it comes down before him with all his weight, after sheet f; captured one-handed chop, mirrored for his left hand kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.433Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429482,
+              "sha256": "a9b5b6850be64b3a016c0f94f9c2d232df705699a8cd82428f6f7c510f99a421"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 533651,
+              "sha256": "0c8fd01a04d58592dc0808b57c681595370f8058f223515b948801e0192f55bc"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 737560,
+              "sha256": "040d1589e7fea8ebbc1e5f065a2be392cdf019563615a428995701b46f9da91a"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 306780,
+              "sha256": "9e97bd7d39cba825ce8ccae98a31fdeaeae6122b76b9068e008f9b1937a61c4e"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1139657,
+              "sha256": "2fe7e9794b6a395d4df794ba7d7fb561b7e98605522ef09a889b32b6b55f530f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Lifts the mace, lays it across his shoulders behind his head and roars, chest out, then brings it down again, after sheet c; starts and ends as he stands, so it plays over and over kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:12:20.692Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391267,
+              "sha256": "3e7e4e202c342c9815d056daff25df44b034383ad2808f72888230e0184c5cfa"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 498374,
+              "sha256": "28b31388e6c0d71de838fb64c2c8644f47de5098180b66300e1225fdae60a282"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 730452,
+              "sha256": "75716f1fcd194b23a1f8d15e2f0d0a4f8b650ab8fc7c178be2f22ffb196391ee"
+            },
+            {
+              "name": "A_Giant_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263068,
+              "sha256": "90517f8b4a6de77f91f29b71b9764f6beeb57aa15f042b15510da5da5c28e7b1"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 990944,
+              "sha256": "8d019b9542f1a6c23131da3987f5b4c361c19f12884505711ca738e7c96f0e8d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Doubles over the blow in his belly, then goes over backwards and lies on his back, the mace beside him, after sheet d; captured fall kit/verify.py passes. Made on the light model v003 that the reviewer refused (six digits on each hand); not approved, make again after the hands are repaired"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
