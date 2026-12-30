@@ -90,14 +90,28 @@ test('the map shows the borders and names, and zooms with the wheel, the buttons
   expect(top).toBeLessThan(225); expect(top + high).toBeGreaterThan(225);
 });
 
-test('the war map has a castle at the capital and a troop that is dragged only to a neighbour, and stays there', async ({ page }) => {
+// Coldmere lies behind Southfield here, so that one province is out of reach at the start.
+async function inARow(page) {
+  await page.route('**/api/world/provinces', async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    const [siria, coldmere, southfield] = data.provinces;
+    siria.sea = [];
+    coldmere.sea = ['southfield'];
+    southfield.sea = ['coldmere'];
+    await route.fulfill({ response, json: data });
+  });
+}
+
+test('the war map has a castle at the capital and a troop that is dragged to a border or inside its lands, nowhere else', async ({ page }) => {
+  await inARow(page);
   await page.goto('/world/provinces');
   const main = page.getByRole('main');
   const map = main.locator('.etheria-overlay');
   await expect(map.locator('.ground')).toHaveAttribute('href', /war\/map\.jpg$/);
   await expect(map.locator('.castle')).toHaveCount(1);
   await expect(map.locator('.castle')).toHaveAttribute('href', /war\/castle-humans\.webp$/);
-  const troop = map.getByRole('button', { name: 'Troop of the Humans, in Siria' });
+  const troop = name => map.getByRole('button', { name: 'Troop of the Humans, in ' + name });
   await map.scrollIntoViewIfNeeded();
   const box = await map.boundingBox();
   const drag = async (figure, x, y) => {
@@ -109,19 +123,19 @@ test('the war map has a castle at the capital and a troop that is dragged only t
     await page.mouse.up();
     await expect(map.locator('.province.reach')).toHaveCount(0);
   };
-  await drag(troop, 0.75, 0.75);
-  const moved = map.getByRole('button', { name: 'Troop of the Humans, in Southfield' });
-  await expect(moved).toBeVisible();
-  await expect(map.locator('.march')).toHaveCount(1);
+  await drag(troop('Siria'), 0.75, 0.25);                                   // Coldmere does not touch the lands yet
+  await expect(troop('Siria')).toBeVisible();
+  await drag(troop('Siria'), 0.75, 0.75);
+  await expect(troop('Southfield')).toBeVisible();
   expect(await map.getAttribute('viewBox')).toBe('0 0 400 300');            // the map itself did not move
-
-  await drag(moved, 0.75, 0.25);                                            // Coldmere is no neighbour of Southfield
-  await expect(moved).toBeVisible();
+  await drag(troop('Southfield'), 0.2, 0.5);                                // back inside its lands
+  await expect(troop('Siria')).toBeVisible();
+  await drag(troop('Siria'), 0.75, 0.25);                                   // from Siria over the border of Southfield
+  await expect(troop('Coldmere')).toBeVisible();
   await page.reload();
-  await expect(moved).toBeVisible();
-  await main.getByRole('button', { name: 'Troops back to their capitals' }).click();
-  await expect(troop).toBeVisible();
-  await expect(map.locator('.march')).toHaveCount(0);
+  await expect(troop('Coldmere')).toBeVisible();
+  await main.getByRole('button', { name: 'Start again' }).click();
+  await expect(troop('Siria')).toBeVisible();
 });
 
 test('a troop moves with two clicks, with the keyboard and from the list; the satellite picture is one choice away', async ({ page }) => {
@@ -138,14 +152,16 @@ test('a troop moves with two clicks, with the keyboard and from the list; the sa
   await expect(main.getByText('No province selected.')).toBeVisible();
   await north.focus();
   await page.keyboard.press('Enter');
-  await expect(map.locator('.province.reach')).toHaveCount(1);
+  await expect(map.locator('.province.reach')).toHaveCount(2);              // Siria, its own, and Southfield, to attack
   await page.keyboard.press('Escape');
   await expect(map.locator('.province.reach')).toHaveCount(0);
 
   const list = main.getByRole('region', { name: 'Troops' });
-  await list.getByRole('combobox', { name: 'Move the troop of the Humans' }).selectOption({ label: 'Siria (by sea)' });
+  const pick = list.getByRole('combobox', { name: 'Move the troop of the Humans' });
+  await expect(pick.locator('optgroup[label="Attack"] option')).toHaveText(['Southfield']);
+  await pick.selectOption({ label: 'Siria' });
   await expect(map.getByRole('button', { name: 'Troop of the Humans, in Siria' })).toBeVisible();
-  await expect(map.locator('.march')).toHaveCount(0);                       // the way back takes the march away
+  await expect(list.getByText('Humans: 2 provinces, troop in Siria')).toBeVisible();
 
   await main.getByText('View', { exact: true }).click();
   await main.getByRole('combobox', { name: 'Picture' }).selectOption({ label: 'Satellite' });
@@ -153,34 +169,41 @@ test('a troop moves with two clicks, with the keyboard and from the list; the sa
   await expect(map.locator('.castle')).toHaveCount(1);
 });
 
-test('what the troop can attack moves, what is farther is grey, and both follow the troop', async ({ page }) => {
+test('every border of the lands can be attacked and moves, what is farther is grey, and both grow with the lands', async ({ page }) => {
+  await inARow(page);
   await page.goto('/world/provinces');
   const main = page.getByRole('main');
   const map = main.locator('.etheria-overlay');
   const state = name => map.locator('.province', { has: page.locator('title', { hasText: name }) });
+  const details = main.getByRole('region', { name: 'Province details' });
   await expect(state('Siria')).toHaveClass(/yours/);
-  await expect(state('Coldmere')).toHaveClass(/attack/);
   await expect(state('Southfield')).toHaveClass(/attack/);
-  await expect(map.locator('.swords')).toHaveCount(2);
-  const motion = () => state('Coldmere').evaluate(node => getComputedStyle(node).animationName);
+  await expect(state('Coldmere')).toHaveClass(/near/);
+  await expect(map.locator('.swords')).toHaveCount(1);
+  await expect(map.locator('.grey.near')).toHaveAttribute('mask', /url/);
+  const motion = () => state('Southfield').evaluate(node => getComputedStyle(node).animationName);
   expect(await motion()).not.toBe('none');
+  await main.getByRole('combobox', { name: 'Province' }).selectOption({ label: 'Coldmere' });
+  await expect(details.getByText('2 steps from the lands of the Humans')).toBeVisible();
 
   const list = main.getByRole('region', { name: 'Troops' });
-  await list.getByRole('combobox', { name: 'Move the troop of the Humans' }).selectOption({ label: 'Southfield' });
-  await expect(state('Siria')).toHaveClass(/yours/);                         // taken on the way
-  await expect(state('Southfield')).toHaveClass(/yours/);
-  await expect(state('Coldmere')).toHaveClass(/near/);                      // two steps from the troop
-  await expect(map.locator('.swords')).toHaveCount(0);
-  await expect(map.locator('.grey.near')).toHaveAttribute('mask', /url/);
-  await main.getByRole('combobox', { name: 'Province' }).selectOption({ label: 'Coldmere' });
-  await expect(main.getByRole('region', { name: 'Province details' }).getByText('2 steps from the troop of the Humans')).toBeVisible();
+  const pick = list.getByRole('combobox', { name: 'Move the troop of the Humans' });
+  await pick.selectOption({ label: 'Southfield' });
+  await pick.selectOption({ label: 'Siria' });
+  await expect(state('Southfield')).toHaveClass(/yours/);                    // it stays taken when the troop leaves
+  await expect(state('Coldmere')).toHaveClass(/attack/);
+  await expect(details.getByText('Can be attacked now by the Humans')).toBeVisible();
+
+  await list.getByRole('button', { name: 'Undo' }).click();
+  await list.getByRole('button', { name: 'Undo' }).click();
+  await expect(state('Southfield')).toHaveClass(/attack/);
+  await expect(list.getByRole('button', { name: 'Undo' })).toBeDisabled();
 
   await main.getByText('View', { exact: true }).click();
   await main.getByRole('checkbox', { name: 'Attacks and distance' }).uncheck();
   await expect(state('Coldmere')).not.toHaveClass(/near/);
   await main.getByRole('checkbox', { name: 'Attacks and distance' }).check();
-  await list.getByRole('button', { name: 'Troops back to their capitals' }).click();
-  await expect(state('Coldmere')).toHaveClass(/attack/);
+  await expect(state('Southfield')).toHaveClass(/attack/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await motion()).toBe('none');
 });
