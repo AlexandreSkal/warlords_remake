@@ -8,6 +8,7 @@ class UInstancedStaticMeshComponent;
 class UPointLightComponent;
 class UWarBody;
 class UWarMatch;
+class UWarUnit;
 class UWarMissiles;
 struct FWarShot;
 
@@ -15,7 +16,7 @@ struct FWarShot;
 enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam, Magic };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
-enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight };
+enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight, GoldLight };
 
 /** Lightning on the ground; M_FxShock draws each its own way. */
 enum class EWarShock : uint8 { Ring, Creep };
@@ -97,6 +98,8 @@ public:
 	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
 	/** Where the magic of a mage strikes. */
 	void Flare(const FVector& At, EWarMagic Colour, float Size = 1.f);
+	/** Somebody has gained a level: a pool of warm light round his feet and motes that rise from it (T657). */
+	void Ascend(const UWarUnit& Unit);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */

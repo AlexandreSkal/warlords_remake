@@ -1,3 +1,4 @@
+#include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Buildings/WarBuilding.h"
@@ -277,6 +278,25 @@ bool FWarEffectsStonesTest::RunTest(const FString&)
 	TestEqual(TEXT("when he falls, so does his rock"), Stones.Raised(), 0);
 	Test.Run(8.f);
 	TestEqual(TEXT("in the end no splinter is left"), Stones.Seen(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsLevelTest, "Effects.Level")
+bool FWarEffectsLevelTest::RunTest(const FString&)
+{
+	FEffectsWorld Test;
+	const UWarExperience& Lessons = *Test.World->GetSubsystem<UWarExperience>();
+	UWarUnit* Pupil = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	const auto Lights = [&] { return Test.Effects.Stains(EWarStain::GoldLight); };
+	Lessons.Give(*Pupil, UWarExperience::Next(*Pupil) - 1);
+	TestEqual(TEXT("points alone give no light"), Lights(), 0);
+	Lessons.Give(*Pupil, 1);
+	TestEqual(TEXT("a level does"), Lights(), 1);
+	Test.Run(4.f);
+	TestEqual(TEXT("for a moment"), Lights(), 0);
+	const int32 Before = Pupil->Level;
+	Lessons.Give(*Pupil, 100);
+	TestTrue(TEXT("two levels at once are one light"), Pupil->Level > Before + 1 && Lights() == 1);
 	return true;
 }
 

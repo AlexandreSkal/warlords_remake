@@ -1235,7 +1235,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1271,10 +1271,11 @@ timed by itself.
   Keep these pools out of distance fields and indirect light: that cost 280 draws and 4 ms a frame.
 - The air behind them (T290, T611): one instance of `M_FxTrail` for a whole flight; `fx_trail_place.ush` lays the
   band over the last piece of the way, `fx_trail_look.ush` tears it. The CPU writes it at the start and at the end.
-- Stones of the RuneLord (T640): `UWarStones` (`Effects/WarStones.h`), one pool of rocks (`M_FxStone`, shape from
+- Stones of the RuneLord (T640, plain since T656): `UWarStones` (`Effects/WarStones.h`), one pool of rocks (`M_FxStone`, shape from
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
-  `UWarCombat::OnWindUp` raises the rock, the missile `runestone` carries it off, `OnCast` stages Doomstones and Stonecall. A rock nobody
-  throws falls back. Who throws stones sets nobody alight, though the damage is of fire (`ByFire`).
+  `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
+  `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- New level (T657): `UWarExperience::OnLevel`, `UWarEffects::Ascend`: stain `GoldLight` (kind 5 of `fx_stain.ush`) and motes. Scene `level`.
 - `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column
   `Effects`). 200 dead cost 3 to 8 ms while the engine ticked them; asleep, nothing that shows

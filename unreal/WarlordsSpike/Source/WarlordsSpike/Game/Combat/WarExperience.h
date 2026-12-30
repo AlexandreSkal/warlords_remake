@@ -8,6 +8,9 @@ class UWarBody;
 class UWarMatch;
 class UWarUnit;
 
+/** It has reached this level just now. */
+DECLARE_MULTICAST_DELEGATE_OneParam(FWarOnLevel, const UWarUnit&);
+
 /** Units learn from what they kill and gain levels (content/mechanics/unit-experience.json). */
 UCLASS()
 class WARLORDSSPIKE_API UWarExperience : public UWorldSubsystem
@@ -15,6 +18,8 @@ class WARLORDSSPIKE_API UWarExperience : public UWorldSubsystem
 	GENERATED_BODY()
 
 public:
+	FWarOnLevel OnLevel;
+
 	/** Heroes and titans do not level in a match. */
 	static bool Learns(const UWarUnit& Unit);
 	/** Points for its end. */

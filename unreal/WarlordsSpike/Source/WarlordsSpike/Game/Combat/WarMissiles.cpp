@@ -79,7 +79,8 @@ void UWarMissiles::Strike(FWarShot& Shot, UWarBody& Body, float Share)
 {
 	Shot.Struck.Add(&Body);
 	OnStruck.Broadcast(Shot, Body);
-	const int32 Damage = WarRules::ShotDamage(Shot.By, Combat->Fighter(Body));
+	const FWarFighter Against = Combat->Fighter(Body);
+	const int32 Damage = Shot.Damage > 0 ? WarRules::Through(Shot.Damage, Against.Armor[int32(Shot.By.DamageType)]) : WarRules::ShotDamage(Shot.By, Against);
 	if (Damage > 0)
 	{
 		Body.Hurt(FMath::Max(FMath::FloorToInt32(Damage * Share + UE_KINDA_SMALL_NUMBER), 1), Shot.Shooter.Get());

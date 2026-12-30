@@ -218,6 +218,15 @@ float UWarCombat::Mana(const UWarBody& Body) const
 	return Mine ? Mine->Mana : 0.f;
 }
 
+void UWarCombat::GiveMana(const UWarBody& Body, float Points)
+{
+	if (const FMana* Caster = Casters.Find(Body.Type))
+	{
+		FState& Mine = State(Body);
+		Mine.Mana = FMath::Min(Mine.Mana + Points, Caster->Most);
+	}
+}
+
 void UWarCombat::SetStance(UWarBody& Body, EWarStance Stance)
 {
 	Body.Stance = Stance;
@@ -722,6 +731,19 @@ void UWarCombat::BurstApart(UWarBody& Body)
 	}
 }
 
+FVector UWarCombat::Aim(const FVector& From, const UWarBody& Target, float Speed) const
+{
+	// Ahead of a target that walks: only a turn dodges it.
+	const FVector Way = Target.GetOwner()->GetVelocity();
+	FVector At = Target.Place();
+	for (int32 Closer = 0; Closer < 3; ++Closer)
+	{
+		At = Target.Place() + Way * (FVector::Dist2D(From, At) / Speed);
+	}
+	At.Z += (GroundOf(Target) + FMath::Min(TopOf(Target) - GroundOf(Target), BuildingTop) / 2.f) - Target.Place().Z;
+	return At;
+}
+
 void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 {
 	FWarShot Shot;
@@ -740,15 +762,7 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	if (Target && IsOut(*Target))
 	{
 		Shot.Meant = Mine.Struck;
-		// Ahead of a target that walks: only a turn dodges it.
-		const FVector Way = Target->GetOwner()->GetVelocity();
-		FVector Aim = Target->Place();
-		for (int32 Closer = 0; Closer < 3; ++Closer)
-		{
-			Aim = Target->Place() + Way * (FVector::Dist2D(Shot.From, Aim) / Shot.Kind->Speed);
-		}
-		Aim.Z += (GroundOf(*Target) + FMath::Min(TopOf(*Target) - GroundOf(*Target), BuildingTop) / 2.f) - Target->Place().Z;
-		Mine.StruckAt = Aim;
+		Mine.StruckAt = Aim(Shot.From, *Target, Shot.Kind->Speed);
 	}
 	Shot.To = Mine.StruckAt;
 	if (const FVector2f& Leaves = Shot.By.Arms->Leaves; !Leaves.IsZero())
@@ -1002,14 +1016,9 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 	}
 	if (Spell == TEXT("doomstones"))
 	{
-		const int32 Damage = FCString::Atoi(*(*Row)[3]);
-		const float Radius = FCString::Atof(*(*Row)[4]) * War::Cell;
-		TArray<UWarBody*> Struck;
-		Near(Unit.Place(), Radius, [&](UWarBody& Body) { if (Unit.IsEnemyOf(Body)) { Struck.Add(&Body); } });
-		OnCast.Broadcast(Unit, Spell, FVector(Unit.Place().X, Unit.Place().Y, GroundOf(Unit)), Radius);
-		for (UWarBody* Body : Struck)
+		if (!Lift(Unit, Mine, FCString::Atoi(*(*Row)[5]), FCString::Atoi(*(*Row)[3]), FCString::Atof(*(*Row)[4]) * War::Cell))
 		{
-			Body->Hurt(WarRules::Through(Damage, Fighter(*Body).Armor[int32(EWarDamage::Crushing)]), &Unit);
+			return false;
 		}
 	}
 	else if (Spell == TEXT("stonecall"))
@@ -1036,9 +1045,111 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 	Mine.ClipSeconds = WarRules::ClipSeconds(Fighter(Unit).Speed);
 	Mine.ClipAt = Mine.LandsAt = Match->Seconds();
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
+	if (const FVolley* Own = Volleys.FindByPredicate([&](const FVolley& Each) { return Each.By == &Unit; }))
+	{
+		static const float Gap = Number(TEXT("spellcaster"), TEXT("volley-gap"));
+		Mine.EndsAt = FMath::Max(Mine.EndsAt, Own->NextAt + Gap * Own->Places.Num()); // he stands until the last has left
+	}
 	Mine.bSwinging = Mine.bLanded = true;
 	Mine.bClip = false;
 	return true;
+}
+
+UWarBody* UWarCombat::Nearest(const UWarBody& By, float Reach) const
+{
+	UWarBody* Best = nullptr;
+	float Least = 0.f;
+	const FWarFighter Self = Fighter(By);
+	Near(By.Place(), Reach, [&](UWarBody& Body)
+	{
+		if (!IsOut(Body) || !By.IsEnemyOf(Body) || !WarRules::CanStrike(Self, Fighter(Body)))
+		{
+			return;
+		}
+		const float Away = Body.DistanceTo(By.Place()) + (Body.IsA<UWarUnit>() ? 0.f : Reach * 2.f);
+		if (!Best || Away < Least)
+		{
+			Best = &Body;
+			Least = Away;
+		}
+	});
+	return Best;
+}
+
+bool UWarCombat::Lift(UWarUnit& Unit, FState& Mine, int32 Count, int32 Damage, float Reach)
+{
+	UWarBody* Target = Nearest(Unit, Reach);
+	if (!Target || Count <= 0)
+	{
+		return false;
+	}
+	static const float Rise = Number(TEXT("spellcaster"), TEXT("volley-rise")), Gap = Number(TEXT("spellcaster"), TEXT("volley-gap"));
+	const FVector Way = (Target->Place() - Unit.Place()).GetSafeNormal2D(UE_SMALL_NUMBER, Unit.Facing().Vector());
+	Unit.Halt();
+	Unit.Face(Target->Place());
+	FVolley& New = Volleys.AddDefaulted_GetRef();
+	New.By = &Unit;
+	New.Target = Target;
+	New.Damage = Damage;
+	New.Reach = Reach;
+	New.NextAt = Match->Seconds() + Rise;
+	for (int32 Index = 0; Index < Count; ++Index)
+	{
+		// A half ring before him, from one hand to the other and by turns: none flies through him.
+		const int32 Pair = Index / 2;
+		const float Part = Count > 1 ? 1.f - Pair / FMath::Max((Count - 1) / 2.f, 1.f) : 0.f;
+		const float Turn = (Index % 2 ? 1.f : -1.f) * (15.f + 80.f * FMath::Max(Part, 0.f));
+		FVector Place = Unit.Place() + Way.RotateAngleAxis(Turn, FVector::UpVector) * (Index % 4 < 2 ? 190.f : 165.f);
+		Place.Z = GroundOf(Unit) + (Index % 3 == 0 ? 150.f : Index % 3 == 1 ? 125.f : 140.f);
+		New.Places.Add(Place);
+		OnLift.Broadcast(Unit, Place, Rise * (0.6f + 0.4f * Index / Count), Rise + Gap * Index);
+	}
+	return true;
+}
+
+void UWarCombat::Hurl()
+{
+	static const float Gap = Number(TEXT("spellcaster"), TEXT("volley-gap"));
+	for (int32 Index = Volleys.Num() - 1; Index >= 0; --Index)
+	{
+		FVolley& Each = Volleys[Index];
+		UWarUnit* By = Each.By.Get();
+		while (By && IsOut(*By) && !Each.Places.IsEmpty() && Now() >= Each.NextAt)
+		{
+			UWarBody* Target = Each.Target.Get();
+			if (!Target || !IsOut(*Target) || !By->IsEnemyOf(*Target) || Target->DistanceTo(By->Place()) > Each.Reach)
+			{
+				Each.Target = Target = Nearest(*By, Each.Reach);
+			}
+			if (!Target)
+			{
+				Each.Places.Reset(); // they fall
+				break;
+			}
+			FWarShot Shot;
+			Shot.By = Fighter(*By);
+			Shot.By.DamageType = EWarDamage::Crushing;
+			Shot.Damage = Each.Damage;
+			Shot.Shooter = By;
+			Shot.Meant = Target;
+			Shot.Side = By->GetSide();
+			Shot.Kind = Shot.By.Missile;
+			Shot.From = Each.Places[0];
+			Shot.To = Aim(Shot.From, *Target, Shot.Kind->Speed);
+			// On through that place until it meets the ground: whoever stands behind is struck when the first has fallen.
+			const FVector Way = Shot.To - Shot.From;
+			const float Whole = Each.Reach / FMath::Max(float(Way.Size2D()), 1.f), Falls = -Way.Z;
+			const float Floor = Falls > 1.f ? (Shot.From.Z - GroundOf(*Target)) / Falls : Whole;
+			Shot.To = Shot.From + Way * FMath::Max(FMath::Min(Floor, Whole), 1.f);
+			GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
+			Each.Places.RemoveAt(0);
+			Each.NextAt += Gap;
+		}
+		if (!By || !IsOut(*By) || Each.Places.IsEmpty())
+		{
+			Volleys.RemoveAt(Index);
+		}
+	}
 }
 
 void UWarCombat::CastByItself(UWarUnit& Unit, FState& Mine)
@@ -1368,6 +1479,7 @@ void UWarCombat::Step(float Seconds)
 		EverySecond();
 	}
 	InStep = Match->Bodies();
+	Hurl();
 	Turn(0, Seconds);
 }
 

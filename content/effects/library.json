@@ -139,9 +139,10 @@
       ],
       "tells": "Who throws, what is about to fly, and where the ground breaks.",
       "ours": [
-        "As he winds up, a rock with a glowing rune breaks out of the ground in front of him and rises; the shot is that rock. It bursts into splinters, sparks and dust.",
-        "Doomstones: rocks burst out of the ground, from him outwards. Stonecall: rocks draw together where the Earth Elemental comes; he has no model yet, a cone stands in.",
-        "WBC2 gives his shot a fireball and only the spell stones; the owner wanted stones (2026-12-29). Damage and range are the same as before."
+        "As he winds up, a plain rock breaks out of the ground in front of him and rises; the shot is that rock. It bursts into splinters and dust. No rune, no light (owner, 2026-12-30).",
+        "Doomstones: he lifts six rocks round himself and hurls them one after the other at the nearest enemy. Each strikes the first one on its way; when he falls, the rocks still in hand go to the next.",
+        "Stonecall: rocks draw together where the Earth Elemental comes; he has no model yet, a cone stands in.",
+        "In WBC2 his shot is a fireball and Doomstones hurts everybody within 8 cells at once; the owner wanted it like this."
       ],
       "clips": [
         {
@@ -150,11 +151,11 @@
         },
         {
           "file": "doomstones",
-          "label": "Doomstones, staged"
+          "label": "Doomstones on three in a file, by the rules"
         },
         {
           "file": "stonecall",
-          "label": "Stonecall, staged"
+          "label": "Stonecall"
         }
       ],
       "games": {}
@@ -302,6 +303,23 @@
         "sc2": "Each spell has its own shape and colour, never larger than what it does.",
         "westeros": "A thin ring on the ground and columns of golden light."
       }
+    },
+    "level": {
+      "name": "New level",
+      "state": "made",
+      "units": [],
+      "tells": "This one has just grown stronger.",
+      "ours": [
+        "A pool of warm light opens round his feet and golden motes rise along him; gone in two seconds.",
+        "One effect for every unit, as wide as the unit. Two levels at once are one light. Heroes and titans gain no level in a match."
+      ],
+      "clips": [
+        {
+          "file": "level",
+          "label": "Dwarf Infantry, RuneLord, Knight and Pikeman"
+        }
+      ],
+      "games": {}
     }
   },
   "games": {

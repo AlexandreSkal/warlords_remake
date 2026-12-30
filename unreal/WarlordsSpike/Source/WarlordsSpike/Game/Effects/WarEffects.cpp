@@ -11,6 +11,8 @@
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarRuins.h"
+#include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Vision/WarSight.h"
@@ -162,6 +164,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	OrbBursts = Orb->GetNumberField(TEXT("bursts"));
 	BallRadius = Orb->GetNumberField(TEXT("ball"));
 	BlueLight = Orb->GetNumberField(TEXT("light"));
+	if (UWarExperience* Lessons = Collection.InitializeDependency<UWarExperience>())
+	{
+		Lessons->OnLevel.AddUObject(this, &UWarEffects::Ascend);
+	}
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
 	Missiles->OnStart.AddUObject(this, &UWarEffects::Started);
@@ -264,7 +270,7 @@ void UWarEffects::Stain(EWarStain Kind, const FVector& At, float Radius, float S
 		float(Kind) + FMath::Clamp(Strength, 0.f, 1.f) * 0.9f, float(Colour) + FMath::FRand() * 0.99f };
 	Marks->SetCustomData(Index, Numbers, false);
 	// A box around the ground it may lie on: the material looks through it.
-	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind == EWarStain::Light || Kind == EWarStain::BlueLight ? 3.2f : 0.8f)), true, false, true);
+	Marks->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, At, FVector(Radius / 50.f, Radius / 50.f, Kind >= EWarStain::Light ? 3.2f : 0.8f)), true, false, true);
 }
 
 int32 UWarEffects::Stains(EWarStain Kind) const
@@ -783,6 +789,33 @@ void UWarEffects::Flare(const FVector& At, EWarMagic Colour, float Size)
 	});
 	const FLinearColor Lights[] = {Blue, FLinearColor(1.f, 0.85f, 0.55f), FLinearColor(0.5f, 0.16f, 1.f)};
 	Flashes.Add({At + FVector(0.f, 0.f, 40.f), Now(), 0.4f, 0.55f * Size, Lights[int32(Colour)]});
+}
+
+void UWarEffects::Ascend(const UWarUnit& Unit)
+{
+	if (!Unit.IsOnMap() || Hidden(Unit.Place()))
+	{
+		return;
+	}
+	const float Wide = FMath::Max(Unit.Radius(), 40.f);
+	FVector Foot = Unit.Place();
+	Foot.Z = UWarCombat::GroundOf(Unit);
+	const float High = UWarCombat::TopOf(Unit) - Foot.Z;
+	Stain(EWarStain::GoldLight, Foot, Wide * 1.4f + 130.f, 1.f, 0.f, 1.9f);
+	for (int32 Index = 0; Index < 42; ++Index)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Magic;
+		New.At = Foot + Aside(Wide * FMath::FRandRange(0.8f, 1.6f), 10.f);
+		New.Speed = Aside(8.f, High * FMath::FRandRange(0.7f, 1.3f));
+		New.Seconds = FMath::FRandRange(0.8f, 1.5f);
+		New.Age = -FMath::FRandRange(0.f, 0.8f); // one after the other
+		New.Size = FMath::FRandRange(13.f, 24.f);
+		New.Grown = 9.f;
+		New.Strength = 0.95f + float(EWarMagic::White);
+		Puff(New);
+	}
+	Flashes.Add({Foot + FVector(0.f, 0.f, High * 0.5f), Now(), 0.9f, 0.45f, FLinearColor(1.f, 0.78f, 0.42f)});
 }
 
 void UWarEffects::Crackle(const FWarShot& Shot, float DeltaTime)

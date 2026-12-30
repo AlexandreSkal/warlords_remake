@@ -1,9 +1,10 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Effects/WarEffects.h"
@@ -77,7 +78,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -242,29 +243,40 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	}
 	else if (Args[0] == TEXT("doomstones") || Args[0] == TEXT("stonecall"))
 	{
-		// He has no mana for it at the start of a match: only what is seen, with the deaths by hand.
+		// The spell itself, with mana he would not have yet. Two files of three: the stones strike the one in front (T656).
 		const FName Spell(*Args[0]);
-		const TWeakObjectPtr<UWarUnit> Lord(Scene.Unit(TEXT("runelord"), 1, 0.f, 0.f, 90.f));
+		const TWeakObjectPtr<UWarUnit> Lord(Scene.Unit(TEXT("runelord"), 1, -550.f, 0.f, 0.f));
 		if (Spell == TEXT("doomstones"))
 		{
-			for (int32 Index = 0; Index < 10; ++Index)
+			for (int32 Index = 0; Index < 3; ++Index)
 			{
-				const float Turn = Index * 0.628f, Far = 420.f + Index % 3 * 170.f;
-				Scene.Unit(Infantry, 2, FMath::Cos(Turn) * Far, FMath::Sin(Turn) * Far, FMath::RadiansToDegrees(Turn) + 180.f)->Hits = Index % 3 ? 30.f : 200.f;
+				UWarUnit* Foe = Scene.Unit(Infantry, 2, 250.f + Index * 260.f, 0.f, 180.f);
+				Foe->Hits = Foe->MaxHits = 100.f;
+				Foe->Stance = EWarStance::StandGround;
 			}
-			for (UWarBody* Body : Match->Bodies()) { if (UWarUnit* Unit = Cast<UWarUnit>(Body)) { Unit->Stance = EWarStance::StandGround; } }
 		}
+		Lord->Stance = EWarStance::StandGround;
 		Match->Begin();
-		Scene.Later(1.f, [=]
+		Scene.Later(0.8f, [=]
 		{
 			if (!Lord.IsValid()) { return; }
-			if (const URTSUnitClips* Clips = Lord->Clips(); Clips && Clips->Attack) { Lord->Act(Clips->Attack, false, 1.f); }
-			const bool bDoom = Spell == TEXT("doomstones");
-			const FVector At = bDoom ? Scene.Ground(0.f, 0.f) : Scene.Ground(0.f, 260.f);
-			World->GetSubsystem<UWarCombat>()->OnCast.Broadcast(*Lord, Spell, At, bDoom ? 1600.f : 0.f);
-			if (!bDoom) { Match->SpawnUnit(TEXT("earth-elemental"), 1, At, 90.f); return; }
-			for (UWarBody* Body : TArray<TObjectPtr<UWarBody>>(Match->Bodies())) { if (Body->GetSide() == 2) { Body->Hurt(50.f, Lord.Get()); } }
+			World->GetSubsystem<UWarCombat>()->GiveMana(*Lord, 100.f);
+			if (AWarSide* Side = Match->Side(1)) { Side->ArmyLimit = 100; } // the match counts it anew every second
+			FWarOrder Cast;
+			Cast.Kind = EWarOrder::Cast;
+			Cast.What = Spell;
+			Match->Order(1, {Lord.Get()}, Cast, false);
 		});
+	}
+	else if (Args[0] == TEXT("level")) // small, large, and one on a horse (T657)
+	{
+		const FName Types[] = {TEXT("dwarf-infantry"), TEXT("runelord"), TEXT("knight"), TEXT("pikeman")};
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			const TWeakObjectPtr<UWarUnit> Pupil(Scene.Unit(Types[Index], 1, 0.f, (Index - 1.5f) * 330.f, 150.f));
+			Scene.Later(0.7f + Index * 0.45f, [=] { if (Pupil.IsValid()) { World->GetSubsystem<UWarExperience>()->Give(*Pupil, UWarExperience::Next(*Pupil) - Pupil->Experience); } });
+		}
+		Match->Begin();
 	}
 	else if (Args[0] == TEXT("breath"))
 	{
