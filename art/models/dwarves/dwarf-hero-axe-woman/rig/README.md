@@ -14,7 +14,7 @@ blender -b --factory-startup -P show.py -- <out dir>/axe-woman.blend <picture di
 
 - **The axe is never joined** (owner, 2026-12-28): `WarAxe`, 440 triangles, own material and 1024 px set, origin at the grip, haft +Z,
   blade +X, on the empty `socket_weapon_r`. `SK_AxeWoman.fbx` has body and standard, `SM_WarAxe.fbx` the axe alone. So she has two
-  meshes and two materials; the unit standard allows one, but heroes may keep loose gear. Not tried in Unreal yet.
+  meshes and two materials; `heroLimits` of the unit standard allows that for heroes. In Unreal: `unreal/units/dwarf-hero-axe-woman.json`.
 - 34 bones, limit 35: the 23 shared ones, `weapon_r`, `weapon_l`, the six of the banner (`add_cloth()` in the Dwarf Hero's `banner.py`)
   and `cape_01` to `cape_03` under `spine_03`. Without keys the cape follows the chest.
 - `free_cape()` in `join.py`: in the light model the cape had grown onto the coat and tore when it swung. It is cut along its border and
