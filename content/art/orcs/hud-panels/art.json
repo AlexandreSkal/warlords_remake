@@ -1,0 +1,12 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "hud-panels",
+  "name": "Orcs: panel backgrounds",
+  "kind": "screen",
+  "auto": {
+    "started": "2026-12-30T19:16:10.791Z"
+  },
+  "slots": {}
+}
