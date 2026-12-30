@@ -25,6 +25,11 @@
       "done": "2026-12-30T12:34:04.499Z",
       "by": "claude",
       "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T13:45:40.860Z",
+      "by": "reviewer",
+      "concept": "v002"
     }
   },
   "auto": {
@@ -573,8 +578,8 @@
       "title": "The lizard of the Orc Titan"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -702,7 +707,12 @@
           "sources": [
             "views/body@v003"
           ],
-          "code": "VE03"
+          "code": "VE03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved lizard from every side; holes through the snout gone, teeth whole and behind the lips, slit pupils. Remarks: hairline slits by the lower lip only in extreme close-up, pale patches under the rear right teeth, fewer teeth than in the views",
+            "date": "2026-12-30T13:45:40.661Z"
+          }
         }
       ]
     },
@@ -833,8 +843,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -894,7 +904,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All three WBC2 lines with recipe D, same length and melody, -18 LUFS as the others; nobody has heard them",
+            "date": "2026-12-30T13:48:25.654Z"
+          }
         }
       ],
       "title": "Voice"
@@ -1337,6 +1352,53 @@
             "rig/body@v001"
           ],
           "code": "VE01"
+        }
+      ]
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:45:13.111Z",
+          "author": "claude",
+          "note": "The gaze: the eyes flare red, a narrow pale streak of light and stone dust goes to the target, a small flash with chips and grey dust, and who is killed turns to stone and falls apart. From the approved battle picture; WBC2 has a pink and red bolt and the same stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918735,
+              "sha256": "b1cb9e6f562a8bb1ec039de6a517d419f40d6795ed6036fdb6402bcfbc70c673"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2772227,
+              "sha256": "c0b2854bd88fa33a2a6c14037f68196b14b3f6fd5013acad5c2950c5efe92b9f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/minotaurs/basilisk/vfx/*.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the approved pictures; never wider than what it hits"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VE01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Red stare, narrow pale streak, flash with chips, then stone falling apart; faithful to WBC2 and the approved battle picture, readable at small size. To carry into the effect: heap no wider than the victim, start at the eye, a bright core up to the hit, strong red and grey",
+            "date": "2026-12-30T13:47:14.939Z"
+          }
         }
       ]
     }

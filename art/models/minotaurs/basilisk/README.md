@@ -15,4 +15,4 @@ these clips, and scale them ("Stone lizard" in `content/art/shared-parts.json`).
   arm or leg. There is no jaw: the Basilisk of WBC2 kills with its eyes, not its teeth.
 - Walk 85 cm/s, Run 285 cm/s. Speed 4 is 333 cm/s, so the Run plays at 1.17. `clips.json` gives both to Unreal (`walk_speeds`).
 - Attack, 46 frames: it braces (charge, 8), stares (hit, 23) and lets go (gazeEnd, 32). At the hit the eyes are 1.12 m in front and 0.52 m up.
-- Death: it rears, falls on its left side at frame 24 and the tail comes down last.
+- Death: it rears, falls on its left side at frame 24 and the tail comes down last. Not good yet: head and tail do not touch the ground (T670).

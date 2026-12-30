@@ -1,0 +1,6 @@
+subject-1.png is a finished painting for a card of our strategy game. Paint the same picture again, the same in everything: the same animal, pose, side, light, place, brushwork, square format. Change only this:
+1. The whole animal is about 8% smaller and stands a little more to the left, so that its front foot at the right edge is whole, with all its toes and dark claws, and a clear strip of rock and snow is seen to the right of it. The tip of the tail stays whole inside the picture, with a clear margin too. No claw, toe, horn or tail tip touches an edge.
+2. The blue of the back ends behind the brow, as in subject-2.png, the design of this animal: between the eyes and on the snout the stone is grey.
+3. The stone is dark grey, with less golden light on the near legs and flank.
+Exactly four legs, the far hind one hidden behind the body, nothing under the jaw. The strong red glow of both eyes stays as it is. No text, no frame, no signature.
+Save the picture as out.png in this folder, square, 1024 x 1024.

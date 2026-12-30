@@ -24,16 +24,33 @@ between the stages. The subagent `art-reviewer` takes the owner's place for the 
 
 ## Done
 
-- **Models mended.** The reviewer refused `model/body` and `model/light` v001 (holes through the snout, melted teeth) and v002 (teeth stuck on the lips).
-  v003: `light/mouth.py` cuts all between the lips out, builds a dark hollow and stands the teeth in it; pupils are slits.
-- **Rig and clips made**, not published yet: see `art/models/minotaurs/basilisk/README.md`.
+- **High detail model** `model/body@v003`: passed. `light/mouth.py` cuts all between the lips out, builds a dark hollow and stands the teeth in it.
+- **Effect concept** `vfx/concept@v001`: passed. Six remarks of the reviewer to carry into the effect are in the Hub (heap no wider than the
+  victim, the streak starts at the eye and keeps a bright core up to the hit).
+
+## Stopped here
+
+**`model/light` was refused three times: v001, and the two new versions v002 and v003. The rule of a "Do everything" run stops at two, so there
+is no v004 without the owner.** What is left of v003 is small: one lower tooth on the left (x near .46 in the frame of `mouth.py`) is almost
+buried in the shelf and shows as a splinter. Remarks: the root of the upper left tooth near x .45 shows under the lip; a notch in the right
+lower lip near x .46; a bright line on the right jaw.
+
+Everything below hangs on it, so nothing of it is approved:
+
+- **Rig and clips** v001 are in the Hub. The reviewer passes all of them if the light model passes, but `animation/death`: the body lies like a
+  bridge (head 5.6 cm, root of the tail 17 cm over the ground) and the forelegs cut into the neck. `animation/verify.py` needs a check for both.
+  The films of Idle, IdleLook, Attack and Death have few frames a second; publish them at 24 (`film.py ... every=1`).
+- **Unreal** not begun in the game. The unit file, its row in `art` of `unit-standard.json` and `["basilisk", 23, 46]` in `contact` of
+  `attack-rate.json` are in commit `e7963c22`, taken out again until the model is approved. The FBX brings no ORM picture.
+- **Effect** not made. Plan: a colour of its own in `magic` of `content/effects/settings.json`; red glow at the eyes from the wind-up on, pale
+  ribbon with dust along the shot, chips by `UWarStones`, and a victim that turns grey (a colour out of range in `SetCloth`, read by
+  `light_unit_color.ush`) and breaks into stones. The Titan of the Orcs has the same bolt in WBC2 (EMM5).
 
 ## Next
 
-1. Verdict on the models v003, then publish and review the rig and the clips.
-2. Voice and card picture. 3. Unreal import, audit, pictures of a match. 4. VFX: concept, code with tests, films.
-5. Summary, `art-cli.js auto minotaurs basilisk end`.
+1. The owner says whether the tooth may be mended (v004), or takes v003 as it is.
+2. Rig and clips again from it, with the Death mended; Unreal, audit, pictures of a match; the effect.
 
 ## Review
 
-(In the Hub, by version.)
+By `art-reviewer`, by version in the Hub.
