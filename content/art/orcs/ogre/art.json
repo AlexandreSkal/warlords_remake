@@ -5,6 +5,31 @@
   "unit": "ogre",
   "name": "Ogre",
   "unitId": "ogre",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:46.252Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:46.384Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:46.507Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:46.620Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T14:38:52.219Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -264,28 +289,6 @@
         }
       ],
       "title": "Club"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:46.252Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:46.384Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:46.507Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:46.620Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
