@@ -1,7 +1,7 @@
 ---
 id: T673
 title: Kobold of the Orcs, from the approved views to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T673-kobold-do-everything
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: accept rig/body v004 (VA04) and animation/death v003 (VA03) as they are, or let one more version of them be made
+owner_action: approve light model, assembled, rig and clips of the Kobold in the Hub
 ---
 
 ## Goal
@@ -33,7 +33,7 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [x] 3D  - [ ] rig: refused, stopped  - [ ] animation: 4 of 5 clips passed, Death refused, stopped  - [ ] Unreal: waits for the rig
+- [x] 3D  - [x] rig v005  - [x] animation v004  - [x] Unreal: `model/assembled` v003, in review
 - [x] voice (no person has heard it)  - [x] picture  - [x] VFX: none needed, WBC2 only shows poison on the victim and the match has no poison rule yet
 
 "Do everything" is over (2026-12-30): two new versions of the rig and of the death were refused after their first ones, and the order says to stop there.
@@ -54,15 +54,12 @@ Passed: `model/assembled` v001, `idle`, `walk`, `run` and `attack` v003, voice a
 
 ## Next
 
-1. The owner decides about the two open points (`owner_action`). No Tripo credits are needed.
-2. Rig v005, if wanted: in `art/models/orcs/kobold/rig/unit.py` end each zone of `KNOBS` at its dark rim, spread the bend over the skin between and beside
-   them (`bend`), or take part of the stoop from pelvis and hips in `animation/keys.py`; measure the edges between the knobs too. Smaller: skin of the
-   neck in Death 36 to 42, heel in Death 33.
-3. Death v004, if wanted: `FALL` in `animation/keys.py`: bring the feet to the captured stance with a real lifted step while he rears up, or tip over the
-   toes; no toe on the ground may move over 2 cm a frame in 1 to 30. `kit/verify.py` has no check of the feet for Death yet. End with the legs closer.
-4. Unreal: `unreal/units/kobold.json`, his line in `unit-standard.json`, his blow in `attack-rate.json` and the test `Warlords.Game.Orcs.KoboldBlow` are
-   ready. A trial import in the worktree passed (5,928 triangles, 4 versions, 355 vertices in the last, walk 109 and run 423 cm/s); its audit was not
-   committed, because the rig is not approved. Missing: import and tests in the primary checkout, pictures and film of a match, steps `unreal` and `audit`.
-5. The base prompt of the Orcs (`art-cli.js prompt orcs`) still waits for the owner.
+Continued on 2026-12-30, asked by the owner in the chat of T674. Both open points are mended: rig v005 (joints of the back nearer to the spine, `even` bend,
+`light/gaps.py`) and Death v004 (he goes over his toes, `ball` in `Take`, kneels and lies down). `kit/verify.py` passes. They wait for the owner in the Hub.
+Missing: import and tests in the primary checkout, pictures and film of a match.
 
-New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `planted` in `Take` (feet stay where they stand).
+New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `planted` in `Take` (feet stay where they stand). `even` (Mocap), `ball` and three frames in `planted` (Take).
+
+## Taken up again (owner, 2026-12-30)
+
+The skin between the knobs of the spine keeps its colour when he stoops, his feet hold as he falls. Imported and filmed in a match.

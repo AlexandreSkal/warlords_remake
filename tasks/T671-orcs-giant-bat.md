@@ -1,7 +1,7 @@
 ---
 id: T671
 title: "Giant Bat of the Orcs, from the options to the Unreal game"
-status: blocked
+status: review
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T671-orcs-giant-bat
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: look at the final concept VA04 at /production/art (orcs/giant-bat); approve it, or allow one more version
+owner_action: approve concept VA05, models, rig and clips of the Giant Bat in the Hub
 ---
 
 ## Goal
@@ -59,3 +59,10 @@ Ready for whoever goes on (own checks only, not reviewed):
   rig decides if that is right.
 - Branch `claude/T671-unreal-prep`: unit file, contact frame of the bite with its test, the line in `unit-standard.json`, notes. Not built, not
   tested, not imported. It is apart because `main` must not name a unit that is not in the game.
+
+## Taken up again (owner, 2026-12-30)
+
+- Concept VA05: the bare snout ends below the eyes (`shape.py`, `art/concepts/orcs/giant-bat/muzzle.py`).
+- Views, both pieces, light model (5,026 triangles), rig and five clips are in the Hub; all six checks of `build.sh` pass. Voice was there.
+- Unreal: `unreal/units/giant-bat.json`; import and film in the shared branch of T674.
+- No independent reviewer saw it, for the "Do everything" run had ended.

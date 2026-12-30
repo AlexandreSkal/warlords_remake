@@ -68,6 +68,8 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 	TestTrue(TEXT("the second paw of a Griffon lands on frame 17 of 32"), FMath::IsNearlyEqual(Unit(TEXT("griffon")).Arms->Contact, 16.f / 31.f, 0.001f));
 	TestTrue(TEXT("the ball of fire of a Firebat hits on frame 15 of 34"), FMath::IsNearlyEqual(Unit(TEXT("firebat")).Arms->Contact, 14.f / 33.f, 0.001f));
 	TestTrue(TEXT("a blow from beside its enemy, no missile of the match"), !Unit(TEXT("firebat")).Arms->Missile);
+	TestTrue(TEXT("the bite of a Giant Bat lands on frame 15 of 34"), FMath::IsNearlyEqual(Unit(TEXT("giant-bat")).Arms->Contact, 14.f / 33.f, 0.001f));
+	TestTrue(TEXT("it bites, no missile"), !Unit(TEXT("giant-bat")).Arms->Missile);
 	TestTrue(TEXT("the feet of a Harpy land on frame 16 of 34"), FMath::IsNearlyEqual(Unit(TEXT("harpy")).Arms->Contact, 15.f / 33.f, 0.001f));
 	TestTrue(TEXT("she strikes with her claws, no missile"), !Unit(TEXT("harpy")).Arms->Missile);
 	TestTrue(TEXT("the hammer of the Dwarf Hero lands on frame 24 of 43"), FMath::IsNearlyEqual(Unit(TEXT("dwarf-hero")).Arms->Contact, 23.f / 42.f, 0.001f));

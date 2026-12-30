@@ -23,7 +23,8 @@
 #     RAISE_FROM=4 RAISE_TO=5: only these levels, to run a few side by side;
 #     RAISE_TYPE=eyrie RAISE_NAME=Eyrie: another building, beside a Citadel of level 5)
 #   play_match.sh --steps <out-dir>  without one: the clicks, keys, pictures and films of
-#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_HERO=WarlordsHeroCheck plays with the hero --hands left, MATCH_FPS (20) the frames of a second
+#     the file in HUD_STEPS (words: ue/check_hud.py); MATCH_OPTIONS adds options of the map, MATCH_HERO=WarlordsHeroCheck plays with the hero --hands left, MATCH_FPS (20) the frames of a second,
+#     MATCH_RES (1920x1080) the size of the screen
 #   play_match.sh --watch <out-dir>  without one: the computer plays both sides
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
@@ -73,9 +74,10 @@ if [ "$1" = "--hands" ]; then
   rm -f "$here/../WarlordsSpike/Saved/SaveGames/WarlordsHeroCheck.sav"
   check=check_hud.py; export HUD_MATCH=1 HUD_OUT="$MATCH_OUT"; fi
 sky=-WarSky=fine; [ "$1" = "--watch" ] && sky="" # no rain by chance in the pictures
+size="${MATCH_RES:-1920x1080}"
 export MATCH_LOG="$log" # the script reads there that the match is over
 timeout "${MATCH_TIMEOUT:-900}" "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map$computers" -game -vulkan -RenderOffscreen \
-  $sky -unattended -nosplash -nosound -ResX=1920 -ResY=1080 -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
+  $sky -unattended -nosplash -nosound -ResX="${size%x*}" -ResY="${size#*x}" -ForceRes -benchmark -fps="${MATCH_FPS:-20}" "${@:3}" \
   -ExecCmds="py $here/ue/$check" > "$log" 2>&1 || true
 grep -aE 'LogPython: (MATCH|HUD|Error|Trace)|Traceback|LogWar: |LogPython: Error' "$log" | sed 's/^\[[^]]*\]\[[^]]*\]//' | tail -${MATCH_LINES:-120}
 grep -aqE '(MATCH|HUD) DONE' "$log" && ! grep -aqE '(MATCH|HUD) FAIL' "$log"
