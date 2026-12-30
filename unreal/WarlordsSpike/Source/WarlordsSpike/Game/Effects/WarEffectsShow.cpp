@@ -1,8 +1,9 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Effects/WarEffects.h"
@@ -10,6 +11,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "RTSUnitClips.h"
 #include "HAL/IConsoleManager.h"
 #include "TimerManager.h"
 
@@ -75,7 +77,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -136,7 +138,7 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		// No unit of ours shoots arrows yet: the Crossbows stand in, the volley is staged.
 		static FWarMissileKind Arrow;
 		Arrow.Id = TEXT("arrow");
-		Arrow.Speed = Args[0] == TEXT("arrows") ? 8000.f : 3000.f; // 40 cells a second, content/mechanics/missile-flight.json; or 15, to compare (T611)
+		Arrow.Speed = Args[0] == TEXT("arrows") ? 5600.f : 3000.f; // 28 cells a second, content/mechanics/missile-flight.json; or 15, to compare (T611)
 		Arrow.Arc = 0.12f;
 		Scene.Group(TEXT("dwarf-crossbow"), 1, -900.f, 0.f, 0.f, 8, 2);
 		Scene.Group(Infantry, 2, 700.f, 0.f, 180.f, 6, 3);
@@ -193,7 +195,7 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	}
 	else if (Args[0] == TEXT("fireball"))
 	{
-		Scene.Unit(TEXT("runelord"), 1, -750.f, 0.f, 0.f);
+		Scene.Unit(TEXT("red-mage"), 1, -750.f, 0.f, 0.f);
 		Scene.Group(Infantry, 1, 250.f, 0.f, 180.f, 4, 2);
 		const FVector From = Scene.Ground(-690.f, 0.f) + FVector(0.f, 0.f, 130.f), To = Scene.Ground(310.f, 0.f);
 		Match->Begin();
@@ -224,6 +226,44 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			TArray<UWarBody*> Near;
 			for (UWarBody* Body : Match->Bodies()) { if (Body->IsAlive() && Body->DistanceTo(To) < 110.f) { Near.Add(Body); } }
 			for (UWarBody* Body : Near) { Body->Hurt(100000.f, nullptr); }
+		});
+	}
+	else if (Args[0] == TEXT("runelord")) // by the rules, against some who can take it (T640)
+	{
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			const float Y = (Index - 1) * 330.f;
+			UWarUnit* Lord = Scene.Unit(TEXT("runelord"), 1, -560.f, Y, 0.f);
+			UWarUnit* Target = Scene.Unit(Infantry, 2, 480.f, Y, 180.f);
+			Target->Hits = Target->MaxHits = 100000.f;
+			Lord->Stance = Target->Stance = EWarStance::StandGround;
+		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("doomstones") || Args[0] == TEXT("stonecall"))
+	{
+		// He has no mana for it at the start of a match: only what is seen, with the deaths by hand.
+		const FName Spell(*Args[0]);
+		const TWeakObjectPtr<UWarUnit> Lord(Scene.Unit(TEXT("runelord"), 1, 0.f, 0.f, 90.f));
+		if (Spell == TEXT("doomstones"))
+		{
+			for (int32 Index = 0; Index < 10; ++Index)
+			{
+				const float Turn = Index * 0.628f, Far = 420.f + Index % 3 * 170.f;
+				Scene.Unit(Infantry, 2, FMath::Cos(Turn) * Far, FMath::Sin(Turn) * Far, FMath::RadiansToDegrees(Turn) + 180.f)->Hits = Index % 3 ? 30.f : 200.f;
+			}
+			for (UWarBody* Body : Match->Bodies()) { if (UWarUnit* Unit = Cast<UWarUnit>(Body)) { Unit->Stance = EWarStance::StandGround; } }
+		}
+		Match->Begin();
+		Scene.Later(1.f, [=]
+		{
+			if (!Lord.IsValid()) { return; }
+			if (const URTSUnitClips* Clips = Lord->Clips(); Clips && Clips->Attack) { Lord->Act(Clips->Attack, false, 1.f); }
+			const bool bDoom = Spell == TEXT("doomstones");
+			const FVector At = bDoom ? Scene.Ground(0.f, 0.f) : Scene.Ground(0.f, 260.f);
+			World->GetSubsystem<UWarCombat>()->OnCast.Broadcast(*Lord, Spell, At, bDoom ? 1600.f : 0.f);
+			if (!bDoom) { Match->SpawnUnit(TEXT("earth-elemental"), 1, At, 90.f); return; }
+			for (UWarBody* Body : TArray<TObjectPtr<UWarBody>>(Match->Bodies())) { if (Body->GetSide() == 2) { Body->Hurt(50.f, Lord.Get()); } }
 		});
 	}
 	else if (Args[0] == TEXT("breath"))
