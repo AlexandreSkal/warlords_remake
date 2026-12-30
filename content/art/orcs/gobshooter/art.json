@@ -3650,6 +3650,41 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:53:37.961Z",
+          "author": "claude",
+          "note": "The dead goblin lies limp: chest, face, arms and legs on the earth, in a dent with small clods; the same pose is in the game (fx_thrown_place.ush). The two soldiers lean back from the burst, dust and clods stay between them. The wisp is soft dust, the puff under the wheels is broken.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1205505,
+              "sha256": "9d4be5100744e2237625ef48134803684b49b219e2e4056f1307c93f2b806961"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2918160,
+              "sha256": "81b57ef93e49f86f3e56c0917db5bd801ad879fca63555a6688a4de5ebf0bb48"
+            }
+          ],
+          "tool": {
+            "name": "Codex ImageGen",
+            "script": "art/concepts/orcs/gobshooter/vfx"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     }
