@@ -7,7 +7,7 @@ reviewer: owner
 branch: claude/T664-high-elves-stages-levels-walls
 depends_on: [T632, T570, T592]
 area: [art]
-scope: [content/art/high-elves/**, art/concepts/high-elves/**, tasks/T664-*, PROGRESS.md]
+scope: [content/art/high-elves/**, content/art/shared-parts.json, art/concepts/high-elves/**, tasks/T664-*, PROGRESS.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2

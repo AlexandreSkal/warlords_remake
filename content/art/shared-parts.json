@@ -1042,7 +1042,7 @@
           "building": "bwg0",
           "name": "Stone: Humans, Dwarves, High Elves",
           "how": "base",
-          "own": "made"
+          "own": "made; the High Elves keep every piece, size and rule and change only the look: `high-elves/walls`"
         },
         {
           "building": "bwe0",

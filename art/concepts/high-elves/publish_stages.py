@@ -32,8 +32,8 @@ elif k=='walls':
     why='Same pieces, sizes and rules as the stone wall of the Dwarves (common/walls v003): walkway, steps, doors, archers on top'
     put('walls','concept','option-a',[P['sheet'],P['in-game']],why); put('walls','concept','character',[P['sheet'],P['in-game'],P['slots']],why)
     for s in ('stage-1','stage-2'): os.makedirs(d+s,exist_ok=True); shutil.copy(P[s],d+s+'/sheet.png'); put('walls','concept',s,[d+s+'/sheet.png'],'Looked at against the finished wall')
-    n=['gate-front','block-front','section-front','gate-back','section-end','block-side']
-    subprocess.run([sys.executable,H+'/cut.py','views','walls','walls-pieces.jpg','body',','.join(n)],check=True); put('walls','views','body',[f'{d}body/{x}.png' for x in n],'The pieces straight on; sizes come from common/walls')
+    n=['gate-front','block-front','section-front','gate-back','-','block-side']   # the section cut across came out without its walkway: common/walls has it
+    subprocess.run([sys.executable,H+'/cut.py','views','walls','walls-pieces.jpg','body',','.join(n)],check=True); put('walls','views','body',[f'{d}body/{x}.png' for x in n if x!='-'],'The pieces straight on; sizes come from common/walls')
 else:   # corrections of T632: a new version of the concept, the views stay and are linked to it
     for u in (a or ['scorpion']):
         c=slots(u)['concept/character']['versions'][-1]; d=f'{W}/content/art/high-elves/{u}/concept/character/{c["id"]}/'

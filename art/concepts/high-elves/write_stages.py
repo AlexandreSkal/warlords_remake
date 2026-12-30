@@ -13,22 +13,23 @@ SITE={
  'the round tower stands to two thirds of its height, open at the top, dark inside; buttresses, steps and sloping walls finished; the pointed stone arch of the door stands, still bare stone with a timber support inside and no door leaves; the window is an opening; two level rings of plank walkway on few thick poles round the tower with two straight ladders; NO golden crown: on trestles at the left lie three golden merlon pieces in one row'),
 'tree-of-gold':('the tree is GROWN, not built: a young tree of 4 m with a trunk as thick as a man is tall, ten short young roots that begin to spread in a star, a small round crown of a few golden-yellow leaves; round it a ring of trodden earth with pegs and string that shows how far the roots will go; three straight timber props hold the trunk; two of the five standing stones stand, without paint, the others lie in one row',
  'the same tree at two thirds of its final size: thick twisted trunk, ten long roots, a crown of bare branches with golden-yellow leaves only on their inner half; in the trunk the oval opening of the door with its frame of plain wood, no door leaf; plank walkway on few thick poles round the trunk with one straight ladder; the five standing stones stand in their ring, still without blue paint'),
-'healer':('the round platform laid in pale stone with its two steps, in its middle the round hole of the lower basin, dry, of bare stone without golden rim; the four feet of the sloping stone legs, knee to waist high, at the four corners; no upper basin',
+'healer':('the round platform laid in pale stone with its two steps, in its middle the round hole of the lower basin, dry, of bare stone without golden rim; at the four corners only the lowest two courses of the sloping stone legs, knee high, cut off flat, bare pale stone, no slate, no green, not standing up; no upper basin, nothing of gold',
  'platform and steps finished, the lower basin with its golden rim but DRY; the four sloping legs stand to full height, bare stone without slate faces, held by a timber centring in the middle; the upper basin is NOT there: it stands dry on a wooden cradle on the ground at the left, bare stone; a level plank walkway on few thick poles round the legs with one ladder'),
 'shooting-range':('the long field levelled and strewn with earth, no white lines; round it in the final outline the footing of the low wall, one course of pale stones, with its round end; two pairs of pegs with string across the field; the posts of the targets stand, without targets',
  'the low wall finished along both long sides, half high at the round end with a stepped edge, without blue signs; TWO of the five golden hoops stand over the round end, held by three timber props, the other hoops lie flat in one stack at the left; the wooden rail stands without targets; no golden spheres, no white lines'),
 'merchant':('the footings of the three round towers and of the short walls between them, the complete outline; on them the first courses of pale stone, waist high, open rings with trodden earth inside; the round step laid; two squared posts mark the door; one low trestle with planks along the front left',
  'the two side towers stand to three quarters, the tall middle tower to half of its final height, all open at the top and dark inside; the pointed stone arch of the door in bare stone with a timber support inside, no door leaves; the narrow windows are openings; short walls without roofs; one level ring of plank walkway on few thick poles round the middle tower and one at each side tower, two ladders; NO roof, NO golden crowns: the golden spire lies on a wooden cradle at the left'),
-'dragon-shrine':('the round basin as a shallow dug pit with a clean edge, floor of pale flat stones, DRY; round it the first course of the large wall blocks, knee high; the feet of the four corner posts; in the middle the square foot of the tall stone',
+'dragon-shrine':('the round basin as a shallow dug pit with a clean edge, floor of pale flat stones, DRY; round it the first course of the large wall blocks, knee high; the feet of the four corner posts, no higher than the wall, flat on top; in the middle the square foot of the tall stone; NOTHING of gold anywhere, no spheres',
  'the round basin wall finished in bare stone, DRY, no blue band; the four corner posts stand, without spheres and leaves; the tall tapered stone stands in the middle to its full height, plain, without golden signs, with a plank walkway on four thick poles and one ladder round it; NO crescent, NO claws: the golden crescent lies on a wooden cradle at the left'),
 'tower-of-the-moon':('the footing in the outline of eight round shafts like a flower, wide at the foot, on it the first courses of pale stone, waist high, open with trodden earth inside; two squared posts mark the door; one low trestle with planks along the front left',
  'the bundle of eight shafts stands to the height of the terrace, about half of the final height, open at the top and dark inside, windows are openings; the pointed arch of the door in bare stone with a timber support, no leaves; NO terrace parapet, NO upper storey, NO roof; two level rings of plank walkway on few thick poles with two ladders; the golden spire lies on a wooden cradle at the left'),
-'dragonstone':('the lowest of the three six-sided steps laid, bare stone; round it in the shape of a horseshoe, open in front, the first course of the wall blocks, knee high; pegs with string mark the middle',
+'dragonstone':('the lowest of the three six-sided steps laid, bare stone; round it in the shape of a horseshoe, open in front, the first course of the wall blocks, knee high; pegs with string mark the middle; the opening of the horseshoe is as wide as the steps, it points to the viewer in views (1) and (2) and AWAY from the viewer in view (3), where the closed round back of the wall is nearest',
  'the three six-sided steps finished in bare stone without gold or blue; the short round stone block stands in the middle, bare, inside a plain timber frame; the horseshoe wall at full height at the back, falling in clean steps to one course at its two ends; NO claws, NO crescent, NO spheres: the large golden crescent lies on a wooden cradle at the left'),
 'high-elf-tower':('the round footing with the first courses of pale stone, waist high, an open ring with trodden earth inside; two squared posts mark the door; one low trestle with planks along the front left',
  'the slim round tower stands to two thirds of its height, open at the top and dark inside, without golden bands; the small pointed door frame in bare stone with a timber support, no leaf; two level rings of plank walkway on few thick poles with two ladders; NO roof, NO blue ring; the golden spire lies on a wooden cradle at the left')}
 EDGE='Unfinished walls END IN STONES: the open top is a clean stepped edge of single squared pale limestone blocks, seen from above as two stones thick with mortar between. Never torn, melted or crumbling.'
 def site(u,s):
+    a0='NOTHING BLUE yet: the team colour comes last.'
     code,n,what,size,_=B[u]; tree=u=='tree-of-gold'
     edge='NOTHING IS BUILT OF STONE HERE: no wall, no ring of masonry, no foundation, no steps of stone. The tree grows out of plain trodden earth; the only stones are the five standing stones.' if tree else EDGE
     crane=CRANE.replace('a net of cut stones','one of the standing stones hanging in straps') if tree else CRANE
@@ -43,18 +44,19 @@ THIS IS STAGE {s} OF 3, {'FOUNDATION, one third of the work' if s==1 else 'HALF 
 {edge}
 CRANE: {crane}.
 STOCK: {stock}.
-NOTHING BLUE yet: the team colour comes last.
+{'NOTHING BLUE AND NOTHING OF GOLD yet: no golden spheres, no golden bands, only bare stone, earth and timber.' if s==1 and not tree else a0}
 Size: about {size} when finished; a man is 1.85 m. Few big clear shapes that read from high above.
 
 FOR ALL: {ALL}
 
 PICTURE: a wide sheet, three views of the same site side by side, same scale, not touching, everything whole with a margin: (1) front at eye level; (2) front from the game camera, 38 degrees down; (3) back from the same camera, 38 degrees down. The crane is in all three: at the right in (1) and (2), at the left in (3). Plain pure white background, no ground, no people, no shadow, flat even light, no text, no labels, no logo.
 '''
-def straight(n,what,seen,extra):
+def straight(n,what,seen,extra,when='FINISHED'):
     return f'''SUBJECT: four straight elevations of {what} of the {n} of the High Elves for a 3D game model: the SAME object four times.
 
-REFERENCE
+REFERENCES
 Image 1 is the DESIGN, three views of it: draw exactly this, every part, number, place, proportion, material and colour, not more finished and not less. Its third view shows the back.
+Image 2 shows four elevations of the same building when it is {when}: take from it the ORDER and DIRECTION of the four figures and how steps, entrance, buttresses and walls look in profile. What image 1 does not have is not drawn.
 
 FOUR FIGURES in one row, from left to right, on one ground line, exactly the same scale and height, every edge at the same height in all four:
 (1) strict FRONT;
@@ -108,7 +110,7 @@ def level_game(l):
 
 REFERENCES
 Image 1 is the DESIGN of the building at level {l}, three views: the building in the picture looks exactly like it, seen as in its second view.
-Image 2 is a picture of our game with the same keep at level 1: take from it exactly the camera (38 degrees down), the ground, the light, the soldiers and the size and place of the foot of the building. The camera stands only a little further away, so that the higher building is whole.
+Image 2 is a picture of our game with the same keep at level 1: take from it exactly the camera (38 degrees down), the ground, the light, the soldiers and the size and place of the foot of the building. The camera stands only a little further away, so that the higher building is whole, with a wide strip of empty grass above its highest spire.
 
 PICTURE: wide 16:9. The keep of image 1 stands whole in the middle, {LEVELS[l][1]} m high, the five soldiers before it as in image 2, a man of 1.85 m less high than its door. Overcast daylight, bright and even, soft shadows. Photographed realism. No other building, no interface, no text, no logo.
 '''
@@ -203,7 +205,7 @@ if __name__=='__main__':
     for l in LEVELS:
         p=f'{H}/white-tower/level-{l}'; write(p+'-prompt.txt',level(l)); write(p+'-in-game-prompt.txt',level_game(l))
         t=' The small turret of the front left stands nearer to the {} edge, that of the back right nearer to the {} edge.' if l>3 else '{}{}'
-        write(p+'-sides-prompt.txt',straight('WHITE TOWER',f'level {l}',[SEEN['WHITE TOWER'][0]+t.format(*(('left','right') if l>3 else ('',''))),SEEN['WHITE TOWER'][1]+t.format(*(('right','left') if l>3 else ('','')))],'Every storey, crown and roof line at the same height in all four.'))
+        write(p+'-sides-prompt.txt',straight('WHITE TOWER',f'level {l}',[SEEN['WHITE TOWER'][0]+t.format(*(('left','right') if l>3 else ('',''))),SEEN['WHITE TOWER'][1]+t.format(*(('right','left') if l>3 else ('','')))],'Every storey, crown and roof line at the same height in all four. The round stone steps before the door are seen in profile in BOTH side views: they stick out on the ground beyond the wall and the golden sphere.','at LEVEL 1, lower: its whole body stays the same'))
     for k,t in walls.items(): write(f'{H}/walls/{k}-prompt.txt',t)
     if sys.argv[1:2]==['jobs']:
         M=sys.argv[2].rstrip('/'); R=M+'/refs'; second=sys.argv[3]=='second'
@@ -218,7 +220,7 @@ if __name__=='__main__':
             for l in LEVELS:
                 if l<5: job(f'white-tower-level-{l+1}',f'white-tower/level-{l+1}',[f'{R}/white-tower-level-{l}.jpg',f'{R}/BKE{l}.jpg'])
             for l in LEVELS:
-                job(f'white-tower-level-{l}-sides',f'white-tower/level-{l}-sides',[f'{R}/white-tower-level-{l}.jpg']); job(f'white-tower-level-{l}-in-game',f'white-tower/level-{l}-in-game',[f'{R}/white-tower-level-{l}.jpg',f'{R}/white-tower-in-game.jpg'])
+                job(f'white-tower-level-{l}-sides',f'white-tower/level-{l}-sides',[f'{R}/white-tower-level-{l}.jpg',f'{R}/white-tower-sides.jpg']); job(f'white-tower-level-{l}-in-game',f'white-tower/level-{l}-in-game',[f'{R}/white-tower-level-{l}.jpg',f'{R}/white-tower-in-game.jpg'])
             for u in NAMES:
-                for s in (1,2): job(f'{u}-stage-{s}-sides',f'{u}/stage-{s}-sides',[f'{R}/{u}-stage-{s}.jpg']); job(f'{u}-stage-{s}-in-game',f'{u}/stage-{s}-in-game',[f'{R}/{u}-stage-{s}.jpg',f'{R}/{u}-in-game.jpg',f'{R}/wisp-sheet.jpg'])
+                for s in (1,2): job(f'{u}-stage-{s}-sides',f'{u}/stage-{s}-sides',[f'{R}/{u}-stage-{s}.jpg',f'{R}/{u}-sides.jpg']); job(f'{u}-stage-{s}-in-game',f'{u}/stage-{s}-in-game',[f'{R}/{u}-stage-{s}.jpg',f'{R}/{u}-in-game.jpg',f'{R}/wisp-sheet.jpg'])
     else: print('written')
