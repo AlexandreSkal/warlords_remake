@@ -251,12 +251,24 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	}
 	else if (Args[0] == TEXT("gobshooter")) // by the rules, two machines against a crowd that can take it (T675)
 	{
-		for (const float Y : {-260.f, 260.f}) { Scene.Unit(TEXT("gobshooter"), 1, -650.f, Y, 0.f)->Stance = EWarStance::StandGround; }
+		UWarUnit* Machines[2];
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			Machines[Index] = Scene.Unit(TEXT("gobshooter"), 1, -650.f, Index ? 260.f : -260.f, 0.f);
+			Machines[Index]->Stance = EWarStance::StandGround;
+		}
 		for (int32 Index = 0; Index < 8; ++Index)
 		{
 			UWarUnit* Foe = Scene.Unit(Infantry, 2, 1350.f + Index / 4 * 190.f, (Index % 4 - 1.5f) * 210.f, 180.f);
 			Foe->Hits = Foe->MaxHits = 100000.f;
 			Foe->Stance = EWarStance::StandGround;
+			if (Index % 3 == 0 && Index < 4) // each at an end of the row, or both goblins fall on one heap
+			{
+				FWarOrder Shoot;
+				Shoot.Kind = EWarOrder::Attack;
+				Shoot.Target = Foe;
+				Machines[Index / 3]->Give(Shoot);
+			}
 		}
 		Match->Begin();
 	}

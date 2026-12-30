@@ -3965,6 +3965,48 @@
           }
         }
       ]
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:48:04.974Z",
+          "author": "claude",
+          "note": "Two Gobshooters shoot by the rules of the match, filmed close: first the machines, then the squad they hit, at normal speed; then both again 2.5 times slower",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8295125,
+              "sha256": "169e4e309e7461ae28dc3666fb5550eea8c74355157bce768e3fb83b2fd25c78"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3488210,
+              "sha256": "e8bf837e1335061b313fee63e7c4afa7cfa20cf8f922b64330403fdcafbd8b07"
+            }
+          ],
+          "tool": {
+            "name": "Unreal",
+            "version": "5.9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
