@@ -85,8 +85,8 @@ def foot(b):
 def path(b):
     d, s = way(DOOR), np.cross(UP, way(DOOR))
     k = len(b.pieces)
-    for out, side, r in ((3.98, -.98, .34), (4.0, -.34, .40), (3.98, .36, .42), (3.96, 1.02, .34), (4.52, -.78, .37), (4.55, -.08, .36), (4.50, .62, .38), (4.62, 1.24, .32),
-                         (4.98, -.42, .33), (5.03, .30, .36), (5.02, 1.02, .30), (3.74, -.66, .26), (3.76, .02, .28), (3.74, .70, .26)):
+    for out, side, r in ((4.02, -.86, .46), (3.98, .06, .50), (4.04, .92, .43), (4.66, -.50, .40), (4.72, .40, .47), (4.60, 1.24, .33),
+                         (5.22, -.20, .30), (5.24, .98, .36), (3.66, -.42, .26), (3.68, .50, .28)):
         p = d * (out - .06) + s * side
         flat_stone(b, p[0], p[1], r, None, .15)
         for f in b.pieces[-1].faces:
@@ -95,46 +95,17 @@ def path(b):
 
 
 # ---- the walls
-def daubs(b):
-    """What makes it a wall laid on by hand: low lumps and long smears of mud, and pale lime splashed along its foot."""
-    g = np.random.default_rng(6891)
-
-    def patch(mat, a, z, wide, high, up, tint, lean, n=7):
-        """A flat lump on the wall with a ragged outline; up: how far its middle stands out."""
-        ring = []
-        for i in range(n):
-            t, q = i * math.tau / n, g.uniform(.72, 1.15)
-            x, y = math.cos(t) * wide * q, math.sin(t) * high * q
-            ring.append((a + (x * math.cos(lean) - y * math.sin(lean)) / R, z + x * math.sin(lean) + y * math.cos(lean)))
-        mid, out, faces = wall(a, z, up), way(a), []
-        for i in range(n):
-            (a0, z0), (a1, z1) = ring[i], ring[(i + 1) % n]
-            co = [wall(a0, z0, .008), wall(a1, z1, .008), mid]
-            no = [unit(way(a0) + .8 * (co[0] - mid) / wide * min(1, up * 6)), unit(way(a1) + .8 * (co[1] - mid) / wide * min(1, up * 6)), out]
-            f = Face(co, [(a0 * R, z0), (a1 * R, z1), (a * R, z)], no, mat, tint)
-            f = f if f.normal() @ out > 0 else Face(co[::-1], f.uv[::-1], no[::-1], mat, tint)
-            f.stay = True
-            faces.append(f)
-        b.put(mat, faces, "trim", .706 + (.0002 * len(b.pieces)) % .004).way = (0, 0, 0)
-    free = lambda a: abs((a - DOOR + math.pi) % math.tau - math.pi) > .44 and abs((a - SHIELD + math.pi) % math.tau - math.pi) > .36  # noqa: E731
-    for i in range(76):
-        a, z = (i + g.uniform(-.4, .4)) * math.tau / 76, g.uniform(.55, 3.45)
-        if free(a):
-            patch("mud", a, z, g.uniform(.22, .48), g.uniform(.07, .17), g.uniform(.035, .075), g.choice([.72, .85, 1.12, 1.3]), g.uniform(-.35, .25))
-    for i in range(44):
-        a = (i + g.uniform(-.4, .4)) * math.tau / 44
-        if abs((a - DOOR + math.pi) % math.tau - math.pi) > .40:
-            patch("stone", a, .24 + g.uniform(0, .16), g.uniform(.14, .34), g.uniform(.07, .20), .02, g.uniform(.95, 1.35), g.uniform(-.4, .4))
+def folds(b):
+    """The picture of the wall is as high as the wall, lime at its foot, and goes three times round the house."""
+    for p in b.pieces:
+        for f in p.faces if p.mat == "mudfold" else ():
+            up = 2.0 if abs(f.normal()[2]) > .6 else 0          # the broken top shows the red of its middle, not the lime
+            f.uv = np.stack([f.uv[:, 0], 6.5 * (.02 + .96 * np.clip((f.uv[:, 1] + up) / (WALL + .06), 0, 1))], 1)
 
 
 def walls(b):
-    shaped_wall(b, wall, WALL, 7, 26, (.25, .70), .42, 5, "mudwall", 3, 30 / 4.2, holes=((DOOR, HALF, -.1, HIGH),))
-    for p in b.pieces:                                          # plain red mud, six times round the house
-        if p.mat == "mudwall":
-            for f in p.faces:
-                f.uv, f.mat = f.uv * (18 / 30, .8), "mud"         # smeared, no courses
-            p.mat = "mud"
-    daubs(b)
+    shaped_wall(b, wall, WALL, 7, 26, (.25, .70), .42, 5, "mudfold", 3, 3 * 6.5 / 4.2, holes=((DOOR, HALF, -.1, HIGH),))
+    folds(b)
     for i, a in enumerate(POSTS):                               # the logs stand before the wall, half sunk in it
         a = math.radians(a)
         g = rnd(i, 7)
@@ -384,7 +355,7 @@ def spear(b, foot_, tip, at, strips=()):
             f = f if f.normal() @ (m - d * (m @ d)) > 0 else Face(f.co[::-1], f.uv[::-1], None, "iron", 2.3)
             faces += halves(f)
     b.put("iron", faces, "ware")
-    wound = b.rope(neck - d * .12, d, .070, 4, .075, 7) + b.rope(neck - d * 1.02, d, .072, 3, .07, 7)
+    wound = b.rope(neck - d * .12, d, .074, 6, .046, 6) + b.rope(neck - d * 1.02, d, .076, 4, .046, 6)
     for f in wound:
         f.mat = "cloth"
     b.put("cloth", wound, "ware")
@@ -471,13 +442,14 @@ def ruin(level):
         at = lambda e, h, off=0.0: wall(e, h, -off)  # noqa: E731
         f = [at(a0, 0), at(a1, 0), at(a1, h1), at(a0, h0)]
         q = [at(a0, 0, thick), at(a1, 0, thick), at(a1, h1, thick), at(a0, h0, thick)]
-        uv = np.array([(a0 * R, 0), (a1 * R, 0), (a1 * R, h1), (a0 * R, h0)])
+        uv = np.array([(a0, 0), (a1, 0), (a1, h1), (a0, h0)]) * (19.5 / math.tau, 1)
         flat = [(a0 * R, 0), (a1 * R, 0), (a1 * R, thick), (a0 * R, thick)]
-        faces += [*halves(Face(f, uv, None, "mud")), *halves(Face(q[::-1], uv[::-1], None, "mud", .8)), *halves(Face([f[3], f[2], q[2], q[3]], flat, None, "mud", 1.3))]
+        faces += [*halves(Face(f, uv, None, "mudfold")), *halves(Face(q[::-1], uv[::-1], None, "mudfold", .8)), *halves(Face([f[3], f[2], q[2], q[3]], flat, None, "mud", 1.3))]
     for e, h, turn in ((a[0], top[0], -1), (a[-1], top[-1], 1)):
         f = [wall(e, 0), wall(e, 0, -thick), wall(e, h, -thick), wall(e, h)][::turn]
         faces.append(Face(f, [(0, 0), (thick, 0), (thick, h), (0, h)][::turn], None, "mud"))
-    b.put("mud", faces)
+    b.put("mudfold", faces)
+    folds(b)
     for i, e in enumerate(POSTS):                               # stumps, two still tall
         e, h = math.radians(e), (1.5, 2.3, 1.1, 3.5, 1.7, 1.2, 3.1, 1.5, 2.1)[i]
         b.log(way(e) * (R + .20) - UP * .1, way(e + .02) * (R + .12) + UP * h, .20, 0, (), "wall", mat="darklog", n=7)
