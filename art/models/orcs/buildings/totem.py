@@ -274,6 +274,7 @@ def make(level):
     b.scaffolds = [(S, -.6, S, S, 0, (2.7, 5.2, 7.0), False), (S, S, -S, S, 0, (2.7, 5.2, 7.0), False), (-S, S, -S, -.6, 0, (2.7, 5.2, 7.0), True)]
     b.decks, b.leave = (.115, .235, .33), (.690, .755)
     b.moments = (.205, .415)
+    b.dye = {"share": .95, "pure": .85}                       # one narrow band on brown wood: red was lost there
     b.while_working = site(b)
     b.stock = stock
     put = [JOINTS[0], *JOINTS[1:4], CHIN, 9, 9, 9]
