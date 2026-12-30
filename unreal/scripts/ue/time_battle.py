@@ -42,7 +42,7 @@ def settings():
 
 def battle():
     s["before"] = len(units())
-    command(f"warlords.Battle {SIDE} {PLACE}")
+    command(f"warlords.Battle {SIDE} {PLACE} {os.environ.get('LOOK_SHOOTER', '')}".strip())
 
 
 def march():

@@ -611,6 +611,24 @@ static FAutoConsoleCommandWithWorldAndArgs GuestCommand(TEXT("warlords.Guest"), 
 	}
 }));
 
+/** To look at a death: warlords.Fall <type>, every unit of that type on the map dies now (T679). */
+static FAutoConsoleCommandWithWorldAndArgs FallCommand(TEXT("warlords.Fall"), TEXT("Every unit of <type> dies now"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
+	if (!Match || Args.IsEmpty())
+	{
+		return;
+	}
+	TArray<UWarUnit*> Those;
+	for (UWarBody* Body : Match->Bodies())
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Unit && Unit->Sheet() && Unit->Sheet()->Id == FName(*Args[0])) { Those.Add(Unit); }
+	}
+	for (UWarUnit* Unit : Those) { Unit->Hurt(1000000.f, nullptr); }
+}));
+
 /** warlords.MineSet <x> <y> <side, raze or dry> [seconds until it stands again]: the mine nearest to that place. */
 static FAutoConsoleCommandWithWorldAndArgs MineSetCommand(TEXT("warlords.MineSet"), TEXT("The mine nearest to <x> <y> goes to side <n>, 0 for nobody, or 'raze' [seconds until it stands again], or 'dry'"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
