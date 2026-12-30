@@ -3,9 +3,10 @@ import { button, el, empty, main } from '../dom.js';
 import { commentButton } from '../components/comments.js';
 import { emptyPage } from '../components/empty-page.js';
 import { heading } from '../components/page.js';
-import { field, image, provinceMap, raceColor, swatch } from '../components/province-map.js';
+import { field, image, raceColor, swatch } from '../components/province-map.js';
+import { zoomMap } from '../components/zoom-map.js';
 
-// Our campaign map (T628): content/world/etheria.json, with the picture and regions beside it.
+// Our campaign map (T628): content/world/etheria.json, with the picture and the borders beside it.
 const path = 'world/etheria.json';
 const assets = '/world-assets/world/etheria/';
 
@@ -19,31 +20,30 @@ export default async function render() {
   heading('Provinces of Etheria', path, data.status === 'proposal');
   const { provinces, goals } = data;
   const byId = new Map(provinces.map(item => [item.id, item]));
-  const byNumber = new Map(provinces.map(item => [item.number, item]));
   let selected = null;
   let marked = null;
   let map = null;
 
   main.append(el('p', {}, `${provinces.length} provinces, each one a stage. Click one on the map, or pick it from the list. `
-    + 'The chosen province is gold and its neighbours are white.'));
+    + 'The chosen province is gold and its neighbours are white. Zoom with the wheel or the buttons, drag to move.'));
   const details = el('section', { class: 'etheria-details', 'aria-label': 'Province details', 'aria-live': 'polite' },
     empty('No province selected.'));
   const select = el('select', { 'aria-label': 'Province' }, el('option', { value: '' }, 'Choose a province'),
     [...provinces].sort((a, b) => a.name.localeCompare(b.name)).map(item => el('option', { value: item.id }, item.name)));
   const tint = el('label', {}, el('input', { type: 'checkbox', checked: '' }), ' Colour by race');
+  const names = el('label', {}, el('input', { type: 'checkbox', checked: '' }), ' Names');
   const paint = (test = null) => { marked = test; map?.paint(); };
 
-  const pictures = await Promise.all([image(assets + 'map.jpg'), image(assets + 'regions.png')]).catch(() => null);
+  const pictures = await Promise.all([api(assets + 'borders.json'), image(assets + 'map.jpg')]).catch(() => null);
   if (pictures) {
-    map = provinceMap({ art: pictures[0], regions: pictures[1], alt: 'Map of Etheria', nameOf: number => byNumber.get(number)?.name,
-      choose: number => choose(byNumber.get(number)),
-      fill(number, hovered) {
-        const item = byNumber.get(number);
-        if (item === selected) return [255, 215, 0, 170];
-        if (hovered || marked?.(item)) return [255, 255, 255, 130];
-        if (selected && !marked && [...selected.land, ...selected.sea].includes(item.id)) return [255, 255, 255, 90];
-        return tint.querySelector('input').checked ? [...raceColor(item.race), 80] : null;
+    map = zoomMap({ picture: assets + 'map.jpg', map: pictures[0], alt: 'Map of Etheria', provinces, choose,
+      fill(item) {
+        if (item === selected) return [255, 215, 0, 0.55];
+        if (marked?.(item)) return [255, 255, 255, 0.5];
+        if (selected && !marked && [...selected.land, ...selected.sea].includes(item.id)) return [255, 255, 255, 0.3];
+        return tint.querySelector('input').checked ? [...raceColor(item.race), 0.22] : null;
       } });
+    names.querySelector('input').addEventListener('change', event => map.node.classList.toggle('no-names', !event.target.checked));
   }
 
   const count = test => provinces.filter(test).length;
@@ -63,7 +63,7 @@ export default async function render() {
         .sort((a, b) => b.capital - a.capital || a.name.localeCompare(b.name))
         .map(item => el('tr', {}, el('td', {}, button(item.name, () => { choose(item); details.scrollIntoView({ block: 'nearest' }); })),
           el('td', {}, swatch(race), ' ' + race), el('td', {}, goals[item.stage.goal]), el('td', {}, item.stage.idea)))))));
-  main.append(el('div', { class: 'etheria-controls' }, select, tint),
+  main.append(el('div', { class: 'etheria-controls' }, select, tint, names),
     el('div', { class: 'etheria' }, map ? map.node : empty('The pictures of the map are missing in content/world/etheria/.'), details), legend, stages);
 
   function show(item) {
@@ -88,7 +88,10 @@ export default async function render() {
   function choose(item) {
     selected = item ?? null;
     select.value = selected?.id ?? '';
-    if (selected) show(selected);
+    if (selected) {
+      show(selected);
+      map?.reveal(selected);
+    }
     const url = new URL(location.href);
     if (selected) url.searchParams.set('province', selected.id);
     else url.searchParams.delete('province');

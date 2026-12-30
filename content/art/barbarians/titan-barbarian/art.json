@@ -96,8 +96,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -131,8 +131,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -187,8 +187,8 @@
       ]
     },
     "concept/horse": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -222,8 +222,8 @@
       ]
     },
     "views/horse": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -278,8 +278,8 @@
       ]
     },
     "concept/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -313,8 +313,8 @@
       ]
     },
     "views/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -355,8 +355,8 @@
       ]
     },
     "concept/spear": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -390,8 +390,8 @@
       ]
     },
     "views/spear": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -444,6 +444,264 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.572Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1038116,
+              "sha256": "d841a99dcf5330a3cbf704c843d7566e0a4b1bf072ae5decefde4668173b8682"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 908388,
+              "sha256": "4067b6746c1c426cf9e3663a306d5bde2703c588701299aceeacb2577a6d79e9"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29570756,
+              "sha256": "a172364a42499061f8412d78cd238ea926f85a61c6fe29d93fa070de0a8af6d5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-2d96-707f-ab07-63e50739a61f"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture; helmet back from orange to bronze"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.829Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1172938,
+              "sha256": "1b75798b8331df41dc3b4b26f7c050210d79bb14329bb0856f2b9486b0351437"
+            },
+            {
+              "name": "horse-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 773673,
+              "sha256": "883ed8cb56d6730c4f08fbf31b297efe1b6a4e9ba8d9d7d16fa3894ab54896b4"
+            },
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30232088,
+              "sha256": "9fabfab58831930aaf318f73b3f2588f9c7d25343311fca828c7866e75658f45"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-31bc-7cd8-b516-4da89c234d6e"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane and band of the tail of the approved views"
+          },
+          "sources": [
+            "views/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.151Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 760720,
+              "sha256": "1c23fed8b14cb70ce46239451efc76e3d076a0c1b468916b60dba63e91e38207"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18796912,
+              "sha256": "8789c7738e18408b2545824932b9c65c61b874ef9c4d19ade258cb4a5583eee2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-36fc-7572-9d06-f83155cd6594"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Bands, feathers and dark tips of the approved views; the left one"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.370Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 423736,
+              "sha256": "db45ba95f54b0a90706a825a4a0ae66ca505d33e6ab5e29d610af4dcd5063054"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2475976,
+              "sha256": "557b7c25c69294e808a03633bf97c43953da22ca045a0b8be305908ddfc081a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:49.564Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1305438,
+              "sha256": "6d280ea571de358df9666ba8176f534025f1e5617d92f97a7ae35832e2d31c11"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1641122,
+              "sha256": "f3f599dc8ec0dc938c7264612ae52b2500e98f7a9225ee358b26635a23146c4c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14559380,
+              "sha256": "f95b7a5ab7d1d54b93b32abc8a0c20f11718cf528c3bd262656cd6dbd694f470"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13809292,
+              "sha256": "7f26cadfce223a67196bd7c33e725d34df8383c49e874ecd3e48dff711057339"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3300848,
+              "sha256": "747036e6221bf155393b4a4e2e4a738c2024ea5e7a14249fe5032ec62767d603"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1505380,
+              "sha256": "9a0d907f612e33609e15c144e90c64670b04880d54c2dcb6082b9238a0772c3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,887 of 6,000 triangles, the wing counted twice"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/horse@v001",
+            "model/wing@v001",
+            "model/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -454,6 +712,16 @@
     },
     "concept": {
       "done": "2026-12-29T21:33:04.518Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:29.171Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:29.263Z",
       "by": "claude",
       "concept": "v001"
     }

@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -20,7 +20,8 @@ from bake import _pixels, bake_from_high, export, load_high, unwrap
 args = sys.argv[sys.argv.index('--') + 1:]
 blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
 start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
-src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from='))]
+seam = float(next((a[7:] for a in args if a.startswith('unwrap=')), 60))  # lower where two parts share texels, as thin reins did with the chest of a horse (T635)
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap='))]
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
@@ -79,8 +80,8 @@ def move(f):
 warps = []
 if body:
     Z = lambda r: bottom + r * H
-    p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4].mean(0)
-    warps = [Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand[0], 0, hand[2])),
+    p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4]
+    warps = [*([Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand.mean(0)[0], 0, hand.mean(0)[2]))] if len(hand) else []),  # a horse has none (T607)
              Stretch(2, [(Z(.77), 1), (Z(.85), HEAD)], (head[0], 0, 0))]
 for q in warps: move(q.go)
 m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)
@@ -94,7 +95,7 @@ print('open edges', sum(len(e.link_faces) == 1 for e in bm.edges), 'edges of mor
 bm.to_mesh(low.data); bm.free()
 if low.data.validate(verbose=False): print('repaired: faces that lay on each other')
 size = 2048 if body else 1024
-unwrap(low, 60, .003 if body else .006)
+unwrap(low, seam, .003 if body else .006)
 PICTURES = '_color', '_normal', '_orm'
 picture = lambda k: next(i for i in bpy.data.images if i.name.endswith(k))
 far = {}
