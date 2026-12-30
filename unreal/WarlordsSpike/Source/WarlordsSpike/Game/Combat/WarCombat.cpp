@@ -64,10 +64,26 @@ namespace
 		return Names.FindRef(Race);
 	}
 
+	/** Its race for fear, poison and disease; None for monsters, of no race whoever trains them. */
+	FName RaceOf(const UWarUnit& Unit)
+	{
+		static const TMap<FName, FName> Others = []
+		{
+			TMap<FName, FName> Made;
+			if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("unit-race")))
+			{
+				for (const TArray<FString>& Row : Table->Rows) { Made.Add(FName(*Row[0]), Row[1] == TEXT("none") ? FName() : FName(*Row[1])); }
+			}
+			return Made;
+		}();
+		const FName* Other = Others.Find(Unit.Type);
+		return Other ? *Other : Unit.UnitType().Race;
+	}
+
 	/** Heroes, titans, machines and the Undead feel nothing. */
 	bool FeelsNothing(const UWarUnit& Unit)
 	{
-		return Unit.Has(TagHero) || Unit.Has(TagTitan) || Unit.Has(TagSiege) || Unit.UnitType().Race == RaceUndead;
+		return Unit.Has(TagHero) || Unit.Has(TagTitan) || Unit.Has(TagSiege) || RaceOf(Unit) == RaceUndead;
 	}
 
 	/** What the race of a unit does with an effect on it: its Resistance after that, or nothing for one it never feels. */
@@ -81,7 +97,7 @@ namespace
 	const TArray<FString>* Bears(const UWarUnit& Unit, FName Effect)
 	{
 		static const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("by-race"));
-		return Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit.UnitType().Race && FName(*Each[1]) == Effect; }) : nullptr;
+		return Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == RaceOf(Unit) && FName(*Each[1]) == Effect; }) : nullptr;
 	}
 
 	/** Alive, and not inside a building: only then it can fight and be fought. */
@@ -814,29 +830,33 @@ void UWarCombat::Follow(const FWarFighter& By, int32 Side, UWarBody& Body)
 		}
 		return;
 	}
-	const int32 Power = FMath::Max(By.Arms->Poison, By.Disease);
-	if (Power <= 0 || !Illness(*Unit).IsNone() || Unit->Has(TagTitan) || Unit->Has(TagSiege))
+	if ((By.Arms->Poison <= 0 && By.Disease <= 0) || Unit->Has(TagTitan) || Unit->Has(TagSiege))
 	{
 		return;
 	}
-	const FName What = By.Arms->Poison > 0 ? Poisoned : Diseased;
+	const TOptional<float> Resists = Withstands(Word(TEXT("poison"), TEXT("by-race"), RaceOf(*Unit).ToString()), Resistance(*Unit));
+	if (!Resists)
+	{
+		return;
+	}
 	const FWarFighter Self = Fighter(*Unit);
-	if (What == Poisoned ? Self.Arms->Poison > 0 : Self.Disease > 0)
+	const auto Try = [&](FName What, const TCHAR* Mechanic, int32 Power, bool bItsOwn)
 	{
-		return; // its own does nothing to it
-	}
-	const TOptional<float> Resists = Withstands(Word(TEXT("poison"), TEXT("by-race"), Unit->UnitType().Race.ToString()), Resistance(*Unit));
-	if (!Resists || Match->Dice.RandRange(1, 100) > FMath::Max((Power - *Resists + 10.f) * Number(TEXT("poison"), TEXT("chance-per-point")), 1.0))
-	{
-		return;
-	}
-	const TCHAR* Mechanic = What == Poisoned ? TEXT("poison") : TEXT("disease");
-	FState& Mine = State(*Unit);
-	Mine.Ill = What;
-	Mine.IllPoints = 0;
-	Mine.IllEvery = FMath::Max(Number(Mechanic, TEXT("seconds")) + *Resists * Number(Mechanic, TEXT("seconds-per-resistance")), 0.1);
-	Mine.IllAt = Now() + Mine.IllEvery;
-	Mine.IllUntil = Now() + Number(Mechanic, TEXT("duration"));
+		// One illness at a time, and its own does nothing to it.
+		if (Power <= 0 || bItsOwn || !Illness(*Unit).IsNone()
+			|| Match->Dice.RandRange(1, 100) > FMath::Max((Power - *Resists + 10.f) * Number(TEXT("poison"), TEXT("chance-per-point")), 1.0))
+		{
+			return;
+		}
+		FState& Mine = State(*Unit);
+		Mine.Ill = What;
+		Mine.IllPoints = 0;
+		Mine.IllEvery = FMath::Max(Number(Mechanic, TEXT("seconds")) + *Resists * Number(Mechanic, TEXT("seconds-per-resistance")), 0.1);
+		Mine.IllAt = Now() + Mine.IllEvery;
+		Mine.IllUntil = Now() + Number(Mechanic, TEXT("duration"));
+	};
+	Try(Poisoned, TEXT("poison"), By.Arms->Poison, Self.Arms->Poison > 0);
+	Try(Diseased, TEXT("disease"), By.Disease, Self.Disease > 0); // a poisoner passes on the one it caught too
 }
 
 void UWarCombat::Suffer(UWarUnit& Unit, FState& Mine)

@@ -4,7 +4,7 @@
  "race": "orcs",
  "name": "Orcs",
  "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk, but no other building may stand on; over: cells the finished model reaches past that, never free for a building"},
- "notes": "WBC2 baseline (T666), from the same places as humans.json: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies), English/Help.cfg (effects, army limit), program 0x4334e0 (research prices and times). An id is of one race only, so what every race builds has \"orc-\" before it. Effects are in mechanics/research. Orcs cannot repair (mechanics/repair) and get stone for every building they raze (mechanics/raze-reward).",
+ "notes": "WBC2 baseline (T666), from the same places as humans.json: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies), English/Help.cfg (effects, army limit), program 0x4334e0 (research prices and times). The army limit of the Orchold is that of the program (0x620ff8: 5, 10, 15, 20, 30), not the +20 of Help.cfg at level 5. Orc Tower, Bone Wall and Bone Gate are named after content/art/orcs. An id is of one race only, so what every race builds has \"orc-\" before it. Effects are in mechanics/research. Orcs cannot repair (mechanics/repair) and get stone for every building they raze (mechanics/raze-reward).",
  "buildings": [
   {
    "id": "orchold",
@@ -565,7 +565,7 @@
   },
   {
    "id": "orc-tower",
-   "name": "Tower",
+   "name": "Orc Tower",
    "code": "BWTO",
    "baseLevel": 0,
    "requires": [],
@@ -596,7 +596,7 @@
   },
   {
    "id": "orc-wall",
-   "name": "Wall",
+   "name": "Bone Wall",
    "code": "BWE0",
    "baseLevel": 0,
    "requires": [],
@@ -619,7 +619,7 @@
   },
   {
    "id": "orc-wall-gate",
-   "name": "Gate",
+   "name": "Bone Gate",
    "baseLevel": 0,
    "requires": [],
    "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 160},

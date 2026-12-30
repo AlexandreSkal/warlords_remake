@@ -150,7 +150,7 @@ the texts of the game. Values we use are in `content/mechanics/`.
   3 awe, 4 chaos, 5 poison, 6 disease), 0x5c radius in cells. Orc side: Kobold
   poison 6, Goblin disease 7, Harpy poison 5, Giant fear 9 over 8, Titan terror
   10 over 5, Dragon terror 5 over 5. Others: Quasit poison 7, Daemon chaos 9
-  over 9, Archon awe 10 over 8, the four Elementals 5 over 5.
+  over 9, Archon awe 10 over 8, the four Elementals fear 5 over 5.
 - **Races** (table `0x51e3d0`, in the order H D U E W K B M O F A V): Dwarves +5
   against poison and disease, Wood Elves -5 there and +5 against fear and
   terror, High Elves no Resistance to poison but never afraid, Dark Elves no
@@ -173,7 +173,11 @@ the texts of the game. Values we use are in `content/mechanics/`.
 - **Berserk** (`0x51dce0`, kind 2): 180 s, a hit each second. Kind 0 is fire: 15 s, 2
   hits. Whether berserk kills was not found; ours leaves 1 hit.
 - **Cowards!** doubles the damage against units with the mark M in `Army.cfg`:
-  all with a missile and the Giant, no titan of the Dwarves, Fey or Orcs.
+  all with a missile, the Giant, and of the titans only those of the Undead,
+  Barbarians, Minotaurs and Dark Elves.
+- **Race of a unit** in these tables is the third letter of its STATUS in
+  `Army.cfg`, not the race that trains it: Harpy, Giant Bat and Basilisk are X
+  (monster), so no row is for them (`unit-race` in `fear-effect.json`).
 - **Different in our sheets, not changed**: Siegecraft of the Dwarves costs 300
   stone in the program and 200 with us; Knightly Order, Paladin and Grand
   Paladin of the Humans have in gold what the program takes in metal.

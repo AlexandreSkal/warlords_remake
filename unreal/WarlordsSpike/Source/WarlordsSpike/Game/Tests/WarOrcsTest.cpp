@@ -273,6 +273,25 @@ bool FWarOrcsPoisonTest::RunTest(const FString&)
 		Test.Run(120.f);
 		TestTrue(FString(Safe) + TEXT(" is safe from it"), Test.Combat.Illness(*Victim).IsNone());
 	}
+	// Monsters are of no race, whoever trains them: not immune as the Undead or the Orcs.
+	const auto Beaten = [](FOrcFight& Test, UWarUnit& Victim, int32 Disease)
+	{
+		FWarFighter Kobold = Test.Combat.Fighter(*Test.Dummy(TEXT("kobold"), 1, 0.f, 0.f));
+		Kobold.Disease = Disease;
+		for (int32 Blow = 0; Blow < 300 && Test.Combat.Illness(Victim).IsNone(); ++Blow) { Test.Combat.Follow(Kobold, 1, Victim); }
+		return Test.Combat.Illness(Victim);
+	};
+	for (const TCHAR* Beast : {TEXT("giant-bat"), TEXT("basilisk")})
+	{
+		FOrcFight Test;
+		TestTrue(FString(Beast) + TEXT(" can be poisoned"), Beaten(Test, *Test.Dummy(Beast, 2, 150.f, 0.f), 0) == Poisoned);
+	}
+	{
+		FOrcFight Test;
+		UWarUnit* Harpy = Test.Dummy(TEXT("harpy"), 2, 150.f, 0.f);
+		TestTrue(TEXT("a Harpy knows poison herself"), Beaten(Test, *Harpy, 0).IsNone());
+		TestTrue(TEXT("but a sick Kobold gives her his disease"), Beaten(Test, *Harpy, 7) == Diseased);
+	}
 	return true;
 }
 

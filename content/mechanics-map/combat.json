@@ -490,7 +490,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Read from the sheets; filled in for the Dwarves, Ram and Pikeman. Cowards! of the Orcs doubles the damage to units that shoot and to Giants, not to titans (T666)."
+        "note": "Read from the sheets; filled in for the Dwarves, Ram and Pikeman. Cowards! of the Orcs doubles the damage to units with the mark M of Army.cfg (T666)."
       }
     },
     {

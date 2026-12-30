@@ -38,4 +38,24 @@ chats; none of it is touched here.
 
 ## Implementer report
 
+- **Data**: `content/balance/buildings/orcs.json` (14 buildings, 16 researches), 22 unit sheets, mechanics `poison`, `disease`, `petrify`,
+  `raze-reward`, `instant-summons`, `missile-survivor` and new rows in the shared ones. Sources: `Army.cfg`, `Help.cfg` and the program; what was
+  read there is in `reverse-engineering/notes/combat.md`, "Effects of units and the rules of the Orcs". Where the program and `Help.cfg` differ
+  (army limit of the Orchold at level 5: 30) the program wins.
+- **Rules in code**: poison, disease (one at a time), turning to stone, fear with power and radius by unit and race, the Shaman's spells and
+  Cure, Slavehorde on the Prison (key S), Eagle Eye, Training, No Pain!, Cowards!, Rabies, no repair, stone for razed buildings, towers against
+  fliers only, a Wolfrider who may live on as an Orc.
+- **Race for fear, poison and disease** is the letter of `Army.cfg`, not the race that trains the unit (table `unit-race`).
+- **Names**: Orc Tower, Bone Wall and Bone Gate as in the art. The wood ones are Rampart, as with the other races. The walls show the shared
+  meshes until the model of `bone-walls` is imported; `import_walls.py` makes sets by material, so that step needs a set for the Orcs.
+- **Not made**: the computer does not play the Orcs; Trolls do not throw sheep (no animals to pick up); Hunting is not in the game.
+- **Guesses**: berserk leaves 1 hit; a site that was not finished gives no stone when razed.
+- **Seen, not changed**: Siegecraft of the Dwarves costs 200 stone, 300 in the program; Knightly Order, Paladin and Grand Paladin of the
+  Humans take gold where the program takes metal; the four Elementals cause fear, not terror (this one is mended).
+
+For the owner:
+
+1. Are the Orcs to be immune to poison and disease? The table of WBC2 says so, but its blow never reads that mark. Now: immune.
+2. Are the prices of the Dwarves and Humans above to follow the program?
+
 ## Review
