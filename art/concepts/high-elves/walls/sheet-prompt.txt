@@ -1,0 +1,23 @@
+SUBJECT: the STONE WALL AND GATE OF THE HIGH ELVES, for a dark, realistic, grown-up fantasy real-time strategy game. Archers climb this wall and fight from its top.
+
+REFERENCES
+Image 1 is the WALL OF ANOTHER PEOPLE of our game, in the same view. It gives the LAYOUT AND THE PIECES, which must stay exactly: number, place, width, height and shape of blocks, sections, walkway, steps, doors and gate, the arm that goes back at the right, the camera.
+Image 2 is the White Tower of the High Elves: it gives the LOOK: pale sand-white limestone, old gold merlons, blue, dark planks with golden straps.
+
+THE FAMILY, the same for every building of this people: pale sand-white hewn limestone in small irregular courses, worn and rain-streaked; old soft gold bands, spheres and twisted spires with dark corners; roofs of warm orange-brown wooden shingles in eight flat slopes; doors of dark brown planks with golden straps. Old and cared for. Team colour one worn medium blue (#2F5FA8), only where the parts below say so; nothing else is blue.
+
+PARTS, all of them:
+- square blocks at both ends, at the corner and at both sides of the gate, higher than the wall, each with merlons all round, a flat stone floor on top and ONE small door of dark planks with golden straps at its foot, through which archers go in and up
+- between the blocks straight wall sections with a BROAD flat walkway of stone flags on top, wide enough for a man to walk and stand, between two rows of merlons: thick square merlons on both long sides
+- stone steps on the walkway up to every block, so that a man can walk along the whole wall and over it
+- the merlons of old soft gold on pale stone, as the crown of the White Tower, with a row of small golden balls under the edge of the blocks only
+- on each section two shallow pointed niches, in each a small golden crescent, points up
+- a broad band of worn BLUE enamel in thin golden edges near the foot along the whole wall and the blocks: the colour of the team
+- the gate as wide as two sections: a flat stone lintel with merlons and one large golden crescent in its middle, two leaves of dark planks with golden straps
+- on the two blocks beside the gate one round golden bowl with a small real fire each
+No anvils, no iron, no grey stone, no round towers, no roofs.
+Size: a block is 4 x 4 m and 5 m high, the walkway lies 3.2 m above the ground; a door is 2 m high.
+
+FOR ALL: Realistic materials like a photograph of a real old building used for centuries: rain streaks, dust, chips, mud at the foot. Wear follows use and weather, no crackle pattern over everything. No cartoon, no toy, no filigree, no letters, no glow, no magic light.
+
+PICTURE: wide 16:9, one line of wall as in image 1, whole with a margin, gate SHUT. Plain pure white background, no ground, no people, no shadow, flat even light, no text, no logo.
