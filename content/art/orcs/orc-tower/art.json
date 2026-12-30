@@ -164,6 +164,222 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:52.820Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 118790,
+              "sha256": "31f37b529eb92348e1ac5562acbfa586a1ae03cb3f9e6ea8084b17c593af49d2"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 191178,
+              "sha256": "0627fec730efbddd1d84fec79a7c6ce4cc812165be77f5474fe3a56ce621baf3"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "orc-tower",
+              "art": "orcs/orc-tower",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer passed the painted drawing: reads as the Orc Tower at card size; remarks: windows look like panes, no spike in the hatch",
+            "date": "2026-12-30T19:12:29.893Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:28.105Z",
+          "author": "claude",
+          "note": "The work at 0.175 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1481346,
+              "sha256": "3c2e44ac3c38cad8491bc4da91b07c0ac7bcf638935e8357ce92307876f95084"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558157,
+              "sha256": "ebbe410f27cbb6b180428b0c0bd541bc19e08f10328dc70b3e46877ac1e9d0cc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:28.264Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2668811,
+              "sha256": "aea4f7184035028ee7081c41470b65ab728fa3d04a01ab98f93f979d62d18086"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2551363,
+              "sha256": "f4eb0c1b471d02460a9f8e2157a0f31f281958dbb5da7bc155c670d1e520df68"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2627854,
+              "sha256": "09274532ad7cb8c5e7bdf56ee22472fa07d4d493311c44011d43e0414d75dc38"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2572665,
+              "sha256": "bdb9fce99e44b532b5b551460f52667b06840f41c521ed21b30437954dcf89e0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:29.464Z",
+          "author": "claude",
+          "note": "The work at 0.337 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1883586,
+              "sha256": "69bc9e3aa213319bb6031c8d7eefd28159dc1b9ccebc7ef019568b216ffa0514"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 590549,
+              "sha256": "c43ed3116484598b7e3faedc709c48358e49f3b19f39f207265d868169c7e8b3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:12:29.618Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3185918,
+              "sha256": "950e8cf2ba864faa6dfa21b434d8a1e593760336eabb71b5383fc2863610791a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2780247,
+              "sha256": "fce6e8ef49e8fff7d701e7d57bfa3d12f77418cc211d976193342e2fde9a3549"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3125168,
+              "sha256": "891e2b1e7628bc5b712b8462d96e5b84266b43235ab8bb30519658349d95b3a1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2820924,
+              "sha256": "aeb4a82a6022641273e03723938113de7acf2d21982bddad35af709883701d5e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra: quatro lados"
     }
   }
 }

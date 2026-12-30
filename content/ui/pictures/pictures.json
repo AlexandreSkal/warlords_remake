@@ -389,6 +389,10 @@
     "shamans-hut": {
       "art": "orcs/shamans-hut",
       "painted": true
+    },
+    "orc-tower": {
+      "art": "orcs/orc-tower",
+      "painted": true
     }
   }
 }

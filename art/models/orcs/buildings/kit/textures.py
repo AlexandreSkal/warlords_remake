@@ -19,16 +19,16 @@ REGIONS = {
     "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "mudwall": (3072, 1024, 1024, 640, 6.0),
     "earth": (3072, 1664, 512, 384, 6.0), "mud": (3584, 1664, 256, 384, 3.0), "oldiron": (3840, 1664, 256, 384, 2.0),   # the wall, clay and iron of the Prison (T687)
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
-    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
+    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 512, None), "brownwall": (2560, 2560, 512, 512, 3.0), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
     "ember": (3584, 2048, 256, 256, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3584, 2560, 256, 256, 1.0),
     "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3840, 2304, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 512, 512, 3.0), "board": (0, 3584, 1024, 512, 3.0),
-    "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
+    "terrace": (1024, 3584, 512, 512, 4.0), "bluewall": (1536, 3584, 512, 512, 3.0), "greylog": (3584, 2816, 512, 256, 2.4),
     "wornlog": (3584, 3072, 512, 512, 3.0), "oxskull": (3072, 3584, 512, 512, None), "oldshield1": (3584, 3584, 256, 256, None), "oldshield2": (3840, 3584, 256, 256, None),
     "paletip": (3584, 3840, 512, 256, None), "brownrope": (3840, 2048, 256, 256, .72),
 }
-TEAM = ("shield", "blue", "paint", "cloth")
+TEAM = ("shield", "blue", "paint", "cloth", "bluewall")
 TIP_UP = True     # the top row of a picture is v = 1
 RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
@@ -224,6 +224,19 @@ def main():
     paint = np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8
     worn = np.clip((clouds(w, h, (7, 19, 47, 97), 21) - .60) * 7, 0, 1)[..., None]      # rubbed off down to the wood, in patches
     put("blue", paint * (1 - worn) + np.array((92, 66, 46), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * worn, relief=6)
+    # the lumpy wall again: brown and dirty for a foot, and under a coat of blue that is rubbed off on the lumps and in the cracks (T690)
+    tile("brownwall", "mudwall", relief=9, tone=(92, 66, 46), keep=.12, flat=.5, deep=.8, crop=(0, 0, .5, .5), sooty=.35)
+    tile("bluewall", "mudwall", relief=9, tone=(92, 66, 46), keep=.12, flat=.5, deep=.8, crop=(0, 0, .5, .5))
+    x, y, w, h, _ = REGIONS["bluewall"]
+    a = color[y + PAD:y + h - PAD, x + PAD:x + w - PAD].copy()
+    w, h = inner("bluewall")
+    light = a @ np.array((.3, .59, .11), np.float32)
+    light = light / light.mean()
+    low = np.clip((blur(light, 7) - light) * 5, 0, 1)                    # cracks: the brush did not get in
+    rub = np.clip((clouds(w, h, (5, 13, 37, 83), 690) * .75 + light * .22 - .70) * 9, 0, 1)
+    worn = np.clip(rub + .75 * low, 0, 1)[..., None]
+    paint = np.array((47, 95, 168), np.float32) / 255 * (np.clip(light, .45, 1.5) ** .8 * (.80 + .3 * clouds(w, h, (4, 9, 21), 691)))[..., None]
+    put("bluewall", (paint * (1 - worn) + a * 1.15 * worn).astype(np.float32), relief=8)
     w, h = inner("ember")
     fire = np.clip(np.array((1.0, .40, .09), np.float32) * (.30 + clouds(w, h, (4, 9, 23), 5))[..., None], 0, 1)
     put("ember", fire, relief=2)

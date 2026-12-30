@@ -1279,7 +1279,8 @@
         {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
         {"building": "bagt", "name": "Goblin Tower", "how": "part", "own": "open platforms, ladder, old shields of pale and black wedges (goblin_tower.py)"},
         {"building": "bapr", "name": "Prison", "how": "part", "own": "round mud wall, clay collar, iron cages on chains, barred window, stair; pictures mudwall, mud, oldiron"},
-        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" }
+        { "building": "babp", "name": "Beast Pit", "how": "part", "own": "earth wall with two dens, blue arches, chain from post to post (chain() in kit.py, the link of the Minotaur's flail)" },
+        { "building": "bwto", "name": "Orc Tower", "how": "part", "own": "lumpy round wall with openings over each other (kit/shaped.py), round floor with a hatch, timber window and door, horns on stubs (orc_tower.py); pictures brownwall, bluewall" }
       ]
     }
   ]

@@ -59,3 +59,8 @@ swollen collar of clay), `skin` and `wall` (uneven round wall with openings); pi
 One sheet of pictures for all: a building in the game keeps the places of `REGIONS` it was exported with. After a material moves or shrinks there,
 export and import every Orc building of the game again. The Beast Pit has large faces in `earth` (its floor), `clay`, `mound` and `stone`.
 `check_backs.py -- <going-up.npz>@0.3` looks for holes in the half built walls; crane and scaffold alone give about 130 rays.
+
+The Orc Tower (`../orc_tower.py`, T690) has `window` and `door` of timber set in a round wall, `floor` round with a hatch and `horn` on a stub.
+`shaped_wall` takes a list of heights as `rows`, and `upright=True` for openings that stand over each other. New pictures: `brownwall` (the lumpy wall as
+a dirty foot) and `bluewall` (the same under a worn coat in the colour of the side), in the room `terrace` and `plankdoor` gave up. Only the Orchold
+uses those two, and it is not in the game yet: same scale, half the pixels.
