@@ -10,8 +10,8 @@
   },
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -44,7 +44,12 @@
             "result": "pass",
             "reason": "All 17 parts of wbc2-details.md. Drawn on renders of the adapted Firebat mesh, so claws, bones and scallops point the right way"
           },
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Closest to WBC2 in body width, muzzle, claw, finger bone and wing root; least change to the Firebat mesh; suits Undead and Minotaurs too. To correct in the concept: dull red eyes, darker smaller stub, one finger in the side view, harder face, blue #2F5FA8, head clear in the battle",
+            "date": "2026-12-30T13:29:37.513Z"
+          }
         }
       ],
       "title": "Fiel: Couro Ocre e Listra Azul"
@@ -128,6 +133,13 @@
         }
       ],
       "title": "Moderna: Caçador Noturno"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T13:29:37.622Z",
+      "by": "reviewer",
+      "concept": null
     }
   }
 }
