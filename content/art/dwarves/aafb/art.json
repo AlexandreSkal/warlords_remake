@@ -5,6 +5,61 @@
   "unit": "aafb",
   "name": "Firebat",
   "unitId": "aafb",
+  "steps": {
+    "options": {
+      "done": "2026-12-27T13:29:11.135Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T14:02:45.943Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T14:27:53.063Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T14:27:53.063Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T14:55:50.292Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T14:55:50.292Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-27T18:36:20.461Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T19:11:01.209Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T19:30:19.496Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-28T00:09:19.266Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:20:44.852Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1520,58 +1575,6 @@
         }
       ],
       "title": "Picture on the cards"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-27T13:29:11.135Z",
-      "by": "owner",
-      "concept": null
-    },
-    "concept": {
-      "done": "2026-12-27T14:02:45.943Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-27T14:27:53.063Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-27T14:27:53.063Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-27T14:55:50.292Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-27T14:55:50.292Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "blender": {
-      "done": "2026-12-27T18:36:20.461Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-27T19:11:01.209Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "unreal": {
-      "done": "2026-12-27T19:30:19.496Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "audit": {
-      "done": "2026-12-28T00:09:19.266Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
