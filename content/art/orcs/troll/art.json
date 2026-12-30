@@ -291,8 +291,8 @@
       "title": "Boulder"
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -436,7 +436,12 @@
             "pitch": 0.96,
             "grit": 0
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All nine lines, words, lengths and acting as in WBC2, loudness levelled; nobody has heard it",
+            "date": "2026-12-30T14:47:27.456Z"
+          }
         }
       ],
       "title": "Voice"
