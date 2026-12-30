@@ -8,5 +8,126 @@
   "auto": {
     "started": "2026-12-30T13:11:27.364Z"
   },
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:48.486Z",
+          "author": "claude",
+          "note": "The WBC2 original as a real animal: slim dark brown body, ochre wings, one stripe.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 747834,
+              "sha256": "2ad5ed08bd1fe2700655c4a078b0f55807c7addf6457c709508bec4e42d7c1d9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2826160,
+              "sha256": "2c5f9a9070898a431a288ab0dc850d43a8f56fb02c2a3b0ddcd4213ece2b7f5b"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/orcs/giant-bat/option-prompt.txt + option-a.txt, corrected with fix_option.sh and battle.sh on renders of the adapted Firebat mesh"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All 17 parts of wbc2-details.md. Drawn on renders of the adapted Firebat mesh, so claws, bones and scallops point the right way"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Couro Ocre e Listra Azul"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:48.845Z",
+          "author": "claude",
+          "note": "Rough beast of the horde: matted fur, ruff, torn ear, fangs, big horn claws, smoky wings with tears.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 783410,
+              "sha256": "03d92390c0ac9e88fc69739c82cc22208c52acfce49cb20895cdb7a9cb1819f5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2751399,
+              "sha256": "77e5625712d4f07bb592eb410c450b0c138d607fbde3837e915c44c981d6e754"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/orcs/giant-bat/option-prompt.txt + option-b.txt, corrected with fix_option.sh and battle.sh on renders of the adapted Firebat mesh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The face is heavier than a bat's and the tears of the wings differ between the views"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Fera da Horda"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:27:49.004Z",
+          "author": "claude",
+          "note": "Anatomy of a real bat: leaf nose, ribbed ears, sleek fur, veined wings, long black hooks.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 744944,
+              "sha256": "e738f6c71b1b3cfe4fc3d730400316c4fc143b223ffa1395d2d976b386e67ee3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2798101,
+              "sha256": "1caa6601875f30989c6e87be2f5138428e5ae903d2cce997482cd20b1fb58a1e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "prompt": "art/concepts/orcs/giant-bat/option-prompt.txt + option-c.txt, corrected with fix_option.sh and battle.sh on renders of the adapted Firebat mesh"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "All identifying details. The stub at the rear end is brown, not reddish; four orcs in the battle, not six"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Caçador Noturno"
+    }
+  }
 }
