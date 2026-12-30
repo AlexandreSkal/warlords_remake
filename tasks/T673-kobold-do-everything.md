@@ -33,4 +33,4 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
+- [x] 3D  - [ ] rig (v003 at the reviewer)  - [ ] animation (v002 at the reviewer)  - [ ] Unreal  - [x] voice  - [x] picture  - [x] VFX: none needed, WBC2 only shows poison on the victim and the match has no poison rule yet

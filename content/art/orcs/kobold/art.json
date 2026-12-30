@@ -631,8 +631,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -668,7 +668,12 @@
           "sources": [
             "model/light@v002"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Clean six views, hump, low head, tusks, knobs and ragged cloth kept, 5,928 triangles and textures at the limits; no holes (art-reviewer, T673)",
+            "date": "2026-12-30T14:08:53.708Z"
+          }
         }
       ]
     },
