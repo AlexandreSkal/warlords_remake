@@ -1,0 +1,128 @@
+{
+ "Walk": {
+  "frames": [
+   1,
+   29
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "w",
+  "wbc2Frames": [
+   1,
+   3,
+   5,
+   6,
+   8,
+   10,
+   11,
+   13,
+   15,
+   17,
+   19,
+   20,
+   22,
+   24,
+   25,
+   27
+  ],
+  "motion": [
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, Heavyset_FW",
+   "100STYLE Dataset, Ian Mason, CC BY 4.0, https://ianxmason.github.io/100style, SwingShoulders_FW"
+  ],
+  "strideMetres": 1.237,
+  "walkSpeed": 106
+ },
+ "Run": {
+  "frames": [
+   1,
+   17
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "own",
+  "wbc2Frames": [],
+  "motion": [
+   "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, NSF EIA-0196217), BVH release of B. Hahne, 16_45"
+  ],
+  "strideMetres": 3.082,
+  "walkSpeed": 462
+ },
+ "Idle": {
+  "frames": [
+   1,
+   57
+  ],
+  "fps": 24,
+  "loop": true,
+  "wbc2": "stand",
+  "wbc2Frames": [
+   1
+  ],
+  "motion": [
+   "Quaternius Universal Animation Library 2, Zombie_Idle_Loop, CC0"
+  ]
+ },
+ "Attack": {
+  "frames": [
+   1,
+   62
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "f",
+  "wbc2Frames": [
+   1,
+   5,
+   9,
+   13,
+   17,
+   21,
+   25,
+   29,
+   34,
+   38,
+   42,
+   46,
+   50,
+   54,
+   58,
+   62
+  ],
+  "motion": [
+   "Quaternius Universal Animation Library 2, CC0 1.0, Sword_Regular_Combo"
+  ],
+  "events": {
+   "hit": 42
+  }
+ },
+ "Death": {
+  "frames": [
+   1,
+   52
+  ],
+  "fps": 24,
+  "loop": false,
+  "wbc2": "d",
+  "wbc2Frames": [
+   1,
+   4,
+   8,
+   11,
+   15,
+   18,
+   21,
+   25,
+   28,
+   32,
+   35,
+   38,
+   42,
+   45,
+   49,
+   52
+  ],
+  "motion": [
+   "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, NSF EIA-0196217), BVH release of B. Hahne, 90_16"
+  ]
+ }
+}

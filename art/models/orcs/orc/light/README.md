@@ -1,6 +1,6 @@
 # Orc, high detail and light (T668)
 
-Files are in the Hub (`model/body` v003 and `model/sword` v002 approved by the reviewer; `model/light` refused three times, see below); nothing heavy is in git. Axes: front +X, up +Z, each piece with its longest side 1.
+Files are in the Hub (`model/body` v003 and `model/sword` v002 approved by the reviewer; `model/light` v004 waits for the owner); nothing heavy is in git. Axes: front +X, up +Z, each piece with its longest side 1.
 
 | Piece | High | Light |
 |---|---|---|
@@ -26,13 +26,9 @@ blender -b --factory-startup -P make_sword.py -- <views/sword> <out>
 - Another number than 5370 folds the head another way: look at the hem of the hood and the ears again.
 - The tusks are taken off before the head is reduced and come back as cones: reduced with it they broke into splinters.
 
-## The light model is not approved
+## Light model v004
 
-v001 failed for eyes, nose and guard, v002 for the hem of the hood, v003 for two places on the right side:
+v001 to v003 were refused (eyes, nose, guard; hem of the hood; skin beside the right wrist cloth and green shards behind the right ear). v004 is baked from
+the mended `model/body` v003 with the commands above; `touch_up.py ... eyes` now also takes the green of the ear off triangles that are mostly cap.
 
-- A grey-brown band on the skin beside the right wrist cloth. The cause is known: v003 was baked from a high model whose first
-  repair of the cloth had greyed the skin; `model/body` v003 was mended after that bake. Run the commands above again from `model/body`.
-- Green shards on the cap behind the right ear and a grey sliver on its edge; `touch_up.py ... eyes` paints this area from outside.
-
-Remarks: a dark crease over the wrist cloth, a pale shine in his left eye, yellow threads in the folds of the cloth of the high model.
-Look at both wrists all round, both ears from behind and the hem of the hood before the next review.
+Remarks left: a dark crease over the wrist cloth, a pale shine in his left eye, yellow threads in the folds of the cloth of the high model.
