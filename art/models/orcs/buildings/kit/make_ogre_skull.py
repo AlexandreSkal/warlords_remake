@@ -82,7 +82,7 @@ bpy.ops.object.modifier_apply(modifier="d")
 m = light.modifiers.new("t", "TRIANGULATE")
 bpy.ops.object.modifier_apply(modifier="t")
 # what no eye outside can see gets no room on the picture; nor does what the embers cover
-EMBERS, WIDE = [Vector((e * .115, -.182, .612)) for e in (-1, 1)], .034
+EMBERS, WIDE = [Vector((e * .115, -.206, .598)) for e in (-1, 1)], .040
 bm = bmesh.new()
 bm.from_mesh(light.data)
 for v in bm.verts:                       # Tripo made a lump of ember in each eye: back behind ours

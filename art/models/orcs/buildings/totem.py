@@ -145,8 +145,14 @@ gone_at = lambda k: FIRST + CYCLE * (k + 1)  # noqa: E731
 HOOK_AT = 4.6                        # the hook over the foot of a load
 
 
-def sling(b, foot, hook, high, wide):
-    """Four ropes from the hook down to the load, and the turns round it; wide: half of the load at a height over its foot."""
+def sling(b, foot, hook, high, wide, peg=0):
+    """Four ropes from the hook down to the load, and the turns round it; wide: half of the load at a height over its foot.
+    peg: the height of the turns under the shoulder of a length that is narrow at its top, where the ropes run free to the hook."""
+    if peg:
+        for i in range(4):
+            b.beam("hay", foot + way(45 + 90 * i) * (wide(peg) + .03) + UP * peg, foot + UP * hook, .06)
+        b.put("rope", b.rope(foot + UP * peg, UP, wide(peg) + .01, 2, .12, 12))
+        return
     for i in range(4):
         d = way(45 + 90 * i)
         b.beam("hay", foot + d * wide(high) + UP * high, foot + UP * hook, .06)
@@ -160,7 +166,7 @@ def load_of(k):
         p = b.put("log", trunk(z0, z1), None)
         for f in p.faces:
             f.co = f.co + foot - UP * z0
-        sling(b, foot, hook, z1 - z0, lambda h: thick(z0 + h) + .035)
+        sling(b, foot, hook, z1 - z0, lambda h: thick(z0 + h) + .035, 1.25 if k == 3 else 0)
 
     def skull_part(b, foot, hook):
         head(b, None, foot + vec(0, SKULL_Y, 0), False)
