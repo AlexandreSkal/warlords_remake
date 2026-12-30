@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:45.410Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T18:59:41.269Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -166,8 +171,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -224,14 +229,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
+            "date": "2026-12-30T18:59:40.949Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -316,14 +326,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
+            "date": "2026-12-30T18:59:41.079Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -380,14 +395,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
+            "date": "2026-12-30T18:59:41.015Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -472,7 +492,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: the straw sheaves read as straw now, footprint, posts and wall material agree with the finished hut, the four sides agree with each other, foundation and half built are clear",
+            "date": "2026-12-30T18:59:41.148Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
