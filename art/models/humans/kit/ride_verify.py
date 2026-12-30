@@ -1,6 +1,7 @@
 """Check the clips of a rider and his horse (T607); the rig is checked by check_rig.py.
 
 blender -b --factory-startup --python-exit-code 1 -P ride_verify.py -- <unit> <out dir of ride_clips.py> [A_*.fbx of export.py]
+`hair` in RIDE: how deep the long hair of the hooves may brush into the ground when a heel lifts (T651).
 Ground, hooves that do not slide, loops, jumps, spins, stretched skin, the hand on the sword, the hit, the fall, the pace and the exported files.
 """
 import json, os, runpy, sys
@@ -26,7 +27,7 @@ for name, c in info.items():
     for f in range(1, last + 1):
         sc.frame_set(f); B.append(np.array([rig.pose.bones[b].matrix for b in bones])); m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); a = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', a); C.append(a.reshape(-1, 3))
     B, C = np.array(B), np.array(C); poses[name] = B; ix = bones.index; low = C[:, :, 2].min(1)
-    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -.016, f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}, {main[C[low.argmin(), :, 2].argmin()]}')
+    check(np.ptp(B[:, 0], axis=0).max() < 1e-4, f'{name}: in place, root does not move'); check(low.min() > -max(.016, D.get('hair', 0)), f'{name}: nothing in the ground, lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1}, {main[C[low.argmin(), :, 2].argmin()]}')
     if name in ('Idle', 'Walk', 'Run') or name == 'Attack': check(low.max() < (.012 if name != 'Run' else .16), f'{name}: a hoof on the ground{" or in a leap" if name == "Run" else ""}, highest {low.max() * 100:.1f} cm')
     grow = np.array([length(p) - rest for p in C]); w = np.unravel_index(grow.argmax(), grow.shape); check(grow.max() < (.26 if name == 'Death' else .20) and np.percentile(grow, 99, axis=1).max() < .075, f'{name}: skin grows at most {grow.max() * 100:.1f} cm (frame {w[0] + 1}, {main[E[w[1]][0]]} at {co0[E[w[1]][0]].round(2)}), 99% under {np.percentile(grow, 99, axis=1).max() * 100:.1f}')
     at = B[:, :, :3, 3]; step = np.linalg.norm(np.diff(at, axis=0), axis=2); fast = {'Run': .62, 'Attack': .45, 'Death': .42}.get(name, .30); j = np.unravel_index(step.argmax(), step.shape); check(step.max() < fast, f'{name}: no joint jumps ({step.max() * 100:.0f} cm, {bones[j[1]]} at frame {j[0] + 1})')

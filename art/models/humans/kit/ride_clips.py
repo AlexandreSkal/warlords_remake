@@ -3,7 +3,7 @@
 blender -b --factory-startup --python-exit-code 1 -P ride_clips.py -- <unit> <rig dir of ride.py> <out dir>
 The horse: hooves are placed on the ground and the legs follow them (front: shoulder, knee, fetlock; hind: hip, stifle, hock, fetlock). Its gaits are written as the
 order of the four hooves; the ground they push back in a stance gives the speed. The rider: his seat gives with the back of the horse, the arms follow what they hold.
-Every unit has the same movements (CLIPS); ../<unit>/animation/keys.py may change values: SPEED of the gaits in cm/s, CLIPS by name, KEYS single values of the keys of a clip: {clip: {frame: {...}}}.
+`lie` of Death: where the fallen weapon points and where its edge looks, for a head that is not flat as a sword is (T651). Every unit has the same movements (CLIPS); ../<unit>/animation/keys.py may change values: SPEED of the gaits in cm/s, CLIPS by name, KEYS single values of the keys of a clip: {clip: {frame: {...}}}.
 
 Space of a key: (forward, left, up) in metres, degrees; yaw + turns left, pitch + front down, roll + leans to its left.
   body      pelvis of the horse: forward, left, up from rest; turn: yaw, pitch, roll of all; back, chest: more pitch, yaw of the spine; neck, head: pitch, yaw; tail: pitch, swing
@@ -111,6 +111,7 @@ def main():
     part = np.array([d.value for d in mesh.data.attributes['part'].data]); names = {x.index: x.name for x in mesh.vertex_groups}; main_ = np.array([names[max(v.groups, key=lambda q: q.weight).group] for v in mesh.data.vertices]); co0 = np.array([v.co for v in mesh.data.vertices])
     toe = {}                                                                     # the front edge of each hoof on the ground
     for n, (s, leg) in LEGS.items(): k = np.isin(main_, [f'{b}_{s}' for b in leg]) & (co0[:, 2] < .045); c = co0[k]; toe[n] = Vector((c[:, 0].mean(), c[:, 1].min() + .02, 0))
+    for n, (s, leg) in LEGS.items(): toe[n].y = max(toe[n].y, H[f'{leg[-1]}_{s}'].y - D.get('toe', 9))               # `toe` in RIDE: at most so far ahead of the fetlock, for hooves under long hair (T651)
     mount, core = part == 1, (part == 0) & np.isin(main_, ['r_pelvis', 'r_spine', 'r_chest', 'r_head', 'r_leg_l', 'r_leg_r', 'r_upperarm_l', 'r_upperarm_r', 'r_lowerarm_l', 'r_lowerarm_r'])      # each of them comes to rest on the ground by itself
 
     def solve(k, lift, rise=0):
@@ -170,7 +171,7 @@ def main():
                 if f >= loose:                                                   # the sword leaves the hand, falls and lies flat
                     base = P['r_hand_r'] + R['r_hand_r'] @ (H['weapon_r'] - H['r_hand_r'])
                     if flying is None: flying = (base.copy(), R['r_hand_r'].to_quaternion(), f)
-                    t = min((f - flying[2]) / 11, 1); flat = basis(V(.80, -.60, 0), V(.6, .8, 0)) @ sword0; Rw = flying[1].slerp(flat.to_quaternion(), horse.ramp(t, 0, 1)).to_matrix(); wp = flying[0].lerp(flying[0] + V(*clip['toss'], 0), t); wp.z = flying[0].z * (1 - t * t); low = min((Rw @ b).z for b in blade); wp.z = max(wp.z, .004 - low); R['weapon_r'] = Rw
+                    t = min((f - flying[2]) / 11, 1); flat = basis(*(V(*q) for q in clip.get('lie', ((.80, -.60, 0), (.6, .8, 0))))) @ sword0; Rw = flying[1].slerp(flat.to_quaternion(), horse.ramp(t, 0, 1)).to_matrix(); wp = flying[0].lerp(flying[0] + V(*clip['toss'], 0), t); wp.z = flying[0].z * (1 - t * t); low = min((Rw @ b).z for b in blade); wp.z = max(wp.z, .004 - low); R['weapon_r'] = Rw
                 for a, v in miss.items(): worst[a] = max(worst.get(a, (0, 0)), (round(v, 3), f)) if not (f >= loose and a in ('r', 'wr')) else worst.get(a, (0, 0))
                 key(f, R, P, prev, wp)
             if 'settle' in clip and turn_ < 5:

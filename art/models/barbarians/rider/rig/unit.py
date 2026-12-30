@@ -22,7 +22,7 @@ def swing(x, y, z):
 
 
 U = dict(
-    wbc2='ABCX', stands=2, sheets={},
+    wbc2='ABCX', stands=2, sheets=dict(w=0, f=0, a=0, d=0),      # no frames of WBC2 to follow: his clips are not made after its sprites (owner, T651)
     name='Rider', slug='rider', height=1.85, piece='spear',
     # the light pieces are 1 long: metres and origin. Spear: its foot. Shield: the middle of the bar behind it.
     fit={'spear': (2.30, (0, 0, -.5))},
@@ -43,6 +43,7 @@ RIDE = dict(
     name='Rider', seat=(.130, .710), knee=(.70, .55, -.45), shin=(-.16, -.25, -.96),
     J=dict(pelvis=(0, .62, 1.22), spine_01=(0, .22, 1.18), spine_02=(0, -.18, 1.20), neck_01=(0, -.48, 1.38), head=(0, -.80, 1.75), tail_01=(0, .88, 1.28), tail_02=(0, .98, .90), tail_03=(0, 1.02, .55),
            upperarm=(.15, -.40, 1.10), lowerarm=(.16, -.42, .58), hand=(.16, -.40, .20),
-           thigh=(.16, .60, 1.12), calf=(.17, .58, .85), foot=(.16, .82, .58), ball=(.16, .80, .18)),
+           thigh=(.16, .62, 1.14), calf=(.17, .60, .87), foot=(.16, .81, .57), ball=(.16, .79, .15)),
     cloth=lambda x, y, z: (z > .60) & (z < 1.30) & (abs(x) > .27) & (y > -.15) & (y < .50),
+    toe=.11, hair=.06,          # long hair hides the hooves: they turn about a point this far ahead of the fetlock, and the hair before it brushes this deep into the ground
 )
