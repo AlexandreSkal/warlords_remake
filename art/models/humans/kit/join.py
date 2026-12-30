@@ -67,7 +67,7 @@ GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.g
 if U.get('hollow'): ju.drop_hidden([body], lambda c: U['hollow'][0] < c.z < U['hollow'][1] and abs(c.x) < .3, lowest=-.3)        # high between legs and cloth no game camera can see
 if U.get('fold'):                                                               # folds too small to see pay for the hands
     top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body)
-    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
+    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top and not ('keep' in U and U['keep'](*v.co))], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
 o = ju.join([x for x in (body, piece, second) if x], U['name'])
 if '--foot' in sys.argv:                                                         # a rider: kit/ride.py puts him on his horse and bakes both
     json.dump(GRIP, open(os.path.join(out, 'grip.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); sys.exit()

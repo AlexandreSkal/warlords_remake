@@ -40,6 +40,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   lay       (clip) (from, to, metres): lying on his face his feet go that much further back, for the same reason, and feet, elbows and hands come down to the ground (T673)
   lock      (clip) the standing foot of a run stays on its spot of the ground
   toes      (clip) share of the captured bend of the toes, for a push-off that snaps (T669)
+  over      (clip) pelvis, hips, chest, head and feet of the keys are added to the captured body, as far as they differ from REST: a mage who
+            sinks and leans into his spell while he goes on breathing, one foot a step ahead (T680)
   spread    degrees the captured arms go further from the trunk (left, right)
   arms      (left, right) 1 = the captured arm goes along lu and lf, ru and rf instead, to lie on the ground (T669)
   loose     the arm goes as captured, not along ru and rf
@@ -55,6 +57,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools')]
 from captured import Take, curve, plant
 from humanoid_rig import BONES
+sys.path.insert(0, HERE)
+import hang
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py'))
@@ -106,7 +110,7 @@ def main():
     rest = {b.name: b.matrix_local.to_3x3() for b in rig.data.bones}; H = {b.name: b.head_local.copy() for b in rig.data.bones}; par = {b['name']: b['parent'] for b in BONES}
     names = {g.index: g.name for g in mesh.vertex_groups}; part = np.array([d.value for d in mesh.data.attributes['part'].data])
     share = lambda v, *k: sum(g.weight for g in v.groups if names[g.group].startswith(k))
-    trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 for v in mesh.data.vertices])
+    trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 and not share(v, 'apron') for v in mesh.data.vertices])
     if 'rags' in U: trunk &= ~np.array([d.value == 3 and v.co.z < U['rags'] for v, d in zip(mesh.data.vertices, mesh.data.attributes['cloth'].data)])      # the loose points of a cloth do not hold a fallen body up (T673)
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
     g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip[F[1]]; info = {}
@@ -138,7 +142,8 @@ def main():
         R[u] = Matrix.Rotation(tw * .15, 3, du.normalized()) @ basis(du, hinge) @ basis(a, s0).inverted(); R[f] = Matrix.Rotation(tw * .6, 3, x) @ fore; R[h] = hand
         return (to - e).length, math.degrees((hand @ b).angle(df))
 
-    for name, clip in CLIPS.items():
+    if 'hang' in U: assert not only or only[0] == 'Idle', 'the apron needs Idle first'
+    for name, clip in sorted(CLIPS.items(), key=lambda c: 'hang' in U and c[0] != 'Idle'):      # an apron begins every blow as it hangs in Idle
         if only and name not in only: continue
         keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; keys2 = {k: {**REST, **v} for k, v in clip.get('other', clip['keys']).items()}; xs2 = sorted(keys2); source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
@@ -174,6 +179,10 @@ def main():
             for i, b in enumerate(MIDDLE[1:4]): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(k['hips'], k['chest'])))
             R['head'] = turn(*k['head']); R['neck_01'] = R['spine_03'].to_quaternion().slerp(R['head'].to_quaternion(), .5).to_matrix()
             for b in MIDDLE: to(b)
+            if clip.get('over'):
+                less = lambda c: [a - b for a, b in zip(k[c], REST[c])]; dh, dc = less('hips'), less('chest'); P['pelvis'] += W(*less('pelvis')); R['pelvis'] = turn(*dh) @ R['pelvis']
+                for i, b in enumerate(MIDDLE[1:4]): D = turn(*(h + c * (i + 1) / 3 for h, c in zip(dh, dc))); R[b] = D @ R[b]
+                N = turn(*less('head')); R['head'] = N @ R['head']; R['neck_01'] = D.to_quaternion().slerp(N.to_quaternion(), .5).to_matrix() @ R['neck_01']; m = {**m, **{b + s: D.to_quaternion() @ m[b + s] for b in ('clavicle', 'upperarm', 'lowerarm', 'hand') for s, _ in SIDES}}
             if 'nod' in clip:
                 a = curve(*zip(*clip['nod']), f)
                 for b, part_ in (('neck_01', .5), ('head', 1)): R[b] = Quaternion(R['spine_03'] @ Vector((1, 0, 0)), math.radians(a * part_)).to_matrix() @ R[b]
@@ -188,6 +197,7 @@ def main():
                 if isinstance(source, Take):                                     # the knee goes where the captured one goes, also when he leaps
                     shin = m['calf' + s] @ (H['foot' + s] - H['calf' + s]); knee = m['thigh' + s] @ (H['calf' + s] - H['thigh' + s]); line = (knee + shin).normalized(); bent = bent.lerp((bent * .03 + knee - line * knee.dot(line)).normalized(), source.share(f))
                 if m: pole = pole.lerp(bent, have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) + locks.get((f, s), Vector()), have)
+                if clip.get('over'): a = [x - y for x, y in zip(k['foot' + s], REST['foot' + s])]; ank = ank + W(a[0], a[1], a[2] if soles else 0)
                 if s in stands: ank = step(f, s, ank, m['foot' + s])
                 if 'lay' in clip: a, b, w_ = clip['lay']; back = ank - P['thigh' + s]; back.z = 0; low_ = smooth((f - a) / (b - a)); ank = ank + back.normalized() * w_ * low_; ank.z -= .09 * low_
                 if 'splay' in clip: a, b, w_ = clip['splay']; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
@@ -296,6 +306,7 @@ def main():
                 w = min(max((f - clip['settle'] + 3) / 3, 0), 1); low = body()[trunk, 2].min()
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
+        if 'hang' in U: still = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if name == 'Idle' or clip['loop'] else still)
         print('CLIP', name, last, {k: (round(v[0], 3), v[1]) for k, v in worst.items()})
         n = {'stand': 1, 'own': 0, **U['sheets']}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])

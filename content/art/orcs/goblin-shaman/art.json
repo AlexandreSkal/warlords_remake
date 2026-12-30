@@ -289,6 +289,305 @@
         }
       ],
       "title": "Staff"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:08.833Z",
+          "author": "claude",
+          "note": "The Goblin body adapted; crown, skull, bones, shells, apron, crystal and hair made in Blender from the views",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2161219,
+              "sha256": "8d6736ef80779fe2fd6fe98845851d00cb5f9983a02a6bebb9e7ef7685013dd7"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5224284,
+              "sha256": "44f475b3b40375a26d9c7016cf53a097b3ac88e5e060120245a69530de16186d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27021528,
+              "sha256": "207dc2e2827042ede6ac96accb3c8bedf02350be693692894ddc4fea5f35e34b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/staff": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:09.347Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "staff-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702456,
+              "sha256": "0bb4f81e70da83ddde37280b8420f14d65a4e650ae2868dead546f0e37340ded"
+            },
+            {
+              "name": "staff-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6161948,
+              "sha256": "c9ca9868af870a43f445ca82e6352bd912b7e51c470728b047ed34b33a7ed3e9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_staff.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:09.627Z",
+          "author": "claude",
+          "note": "5,992 triangles: body with crown and apron 5,726, staff 266",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2135383,
+              "sha256": "7b1debe790fa06aacf8f5133b9c8b53c0711af1ca60aca7d97112109eb709e70"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5080020,
+              "sha256": "03f4f08b4e3768730ba8d11917d78f4050092168c23ab8a6fe132f071f2a6e3e"
+            },
+            {
+              "name": "staff-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 993145,
+              "sha256": "a2a9ed47b861064f84413319a13d7f3f3fad3babc1eca0e5036e6d6f40afe10c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18120992,
+              "sha256": "a752134b382238e37a44868989c7f588e7cc3a9dbe1973461ab2b919b985fa2e"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1035216,
+              "sha256": "e6388f19e8cb629c946674fe1d6d66a9c42a4cd270f224de936a7580a7dcbe15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, adorn.py, make_staff.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:32.945Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 180566,
+              "sha256": "de94f652f1f5ed99159f0de4d769e54b78bd7cd766a0298d433fad508085dbf7"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 91792,
+              "sha256": "a77ea19dd5f5e5a8a388c00a97a89e8bc527cbbddc8e28895a6e116da5349d7e"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 296790,
+              "sha256": "3d802ad3b58fc5032b8663cf905a3078d587bc0d086d73821d4de70fb383d9da"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 149648,
+              "sha256": "4b5187ad6ca098e0488c622a5956dcfcd75ddd77360a2887bcf71c9c8c591790"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 225878,
+              "sha256": "d884ddc23cef18b98093620929e016dc483f0dfdeffb71c89559c53aef3019d7"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 115088,
+              "sha256": "19cada274c4c343260231128087e61b8520f90bf5b8dfac22a96db1f8bf848f5"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 185686,
+              "sha256": "ae012589090695867cc89244377e27c996c0c7bd68afdf91c384a63345945869"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103952,
+              "sha256": "1a0993f255f82d3d5e309ce4482c9802a3a656f8dceeb7b37402f46c3b936282"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 162134,
+              "sha256": "22a7b3e4c526f5078e85b7696bb13b7650ee103a4d0dfbd2d20d4aebda5fede9"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 87568,
+              "sha256": "155342b6ff93663a222a9aba75f4057f35917020a62162119428425d953da7e3"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 187478,
+              "sha256": "4fadbce48070b2f6111bc78073310149b4457a53d930c2ead196a52556a9b914"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103440,
+              "sha256": "671e1f7674be9007594272001426dd37c1b54d060972187c4575650d2766e9d3"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 234582,
+              "sha256": "8942fc73c0a82459516767aabe77979a2fa8acb77ecf032eb68c960bae341d96"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 120208,
+              "sha256": "bca130435e3f5092c91204955648e5c117180a0b9febb8c089d2d8047b4395c3"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 320514,
+              "sha256": "c816fd435519665e6e2062cc8dea65d68db418eb1b862bcb916bf79512a314a0"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 163472,
+              "sha256": "2b8f6a4fe839b364edab60af2c0e296ca8a67f9e6f29f47f82d8fec10868ff94"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 467202,
+              "sha256": "9397c95ccee5edc70c8ebac39c07c57dd242506010fb57ce633fe9caff333e55"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 243600,
+              "sha256": "01c26dbb464385b2aece1f193e85d7a1108a62ab4b379d4669e84f3108532b4e"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
     }
   }
 }

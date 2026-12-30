@@ -34,27 +34,24 @@ k = np.hanning(31); k /= k.sum(); smooth = lambda v: np.convolve(np.pad(v, 15, '
 for a, ink, mid, h in V:
     ok = np.ones(2000, bool)
     for i, j in runs: ok[i - 6:j + 6] = False
-    t = np.arange(2000); lines.append((smooth(np.interp(t, t[ok], mid[ok])), smooth(np.interp(t, t[ok], h[ok]))))
-sheet = np.full((W, W, 3), .3, np.float32); Y0 = (20, 260)
-for (a, ink, *_), y in zip(V, Y0):
-    a, ok = a.copy(), ink & np.roll(ink, 5, 0) & np.roll(ink, -5, 0); a[~ok] = 0; w = ok.astype(np.float32)
-    for _ in range(40):
-        s, n = np.zeros_like(a), np.zeros_like(w)
-        for d, x in ((1, 0), (-1, 0), (1, 1), (-1, 1)): o = np.roll(ok, d, x); s += np.roll(a, d, x) * o[..., None]; n += o
-        new = ~ok & (n > 0); a[new] = (s / np.maximum(n, 1)[..., None])[new]; ok |= new
-    sheet[y:y + a.shape[0], 24:2024] = a
-uv = lambda side, x, row: ((24 + x) / W, 1 - (Y0[side] + row) / W)
+    t = np.arange(2000); h = h.copy(); h[:28] = h[28]; lines.append((smooth(np.interp(t, t[ok], mid[ok])), smooth(np.interp(t, t[ok], h[ok]))))      # the foot is blunt
+sheet = np.full((W, W, 3), .3, np.float32); Y0 = (20, 260); FLAT = 80            # each side drawn straight and equally wide all along, so that no wide triangle leaves the paint
+for (a, ink, mid, h), y in zip(V, Y0):
+    u = (np.arange(2 * FLAT + 40) + .5 - FLAT - 20) / FLAT; low = np.array([h[max(0, i - 3):i + 4].min() for i in range(2000)]) - 3; at = np.clip(mid[None] + np.clip(u, -1, 1)[:, None] * low[None], 0, a.shape[0] - 1.01); i = at.astype(int); f = (at - i)[..., None]; k_ = np.arange(2000)[None]
+    sheet[y:y + len(u), 24:2024] = a[i, k_] * (1 - f) + a[i + 1, k_] * f
+uv = lambda side, x, u: ((24 + x) / W, 1 - (Y0[side] + FLAT + 20 + u * FLAT) / W)
 grey = [np.apply_along_axis(lambda v: np.convolve(v, np.hanning(9) / np.hanning(9).sum(), 'same'), 1, a.mean(2)) for a, *_ in V]
 P = {}
 
 
 def build(fine):
     bm = bmesh.new(); L = bm.loops.layers.uv.new('UVMap'); m = 96 if fine else 7
-    xs = np.linspace(3, 1996, 900) if fine else np.array([3, 40, 420, 860, 1290, 1560, 1900, 1965, 1996])
-    def shape(x, g): c, s = math.cos(g), math.sin(g); q = [np.interp(x, np.arange(2000), l[i]) for l in lines for i in (0, 1)]; end = min(1, math.sqrt(min(x, 1999 - x) / 9 + .12)); return c * q[3] * end, s * q[1] * end, q
+    xs = np.linspace(3, 1996, 900) if fine else np.array([3, 24, 420, 860, 1290, 1560, 1900, 1965, 1996])
+    def shape(x, g): c, s = math.cos(g), math.sin(g); q = [np.interp(x, np.arange(2000), l[i]) for l in lines for i in (0, 1)]; end = min(1, math.sqrt(min(x, 1999 - x) / 9 + .12)) if x > 1000 else max(.78, min(1, math.sqrt(x / 9 + .12))); return c * q[3] * end, s * q[1] * end, q
     def face(verts, info):
         f = bm.faces.new(verts); f.smooth = True; g = sum(math.cos(i[1]) for i in info), sum(math.sin(i[1]) for i in info); side = 0 if abs(g[0]) >= abs(g[1]) else 1
-        for l, (x, g, r) in zip(f.loops, info): q = [np.interp(x, np.arange(2000), l_[i]) for l_ in lines for i in (0, 1)]; l[L].uv = uv(side, x, q[0] + math.sin(g) * r * .84 if side == 0 else q[2] + math.cos(g) * r * .84)
+        for l, (x, g, r) in zip(f.loops, info):
+            l[L].uv = uv(side, x, (math.sin(g) if side == 0 else math.cos(g)) * .92)
     rows = []
     for x in xs:
         row = []

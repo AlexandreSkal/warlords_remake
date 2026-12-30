@@ -4,7 +4,7 @@
 
 - the row of small teeth goes (`teeth.py` of the Goblin puts back the four beside the tusks);
 - the fur collar before the throat is laid flat; throat, hem of the jerkin and the cord on the breast come from front.png;
-- the rest of the fur, at the nape and beside the neck, turns into his grey hair;
+- the fur at the nape turns into his grey hair as back.png has it, beside the neck as front.png; what spills over flaps and straps takes their colours;
 - the thongs of the crown on the back of the cap come from back.png.
 Axes: front +X, his left +Y, up +Z. The views fit the model with 1650 px of their 2000 px of height for 1 (`at`).
 """
@@ -86,12 +86,18 @@ me.vertices.foreach_set('co', co.ravel()); me.update(); me.vertices.foreach_get(
 furry = (m[:, 2] > .15) & (m[:, 2] < .37) & (abs(m[:, 1]) < .15)
 R, K, P, N = places(furry); c = px[R, K, :3]; y, z, x = P[:, 1], P[:, 2], P[:, 0]; top = c.max(1); red = c[:, 1] / np.maximum(c[:, 0], .01); blue = c[:, 2] / np.maximum(c[:, 0], .01)
 rim = .300 + .555 * (.025 - x) - .003                                             # the lower edge of the cap, from the tip of its strap to the nape
-behind = (x < .025) & (abs(y) < .100) & (z < rim) & (z > rim - .042) & (z > .262)
-strand = .010 * np.sin(y * 950 + x * 300) + .006 * np.sin(y * 2300)              # it ends in strands, not in a line
-beside = (x >= .025) & (x < .075) & (z > .250 + strand) & (z < .298) & (abs(y) > .050) & (abs(y) < .082)
-w = np.maximum(behind * ramp(red, .58, .63), beside * ramp(red, .64, .69)) * (1 - ramp(top, .36, .44)) * (1 - ramp(red, .86, .95)) * (1 - ramp(blue, .8, .95))
-lum = c @ np.array([.3, .59, .11], np.float32); grey = np.clip(.10 + lum * 1.9, 0, .66)[:, None] * np.array([.97, .98, 1.0], np.float32)
-px[R, K, :3] = c + (grey - c) * w[:, None]; print('hair', int((w > .5).sum()), 'texels')
+drawn = view('back'); a = blur((drawn.min(2) > .80).astype(np.float32), 2) > .08; drawn[a] = (.24, .23, .22); lock = sample(drawn, 806 - y * UNIT, row(z)); edge_ = .078 + .006 * np.sin(z * 900)
+nape = (x < .03) * (1 - ramp(abs(y), edge_ - .008, edge_)) * ramp(z, .262, .272) * (1 - ramp(z, rim - .004, rim + .002)) * ramp(np.maximum(-N[:, 0], N[:, 2]), .05, .3)
+dull = (top - c.min(1)) / np.maximum(top, .01); wool = (z < rim + .004) & (z < .335) & (z > np.where(x < .03, .255, .238)) & (((red > .60) & (red < .98) & (blue > .44) & (blue < 1.02) & (top < .62) & ~((red > .9) & (blue < .62))) | ((dull < .24) & (top > .26)) | ((dull < .40) & (top > .46))) & ((abs(y) > .072) | (x < .03)); clean = ((blue > 1.12) & (c[:, 2] > .28) & (dull > .42)) | ((red < .57) & (top > .30))
+from mathutils.kdtree import KDTree
+near = np.zeros_like(c); far = np.full(len(c), 9.); lum = c @ np.array([.3, .59, .11], np.float32); throat = (x > -.035) & (abs(y) < np.where(x > 0, .088, .074)); skin = (red > .98) & (red < 1.25) & (blue < .62) & (top > .30)
+for here, good in ((~throat, clean), (throat, skin | ((red < .57) & (top > .30)))):                    # beside the throat there is no blue
+    ok = np.flatnonzero(good & (z < rim))[::7]; tree = KDTree(len(ok))
+    for i, q in enumerate(ok): tree.insert(P[q], i)
+    tree.balance()
+    for q in np.flatnonzero(wool & (nape < .99) & here): k = tree.find_n(P[q], 10); near[q] = c[ok[[i for _, i, _ in k]]].mean(0); far[q] = k[0][2]
+fill = (far < .045); px[R[fill], K[fill], :3] = near[fill] * np.clip(.8 + 1.0 * lum[fill], .7, 1.15)[:, None]; c = px[R, K, :3]
+px[R, K, :3] = c + (lock - c) * nape[:, None]; print('hair', int((nape > .5).sum()), 'cleaned', int(fill.sum()), 'texels')
 front = view('front'); X0 = 700                                                   # column of his middle
 # the crystal is a solid of its own: leather like that beside it where it hangs
 y0, y1, x0, x1 = 838, 945, 668, 732; patch = front[y0:y1, x0 + 74:x1 + 74] * .82; w = np.zeros(front.shape[:2], np.float32); w[y0 + 8:y1 - 4, x0 + 6:x1 - 6] = 1; w = blur(w[y0 - 20:y1 + 20, x0 - 20:x1 + 20], 4)[20:-20, 20:-20, None]; front[y0:y1, x0:x1] = front[y0:y1, x0:x1] * (1 - w) + patch * w
@@ -103,7 +109,7 @@ hide = (1 - ramp(z, .215, .235))[:, None]; c = c * (1 - hide) + c * (.335 / np.m
 lum = c @ np.array([.3, .59, .11], np.float32); under = ramp(z, .225, .245) * (1 - ramp(z, .285, .292)); c = c * (1 + under * (np.maximum(lum, .30 - .5 * np.maximum(.30 - lum, 0) * .5) / np.maximum(lum, .02) - 1))[:, None]      # the shadow under his jaw is the light of the drawing
 c = np.where((under > .5)[:, None] & (lum < .10)[:, None], np.array([.34, .35, .14], np.float32) * (.8 + 2 * lum[:, None]), c)
 was = px[R, K, :3]; sky = ramp(was[:, 2] / np.maximum(was[:, 0], .01), 1.0, 1.2)
-breast = ramp(z, .125, .165) * (1 - ramp(z, .285, .292)) * (1 - ramp(abs(y), .078, .090)) * ramp(N[:, 0], .05, .35) * (1 - sky) * (1 - ramp(z, .240 + .010 * np.sin(y * 950 + P[:, 0] * 300), .256 + .010 * np.sin(y * 950 + P[:, 0] * 300)) * ramp(abs(y), .046, .054))      # beside the neck his own hair stays
+breast = ramp(z, .125, .165) * (1 - ramp(z, .285, .292)) * (1 - ramp(abs(y), .078, .090)) * ramp(N[:, 0], .05, .35) * (1 - sky)
 at_tusk = (abs(y) > .027) & (abs(y) < .056) & (z > .312) & (z < .365); ivory = at_tusk & (was[:, 0] > .60) & (was[:, 1] > .48) & (was[:, 0] > was[:, 1] * 1.03)
 face = ramp(z, .285, .292) * (1 - ramp(z, .392, .400)) * (1 - ramp(abs(y), .052, .066)) * ramp(N[:, 0], .10, .45) * ~ivory * ~(at_tusk & (c[:, 0] > .55) & (c[:, 1] > .42))        # the tusks of the drawing stand a little elsewhere
 c = c * np.minimum(1, .50 / np.maximum(c @ np.array([.3, .59, .11], np.float32), .01))[:, None] ** (.75 * (z > .235))[:, None]      # no painted shine

@@ -51,7 +51,12 @@ def cut(pic, c0, c1, r0, r1, k, x, y):
 
 
 on_front, on_apron, on_side = cut(front, 360, 1060, 0, 540, 1.5, 0, 0), cut(front, 588, 814, 1130, 1612, 2, 1060, 0), cut(left, 30, 270, 240, 530, 2, 1530, 0)
-on_leather, on_gem = cut(back, 745, 865, 440, 520, 2, 1530, 600), cut(front, 675, 727, 846, 942, 3, 1790, 600)
+on_leather, on_gem = cut(back, 700, 930, 885, 1062, 1.5, 1060, 1100), cut(front, 675, 727, 846, 942, 3, 1790, 600)
+
+sheet[1100:1366, 1060:1405] *= np.array([.52, .46, .42], np.float32)                                        # the back of the apron: the leather of his jerkin, dark as the front
+rough = np.random.default_rng(1).uniform(.55, 1.45, (2 * 27, 452, 1)); sheet[:2 * 27, 1060:1512] = np.apply_along_axis(lambda v: np.convolve(v, np.ones(5) / 5, 'same'), 1, np.array([.150, .098, .072]) * rough)      # over the first bone the drawing has the edge of the buckle
+
+on_nape, on_side_ = cut(back, 670, 945, 580, 780, 2, 1060, 1400), cut(front, 560, 840, 500, 780, 1.5, 1620, 1400)
 
 
 def feather(pic, tip, base, half, wide=None):
@@ -72,9 +77,6 @@ MASK, SPOT = [ma, mb, mc], []
 for i, (p, m) in enumerate(((A, ma), (B, mb), (C, mc))):
     p = bleed(p, shrink(m & (p.min(2) < .50), 3), 90); lum = p.mean(2, keepdims=True); blue = np.clip((p[..., 2] - p[..., 0] - .05) / .08, 0, 1)[..., None]; p = p * 1.22 + blue * np.array([-.01, .015, .10], np.float32)                                    # the team colour must be seen from the game camera
     put(p, 20 + i * 260, 1000); SPOT.append((20 + i * 260, 1000))
-rng = np.random.default_rng(680); strands = np.zeros((512, 200), np.float32)
-for _ in range(420): x, s, b = rng.uniform(0, 200), rng.uniform(-18, 18), rng.uniform(.22, .72); q = np.arange(512); c = x + s * np.sin(q / 512 * 3); j = np.clip(c.astype(int), 0, 199); strands[q, j] = b; strands[q, np.clip(j + 1, 0, 199)] = b * .9
-strands[strands == 0] = .3; strands = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3, 'edge'), np.hanning(9)[1:-1] / np.hanning(9).sum(), 'valid'), 1, strands); put(strands[..., None] * .80 * np.array([.97, .98, 1.0], np.float32), 820, 1000); on_hair = lambda u, t: ((820 + 10 + u * 180) / SIZE, 1 - (1000 + 6 + t * 500) / SIZE)
 
 yz = lambda c, r: ((c - 700) / UNIT, .38 + (548 - r) / UNIT)
 F = lambda x, y: (360 + x / 3, y / 3)                                                                       # a place on the crown of the drawing, enlarged three times
@@ -116,8 +118,8 @@ def outline(m, notches=3):
 
 for (b, t, xb, xt, look, flip, layer) in FEATHERS:
     b, t = (Vector((x, *yz(*p))) for p, x in ((b, xb), (t, xt))); b.x += layer * .004; t.x += layer * .004; a = t - b; L = a.length; a.normalize(); wide = .0375 * min(1, L / .235) ** .5
-    n = (Vector((1, 0, 0)) - a * a.x).normalized(); s = a.cross(n) * -1; m = MASK[look]; x0, y0 = SPOT[look]                      # n: its front; s: to his left
-    def place(u, v, side, thick): bow = .010 * math.sin(v * math.pi) - .012 * u * u; return b + a * (L * (1 - v)) + s * (u * wide) + n * (bow + side * thick)
+    n = (Vector((1, 0, 0)) - a * a.x).normalized(); sunk = TREE.find_nearest(b); deep = (sunk[0] - sunk[1] * .008 - b) if (b - sunk[0]).dot(sunk[1]) > -.004 else Vector(); s = a.cross(n) * -1; m = MASK[look]; x0, y0 = SPOT[look]                      # n: its front; s: to his left
+    def place(u, v, side, thick): bow = .010 * math.sin(v * math.pi) - .022 * abs(u) ** 1.2; return b + a * (L * (1 - v)) + s * (u * wide) + n * (bow + side * thick) + deep * max(0, (v - .80) / .20) ** 2      # folded along the quill, seen from the side too; its foot is in the cap
     def paint(u, v): u = -u if flip else u; return (x0 + 120 + u * 120) / SIZE, 1 - (y0 + v * 1000) / SIZE
     sign = -1 if flip else 1
     R, K = 200, 48; cell = m[(np.arange(R) * 1000 // R + 2)][:, (np.arange(K) * 240 // K + 2)]
@@ -129,7 +131,19 @@ for (b, t, xb, xt, look, flip, layer) in FEATHERS:
         for i, j in zip(*np.nonzero(cell)):
             q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; q = q[::-1] if (side * sign) > 0 else q; Q.append(tuple(pt(*c) for c in q)); U.append([paint((c[1] / K * 2 - 1) * sign, c[0] / R) for c in q])
         add(True, P, Q, U)
-        poly = [(v, u * sign) for v, u in outline(m)]; add(False, [place(u, v, side, .0010) for v, u in poly], *(lambda f: ([f], [[paint(poly[i][1], poly[i][0]) for i in f]]))(tuple(range(len(poly)))[::(1 if side * sign > 0 else -1)]))
+    poly = [(v, u * sign) for v, u in outline(m)]; tip = poly[0]; k_ = (len(poly) - 1) // 2; halves = [poly[1:k_ + 1], poly[k_ + 1:][::-1]]; spine = [.33, .68]          # light: closed, front and back meet at the outline
+    P = [place(u, v, 0, 0) for v, u in poly] + [place(0, v, side, .0022) for side in (1, -1) for v in spine]; places_ = poly + [(v, 0) for _ in (0, 1) for v in spine]; Q = []; n_ = len(poly)
+    ways = [list(range(1, k_ + 1)), list(range(n_ - 1, k_, -1))]
+    for q_, side in enumerate((1, -1)):
+        c0, c1 = n_ + 2 * q_, n_ + 2 * q_ + 1
+        for h_, way in enumerate(ways):
+            f = [0] + way; vs = [places_[i][0] for i in f]; ring_ = []
+            for i, j in zip(f, f[1:]): ring_.append((i, j, c0 if (places_[i][0] + places_[j][0]) / 2 < .5 else c1))
+            turn_ = next(i for i, t_ in enumerate(ring_) if t_[2] == c1); ring_.insert(turn_, (ring_[turn_][0], c1, c0))
+            Q += [t_ if (side * sign > 0) == (h_ == 0) else t_[::-1] for t_ in ring_]
+        e = (ways[0][-1], ways[1][-1], c1); Q.append(e[::-1] if side * sign > 0 else e)
+    good = Q[0]; nn = (P[good[1]] - P[good[0]]).cross(P[good[2]] - P[good[0]]); Q = [f[::-1] for f in Q] if (nn.dot(n) < 0) else Q
+    add(False, P, Q, [[paint(places_[i][1], places_[i][0]) for i in f] for f in Q])
 
 # --- the skull ---------------------------------------------------------------------------------------------------------------
 ROWS = [372, 380, 392, 404, 414, 426, 440, 455, 464, 471, 482, 494, 508]; HALF = [9, 10, 22, 40, 52, 58, 57, 59, 55, 30, 24, 19, 13]; FACE = [118, 116, 110, 98, 84, 71, 62, 57, 54, 51, 48, 45, 43]
@@ -141,7 +155,7 @@ def skull(fine):
         return x, y, z
     def uv(i, j):
         r, t = rows[i], ts[j]; h = np.interp(r, ROWS, HALF); return on_front(701 + t * h * .90, min(r, 505))
-    grid(fine, at, uv, n, k); add(fine, [at(n, j) for j in range(k + 1)], [tuple(range(k + 1))[::-1]], [[uv(n, j) for j in range(k + 1)][::-1]])
+    grid(fine, at, uv, n, k); add(fine, [at(n, j) for j in range(k + 1)], [tuple(range(k + 1))[::-1]], [[uv(n // 2, j) for j in range(k + 1)][::-1]])
 
 
 # --- thin bones, spine and shells: tubes and eggs with the paint of the drawing that lies on them ---------------------------------
@@ -176,16 +190,17 @@ def crown(fine):
 # --- apron ---------------------------------------------------------------------------------------------------------------------
 BONES = [1180, 1236, 1292, 1349, 1406, 1458, 1504, 1557]; LEATHER = .044
 def apron(fine):
-    n, k = (46, 24) if fine else (4, 2); r0, r1, h = 1140, 1604, 104
-    ragged = lambda j: (4 * math.sin(j * 2.1) + 3 * math.sin(j * 5.3)) if fine else 0
+    n, k = (48, 24) if fine else (4, 1); r0, r1, h = 1140, 1604, 104
+    sides_ = {}; ragged = lambda j: (4 * math.sin(j * 2.1) + 3 * math.sin(j * 5.3)) if fine else 0
     for side in (1, -1):
-        def at(i, j): r = r0 + (r1 + ragged(j) - r0) * i / n; y, z = yz(701 + (j / k * 2 - 1) * h, r); return LEATHER + side * .0025 - .004 * (j / k * 2 - 1) ** 2, y, z
-        def uv(i, j): return on_apron(701 + (j / k * 2 - 1) * h * .97, r0 + (r1 - r0) * i / n) if side > 0 else on_leather(760 + 34 * j / k, 444 + 72 * i / n)
-        grid(fine, at, uv, n, k, turn=side < 0)
+        def at(i, j): r = r0 + (r1 + ragged(j) - r0) * i / n; y, z = yz(701 + (j / k * 2 - 1) * h, r); return LEATHER + side * .0025 - .004 * (j / k * 2 - 1) ** 2 * fine - .002 * (not fine), y, z
+        def uv(i, j): return on_apron(701 + (j / k * 2 - 1) * h * .97, r0 + (r1 - r0) * i / n) if side > 0 else on_leather(706 + 218 * j / k, 888 + 170 * abs((4 * i / n) % 2 - 1))
+        grid(fine, at, uv, n, k, turn=side < 0); sides_[side] = [at(i, 0) for i in range(n + 1)] + [at(n, j) for j in range(1, k + 1)] + [at(i, k) for i in range(n - 1, -1, -1)] + [at(0, j) for j in range(k - 1, 0, -1)]
+    a_, b_ = sides_[1], sides_[-1]; t_ = len(a_); add(fine, a_ + b_, [(i, i + t_, (i + 1) % t_ + t_, (i + 1) % t_) for i in range(t_)], [[on_leather(712 + 20 * (i % 9 + d) / 9, 900 + 9 * e) for d, e in ((0, 0), (0, 1), (1, 1), (1, 0))] for i in range(t_)])      # its edge
     for r in BONES:
-        half = 100 - max(0, (r - 1400) / 157 * 7); S = np.linspace(-1, 1, 61) if fine else np.array([-1, -.80, -.45, .45, .80, 1]); m = 24 if fine else 6
+        half = 100 - max(0, (r - 1400) / 157 * 7); S = np.linspace(-1, 1, 61) if fine else np.array([-1, -.80, -.45, .45, .80, 1]); m = 24 if fine else 5
         thick = lambda s: np.interp(abs(s), [0, .45, .72, .86, .95, 1], [13, 13.5, 18, 22, 20, 12 if fine else 17])
-        def spot(i, j): s = S[i]; g = 2 * math.pi * j / m; t = thick(s); up = math.sin(g); lobe = 1 - (.16 * max(0, abs(s) - .75) / .25 * (1 - abs(up)) if fine else 0); return 701 + s * half * lobe, r - up * t, LEATHER + .013 + math.cos(g) * t * .92 / UNIT
+        def spot(i, j): s = S[i]; g = 2 * math.pi * j / m; t = thick(s); up = math.sin(g); lobe = 1 - (.16 * max(0, abs(s) - .75) / .25 * (1 - abs(up)) if fine else 0); return 701 + s * half * lobe, r - up * t, LEATHER + .0105 + math.cos(g) * t * .92 / UNIT
         def at(i, j): c, q, x = spot(i, j); return (x, *yz(c, q))
         def uv(i, j): c, q, x = spot(i, j); return on_apron(701 + np.clip(c - 701, -.86 * half, .86 * half), r + (q - r) * .62)
         grid(fine, at, uv, len(S) - 1, m, ring=True)
@@ -201,14 +216,14 @@ def crystal(fine):
 
 def hair(fine):
     """Locks from under the cap: over the blue patch behind, and beside the neck before the shoulders."""
-    locks = [(y, .336 + .10 * abs(y), y * 1.12 + d, .343 - l, w, -1) for y, d, l, w in ((-.064, -.006, .050, .015), (-.044, .004, .066, .015), (-.024, -.005, .058, .016), (-.004, .003, .076, .016), (.016, -.003, .060, .016), (.036, .006, .070, .015), (.055, .002, .052, .015))]
-    locks += [(s * .069, .300, s * (.076 + d), .300 - l, w, 1) for s in (1, -1) for d, l, w in ((-.004, .068, .011), (.008, .054, .009))]
+    behind = ((-.052, .005, .066, .012), (-.040, -.003, .100, .011), (-.026, .006, .074, .012), (-.013, -.005, .104, .010), (.001, .004, .082, .012), (.015, -.006, .110, .011), (.029, .005, .070, .012), (.042, .002, .096, .011), (.054, .007, .070, .011))
+    locks = [(y, .352 - .20 * max(0, abs(y) - .05), y * 1.06 + d, .352 - l, w, -1) for y, d, l, w in behind] + [(s * y, .306, s * (y + d), .306 - l, w, 1) for s in (1, -1) for y, d, l, w in ((.063, -.003, .082, .007), (.071, .002, .060, .008), (.079, .007, .072, .007))]
     for y0, z0, y1, z1, w, way in locks:
         n, k = (24, 6) if fine else (3, 1); ts = np.linspace(0, 1, n + 1); line = []
-        for t in ts: y, z = y0 + (y1 - y0) * t + (.004 * math.sin(t * 5 + y0 * 90) if fine else 0), z0 + (z1 - z0) * t; line.append([max(touch(y + e, z, way) * way for e in (-w * .4, 0, w * .4)) + .003 + .004 * math.sin(t * math.pi) - .006 * (t == 0), y, z])
+        for t in ts: y, z = y0 + (y1 - y0) * t + (.004 * math.sin(t * 5 + y0 * 90) if fine else 0), z0 + (z1 - z0) * t; line.append([max(touch(y + e, z, way) * way for e in (-w * .4, 0, w * .4)) + .003 + .004 * math.sin(t * math.pi) - .007 * (t == 0), y, z])
         for i in range(n - 1, -1, -1): line[i][0] = max(line[i][0], line[i + 1][0] - .012) if way < 0 else line[i][0]
         def at(i, j): x, y, z = line[i]; u = j / k * 2 - 1; q = w * (1 - .15 * ts[i]) if ts[i] < .45 else w * np.interp(ts[i], [.45, 1], [.93, .10]); return way * (x - .003 * u * u), y + u * q, z
-        def uv(i, j): return on_hair((j / k * .3 + (abs(y0) * 37) % .7), ts[i])
+        def uv(i, j): x, y, z = at(i, j); r = 548 + (.38 - z) * UNIT; return on_nape(806 - y * UNIT, min(max(r, 606), 740)) if way < 0 else on_side_(700 + y * UNIT, min(max(r, 560), 735))
         grid(fine, at, uv, n, k, turn=way < 0)
 
 
