@@ -48,7 +48,7 @@ def gait(frames, speed, order, duty, lift, bob, pitch, sway, nod, drop, near, ta
         u %= 1; at = r + (near[0] if front else near[1]); up = lift[0] if front else lift[1]
         if u < duty: t = u / duty; return at + half * (1 - 2 * t), 0, 0, 30 * max(0, (t - .72) / .28) ** 1.6
         s = (u - duty) / (1 - duty); m = -2 * half / duty * (1 - duty); p0, p1 = at - half, at + half; h = (2 * s ** 3 - 3 * s * s + 1) * p0 + (s ** 3 - 2 * s * s + s) * m * .55 + (-2 * s ** 3 + 3 * s * s) * p1 + (s ** 3 - s * s) * m * .55
-        return h, 0, up * sin(math.pi * s ** .85) ** 1.25, (30 + (75 if front else 60) * sin(math.pi * min(s * 1.25, 1))) * (1 - horse.ramp(s, .35, .95)) - 6 * sin(math.pi * s) * s
+        return h, 0, up * sin(math.pi * s ** .85) ** 1.25, (30 + FOLD[not front] * sin(math.pi * min(s * 1.25, 1))) * (1 - horse.ramp(s, .35, .95)) - 6 * sin(math.pi * s) * s
     def beat(w):
         t = tau * w; k = {n: leg(w - o, n[0] == 'f', OFF[n]) for n, o in zip(LEGS, order)}
         return dict(REST, body=(0, sway * sin(t), -drop + bob[0] * cos(bob[1] * t - bob[2])), turn=(0, pitch[0] * sin(pitch[1] * t - pitch[2]), sway * 40 * sin(t)), back=(-.3 * pitch[0] * sin(pitch[1] * t - pitch[2] - .5), 0), chest=(-.3 * pitch[0] * sin(pitch[1] * t - pitch[2] - .7), 0),
@@ -58,6 +58,7 @@ def gait(frames, speed, order, duty, lift, bob, pitch, sway, nod, drop, near, ta
     return dict(frames=frames, beat=beat, speed=speed, order=order, duty=duty)
 
 
+HOCK, FOLD = O.get('HOCK', (.75, 70)), O.get('FOLD', (75, 60))      # keys.py: how far the hind foot leans with the leg and lifts its heel as the leg bends; degrees a lifted foot folds back, front and hind (T703)
 OFF = {}                                                                         # the hooves of a gait start from under the joints, not from where the drawing has them
 for n, (s, leg) in LEGS.items(): q = horse.own(J, s); OFF[n] = q[leg[-1]][1] - (.5 * (J['upperarm'][1] + q['hand'][1]) * 0 + J['upperarm'][1] - .02 if n[0] == 'f' else J['thigh'][1] + .10)       # forward is -y
 S_ = O.get('SPEED', {}); RIDING = dict(lean=9, hold=(.33, -.31, -.20), up=(.42, -.12, .90), edge=(.90, .1, -.42)); EASY = dict(lean=1, hold=REST['hold'], up=REST['up'], edge=REST['edge'])
@@ -118,7 +119,7 @@ def main():
         for k, at, up_ in (('r_pelvis', (0, 0, .3), 'spine_01'), ('r_spine', (0, 0, .4), 'r_pelvis'), ('r_chest', (0, 0, .6), 'r_spine'), ('r_head', (0, 0, .9), 'r_chest'), *((f'r_{b}_{s}', (q * x, 0, z), u + (f'_{s}' if u.endswith('arm') else '')) for s, q in (('l', 1), ('r', -1)) for b, x, z, u in (('leg', .15, .2, 'r_pelvis'), ('upperarm', .2, .8, 'r_chest'), ('lowerarm', .5, .8, 'r_upperarm'), ('hand', .75, .8, 'r_lowerarm'))), ('weapon_r', (-.8, 0, .8), 'r_hand_r')): H[k] = H['spine_01'] + Vector(at); AX[k] = I.copy(); par[k] = up_
         grip = dict(staff=dict(up=(0, -1, 0), front=(-1, 0, 0), at=H['weapon_r']), l=dict(along=(0, -1, 0), at=H['r_hand_l']))
     H.update({k: Vector(v) for k, v in grip.get('drop', {}).items()})            # joints without a bone
-    par.update({k: v for k, v in dict(r_leg_l='r_pelvis', r_leg_r='r_pelvis', r_spine='r_pelvis', r_head='r_chest').items() if k not in par})      # a unit without these bones (T651)
+    par.update({k: v for k, v in dict(r_leg_l='r_pelvis', r_leg_r='r_pelvis', r_spine='r_pelvis', r_head='r_chest', weapon_r='r_hand_r').items() if k not in par})      # a unit without these bones (T651)
     g, l = grip['staff'], grip['l']; sword0, left0 = basis(g['up'], g['front']).inverted(), basis(l['along'], (0, 0, 1)).inverted(); at_r, at_l = Vector(g['at']), Vector(l['at']); cq = Vector((0, H['r_chest'].y, H['r_upperarm_l'].z)); info = {}
     part = np.array([d.value for d in mesh.data.attributes['part'].data]); names = {x.index: x.name for x in mesh.vertex_groups}; main_ = np.array([names[max(v.groups, key=lambda q: q.weight).group] for v in mesh.data.vertices]); co0 = np.array([v.co for v in mesh.data.vertices])
     toe = {}                                                                     # the front edge of each hoof on the ground
@@ -133,7 +134,7 @@ def main():
         R['pelvis'] = rz(y) @ ry(r) @ rx(p); P['pelvis'] = H['pelvis'] + V(*k['body']) + Vector((0, 0, lift)); miss = {}
         for b, q in (('spine_01', (k['back'][0] * .5, k['back'][1] * .5)), ('spine_02', (k['back'][0] * .5 + k['chest'][0], k['back'][1] * .5 + k['chest'][1])), ('neck_01', k['neck']), ('head', k['head'])): put(b); R[b] = R[par[b]] @ rz(q[1]) @ rx(q[0])
         if 'jaw' in H: put('jaw'); R['jaw'] = R['head'] @ rx(k['jaw'][0])
-        for i, b in enumerate(('tail_01', 'tail_02')): put(b); R[b] = R[par[b]] @ rx(k['tail'][0] * (.6, .1)[i]) @ rz(k['tail'][1] * (1, .8)[i])
+        for i, b in enumerate(b_ for b_ in ('tail_01', 'tail_02', 'tail_03') if b_ in H): put(b); R[b] = R[par[b]] @ rx(k['tail'][0] * (.6, .1, .1)[i]) @ rz(k['tail'][1] * (1, .8, .8)[i])
         for s, q in (('l', 1), ('r', -1)) if 'wing_l_01' in H else ():                     # wings: lift of shoulder, elbow, wrist (+ up) and sweep back, both sides alike
             for i, t in enumerate(k['wing'][:3]): b = f'wing_{s}_0{i + 1}'; put(b); R[b] = R[par[b]] @ (rz(q * k['wing'][3]) if not i else I) @ ry(-q * t)
         for n, (s, leg) in LEGS.items():
@@ -143,7 +144,7 @@ def main():
                 kn, e, d = limb(P[a], F, (H[b] - H[a]).length, (H[c] - H[b]).length, (up_ @ Vector((1, 0, 0))).cross(F - P[a]) if D.get('elbow') else up_ @ V(1, 0, 0)); P[b], P[c] = kn, e; R[a] = (H[b] - H[a]).rotation_difference(kn - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - kn).to_matrix(); R[c] = foot
             else:
                 canon = H[c] - H[hoof]; near, far = (H[b] - H[a]).length, (H[c] - H[b]).length; rest = (H[c] - H[a]).length; v_ = W_.transposed() @ (F - P[a]); lean = math.degrees(math.atan2(v_.y - (H[hoof] - H[a]).y, H[a].z - H[hoof].z)); bend = min(max((H[hoof] - H[a]).length - (F - P[a]).length, 0), .5)
-                goal = lean * .75 + bend * 70; ways = [(((P[a] - (F + up2 @ canon)).length - (rest - bend * .45)) ** 2 * 60 + (rad(t - goal)) ** 2 * 4 + (1e3 * max((P[a] - (F + up2 @ canon)).length - near - far + .004, 0) ** 2), t) for t in np.arange(-80, 100, .5) for up2 in [W_ @ rx(t)]]
+                goal = lean * HOCK[0] + bend * HOCK[1]; ways = [(((P[a] - (F + up2 @ canon)).length - (rest - bend * .45)) ** 2 * 60 + (rad(t - goal)) ** 2 * 4 + (1e3 * max((P[a] - (F + up2 @ canon)).length - near - far + .004, 0) ** 2), t) for t in np.arange(-80, 100, .5) for up2 in [W_ @ rx(t)]]
                 t = min(ways)[1]; cost = {w[1]: w[0] for w in ways}; a0, a1, a2 = cost.get(t - .5, 9), cost[t], cost.get(t + .5, 9); t += .25 * (a0 - a2) / max(a0 - 2 * a1 + a2, 1e-9)      # between the steps of the search
                 Rc = W_ @ rx(t); hock = F + Rc @ canon; st, e, d = limb(P[a], hock, near, far, up_ @ V(1, 0, 0)); P[b], P[c] = st, e; R[a] = (H[b] - H[a]).rotation_difference(st - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - st).to_matrix(); R[c] = Rc; R[hoof] = foot
             miss[n] = d
@@ -173,7 +174,9 @@ def main():
             prev[b] = q; p.rotation_quaternion = q; p.keyframe_insert('rotation_quaternion', frame=f)
         p = rig.pose.bones['pelvis']; p.location = P['pelvis'] - H['pelvis']; p.keyframe_insert('location', frame=f)
         if not RIDER: return
-        p = rig.pose.bones['r_pelvis']; p.location = AX['r_pelvis'].inverted() @ R['spine_01'].inverted() @ (P['r_pelvis'] - (P['spine_01'] + R['spine_01'] @ (H['r_pelvis'] - H['spine_01']))); p.keyframe_insert('location', frame=f); w = rig.pose.bones['weapon_r']; base = P['r_hand_r'] + R['r_hand_r'] @ (H['weapon_r'] - H['r_hand_r']); w.location = AX['weapon_r'].inverted() @ R['r_hand_r'].inverted() @ ((wp if wp is not None else base) - base); w.keyframe_insert('location', frame=f)
+        p = rig.pose.bones['r_pelvis']; p.location = AX['r_pelvis'].inverted() @ R['spine_01'].inverted() @ (P['r_pelvis'] - (P['spine_01'] + R['spine_01'] @ (H['r_pelvis'] - H['spine_01']))); p.keyframe_insert('location', frame=f)
+        if 'weapon_r' not in AX: return
+        w = rig.pose.bones['weapon_r']; base = P['r_hand_r'] + R['r_hand_r'] @ (H['weapon_r'] - H['r_hand_r']); w.location = AX['weapon_r'].inverted() @ R['r_hand_r'].inverted() @ ((wp if wp is not None else base) - base); w.keyframe_insert('location', frame=f)
 
     def body(f): sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
     blade = [v.co - H['weapon_r'] for v, m in zip(mesh.data.vertices, main_) if m == 'weapon_r']

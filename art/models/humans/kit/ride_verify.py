@@ -48,7 +48,10 @@ for name, c in info.items():
                 high = max(high, z[f])
                 if (f + 1) % n in on: slide = max(slide, abs(y[f + 1] - y[f] - v))
         check(slide < .02, f'{name}: hooves on the ground do not slide ({slide * 100:.1f} cm a frame)'); check(high < .05, f'{name}: hooves reach the ground ({high * 100:.1f} cm)')
-    if name == 'Attack' and 'point' in D:                                       # a beast strikes with a piece of its own: its number in `piece` (T703)
+    if name == 'Attack' and 'strike' in D:                                       # a beast strikes with its feet: the bones of `strike` come down together on `hit` (T703)
+        h = c['events']['hit'] - 1; t = np.flatnonzero(np.isin(main, D['strike']) & (co0[:, 2] < .12)); z, y = C[:, t, 2].mean(1), C[:, t, 1].mean(1)
+        check(z[h] < .12 and z[h - 4] > .5 and y[h] < y[0] - .25, f'Attack: the feet come down from {z[h - 4]:.2f} m to {z[h]:.2f} m at the hit, frame {h + 1}, {y[0] - y[h]:.2f} m ahead of where they stood')
+    elif name == 'Attack' and 'point' in D:                                       # a beast strikes with a piece of its own: its number in `piece` (T703)
         h = c['events']['hit'] - 1; t = np.flatnonzero(piece == D['point']); tip = t[np.argsort(-np.linalg.norm(co0[t] - np.array(rig.data.bones['head'].head_local), axis=1))[:4]]; q = C[:, tip].mean(1); s = np.linalg.norm(np.diff(q, axis=0), axis=1)
         check(q[h, 1] < -1.5 and .5 < q[h, 2] < 1.8, f'Attack: at the hit, frame {h + 1}, the point is {-q[h, 1]:.2f} m ahead and {q[h, 2]:.2f} m up'); check(abs(int(s.argmax()) + 1 - h) <= 4, f'Attack: fastest at frame {s.argmax() + 2}, hit {h + 1}')
     elif name == 'Attack':
