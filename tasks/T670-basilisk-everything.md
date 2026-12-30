@@ -1,7 +1,7 @@
 ---
 id: T670
 title: "Basilisk: do everything, up to the Unreal game"
-status: in-progress
+status: blocked
 implementer: claude
 reviewer: claude (subagent art-reviewer, for the art)
 branch: claude/T670-basilisk-everything
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: "Look at the Basilisk in the Hub and in a match, and hear its voice"
+owner_action: "Say if one tooth of the light model may be mended (v004) or v003 is good, then start the rest again; hear the voice"
 ---
 
 ## Goal
@@ -25,6 +25,8 @@ between the stages. The subagent `art-reviewer` takes the owner's place for the 
 ## Done
 
 - **High detail model** `model/body@v003`: passed. `light/mouth.py` cuts all between the lips out, builds a dark hollow and stands the teeth in it.
+- **Voice** `voice/lines@v001`: passed, not yet read into Unreal (`import_voices.py`). The text "Yee-haw!" of `AOXXReady` is very probably a roar misheard.
+- **Card** `picture/card@v001`: passed at the third drawing (`card-fix.txt`), in the game from the next match on.
 - **Effect concept** `vfx/concept@v001`: passed. Six remarks of the reviewer to carry into the effect are in the Hub (heap no wider than the
   victim, the streak starts at the eye and keeps a bright core up to the hit).
 

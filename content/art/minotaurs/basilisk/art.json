@@ -32,9 +32,6 @@
       "concept": "v002"
     }
   },
-  "auto": {
-    "started": "2026-12-30T13:10:27.335Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1401,6 +1398,50 @@
           }
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:48:31.618Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157834,
+              "sha256": "6711c8fe18b5037f9da32990c421687c13126aea847532247fc9441dd56a197e"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 201922,
+              "sha256": "f3c1c3f28ef6dd09c3b158db6da28ef998c1cc55c78ccbd946b42520ac231909"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "basilisk",
+              "art": "minotaurs/basilisk",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved lizard, four legs, whole in the picture, place and technique of the archer class, eyes read at 60 px",
+            "date": "2026-12-30T13:48:31.699Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
