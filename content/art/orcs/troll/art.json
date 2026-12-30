@@ -1014,6 +1014,76 @@
             "model/light@v003"
           ],
           "code": "VA05"
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-30T19:09:39.984Z",
+          "author": "claude",
+          "note": "Answers the review of v005: Troll.Heap is mended and passes, limit unchanged; filmed again from the final code. Film of a real match: he throws at Infantry, runs a clear stretch at his speed of the match and stops, dies on level ground and on a slope of 12 degrees; his dead body now leans with the ground (lies in units/troll.json). in-game.png: beside Infantry, Goblin and Barbarian. The model is that of v003",
+          "basedOn": "v005",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3877164,
+              "sha256": "d1bd50424e146b90833039a36ec92be46d314015d6d037b205821d3095d928f3"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10949369,
+              "sha256": "d5004c53a964a90576b3a57c3222c69c6e185f463a9830bc71c9283206d94885"
+            },
+            {
+              "name": "in-match-run.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11294458,
+              "sha256": "149caf8ed78f0ef3628814ecd0ee07d17188c981e0961527a997e8717a3e46c6"
+            },
+            {
+              "name": "in-match-death-level.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2447779,
+              "sha256": "8d5bfcc3d7dd876033806eeff6d06fc0166ac0be8be5838cbbadfd912959415a"
+            },
+            {
+              "name": "in-match-death-slope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2164696,
+              "sha256": "424b666dd9079a007b76c34f2675a92cc25f5666b58b218c32392de320cd6dfa"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 6505879,
+              "sha256": "e6b6e56876b4e4950ec89fb1dce151a8ff0ba4b85d213e3fe295dedd7a1af3f8"
+            },
+            {
+              "name": "troll-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10541252,
+              "sha256": "1f4fa2c0ab944ee5c3e3be4ce2239ab198bc9000f824b313af75460367ae27f6"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps steps_troll.txt, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings; 56 tests of Troll, Effects, Combat and RTSUnits passed on this code; body, hands and boulder lie on the ground in both deaths"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA06"
         }
       ]
     },
@@ -2340,6 +2410,41 @@
             "vfx/concept@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:09:40.585Z",
+          "author": "claude",
+          "note": "Answers the review of v002: a boulder that misses keeps its speed and arc until it meets the ground, and only there throws up dust and rolls (test Troll.Miss); none goes through another, also in a heap of three; the tail is even, spaced by distance; paint and light are those of the boulder in his hand; after a hit it drops at once. effect.png: the far one misses, the near one hits. The enemies of one of the two are made quick in this scene, so that misses are seen. Damage, speed, range and area are as before",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 13962862,
+              "sha256": "8f96aa4ee1780ecb5d2a88ff34ee05ae1b85f7c2b593baec7aae969064e94ceb"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3653420,
+              "sha256": "ba437ef03aa58e9697b6ccfb5d245d7e447d22a7b01872da9cf72d86c41a92e9"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "film_effects.sh troll, 450 frames"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Troll.Heap passed in 6 runs in a row, limit 6 cm unchanged; 56 tests of Troll, Effects, Combat and RTSUnits passed on this code"
+          },
+          "sources": [
+            "vfx/concept@v003"
+          ],
+          "code": "VA03"
         }
       ]
     }

@@ -54,3 +54,6 @@ band; how long the boulder lies (1.2 s); the strength of the hit; the weight of 
 - Animation v002: walk, run and attack passed; idle refused (floats with each breath), death refused (feet skid, the boulder slides without rolling).
 - Rig and joined model v003: approved. Animation v003: idle, walk, run and attack approved; death refused (hangs 10 cm over the ground, the boulder goes through the arm).
 - Death v004: approved.
+- In the game: `model/assembled` v004 refused (the film showed neither a run nor a death), v005 refused (the test `Troll.Heap` failed on that commit; his look was found good).
+- Effect: `vfx/attack` v001 refused (no tail of dust to be seen, landed boulders in each other), v002 refused (a boulder that missed stopped in the air; `Troll.Heap` failed, although its note said it passed: the note was written before the test had ended).
+
