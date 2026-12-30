@@ -59,6 +59,7 @@ chat, with voice, picture, upgrades and effects. In that run, and only for that 
   for the owner, whose word is the last one.
 - The press gives the permission (`auto` in `art.json`), and `art-cli.js auto <race> <unit> end` takes it away at the end. The
   command refuses the reviewer without it. Never write `auto` by hand.
+- Before the pieces are drawn and before Tripo, the reviewer checks what exists already and can be reused or adapted (T653).
 - Two failed new versions of the same thing: stop trying it and leave it for the owner.
 - It approves nothing of the whole race (base prompt, style), no limit and no other unit.
 

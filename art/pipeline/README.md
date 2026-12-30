@@ -79,6 +79,9 @@ coat, saddle and armour to it. `content/art/shared-parts.json` lists every such 
 - `node hub/server/art-cli.js step <race> <unit>` prints a line `REUSE` for each group the unit is in, with the base, its
   state and what is the unit's own. The art page and the prompts of the Hub say the same. Read it before a concept, a
   Tripo run or a rig.
+- `node hub/server/art-cli.js parts sword blade` finds every model made so far with one of these words, loose gear too, with its
+  picture and file; without words it lists all (T653). Look there before a weapon, shield, mount or wheel goes to Tripo. In a
+  "Do everything" run the `art-reviewer` checks this before anything is paid.
 - Concept and views: draw the shared part bare, and its saddle, armour or cloth as pieces of their own, on the approved
   base as reference. Never fuse them into the base.
 - Tripo: when the base exists, send only the new pieces. A coat, a mane or a size is a texture or a scale in Blender.
