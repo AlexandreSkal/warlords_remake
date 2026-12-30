@@ -14,7 +14,7 @@ A machine written by script, no Tripo; the goblin on it is the one of `orcs/gobl
 
 - `rig/state.py` puts the machine in a state (tip, winch, bow, seat, wheels, goblin); poses and clips are only such states.
 - `rig/gob.py` holds the poses of the goblin; `wrist` says how far a hand is turned.
-- `cord_l` and `cord_r` aim from the seat to the knob and grow with it, thicker and thinner too: the crowds of Unreal know one size of a bone, not three. So it is always round, and half as thick right after the shot; in Death they tear off.
+- `cord_l` and `cord_r` aim from the seat to the knob and grow with it, thicker and thinner too: the crowds of Unreal know one size of a bone, not three. So it is always round, and about 62 % as thick right after the shot, and in Death the torn halves hang down to the ground.
 - His pelvis is called `goblin`: the game would take `pelvis` for the hips of the whole unit.
 - Frame 22 of `Attack` is the first without him: `contact` in `content/mechanics/attack-rate.json` is (22 - 1) / (51 - 1); `leaves`
   in `missile-flight.json` is where he was one frame before. After a change of either, `verify.py` prints both.

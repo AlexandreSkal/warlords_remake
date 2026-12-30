@@ -3404,6 +3404,62 @@
             "rig/body@v003"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T17:13:56.995Z",
+          "author": "claude",
+          "note": "The clip of v004. The checks are strict again: each pose and clip has its own floor for the thickness of the string (62 % for a moment after the shot, 60 wanted), the string must grow evenly in every frame and pass through winch, beam and goblin nowhere.",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 796277,
+              "sha256": "2ba34cc53e303b52719b6203c4729b08d7c863c17338040aba6b32d82b549208"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 798506,
+              "sha256": "1de3458181c8b132d47a7dd70c7ad98259df7c87cc64a771dadeda39d6f16693"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1625677,
+              "sha256": "88bef37534766cbe74125663a90ea34a8ae76bfd4e82a653fc525f75d908dd34"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1352980,
+              "sha256": "94428025ffd8abf65a03cf3067c58b9c678bcb0fe5809517597f8a360b649829"
+            },
+            {
+              "name": "A_Gobshooter_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354044,
+              "sha256": "530772d43860305e114a7a6027fba5ab080a57d81a934e23682b721564404b0c"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA05"
         }
       ]
     },
@@ -3640,6 +3696,62 @@
             "rig/body@v003"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T17:13:58.073Z",
+          "author": "claude",
+          "note": "The torn halves whip back outside the winch and hang straight down from the seat, their ends on the ground (0.3 and 0.5 cm). New checks: ends on the ground, string through nothing, even growth in every frame.",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 586864,
+              "sha256": "c8e7b9f24bfa7f3be5f37c6875824f0cf331313fc4d149e4b6286929524f15d7"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 640787,
+              "sha256": "6d177f6993a094a339846f79f0fa172a9870d779680fc5f526a26df2836cf069"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1329003,
+              "sha256": "c1501209602d3a46f09543131197c55c59371fef50b55deb49ce3ab4f6202efa"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1350892,
+              "sha256": "56a8f70ae8a8487ad69ec7b023dfca4fb6de8cb4decb9e90f86babe0cde036a0"
+            },
+            {
+              "name": "A_Gobshooter_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 365212,
+              "sha256": "54eec1f93cc47debde7eb8e9b5852ea5d8aa60e8cf8ebe2849852c694f66ac56"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA05"
         }
       ]
     },

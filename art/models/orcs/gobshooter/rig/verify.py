@@ -8,7 +8,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../../..')); sys.path[:0] = [HERE]
 from machine import BONES, CORD, GOBLIN, HUBS, PARTS
 from poses import POSES
-from state import Machine, crossing, flaps, torn
+from state import Machine, crossing, flaps, string, torn
 src, light = sys.argv[sys.argv.index('--') + 1:][:2]; limit = json.load(open(ROOT + '/content/art/unit-standard.json'))['limits']; bad = []; want = {n: p for n, p, *_ in BONES}
 def check(ok, text):
     print(('ok   ' if ok else 'FAIL ') + text)
@@ -36,11 +36,13 @@ uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 
 for w in HUBS: m = (co[of(w)].min(0) + co[of(w)].max(0)) / 2; check(np.abs(m[1:] - np.array(HUBS[w])[1:]).max() < .004, f'{w} turns round its own middle')
 edges = np.array([e.vertices[:] for e in me.edges]); it = Machine(rig, o); length = lambda p, e: np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1); wood = edges[of('bow')[edges[:, 0]] & (cord[edges[:, 0]] == 0)]; skin = edges[of('goblin')[edges[:, 0]]]; skin = skin[length(co, skin) > .012]
 cloth = flaps(me, part); print('flaps', len(cloth[0]), 'faces'); ropes = [np.array([i for i in np.flatnonzero(cord == 1) if (co[i, 0] > 0) == side and lo < np.linalg.norm(co[i] - np.array(CORD['l' if side else 'r'][0])) < hi]) for side in (True, False) for lo, hi in ((-1, .055), (.055, .5), (.5, 1.83), (1.83, 9))]; print('rings', [len(r) for r in ropes])
+THICK = dict(seated=.95, rolling=.95, wave=.9, start=.75, shot=.6, flying=.6, wreck=.4)      # it gets thinner as it gets shorter
 for name, state in POSES.items():
     it.set(state); bpy.context.view_layer.update(); p = np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices])
     low = {k: p[of(k), 2].min() * 100 for k in PARTS}; k = min(low, key=low.get); check(low[k] > -.6, f'{name}: nothing under the ground, lowest {k} {low[k]:.1f} cm'); check(max(abs(low[w]) for w in HUBS) < .7, f'{name}: both wheels on the ground')
     g = length(p, wood) / length(co, wood); check(.6 < g.min() and g.max() < 1.6, f'{name}: edges of the bow {g.min():.2f} to {g.max():.2f} of their length')
-    thick = [np.linalg.norm(p[r] - p[r].mean(0), axis=1).mean() / np.linalg.norm(co[r] - co[r].mean(0), axis=1).mean() for r in ropes]; flat = [np.linalg.svd(p[r] - p[r].mean(0))[1] for r in ropes]; check(min(thick) > .42 and min(s[1] / s[0] for s in flat) > .75, f'{name}: the string stays a round rope, {min(thick) * 100:.0f} % of its thickness')
+    thick = [np.linalg.norm(p[r] - p[r].mean(0), axis=1).mean() / np.linalg.norm(co[r] - co[r].mean(0), axis=1).mean() for r in ropes]; flat = [np.linalg.svd(p[r] - p[r].mean(0))[1] for r in ropes]; check(min(thick) > THICK[name] and min(s[1] / s[0] for s in flat) > .75, f'{name}: the string stays a round rope, {min(thick) * 100:.0f} % of its thickness, {THICK[name] * 100:.0f} wanted')
+    size = [np.linalg.norm(np.array(rig.pose.bones['cord_' + s].matrix)[:3, :3], axis=0) for s in 'lr']; check(max(np.ptp(x) for x in size) < 1e-3, f'{name}: the string grows evenly, as the game wants'); x = string(me, p, part, cord); check(not x, f'{name}: the string passes through nothing {x or ""}')
     if state.get('gob', 1): w = max(it.gob.wrist(it.m, s) for s in 'lr'); check(w < 75, f'{name}: his hands turn {w:.0f} degrees against the forearms')
     if state.get('gob', 1): n = torn(p, cloth); check(n == 0, f'{name}: his arms pass through no shoulder flap ({n})')
     if state.get('lies'): z = p[of('goblin'), 2]; print(f'     {name}: {(z < .05).sum()} points of him within 5 cm of the ground')

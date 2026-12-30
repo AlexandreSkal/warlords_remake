@@ -8,7 +8,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../../..'); sys.path[:0] = [os.path.join(HERE, '../rig'), os.path.join(HERE, '../../../../pipeline/tools')]
 import pace
 from machine import GOBLIN, HUBS, PARTS, R, RUN
-from state import crossing, flaps, torn
+from state import crossing, flaps, string, torn
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p)); info = load(os.path.join(out, 'clips.json')); bad = []
 
 
@@ -42,6 +42,8 @@ for c, (B, C) in data.items():
     rips = {i + 1: n for i in there if (n := torn(C[i], cloth))}; check(not rips, f'{c}: no arm passes through a shoulder flap {rips or ""}')
     unit = lambda m: m[:3, :3] / np.cbrt(np.linalg.det(m[:3, :3])); real = lambda *m: all(np.linalg.det(x[:3, :3]) > 1e-3 for x in m)
     spin = max((np.degrees(np.arccos(np.clip((np.trace(unit(a[n]).T @ unit(b[n])) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if real(a[n], b[n])); check(spin[0] < (95 if c == 'Attack' else 50), f'{c}: no bone spins between frames ({spin[0]:.0f} degrees, {spin[1]} at frame {spin[2]})')
+    size = np.array([[np.linalg.norm(b['cord_' + s][:3, :3], axis=0) for s in 'lr'] for b in B]); want = {'Attack': .6, 'Death': .4}.get(c, .95); check(np.ptp(size, axis=2).max() < 1e-3 and size.min() > want, f'{c}: the string grows evenly, as the game wants, and keeps {size.min() * 100:.0f} % of its thickness, {want * 100:.0f} wanted')
+    cut = {i + 1: x for i, p in enumerate(C) if (x := string(me, p, part, cord))}; check(not cut, f'{c}: the string passes through nothing {cut or ""}')
 for c in ('Idle', 'Walk', 'Run'):
     B, C = data[c]; k = len(B) - 1; check(gap(B[0], B[-1]) < 1e-3, f'{c}: last frame equals the first'); bend = np.linalg.norm(np.array([C[(i + 1) % k] - 2 * C[i] + C[(i - 1) % k] for i in range(k)]), axis=2).max(1); check(max(bend[0], bend[-1]) <= max(1.3 * bend[1:-1].max(), .002), f'{c}: no jerk where the loop closes ({max(bend[0], bend[-1]) * 100:.2f} cm, inside {bend[1:-1].max() * 100:.2f})')
 own = {}
@@ -59,6 +61,7 @@ sits = crossing(me, C[0], part, ('goblin',)).get(('goblin', 'seat'), 0); hit = {
 B, C = data['Death']; hit = {i + 1: x for i in range(3, len(C)) if (x := {k: n for k, n in crossing(me, C[i], part).items() if k[1] != 'body' or i > 9})}; check(not hit, f'Death: the wheels pass through nothing, only their hubs slide off the axle {hit or ""}')
 ends = [(p[of('body') & (co0[:, 1] > 1.3), 2].min(), p[of('body') & (co0[:, 1] < -1.0), 2].min()) for p in C]; check(max(ends[-1]) < .025, f'Death: tail foot and nose both lie on the ground ({ends[-1][0] * 100:.1f} and {ends[-1][1] * 100:.1f} cm)')
 hit = {i + 1: x for i in range(4, len(C)) if (x := {k: n for k, n in crossing(me, C[i], part, ('goblin',)).items() if i > 8 or n > sits + 40})}; check(not hit, f'Death: he is thrown clear {hit or ""}')
+hang = [C[25:, (cord == 1) & (co0[:, 0] * k > 0)][..., 2].min(1) for k in (1, -1)]; check(max(h.max() for h in hang) < .012, f'Death: both torn ends lie on the ground ({hang[0].max() * 100:.1f} and {hang[1].max() * 100:.1f} cm)')
 check(gap(stand, B[0]) < 1e-3, 'Death: starts on Idle frame 1'); check(np.abs(C[-1] - C[-6]).max() < .005, 'Death: lies still at the end'); check(C[-1][of('goblin')][:, 2].max() < .50 and C[-1][of('goblin')][:, 2].min() < .02, f'Death: he lies on the ground, {C[-1][of("goblin")][:, 2].max():.2f} m high'); body = C[-1][of('body')]; check(body[body[:, 1] < -1][:, 2].min() < .05, f'Death: the beam lies on its nose ({body[body[:, 1] < -1][:, 2].min() * 100:.1f} cm)')
 z = [b['spine_02'][2, 3] for b in B]; v = np.diff(z); top = int(np.argmax(z[:16])); end = next(i for i in range(top, len(z)) if z[i] < .30); check(all(b < a + .004 for a, b in zip(v[top:end - 2], v[top + 1:end - 1])), f'Death: he falls faster and faster until he lands, frames {top + 1} to {end + 1} {(v[top:end] * 100).round().tolist()} cm a frame'); step = np.abs(np.diff(C, axis=0)).max((1, 2)); print(f'     Death: fastest point {step.max() * 100:.0f} cm at frame {step.argmax() + 1}'); bones = {b.name for b in rig.data.bones}
 for path in fbx:

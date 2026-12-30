@@ -17,6 +17,14 @@ def crossing(me, points, part, who=tuple(HUBS)):
     pairs = {(w, k): len(tree[w].overlap(tree[k])) for w in who for k in PARTS if k != w}; return {k: n for k, n in pairs.items() if n}
 
 
+def string(me, points, part, cord):
+    """Faces of the string that pass through the winch, the beam or the goblin. The first 12 cm, tied to the seat, do not count."""
+    from mathutils.bvhtree import BVHTree
+    rest = np.array([v.co for v in me.vertices]); far = np.minimum(*[np.linalg.norm(rest - np.array(a), axis=1) for a, _ in CORD.values()]) > .12
+    of = np.array([part[q.vertices[0]] for q in me.polygons]); p = [V(x) for x in points]; own = [q.vertices[:] for q in me.polygons if all(cord[i] == 1 for i in q.vertices) and any(far[i] for i in q.vertices)]
+    cut = BVHTree.FromPolygons(p, own); n = {k: len(cut.overlap(BVHTree.FromPolygons(p, [me.polygons[i].vertices[:] for i in np.flatnonzero(of == PARTS.index(k))]))) for k in ('winch', 'body', 'goblin')}; return {k: x for k, x in n.items() if x}
+
+
 def flaps(me, part):
     """Faces of the goblin that are blue in his picture (the shoulder flaps and the patch), and all his others."""
     img = next(n.image for n in me.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE' and 'color' in n.image.name); w, h = img.size; px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4); uv = np.array([l.uv for l in me.uv_layers[0].data]); blue, other = [], []
@@ -31,6 +39,7 @@ def torn(points, cloth):
     blue, other, same = cloth; p = [V(x) for x in points]; hits = BVHTree.FromPolygons(p, blue).overlap(BVHTree.FromPolygons(p, other)); return sum(not {same[v] for v in blue[i]} & {same[v] for v in other[j]} for i, j in hits)
 
 
+ROPE = -.036      # where a torn half of the string points when its end lies on the ground: the mesh ends 5 cm before the middle of the knob it is aimed at
 REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, lies=False, ground=False, cord=None)
 rad = math.radians
 
@@ -54,7 +63,9 @@ class Machine:
         for s, w in (('l', 1), ('r', -1)):
             for i, a in enumerate(k['limbs']): child(f'bow_{s}_0{i + 1}', turn(0, k['broken'] if s == 'l' and i == 1 else 0, a * w))
         for s, (a, b) in CORD.items():
-            n = 'cord_' + s; a = m['seat'] @ H['seat'].inverted() @ a; end = a + V(k['cord'][s]) if k['cord'] else m[f'bow_{s}_03'] @ H[f'bow_{s}_03'].inverted() @ b; d = V(end) - a; q = m['seat'].to_3x3() @ H['seat'].to_3x3().inverted() @ H[n].to_3x3()
+            n = 'cord_' + s; a = m['seat'] @ H['seat'].inverted() @ a; end = a + V(k['cord'][s]) if k['cord'] else m[f'bow_{s}_03'] @ H[f'bow_{s}_03'].inverted() @ b; d = V(end) - a
+            if k['cord'] and k['ground'] and a.z + d.z < ROPE: d *= (a.z - ROPE) / -d.z                       # its torn end lies on the ground, never in it
+            q = m['seat'].to_3x3() @ H['seat'].to_3x3().inverted() @ H[n].to_3x3()
             m[n] = T(a) @ (q.col[1].rotation_difference(d).to_matrix() @ q).to_4x4() @ Matrix.Scale(d.length / (CORD[s][1] - CORD[s][0]).length, 4)      # shorter and thinner alike: the crowds of Unreal know one size of a bone, not three (AnimSequenceTransformProvider.usf)
         for w in HUBS:
             if not k['loose']: m[w] = H[w] @ turn(k['wheels']); continue
