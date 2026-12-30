@@ -1,0 +1,7 @@
+Use your image generation tool. Make exactly ONE image, landscape 16:9, and save it in the current folder as in-game.png (copy the full size original). Look at it; if one of the two bats is wrong, regenerate once. Do nothing else.
+
+Image 1 (battle.png): a battle picture of our realistic strategy game. Keep all of it exactly: camera, ground, light, orcs, skeletons, their places and size. ONLY the two flying giant bats change.
+Image 2 (sheet.png): the approved design of the giant bat: its face, fur, colours, wings, claws, blue back stripe.
+Image 3 (guide-battle.png): the 3D model of the same bat from this very camera. Left: the pose of the bat that flies in the upper middle: it heads to the RIGHT, wings high, their golden upper side seen broad from above. Right: the pose of the bat at the lower left: wings thrown high, head stretched down to the LEFT, it bites the skull or shoulder of the middle skeleton. Exact pose, direction, proportions and place of bones and claws; the surface comes from image 2.
+
+Size: the wings of each bat, tip to tip along their length, are a little less than the height of an orc. Each bat has its soft shadow on the ground at its lower right. The arm bone is the front edge of the wing, one finger bone runs backwards from the wrist to the longest point of the scalloped rear edge, one claw points forward. Exactly one head, two ears, two wings; slim body; no legs, no tail. No text, no interface.

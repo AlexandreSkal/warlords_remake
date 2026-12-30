@@ -29,3 +29,5 @@ Owner, 2026-12-30 (chat): "aprovado tudo, pode levar as três para o Unreal". Al
 - Seen in matches on L_Match: throw, death, leap, punch, and the roar while the Reaver converts an Armory (Ctrl+C).
 - No building trains them yet: the Barbarians have no buildings in the game. `War.Hud bring barbarian 1 X Y` puts one there.
 - Missing: card pictures of the Reaver and the Thrall (the panel shows letters), voices of the three. No independent reviewer ran.
+- In the primary checkout, 2026-12-30: 235 tests of `Warlords.Game` passed. Not run: `Hud.Screen.Upgrade` (Citadel), which needs 22 GB free; the PC was full
+  with other sessions all morning. Run `unreal/scripts/build_and_test.sh Warlords.Game.Hud.Screen.Upgrade` when it is quiet.

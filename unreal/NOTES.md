@@ -502,7 +502,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - `walk_speeds` (the Titan, T571) names the `clips.json` with the `walkSpeed` of clips whose feet are not `ball_l` and `ball_r`. With `size` the
   ways of the clips and these speeds change with the body, so the feet do not slide.
-- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Harpy (T566), the Barbarian, the Reaver or the Thrall (T658) yet.
+- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Harpy (T566), the Barbarian, the Reaver, the Thrall (T658) or the Goblin (T669) yet.
   `shooters` in `content/effects/settings.json` gives a thrower a missile of its own look, as the spear of the Barbarian (`make_arrows.py`, `make_effects.py`). To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.

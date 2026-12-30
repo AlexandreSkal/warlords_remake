@@ -19,14 +19,20 @@ def load(name):
     with open(os.path.join(HERE, '../mocap', name + '.json')) as f: return json.load(f)
 
 
+def mirrored(d):
+    """The same motion with left and right changed over, for a unit that holds its weapon in the left hand (T674)."""
+    other = {'_l': '_r', '_r': '_l'}; at = [d['bones'].index(b[:-2] + other[b[-2:]] if b[-2:] in other else b) for b in d['bones']]; flip = lambda way: [[-p[0], *p[1:]] for p in way]
+    return {**d, 'pelvis': flip(d['pelvis']), 'foot_l': flip(d['foot_r']), 'foot_r': flip(d['foot_l']), 'turns': [[v for k in at for v in (t[k * 4], t[k * 4 + 1], -t[k * 4 + 2], -t[k * 4 + 3])] for t in d['turns']]}
+
+
 class Mocap:
     """Captured motion (art/pipeline/tools/mocap.py) on this body: turns as they are, travel scaled by the leg (metres, hip to ankle).
     roll: how much more ground the sole covers than the ankle, as it rolls from heel to toes; bob: how much of the rise and fall of the hips stays; start: captured frame a loop begins at;
     head: mean lean of the head in degrees, 0 = looks ahead. Captured heads lean 18 to 45 degrees more than ours, whose T-pose already has the neck forward (T196);
     open: degrees the arms hang further from the body, clear of a bag or a wide coat;
-    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
-    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1):
-        self.d = [load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
+    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); mirror: left and right changed over (T674); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
+    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1, mirror=False):
+        self.d = [mirrored(load(f)) if mirror else load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
         self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * leg * reach * roll; self.leg, self.bob, self.mean = leg, bob, sum(p[2] for p in d['pelvis']) / len(d['pelvis']) * leg
 
         self.level = {b + s: Quaternion((0, 1, 0), math.radians(-open * o)) for b in ('upperarm', 'lowerarm', 'hand') for s, o in (('_l', 1), ('_r', -1))} if open else {}
@@ -69,9 +75,10 @@ class Take:
     stand: the Mocap of the Idle clip, whose first frame is the stance; keys: (frame of the clip, captured frame), so that parts can be slowed down;
     into, out: frames between which he goes over from the stance and back (out=None: he stays, a death); his feet step over one after the other.
     at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays;
-    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands."""
-    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), **more):
-        self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
+    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands;
+    planted: his feet stay flat where they stand: True = all the time, (a, b) = until frame a, and by frame b they go as captured (T673)."""
+    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), planted=False, **more):
+        self.planted, self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = planted, Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
 
     def share(self, f, first=0, last=1):
         """How much of him is in the deed: 0 = stands. first, last: the part of the going over in which a foot goes."""
@@ -85,6 +92,10 @@ class Take:
         for k, v in m1.items():
             v = v - Vector((home.x, home.y, 0)) + Vector((self.at[1], -self.at[0], 0)); v = Vector(a + (b - a) * w_ for a, b, w_ in zip(m0[k], v, (self.wide[1], self.wide[0], self.wide[2] if k == 'pelvis' else 1))); part = w if k == 'pelvis' else self.share(f, *((0, .6) if k == 'foot_l' else (.4, 1))); move[k] = m0[k].lerp(v, part)
             if k != 'pelvis': gap = v - m0[k]; gap.z = 0; move[k].z += min(gap.length * .5, self.step) * 4 * part * (1 - part)
+        if self.planted:
+            t = 0 if self.planted is True else min(max((f - self.planted[0]) / (self.planted[1] - self.planted[0]), 0), 1); t *= t * (3 - 2 * t)
+            for b in ('foot_l', 'foot_r', 'ball_l', 'ball_r'): turns[b] = q0[b].slerp(turns[b], t)
+            for k in ('foot_l', 'foot_r'): move[k] = m0[k].lerp(move[k], t)
         return turns, move
 
 

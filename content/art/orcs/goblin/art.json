@@ -35,6 +35,16 @@
       "done": "2026-12-30T13:47:44.376Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T13:56:43.351Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T14:23:25.372Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -796,7 +806,7 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -833,13 +843,67 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The being of the concept with cap, fur, blue flaps, buckle, tusks and black nails; no holes; club in the right hand; 5,908 triangles, one mesh, textures 2048/1024/1024.",
+            "date": "2026-12-30T13:56:42.723Z"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:25:14.285Z",
+          "author": "claude",
+          "note": "In a real match beside Dwarf Runner, Infantry, Pikeman and Dwarf Lord, 1.35 m tall; the model is that of v001. Film: runs, strikes, dies",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4041282,
+              "sha256": "b1b4c1a483384b49240dd7d0639a33a354355e3005c71ea1a088ca68dac20b98"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3852117,
+              "sha256": "8d794e6293dde2158586077a751c6e8ff77724a2e26e9461a9c9ed78f9dea866"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1991647,
+              "sha256": "7dc2812b524e24f38435e54ee8c4750ac8dbf356ec288391fecb350bd30af841"
+            },
+            {
+              "name": "goblin-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9764212,
+              "sha256": "8fb98a19a4082b79a5d627db6cc9154ba3ff3b70805ad6efb800a86dba4054e7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings: 5,908 triangles, 24 bones, 394 far points, 4 versions; seen running, striking and dying in a match"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -896,13 +960,18 @@
           "sources": [
             "model/assembled@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside every limit, the shared bones and weapon_r; shoulders, hips and flaps do not tear in the bent poses or in the clips.",
+            "date": "2026-12-30T13:56:42.839Z"
+          }
         }
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -960,12 +1029,73 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:02:39.232Z",
+          "author": "claude",
+          "note": "Stooped 24 to 28 degrees, swaying stride with the club hanging low at his side, after sheet w; captured heavyset-walk and swing-shoulders-walk (100STYLE), for when he is slowed",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 404231,
+              "sha256": "485c0ba9495ae1e5c08eabf30651c86acce7b9fce75c49960b9fba601fa6a27b"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 315432,
+              "sha256": "3322ccc19305cea83f978f8d876ce1ddcc376e361a482541a666a307ba3c8710"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 702368,
+              "sha256": "7ef8473a5d03e71cd755c3d25aafeb6ffa8dabb2f40caa28e51c33c7ec9a9e0f"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 834912,
+              "sha256": "0dda5de70e6a6cecec05710f54a33c7f0ad4df7f57d4099d5054b25eb9d62c81"
+            },
+            {
+              "name": "A_Goblin_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 208284,
+              "sha256": "c2c7066d55e4e506279ba2497f2a8123358e2f7a07133a229092b94a9ceb32f0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "answers the review of v001; kit/verify.py passes, arms, ears and feet measured on every frame"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Stooped, arms and legs in opposition, the club low in the right hand; standing feet go with the ground, the loop closes, nothing crosses. Remark: less bent than WBC2.",
+            "date": "2026-12-30T14:12:51.186Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1016,12 +1146,115 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:02:40.243Z",
+          "author": "claude",
+          "note": "The way to move in the match at his balance speed (plays at 1.39); captured athlete-run; WBC2 has only the walk",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347615,
+              "sha256": "001f27a591586e5902efc98b99792e51db1523642d20a99e8a5a67ca0cee68c9"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 356363,
+              "sha256": "d06893cfb372b79cb802d423cdde2f16c8313e7370b8080eae83fea73c6ee087"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 831476,
+              "sha256": "3fbf4320b5e375b32fe237f0052c45a55accd3220132cb50f0f0764d52dda8f2"
+            },
+            {
+              "name": "A_Goblin_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187580,
+              "sha256": "cd96779ccb71720f73ea1bb862f4283fbc17d49447c42f2de7f5a2ea4378efe6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "answers the review of v001; kit/verify.py passes, arms, ears and feet measured on every frame"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:13:33.533Z",
+          "author": "claude",
+          "note": "The way to move in the match at his balance speed (plays at 1.45); captured athlete-run; WBC2 has only the walk",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347061,
+              "sha256": "8861a434abb8c2823d1d6a77126872516a2a3767b64ea81450af0c5f97eee7cd"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 361479,
+              "sha256": "176f454b5cf129b11e3dfe36c687aa63d2d411047c5b7e5b9ffc45ed61a669fa"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 831340,
+              "sha256": "c550aa116cfc7ab7141fe50de22b7413eaa18864b4ce4d7d7c847fcf7e855ff4"
+            },
+            {
+              "name": "A_Goblin_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187580,
+              "sha256": "1d5803ab42e173325abb3435d3adc35bce7d63e2bd4073377c7f2404aab6824f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "inside the limits of the kit without exceptions: 30 cm and 47 degrees between two frames; toes bend less at the push-off"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Plays at 1.45 for 571 cm/s, the loop closes, standing feet hold the ground, the left hand is clear of the jaw, the club stays in the right hand; inside the limits of the kit without exceptions. Remark: the club swings little.",
+            "date": "2026-12-30T14:23:25.272Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1071,20 +1304,25 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Stooped 30 to 34 degrees, close to WBC2; the feet stay still and the loop closes.",
+            "date": "2026-12-30T13:56:42.977Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
           "id": "v001",
           "created": "2026-12-30T13:49:50.589Z",
           "author": "claude",
-          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (CMU)",
+          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (Quaternius)",
           "basedOn": null,
           "files": [
             {
@@ -1135,12 +1373,73 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:02:40.976Z",
+          "author": "claude",
+          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (Quaternius)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 429024,
+              "sha256": "18845a6667753d02c9dbd037564b75f2aef483cb18ad9dfadbecf0c06f571010"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 513086,
+              "sha256": "ddeb76c1e24b475d79a109cfcc3f5cfc818940d0fd40ad99f42ce3e586ec724e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 880830,
+              "sha256": "e37685eaccc017dc8f4c28b7af1dc4cd739cd3df5198a9aca51ae0f080adf4c5"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 839444,
+              "sha256": "a29a1c6b5f762fdebcf2267757f30e63d3752b128c70f52d77cde97aa088c34a"
+            },
+            {
+              "name": "A_Goblin_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 235868,
+              "sha256": "431e4cdf5699887331c57c177c389322d643068693e53a7e2734afe1d2f32503"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "answers the review of v001; kit/verify.py passes, arms, ears and feet measured on every frame"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Club back over the right shoulder, a step in, ahead at the hit on frame 18; crosses nothing, feet do not slide. Remark: the front foot stands on its heel at the hit.",
+            "date": "2026-12-30T14:12:51.260Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1198,8 +1497,113 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:02:42.523Z",
+          "author": "claude",
+          "note": "Arms and club fly up, he reels back two steps and falls on his face, the club drops ahead of his hand, after sheet d; captured fall-on-face (CMU 90_16)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 364952,
+              "sha256": "6053dd33f26fdcfcfc1d375a0a7ab92480150fdd3030f95de29b72b1c7522e14"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 637502,
+              "sha256": "7061ae3b6f0981c243b7fbf111705b5015708b45a8fcc30a12f0a50911680821"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1124838,
+              "sha256": "32f484baeba03bdba60bd60aa9ef57646e31675f6e4744c6d10f69ba905f8344"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 845920,
+              "sha256": "1d4a662e5b30585ff9ad772e3ba6174c193f571fc58add791cc589f56479b842"
+            },
+            {
+              "name": "A_Goblin_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 249980,
+              "sha256": "e1d0dbc09be29d2ebd9ccc3f68652db61a918eba7f393a063f4ef3586dd34aef"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "answers the review of v001; kit/verify.py passes, arms, ears and feet measured on every frame"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Arms and club fly up, he reels back, falls on his face and lies flat, the club ahead of his hand. Remark: the right upper arm cuts slightly into the head, hidden from the game camera.",
+            "date": "2026-12-30T14:12:51.353Z"
+          }
         }
       ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:57:14.137Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 147814,
+              "sha256": "598d14cbdb032e4ed80f769c8f85152deb466a456046510bbb943d65eeee5947"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 197816,
+              "sha256": "9e76146bfd7f01270136989b84fa2ee01ac25988a98e1a73716e95610f57e63f"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "goblin",
+              "art": "orcs/goblin",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The being of the concept in the pose of WBC2; two arms, believable grip; same technique, light and palette as the set; reads at 60 pixels. Remarks: the club touches the left edge, the gate could show sharpened logs.",
+            "date": "2026-12-30T13:57:14.201Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

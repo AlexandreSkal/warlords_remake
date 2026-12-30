@@ -28,7 +28,7 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `lean-back.json` | Quaternius Universal Animation Library 2, `Idle_Shield_Break`, chest out, leaning back, arms wide (T648) | CC0 1.0 |
 | `knocked-back.json` | Quaternius Universal Animation Library 2, `Hit_Knockback` (T648) | CC0 1.0 |
 | `sword-combo.json` | Quaternius Universal Animation Library 2, `Sword_Regular_Combo`: thrust, cut across, step and chop (T668) | CC0 1.0 |
-| `fall-on-face.json` | CMU 90_16, frames 260 to 500, rears up and falls on his face; `ground=1`, because the actor leapt (T668) | CMU, see below |
+| `fall-on-face.json` | CMU 90_16, frames 260 to 500, rears up and falls on his face; `ground=1 cut=26,52,14 straight=1`, because the actor leapt (T668) | CMU, see below |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"
 (https://ianxmason.github.io/100style, CC BY 4.0) and say it was changed.

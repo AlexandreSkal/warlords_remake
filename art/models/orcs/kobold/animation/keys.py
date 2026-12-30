@@ -10,8 +10,8 @@ REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), f
 STAND = Mocap(LEG, 'brute-stand', frames=48, reach=.75, side=.72, head=0, upright=14, open=8, up=.03); STAND.press = True
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.6, frames=24, reach=1.05, lift=1.1, head=2, upright=-14, open=10)
 RUN = Mocap(LEG, 'athlete-run', 'swing-shoulders-run', mix=.75, frames=15, reach=1.05, head=2, upright=-20, open=12)
-CLAW = Take(LEG, STAND, 'one-hand-chop', [(1, 5), (5, 7), (9, 10), (13, 14), (17, 19), (21, 21.6), (23, 22.6), (25, 24), (27, 25.7), (29, 27.4), (33, 30), (44, 32)], into=(1, 9), out=(31, 44), open=6, wide=(0, .1, .8), step=.05, head=4)
-FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (5, 19), (9, 21), (13, 23.4), (17, 26), (21, 29), (25, 32), (29, 36), (33, 40), (38, 44.5), (42, 50), (52, 50)], into=(1, 14), step=.14, head=-60, open=4)
+CLAW = Take(LEG, STAND, 'one-hand-chop', [(1, 5), (5, 7), (9, 10), (13, 14), (17, 19), (21, 21.6), (23, 22.6), (25, 24), (27, 25.7), (29, 27.4), (33, 30), (44, 32)], into=(1, 9), out=(31, 44), open=6, wide=(0, .1, .8), planted=True, head=4)
+FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (5, 19), (9, 21), (13, 23.4), (17, 26), (21, 29), (25, 32), (29, 36), (33, 40), (38, 44.5), (42, 50), (52, 50)], into=(1, 10), planted=(23, 31), head=-50, open=4)
 LIMITS = {'Run': dict(trunk=.34, spin=60), 'Attack': dict(arm=.75, trunk=.27, spin=65), 'Death': dict(arm=.45, trunk=.30, spin=65)}      # metres and degrees between two frames: a real blow and a real fall, with arms of 93 cm
 on = lambda c: {1: {}, c.frames + 1: {}}
 CLIPS = {
