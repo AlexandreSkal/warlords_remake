@@ -288,8 +288,8 @@
       "title": "Shaman's Hut: quatro lados"
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -374,14 +374,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "An orderly foundation on the plan of the finished hut and vat, same red brick in courses, first posts, scaffold, crane and stock in rows, clear from the game camera",
+            "date": "2026-12-30T17:03:11.150Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -508,14 +513,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four sides show the same site as the sheet, left and right correct, one scale and ground line",
+            "date": "2026-12-30T17:03:11.327Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -600,14 +610,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The walls rise on the same footprint in the same brick and end in courses, doorway, window and fire holes in their final places, bare rafters on their ring, scaffold and crane",
+            "date": "2026-12-30T17:03:11.524Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -734,7 +749,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four sides agree with the sheet and with stage 1; posts, openings and scaffold keep their places",
+            "date": "2026-12-30T17:03:11.861Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"

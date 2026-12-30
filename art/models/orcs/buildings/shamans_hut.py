@@ -146,7 +146,7 @@ def front(b):
     b.horn((-4.75, -4.35, -.15), (-4.12, -4.02, 3.35), .56, (-.14, -.10, 0), 10, 6, "ware", .935, .12)
     b.horn((-.30, -4.45, -.15), (-.58, -4.05, 3.15), .54, (.16, -.10, 0), 10, 6, "ware", .945, .12)
     b.horn((.10, -2.45, .50), (3.55, -4.95, .10), .58, (.25, .12, .38), 10, 7, "ware", .955, .10)      # lies with its root at the wall
-    b.horn((-5.85, -1.25, 1.15), (-7.45, -2.15, .12), .46, (-.25, -.10, .28), 10, 6, "ware", .965)  # grows out of the wall
+    b.horn((-5.85, -1.25, 1.15), (-7.32, -2.15, .12), .46, (-.25, -.10, .28), 10, 6, "ware", .965)  # grows out of the wall
 
 
 def window(b, a, z, wide, high, at):
@@ -263,7 +263,7 @@ def the_kettle(b):
     b.put("iron", tube([a, a + vec(.62, 0, 0)], [.10, .10], 6, "iron", cap="b", cap_mat="iron") + tube([a + vec(.55, 0, .16), a + vec(.55, 0, -.62)], [.10, .09], 6, "iron", cap="ab", cap_mat="iron")
           + tube([a + vec(.50, 0, -.52), a + vec(.90, 0, -.52)], [.07, .07], 6, "iron"), "ware", .84)
     e = a + vec(.85, 0, -.52)
-    b.log(e, e + vec(.50, 0, .02), .15, phase="ware", at=.842, mat="pole", n=8, thin=1.15)
+    b.log(e, e + vec(.36, 0, .02), .15, phase="ware", at=.842, mat="pole", n=8, thin=1.15)
 
 
 def make(level):

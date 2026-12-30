@@ -1274,7 +1274,7 @@
           "building": "basm",
           "name": "Shaman's Hut",
           "how": "part",
-          "own": "wall with holes, cloth, brew, vat and kettle, now in the kit (shaped.py)"
+          "own": "wall with holes, flat stones and cloth (kit/shaped.py), brew and foam (kit/textures.py); vat and kettle are in shamans_hut.py"
         },
         {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"}
       ]
