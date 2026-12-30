@@ -65,14 +65,14 @@ def door(b):
     x0 = C[0] + .15
     b.door((x0, y + .30, 0), (0, -1, 0), 2 * r, high, "daub", .40, True, False)
     b.door((x0, y + .85, 0), (0, -1, 0), 2 * r, high, "daub", .40, True, False)     # as deep as the round wall falls back
-    hour(b, k, .465)                                            # the arch stands before the courses go over it
+    hour(b, k, .375)                                            # the arch stands before the courses go over it
     k = len(b.pieces)
     wide = 2 * r / 5
     for i in range(5):                                          # five planks, no two alike, cut to the arch
-        a, c = -r + i * wide + .02, -r + (i + 1) * wide - .02
+        a, c = -r + i * wide + .01, -r + (i + 1) * wide - .01
         top = [high - r + math.sqrt(max(.02, r * r - min(abs(e), r) ** 2)) - .03 for e in (a, c)]
         d = y + .16 - .05 * (i % 2)
-        lean = .02 * (-1) ** i
+        lean = .008 * (-1) ** i
         ring = [(x0 + a, d, .12), (x0 + c, d, .12), (x0 + c + lean, d, top[1]), (x0 + a + lean, d, top[0])]
         b.slab("pole", ring, .16, "trim", along=(0, 0, 1), solid=False)
     arch = [(x0 - r, 0), (x0 + r, 0)] + [(x0 + r * math.cos(e), high - r + r * math.sin(e)) for e in np.arange(9) * math.pi / 8]
@@ -190,6 +190,10 @@ def yard(b):
         if d > radius(z) + .1:
             edge = i == len(ALONG) - 1
             b.log((x, Y0 - .30, z + .20), (x, Y1 + .28, z + .22), LOG * (.96 if edge else .88), 0, (), "top", mat="pole", n=9)
+        else:                                                    # cut off where the tower stands
+            far = math.sqrt(radius(z) ** 2 - d ** 2) - .25
+            for y, e in ((Y0 - .30, -far), (Y1 + .28, far)):
+                b.log((x, y, z + .20), (x, e, z + .22), LOG * .88, 0, (), "top", mat="pole", n=9)
     hour(b, k, .705)
     k = len(b.pieces)
     for i, x in enumerate(ALONG):
@@ -240,6 +244,8 @@ def foot(b):
             co = [p + o * out[i] - UP * .05, q + e * out[i + 1] - UP * .05, q - e * .08 + UP * high[i + 1], p - o * .08 + UP * high[i]]
             uv = [(long[i], 0), (long[i + 1], 0), (long[i + 1], .8), (long[i], .8)]
             faces += halves(Face(co, uv, None, "mound"))
+            co = [co[3], co[2], q - e * .62 - UP * .02, p - o * .62 - UP * .02]     # its inner side, seen until the walls stand
+            faces += halves(Face(co, [uv[3], uv[2], (long[i + 1], 1.6), (long[i], 1.6)], None, "mound"))
         b.put("mound", faces, "base", .10)
         t = .1
         while t < long[-1] - .1:
@@ -266,4 +272,60 @@ def make(level):
     b.hulls.append([(x, y, 0) for x, y in ring] + [(C[0] + (x - C[0]) * .95, y * .95, 7.6) for x, y in ring])
     b.hulls.append([(C[0] + (x - C[0]) * .85, y * .85, 7.6) for x, y in ring] + [(C[0] + (x - C[0]) * .15, y * .15, 10.7) for x, y in ring])
     b.hull((X0, X1 + .5), (Y0 - .35, Y1 + .35), (0, YARD + .9))
+    return rd.turned_about(b, TURN)
+
+
+def ruin(level):
+    """What is left of a destroyed Battleyard: both walls broken low, the dome of straw fallen into the tower, the grid lying in the yard."""
+    b, g, thick = Building("Battleyard"), np.random.default_rng(6840), .5
+    foot(b)
+    a = np.radians(np.linspace(-66, 250.5, 27))                  # the ring, open at the door
+    top = 1.35 + .75 * np.sin(a * 2.3 + 1) + .35 * np.sin(a * 7.1) + g.uniform(-.25, .25, len(a))
+    top = np.clip(top, .45, 2.6)
+    top[[0, -1]] = 1.9, 1.2
+    faces = []
+    for a0, a1, h0, h1 in zip(a, a[1:], top, top[1:]):
+        at = lambda e, h, off=0.0: vec(C[0] + math.cos(e) * (radius(h) - off), C[1] + math.sin(e) * (radius(h) - off), h)  # noqa: E731
+        f = [at(a0, 0), at(a1, 0), at(a1, h1), at(a0, h0)]
+        q = [at(a0, 0, thick), at(a1, 0, thick), at(a1, h1, thick), at(a0, h0, thick)]
+        uv = np.array([(a0 * 3.6, 0), (a1 * 3.6, 0), (a1 * 3.6, h1), (a0 * 3.6, h0)])
+        faces += [*halves(Face(f, uv, None, "daub")), *halves(Face(q[::-1], uv[::-1], None, "daub")),
+                  *halves(Face([f[3], f[2], q[2], q[3]], [(a0 * 3.6, 0), (a1 * 3.6, 0), (a1 * 3.6, thick), (a0 * 3.6, thick)], None, "brick"))]
+    for e, h, turn in ((a[0], top[0], 1), (a[-1], top[-1], -1)):
+        f = [at(e, 0), at(e, h), at(e, h, thick), at(e, 0, thick)][::turn]
+        faces.append(Face(f, [(0, 0), (0, h), (thick, h), (thick, 0)][::turn], None, "brick"))
+    b.put("brick", faces)
+    for s, (p, q) in enumerate((((X0, Y0), (X1, Y0)), ((X1, Y0), (X1, Y1)), ((X1, Y1), (X0, Y1)))):
+        high = lambda x, s=s: float(np.clip(1.3 + .8 * np.sin(x * 1.1 + s * 2) + .4 * np.sin(x * 3.7 + s), .4, 2.4))  # noqa: E731
+        b.masonry(p, q, 0, high, high=.9, bump=.13, step=1.0)
+    for p in b.pieces:
+        rd.daubed(p)
+    q = np.arange(16) * math.tau / 16
+    q = np.stack([C[0] + np.cos(q) * 3.8, C[1] + np.sin(q) * 3.8, 0 * q + .08], 1)
+    b.put("earth", [Face(q, q[:, :2], None, "earth")], "base")
+    b.box("earth", (X0, X1 - .2), (Y0 + .2, Y1 - .2), (-.1, .10), "base", solid=False)
+    rd.straw_dome(b, (C[0] - .1, C[1] + .3), [(.35, 2.95), (1.15, 2.35), (1.75, 1.45), (2.15, .5)], n=20, seed=4)    # what was the roof
+    for x, y, turn, long, r in ((-4.4, .4, .9, 2.7, .52), (-7.9, -3.4, 2.4, 2.5, .42), (-1.9, -4.6, 5.7, 2.4, .42), (-6.6, 4.6, .3, 1.7, .34)):   # horns
+        d = vec(math.cos(turn), math.sin(turn), 0)
+        z = 2.45 if r > .5 else .36
+        p = vec(x, y, z) - d * long / 2
+        b.horn(p, p + d * long, r, np.cross(UP, d) * long * .16, 8, 5, "top", None, .1, .56, True)
+    for x, y, z, turn, lean, long in ((.6, .4, .75, 12, 7, 5.6), (3.2, 1.4, .62, -18, 5, 6.0), (4.6, -.8, .95, 74, 9, 5.2), (2.0, -1.0, 1.30, 38, 12, 4.8), (6.0, .9, .72, 98, 4, 4.6),
+                                      (3.4, .1, 1.7, -32, 14, 5.0), (3.5, -4.7, .36, 6, 0, 4.4), (8.9, 1.0, .36, 82, 0, 3.8)):      # the logs of the grid
+        d = vec(math.cos(math.radians(turn)) * math.cos(math.radians(lean)), math.sin(math.radians(turn)) * math.cos(math.radians(lean)), math.sin(math.radians(lean)))
+        c = vec(x, y, z)
+        b.log(c - d * long / 2, c + d * long / 2, LOG * .92, 0, (), "top", mat="pole", n=8)
+        b.put("redrope", rope(b, c + d * long * .28, d, LOG * 1.12), "top")
+    for y, h in ((Y0 - .05, 1.7), (Y1 + .05, 2.6)):
+        b.log((X1 + .18, y, -.2), (X1 + .1, y + .08, h), .30, 0, (), "wall", mat="darklog")
+    p, d = vec(C[0] + .8, C[1] - 5.2, .34), unit((1, .25, .06))                                   # the blue board before the door
+    for i in (-.27, .27):
+        s = np.cross(UP, d) * i
+        for f in b.beam("blue", p - d * 1.4 + s, p + d * 1.4 + s, .52, .11, phase="trim", solid=False).faces:
+            f.uv = f.uv[:, ::-1] + (0, .4 * i)
+    for i in range(34):                                                                           # lumps of the walls
+        t, r = g.uniform(0, math.tau), g.uniform(.6, 1.2)
+        x, y = (C[0] + math.cos(t) * 4.2 * r, C[1] + math.sin(t) * 4.2 * r) if i % 2 else (g.uniform(X0 + 1, X1 + .9), g.choice([Y0, Y1]) + g.uniform(-1.1, 1.1))
+        s = g.uniform(.22, .52)
+        b.stone((x, y, .02), (s * 1.3, s, s * .9), "brick", n=5)
     return rd.turned_about(b, TURN)

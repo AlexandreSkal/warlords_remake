@@ -25,7 +25,7 @@ def daubed(piece):
             f.mat = "daub"
 
 
-def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None, turns=5, gap=None):
+def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None, turns=5, gap=None, parts=6):
     """radius(z). at(z): hour of the course that begins at z. gap: (from, to, height), degrees: a doorway in the courses below that height."""
     c, g = np.asarray(c, float), rnd(*c, z0, z1)
     a = np.arange(n + 1) * math.tau / n
@@ -61,7 +61,14 @@ def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None,
             faces.append(Face([ilo[i + 1], ilo[i], ihi[i], ihi[i + 1]], np.array(uv)[[1, 0, 3, 2]], None, mat))
             faces[-1].tint = .45                                 # or an open doorway looks walled up
             faces.append(Face([hi[i], hi[i + 1], ihi[i + 1], ihi[i]], [(u[i], 0), (u[i + 1], 0), (u[i + 1], thick), (u[i], thick)], None, "brick"))
-        b.put("brick", faces, "wall", None if at is None else at(z))
+        if at is None:
+            b.put("brick", faces, "wall")
+            continue
+        turn = [math.atan2(*(f.co.mean(0)[:2] - c)[::-1]) % math.tau for f in faces]
+        for j in range(parts):                                   # laid in lengths, one after the other round the house
+            mine = [f for f, t in zip(faces, turn) if min(parts - 1, int(t / math.tau * parts)) == j]
+            if mine:
+                b.put("brick", mine, "wall", at(z) + .0022 * j)
 
 
 def behind(f, off=.004):
@@ -174,6 +181,9 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
         inn = rows[0] - way * deep + UP * .16
         for i in range(n):                                       # the underside of the edge
             faces.append(Face([inn[i], inn[i + 1], rows[0][i + 1], rows[0][i]], [(a[i] * r0, .3), (a[i + 1] * r0, .3), (a[i + 1] * r0, .04), (a[i] * r0, .04)], None, "straw"))
+        for lo, hi in ((inn, rows[1] - way * .08), (rows[1] - way * .08, rows[2])):     # its inner side, seen until the crown closes it
+            for i in range(n):
+                faces += halves(Face([lo[i + 1], lo[i], hi[i], hi[i + 1]], [(a[i + 1] * r0, .2), (a[i] * r0, .2), (a[i] * r0, .9), (a[i + 1] * r0, .9)], None, "straw"))
         def strand(base, h0, long_, wide, lift):                 # a tuft that hangs, seen from both sides
             x = base + g.uniform(-.5, .5) * math.tau / n
             w = wide / 2 / max(r0, .5)
