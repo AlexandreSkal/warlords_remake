@@ -349,6 +349,14 @@
     "gobshooter": {
       "art": "orcs/gobshooter",
       "painted": true
+    },
+    "ogre": {
+      "art": "orcs/ogre",
+      "painted": true
+    },
+    "wolfrider": {
+      "art": "orcs/wolfrider",
+      "painted": true
     }
   }
 }

@@ -72,6 +72,8 @@ public:
 	int32 Thunders() const { return Thundered; }
 
 	bool IsNight() const;
+	/** A whole new night begins by day, a day by night (Light/Darkness). False when the player fixed the time. */
+	bool Turn();
 	EWarRain Rain() const { return Falls; }
 	/** What a race gains or loses now. */
 	int32 CombatOf(FName Race) const;
@@ -134,6 +136,7 @@ private:
 	FVector4 SaturationWas = FVector4(1, 1, 1, 1), GainWas = FVector4(1, 1, 1, 1);
 
 	EWarTime Chosen = EWarTime::Cycle;
+	double Shift = 0.0;          // seconds the spells of Shamans moved the clock of day and night
 	EWarSky ChosenSky = EWarSky::Turns;
 	EWarRain Falls = EWarRain::None;
 	double RollAt = 0.0;         // seconds of the match

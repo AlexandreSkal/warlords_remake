@@ -34,7 +34,9 @@
     {
       "mechanic": "fear-effect",
       "params": {
-        "effect": "awe"
+        "effect": "awe",
+        "power": 10,
+        "radius": 8
       },
       "note": "Manual: Causes Awe."
     },

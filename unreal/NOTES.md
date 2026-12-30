@@ -693,6 +693,12 @@ A checkout needs the folders `ArcheryRange` to `Tower`, `Palace2` to `Palace5` a
 When a rig changes its bones, delete the folder of that unit in `Content/Warlords` before the import: Unreal adds the new bones to the old skeleton and
 keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight and Knight Lord, whose riders are thrown off since T649).
 
+## Buildings of the Orcs (T667)
+
+Solids by script like those of the Humans, with the same `work.py`, `export.py` and `import_building.py`: `art/models/orcs/buildings/`, how in
+`kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
+`kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
+
 ## Mines: the Ore Mine (T381)
 
 A mine is found on the map, so it is drawn by `AWarMineSite` (`Game/Economy/WarMine.h`), which wears `BP_<Name>`:

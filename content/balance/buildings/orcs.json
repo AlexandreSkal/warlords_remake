@@ -1,0 +1,685 @@
+{
+ "format": "warlords-buildings",
+ "version": 1,
+ "race": "orcs",
+ "name": "Orcs",
+ "units": {"cost": "resources at Merchant skill 10", "buildSeconds": "WBC2 seconds with a builder of Building skill 10", "footprint": "WBC2 tiles, taken as one cell of 2 m each; '.' in shape is a tile units may walk, but no other building may stand on; over: cells the finished model reaches past that, never free for a building"},
+ "notes": "WBC2 baseline (T666), from the same places as humans.json: GameData/*.bui (cost, time, stats, footprint, shape), System/Building.cfg (tiers, production, dependencies), English/Help.cfg (effects, army limit), program 0x4334e0 (research prices and times). The army limit of the Orchold is that of the program (0x620ff8: 5, 10, 15, 20, 30), not the +20 of Help.cfg at level 5. Orc Tower, Bone Wall and Bone Gate are named after content/art/orcs. An id is of one race only, so what every race builds has \"orc-\" before it. Effects are in mechanics/research. Orcs cannot repair (mechanics/repair) and get stone for every building they raze (mechanics/raze-reward).",
+ "buildings": [
+  {
+   "id": "orchold",
+   "name": "Orchold",
+   "code": "BKO0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+   "buildSeconds": 60,
+   "stats": {
+    "hits": 500,
+    "combat": 15,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 10,
+    "depth": 8,
+    "shape": ["...#####..", "..#######.", ".#########", "##########", "##########", "#########.", ".#######..", "..#####..."]
+   },
+   "armyLimitOther": 2,
+   "levels": [
+    {
+     "level": 1,
+     "code": "BKO0",
+     "baseLevel": 0,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "stats": {
+      "hits": 500,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 5
+    },
+    {
+     "level": 2,
+     "code": "BKO1",
+     "baseLevel": 1,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 250},
+     "seconds": 60,
+     "stats": {
+      "hits": 600,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 12,
+      "resistance": 20
+     },
+     "armyLimit": 10
+    },
+    {
+     "level": 3,
+     "code": "BKO2",
+     "baseLevel": 2,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 450},
+     "seconds": 60,
+     "stats": {
+      "hits": 700,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 15
+    },
+    {
+     "level": 4,
+     "code": "BKO3",
+     "baseLevel": 3,
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 800},
+     "seconds": 60,
+     "stats": {
+      "hits": 800,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 20
+    },
+    {
+     "level": 5,
+     "code": "BKO4",
+     "baseLevel": 4,
+     "cost": {"gold": 500, "metal": 500, "crystal": 500, "stone": 800},
+     "seconds": 120,
+     "stats": {
+      "hits": 900,
+      "combat": 15,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 3},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 30
+    }
+   ],
+   "armyLimit": 5,
+   "trains": [
+    {"unit": "kobold", "baseLevel": 1, "requires": []}
+   ],
+   "researches": [
+    {
+     "id": "ogrelord",
+     "name": "Ogrelord",
+     "code": "POGR",
+     "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 100},
+     "seconds": 60,
+     "effect": "Allows Ogres in the Battleyard.",
+     "requires": [],
+     "baseLevel": 3
+    },
+    {
+     "id": "giantlord",
+     "name": "Giantlord",
+     "code": "PGIA",
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 150},
+     "seconds": 60,
+     "effect": "Allows Giants in the Battleyard.",
+     "requires": [],
+     "baseLevel": 5
+    }
+   ],
+   "notes": "Main base, the only building that trains the builder. armyLimit is what an Orchold gives when it is the side's highest (level 1); every further Orchold gives 2. Level costs and seconds are for the step from the level before. A higher level also raises the resource cap by 500."
+  },
+  {
+   "id": "battleyard",
+   "name": "Battleyard",
+   "code": "BABY",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 500,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 2},
+    "view": 15,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 8,
+    "depth": 7,
+    "shape": [".#######", "########", "########", "#######.", "######..", "#####...", ".###...."]
+   },
+   "trains": [
+    {"unit": "orc", "baseLevel": 1, "requires": []},
+    {
+     "unit": "ogre",
+     "baseLevel": 1,
+     "requires": ["ogrelord"]
+    },
+    {
+     "unit": "giant",
+     "baseLevel": 1,
+     "requires": ["giantlord"]
+    },
+    {"unit": "titan-orc", "baseLevel": 5, "requires": [], "limit": 1}
+   ],
+   "researches": [
+    {
+     "id": "no-pain",
+     "name": "No Pain!",
+     "code": "PNOP",
+     "cost": {"gold": 0, "metal": 300, "crystal": 0, "stone": 0},
+     "seconds": 120,
+     "effect": "Orcs take one eighth of the damage of piercing, crushing and slashing missiles.",
+     "requires": []
+    },
+    {
+     "id": "cowards",
+     "name": "Cowards!",
+     "code": "PCOW",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "Orcs do double damage to all missile units.",
+     "requires": []
+    },
+    {
+     "id": "training",
+     "name": "Training",
+     "code": "PTRN",
+     "cost": {"gold": 200, "metal": 200, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "New units start with 10 experience more.",
+     "requires": []
+    },
+    {
+     "id": "thump",
+     "name": "Thump",
+     "code": "PTHU",
+     "cost": {"gold": 0, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 60,
+     "effect": "Ogre damage +10.",
+     "requires": ["ogrelord"]
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Orcs, Ogres and Giants; calls the Titan."
+  },
+  {
+   "id": "goblin-tower",
+   "name": "Goblin Tower",
+   "code": "BAGT",
+   "baseLevel": 1,
+   "requires": [],
+   "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 50},
+   "buildSeconds": 50,
+   "stats": {
+    "hits": 300,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 1, "magic": 2},
+    "view": 18,
+    "resistance": 20,
+    "damage": 20,
+    "damageType": "piercing",
+    "range": 12,
+    "speed": 2
+   },
+   "footprint": {
+    "width": 4,
+    "depth": 4,
+    "shape": ["####", "####", "####", ".##."]
+   },
+   "rules": [
+    {
+     "mechanic": "allowed-targets",
+     "params": {"ground": false, "air": true, "buildings": false},
+     "note": "Help.cfg: vs. air units only."
+    }
+   ],
+   "trains": [
+    {"unit": "goblin", "baseLevel": 1, "requires": []},
+    {
+     "unit": "gobshooter",
+     "baseLevel": 1,
+     "requires": ["battleyard"]
+    }
+   ],
+   "researches": [
+    {
+     "id": "eagle-eye-1",
+     "name": "Eagle Eye (I)",
+     "code": "PRA0",
+     "cost": {"gold": 150, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "View of all units and buildings +2.",
+     "requires": []
+    },
+    {
+     "id": "eagle-eye-2",
+     "name": "Eagle Eye (II)",
+     "code": "PRA1",
+     "cost": {"gold": 250, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 90,
+     "effect": "View +1 more, +3 in all.",
+     "requires": ["eagle-eye-1"]
+    },
+    {
+     "id": "eagle-eye-3",
+     "name": "Eagle Eye (III)",
+     "code": "PRA2",
+     "cost": {"gold": 350, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 120,
+     "effect": "View +1 more, +4 in all.",
+     "requires": ["eagle-eye-2"]
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Trains Goblins and Gobshooters, and shoots by itself at fliers only. Cannot be garrisoned."
+  },
+  {
+   "id": "beast-pit",
+   "name": "Beast Pit",
+   "code": "BABP",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 50, "metal": 0, "crystal": 0, "stone": 125},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 500,
+    "combat": 5,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 4},
+    "view": 12,
+    "resistance": 5
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 6,
+    "shape": [".######", "#######", "#######", "#######", ".######", "..####."]
+   },
+   "trains": [
+    {"unit": "wolfrider", "baseLevel": 2, "requires": []},
+    {"unit": "basilisk", "baseLevel": 2, "requires": []}
+   ],
+   "researches": [
+    {
+     "id": "wolfpack-1",
+     "name": "Wolfpack (I)",
+     "code": "PWF0",
+     "cost": {"gold": 0, "metal": 0, "crystal": 120, "stone": 120},
+     "seconds": 60,
+     "effect": "Wolfrider speed +2.",
+     "requires": []
+    },
+    {
+     "id": "wolfpack-2",
+     "name": "Wolfpack (II)",
+     "code": "PWF1",
+     "cost": {"gold": 0, "metal": 0, "crystal": 200, "stone": 200},
+     "seconds": 90,
+     "effect": "Wolfrider speed +2 more, +4 in all.",
+     "requires": ["wolfpack-1"]
+    },
+    {
+     "id": "wolfpack-3",
+     "name": "Wolfpack (III)",
+     "code": "PWF2",
+     "cost": {"gold": 0, "metal": 0, "crystal": 300, "stone": 300},
+     "seconds": 120,
+     "effect": "Wolfrider speed +2 more, +6 in all.",
+     "requires": ["wolfpack-2"]
+    },
+    {
+     "id": "rabies",
+     "name": "Rabies",
+     "code": "PRAB",
+     "cost": {"gold": 0, "metal": 0, "crystal": 200, "stone": 0},
+     "seconds": 60,
+     "effect": "Wolfriders pass on Disease with their blows.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Wolfriders and Basilisks."
+  },
+  {
+   "id": "hovel",
+   "name": "Hovel",
+   "code": "BPOH",
+   "baseLevel": 2,
+   "requires": [],
+   "cost": {"gold": 50, "metal": 0, "crystal": 0, "stone": 50},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 250,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 1, "magic": 3},
+    "view": 12,
+    "resistance": 10
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 3,
+    "shape": [".####", ".####", ".###."]
+   },
+   "trains": [],
+   "researches": [],
+   "armyLimit": 3,
+   "notes": "Only for the army limit."
+  },
+  {
+   "id": "prison",
+   "name": "Prison",
+   "code": "BAPR",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 600,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 3},
+    "view": 8,
+    "resistance": 10
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 7,
+    "shape": ["..###..", ".#####.", "#######", "#######", "#######", ".######", "..####."]
+   },
+   "trains": [
+    {"unit": "troll", "baseLevel": 3, "requires": []}
+   ],
+   "researches": [
+    {
+     "id": "slavehorde",
+     "name": "Slavehorde",
+     "code": "PSLH",
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 0},
+     "seconds": 60,
+     "effect": "A Prison may call up to 10 Thralls at once, for 25 gold each.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Trolls. The numbers of the call are in mechanics/instant-summons."
+  },
+  {
+   "id": "shamans-hut",
+   "name": "Shaman's Hut",
+   "code": "BASM",
+   "baseLevel": 4,
+   "requires": [],
+   "cost": {"gold": 0, "metal": 0, "crystal": 125, "stone": 125},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 500,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 3, "magic": 2},
+    "view": 12,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 7,
+    "depth": 5,
+    "shape": [".######", "#######", "######.", "####...", ".###..."]
+   },
+   "trains": [
+    {"unit": "goblin-shaman", "baseLevel": 4, "requires": []}
+   ],
+   "researches": [
+    {
+     "id": "shaman",
+     "name": "Shaman",
+     "code": "PSHA",
+     "cost": {"gold": 100, "metal": 0, "crystal": 400, "stone": 100},
+     "seconds": 60,
+     "effect": "Goblin Shaman damage +10; allows Totems.",
+     "requires": []
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "Goblin Shamans."
+  },
+  {
+   "id": "orc-eyrie",
+   "name": "Eyrie",
+   "code": "BAE0",
+   "baseLevel": 3,
+   "requires": [],
+   "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 300,
+    "combat": 10,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+    "view": 15,
+    "resistance": 20
+   },
+   "footprint": {
+    "width": 5,
+    "depth": 3,
+    "shape": [".###.", "#####", ".###."],
+    "over": {"front": 0.3, "back": 0.7}
+   },
+   "levels": [
+    {
+     "level": 1,
+     "code": "BAE0",
+     "baseLevel": 3,
+     "cost": {"gold": 100, "metal": 0, "crystal": 0, "stone": 200},
+     "seconds": 45,
+     "stats": {
+      "hits": 300,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 2
+    },
+    {
+     "level": 2,
+     "code": "BAE1",
+     "baseLevel": 4,
+     "cost": {"gold": 300, "metal": 0, "crystal": 0, "stone": 300},
+     "seconds": 60,
+     "stats": {
+      "hits": 400,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 15,
+      "resistance": 20
+     },
+     "armyLimit": 3
+    },
+    {
+     "level": 3,
+     "code": "BAE2",
+     "baseLevel": 5,
+     "cost": {"gold": 500, "metal": 0, "crystal": 0, "stone": 500},
+     "seconds": 90,
+     "stats": {
+      "hits": 500,
+      "combat": 10,
+      "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 2, "magic": 2},
+      "view": 18,
+      "resistance": 20
+     },
+     "armyLimit": 4
+    }
+   ],
+   "trains": [
+    {"unit": "giant-bat", "baseLevel": 3, "requires": [], "level": 1},
+    {"unit": "harpy", "baseLevel": 4, "requires": [], "level": 2},
+    {"unit": "dragon", "baseLevel": 5, "requires": [], "level": 3}
+   ],
+   "researches": [
+    {
+     "id": "harpy-hag",
+     "name": "Harpy Hag",
+     "code": "PHAG",
+     "cost": {"gold": 100, "metal": 0, "crystal": 200, "stone": 0},
+     "seconds": 60,
+     "effect": "Harpy combat +3.",
+     "requires": [],
+     "baseLevel": 4,
+     "level": 2
+    }
+   ],
+   "armyLimit": 2,
+   "notes": "The Eyrie all races share, art too, with Giant Bats and Harpies."
+  },
+  {
+   "id": "totem",
+   "name": "Totem",
+   "code": "BWTP",
+   "baseLevel": 0,
+   "requires": ["shaman"],
+   "cost": {"gold": 0, "metal": 0, "crystal": 80, "stone": 40},
+   "buildSeconds": 50,
+   "stats": {
+    "hits": 150,
+    "combat": 15,
+    "armor": {"piercing": 4, "crushing": 3, "slashing": 4, "fire": 2, "magic": 4},
+    "view": 15,
+    "resistance": 20,
+    "damage": 50,
+    "damageType": "magic",
+    "range": 12,
+    "speed": 4
+   },
+   "footprint": {"width": 3, "depth": 2},
+   "rules": [
+    {
+     "mechanic": "allowed-targets",
+     "params": {"ground": false, "air": true, "buildings": false},
+     "note": "Help.cfg: vs. air units only."
+    }
+   ],
+   "trains": [],
+   "researches": [],
+   "armyLimit": 1,
+   "notes": "Lightning at fliers only. Cannot be garrisoned."
+  },
+  {
+   "id": "orc-tower",
+   "name": "Orc Tower",
+   "code": "BWTO",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 200, "metal": 0, "crystal": 0, "stone": 350},
+   "buildSeconds": 45,
+   "stats": {
+    "hits": 350,
+    "combat": 13,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 15,
+    "resistance": 20,
+    "damage": 30,
+    "damageType": "crushing",
+    "range": 12,
+    "speed": 1
+   },
+   "footprint": {
+    "width": 3,
+    "depth": 3,
+    "shape": [".#.", "###", ".#."]
+   },
+   "garrison": 4,
+   "heroBuilds": false,
+   "trains": [],
+   "researches": [],
+   "armyLimit": 2,
+   "notes": "Shoots ground and air. Holds up to 4 small or medium land units that raise its values. Only builders build it, not the Hero (Tips.txt)."
+  },
+  {
+   "id": "orc-wall",
+   "name": "Bone Wall",
+   "code": "BWE0",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 40},
+   "buildSeconds": 15,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {"width": 2, "depth": 2},
+   "wall": {"of": "stone", "walkway": 210},
+   "codes": ["BWE0", "BWE1", "BWE2"],
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "The wall of the evil races (BWE0) of WBC2."
+  },
+  {
+   "id": "orc-wall-gate",
+   "name": "Bone Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 160},
+   "buildSeconds": 50,
+   "stats": {
+    "hits": 600,
+    "combat": 20,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 4, "fire": 4, "magic": 3},
+    "view": 5,
+    "resistance": 20
+   },
+   "footprint": {"width": 4, "depth": 2},
+   "wall": {"of": "stone", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "The wall of the evil races (BWE0) of WBC2."
+  },
+  {
+   "id": "orc-rampart",
+   "name": "Rampart",
+   "code": "BWRA",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 20, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 10,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {"width": 2, "depth": 2},
+   "wall": {"of": "wood"},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "The rampart, the same for all races (BWRA) of WBC2."
+  },
+  {
+   "id": "orc-rampart-gate",
+   "name": "Rampart Gate",
+   "baseLevel": 0,
+   "requires": [],
+   "cost": {"gold": 80, "metal": 0, "crystal": 0, "stone": 0},
+   "buildSeconds": 30,
+   "stats": {
+    "hits": 300,
+    "combat": 8,
+    "armor": {"piercing": 4, "crushing": 4, "slashing": 3, "fire": 1, "magic": 2},
+    "view": 8,
+    "resistance": 5
+   },
+   "footprint": {"width": 4, "depth": 2},
+   "wall": {"of": "wood", "gate": true},
+   "trains": [],
+   "researches": [],
+   "armyLimit": 0,
+   "notes": "The rampart, the same for all races (BWRA) of WBC2."
+  }
+ ]
+}

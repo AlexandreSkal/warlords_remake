@@ -71,6 +71,7 @@
     "/Game/Warlords/Reaver/BP_ReaverUnit": "barbarians/reaver",
     "/Game/Warlords/Thrall/BP_ThrallUnit": "barbarians/thrall",
     "/Game/Warlords/Goblin/BP_GoblinUnit": "orcs/goblin",
-    "/Game/Warlords/Kobold/BP_KoboldUnit": "orcs/kobold"
+    "/Game/Warlords/Kobold/BP_KoboldUnit": "orcs/kobold",
+    "/Game/Warlords/Wolfrider/BP_WolfriderUnit": "orcs/wolfrider"
   }
 }

@@ -5,6 +5,31 @@
   "unit": "goblin-shaman",
   "name": "Goblin Shaman",
   "unitId": "goblin-shaman",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:42.604Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:42.712Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:42.860Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:43.031Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:07:53.575Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -264,28 +289,6 @@
         }
       ],
       "title": "Staff"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:42.604Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:42.712Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:42.860Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:43.031Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

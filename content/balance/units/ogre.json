@@ -33,5 +33,16 @@
     "crystal": 0,
     "stone": 100
   },
+  "rules": [
+    {
+      "mechanic": "allowed-targets",
+      "params": {
+        "ground": true,
+        "air": true,
+        "buildings": true
+      },
+      "note": "Manual: Can attack fliers."
+    }
+  ],
   "notes": "WBC2 baseline from AOJX (game record; manual for view, build time and army points). Manual: Can attack fliers."
 }

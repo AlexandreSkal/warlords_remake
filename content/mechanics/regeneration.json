@@ -12,6 +12,12 @@
       "type": "number",
       "default": 18,
       "description": "Seconds for one hit on a side without a hero."
+    },
+    {
+      "id": "times",
+      "type": "number",
+      "default": 1,
+      "description": "Times as fast as others: 4 for a Troll."
     }
   ],
   "tables": [
@@ -42,5 +48,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program (T250, heroes.json). Only the four rows found are given; between them the lower one counts. Faster Trolls, Undead only at night and the regeneration research are not built."
+  "notes": "WBC2 program (T250, heroes.json). Only the four rows found are given; between them the lower one counts. Trolls: rule `regeneration` with times (T666). Undead only at night and the regeneration research are not built."
 }

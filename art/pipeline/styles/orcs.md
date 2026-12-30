@@ -103,6 +103,8 @@ Orchold, and put an orc of 3.7 m beside it when you check doors and stairs. An o
 | Totem | 3 x 2.5 x 6 m | 6 x 5 x 12 m |
 | Bone Walls, block / piece | 2 x 2 x 2.8 / 2 x 1 x 2.4 m | 4 x 4 x 5.6 / 4 x 2 x 4.8 m |
 
+The Orchold of level 1 measures 18.5 x 17.4 m with its boulders: narrower than the plot of 20 on purpose, the brick house of level 2 takes the rest.
+
 The footprint in cells comes from the balance file of the buildings; when it disagrees with this table, the footprint wins.
 
 ### Stages
@@ -116,7 +118,8 @@ with rope and one crane of logs. Straw, hide, horns and skulls come last, in sta
 - `views/body`, `views/level-2`, `views/level-3` of the Orchold and `views/body` of the Shaman's Hut are partly mirrored: draw them again
   before the 3D; the sheet counts.
 - The sheets of the Orchold 2 to 5 have no view from behind.
-- In the side views of the Orchold 4 and 5 the terrace stands out in front of the wing; on the sheet their fronts are flush. The sheet counts.
+- The front drawing of the Orchold 2 to 5 shows terrace and wing flush; their corner views and WBC2 show the terrace standing out, with
+  shields round its corner. The model follows those two (reviewer of T667).
 - The Gobshooter has no right side of its own; the crank is missing there.
 - The blue is turquoise on the Hovel, Goblin Tower and Battleyard and violet on the walls: use #2F5FA8 in the models.
 - The Orc has a strip of cloth on both wrists in the T-pose; right is the sheet, only his right wrist.

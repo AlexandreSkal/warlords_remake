@@ -239,6 +239,14 @@
         [
           "gobshooter",
           "goblin"
+        ],
+        [
+          "orc-tower",
+          "rock"
+        ],
+        [
+          "totem",
+          "lightning"
         ]
       ]
     },
@@ -314,5 +322,5 @@
       ]
     }
   ],
-  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Arrows fly at 28 cells a second and not at the 40 of WBC2, so that they are seen (owner, 2026-12-29, T640). The runestone is the shot of the RuneLord, in all its numbers the fire that WBC2 gives him; only its look is a stone (T640). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon in the corner of its mouth, which holds still while it pours (T515, T586), the magic of the Titan at the hammer of the king (T571). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball. The lightning of the Titan (T582) is magic that strikes at once, in a straight line (200 cells a second; WBC2 draws strands from the shooter to the target, 0x535d70); the lightning-ball is what flies out of him when he dies (death-explosion). The ice is a shard of Hand of Ice (T662); its speed is ours. The goblin of the Gobshooter (T675) flies at 7 cells a second and bursts as a stone, as in WBC2; he leaves where the last frame of him in the clip ends. In WBC2 one in eight survives a landing on free ground: not built, the owner decides."
+  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Arrows fly at 28 cells a second and not at the 40 of WBC2, so that they are seen (owner, 2026-12-29, T640). The runestone is the shot of the RuneLord, in all its numbers the fire that WBC2 gives him; only its look is a stone (T640). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon in the corner of its mouth, which holds still while it pours (T515, T586), the magic of the Titan at the hammer of the king (T571). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball. The lightning of the Titan (T582) is magic that strikes at once, in a straight line (200 cells a second; WBC2 draws strands from the shooter to the target, 0x535d70); the lightning-ball is what flies out of him when he dies (death-explosion). The ice is a shard of Hand of Ice (T662); its speed is ours. The goblin is what a Gobshooter throws (T666); he leaves where the last frame of him in its clip shows him, and flies as a goblin and not as a stone (T675)."
 }

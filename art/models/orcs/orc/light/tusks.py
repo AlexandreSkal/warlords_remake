@@ -36,7 +36,7 @@ if mode == 'out':
         t = np.array(out); z = t[:, 2]; t = np.stack([np.polyval(np.polyfit(z, t[:, k], 2), z) for k in range(4)], 1); t[:, 2] = z; t[:, 3] = np.minimum.accumulate(t[:, 3]); made.append(t.tolist()); print('tusk', side, len(p), t.round(4).tolist())
         gone = [v for v in seen if v.is_valid and v.co.z > FROM and v.co.z < .398 and (lambda c, r: np.hypot(v.co.x - c[0], v.co.y - c[1]) < r * 1.2 + .0012)([np.interp(v.co.z, z, t[:, k]) for k in (0, 1)], np.interp(v.co.z, z, t[:, 3]))]
         bmesh.ops.delete(bm, geom=gone, context='VERTS'); print('taken off', len(gone))
-    skin = min((v for v in seen if v.is_valid and v.link_loops and seen[v][1] > 1.05 * seen[v][0] and seen[v][1] > .25), key=lambda v: abs(v.co.z - .385) + abs(abs(v.co.y) - .046)).link_loops[0][uv].uv.copy()
+    skin = min(next(q for k in (1.05, .97) if (q := [v for v in seen if v.is_valid and v.link_loops and seen[v][1] > k * seen[v][0] and seen[v][1] > .25])), key=lambda v: abs(v.co.z - .385) + abs(abs(v.co.y) - .046)).link_loops[0][uv].uv.copy()
     edge = [e for e in bm.edges if e.is_boundary]; new = bmesh.ops.holes_fill(bm, edges=edge, sides=0)['faces']; new = bmesh.ops.triangulate(bm, faces=new)['faces'];
     for f in new:
         for l in f.loops: l[uv].uv = skin

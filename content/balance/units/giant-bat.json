@@ -22,7 +22,7 @@
     "view": "very-long",
     "setupPoints": 1,
     "buildTime": 10,
-    "armyPoints": 1
+    "armyPoints": 0.5
   },
   "damageType": "piercing",
   "armor": {

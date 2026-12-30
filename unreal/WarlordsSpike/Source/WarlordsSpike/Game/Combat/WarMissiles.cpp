@@ -85,6 +85,7 @@ void UWarMissiles::Strike(FWarShot& Shot, UWarBody& Body, float Share)
 	if (Damage > 0)
 	{
 		Body.Hurt(FMath::Max(FMath::FloorToInt32(Damage * Share + UE_KINDA_SMALL_NUMBER), 1), Shot.Shooter.Get());
+		Combat->Follow(Shot.By, Shot.Side, Body);
 	}
 }
 
@@ -174,6 +175,15 @@ void UWarMissiles::Land(FWarShot& Shot)
 	if (Hit)
 	{
 		Strike(Shot, *Hit);
+	}
+	else if (Shot.By.Arms && Shot.By.Arms->RiderOneIn > 0 && Shot.Side != War::Neutral && Match->Dice.RandRange(1, Shot.By.Arms->RiderOneIn) == 1)
+	{
+		bool bFree = true;
+		Combat->Near(Shot.To, StrayLanding, [&](UWarBody&) { bFree = false; });
+		if (bFree)
+		{
+			Match->SpawnUnit(Shot.By.Arms->Rider, Shot.Side, Shot.To, (Shot.To - Shot.From).Rotation().Yaw);
+		}
 	}
 	if (Shot.Kind->bBursts || Shot.Kind->Around > 0)
 	{

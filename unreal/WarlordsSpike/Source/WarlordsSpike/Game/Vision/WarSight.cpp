@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Computer/WarVictory.h"
@@ -178,7 +179,9 @@ float UWarSight::Of(const UWarBody& Body)
 	static const FWarTable* Classes = SightTable(TEXT("sight-class"));
 	static const FWarTable* Numbers = SightTable(TEXT("sight-number"));
 	static const float Usual = Classes ? Classes->At(TEXT("average")) * War::Cell : 0.f;
-	if (const UWarUnit* Unit = Cast<UWarUnit>(&Body))
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	const int32 More = Body.GetWorld()->GetSubsystem<UWarBuildings>()->LearnedView(Body.GetSide(), Unit != nullptr);
+	if (Unit)
 	{
 		static TMap<FName, float> Known;
 		const FName View = Unit->UnitType().View;
@@ -187,10 +190,13 @@ float UWarSight::Of(const UWarBody& Body)
 			return Usual;
 		}
 		const float* Found = Known.Find(View);
-		return Found ? *Found : Known.Add(View, Classes ? Classes->At(View.ToString()) * War::Cell : 0.f);
+		const float Own = Found ? *Found : Known.Add(View, Classes ? Classes->At(View.ToString()) * War::Cell : 0.f);
+		static const FWarTable* Views = SightTable(TEXT("unit-view"));
+		const float Number = More > 0 && Views && Numbers ? Views->At(Unit->Type.ToString()) : 0.f;
+		return Number > 0.f ? FMath::Max(Own, float(Numbers->At(double(Number + More))) * War::Cell) : Own;
 	}
 	const UWarBuilding* Building = Cast<UWarBuilding>(&Body);
-	return Building && Numbers ? Numbers->At(double(Building->Plan().At(Building->Level).View)) * War::Cell : Usual; // a mine
+	return Building && Numbers ? Numbers->At(double(Building->Plan().At(Building->Level).View + More)) * War::Cell : Usual; // a mine
 }
 
 bool UWarSight::IsOverCliff(FIntPoint Eye, float Ground, FIntPoint To) const

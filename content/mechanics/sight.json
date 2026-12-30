@@ -108,7 +108,81 @@
           19
         ]
       ]
+    },
+    {
+      "id": "unit-view",
+      "name": "View number of units, for sides that raise it by research",
+      "columns": [
+        "Unit",
+        "View"
+      ],
+      "rows": [
+        [
+          "kobold",
+          7
+        ],
+        [
+          "goblin",
+          15
+        ],
+        [
+          "gobshooter",
+          8
+        ],
+        [
+          "orc",
+          3
+        ],
+        [
+          "ogre",
+          7
+        ],
+        [
+          "giant",
+          14
+        ],
+        [
+          "troll",
+          11
+        ],
+        [
+          "wolfrider",
+          7
+        ],
+        [
+          "goblin-shaman",
+          12
+        ],
+        [
+          "titan-orc",
+          8
+        ],
+        [
+          "orc-hero",
+          7
+        ],
+        [
+          "basilisk",
+          7
+        ],
+        [
+          "harpy",
+          7
+        ],
+        [
+          "giant-bat",
+          15
+        ],
+        [
+          "dragon",
+          15
+        ],
+        [
+          "thrall",
+          7
+        ]
+      ]
     }
   ],
-  "notes": "Prototype distances (godot-final:simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31)."
+  "notes": "Prototype distances (godot-final:simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31). A research adds to the View number (T666); a unit without a row in unit-view gains none."
 }

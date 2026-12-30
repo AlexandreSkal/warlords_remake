@@ -75,11 +75,14 @@ namespace
 			{TEXT("doomstones"), TEXT("Lifts {2} stones and hurls them at the nearest enemy within {1} m. Each does {0} damage to the first it meets")},
 			{TEXT("stonecall"), TEXT("Calls a creature to fight at his side. It takes room in the army")},
 			{TEXT("heal-group"), TEXT("Heals {0} hits of each friend within {1} m")},
-			{TEXT("cure"), TEXT("Frees friends within {1} m from terror, awe and chaos, and guards them for a while")},
+			{TEXT("cure"), TEXT("Frees friends within {1} m from terror, awe, chaos, poison and disease, and guards them from fear for a while")},
 			{TEXT("ring-of-fire"), TEXT("Fire rolls outwards {1} m and does {0} damage to each enemy it passes")},
 			{TEXT("resist-fire"), TEXT("Friends within {1} m take no damage from fire for {3} minutes")},
 			{TEXT("hand-of-ice"), TEXT("Throws a shard of ice at each enemy within {1} m. Each does {0} damage to the first it meets")},
-			{TEXT("drain-mana"), TEXT("Takes {0} mana from each enemy within {1} m who has any")}};
+			{TEXT("drain-mana"), TEXT("Takes {0} mana from each enemy within {1} m who has any")},
+			{TEXT("lightning"), TEXT("Lightning strikes every enemy unit within {1} m. It does {0} damage to each")},
+			{TEXT("berserker"), TEXT("Friends within {1} m go wild for {3} minutes: {0} Combat more and faster, but they hunt by themselves and lose a hit each second")},
+			{TEXT("light-darkness"), TEXT("Turns day into night, or night into day")}};
 		return FString::Format(*Texts.FindRef(Spell), {Row[3], FString::Printf(TEXT("%.0f"), FCString::Atof(*Row[4]) * War::Cell / 100.f), Row[5], FString::Printf(TEXT("%.0f"), FCString::Atof(*Row[6]) / 60.f)});
 	}
 
@@ -171,7 +174,7 @@ namespace
 	{
 		const FName Dread = Combat(Match).Dread(Unit);
 		const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
-		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
+		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Combat(Match).Berserk(Unit) ? FString(TEXT("Berserk")) : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
 	}
 
 	/** What day, night and rain give or take stands beside it. */
@@ -196,6 +199,11 @@ namespace
 		if (Type.Range)
 		{
 			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+		}
+		if (const FName Ill = Combat(Match).Illness(Unit); !Ill.IsNone())
+		{
+			const int32 Less = Combat(Match).Weakened(Unit);
+			Panel.Lines.Add({TEXT("Health"), Ill == TEXT("poison") ? FString(TEXT("Poisoned")) : FString::Printf(TEXT("Diseased (-%d)"), Less)});
 		}
 		if (Panel.bHero)
 		{
@@ -485,7 +493,9 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("build"), TEXT("Build"), EKeys::B, TEXT("build"), TEXT("Choose a building"));
 			Add(TEXT("walls"), TEXT("Walls and towers"), EKeys::W, TEXT("walls"), TEXT("Choose a wall, a tower or a mortar"));
-			Add(TEXT("repair"), TEXT("Repair"), EKeys::E, TEXT("repair"), TEXT("Click a damaged building or an unfinished site"));
+			const AWarSide* Owner = Match.Side(Side);
+			const bool bNever = Owner && !UWarBuildings::NeverRepairs(Owner->Race).IsEmpty();
+			Add(TEXT("repair"), bNever ? TEXT("Go on building") : TEXT("Repair"), EKeys::E, TEXT("repair"), bNever ? TEXT("Click an unfinished site") : TEXT("Click a damaged building or an unfinished site"));
 		}
 		const TArray<UWarUnit*> Converters = Own.FilterByPredicate([&](const UWarUnit* Unit) { return Economy(Match).CanConvert(*Unit); });
 		if (!Converters.IsEmpty())
@@ -514,6 +524,14 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("produce"), TEXT("Produce"), EKeys::K, TEXT("produce"), TEXT("Units and researches"));
 		}
+		if (const FName What = UWarBuildings::CallOf(Own1->Type); !What.IsNone())
+		{
+			const FWarOffer* Known = Plan.Research(What);
+			FWarButton& Call = Add(*What.ToString(), Known ? *Known->Name : *What.ToString(), EKeys::S, TEXT("produce"), TEXT(""));
+			Call.Text = FString::Printf(TEXT("%d units come at once, as many as the army has room for"), Works(Match).CallCount(*Own1, What));
+			Call.Price = Works(Match).CallPrice(*Own1, What);
+			Call.Why = Works(Match).WhyNotCall(*Own1, What);
+		}
 		if (UWarTrade::IsPost(Own1->Type))
 		{
 			FWarButton& Trade = Add(TEXT("trade"), TEXT("Trade"), EKeys::T, TEXT("trade"), TEXT("Change one resource into another"));
@@ -535,7 +553,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("unload"), TEXT("Come down"), EKeys::O, TEXT("unload"), TEXT("All on this wall come down; a click on one brings down that one")).Why = Crew(Match, *Own1).IsEmpty() ? TEXT("Nobody is up. Send units that shoot with a right click on it") : TEXT("");
 		}
-		if (Own1->Hits < Own1->MaxHits)
+		if (Own1->Hits < Own1->MaxHits && UWarBuildings::NeverRepairs(Match.Side(Side)->Race).IsEmpty())
 		{
 			for (const bool bFast : {false, true})
 			{
@@ -797,6 +815,10 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
 			const UWarUnit* By = Caster(Match, Selection, Spell);
 			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
 			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();
+			if (Spell == TEXT("light-darkness") && Match.GetWorld()->GetSubsystem<UWarWeather>()->Time() != EWarTime::Cycle)
+			{
+				Card.Why = TEXT("The settings hold the time of day");
+			}
 		});
 	}
 	GiveKeys(Cards);
