@@ -2,6 +2,8 @@
 
 blender -b --factory-startup -P mend_paint.py -- <body-high.glb> <body-light.glb> <out.glb>
 Every ivory or blue texel looks for the nearest point of the high model that faces its way. Where one is ivory or blue and the other is not, it takes the colour of that point and a flat relief.
+Round the tusks the colour does not decide: every texel there belongs to what is nearer in the high model, tusk or skin, and takes the paint of that,
+for the rim of a wrong patch is mixed with skin and stayed as a pale line (the reviewer, v002).
 """
 import json, struct, sys
 import numpy as np
@@ -56,13 +58,34 @@ where = np.zeros((s, s, 3)); facing = np.zeros((s, s, 3)); used = np.zeros((s, s
 for t in range(len(f)):
     c = uv[f[t]] * s; x0, y0 = np.maximum(np.floor(c.min(0)).astype(int) - 3, 0); x1, y1 = np.minimum(np.ceil(c.max(0)).astype(int) + 3, s); a = np.c_[c, np.ones(3)]
     if abs(np.linalg.det(a)) < 1e-6: continue
-    gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); w = np.stack([gx, gy, np.ones(gx.shape)], -1) @ np.linalg.inv(a); inside = (w > -1e-6).all(-1); near = (w > -3 / max(1, np.ptp(c))).all(-1) & (inside | ~used[y0:y1, x0:x1])
-    where[y0:y1, x0:x1][near] = np.clip(w[near], 0, 1) @ v[f[t]]; facing[y0:y1, x0:x1][near] = n[t]; used[y0:y1, x0:x1] |= near
+    gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); w = np.stack([gx, gy, np.ones(gx.shape)], -1) @ np.linalg.inv(a); inside = (w > -1e-6).all(-1)
+    where[y0:y1, x0:x1][inside] = w[inside] @ v[f[t]]; facing[y0:y1, x0:x1][inside] = n[t]; used[y0:y1, x0:x1] |= inside
 first = used & (blue(col.astype(float)) | ivory(col.astype(float))); ask = wider(wider(wider(first))) & used; p, g = where[ask], facing[ask]; k = np.empty(len(p), int)
 for i, (x, y) in enumerate(zip(p, g)):
     found = [j for _, j, _ in tree.find_n(x, 12)]; k[i] = next((j for j in found if way[j] @ y > .1), found[0])
 true = paint[k]; have = col[ask].astype(float); fit = ~blue(true) & ~ivory(true); bad = np.zeros((s, s), bool); bad[ask] = (blue(have) | ivory(have)) & fit        # only paint that does not belong: rust on the cloth stays
 new = np.zeros((s, s), bool); new[ask] = wider(wider(bad))[ask] & fit; print('texels mended', int(new.sum()), 'of', int(used.sum())); col[new] = true[new[ask]].round().astype(np.uint8); rel[new] = (128, 128, 255)
+
+
+def tree_of(who):
+    t = KDTree(len(who))
+    for i in who: t.insert(points[i], i)
+    t.balance(); return t
+
+
+face = (points[:, 0] > .09) & (points[:, 1] > .18) & (points[:, 1] < .30) & (abs(points[:, 2]) < .07); bone = face & (paint[:, 0] > 150) & (paint[:, 1] > 118) & (paint[:, 2] > 75)
+tusk, skin = tree_of(np.flatnonzero(face & bone)), tree_of(np.flatnonzero((points[:, 0] > .02) & ~bone & ~blue(paint))); count = 0
+for r, c in np.argwhere(used & (where[..., 0] > .04) & (where[..., 1] > .19) & (where[..., 1] < .28) & (abs(where[..., 2]) < .06)):
+    _, i, a = tusk.find(where[r, c]); _, j, e = skin.find(where[r, c])
+    pale = ivory(col[r, c].astype(float)) or col[r, c].astype(int).sum() > paint[j].sum() + 40
+    if a < e and not ivory(col[r, c].astype(float)): col[r, c] = paint[i].round(); count += 1
+    elif a >= e and pale: col[r, c] = paint[j].round(); rel[r, c] = (128, 128, 255); count += 1
+print('texels round the tusks', count)
+filled = used.copy()
+for _ in range(4):                                                               # the margin round every patch once more, from the mended texels: the renderer mixes it in at the seams
+    sums, seen = np.zeros((s, s, 3)), np.zeros((s, s, 1))
+    for move in ((1, 0), (-1, 0), (0, 1), (0, -1)): k = np.roll(filled, move, (0, 1))[..., None]; sums += np.roll(col, move, (0, 1)) * k; seen += k
+    ring = ~filled & (seen[..., 0] > 0); col[ring] = (sums[ring] / seen[ring]).round(); filled |= ring
 
 
 def png(a):

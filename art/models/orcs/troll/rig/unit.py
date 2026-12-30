@@ -34,6 +34,12 @@ def swing(x, y, z):
     t = ramp(-z, -.96, -.66) * .95; r = ramp(x, -.17, .17); return dict(pelvis=1 - t, thigh_l=t * r, thigh_r=t * (1 - r))
 
 
+def under(x, y, z):
+    """The skin right under the band: at the hem it moves as the cloth does, 14 cm lower as the thigh, or the two tear apart in a lunge (the reviewer, v001)."""
+    s = swing(x, y, z); t = ramp(-z, -.80, -.64) * np.ones_like(x); left = ramp(x, -.09, .09)                  # and soft from one thigh to the other in the crotch
+    return dict(pelvis=s['pelvis'] * (1 - t), thigh_l=s['thigh_l'] * (1 - t) + t * left, thigh_r=s['thigh_r'] * (1 - t) + t * (1 - left))
+
+
 def foot(x, y, z):
     """A thick foot: the instep goes with the foot up to where the shin begins, the toes alone with the ball."""
     left = (x > 0) * 1.; c = ramp(z + .6 * np.minimum(y + .02, 0), .100, .220); b = ramp(-y, .150, .220) * (1 - c); f = 1 - b - c
@@ -42,7 +48,7 @@ def foot(x, y, z):
 
 def throat(x, y, z):
     """From the chest up to the jaw, without the face: the skin that opens when he looks up out of his stoop."""
-    return (abs(x) < .27) & (y < -.03) & (z > 1.26) & (z < 1.56) & ~((y < -.245) & (z > 1.42))
+    return (abs(x) < .27) & (y < -.03) & (z > 1.26) & (z < 1.56) & ~((y < -.300) & (z > 1.42)) & ~((y < -.245) & (z > 1.50))
 
 
 HAND = dict(wrist=1.055, knuckle=1.205, mid=.020, slant=0, thumb_root=(1.09, -.10), start=(1.05, 1.11))
@@ -62,6 +68,6 @@ U = dict(
     trunk={'pelvis': (0, .040, .900), 'spine_01': (0, .050, 1.030), 'spine_02': (0, .060, 1.170), 'spine_03': (0, .070, 1.320), 'neck_01': (0, -.040, 1.560), 'head': (0, -.130, 1.590), 'clavicle_l': (.060, .040, 1.500), 'upperarm_l': (.420, .035, 1.470), 'thigh_l': (.235, .030, .860)},
     hem=.74, waist=1.03, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,
     legs=lambda x, y, z, rgb: (z < 1.03) & ~cloth(x, y, z, rgb), stretch=.20, bend=.12, rags=.80, flat=.78,      # flat: from belly to hill he is 60 cm deep
-    rigid=[(lambda x, y, z, rgb: z < .24, foot), (cloth, swing), (lambda x, y, z, rgb: sum(heads(x, y, z)) > .02, hang)],
+    rigid=[(lambda x, y, z, rgb: z < .24, foot), (lambda x, y, z, rgb: (z > .64) & (z < 1.03) & ~cloth(x, y, z, rgb), under), (cloth, swing), (lambda x, y, z, rgb: sum(heads(x, y, z)) > .02, hang)],
     melt=[(throat, 16), (crest, 14)], hump=lambda x, y, z: sum(heads(x, y, z)) <= .02,
 )
