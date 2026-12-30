@@ -62,6 +62,8 @@ for s in (1, -1):
     keep[pieces(plate & (side == s))[0]] = True
 for hole in pieces(~keep)[1:]:                                                                               # nails and rust inside the plate are plate too
     if len(hole) < 3000 and Z[hole].min() > 1.33 and A[hole].min() > .15 and A[hole].max() < .44: keep[hole] = True
+keep = soften(keep.astype(float), 16) > .5; whole = keep.copy(); keep[:] = False                                  # no torn slivers at the cut
+for s in (1, -1): keep[pieces(whole & (side == s))[0]] = True
 plate = keep.astype(float); print('plate', int(plate.sum()))
 legs = (Z < HEM) & (A > .05) | (Z < .60) & green; legs = ((soften(legs.astype(float), 6) > .5) & (Z < .462)).astype(float)
 skirt = (Z < BELT + .02) * (1 - legs)
@@ -94,7 +96,7 @@ S_ = 512; extra = []
 
 
 def material(name, img):
-    img = np.clip(img, 0, 1); pic = bpy.data.images.new(name + '_Color', S_, S_); pic.pixels.foreach_set(np.dstack([img, np.ones((S_, S_))]).astype(np.float32).ravel()); pic.pack(); mat = bpy.data.materials.new(name); mat.use_nodes = True; tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = pic
+    img = np.clip(img, 0, 1); S_ = len(img); pic = bpy.data.images.new(name + '_Color', S_, S_); pic.pixels.foreach_set(np.dstack([img, np.ones((S_, S_))]).astype(np.float32).ravel()); pic.pack(); mat = bpy.data.materials.new(name); mat.use_nodes = True; tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = pic
     bs = next(x for x in mat.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); mat.node_tree.links.new(tex.outputs[0], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .75; return mat
 
 
@@ -103,6 +105,10 @@ small = np.array([[rgb[skin[[f[1] for f in tree.find_n(((x / 128 * 2 - 1) * math
 k_ = 2048 / 1932; cut = Image.open(os.path.join(SW, 'front.png')).convert('RGB').crop([round(v * k_) for v in (1140, 1060, 1285, 1290)]).resize((S_ // 2, S_ // 2), Image.LANCZOS); q = np.asarray(cut, float) / 255; q = np.concatenate([q, q[:, ::-1]], 1); HIDE = material('hide', np.concatenate([q, q[::-1]], 0) * .92)
 
 
+jerkin = np.median(rgb[(Y > .10) & (Z > 1.15) & (Z < 1.4) & (A < .2) & ~grey], 0); q = np.concatenate([q, q[::-1]], 0); YOKE = material('yoke', q * jerkin / q.mean((0, 1)))
+
+
+own_side = lambda s: side == s
 def sleeve(name, line, mat, bone, folds=0., open_end=False):
     """A tube along points (place, radius); ends round, or as an open cuff with a thickness."""
     P = np.array([p for p, _ in line], float); r = np.array([v for _, v in line], float); t = np.linspace(0, len(P) - 1, 64); i = np.minimum(t.astype(int), len(P) - 2); f = (t - i)[:, None]; P = P[i] * (1 - f) + P[i + 1] * f; r = np.interp(t, np.arange(len(r)), r)
@@ -124,7 +130,12 @@ mir = lambda v, s: np.array([v[0] * s, v[1], v[2]]); breeches = []
 for s, name in ((1, 'l'), (-1, 'r')):
     T, C1 = (Vector(v) for v in knees[s]); down = C1 + SHIN * .135; breeches.append(sleeve('breeches_' + name, [(mir(T - KNEE * .10, s), .118), (mir(T + KNEE * .10, s), .122), (mir(C1 - KNEE * .06, s), .126), (mir(C1 + SHIN * .035 + Vector((0, .010, 0)), s), .138), (mir(down + Vector((0, .022, 0)), s), .146)], HIDE, 'pelvis', .035, True))
     a, b = (Vector(v) for v in arms[s]); a = a + Vector((-.02, .010, -.005)); sleeve('shoulder_' + name, [(mir(a - (b - a) * .15 + Vector((-.02, .035, 0)), s), .104), (mir(a + (b - a) * .3 + Vector((0, .016, 0)), s), .103), (mir(a + (b - a) * .70, s), .056)], SKIN, 'upperarm_' + name)
-    sleeve('yoke_' + name, [((s * .085, .060, 1.430), .070), ((s * .17, .070, 1.415), .096), ((s * .25, .072, 1.355), .100)], HIDE, 'chest')
+    sleeve('yoke_' + name, [((s * .055, .055, 1.440), .085), ((s * .15, .075, 1.445), .108), ((s * .25, .080, 1.375), .112), ((s * .27, .080, 1.30), .100)], YOKE, 'chest')
+    for half in (0, 1):                                                                                     # his flank under the arm, just inside the jerkin: what was drawn along with the arm leaves no hole
+        line = []
+        for z in (1.34, 1.24, 1.14, 1.04, .96):
+            at_ = (arm < .02) & (plate < .5) & own_side(s) & (abs(Z - z) < .02) & (A > .10); w = np.percentile(A[at_], 98); y0, y1 = np.percentile(Y[at_ & (A > w - .07)], (3, 97)); r = min(.5 * (y1 - y0), .135); line.append(((s * (w - r - .003), (y0 + r, y1 - r)[half] , z), r))
+        sleeve('flank%d_' % half + name, line, YOKE, 'chest')
     sleeve('blade_' + name, [((s * .15, .140, 1.43), .070), ((s * .25, .160, 1.36), .088), ((s * .33, .125, 1.25), .080)], SKIN, 'chest')
 
 # --- the skirt: a plain sheet falls over breeches, lizard and saddle, and the skirt of the high model follows it
@@ -153,7 +164,7 @@ fu2, fv = (phi / (2 * math.pi)) % 1 * NU, np.clip((BELT - Z) / LONG_, 0, 1) * (N
 fallen = at(G_) + at(N_) * (np.clip(r - r0, -.02, .03) + .008)[:, None]; k = skirt * ramp(BELT - Z, 0, .03); new = new + (fallen - new) * k[:, None]
 for key in W: W[key] = np.where(skirt, 1. if key == 'pelvis' else 0., W[key])
 for v, c in zip(me.vertices, new): v.co = c
-cls = plate * 1 + (legs > .5) * 2 + skirt * 4; free = ~(skirt | (abs(Z - BELT) < .05)); bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+cls = plate * 1 + (legs > .5) * 2 + skirt * 4; lost |= (cls == 0) & (Z > 1.15) & (Z < 1.52) & (A > .07) & (soften((cls == 0).astype(float), 16) < .5); free = ~(skirt | (abs(Z - BELT) < .05)); bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
 hard = lambda x, y: x != y and not {x, y} <= {0, 4}                                                          # skirt and belt stay one
 gone = [f for f in bm.faces if any(lost[v.index] for v in f.verts) or len({cls[v.index] for v in f.verts} - ({4} if 0 in {cls[v.index] for v in f.verts} else set())) > 1]; long_ = {e for e in bm.edges if not skirt[e.verts[0].index] and arm[e.verts[0].index] < .02 and e.calc_length() > max(.024, 5 * float(np.linalg.norm(co[e.verts[0].index] - co[e.verts[1].index])))}; gone = list(set(gone) | {f for e in long_ for f in e.link_faces}); print('drawn out', len(long_)); bmesh.ops.delete(bm, geom=gone, context='FACES_ONLY'); seen = set(); crumbs = []
 for v in bm.verts:                                                                                          # crumbs left by the cut
@@ -167,6 +178,7 @@ for v in bm.verts:                                                              
     if len(part) < 1500: crumbs += [f for f in bm.faces if f.verts[0] in part] if len(part) > 2 else []
 bmesh.ops.delete(bm, geom=list(set(crumbs)), context='FACES_ONLY')
 from mathutils.bvhtree import BVHTree
+added, used = [], set(); light_ = rgb @ [.3, .6, .1]; pure = soften((green & (light_ / (tone @ [.3, .6, .1]) > .84)).astype(float), 3) > .85          # bare skin, without the painted shadows of plate and creases
 for q, bone in extra:                                                                                       # the skin of the arm ends under the plate: its edge sinks into the shoulder, without a step
     if not q.name.startswith('shoulder_'): continue
     sd = 1 if q.name.endswith('_l') else -1; ball = BVHTree.FromPolygons([v.co for v in q.data.vertices], [p.vertices[:] for p in q.data.polygons]); here = {v for v in bm.verts if cls[v.index] == 0 and arm[v.index] > .02 and side[v.index] == sd and v.link_faces}
@@ -176,35 +188,46 @@ for q, bone in extra:                                                           
         for v in todo:
             for e in v.link_edges:
                 x = e.other_vert(v); d = far[v] + e.calc_length()
-                if x in here and d < .085 and d < far.get(x, 9): far[x] = d; nxt.append(x)
+                if x in here and d < .120 and d < far.get(x, 9): far[x] = d; nxt.append(x)
         todo = nxt
     for v, d in far.items():
         c, nn, _, dist = ball.find_nearest(v.co)
-        if dist < .09: t = 1 - d / .085; t = t * t * (3 - 2 * t); v.co = v.co.lerp(c - nn * .002 * (1 if d < .01 else 0), t)
-    vs = [v for v, d in far.items() if .01 < d]
-    for _ in range(3): bmesh.ops.smooth_vert(bm, verts=vs, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    # one skin: arm and shoulder as one closed solid, smoothed where they meet; both follow it there
+        if dist < .09 and d < .085: t = 1 - d / .085; t = t * t * (3 - 2 * t); v.co = v.co.lerp(c - nn * .002 * (1 if d < .01 else 0), t)
+    # one skin: arm, shoulder and blade become one closed solid, smoothed where they meet. It is what is seen up to 7 cm below the cut; there it lies on the painted arm, with the same colours
     mine = [f for f in bm.faces if all(v in here for v in f.verts)]; ix = {v: i for i, v in enumerate({v for f in mine for v in f.verts})}; b2 = bmesh.new(); vv = [b2.verts.new(v.co) for v in ix]; [b2.faces.new([vv[ix[v]] for v in f.verts]) for f in mine]
-    bmesh.ops.holes_fill(b2, edges=[e for e in b2.edges if e.is_boundary], sides=0)
-    for z, _ in extra:
-        if z.name in (q.name, q.name.replace('shoulder', 'blade')): b2.from_mesh(z.data)
-    d_ = bpy.data.meshes.new('one'); b2.to_mesh(d_); b2.free(); one = bpy.data.objects.new('one', d_); bpy.context.scene.collection.objects.link(one); bpy.context.view_layer.objects.active = one; r_ = one.modifiers.new('r', 'REMESH'); r_.mode = 'VOXEL'; r_.voxel_size = .005; bpy.ops.object.modifier_apply(modifier='r')
-    armt = BVHTree.FromPolygons([v.co for v in ix], [[ix[v] for v in f.verts] for f in mine]); b2 = bmesh.new(); b2.from_mesh(one.data); meet = []
-    others = [z for z, _ in extra if z.name in (q.name, q.name.replace('shoulder', 'blade'))]; trees = [armt] + [BVHTree.FromPolygons([v.co for v in z.data.vertices], [p.vertices[:] for p in z.data.polygons]) for z in others]
-    for v in b2.verts:
-        ds = sorted(t.find_nearest(v.co)[3] for t in trees)
-        if ds[1] < .032: meet.append(v)
-    print('meet', len(meet), 'of', len(b2.verts))
-    for _ in range(45): bmesh.ops.smooth_vert(b2, verts=meet, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    F_t = BVHTree.FromBMesh(b2); b2.free(); bpy.data.objects.remove(one)
-
-    def follow(c, lift):
-        f, nn, _, dist = F_t.find_nearest(c); inside = (c - f).dot(nn) < 0
-        return f + nn * lift if dist < (.012 if inside else .05) else (c - nn * 0 if inside else c)
-    for v in here: v.co = follow(v.co, .0012 if far.get(v, 1) > .012 else -.004)
-    for z in others:
-        for v in z.data.vertices: v.co = follow(v.co, -.0006)
-rim = {v: [e.other_vert(v) for e in v.link_edges if len(e.link_faces) == 1] for v in bm.verts if cls[v.index] == 1}; rim = {v: q for v, q in rim.items() if len(q) == 2}
+    bmesh.ops.holes_fill(b2, edges=[e for e in b2.edges if e.is_boundary], sides=0); blade = next(z for z, _ in extra if z.name == q.name.replace('shoulder', 'blade'))
+    for z in (q, blade): b2.from_mesh(z.data)
+    d_ = bpy.data.meshes.new('one'); b2.to_mesh(d_); b2.free(); one = bpy.data.objects.new(q.name.replace('shoulder', 'skin'), d_); bpy.context.scene.collection.objects.link(one); bpy.context.view_layer.objects.active = one; r_ = one.modifiers.new('r', 'REMESH'); r_.mode = 'VOXEL'; r_.voxel_size = .004; bpy.ops.object.modifier_apply(modifier='r')
+    armt = BVHTree.FromPolygons([v.co for v in ix], [[ix[v] for v in f.verts] for f in mine]); trees = [armt] + [BVHTree.FromPolygons([v.co for v in z.data.vertices], [p.vertices[:] for p in z.data.polygons]) for z in (q, blade)]
+    paint = [v for v in ix if v.index < n and far.get(v, 1) > .022 and pure[v.index]]; pt = KDTree(len(paint)); [pt.insert(v.co, i) for i, v in enumerate(paint)]; pt.balance(); reach = KDTree(len(ix)); [reach.insert(v.co, i) for i, v in enumerate(ix)]; reach.balance(); fars = [far.get(v, 1) for v in ix]
+    a0, b0 = (Vector((v[0] * sd, v[1], v[2] - SEAT)) for v in arms[sd]); u = (b0 - a0).normalized(); s0 = float(np.median([(v.co - a0).dot(u) for v, d in far.items() if d < .001])) + .025; end = .475; tpose = [A[v.index] for v in ix]; along = lambda c: tpose[reach.find(c)[1]]          # along the arm as it was in the T-pose: under the arm the skin of his side goes with it
+    b2 = bmesh.new(); b2.from_mesh(one.data); bmesh.ops.delete(b2, geom=[v for v in b2.verts if along(v.co) > end + .030], context='VERTS'); meet = [v for v in b2.verts if sorted(t.find_nearest(v.co)[3] for t in trees)[1] < .036]; print('meet', len(meet), 'of', len(b2.verts))
+    for _ in range(60): bmesh.ops.smooth_vert(b2, verts=meet, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    b2.verts.ensure_lookup_table(); hue = np.zeros((len(b2.verts), 3)); own_w = np.zeros(len(b2.verts)); free_ = np.zeros(len(b2.verts)); ids = [v.index for v in ix]
+    for i, v in enumerate(b2.verts):
+        t = (v.co - a0).dot(u); on = armt.find_nearest(v.co)[3] < .006 and fars[reach.find(v.co)[1]] > .022; c = v.co if on or t > s0 else v.co + u * (s0 + abs((s0 - t + .09) % .18 - .09) - t)       # above the cut the painted skin goes on, mirrored
+        hits = pt.find_n(c, 5); k = np.array([1 / (h[2] + .002) for h in hits]); hue[i] = (rgb[[paint[h[1]].index for h in hits]] * k[:, None]).sum(0) / k.sum(); real = ramp(along(v.co), end - .045, end - .005) * on       # near its end exactly what is painted there
+        if real > 0: hits = reach.find_n(v.co, 4); hue[i] = hue[i] * (1 - real) + rgb[[ids[h[1]] for h in hits]].mean(0) * real
+        free_[i] = 1 - real; da, db = min(trees[0].find_nearest(v.co)[3], trees[1].find_nearest(v.co)[3]), trees[2].find_nearest(v.co)[3]; own_w[i] = (db + .004) / (da + db + .008)
+    e2 = np.array([[x.index for x in e.verts] for e in b2.edges]); dg = np.maximum(np.bincount(e2.ravel(), minlength=len(hue)), 1)[:, None]
+    def even(f): g = np.zeros_like(f); np.add.at(g, e2[:, 0], f[e2[:, 1]]); np.add.at(g, e2[:, 1], f[e2[:, 0]]); return .4 * f + .6 * g / dg
+    raw = hue
+    for _ in range(8): hue = even(hue)
+    hue = raw + (hue - raw) * free_[:, None]; own_w = own_w[:, None]
+    for _ in range(25): own_w = even(own_w)
+    # each face has 4 x 4 texels of its own, between the colours of its corners
+    b2.faces.ensure_lookup_table(); many = math.ceil(math.sqrt(len(b2.faces))); S_ = 4 * many; img = np.zeros((S_, S_, 3)); lay = b2.loops.layers.uv.verify(); g4 = np.linspace(0, 1, 4)
+    for i, f in enumerate(b2.faces):
+        y, x = divmod(i, many); f.smooth = True; c = hue[[l.vert.index for l in f.loops]]; c = c if len(c) == 4 else np.array([c[0], c[1], c[2], c[2]]); w = [(1 - g4)[None] * (1 - g4)[:, None], g4[None] * (1 - g4)[:, None], g4[None] * g4[:, None], (1 - g4)[None] * g4[:, None]]; img[y * 4:y * 4 + 4, x * 4:x * 4 + 4] = sum(w[k][..., None] * c[k] for k in range(4))
+        for l, (a_, b_) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[lay].uv = ((x * 4 + .5 + 3 * a_) / S_, (y * 4 + .5 + 3 * b_) / S_)
+    b2.to_mesh(one.data); one.data.materials.clear(); one.data.materials.append(material(one.name, img)); under = BVHTree.FromBMesh(b2); b2.free(); arm_name = 'upperarm_' + q.name[-1]; added.append((one, {arm_name: own_w[:, 0], 'chest': 1 - own_w[:, 0]})); used |= {q.name, blade.name}
+    covered = {v for v in here if A[v.index] < end}; near_f = {f for v in covered for f in v.link_faces}; bmesh.ops.delete(bm, geom=[f for f in near_f if all(v in covered for v in f.verts) or any(v not in here for v in f.verts)], context='FACES_ONLY')
+    for v in list(here):                                                                                    # the edge of the painted arm lies on it
+        if v.is_valid and v.link_faces and A[v.index] < end + .04:
+            f, nn, _, dist = under.find_nearest(v.co)
+            if dist < .02: t = ramp(A[v.index], end + .010, end + .034); v.co = v.co.lerp(f + nn * .0008, 1 - t)
+gone = [z for z, _ in extra if z.name in used]; extra = [(z, b) for z, b in extra if z.name not in used] + added; [bpy.data.objects.remove(z) for z in gone]
+rim = {v: [e.other_vert(v) for e in v.link_edges if len(e.link_faces) == 1] for v in bm.verts if cls[v.index] == 1 or cls[v.index] == 0 and arm[v.index] < .02 and 1.15 < Z[v.index] < 1.52}; rim = {v: q for v, q in rim.items() if len(q) == 2}
 for i in range(40):                                                                                         # the cut edge of the iron is even, and iron has a thickness
     move = {v: (q[0].co + q[1].co) / 2 - v.co for v, q in rim.items()}
     for v, d in move.items(): v.co += d * (.5 if i % 2 == 0 else -.48)
@@ -216,7 +239,7 @@ for v in bm.verts:                                                              
 bm.to_mesh(me); bm.free()
 now = np.array([v.co for v in me.vertices]); own_ = KDTree(n); [own_.insert(c, i) for i, c in enumerate(new)]; own_.balance(); from_ = np.array([own_.find(c)[1] for c in now]); T_ = sum(W.values()); C_ = [now]; WW = {k: [(v / T_)[from_]] for k, v in W.items()}
 for q, bone in extra:
-    c = np.array([v.co for v in q.data.vertices]); C_.append(c); [WW[k].append(np.full(len(c), float(k == bone))) for k in WW]
+    c = np.array([v.co for v in q.data.vertices]); C_.append(c); [WW[k].append(bone.get(k, np.zeros(len(c))) if isinstance(bone, dict) else np.full(len(c), float(k == bone))) for k in WW]
 np.savez(os.path.join(out, 'seated.npz'), co=np.concatenate(C_).astype(np.float32), **{k: np.concatenate(v).astype(np.float32) for k, v in WW.items()}, shoulder=np.array(S1) - (0, 0, SEAT), elbow=np.array(L1) - (0, 0, SEAT), wrist=np.array(goal) - (0, 0, SEAT), grip=np.array(GRIP) - (0, 0, SEAT))
 if 'custom_normal' in me.attributes: me.attributes.remove(me.attributes['custom_normal'])
 me.update(); bpy.ops.object.select_all(action='DESELECT'); [x.select_set(True) for x in [o] + [q for q, _ in extra]]; bpy.context.view_layer.objects.active = o; bpy.ops.object.shade_smooth()

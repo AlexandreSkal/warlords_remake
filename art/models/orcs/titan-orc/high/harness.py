@@ -28,7 +28,7 @@ img = bpy.data.images.new('harness_Color', 2 * F, 2 * F); img.pixels.foreach_set
 mats = {}
 for n, metal, rough in (('iron', .45, .55), ('leather', 0, .75), ('hide', 0, .85), ('bone', 0, .6)):
     m = mats[n] = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; b = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
-dark = bpy.data.images.new('rim_Color', 2 * F, 2 * F); dark.pixels.foreach_set((np.dstack([np.array(sheet, np.float32)[::-1] / 255 * .42, np.ones((2 * F, 2 * F), np.float32)])).ravel()); dark.pack()      # the worn dark edge of the iron, so that each sheet is told from the stone and the next one
+dark = bpy.data.images.new('rim_Color', 2 * F, 2 * F); dark.pixels.foreach_set((np.dstack([np.array(sheet, np.float32)[::-1] / 255 * .62, np.ones((2 * F, 2 * F), np.float32)])).ravel()); dark.pack()      # the worn dark edge of the iron, so that each sheet is told from the stone and the next one
 m = mats['rim'] = mats['iron'].copy(); m.name = 'rim'; next(x for x in m.node_tree.nodes if x.type == 'TEX_IMAGE').image = dark; CELL['rim'] = CELL['iron']; order = list(mats)
 
 
@@ -92,7 +92,7 @@ for s in (1, -1):
     for i in range(3, n - 2, 5): h.nail((P[i, 1] + P[i, 2]) / 2 + N[i, 1] * .010, N[i, 1], .009)
 
 
-def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0):
+def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0, lie=0):
     """A piece of cloth or iron on the skin. hem: how uneven the front and rear edge (metres) and the two others (degrees) are; the corners are round."""
     noise = lambda t, s: .7 * math.sin(t * 4.1 + s) + .3 * math.sin(t * 9.3 + 2.3 * s); U, V = np.linspace(-1, 1, ny), np.linspace(-1, 1, na); Q = np.zeros((ny, na, 2))
     for i, u in enumerate(U):
@@ -103,14 +103,18 @@ def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0):
     for _ in range(2): q = np.pad(pad, 1, mode='edge'); pad = np.max([q[1 + i:ny + 1 + i, 1 + j:na + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], 0)
     for _ in range(times): q = np.pad(pad, 1, mode='edge'); pad = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 4 * pad) / 8
     for _ in range(3): pad = np.maximum(pad, R + .002); q = np.pad(pad, 1, mode='edge'); pad = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 4 * pad) / 8
-    pad = np.maximum(pad, R - .004) + up; A = np.radians(Q[..., 1]); P = np.stack([np.sin(A) * pad, Q[..., 0], .50 + np.cos(A) * pad], -1); N = normals(P); mid = A[ny // 2, na // 2]; N = -N if N[ny // 2, na // 2] @ np.array([math.sin(mid), 0, math.cos(mid)]) < 0 else N; return P, N
+    lift = np.full((ny, na), up)
+    even = R.copy()
+    for _ in range(14): q = np.pad(even, 1, mode='edge'); even = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:] + 4 * even) / 8
+    if lie: near = np.minimum(np.minimum(np.arange(ny)[:, None], np.arange(ny)[::-1, None]) / ny, (np.arange(na) if abs(a1) < abs(a0) else np.arange(na)[::-1])[None] / na); lift = lie + (up - lie) * ramp(near, 0, .30); pad = pad + (even + .003 - pad) * (1 - ramp(near, .02, .30))
+    pad = np.maximum(pad, (even if lie else R) - .004) + lift; A = np.radians(Q[..., 1]); P = np.stack([np.sin(A) * pad, Q[..., 0], .50 + np.cos(A) * pad], -1); N = normals(P); mid = A[ny // 2, na // 2]; N = -N if N[ny // 2, na // 2] @ np.array([math.sin(mid), 0, math.cos(mid)]) < 0 else N; return P, N
 
 
 flank = lambda a: .42 if abs(math.degrees(a)) > 50 else .55
 P, N = patch(-.655, -.100, -76, 76, 64, 90, .010, flank, 8, (.016, 5, 5), 1.7); h.sheet(P, N, .014, 'hide', size=.7)
 for s in (1, -1):                                                                                            # iron sheets lie on the cloth and the flank; each overlaps the next
     for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 97, .036), (-.43, -.15, 50, 107, .050), (-.20, .060, 44, 88, .034))):
-        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 34, (.012, 1.0 if s > 0 else 5, 5 if s > 0 else 1.0), i * 2.1 + s); P = P[:, ::1]
+        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 34, (.012, 1.0, 1.0), i * 2.1 + s, lie=.004 if i == 2 else .012)
         h.sheet(P, N, .016, 'iron', edge=True, size=.42, at=(rnd.random(), rnd.random()))
         for a, b in ((4, 3), (13, 3), (26, 3), (35, 3), (3, 15), (36, 15), (4, 27), (35, 27), (13, 35), (26, 35)): b = b if s > 0 else b; h.nail(P[a, b] + N[a, b] * .015, N[a, b], .013)
 harness = h.done()

@@ -61,6 +61,7 @@
     "/Game/Warlords/RedMage/BP_RedMageUnit": "humans/red-mage",
     "/Game/Warlords/BlackMage/BP_BlackMageUnit": "humans/black-mage",
     "/Game/Warlords/TitanHuman/BP_TitanHumanUnit": "humans/titan-human",
+    "/Game/Warlords/TitanOrc/BP_TitanOrcUnit": "orcs/titan-orc",
     "/Game/Warlords/HumanHero/BP_HumanHeroUnit": "humans/human-hero",
     "/Game/Warlords/Pegasus/BP_PegasusUnit": "humans/pegasus",
     "/Game/Warlords/Mercenary/BP_MercenaryUnit": "humans/mercenary",

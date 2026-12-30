@@ -150,10 +150,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	Magics(TEXT("black"), EWarMagic::Black);
 	for (const auto& Each : Json->GetObjectField(TEXT("gaze"))->Values)
 	{
-		const TSharedPtr<FJsonObject> Look = Each.Value->AsObject();
-		const TArray<TSharedPtr<FJsonValue>>& Drawn = Look->GetArrayField(TEXT("drawn"));
-		Gazers.Add(FName(*FString(Each.Key)), {float(Look->GetNumberField(TEXT("size"))), float(Look->GetNumberField(TEXT("aside"))) * 100.f,
-			FVector2f(Drawn[0]->AsNumber(), Drawn[1]->AsNumber()) * 100.f});
+		const TSharedPtr<FJsonObject> Gaze = Each.Value->AsObject();
+		const TArray<TSharedPtr<FJsonValue>>& HeadBack = Gaze->GetArrayField(TEXT("drawn"));
+		Gazers.Add(FName(*FString(Each.Key)), {float(Gaze->GetNumberField(TEXT("size"))), float(Gaze->GetNumberField(TEXT("aside"))) * 100.f,
+			FVector2f(HeadBack[0]->AsNumber(), HeadBack[1]->AsNumber()) * 100.f});
 	}
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))

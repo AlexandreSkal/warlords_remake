@@ -8,6 +8,7 @@
 #include "Game/Effects/WarShafts.h"
 #include "Game/Effects/WarStones.h"
 #include "Game/Vision/WarSight.h"
+#include "Game/WarCatalog.h"
 #include "Game/WarTiming.h"
 #include "Game/WarUnit.h"
 #include "GameFramework/Character.h"

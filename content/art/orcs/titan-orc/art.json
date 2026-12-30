@@ -622,8 +622,8 @@
       ]
     },
     "model/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -694,6 +694,11 @@
           "verdict": {
             "result": "pass",
             "reason": "Cords tied to cloth and poles, smooth torn edge, backs of the skulls painted"
+          },
+          "approval": {
+            "by": "reviewer",
+            "reason": "Cords, smooth torn edge, no black blocks, backs of the skulls done, sun on both faces; remarks: blend the sides of the skulls in the bake, eyes a little large",
+            "date": "2026-12-30T16:47:06.155Z"
           }
         }
       ]
