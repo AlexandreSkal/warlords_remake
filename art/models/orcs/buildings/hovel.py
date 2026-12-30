@@ -457,3 +457,50 @@ def make(level):
     a = math.radians(TURN)
     b.smoke = (x * math.cos(a) - y * math.sin(a) + TO[0], x * math.sin(a) + y * math.cos(a) + TO[1], b.smoke[2])
     return b
+
+
+def ruin(level):
+    """What is left of a destroyed Hovel: the ring of stones, the wall broken low between stumps of its logs, the straw fallen in, its pipe beside it."""
+    b, g, thick = Building("Hovel"), np.random.default_rng(6892), .42
+    foot(b)
+    path(b)
+    a = DOOR + np.linspace(.32, math.tau - .32, 30)             # the wall, open at the door
+    top = np.clip(1.15 + .62 * np.sin(a * 2.1 + .6) + .34 * np.sin(a * 6.7) + g.uniform(-.2, .2, len(a)), .35, 2.3)
+    faces = []
+    for a0, a1, h0, h1 in zip(a, a[1:], top, top[1:]):
+        at = lambda e, h, off=0.0: wall(e, h, -off)  # noqa: E731
+        f = [at(a0, 0), at(a1, 0), at(a1, h1), at(a0, h0)]
+        q = [at(a0, 0, thick), at(a1, 0, thick), at(a1, h1, thick), at(a0, h0, thick)]
+        uv = np.array([(a0 * R, 0), (a1 * R, 0), (a1 * R, h1), (a0 * R, h0)])
+        flat = [(a0 * R, 0), (a1 * R, 0), (a1 * R, thick), (a0 * R, thick)]
+        faces += [*halves(Face(f, uv, None, "mud")), *halves(Face(q[::-1], uv[::-1], None, "mud", .8)), *halves(Face([f[3], f[2], q[2], q[3]], flat, None, "mud", 1.3))]
+    for e, h, turn in ((a[0], top[0], -1), (a[-1], top[-1], 1)):
+        f = [wall(e, 0), wall(e, 0, -thick), wall(e, h, -thick), wall(e, h)][::turn]
+        faces.append(Face(f, [(0, 0), (thick, 0), (thick, h), (0, h)][::turn], None, "mud"))
+    b.put("mud", faces)
+    for i, e in enumerate(POSTS):                               # stumps, two still tall
+        e, h = math.radians(e), (1.5, 2.3, 1.1, 3.5, 1.7, 1.2, 3.1, 1.5, 2.1)[i]
+        b.log(way(e) * (R + .20) - UP * .1, way(e + .02) * (R + .12) + UP * h, .20, 0, (), "wall", mat="darklog", n=7)
+    q = np.arange(16) * math.tau / 16
+    q = np.stack([np.cos(q) * 2.9, np.sin(q) * 2.9, 0 * q + .14], 1)
+    b.put("earth", [Face(q, q[:, :2], None, "earth")], "base")
+    k = len(b.pieces)
+    rd.straw_dome(b, (.15, .1), [(.45, 2.35), (1.15, 1.85), (1.75, 1.15), (2.10, .45)], n=20, ropes=False, seed=4)      # what was the roof
+    for p in b.pieces[k:]:
+        for f in p.faces:
+            f.tint = float(g.choice([.55, .8, 1.0, 1.15]))
+    for x, y, z, turn, lean, long in ((.5, .3, 1.75, 25, 24, 4.4), (-.7, .5, 1.75, 140, 20, 4.0), (.2, -1.0, 1.45, 255, 26, 3.8), (-1.3, -.9, 1.35, 205, 28, 3.4), (1.0, 1.4, 1.4, 75, 18, 3.6), (-3.3, -2.6, .32, 40, 0, 2.6)):
+        t, l = math.radians(turn), math.radians(lean)           # rafters that fell with it
+        d, c = vec(math.cos(t) * math.cos(l), math.sin(t) * math.cos(l), -math.sin(l) if lean else .02), vec(x, y, z)
+        b.log(c - d * long / 2, c + d * long / 2, .10, 0, (), "top", mat="pole", n=6)
+    p, d = vec(-1.3, -3.9, .42), unit((1, .3, 0))               # the pipe, fallen before the wall
+    open_turned(b, "oldiron", p, [(0, .43), (1.6, .42), (1.64, .455), (1.74, .455), (1.74, .385), (.0, .375), (.0, .43)], 12, "top", axis=d, solid=False)
+    for f in b.pieces[-1].faces:
+        f.tint = 1.3
+    t = np.arange(13) * math.tau / 12                           # a rope slipped down over the heap
+    b.put("redrope", rd.ring_tube(np.stack([.1 + np.cos(t) * 1.75, .1 + np.sin(t) * 1.75, 1.42 + .14 * np.sin(t * 2)], 1), .075, 5, "redrope"), "top")
+    spear(b, way(1.75) * 3.9 + vec(-1.4, -.6, .28), way(1.75) * 3.9 + vec(1.2, 1.9, .34), 0)
+    a_ = way(1.4) * 3.55 + UP * .32                        # its torn blue cloth on the stones
+    cloth(b, a_, a_ + vec(1.0, .9, -.04), .5, (.75, -.65), .06, 3, n=7, m=4)
+    rd.turned_about(b, TURN, TO)
+    return b
