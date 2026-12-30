@@ -23,7 +23,7 @@ FLOOR = 11.62
 SIDES = 30
 ROWS = [0, .6, 1.2, 1.8, 2.35, 2.86, 3.08, 3.6, 4.2, 4.8, 5.4, 6.0, 6.6, 7.2, 7.8, 8.4, 9.0]     # the pictures begin again at 3.6 m, that of the foot ends at 1.8
 BAND = (1.28, 2.80)
-DOOR = (.84, 0.12, 2.95)                         # half its width, from, to
+DOOR = (.66, 0.12, 2.66)                         # half its width, from, to
 WINDOW, WINDOW_AT = (.46, 6.95, 8.32), math.radians(24)
 HORNS = [math.radians(a) for a in (-33, 33, -83, 83, -133, 133, 180)]
 STUBS = [math.radians(a) for a in (-72, 72, -112, 112)]
@@ -126,7 +126,7 @@ def walls(b):
     q = [[drum(i * math.tau / n, 0) * (k, k, 1) for k in (1, .80)] for i in range(n)]
     b.put("redwall", [polygon([q[i][1], q[(i + 1) % n][1], q[(i + 1) % n][0], q[i][0]]) for i in range(n)], "wall", .474)
     # the band of blue
-    clear = lambda p: abs(p[0]) > 1.02 or p[1] > 0  # noqa: E731
+    clear = lambda p: abs(p[0]) > .80 or p[1] > 0  # noqa: E731
     coat(b, [f for f in low if clear(f.co.mean(0))], "bluewall", wavy(BAND[0], .11, 1.0), wavy(BAND[1], .07, 4.0), .035, .845, 6)
     return low, up
 
@@ -225,16 +225,16 @@ def dark(b, corners, at):
     b.put("void", [f], "ware", at).way = (0, 0, 0)
 
 
-def lengthwise(f):
+def lengthwise(f, mat="darklog"):
     """A face of a beam with the grain of the bark along it: a beam runs along u, the picture of a log along v."""
-    return Face(f.co, np.stack([-f.uv[:, 1], f.uv[:, 0]], 1), f.no, "darklog")
+    return Face(f.co, np.stack([-f.uv[:, 1], f.uv[:, 0]], 1), f.no, mat)
 
 
 def timber(b, faces, a, c, wide, thick, across, tint=1.0):
     """A thick worn beam of a frame."""
     p = b.beam("darklog", a, c, wide, thick, across, solid=False)
     b.pieces.remove(p)
-    faces += tint_all([lengthwise(f) for f in p.faces], tint * .80)
+    faces += tint_all([lengthwise(f, "wornlog") for f in p.faces], tint * .72)
 
 
 def window(b, a, at):
@@ -266,27 +266,27 @@ def door(b):
     front = lambda x, z, e: vec(x, -(foot + (head - foot) * z / 3) - e, z)  # noqa: E731
     faces = []
     for e in (-1, 1):
-        timber(b, faces, front(e * (h + .14), -.05, -.20), front(e * (h + .12), z1 + .08, -.20), .38, .66, vec(1, 0, 0))
+        timber(b, faces, front(e * (h + .14), -.05, -.20), front(e * (h + .12), z1 + .08, -.20), .33, .62, vec(1, 0, 0))
         for z in (.75, 2.05):
             rivet(faces, front(e * (h + .14), z, .13), (0, -1, 0), .06)
     b.put("wornlog", faces, "ware", .150)
     faces = []
-    timber(b, faces, front(-h - .44, z1 + .20, -.14), front(h + .46, z1 + .25, -.14), .70, .42, vec(0, 1, 0), 1.12)
+    timber(b, faces, front(-h - .36, z1 + .17, -.14), front(h + .38, z1 + .21, -.14), .66, .36, vec(0, 1, 0), 1.12)
     for e in (-1, 1):
         rivet(faces, front(e * (h + .16), z1 + .22, .21), (0, -1, 0), .075)
     b.put("wornlog", faces, "ware", .285)
     faces = []
-    timber(b, faces, front(-h - .30, .06, -.02), front(h + .30, .05, -.02), .62, .16, vec(0, 1, 0), .9)
+    timber(b, faces, front(-h - .28, .06, -.02), front(h + .28, .05, -.02), .62, .16, vec(0, 1, 0), .9)
     b.put("wornlog", faces, "ware", .160)
     x, faces, g = -h, [], rnd(6, 6)
-    for i, w in enumerate((.44, .40, .46, .38)):
+    for i, w in enumerate((.35, .31, .36, .30)):
         p = b.beam("darklog", front(x + w / 2, .13, -.36), front(x + w / 2, z1 - g.uniform(.0, .08), -.36), w - .03, .11, vec(1, 0, 0), solid=False)
         b.pieces.remove(p)
         faces += tint_all([lengthwise(f) for f in p.faces], g.uniform(.55, .78))
         x += w
-    for z in (.62, 1.72, 2.62):
+    for z in (.55, 1.50, 2.36):
         strap(b, faces, front(-h, z, -.28), front(h, z + .02, -.28), .06, .20, vec(0, 1, 0))
-        for t in (-.62, -.22, .20, .62):
+        for t in (-.50, -.18, .16, .50):
             rivet(faces, front(t, z + .01, -.245), (0, -1, 0), .055)
     b.put("darklog", faces, "ware", .720)
     q = [front(x, z, -.55) for x, z in ((-h - .1, 0), (h + .1, 0), (h + .1, z1 + .2), (-h - .1, z1 + .2))]
@@ -351,7 +351,7 @@ def stock(at, wall=None):
         x0, y0, z0, e = x + (c % 4) * .86, y + (c // 4) * .56, r * .36, g.uniform(-.04, .04, 4)
         q = [(x0 + e[0], y0 + e[1], z0), (x0 + .78 + e[0], y0 + e[2], z0), (x0 + .78 + e[3], y0 + .48 + e[2], z0), (x0 + e[3], y0 + .48 + e[1], z0)]
         m = np.mean(q, 0)
-        b.loft("mud", q, [m + (np.array(v) - m) * .88 + UP * .33 for v in q], solid=False)
+        b.loft("mud", q, [m + (np.array(v) - m) * .92 + UP * .362 for v in q], solid=False)
     out += [(p, .03 + .001 * i, still(.15 + .43 * (23 - i) / 24)) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
     for r, m in enumerate((4, 3, 2)):
