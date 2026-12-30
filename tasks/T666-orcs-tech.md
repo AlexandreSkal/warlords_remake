@@ -59,7 +59,7 @@ chats; none of it is touched here.
   first: the tests of the rules and of the pictures; not that of the Harpy, Giant Bat and Basilisk. The whole run takes up to 17.4 GB, not the
   12 `with-ram.py` counts for `unreal-tests`.
 - **Seen in the game**: the start of "Play the Orcs" (hero, Kobold, towers as plain figures). No whole match was played.
-- **`Hud.Screen.Upgrade`**: not run, there was no memory for it on 2026-12-30.
+- **`Hud.Screen.Upgrade`**: NOT run: three tries on 2026-12-30, never 22 GB free.
 
 For the owner:
 

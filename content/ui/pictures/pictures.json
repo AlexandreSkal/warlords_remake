@@ -361,6 +361,10 @@
     "thrall": {
       "art": "barbarians/thrall",
       "painted": true
+    },
+    "beast-pit": {
+      "art": "orcs/beast-pit",
+      "painted": true
     }
   }
 }

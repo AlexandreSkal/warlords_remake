@@ -31,6 +31,17 @@ def pieces(self, p):
 work.Plan.pieces = pieces
 import site_orcs  # noqa: E402
 
+_plan = work.Plan.__init__
+
+
+def plan(self, b):
+    _plan(self, b)
+    self.leave = getattr(b, "leave", None)    # hours when the scaffold goes, for a building with pieces in its place
+    self.decks = getattr(b, "decks", None)    # hours when its decks go up, one after the other
+    site_orcs.GOODS = getattr(b, "goods", "hides")
+
+
+work.Plan.__init__ = plan
 work.scaffold, work.crane_pieces, work.stock = site_orcs.scaffold, site_orcs.crane_pieces, site_orcs.stock
 
 _seen = work.seen
@@ -44,20 +55,52 @@ def seen(faces, tree):
     up = Vector((0, 0, 1))
     for i, f in enumerate(faces):
         n = f.normal()
+        keep[i] = keep[i] or getattr(f, "stay", False)
         if not keep[i] and n[2] > .2 and len(f.co) <= 8:
             w = mix[:, :len(f.co)]
             spots = w / w.sum(1, keepdims=True) @ f.co + n * .008
             keep[i] = any(tree.ray_cast(Vector(q), r)[0] is None for q in spots for r in (up, Vector(n)))
+    import math
+    for turn in range(0, 360, 30):            # what a camera meets first stays, however little of it shows (T684)
+        for tilt in (4, 38, 60):
+            a, e = math.radians(turn + 7), math.radians(tilt)
+            look = np.array((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), -math.sin(e)))
+            x = np.array((-math.sin(a), math.cos(a), 0))
+            y, way = np.cross(x, look), Vector(look)
+            for u in np.arange(-16, 16, .13):
+                for v in np.arange(-9, 9, .13):
+                    i = tree.ray_cast(Vector((0, 0, 5) + x * u + y * v - look * 40), way)[2]
+                    if i is not None and i < len(keep):
+                        keep[i] = True
+    twins = {}                                # a strand seen from one side keeps its other side too: the rays are few, the match has many cameras
+    for i, f in enumerate(faces):
+        if len(f.co) == 3:
+            twins.setdefault(tuple(sorted(map(tuple, f.co.round(4)))), []).append(i)
+    for same in twins.values():
+        if len(same) > 1 and any(keep[i] for i in same):
+            for i in same:
+                keep[i] = True
     return keep
 
 
 work.seen = seen
+_shade = work.shade
+
+
+def shade(faces, tree, reach=1.8):
+    return [t * getattr(f, "tint", 1.0) for t, f in zip(_shade(faces, tree, reach), faces)]
+
+
+work.shade = shade
 
 if __name__ == "__main__":
     i = sys.argv.index("--") + 1
     what = sys.argv.pop(i)
     if what == "work":
         work.main()
+    elif what == "ruin":
+        import ruin
+        ruin.main()
     elif what == "show":
         import show
         show.main()
