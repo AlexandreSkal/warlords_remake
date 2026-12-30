@@ -169,6 +169,12 @@ namespace
 				Params->TryGetStringField(TEXT("effect"), Effect);
 				Arms.Dread = FName(*Effect);
 			}
+			else if (Mechanic == TEXT("mana-on-kill"))
+			{
+				double Mana = FWarCatalog::Get().Number(TEXT("mana-on-kill"), TEXT("mana"));
+				Params->TryGetNumberField(TEXT("mana"), Mana);
+				Arms.KillMana = Mana;
+			}
 			else if (Mechanic == TEXT("death-explosion"))
 			{
 				Arms.Death = DeathBurst(Id);
@@ -237,6 +243,11 @@ FWarFighter WarRules::OnPaper(const FWarSheet& Sheet, bool bBuilding)
 		(*Stats)->TryGetNumberField(TEXT("speed"), Made.Speed);
 	}
 	return Made;
+}
+
+const FWarMissileKind* WarRules::Missile(FName Kind)
+{
+	return FTables::Get().Kind(Kind);
 }
 
 int32 WarRules::Through(int32 Damage, int32 Armor)

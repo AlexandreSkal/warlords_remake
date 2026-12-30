@@ -223,9 +223,9 @@ void UWarStones::WindUp(const UWarBody& By, const UWarBody& Target, float Second
 	Raise(By, Ground(By.Place() + Way * Before), Hangs, Wait, Rises, Now() + Wait + Rises, 1.f, false);
 }
 
-void UWarStones::Lift(const UWarBody& By, const FVector& Place, float Rises, float Flies)
+void UWarStones::Lift(const UWarBody& By, FName Kind, const FVector& Place, const FVector& Goal, float Rises, float Flies)
 {
-	if (UWarSight::Hides(GetWorld(), Place))
+	if (!IsStone(Kind) || UWarSight::Hides(GetWorld(), Place))
 	{
 		return;
 	}

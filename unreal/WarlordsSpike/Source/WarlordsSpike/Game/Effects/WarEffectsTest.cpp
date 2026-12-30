@@ -1,3 +1,4 @@
+#include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
@@ -5,6 +6,7 @@
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
+#include "Game/Effects/WarSpells.h"
 #include "Game/Effects/WarStones.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/Vision/WarSight.h"
@@ -278,6 +280,79 @@ bool FWarEffectsStonesTest::RunTest(const FString&)
 	TestEqual(TEXT("when he falls, so does his rock"), Stones.Raised(), 0);
 	Test.Run(8.f);
 	TestEqual(TEXT("in the end no splinter is left"), Stones.Seen(), 0);
+	return true;
+}
+
+WAR_TEST(FWarEffectsSpellsTest, "Effects.Spells")
+bool FWarEffectsSpellsTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	const UWarSpells& Spells = *Test.World->GetSubsystem<UWarSpells>();
+	UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	const auto Say = [&](UWarUnit& Who, FName Spell)
+	{
+		Combat.GiveMana(Who, 100.f);
+		FWarOrder Cast;
+		Cast.Kind = EWarOrder::Cast;
+		Cast.What = Spell;
+		Test.Match->Order(Who.GetSide(), {&Who}, Cast, false);
+		Test.Run(0.15f);
+	};
+	const auto Still = [&](FName Type, int32 Side, float X)
+	{
+		UWarUnit* Made = Test.Unit(Type, Side, X, 0.f);
+		Made->Hits = Made->MaxHits = 100000.f;
+		Made->Stance = EWarStance::StandGround;
+		return Made;
+	};
+	UWarUnit* White = Still(TEXT("white-mage"), 1, 0.f);
+	UWarUnit* Friend = Still(TEXT("pikeman"), 1, 900.f);
+	Friend->Hits -= 500.f;
+	Say(*White, TEXT("heal-group"));
+	TestEqual(TEXT("light flies to the wounded"), Spells.Strands(), 1);
+	Test.Run(1.f);
+	TestTrue(TEXT("and lies round him when it is there"), Spells.Strands() == 0 && Test.Effects.Stains(EWarStain::GoldLight) == 1);
+
+	UWarUnit* Red = Still(TEXT("red-mage"), 1, 200.f);
+	Say(*Red, TEXT("resist-fire"));
+	TestEqual(TEXT("embers to each of three friends"), Spells.Strands(), 3);
+	Test.Run(1.f);
+	TestEqual(TEXT("and they stay"), Spells.Warded(), 3);
+	Test.Run(121.f);
+	TestEqual(TEXT("as long as it works"), Spells.Warded(), 0);
+
+	UWarUnit* Foe = Still(TEXT("dwarf-infantry"), 2, 1100.f);
+	Say(*Red, TEXT("ring-of-fire"));
+	TestTrue(TEXT("a ring rolls out over the ground"), Spells.Rings() == 1 && Test.Scorched() == 1);
+	Test.Run(1.5f);
+	TestEqual(TEXT("to its end"), Spells.Rings(), 0);
+
+	UWarUnit* Black = Still(TEXT("black-mage"), 1, 400.f);
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 5.f);
+	Say(*Black, TEXT("hand-of-ice"));
+	TestEqual(TEXT("a shard forms for each enemy"), Spells.Held(), 1);
+	Test.Run(0.5f);
+	TestEqual(TEXT("and that one flies"), Spells.Held(), 0);
+	Test.Run(1.f);
+	TestTrue(TEXT("it bursts into splinters"), Spells.Seen() > 3);
+	Test.Run(4.f);
+	TestEqual(TEXT("which melt"), Spells.Seen(), 0);
+	Say(*Black, TEXT("hand-of-ice"));
+	Black->Hurt(1000000.f, nullptr);
+	Test.Run(4.f);
+	TestTrue(TEXT("when he falls, so do his shards"), Spells.Held() == 0 && Spells.Seen() == 0 && Foe->IsAlive());
+
+	UWarUnit* Dark = Still(TEXT("black-mage"), 1, 400.f);
+	UWarUnit* Lord = Still(TEXT("runelord"), 2, 1500.f);
+	Combat.GiveMana(*Lord, 80.f);
+	Say(*Dark, TEXT("drain-mana"));
+	TestEqual(TEXT("a shadow flies to him who has mana"), Spells.Strands(), 1);
+	Test.Run(0.5f);
+	TestTrue(TEXT("his light comes back out of him"), Spells.Strands() >= 2);
+	Test.Run(3.f);
+	TestEqual(TEXT("and is gone"), Spells.Strands(), 0);
 	return true;
 }
 

@@ -4,6 +4,20 @@ float age = (Time - Birth.w) / max(Speed.w, 0.01);
 Look = float4(age, Shape.w, Seed.x, 0.0);
 if (age < 0.0 || age >= 1.0 || Shape.z <= 0.0) return Birth.xyz - P; // no size: nothing is drawn
 float t = Time - Birth.w;
+if (Shape.w > 14.5)
+{
+	// Light that stands round a body (T662): an upright card, Shape.y wide and Shape.z high, a little before the body so that it shines over it.
+	float3 aside = normalize(View.ViewToTranslatedWorld[0].xyz), before = View.ViewToTranslatedWorld[2].xyz;
+	before = normalize(float3(before.xy, 0.0) + 1e-5) * -0.35 * Shape.y;
+	return Birth.xyz + before + aside * (UV.x - 0.5) * Shape.y + float3(0, 0, UV.y * Shape.z) - P;
+}
+if (Shape.w > 13.5)
+{
+	// One piece of a ribbon of light, from end to end, turned to the eye. It grows thin as it dies.
+	float3 way = Speed.xyz, side = cross(normalize(way), View.ViewToTranslatedWorld[2].xyz);
+	side /= max(length(side), 0.05);
+	return Birth.xyz + way * (UV.x * 1.04 - 0.02) + side * (UV.y - 0.5) * lerp(Shape.y, Shape.z, age) - P;
+}
 if (Shape.w > 11.5)
 {
 	// A wisp of magic, braked by the air; it turns slowly and stands a little before the body it strikes.

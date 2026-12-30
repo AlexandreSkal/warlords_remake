@@ -26,6 +26,7 @@ namespace
 	constexpr float PostNear = 100.f;      // cm from its post at which a unit is home
 	constexpr float TryAgain = 1.f;        // seconds after the way was closed
 	constexpr float BreachWithin = 600.f;  // cm to the wall that closes the way
+	constexpr int32 Immune = 9;            // the armor that lets nothing through
 	constexpr float BreachLook = 2.f;      // seconds between two looks for a way beside it
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	// Names asked of every unit in every step: made once, not from text each time.
@@ -36,6 +37,13 @@ namespace
 	{
 		const FWarTable* Found = FWarCatalog::Get().Table(Mechanic, Table);
 		return Found ? Found->At(Row, Column) : 0.0;
+	}
+
+	/** The row of unit-spells: Unit, Spell, Mana, Points, Radius in cells, Stones, Seconds. */
+	const TArray<FString>* SpellOf(FName Unit, FName Spell)
+	{
+		const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells"));
+		return Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit && FName(*Each[1]) == Spell; }) : nullptr;
 	}
 
 	/** The table of race bonuses has the short names of the manual. */
@@ -83,10 +91,30 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		for (const TArray<FString>& Row : Mana->Rows)
 		{
-			const auto Self = [&](int32 Column) { return float(Cell(TEXT("spellcaster"), TEXT("self-cast"), Row[0], Column)); };
-			Casters.Add(FName(*Row[0]), {FCString::Atof(*Row[1]), FCString::Atof(*Row[2]), FCString::Atof(*Row[3]), int32(Self(1)), Self(2), Self(3)});
+			Casters.Add(FName(*Row[0]), {FCString::Atof(*Row[1]), FCString::Atof(*Row[2]), FCString::Atof(*Row[3]), {}});
 		}
 	}
+	if (const FWarTable* Self = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("self-cast")))
+	{
+		const FName Whom[] = {TEXT("enemies"), TEXT("hurt"), TEXT("afraid"), TEXT("fire"), TEXT("mana")}; // as EWhom
+		for (const TArray<FString>& Row : Self->Rows)
+		{
+			const TArray<FString>* Spell = SpellOf(FName(*Row[0]), FName(*Row[1]));
+			const int32 Who = MakeArrayView(Whom).Find(FName(*Row[2]));
+			if (FMana* Caster = Casters.Find(FName(*Row[0])); Caster && Spell && Who != INDEX_NONE)
+			{
+				Caster->Self.Add({FName(*Row[1]), EWhom(Who), FCString::Atoi(*Row[3]), FCString::Atof(*Row[4]) * War::Cell, FCString::Atof(*Row[5]), FCString::Atof(*(*Spell)[2])});
+			}
+		}
+	}
+	Match->OnDeath.AddWeakLambda(this, [this](UWarBody& Killed, UWarBody* By)
+	{
+		const UWarUnit* Killer = ::Cast<UWarUnit>(By);
+		if (Killer && Killer->IsAlive() && Killed.IsA<UWarUnit>() && Killer->IsEnemyOf(Killed))
+		{
+			GiveMana(*Killer, FWarArms::Of(Killer->UnitType()).KillMana);
+		}
+	});
 
 	Match->Teach(EWarOrder::Attack, [this](UWarUnit& Unit, FWarOrder& Order, float) { return DoAttack(Unit, Order); });
 	Match->Teach(EWarOrder::AttackMove, [this](UWarUnit& Unit, FWarOrder& Order, float) { return DoAttackMove(Unit, Order); });
@@ -225,6 +253,12 @@ void UWarCombat::GiveMana(const UWarBody& Body, float Points)
 		FState& Mine = State(Body);
 		Mine.Mana = FMath::Min(Mine.Mana + Points, Caster->Most);
 	}
+}
+
+bool UWarCombat::Fireproof(const UWarBody& Body) const
+{
+	const FState* Mine = Known(Body);
+	return Mine && Now() < Mine->FireproofUntil;
 }
 
 void UWarCombat::SetStance(UWarBody& Body, EWarStance Stance)
@@ -455,9 +489,11 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	}
 	Made.Speed = Unit->SpeedPoints();
 	Made.Combat += Unit->MoreCombat;
+	const bool bFireproof = Mine && Now() < Mine->FireproofUntil;
 	if (bLost)
 	{
 		FMemory::Memzero(Made.Armor);
+		Made.Armor[int32(EWarDamage::Fire)] = bFireproof ? Immune : 0;
 		return Made;
 	}
 	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X + GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Body), 1);
@@ -469,6 +505,10 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	for (int32& Each : Made.Armor)
 	{
 		Each = FMath::Max(Each, FMath::Min(Each + Has.Armor, MostArmor));
+	}
+	if (bFireproof)
+	{
+		Made.Armor[int32(EWarDamage::Fire)] = Immune;
 	}
 	if (Mine && !Mine->Dread.IsNone())
 	{
@@ -1007,19 +1047,77 @@ EWarStep UWarCombat::DoCast(UWarUnit& Unit, FWarOrder& Order)
 
 bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 {
-	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells"));
-	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Unit.Type && FName(*Each[1]) == Spell; }) : nullptr;
+	const TArray<FString>* Row = SpellOf(Unit.Type, Spell);
 	const float Price = Row ? FCString::Atof(*(*Row)[2]) : 0.f;
 	if (!Row || Mine.Mana < Price)
 	{
 		return false;
 	}
-	if (Spell == TEXT("doomstones"))
+	const int32 Points = FCString::Atoi(*(*Row)[3]);
+	const float Reach = FCString::Atof(*(*Row)[4]) * War::Cell, Lasts = FCString::Atof(*(*Row)[6]);
+	// On each of those it can work on; without any it is not cast.
+	const auto Each = [&](TFunctionRef<bool(UWarBody&)> May, TFunctionRef<void(FState&, UWarBody&)> Do)
 	{
-		if (!Lift(Unit, Mine, FCString::Atoi(*(*Row)[5]), FCString::Atoi(*(*Row)[3]), FCString::Atof(*(*Row)[4]) * War::Cell))
+		const TArray<UWarBody*> Found = Around(Unit, Reach, May);
+		if (Found.IsEmpty())
 		{
 			return false;
 		}
+		OnCast.Broadcast(Unit, Spell, FVector(Unit.Place().X, Unit.Place().Y, GroundOf(Unit)), Reach);
+		for (UWarBody* Body : Found)
+		{
+			Do(State(*Body), *Body);
+			OnTouch.Broadcast(&Unit, Spell, *Body);
+		}
+		return true;
+	};
+	const auto Friend = [&](const UWarBody& Body) { return Body.IsA<UWarUnit>() && Body.GetSide() == Unit.GetSide(); };
+	bool bDone = true;
+	if (Spell == TEXT("doomstones"))
+	{
+		bDone = Lift(Unit, Mine, FCString::Atoi(*(*Row)[5]), Points, Reach);
+	}
+	else if (Spell == TEXT("heal-group"))
+	{
+		bDone = Each([&](UWarBody& Body) { return Friend(Body) && Body.Hits < Body.MaxHits; }, [&](FState&, UWarBody& Body) { Body.Heal(Points); });
+	}
+	else if (Spell == TEXT("cure"))
+	{
+		static const float Safe = Number(TEXT("fear-effect"), TEXT("resist-seconds"));
+		bDone = Each([&](UWarBody& Body) { return Friend(Body) && !Dread(Body).IsNone(); }, [&](FState& Theirs, UWarBody&)
+		{
+			Theirs.DreadUntil = Now(); // over with his next turn, as when it passes by itself
+			Theirs.SafeUntil = Now() + Safe;
+		});
+	}
+	else if (Spell == TEXT("resist-fire"))
+	{
+		bDone = Each(Friend, [&](FState& Theirs, UWarBody&) { Theirs.FireproofUntil = Now() + Lasts; });
+	}
+	else if (Spell == TEXT("drain-mana"))
+	{
+		bDone = Each([&](UWarBody& Body) { return Unit.IsEnemyOf(Body) && Casters.Contains(Body.Type) && Mana(Body) >= 1.f; }, [&](FState& Theirs, UWarBody&) { Theirs.Mana = FMath::Max(Theirs.Mana - Points, 0.f); });
+	}
+	else if (Spell == TEXT("ring-of-fire"))
+	{
+		bDone = !Around(Unit, Reach, [&](UWarBody& Body) { return Unit.IsEnemyOf(Body) && Body.IsA<UWarUnit>(); }).IsEmpty();
+		if (bDone)
+		{
+			static const float Speed = Number(TEXT("spellcaster"), TEXT("ring-speed"));
+			FRing& New = Blazes.AddDefaulted_GetRef();
+			New.By = &Unit;
+			New.At = FVector(Unit.Place().X, Unit.Place().Y, GroundOf(Unit));
+			New.Side = Unit.GetSide();
+			New.Damage = Points;
+			New.Reach = Reach;
+			New.Speed = Speed * War::Cell;
+			New.Born = Match->Seconds();
+			OnCast.Broadcast(Unit, Spell, New.At, Reach);
+		}
+	}
+	else if (Spell == TEXT("hand-of-ice"))
+	{
+		bDone = Freeze(Unit, Points, Reach);
 	}
 	else if (Spell == TEXT("stonecall"))
 	{
@@ -1039,6 +1137,10 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 	{
 		return false;
 	}
+	if (!bDone)
+	{
+		return false;
+	}
 	Mine.Mana -= Price;
 	// The gesture of the attack, which strikes nobody.
 	Unit.Halt();
@@ -1047,11 +1149,102 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
 	if (const FVolley* Own = Volleys.FindByPredicate([&](const FVolley& Each) { return Each.By == &Unit; }))
 	{
-		static const float Gap = Number(TEXT("spellcaster"), TEXT("volley-gap"));
-		Mine.EndsAt = FMath::Max(Mine.EndsAt, Own->NextAt + Gap * Own->Places.Num()); // he stands until the last has left
+		Mine.EndsAt = FMath::Max(Mine.EndsAt, Own->NextAt + Own->Gap * Own->Places.Num()); // he stands until the last has left
 	}
 	Mine.bSwinging = Mine.bLanded = true;
 	Mine.bClip = false;
+	return true;
+}
+
+TArray<UWarBody*> UWarCombat::Around(const UWarBody& By, float Reach, TFunctionRef<bool(UWarBody&)> May) const
+{
+	static const int32 Most = Number(TEXT("spellcaster"), TEXT("most-targets"));
+	TArray<TPair<float, UWarBody*>> Found;
+	Near(By.Place(), Reach, [&](UWarBody& Body)
+	{
+		if (IsOut(Body) && May(Body))
+		{
+			Found.Emplace(Body.DistanceTo(By.Place()), &Body);
+		}
+	});
+	Found.StableSort([](const TPair<float, UWarBody*>& A, const TPair<float, UWarBody*>& B) { return A.Key < B.Key; });
+	TArray<UWarBody*> Bodies;
+	for (int32 Index = 0; Index < FMath::Min(Found.Num(), Most); ++Index)
+	{
+		Bodies.Add(Found[Index].Value);
+	}
+	return Bodies;
+}
+
+void UWarCombat::Burn()
+{
+	for (int32 Index = Blazes.Num() - 1; Index >= 0; --Index)
+	{
+		FRing Ring = MoveTemp(Blazes[Index]); // a death may lead to anything
+		Blazes.RemoveAt(Index);
+		const float Far = FMath::Min(float(Match->Seconds() - Ring.Born) * Ring.Speed, Ring.Reach);
+		static const int32 Most = Number(TEXT("spellcaster"), TEXT("most-targets"));
+		TArray<UWarBody*> Caught;
+		Near(Ring.At, Far, [&](UWarBody& Body)
+		{
+			const bool bEnemy = Body.GetSide() != Ring.Side && Body.GetSide() != War::Neutral;
+			if (bEnemy && IsOut(Body) && Body.IsA<UWarUnit>() && !Ring.Burnt.Contains(&Body))
+			{
+				Caught.Add(&Body);
+			}
+		});
+		for (UWarBody* Body : Caught)
+		{
+			if (Ring.Burnt.Num() >= Most || !IsValid(Body) || !IsOut(*Body))
+			{
+				continue;
+			}
+			Ring.Burnt.Add(Body);
+			const int32 Damage = WarRules::Through(Ring.Damage, Fighter(*Body).Armor[int32(EWarDamage::Fire)]);
+			if (Damage > 0)
+			{
+				OnTouch.Broadcast(Ring.By.Get(), TEXT("ring-of-fire"), *Body);
+				Body->Hurt(Damage, Ring.By.Get());
+			}
+		}
+		if (Far < Ring.Reach)
+		{
+			Blazes.Insert(MoveTemp(Ring), FMath::Min(Index, Blazes.Num()));
+		}
+	}
+}
+
+bool UWarCombat::Freeze(UWarUnit& Unit, int32 Damage, float Reach)
+{
+	const FWarFighter Self = Fighter(Unit);
+	const TArray<UWarBody*> Found = Around(Unit, Reach, [&](UWarBody& Body) { return Unit.IsEnemyOf(Body) && Body.IsA<UWarUnit>() && WarRules::CanStrike(Self, Fighter(Body)); });
+	const FWarMissileKind* Kind = WarRules::Missile(TEXT("ice"));
+	if (Found.IsEmpty() || !Kind)
+	{
+		return false;
+	}
+	static const float Rise = Number(TEXT("spellcaster"), TEXT("shard-rise")), Gap = Number(TEXT("spellcaster"), TEXT("shard-gap"));
+	Unit.Halt();
+	Unit.Face(Found[0]->Place());
+	OnCast.Broadcast(Unit, TEXT("hand-of-ice"), FVector(Unit.Place().X, Unit.Place().Y, GroundOf(Unit)), Reach);
+	FVolley& New = Volleys.AddDefaulted_GetRef();
+	New.By = &Unit;
+	New.Kind = Kind;
+	New.DamageType = EWarDamage::Magic;
+	New.Gap = Gap;
+	New.Damage = Damage;
+	New.Reach = Reach;
+	New.NextAt = Match->Seconds() + Rise;
+	for (int32 Index = 0; Index < Found.Num(); ++Index)
+	{
+		// Each forms on the side of the one it is meant for, those of a crowd beside and above each other.
+		const FVector Way = (Found[Index]->Place() - Unit.Place()).GetSafeNormal2D(UE_SMALL_NUMBER, Unit.Facing().Vector());
+		FVector Place = Unit.Place() + Way * 85.f + FVector::CrossProduct(FVector::UpVector, Way) * ((Index % 5) - 2) * 26.f;
+		Place.Z = GroundOf(Unit) + 150.f + (Index % 3) * 28.f;
+		New.Places.Add(Place);
+		New.Own.Add(Found[Index]);
+		OnLift.Broadcast(Unit, Kind->Id, Place, Aim(Place, *Found[Index], Kind->Speed), Rise, Rise + Gap * Index);
+	}
 	return true;
 }
 
@@ -1090,6 +1283,8 @@ bool UWarCombat::Lift(UWarUnit& Unit, FState& Mine, int32 Count, int32 Damage, f
 	FVolley& New = Volleys.AddDefaulted_GetRef();
 	New.By = &Unit;
 	New.Target = Target;
+	New.Kind = Fighter(Unit).Missile;
+	New.Gap = Gap;
 	New.Damage = Damage;
 	New.Reach = Reach;
 	New.NextAt = Match->Seconds() + Rise;
@@ -1102,21 +1297,20 @@ bool UWarCombat::Lift(UWarUnit& Unit, FState& Mine, int32 Count, int32 Damage, f
 		FVector Place = Unit.Place() + Way.RotateAngleAxis(Turn, FVector::UpVector) * (Index % 4 < 2 ? 190.f : 165.f);
 		Place.Z = GroundOf(Unit) + (Index % 3 == 0 ? 150.f : Index % 3 == 1 ? 125.f : 140.f);
 		New.Places.Add(Place);
-		OnLift.Broadcast(Unit, Place, Rise * (0.6f + 0.4f * Index / Count), Rise + Gap * Index);
+		OnLift.Broadcast(Unit, New.Kind->Id, Place, Target->Place(), Rise * (0.6f + 0.4f * Index / Count), Rise + Gap * Index);
 	}
 	return true;
 }
 
 void UWarCombat::Hurl()
 {
-	static const float Gap = Number(TEXT("spellcaster"), TEXT("volley-gap"));
 	for (int32 Index = Volleys.Num() - 1; Index >= 0; --Index)
 	{
 		FVolley& Each = Volleys[Index];
 		UWarUnit* By = Each.By.Get();
 		while (By && IsOut(*By) && !Each.Places.IsEmpty() && Now() >= Each.NextAt)
 		{
-			UWarBody* Target = Each.Target.Get();
+			UWarBody* Target = Each.Own.IsEmpty() ? Each.Target.Get() : Each.Own[0].Get();
 			if (!Target || !IsOut(*Target) || !By->IsEnemyOf(*Target) || Target->DistanceTo(By->Place()) > Each.Reach)
 			{
 				Each.Target = Target = Nearest(*By, Each.Reach);
@@ -1124,16 +1318,17 @@ void UWarCombat::Hurl()
 			if (!Target)
 			{
 				Each.Places.Reset(); // they fall
+				Each.Own.Reset();
 				break;
 			}
 			FWarShot Shot;
 			Shot.By = Fighter(*By);
-			Shot.By.DamageType = EWarDamage::Crushing;
+			Shot.By.DamageType = Each.DamageType;
 			Shot.Damage = Each.Damage;
 			Shot.Shooter = By;
 			Shot.Meant = Target;
 			Shot.Side = By->GetSide();
-			Shot.Kind = Shot.By.Missile;
+			Shot.Kind = Each.Kind;
 			Shot.From = Each.Places[0];
 			Shot.To = Aim(Shot.From, *Target, Shot.Kind->Speed);
 			// On through that place until it meets the ground: whoever stands behind is struck when the first has fallen.
@@ -1143,7 +1338,11 @@ void UWarCombat::Hurl()
 			Shot.To = Shot.From + Way * FMath::Max(FMath::Min(Floor, Whole), 1.f);
 			GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 			Each.Places.RemoveAt(0);
-			Each.NextAt += Gap;
+			if (!Each.Own.IsEmpty())
+			{
+				Each.Own.RemoveAt(0);
+			}
+			Each.NextAt += Each.Gap;
 		}
 		if (!By || !IsOut(*By) || Each.Places.IsEmpty())
 		{
@@ -1156,15 +1355,40 @@ void UWarCombat::CastByItself(UWarUnit& Unit, FState& Mine)
 {
 	const FMana* Caster = Casters.Find(Unit.Type);
 	// Between two blows, or when it looks around.
-	if (!Caster || Now() < (Mine.bSwinging ? Mine.EndsAt : Mine.LookAt) || Mine.Mana < Cell(TEXT("spellcaster"), TEXT("unit-spells"), Unit.Type.ToString(), 2))
+	if (!Caster || Now() < (Mine.bSwinging ? Mine.EndsAt : Mine.LookAt))
 	{
 		return;
 	}
-	int32 Close = 0;
-	Near(Unit.Place(), Caster->Within * War::Cell, [&](UWarBody& Body) { Close += Unit.IsEnemyOf(Body) && Body.IsA<UWarUnit>(); });
-	if (Close >= Caster->Enemies || (Close > 0 && Unit.Hits < Caster->Weak))
+	for (const FSelfCast& Each : Caster->Self)
 	{
-		Cast(Unit, Mine, TEXT("doomstones"));
+		if (Mine.Mana < Each.Price)
+		{
+			continue;
+		}
+		int32 Close = 0;
+		Near(Unit.Place(), Each.Within, [&](UWarBody& Body) { Close += Counts(Unit, Body, Each.Whom); });
+		if ((Close >= Each.Count || (Close > 0 && Unit.Hits < Each.Weak)) && Cast(Unit, Mine, Each.Spell))
+		{
+			return;
+		}
+	}
+}
+
+bool UWarCombat::Counts(const UWarUnit& Unit, UWarBody& Body, EWhom Whom) const
+{
+	if (!Body.IsA<UWarUnit>() || !IsOut(Body))
+	{
+		return false;
+	}
+	static const float Lack = Number(TEXT("spellcaster"), TEXT("self-heal-lack")), Worth = Number(TEXT("spellcaster"), TEXT("self-drain-mana"));
+	const bool bEnemy = Unit.IsEnemyOf(Body), bFriend = Unit.GetSide() == Body.GetSide();
+	switch (Whom)
+	{
+	case EWhom::Hurt: return bFriend && Body.MaxHits - Body.Hits > Lack;
+	case EWhom::Afraid: return bFriend && !Dread(Body).IsNone();
+	case EWhom::Fire: return bEnemy && Body.Sheet() && Body.Sheet()->DamageType == EWarDamage::Fire && !Fireproof(Unit);
+	case EWhom::Mana: return bEnemy && Mana(Body) >= Worth;
+	default: return bEnemy;
 	}
 }
 
@@ -1480,6 +1704,7 @@ void UWarCombat::Step(float Seconds)
 	}
 	InStep = Match->Bodies();
 	Hurl();
+	Burn();
 	Turn(0, Seconds);
 }
 

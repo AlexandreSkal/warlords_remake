@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -78,7 +78,15 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+/** Who casts it; None for another scene. */
+static FName MageOf(FName Spell)
+{
+	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells"));
+	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[1]) == Spell; }) : nullptr;
+	return Row && (*Row)[0].EndsWith(TEXT("-mage")) ? FName(*(*Row)[0]) : FName();
+}
+
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -266,6 +274,48 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			Cast.Kind = EWarOrder::Cast;
 			Cast.What = Spell;
 			Match->Order(1, {Lord.Get()}, Cast, false);
+		});
+	}
+	else if (const FName Caster = MageOf(FName(*Args[0])); !Caster.IsNone())
+	{
+		// The spell itself, by the rules, with mana he would not have yet (T662).
+		const FName Spell(*Args[0]);
+		const bool bFriends = Spell == TEXT("heal-group") || Spell == TEXT("cure") || Spell == TEXT("resist-fire");
+		const TWeakObjectPtr<UWarUnit> Mage(Scene.Unit(Caster, 1, bFriends ? -100.f : -250.f, 0.f, bFriends ? 180.f : 0.f));
+		const FVector2D Places[] = {{-520.f, -330.f}, {-560.f, 300.f}, {260.f, -420.f}, {330.f, 330.f}, {470.f, -60.f}, {120.f, 560.f}};
+		const FName Friends[] = {TEXT("pikeman"), TEXT("knight"), TEXT("pikeman"), TEXT("mercenary"), TEXT("pikeman"), TEXT("knight")};
+		TArray<TWeakObjectPtr<UWarUnit>> Others;
+		for (int32 Index = 0; Index < 6; ++Index)
+		{
+			const bool bRow = Spell == TEXT("hand-of-ice"), bDrain = Spell == TEXT("drain-mana"); // two files of three; two with mana
+			if (bDrain && Index > 1) { break; }
+			const FVector2D At = bRow ? FVector2D(330.f + Index / 2 * 230.f, Index % 2 ? 330.f : -230.f) : bDrain ? FVector2D(480.f, Index ? 260.f : -230.f) : Places[Index] * (bFriends ? 1.f : 1.25f) - FVector2D(bFriends ? 0.f : 250.f, 0.f);
+			UWarUnit* Made = Scene.Unit(bFriends ? Friends[Index] : bDrain ? FName(TEXT("runelord")) : Infantry, bFriends ? 1 : 2, At.X, At.Y, bFriends ? 180.f : FMath::RadiansToDegrees(float(FMath::Atan2(-At.Y, -250.0 - At.X))));
+			Others.Add(Made);
+			if (!bFriends) { Made->Hits = Made->MaxHits = 500.f; }
+			if (bFriends) { Made->Hits = Made->MaxHits * 0.3f; }
+		}
+		if (Spell == TEXT("cure")) // so many Daemons, out of the picture, that somebody loses his head at once
+		{
+			for (int32 Index = 0; Index < 14; ++Index) { Others.Add(Scene.Unit(TEXT("daemon"), 2, -1150.f - Index / 7 * 60.f, (Index % 7 - 3) * 160.f, 0.f)); }
+		}
+		Match->Teach(EWarOrder::Garrison, [](UWarUnit&, FWarOrder&, float) { return EWarStep::Going; });
+		FWarOrder Wait;
+		Wait.Kind = EWarOrder::Garrison;
+		for (const TWeakObjectPtr<UWarUnit>& Each : Others) { Each->Give(Wait); }
+		Mage->Give(Wait);
+		Match->Begin();
+		Scene.Later(0.8f, [=]
+		{
+			if (!Mage.IsValid()) { return; }
+			UWarCombat& Combat = *World->GetSubsystem<UWarCombat>();
+			Combat.GiveMana(*Mage, 100.f);
+			for (const TWeakObjectPtr<UWarUnit>& Each : Others) { if (Each.IsValid()) { Combat.GiveMana(*Each, 60.f); } }
+			FWarOrder Cast;
+			Cast.Kind = EWarOrder::Cast;
+			Cast.What = Spell;
+			Match->Order(1, {Mage.Get()}, Cast, false);
+			Mage->Give(Wait, true);
 		});
 	}
 	else if (Args[0] == TEXT("level")) // small, large, and one on a horse (T657)

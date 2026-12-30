@@ -23,6 +23,42 @@
       "type": "number",
       "default": 0.15,
       "description": "Seconds between two stones."
+    },
+    {
+      "id": "most-targets",
+      "type": "number",
+      "default": 24,
+      "description": "Bodies one spell reaches at most, the nearest first."
+    },
+    {
+      "id": "ring-speed",
+      "type": "number",
+      "default": 9,
+      "description": "Cells a second at which Ring of Fire runs outwards from the caster; it burns whom it passes."
+    },
+    {
+      "id": "shard-rise",
+      "type": "number",
+      "default": 0.4,
+      "description": "Seconds in which the shards of Hand of Ice form before the first one flies."
+    },
+    {
+      "id": "shard-gap",
+      "type": "number",
+      "default": 0.05,
+      "description": "Seconds between two shards."
+    },
+    {
+      "id": "self-heal-lack",
+      "type": "number",
+      "default": 40,
+      "description": "Hits a friend must lack before a unit heals the group by itself."
+    },
+    {
+      "id": "self-drain-mana",
+      "type": "number",
+      "default": 20,
+      "description": "Mana an enemy must have before a unit drains it by itself."
     }
   ],
   "tables": [
@@ -233,6 +269,24 @@
           100,
           20,
           2
+        ],
+        [
+          "white-mage",
+          50,
+          25,
+          2
+        ],
+        [
+          "red-mage",
+          40,
+          20,
+          2
+        ],
+        [
+          "black-mage",
+          50,
+          25,
+          2
         ]
       ]
     },
@@ -243,9 +297,10 @@
         "Unit",
         "Spell",
         "Mana",
-        "Damage",
+        "Points: damage, hits healed or mana taken",
         "Radius in cells",
-        "Stones"
+        "Stones",
+        "Seconds"
       ],
       "rows": [
         [
@@ -254,13 +309,69 @@
           30,
           50,
           8,
-          6
+          6,
+          0
         ],
         [
           "runelord",
           "stonecall",
           100,
           0,
+          0,
+          0,
+          0
+        ],
+        [
+          "white-mage",
+          "heal-group",
+          40,
+          100,
+          8,
+          0,
+          0
+        ],
+        [
+          "white-mage",
+          "cure",
+          30,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          "red-mage",
+          "ring-of-fire",
+          40,
+          120,
+          6,
+          0,
+          0
+        ],
+        [
+          "red-mage",
+          "resist-fire",
+          30,
+          0,
+          8,
+          0,
+          120
+        ],
+        [
+          "black-mage",
+          "drain-mana",
+          20,
+          50,
+          10,
+          0,
+          0
+        ],
+        [
+          "black-mage",
+          "hand-of-ice",
+          20,
+          30,
+          8,
           0,
           0
         ]
@@ -271,13 +382,65 @@
       "name": "When a unit casts by itself",
       "columns": [
         "Unit",
-        "Enemies",
+        "Spell",
+        "Whom it counts",
+        "How many",
         "Within cells",
         "Or any when hits are under"
       ],
       "rows": [
         [
           "runelord",
+          "doomstones",
+          "enemies",
+          3,
+          6,
+          40
+        ],
+        [
+          "white-mage",
+          "heal-group",
+          "hurt",
+          1,
+          6,
+          0
+        ],
+        [
+          "white-mage",
+          "cure",
+          "afraid",
+          1,
+          6,
+          0
+        ],
+        [
+          "red-mage",
+          "ring-of-fire",
+          "enemies",
+          3,
+          4,
+          40
+        ],
+        [
+          "red-mage",
+          "resist-fire",
+          "fire",
+          1,
+          9,
+          0
+        ],
+        [
+          "black-mage",
+          "drain-mana",
+          "mana",
+          1,
+          6,
+          0
+        ],
+        [
+          "black-mage",
+          "hand-of-ice",
+          "enemies",
           3,
           6,
           40
@@ -285,5 +448,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255). Doomstones is our own rule (owner, 2026-12-30, T656): the caster lifts the stones round himself and hurls them one by one at the nearest enemy within the radius, units before buildings; each strikes the first enemy on its way, and when the target falls the next ones go to another. WBC2 hurts every enemy within the radius at once."
+  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255). Doomstones is our own rule (owner, 2026-12-30, T656): the caster lifts the stones round himself and hurls them one by one at the nearest enemy within the radius, units before buildings; each strikes the first enemy on its way, and when the target falls the next ones go to another. WBC2 hurts every enemy within the radius at once. The mages of the Humans (T662): costs, points and radius are those of WBC2 as its units cast (notes/spells.md). Ours: Ring of Fire hurts when its front arrives and only units; Hand of Ice is one shard for each enemy, which strikes the first on its way, as the stones of the RuneLord; its damage counts as magic; Cure ends terror, fear, awe and chaos and keeps them away for resist-seconds of fear-effect, for there is no poison or disease in our match yet. A spell with nobody to work on is not cast and costs nothing. self-cast is read from the top: the first spell worth it is cast. Whom it counts: enemies, hurt and afraid friends, fire = enemies who do fire damage while the caster is not protected, mana = enemies who have some."
 }

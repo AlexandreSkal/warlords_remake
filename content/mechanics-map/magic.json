@@ -259,7 +259,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The RuneLord only."
+        "note": "The RuneLord and the three mages of the Humans (T662)."
       }
     },
     {
@@ -278,8 +278,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The three mages of the Humans, two spells each (T662). Ring of Fire hurts when its front arrives, and units only. Hand of Ice is one shard for each enemy, which strikes the first on its way. Cure ends terror, awe and chaos: there is no poison or disease yet."
       }
     },
     {
@@ -299,8 +299,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "RuneLord and the mages of the Humans, table self-cast of mechanics/spellcaster (T662). Conditions of WBC2, 0x4f84c0 to 0x4f8e40, without its dice."
       }
     },
     {
@@ -365,8 +365,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The Black Mage (T662); no souls."
       }
     },
     {
