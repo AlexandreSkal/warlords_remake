@@ -15,6 +15,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).parent))
 import plane
 import stretch
+from plane import far_height
 from climates import LEAVES
 
 SIDE = 200.0
@@ -34,6 +35,7 @@ def args():
     parser.add_argument("--samples", type=int, default=64)
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--save", action="store_true")
+    parser.add_argument("--far", action="store_true", help="the land as big as a continent, after paint.py --far")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
@@ -98,15 +100,15 @@ class Nodes:
         return node
 
 
-def ground_material(folder):
+def ground_material(folder, far=False):
     m = Nodes("ground")
     colour = m.picture(folder / "ground.png").outputs[0]
     where = m.add("NewGeometry")
     grain = m.add("TexNoise", settings={"noise_dimensions": "3D"}, Vector=where, Scale=9.0, Detail=6.0, Roughness=0.7)
-    dapple = m.add("MapRange", _0=grain, _1=0.25, _2=0.75, _3=0.72, _4=1.25)
+    dapple = m.add("MapRange", _0=grain, _1=0.25, _2=0.75, _3=0.93 if far else 0.72, _4=1.07 if far else 1.25)
     mixed = m.add("VectorMath", settings={"operation": "SCALE"}, _0=colour, Scale=dapple)
     m.feed(m.shader, {"Base_Color": mixed, "Roughness": 0.92, "Specular_IOR_Level": 0.15,
-                      "Normal": m.add("Bump", Strength=0.35, Distance=0.05, Height=grain),
+                      "Normal": m.add("Bump", Strength=0.08 if far else 0.35, Distance=0.05, Height=grain),
                       "Emission_Color": (1.0, 0.16, 0.02, 1),
                       "Emission_Strength": m.add("Math", settings={"operation": "MULTIPLY"}, _0=m.picture(folder / "lava.png", True).outputs[0], _1=4.0)})
     return m.material
@@ -268,13 +270,18 @@ def main():
     folder = options.folder.resolve()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    grid("land", np.load(folder / "terrain.npz")["height"], SIDE).data.materials.append(ground_material(folder))
+    terrain = np.load(folder / "terrain.npz")
+    height = terrain["height"]
+    if options.far:
+        height = far_height(height, terrain["rivers"], terrain["sea"]) + np.load(folder / "cover.npy")
+    grid("land", height, SIDE).data.materials.append(ground_material(folder, options.far))
     far = 700.0
     sea = bpy.data.meshes.new("sea")
     sea.from_pydata([(-far, -far, 0), (far, -far, 0), (far, far, 0), (-far, far, 0)], [], [(0, 1, 2, 3)])
     sea.materials.append(water_material(folder))
     put("sea", sea)
-    forest(folder)
+    if not options.far:
+        forest(folder)
     light()
     scene.camera = put("camera", bpy.data.cameras.new("camera"))
     scene.camera.data.clip_end = 3000

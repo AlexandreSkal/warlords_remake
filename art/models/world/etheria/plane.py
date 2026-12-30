@@ -14,6 +14,13 @@ TOP, BOTTOM = 92.0, 584.0                               # rows of the north and 
 LEFT_TOP, RIGHT_TOP = 143.0, 667.0
 
 
+def far_height(height, rivers, sea):
+    """The land of the far view (T631): mountains less steep, and rivers that are threads, wider near the sea."""
+    low = np.where(height > 0, height * 0.6, height)
+    bank = (rivers > 0) & (rivers < 0.05 + 0.05 * np.clip(-sea / 12, 0, 1)) & (sea < 0)
+    return np.where(bank, np.maximum(low, 0.012), low).astype(np.float32)
+
+
 def _ground(y):
     """Distance along the ground and depth in the lens of a row, for a camera one unit above the map."""
     down = PITCH + np.arctan((y - HEIGHT / 2) / FOCAL)
