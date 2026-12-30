@@ -56,7 +56,8 @@ class Piece:
             for i in range(12): self.face([a[i], a[(i + 1) % 12], b[(i + 1) % 12], b[i]], [uv0, (uv0[0] + .01, uv0[1]), (uv0[0] + .01, uv0[1] + .01), uv0], kind)
         for i in range(12): self.face([rows[-1][i], rows[-1][(i + 1) % 12], tip], [uv0, (uv0[0] + .01, uv0[1]), uv0], kind)
     def done(self):
-        self.bm.normal_update(); d = bpy.data.meshes.new(self.name); self.bm.to_mesh(d); [d.materials.append(mats[n]) for n in order]; o = bpy.data.objects.new(self.name, d); bpy.context.scene.collection.objects.link(o); return o
+        # The bake passes through faces that look inward, so all look out.
+        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces); self.bm.normal_update(); d = bpy.data.meshes.new(self.name); self.bm.to_mesh(d); [d.materials.append(mats[n]) for n in order]; o = bpy.data.objects.new(self.name, d); bpy.context.scene.collection.objects.link(o); return o
 
 
 def radius(y, a, tilt=0, mid=.50, most=9, zmin=0):

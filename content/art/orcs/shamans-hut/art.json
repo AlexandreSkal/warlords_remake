@@ -18,9 +18,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:27:35.174Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -758,6 +755,50 @@
         }
       ],
       "title": "Meia obra: quatro lados"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:49:41.542Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 131307,
+              "sha256": "5bf7d9b446f913ebe0fa82fd52fa42993d808dbaa169fa0fdc852b9e903d7fcd"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 196568,
+              "sha256": "04191032e42b0294d9f85173438f5844b380df2d49cd749edeec05c3d31a5a88"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "shamans-hut",
+              "art": "orcs/shamans-hut",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Clearly the approved Shaman's Hut in the exact WBC2 view, in the night scene of its class, complete and recognisable at 64 pixels",
+            "date": "2026-12-30T17:49:41.607Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

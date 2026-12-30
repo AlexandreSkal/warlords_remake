@@ -105,7 +105,7 @@ small = np.array([[rgb[skin[[f[1] for f in tree.find_n(((x / 128 * 2 - 1) * math
 k_ = 2048 / 1932; cut = Image.open(os.path.join(SW, 'front.png')).convert('RGB').crop([round(v * k_) for v in (1140, 1060, 1285, 1290)]).resize((S_ // 2, S_ // 2), Image.LANCZOS); q = np.asarray(cut, float) / 255; q = np.concatenate([q, q[:, ::-1]], 1); HIDE = material('hide', np.concatenate([q, q[::-1]], 0) * .92)
 
 
-jerkin = np.median(rgb[(Y > .10) & (Z > 1.15) & (Z < 1.4) & (A < .2) & ~grey], 0); q = np.concatenate([q, q[::-1]], 0); YOKE = material('yoke', q * jerkin / q.mean((0, 1)))
+jerkin = np.median(rgb[(Y > .10) & (Z > 1.15) & (Z < 1.4) & (A < .2) & ~grey], 0); q = np.concatenate([q, q[::-1]], 0); shade = q.mean(2, keepdims=True) / q.mean(); YOKE = material('yoke', jerkin * np.clip(.35 + .65 * shade, .72, 1.25))      # its light and dark only: the cutting has green stains
 
 
 own_side = lambda s: side == s
@@ -133,8 +133,8 @@ for s, name in ((1, 'l'), (-1, 'r')):
     sleeve('yoke_' + name, [((s * .055, .055, 1.440), .085), ((s * .15, .075, 1.445), .108), ((s * .25, .080, 1.375), .112), ((s * .27, .080, 1.30), .100)], YOKE, 'chest')
     for part_ in (0, 1, 2):                                                                                 # his flank under the arm, just inside the jerkin: what was drawn along with the arm leaves no hole
         line = []
-        for z, less in ((1.36, .003), (1.26, .003), (1.17, .006), (1.08, .014), (.99, .034)):
-            at_ = (arm < .02) & (plate < .5) & own_side(s) & (abs(Z - z) < .02) & (A > .10); w = np.percentile(A[at_], 98) - less; y0, y1 = np.percentile(Y[at_ & (A > w - .07)], (2, 98)) + np.array([less, -less]); r = min(.5 * (y1 - y0), .100); line.append(((s * (w - r), (y0 + r, (y0 + y1) / 2, y1 - r)[part_], z), r))
+        for z, less in ((1.36, .003), (1.26, .003), (1.17, .006), (1.08, .014), (.99, .034)) if part_ != 1 else ((1.31, .004), (1.22, .004), (1.13, .004), (1.04, .004), (.96, .004)):
+            at_ = (arm < .02) & (plate < .5) & own_side(s) & (abs(Z - z) < .02) & (A > .10); w = np.percentile(A[at_], 98) - less; y0, y1 = np.percentile(Y[at_ & (A > w - .07)], (2, 98)) + np.array([less, -less]); r = min(.5 * (y1 - y0), .100 if part_ != 1 else .155); line.append(((s * (w - r), (y0 + r, (y0 + y1) / 2, y1 - r)[part_], z), r))
         sleeve('flank%d_' % part_ + name, line, YOKE, 'chest')
     sleeve('blade_' + name, [((s * .15, .140, 1.43), .070), ((s * .25, .160, 1.36), .088), ((s * .33, .125, 1.25), .080)], SKIN, 'chest')
 
@@ -227,6 +227,10 @@ for q, bone in extra:                                                           
             f, nn, _, dist = under.find_nearest(v.co)
             if dist < .02: t = ramp(A[v.index], end + .010, end + .034); v.co = v.co.lerp(f + nn * .0008, 1 - t)
 gone = [z for z, _ in extra if z.name in used]; extra = [(z, b) for z, b in extra if z.name not in used] + added; [bpy.data.objects.remove(z) for z in gone]
+stain = (soften((rgb[:, 1] > .84 * red).astype(float), 4) > .10) & (cls == 0) & (Z > 1.0) & (Z < 1.32) & (A > .20) & (arm < .30); me.materials.append(YOKE); lay = bm.loops.layers.uv.active; marked = [f for f in bm.faces if f.material_index == 0 and any(v.index < n and stain[v.index] for v in f.verts)]; print('stain', len(marked))
+for f in marked:                                                                                            # green that was painted on the jerkin under his arm becomes leather
+    f.material_index = len(me.materials) - 1
+    for l in f.loops: l[lay].uv = (l.vert.co.y / .45, l.vert.co.z / .45)
 rim = {v: [e.other_vert(v) for e in v.link_edges if len(e.link_faces) == 1] for v in bm.verts if cls[v.index] == 1 or cls[v.index] == 0 and arm[v.index] < .02 and 1.15 < Z[v.index] < 1.52}; rim = {v: q for v, q in rim.items() if len(q) == 2}
 for i in range(40):                                                                                         # the cut edge of the iron is even, and iron has a thickness
     move = {v: (q[0].co + q[1].co) / 2 - v.co for v, q in rim.items()}
