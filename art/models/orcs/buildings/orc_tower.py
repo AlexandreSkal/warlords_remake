@@ -440,6 +440,7 @@ def stock(at, wall=None):
 def make(level):
     b = Building("OrcTower")
     b.smoke, b.stock, b.moments = None, stock, MOMENTS
+    b.dye = {"share": 1.1, "pure": .85}                        # one band on red-brown clay: red was lost there
     _, up = walls(b)
     n = 18
     b.put("earth", [polygon([way(k * math.tau / n) * 3.30 + UP * .05 for k in range(n)])], "base", .03).way = (0, 0, 0)

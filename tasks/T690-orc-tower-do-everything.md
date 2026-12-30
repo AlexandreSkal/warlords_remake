@@ -57,4 +57,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - Remarks left open: slivers of clay beside the door leaf, a thin gap under the ropes of the horns, gaps between the stock bricks, straight edges of the
   pale clay, brighter blue than the concept.
 - Boulder: test `Orcs.TowerBoulder` failed first, then `"orc-tower": 60` in `boulders.shooters`.
-- Next: tests in Unreal, film of a real match (`model/assembled`), effect film (`vfx/attack`), the primary checkout.
+- `vfx/attack` v001 refused: at a close target the boulder went through the wall. Test `Orcs.TowerRim` failed first; now `rims` in `boulders` of
+  `content/effects/settings.json` says how far out and how high it is clear of the tower, and `UWarBoulders::Drawn` takes it over the horns and
+  down outside the wall. Only what is seen: time, damage, speed, range and who is hit stay.
+- `model/assembled` v001 refused: red was lost on the band. `b.dye` of the design (1.1, .85), as the Totem and the Prison.
+- The tips of the horns are closed since the Totem (T691): 6,247 triangles, 70 fewer than the approved v003, nothing else changed.
+- Next: `vfx/attack` v002, `model/assembled` v002, the primary checkout.
