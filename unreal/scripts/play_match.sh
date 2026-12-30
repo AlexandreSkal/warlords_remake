@@ -28,14 +28,14 @@
 #     to its end or for MATCH_SECONDS of play (3600); tells what they do.
 #     MATCH_LEVELS="emperor squire" gives them levels
 # Build it first: build_and_test.sh Warlords.Game, and the map as told in
-# ue/build_match_map.py or ue/build_westeros.py. More arguments go to the game.
+# ue/build_match_map.py, ue/build_westeros.py or ue/build_terrains.py. More arguments go to the game.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
 project="$here/../WarlordsSpike/WarlordsSpike.uproject"
 name="${MATCH_MAP:-L_Match}"
 map=/Game/Warlords/Maps/$name
-case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; *) MATCH_DATA=Match ;; esac
+case "$name" in L_Westeros) MATCH_DATA=Westeros/map ;; L_Terrains) MATCH_DATA=Terrains ;; *) MATCH_DATA=Match ;; esac
 export MATCH_DATA # in SourceArt: where the scripts read the starts and mines
 [ -f "$here/../WarlordsSpike/Content/Warlords/Maps/$name.umap" ] || { echo "no $name yet: see unreal/NOTES.md"; exit 1; }
 if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|campaign|build|raise|steps|watch)$ ]]; then

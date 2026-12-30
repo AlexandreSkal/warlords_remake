@@ -953,6 +953,28 @@ Play it with `MATCH_MAP=L_Westeros scripts/play_match.sh`. Assets in `/Game/Warl
   them, shades folds and what faces down, and `TEAM` is a dark steel blue. All
   units share that material, so they change on every map. No new Blender work.
 
+
+## Every ground on one map (T663, 2026-12-30)
+
+`/Game/Warlords/Maps/L_Terrains`, "All terrains" in the start menu: 378 m, normal forest in the middle and around it grass (side 1), snow,
+the golden forest of the High Elves, desert (side 2), burning ground, swamp and the dead forest of the Dark Elves. 19 mines, three ways
+and two that cross them. It changes no other map; its own assets are in `/Game/Warlords/Terrains`. From `unreal/`, with the content of
+L_TerrainLook, L_Westeros and `make_effects.py`, and the C++ built (about 2 minutes in all):
+
+1. `python3 scripts/terrain/make_terrains.py WarlordsSpike/SourceArt/Terrains --preview map.png`; test: `scripts/terrain/test_make_terrains.py`.
+2. `blender -b --python scripts/blender/dead_trees.py -- WarlordsSpike/SourceArt/Terrains/trees`.
+3. `B=scripts/ue/build_terrains.py; scripts/headless.sh scripts/ue/terrains_look.py "$B" "$B --scene" "$B --nav-build" "$B --save"`.
+4. `MATCH_MAP=L_Terrains scripts/play_match.sh --check <dir>`: also a picture of each land.
+
+- `LANDS` in `make_terrains.py` says where each land lies, `GROWTH` how closed its woods are, `POOLS` where lava is. Lava and closed woods
+  cut the nav mesh.
+- Ground: `ue/terrains_ground.ush`. `zones.png` tells it desert, snow and fire (blue: a half is burning, over that lava); `Glow` in
+  `M_TerrainsGround` is how bright the fire is.
+- Fire, smoke, mist and sparks are cards that turn to the eye, moved by the material alone (`ue/terrains_air_*.ush`): no cost for the CPU.
+- The leaves of `make_trees.py` cannot be made yellow in their own material, every tint comes back green or black; hence `M_GoldenLeaf`.
+  Their picture is a virtual texture and needs that kind of sampler.
+- "SingleLayerWater materials requires..." while `M_TerrainsMire` is made is only the half-built graph.
+
 ## Steady trees and frame times (T235, 2026-12-24)
 
 Two causes:
