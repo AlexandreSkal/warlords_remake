@@ -52,9 +52,10 @@ The core of the site gets earth and bone in place of cut stone, as it asked.
 
 | Part | State |
 |---|---|
-| Stages | v001 refused (open corners, light through the joints, a scaffold through the wall); foundation v002 approved; half-built v002 refused (bones through each other at a free end), v003 sent |
-| 3D | block 4,542 triangles, section 3,396, aslant 4,894, gate 5,092, at most 5,706 on a site; limit 15,000 |
+| Stages | v001 refused (open corners, light through the joints, a scaffold through the wall); foundation v002 approved; half-built v002 refused (bones through each other at a free end), v003 approved |
+| 3D | block 4,542 triangles, section 3,396, aslant 4,894, gate 5,092, a leaf 944, at most 5,706 on a site; limit 15,000. Detailed model and both stages v001 approved; light model v001 refused (bones and ropes of the gate leaves split in the bake), v002 with solid bones in review |
+| Film | `animation/construction` v001, 4 s in the camera of the match, in review |
 | Cards | wall: two drawings refused (carved stone; view too low), the third approved; gate: one refused (leaves unlike the model), the second approved |
 | Ruins | own ones, `PostRubble` and `GateRubble` in `bone.py`: `make_rubble.py` turned bones and skulls into creased shards |
 | VFX | none: a wall has no attack and no spells |
-| Next | models and film to review, import, tests, match pictures |
+| Next | import, tests, match pictures (`model/assembled`), merge, import and tests in the primary checkout |
