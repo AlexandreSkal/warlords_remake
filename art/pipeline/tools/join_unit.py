@@ -136,7 +136,9 @@ def charts(o, bend=.5, least=8):
         unwrap()
     bm.free()
     for _ in range(3):                                           # faces that fold onto others get their own place
-        bad = folded(o); print('folded faces', len(bad))
+        bad = folded(o); d, area = density(o), np.array([p.area for p in o.data.polygons]); low = d < np.median(d) / 3
+        if area[low].sum() > .008 * area.sum(): bad |= {int(i) for i in np.flatnonzero(low)}      # still squeezed after the cuts above: the same way out (T703)
+        print('folded faces', len(bad))
         if not bad: break
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='DESELECT'); bpy.ops.object.mode_set(mode='OBJECT')      # else points and edges stay selected and the whole mesh is cut up
         for p in o.data.polygons: p.select = p.index in bad

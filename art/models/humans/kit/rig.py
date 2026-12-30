@@ -22,7 +22,7 @@ unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '-joined.blend'))
 o = bpy.data.objects[N]; me = o.data; n = len(me.vertices)
-co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; skin = part == 0
+co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); X, Y, Z = co.T; worn = np.array([d.value for d in me.attributes['worn'].data]) if 'worn' in me.attributes else np.zeros(n, int); skin = (part == 0) & (worn == 0)        # worn: loose pieces with a bone of their own (T703)
 
 
 CLOAK = U['cloak'](X, Y, Z) if 'cloak' in U else np.zeros(n, bool)                # hangs behind him, not part of the limbs
@@ -137,6 +137,10 @@ for where, times in U.get('melt', []):                                          
     k = (skin & where(X, Y, Z))[:, None]
     for _ in range(times): W = np.where(k, .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
+for i, w in enumerate(U.get('worn', {}).values()):
+    k = worn == i + 1; b = w['bone']
+    if b == 'skin': W[k] = W[np.flatnonzero(skin)[[np.linalg.norm(co[skin] - c, axis=1).argmin() for c in co[k]]]]; continue
+    W[k] = only(**b(X, Y, Z))[k] if callable(b) else only(**(b if isinstance(b, dict) else {b: 1.}))[0]
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear(); strip = hang.strip(U, o, co, skin) if 'hang' in U else np.zeros(n, bool)
@@ -154,7 +158,7 @@ if 'bow' in U:                                                   # 1 string, 2 i
     for l in np.unique(label[part == 1]):
         k = label == l; size, mid = np.ptp(own[k], axis=0), (own[k].min(0) + own[k].max(0)) / 2
         if size[2] > 1 and size[1] < .012: kind[k] = 1
-        elif size[2] < .05 and abs(mid[2] - shelf) < .012: kind[k] = 3
+        elif size[2] < .05 and abs(mid[2] - shelf) < .016: kind[k] = 3
     kind[(kind == 1) & (abs(own[:, 2] - shelf) < .02)] = 2; print('bow', [int((kind == i).sum()) for i in range(4)])
     a, b = (np.array(p) for p in U['bow']['quiver']); d = (b - a) / np.linalg.norm(b - a); side = np.cross(d, (0, 1, 0)); side /= np.linalg.norm(side)
     q = own[kind == 3] - (-brace, 0, shelf); co[kind == 3] = a + q @ np.array([d, np.cross(side, d), side])
