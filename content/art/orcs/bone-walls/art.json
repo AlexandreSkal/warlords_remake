@@ -6,6 +6,26 @@
   "name": "Bone Walls",
   "kind": "building",
   "unitId": "bwe0",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:41.359Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:41.470Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:41.579Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T19:10:11.146Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -144,23 +164,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:41.359Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:41.470Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:41.579Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
