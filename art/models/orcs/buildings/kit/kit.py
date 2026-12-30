@@ -373,6 +373,8 @@ class Building(base.Building):
             no = [unit(o + .25 * unit(ring[i] - c)), unit(o + .25 * unit(ring[j] - c)), o]
             faces.append(Face([ring[i] + o * .06, ring[j] + o * .06, boss], [uv[i], uv[j], (.5, .5)], no, "shield"))
             faces.append(Face([ring[i] - o * .05, ring[j] - o * .05, ring[j] + o * .06, ring[i] + o * .06], [(.2 * i, 0), (.2 * i + .2, 0), (.2 * i + .2, .1), (.2 * i, .1)], None, "iron"))
+        back = (ring - o * .05)[::-1]                          # raw boards behind, or the sign shows through from there
+        faces.append(Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "darklog"))
         return self.put("shield", faces, phase, at)
 
     def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False):

@@ -1592,6 +1592,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:58:49.542Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1900282,
+              "sha256": "126d378b71a765c44ea7001bd5e130a46c13a751aeffe298267e0c9d83705bd3"
+            },
+            {
+              "name": "orchold-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10726840,
+              "sha256": "4bf0659d0a9fbf95c79a224f605c665ca0cb4e1248abadbf543df94b9204c998"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold: sólido"
@@ -1670,6 +1698,41 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:58:49.678Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2737615,
+              "sha256": "f554886d6319278446f6df9bf91b03953a014df33ebf3387ddbdcd6db95c626c"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850658,
+              "sha256": "51d3bfc2ccf75b2fc56f4c9d3cfcd1af0ec2881d8d9f1fbf8abb5e2a62460255"
+            },
+            {
+              "name": "orchold-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7599116,
+              "sha256": "4a1422f518513b2bdab762c0f378c14938f44eca8fbf62998a9b9c49886bf881"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold pronto para o jogo"
@@ -1732,6 +1795,34 @@
               "store": "media",
               "size": 8016708,
               "sha256": "32478f5c2ecbfc45c0d4bbb4a740b4422c6a1eae8a61e600e3c72963dce2f501"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:58:49.902Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2484475,
+              "sha256": "7cb9312c84f4bf73c3678088054068613c24b724ddd3fad06e7246e89d4fc597"
+            },
+            {
+              "name": "orchold-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8016708,
+              "sha256": "ff62f8cd2b1eca3a0d4ccf0e90d75b6c469261626e23edaa48e77d2dadba17f1"
             }
           ],
           "tool": {

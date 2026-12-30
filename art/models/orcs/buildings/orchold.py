@@ -154,7 +154,7 @@ def level_1(b):
         for i in range(5):
             b.rafter(slope, -1.3 + i * 2.0, at=.49 + .012 * i)
         b.hides(over, (-2.1, 7.3), (0, 1), rows=2, cols=1, nu=6, nv=3)
-    b.log((CX, -2.5, 9.3), (CX, 7.4, 10.8), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
+    b.log((CX, -2.5, 9.3), (CX, 6.75, 10.7), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
     # ramp
     for e in (-1.5, 1.5):
         b.log((CX + e, -7.9, -.05), (CX + e, -4.6, 2.45), .2, phase="ware", at=.59, n=6)
@@ -269,7 +269,7 @@ def level_2(b):
     for i in range(5):
         b.rafter(right, -1.6 + i * 2.1, phase="frame")
     b.hides(right, (-2.3, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=2)
-    b.log((CX, -2.5, 9.3), (CX, 7.4, 10.8), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
+    b.log((CX, -2.5, 9.3), (CX, 6.75, 10.7), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
     b.antlers((CX + .1, -2.3, 9.5), .6, .2)
     horns_behind(b, right, CX + 1.5, 6.6)
     b.rail([(x0 + .2, -1.9), (x0 + .2, y0 + .25), (x1 - .25, y0 + .25), (x1 - .25, -2.4)], FLOOR)
