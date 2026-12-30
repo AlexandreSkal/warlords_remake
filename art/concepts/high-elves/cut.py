@@ -8,8 +8,12 @@ import numpy as np
 from PIL import Image,ImageFilter
 M=os.path.expanduser('~/Projects/warlords-media/high-elves-concepts/')
 def mask(im,step=4):
-    s=im.resize((im.width//step,im.height//step)).convert('L').point(lambda v:255 if v<236 else 0).filter(ImageFilter.MaxFilter(5))
-    return np.array(s)>0
+    g=im.resize((im.width//step,im.height//step)).convert('L').point(lambda v:255 if v<236 else 0).filter(ImageFilter.MaxFilter(5))
+    return np.array(g)>0
+def load(p):   # some drawings come with a transparent background, dark under it
+    im=Image.open(p)
+    if im.mode in ('RGBA','LA','P'): im=im.convert('RGBA'); im=Image.alpha_composite(Image.new('RGBA',im.size,'white'),im)
+    return im.convert('RGB')
 def label(m):
     """Connected areas by union of runs: [(size, x0, y0, x1, y1, id)], id map"""
     h,w=m.shape; ids=np.zeros((h,w),int); parent=[0]
@@ -34,7 +38,7 @@ def label(m):
         ys,xs=np.where(ids==i); out.append((len(ys),xs.min(),ys.min(),xs.max()+1,ys.max()+1,i))
     return out,ids
 def figures(path,count):
-    im=Image.open(path).convert('RGB'); areas,ids=label(mask(im)); areas.sort(reverse=True); big=areas[:count]
+    im=load(path); areas,ids=label(mask(im)); areas.sort(reverse=True); big=areas[:count]
     if len(big)<count or big[-1][0]<big[0][0]*0.01: sys.exit(f'{path}: found {[a[0] for a in areas[:count+2]]}, wanted {count}')
     groups=[[b] for b in big]
     for a in areas[count:]:   # small loose pieces belong to the figure whose box holds them
@@ -59,11 +63,11 @@ def square(c,z,ground):
 if __name__=='__main__':
     kind,u=sys.argv[1:3]; d=f'{M}hub/{u}'
     if kind=='concept':
-        os.makedirs(d+'/concept',exist_ok=True); p=f'{M}{u}-sheet.jpg'; Image.open(p).convert('RGB').resize((2560,1460),Image.LANCZOS).save(d+'/concept/sheet.png')
+        os.makedirs(d+'/concept',exist_ok=True); p=f'{M}{u}-sheet.jpg'; load(p).resize((2560,1460),Image.LANCZOS).save(d+'/concept/sheet.png')
         c,_=sorted(figures(p,3),key=lambda f:f[1][0])[0]; z=1880/max(c.size); square(c,z,1024+round(c.height*z/2)).save(d+'/concept/character-front.png')
         for n in ('battle','in-game'):
             q=f'{M}{u}-{n}.jpg'
-            if os.path.exists(q): Image.open(q).convert('RGB').resize((1672,954),Image.LANCZOS).save(d+'/concept/in-game.png')
+            if os.path.exists(q): load(q).resize((1672,954),Image.LANCZOS).save(d+'/concept/in-game.png')
     else:
         drawing,out,names=sys.argv[3:6]; names=names.split(','); f=figures(M+drawing,len(names)); keep=[(n,c) for n,(c,_) in zip(names,f) if n!='-']
         even=len({'front','back'}&set(names))==2 and 'top' not in names and out!='gear'
