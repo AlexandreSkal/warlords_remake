@@ -84,3 +84,17 @@ $b ... render.py, film.py as in ../../barbarians/units/RIDERS.md; units/publish_
 - `worn` in `unit.py` (new in the kit): helmet, quiver, cloak and bags are pieces with a bone of their own and keep their own pictures;
   `cut` takes away what they hide or what would come through them.
 - `elf.py`: how every elf on foot stands, walks, runs and falls. `archer.py`: all clips of an archer; the Moonguard kneels as she shoots.
+
+### Riders, beasts and what has no limbs
+
+| What | Scripts |
+|---|---|
+| Dragon Knight, Unicorn (no rider: `kit/mount.py`) | `dress_horse.py` puts coat, mask, horn and harness on the bare horse; `fit_helmet.py` sets a helmet on its head |
+| Titan on his dragon | `dress_dragon.py`: saddle on the dragon, its wing turned to the convention of `kit/horse.py`; a level tail, paws and hocks are in `RIDE` |
+| Wyvern, Phoenix | `kit/fly.py`, `fly_clips.py`, `fly_verify.py`: any beast that flies, from `FLY` in its `rig/unit.py` and its keys |
+| Scorpion | `../scorpion/rig/rig.py` cuts wheels, lever and bolts loose along their edges; six bones, one for each column of bolts, size 0 hides them |
+| Wisp, Ancient Wisp | `rig_wisp.py`, `wisp_clips.py` (both alike; the Ancient one is 1.5 times as large) |
+| Clips of machine and Wisps | `stiff_clips.py` keys each frame from `../<unit>/animation/clips.py`; `stiff_verify.py` checks them |
+
+All are published with `publish_rider.sh` (`KIT=` names the folder of the scripts). `hit` of the Phoenix and Wisps and `release` of the Scorpion are
+the frames the shot leaves. The Wisps have two materials, one more than the standard: the importer to Unreal has to allow it.

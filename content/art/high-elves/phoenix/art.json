@@ -392,6 +392,432 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:48.787Z",
+          "author": "claude",
+          "note": "Body, tail feathers and two wings in one mesh, 5,900 triangles, one texture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 53039,
+              "sha256": "e83267140212fa2c06d15969f3ecf33aa2d720f1f01ff81c0e4c759542cf095f"
+            },
+            {
+              "name": "phoenix-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9300508,
+              "sha256": "94362e208c097f6f10ebc1f26aa82ff73c231c91bb35f0e22b682ed5c1ad7526"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:49.059Z",
+          "author": "claude",
+          "note": "22 bones: the tail opens as a fan, three a wing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 223774,
+              "sha256": "01f54b5a6b5e61a876e1fffa5d14171fdaa5b6a3c2a0270e528d9430c7ae233a"
+            },
+            {
+              "name": "phoenix.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9327340,
+              "sha256": "337bf2af05183967690d57252ed3d08b67f5effcdc746b7603a814fbbe96eb74"
+            },
+            {
+              "name": "SK_Phoenix.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8102972,
+              "sha256": "d17dbc1964fc0d58941bea5326af9d2e2c32ff49b0a109032175d8d4a1b8c3f8"
+            },
+            {
+              "name": "phoenix.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8926973,
+              "sha256": "c6ecd6897d5e45adb75a8c20068718620ecae4d1380dc60ce76a8edcfc2e652e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:50.282Z",
+          "author": "claude",
+          "note": "hovers with supple beats, the long tail feathers ripple behind",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 374322,
+              "sha256": "a9856a9c61626132f6a94e4b2e3b51e54275e9071ccd84b8a48b45d4440af0a9"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 435843,
+              "sha256": "998a5f05470a636bcaf303e73f5bf847a90bec053afd0e5ca781940a7ca0ccee"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1021244,
+              "sha256": "3358369a69f4ced75c35c4f92119f80f5e09b9a119fb90ce934f876435dadbda"
+            },
+            {
+              "name": "A_Phoenix_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 266284,
+              "sha256": "d62cdeca80f41eca23700986d7a2fdb327c8d2b285163cc87daf3e78dd8e036e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:51.226Z",
+          "author": "claude",
+          "note": "flies at an easy pace, 360 cm/s",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 387671,
+              "sha256": "659e82294fb03f92137dee20126c9fe1733d12e27286e5484ceec203bfeccdcc"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 400969,
+              "sha256": "4f396767245075a11f6c3dc1be1f8b7a9066a9b7a4d309086f82a5e7a9a1267b"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1015584,
+              "sha256": "ccfdbe54c8e5f847ef0034d23c9f178e2be8bbdf9bfdeef6314ce8007ce0c7f5"
+            },
+            {
+              "name": "A_Phoenix_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 235100,
+              "sha256": "1486288533773b0ab5b89993aa1ca6cca133c3c8f482c9153c471a3e9af1a3f1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:52.072Z",
+          "author": "claude",
+          "note": "fast flight, stretched, 513 cm/s, its speed in the balance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 396979,
+              "sha256": "29e1013261074ba1f8a43045c6e020b65d2c0ca0eb3374cd294be1ba210fb76b"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 509825,
+              "sha256": "834780dfcedf340085006934678d5672e8f031a31dff3c906ecc639a602f15d3"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1010520,
+              "sha256": "c59552baecebbb794fc311fb9129174c123190335a96214e7c26a6013a22303b"
+            },
+            {
+              "name": "A_Phoenix_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 209052,
+              "sha256": "813f170d60d355a6d36ba9033acfe1b45b449076c7ae35810f9ec83ac1b8fd90"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:52.815Z",
+          "author": "claude",
+          "note": "draws the wings back and throws them forward; the fire leaves its breast at frame 16",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 400231,
+              "sha256": "08824d72f25e3abfbf85994e98a9d56f4f75a528f61804ff00cb177e3a7b47e6"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 526843,
+              "sha256": "c2393d703ece5803eed41a44d09c6244861d9b6ec6f13727c89339ea9b152068"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1009428,
+              "sha256": "b65345993556309dbea3156d2d89a100f7c9e7773f280b11d6e73e9956011e53"
+            },
+            {
+              "name": "A_Phoenix_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 202524,
+              "sha256": "5694348172a723e28d27eaee9716bdc1dada1056d91a5c23bb51fce235c3aab3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:53.065Z",
+          "author": "claude",
+          "note": "hangs upright over the building with wings and tail spread; starts and ends as it hovers, plays over and over",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 402506,
+              "sha256": "7465396a2f682160cb735d0a5a23aeb4b3d5c1872d84c24b698650fc045f8c87"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 497472,
+              "sha256": "4dbfa1db3e72a6ad88e7385d45c9111e45b21c47fe4f13e925166c2151045948"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1021424,
+              "sha256": "1cacbbea9c3456a07092f1f2380603f12ff325c068c18a7b65b6c35c911ee11f"
+            },
+            {
+              "name": "A_Phoenix_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273260,
+              "sha256": "dc2d96c1b8de130b1b6f0f7eaf05e474c19a9a94933b2dd8dde81ff12557094a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:53.304Z",
+          "author": "claude",
+          "note": "thrown up, loses the air, wings and tail stream up as it drops (land at frame 25), the feathers come down last",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 394267,
+              "sha256": "5132262963ac9cf5986ee140f3af13de2efcfcacdd917eb6522d2fb59eb029e6"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 494288,
+              "sha256": "761de4ef328e8a9b7095d615e644c2514ed6134bcebe4471dc7dead17f96fd67"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1017572,
+              "sha256": "f729277ab68392586ec9bb8a6c6a53a868fc9eae6dfd530b2944f279fd12cbde"
+            },
+            {
+              "name": "A_Phoenix_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 240284,
+              "sha256": "45e171b78480fe1aa815c7bc226f6f82fc4c3ce5c3fa2032042b82f039a1131d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

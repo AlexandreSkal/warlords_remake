@@ -108,8 +108,9 @@ def wing(path, k, G):
     for x in new:
         if x != o: bpy.data.objects.remove(x)
     ju.weld(o); o.data.transform(Matrix.Scale(k * G['spread'], 4) @ Matrix(((0, 1, 0, 0), (0, 0, -1, 0), (-1, 0, 0, 0), (0, 0, 0, 1)))); p = ju.points(o); r = Vector(G['root'])
-    o.data.transform(Matrix.Translation(r - Vector((p[:, 0].min() + G.get('in_', .05), p[:, 1].min() + G.get('lead', .10), 0)))); x = ju.points(o)[:, 0] - r.x; e, w = G['joints']
-    a, b, c = ramp(x, 0, .16), ramp(x, e - .14, e + .14), ramp(x, w - .14, w + .14); paint(o, ['spine_02', 'wing_l_01', 'wing_l_02', 'wing_l_03'], np.stack([1 - a, a * (1 - b), b * (1 - c), c], 1)); return o
+    o.data.transform(Matrix.Translation(r - Vector((p[:, 0].min() + G.get('in_', .05), p[:, 1].min() + G.get('lead', .10), 0)))); x = ju.points(o)[:, 0] - r.x; h = G.get('soft', .14); W = [np.ones(len(x))]       # soft: metres on each side of a joint over which the wing bends
+    for a, b in ((0, h + .02), *((d - h, d + h) for d in G['joints'])): t = ramp(x, a, b); W.append(W[-1] * t); W[-2] = W[-2] * (1 - t)
+    paint(o, ['spine_02', *(f'wing_l_0{i + 1}' for i in range(len(W) - 1))], np.stack(W, 1)); return o
 
 
 def mirror(o, part):

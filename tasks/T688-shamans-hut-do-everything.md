@@ -1,7 +1,7 @@
 ---
 id: T688
 title: Shaman's Hut of the Orcs, from the four sides to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T688-shamans-hut-do-everything
@@ -87,3 +87,5 @@ Three reuse checks were refused. The marks were right in the third; it refused t
   - The other Orc buildings in the game show the places of the present sheet (UVs of their FBX looked up), so none had to be exported again.
 - When filming a match, keep clear of `WarPlainBuilding`: the grey boxes that stand for buildings without art, put near the start at another place in each match.
 - Left: the owner looks at `model/assembled` and marks the step `game`.
+
+Approved by the owner in chat, 2026-12-30.

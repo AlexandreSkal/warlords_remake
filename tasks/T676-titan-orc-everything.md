@@ -1,7 +1,7 @@
 ---
 id: T676
 title: Titan of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T676-titan-orc-everything
@@ -13,8 +13,6 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Say if the high body and the harness may be tried again (three findings on the body, one on the grip), or accept v003 as it is.
 ---
 
 ## Goal
@@ -71,3 +69,5 @@ Tripo, one run each: rider `01a2c754-95ce-7433-90d2-e7056e1cfdcc`, skull `01a2c7
 
 - The voice: nobody has heard it. The line with "Gornak" may be less crisp.
 - Whether the calm crocodile is massive enough for a Titan, and whether the wide skirt may hide so much of the saddle.
+
+Approved by the owner in chat, 2026-12-30.

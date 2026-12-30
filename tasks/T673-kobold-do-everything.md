@@ -1,7 +1,7 @@
 ---
 id: T673
 title: Kobold of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T673-kobold-do-everything
@@ -13,8 +13,6 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve light model, assembled, rig and clips of the Kobold in the Hub
 ---
 
 ## Goal
@@ -63,3 +61,5 @@ New in the kit: `hump`, `bend`, `melt`, `lumps` (rig), `lay`, `rags` (falls), `p
 ## Taken up again (owner, 2026-12-30)
 
 The skin between the knobs of the spine keeps its colour when he stoops, his feet hold as he falls. Imported and filmed in a match.
+
+Approved by the owner in chat, 2026-12-30.

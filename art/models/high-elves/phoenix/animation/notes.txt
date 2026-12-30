@@ -1,0 +1,6 @@
+Idle: hovers with supple beats, the long tail feathers ripple behind
+Walk: flies at an easy pace, 360 cm/s
+Run: fast flight, stretched, 513 cm/s, its speed in the balance
+Attack: draws the wings back and throws them forward; the fire leaves its breast at frame 16
+Convert: hangs upright over the building with wings and tail spread; starts and ends as it hovers, plays over and over
+Death: thrown up, loses the air, wings and tail stream up as it drops (land at frame 25), the feathers come down last

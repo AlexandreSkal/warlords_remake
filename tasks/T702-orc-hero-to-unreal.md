@@ -1,7 +1,7 @@
 ---
 id: T702
 title: Hero of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T702-orc-hero-to-unreal
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: look at the Hero of the Orcs in the Hub and approve model, rig, clips and voice
 ---
 
 ## Goal
@@ -30,3 +28,5 @@ Owner, 2026-12-30: continue the Orcs that stand still at a step without an agent
 ## Only a person can judge
 
 - He stands stooped, like the Orc. Whether a hero should stand taller.
+
+Approved by the owner in chat, 2026-12-30.

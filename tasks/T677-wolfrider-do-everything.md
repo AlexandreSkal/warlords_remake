@@ -1,7 +1,7 @@
 ---
 id: T677
 title: Wolfrider of the Orcs, from 3D to the Unreal game ("Do everything")
-status: review
+status: done
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T677-wolfrider-do-everything
@@ -64,3 +64,5 @@ One Tripo run (the wolf). The riding kit learned `tall`, `level`, `elbow`, `jaw`
 - Known, as with other riders: in a close fight the head of the wolf goes into the enemy's mount (both have the same radius).
 - The base prompt of the Orcs is still a draft (`/races/orcs/reference`).
 - All of `Warlords.Game` was not run again after the contact row; it was the only failure of the last whole run seen by the reviewer.
+
+Approved by the owner in chat, 2026-12-30.

@@ -3,7 +3,7 @@
 # joined.jpg (one view) and pose-test.jpg are pictures in the rig dir; RIG=vNNN: only the clips; ONLY=Death: that clip. Nothing is approved here.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); unit=$1 name=$2 rig=$3 clips=$4 film=$5; grep -q 'RESULT passed' "$6" || { echo "the check did not pass"; exit 1; }
-art() { node "$root/hub/server/art-cli.js" "$@"; }; kit='{"provider":"blender","settings":"art/models/humans/kit"}'
+art() { node "$root/hub/server/art-cli.js" "$@"; }; kit='{"provider":"blender","settings":"'"${KIT:-art/models/humans/kit}"'"}'
 add() { art add high-elves "$unit" "$@" --author claude --tool "$kit" --verdict pass --reason "the check of the clips passes; looked at" | grep -o 'v[0-9][0-9][0-9]' | head -1; }
 more() { local st=$1 sl=$2 v=$3 f; shift 3; for f in "$@"; do [ ! -e "$f" ] || art add high-elves "$unit" "$st" "$sl" "$f" --version "$v" >/dev/null; done; }
 r=${RIG:-}

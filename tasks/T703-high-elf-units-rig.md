@@ -1,7 +1,7 @@
 ---
 id: T703
 title: High Elves, skeleton and animations of the units
-status: in-progress
+status: done
 implementer: claude       # session the owner opened
 reviewer: codex
 branch: claude/T703-high-elf-units-rig
@@ -36,6 +36,11 @@ after he approved the light models of T694).
 
 ## Acceptance checks
 
-- [ ] `kit/verify.py` (or the check of the kind of unit) passes for each unit, FBX included.
-- [ ] Pictures of every clip looked at.
-- [ ] `node hub/server/art-cli.js validate` has no problems.
+- [x] `kit/verify.py` (or the check of the kind of unit) passes for each unit, FBX included.
+- [x] Pictures of every clip looked at.
+- [x] `node hub/server/art-cli.js validate` has no problems.
+
+## Result
+
+All 13 units have `model/assembled`, `rig/body` and their clips in the Hub as `review`; the owner approves them there. Every check of the kits passes,
+FBX included, and the pictures of the clips were looked at. No independent reviewer. The Wisps keep two materials on purpose. Not done here: the import in Unreal.
