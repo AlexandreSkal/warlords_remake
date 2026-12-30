@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import horse
 from captured import curve
 
-unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; A = os.path.join(HERE, '..', unit); D = runpy.run_path(A + '/rig/unit.py'); U, D = D['U'], D['RIDE']; J = D['J']; O = runpy.run_path(A + '/animation/keys.py')
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; A = os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit); D = runpy.run_path(A + '/rig/unit.py'); U, D = D['U'], D['RIDE']; J = D['J']; O = runpy.run_path(A + '/animation/keys.py')
 FPS, tau = 24, 2 * math.pi; sin, cos, rad = math.sin, math.cos, math.radians; SHIELD = bool(U.get('other')); V = lambda f, l, u: Vector((l, -f, u)); I = Matrix.Identity(3)
 rx, ry, rz = (lambda a: Matrix.Rotation(rad(a), 3, 'X')), (lambda a: Matrix.Rotation(rad(a), 3, 'Y')), (lambda a: Matrix.Rotation(rad(a), 3, 'Z'))
 LEGS = dict(fl=('l', horse.FRONT), fr=('r', horse.FRONT), hl=('l', horse.HIND), hr=('r', horse.HIND))

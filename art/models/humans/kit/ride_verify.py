@@ -8,7 +8,7 @@ import bpy
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../pipeline/tools')]
 import horse, pace
-unit, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; X = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py')); U, D = X['U'], X['RIDE']; info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
+unit, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; X = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py')); U, D = X['U'], X['RIDE']; info = json.load(open(os.path.join(out, 'clips.json'))); bad = []
 
 
 def check(ok, text):
