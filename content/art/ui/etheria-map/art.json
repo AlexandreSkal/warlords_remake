@@ -142,7 +142,7 @@
     },
     "concept/option-c": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -460,13 +460,32 @@
           "tool": null,
           "verdict": null,
           "code": "VC03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T00:22:47.489Z",
+          "author": "claude",
+          "note": "Same land; no single trees, woods as a cover, lower mountains, climates that melt into each other, thin rivers (paint.py --far, build.py --far).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-far.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9375922,
+              "sha256": "a6a8293190bc8feec4f0ba2380849d0e43e1fb06175b155ce005f96fc4139f26"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC04"
         }
       ],
-      "title": "Crescido por dentro, 3D"
+      "title": "Escala de continente, 3D"
     },
     "concept/option-d": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -534,9 +553,53 @@
             "concept/option-c@v003"
           ],
           "code": "VD03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T00:22:47.693Z",
+          "author": "claude",
+          "note": "Option C v004 finished in Tripo Studio (GPT Image 2.5, free picture) as a satellite photograph.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-sober.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3271164,
+              "sha256": "545a54f91686174d6ef18a4b061ac708192eb80b3834afdd96f78b4ce66e9b4f"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v004"
+          ],
+          "code": "VD04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T00:22:47.841Z",
+          "author": "claude",
+          "note": "The same with smoother ground in the render; golden woods of the High Elves clearer.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "01-world-vivid.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3367899,
+              "sha256": "e67733da10f5a2fad8aa77917701a727975ee826c0f4e852f2e3ea56bfa0f363"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "concept/option-c@v004"
+          ],
+          "code": "VD05"
         }
       ],
-      "title": "Crescido por dentro, acabamento Tripo"
+      "title": "Foto de satélite, cores vivas"
     }
   }
 }
