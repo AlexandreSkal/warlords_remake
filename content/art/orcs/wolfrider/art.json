@@ -7,8 +7,8 @@
   "unitId": "wolfrider",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Lobo Gigante e Cimitarra"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -96,8 +96,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -131,8 +131,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -187,8 +187,8 @@
       ]
     },
     "concept/wolf": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -223,8 +223,8 @@
       "title": "Wolf"
     },
     "views/wolf": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -280,8 +280,8 @@
       "title": "Wolf"
     },
     "concept/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -316,8 +316,8 @@
       "title": "Shield"
     },
     "views/shield": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -364,6 +364,28 @@
         }
       ],
       "title": "Shield"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:51.797Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:51.918Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:52.042Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:52.166Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

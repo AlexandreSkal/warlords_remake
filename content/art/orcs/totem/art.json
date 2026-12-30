@@ -8,8 +8,8 @@
   "unitId": "bwtp",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -48,8 +48,8 @@
       "title": "Fiel: Crânio de Ogro"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -90,8 +90,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -144,6 +144,23 @@
           "code": "VA01"
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:50.467Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:50.581Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:50.735Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
