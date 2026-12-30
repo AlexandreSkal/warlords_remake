@@ -586,6 +586,96 @@
           }
         }
       ]
+    },
+    "concept/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:57:43.629Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3591981,
+              "sha256": "5f392f79fc8b193ab35c6955bcb6572e6ad03963ca5329956dcd3044dead49a7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3195257,
+              "sha256": "b71874937a202aab913daf59dcf7e2a6dfc0b3dbd3c36febefb9837255e9c8f0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against level 4 and BKE4 of WBC2"
+          }
+        }
+      ]
+    },
+    "views/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:57:43.975Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1488386,
+              "sha256": "2153816980d067d7d0693001c59712f635ee39f46259d855e989d629c5dd8a6a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1423407,
+              "sha256": "9ccfca0d756c746d6463e568e8ee01fc4f80a4aa7d33f83d300a5c656720c84f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1462138,
+              "sha256": "a976f58e08be5ce18a8c549345b2330482db3fe5b33f9965a973ac7525154a0a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1436665,
+              "sha256": "fe92dbac5d3016309b17f7cbfdcee577465b5ec62b22fe93770cac622fe4ca81"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The round steps are missing in the two side views: they are as in views/body"
+          }
+        }
+      ]
     }
   }
 }

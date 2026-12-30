@@ -1,7 +1,7 @@
 ---
 id: T664
 title: High Elves, building sites, levels 2 to 5 of the White Tower, walls, corrected pictures
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T664-high-elves-stages-levels-walls
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: look at /production/art/high-elves in the Hub, approve or say what to change; say if the 3D may start (Tripo credits)
 ---
 
 ## Goal
@@ -38,8 +38,8 @@ seguir a lógica das dos anões. Ter possibilidade de subir nos muros."
 
 ## Acceptance checks
 
-- [ ] Every new slot is in the Hub as review and was looked at against its design.
-- [ ] `art-cli.js validate` and the art tests of the Hub pass.
+- [x] Every new slot is in the Hub as review and was looked at against its design.
+- [x] `art-cli.js validate` and the art tests of the Hub pass.
 
 ## Implementer report
 
@@ -55,5 +55,5 @@ Drawn with the free pictures of the Tripo Studio page, no credits. Every picture
 - **Building sites**, stages 1 and 2 of the nine buildings. Wisps do the work. The Tree of Gold is grown, not built: no masonry.
 - `write_stages.py` writes the prompts and the queue, `publish_stages.py` cuts and publishes, as review.
 
-Known: the two side views of White Tower stage 2 have no steps (stage 1 and the finished building show them).
+Known: the side views of White Tower stage 2 and level 5 have no steps, of level 3 hardly (stage 1 and the finished building show them).
 Not done: 3D, building sites of the levels (made in Blender from the light models). No independent reviewer ran.

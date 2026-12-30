@@ -9,7 +9,7 @@ def art(*a):
     r=subprocess.run(['node','hub/server/art-cli.js',*a],cwd=W,capture_output=True,text=True)
     if r.returncode: sys.exit(' '.join(a)+'\n'+r.stderr+r.stdout)
     return r.stdout.strip()
-NOTE={'white-tower-stage-2':'The round steps are missing in the two side views: they are as in views/stage-1 and views/body'}
+NOTE={'white-tower-level-5':'The round steps are missing in the two side views: they are as in views/body','white-tower-level-3':'The round steps hardly show in the two side views: they are as in views/body','white-tower-stage-2':'The round steps are missing in the two side views: they are as in views/stage-1 and views/body'}
 def slots(u): return json.load(open(f'{W}/content/art/high-elves/{u}/art.json'))['slots']
 def put(u,stage,slot,files,reason,again=False,tool=TOOL):
     if f'{stage}/{slot}' in slots(u) and not again: return
