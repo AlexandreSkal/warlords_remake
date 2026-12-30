@@ -26,6 +26,8 @@ public:
 	int32 Seen() const;
 	/** How deep two on the ground are in each other, cm; 0 when they only touch. */
 	float Overlap() const;
+	/** How far from the ground the last one that missed was when its dust rose, cm; -1 when none has. */
+	float Landed() const { return LandedAt; }
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	/** The mesh is loaded before the first throw, or that one would hold the game. */
@@ -45,6 +47,7 @@ private:
 		float Size = 55.f;                                           // cm across
 		double Since = 0.0;                                          // seconds of the world when State began
 		bool bSinks = false;
+		bool bMissed = false; // it hit nobody and has not come to the ground yet
 	};
 
 	void Ended(const FWarShot& Shot, const FVector& At);
@@ -52,7 +55,9 @@ private:
 	/** Those on the ground do not go through each other: the one that comes pushes the other aside. */
 	void Part(int32 Index);
 	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
-	void Roll(FBoulder& One, float DeltaTime) const;
+	void Roll(FBoulder& One, float DeltaTime);
+	/** The dirt that hangs on it in the air, on the way from Was. */
+	void Trail(const FBoulder& One, const FVector& Was);
 	float GroundAt(const FVector& At) const;
 	/** The earth it presses up as it begins to sink. */
 	void Rim(const FBoulder& One);
@@ -65,5 +70,5 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Look;
 	TMap<FName, float> SizeOf; // by the shooter, cm
 	TArray<FBoulder> Boulders; // one for each instance
-	float LiesFor = 0.f, SinksFor = 0.f, OwedDust = 0.f;
+	float LiesFor = 0.f, SinksFor = 0.f, LandedAt = -1.f;
 };

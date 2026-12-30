@@ -69,6 +69,25 @@ bool FWarTrollHeapTest::RunTest(const FString&)
 	return true;
 }
 
+/** One that hits nobody flies on to the ground, and only there its dust rises. */
+WAR_TEST(FWarTrollMissTest, "Troll.Miss")
+bool FWarTrollMissTest::RunTest(const FString&)
+{
+	FWarTestWorld Test;
+	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
+	FWarShot Shot;
+	Shot.Side = 1;
+	Shot.By = Test.World->GetSubsystem<UWarCombat>()->Fighter(*Test.Unit(TEXT("troll"), 1, 0.f, 3000.f));
+	Shot.Kind = Shot.By.Missile;
+	Shot.From = FVector(200.f, 0.f, 194.f);
+	Shot.To = FVector(900.f, 0.f, 85.f); // the height of a breast, where the rule ends it
+	Test.World->GetSubsystem<UWarMissiles>()->Launch(Shot);
+	TestTrue(TEXT("no dust before"), Boulders.Landed() < 0.f);
+	Test.Until([&] { return Boulders.Landed() >= 0.f; }, 3.f);
+	TestTrue(FString::Printf(TEXT("dust where it meets the ground: %.1f cm from it"), Boulders.Landed()), Boulders.Landed() >= 0.f && Boulders.Landed() < 15.f && Boulders.Seen() == 1);
+	return true;
+}
+
 /** At somebody who stands at his knees the boulder starts before that one, not behind. */
 WAR_TEST(FWarTrollNearTest, "Troll.Near")
 bool FWarTrollNearTest::RunTest(const FString&)

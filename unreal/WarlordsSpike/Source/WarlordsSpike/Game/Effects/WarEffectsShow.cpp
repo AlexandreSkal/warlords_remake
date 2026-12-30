@@ -273,6 +273,7 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 				UWarUnit* Target = Scene.Unit(Infantry, 2, 300.f + FMath::Abs(Each) * 60.f, Y + Each * 130.f, 180.f);
 				Target->Hits = Target->MaxHits = 100000.f;
 				Target->Stance = EWarStance::StandGround;
+				if (Index) { Target->AddSpeed(TEXT("show"), 26.f); } // quick ones are missed now and then, to see that too
 			}
 		}
 		Match->Begin();

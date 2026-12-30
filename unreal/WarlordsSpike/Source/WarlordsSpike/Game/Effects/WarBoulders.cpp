@@ -23,7 +23,7 @@ namespace
 	constexpr float Bounce = 0.22f;     // of its fall
 	constexpr float Drag = 330.f;       // cm/s2 it loses while it rolls
 	constexpr float Tumbles = 7.f;      // radians a second in the air
-	constexpr float DustEvery = 0.005f; // seconds, of its tail: closer than a puff is wide, or it falls apart into dots
+	constexpr float DustEvery = 14.f;   // cm of its way, of its tail: closer than a puff is wide, or it falls apart into dots
 	constexpr float Wide = 0.47f;       // its radius, of its size
 }
 
@@ -68,6 +68,7 @@ void UWarBoulders::OnWorldBeginPlay(UWorld& World)
 	Look->SetStaticMesh(Shape);
 	Look->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Look->SetCastShadow(true);
+	Look->SetLightingChannels(true, true, false); // the light of the units too, as in his hand (RTSUnitLight)
 	// As for the arrows (T611): there they are never missed, and cost draws in every frame.
 	Look->bAffectDistanceFieldLighting = false;
 	Look->SetAffectDynamicIndirectLighting(false);
@@ -131,7 +132,7 @@ void UWarBoulders::Show(int32 Index, bool bHidden, float Sunk)
 	Look->UpdateInstanceTransform(Index, FTransform(One.Turn, One.At - FVector(0.f, 0.f, Sunk), FVector(Scale)), true, true, true);
 }
 
-void UWarBoulders::Roll(FBoulder& One, float DeltaTime) const
+void UWarBoulders::Roll(FBoulder& One, float DeltaTime)
 {
 	const float Radius = One.Size * Wide;
 	One.Speed.Z -= Heavy * DeltaTime;
@@ -139,6 +140,15 @@ void UWarBoulders::Roll(FBoulder& One, float DeltaTime) const
 	const float Floor = GroundAt(One.At) + Radius;
 	if (One.At.Z <= Floor)
 	{
+		if (One.bMissed) // here it strikes the ground, and most of its way is spent
+		{
+			One.At -= One.Speed * FMath::Min((Floor - One.At.Z) / FMath::Max(-One.Speed.Z, 1.0), double(DeltaTime)); // back to where it touched
+			LandedAt = FMath::Abs(float(One.At.Z) - Floor);
+			One.bMissed = false;
+			const FVector Way = One.Speed.GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
+			One.Speed = Way * FMath::FRandRange(200.f, 290.f) + Side * FMath::FRandRange(-40.f, 40.f) + FVector(0.f, 0.f, -500.f);
+			if (!UWarSight::Hides(GetWorld(), One.At)) { Knock(FVector(One.At.X, One.At.Y, Floor - Radius + 12.f), Way, 0.65f); }
+		}
 		One.At.Z = Floor;
 		One.Speed.Z = One.Speed.Z < -220.f ? -One.Speed.Z * Bounce : 0.f;
 		const FVector Flat(One.Speed.X, One.Speed.Y, 0.f);
@@ -198,6 +208,32 @@ void UWarBoulders::Part(int32 Index)
 		}
 	}
 	One.At.Z = FMath::Max(float(One.At.Z), GroundAt(One.At) + One.Size * Wide);
+	if (One.State != EState::Flies) { Show(Index, UWarSight::Hides(GetWorld(), One.At)); }
+}
+
+void UWarBoulders::Trail(const FBoulder& One, const FVector& Was)
+{
+	const FVector Gone = One.At - Was;
+	const int32 Puffs = FMath::Min(FMath::CeilToInt32(Gone.Size() / DustEvery), 40);
+	for (int32 Each = 0; Each < Puffs; ++Each)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = FMath::Lerp(Was, One.At, (Each + FMath::FRand()) / Puffs) + FMath::VRand() * One.Size * 0.14f;
+		New.Speed = Gone.GetSafeNormal2D() * 60.f + FMath::VRand() * 18.f;
+		New.Seconds = FMath::FRandRange(0.22f, 0.36f);
+		New.Size = One.Size * 0.5f;
+		New.Grown = One.Size * 0.85f;
+		New.Strength = 0.7f;
+		New.Age = 0.04f; // a puff is seen a little after its birth, and by then the boulder is far
+		if (FMath::FRand() < 0.03f)
+		{
+			New.Falls = 980.f;
+			New.Size = New.Grown = FMath::FRandRange(3.f, 6.f);
+			New.Strength = 2.f; // above 1: earth, not dust
+		}
+		Effects->Puff(New);
+	}
 }
 
 void UWarBoulders::Tick(float DeltaTime)
@@ -209,9 +245,6 @@ void UWarBoulders::Tick(float DeltaTime)
 		return;
 	}
 	const double Now = GetWorld()->GetTimeSeconds();
-	OwedDust += FMath::Min(DeltaTime, 0.1f);
-	const int32 Puffs = FMath::FloorToInt32(OwedDust / DustEvery);
-	OwedDust -= Puffs * DustEvery;
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{
 		if (Shot.Wait > 0.f || !Draws(Shot))
@@ -230,37 +263,23 @@ void UWarBoulders::Tick(float DeltaTime)
 		One.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, Way).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Tumbles * DeltaTime) * One.Turn;
 		const bool bHidden = UWarSight::Hides(GetWorld(), One.At);
 		Show(Index, bHidden);
-		for (int32 Each = 0; Each < Puffs && !bHidden; ++Each)
-		{
-			// The dirt that still hangs on it.
-			FWarPuff New;
-			New.Kind = EWarPuff::Dust;
-			New.At = FMath::Lerp(Was, One.At, (Each + FMath::FRand()) / Puffs) + FMath::VRand() * One.Size * 0.2f;
-			New.Speed = Way * 60.f + FMath::VRand() * 18.f;
-			New.Seconds = FMath::FRandRange(0.2f, 0.36f);
-			New.Size = One.Size * 0.5f;
-			New.Grown = One.Size * 0.85f;
-			New.Strength = 0.95f;
-			New.Age = 0.04f; // a puff is seen a little after its birth, and by then the boulder is far
-			if (FMath::FRand() < 0.04f)
-			{
-				New.Falls = 980.f;
-				New.Size = New.Grown = FMath::FRandRange(3.f, 6.f);
-				New.Strength = 2.f; // above 1: earth, not dust
-			}
-			Effects->Puff(New);
-		}
+		if (!bHidden) { Trail(One, Was); }
 	}
+	bool bPushed = false;
 	for (int32 Index = 0; Index < Boulders.Num(); ++Index)
 	{
 		FBoulder& One = Boulders[Index];
 		if (One.State == EState::Falls)
 		{
+			bPushed = true;
+			const FVector Was = One.At;
+			const bool bFlew = One.bMissed;
 			for (float Left = FMath::Min(DeltaTime, 0.25f); Left > 0.f; Left -= 0.02f)
 			{
 				Roll(One, FMath::Min(Left, 0.02f));
 				Part(Index);
 			}
+			if (bFlew && !UWarSight::Hides(GetWorld(), One.At)) { Trail(One, Was); }
 			Show(Index, UWarSight::Hides(GetWorld(), One.At));
 			if (One.Speed.IsNearlyZero(1.0) || Now - One.Since > 4.0)
 			{
@@ -279,6 +298,14 @@ void UWarBoulders::Tick(float DeltaTime)
 			Show(Index, bHidden, One.Size * Gone);
 		}
 	}
+	// One that is pushed may meet a third.
+	for (int32 Time = 0; bPushed && Time < 4; ++Time)
+	{
+		for (int32 Index = 0; Index < Boulders.Num(); ++Index)
+		{
+			if (Boulders[Index].State == EState::Falls || (Boulders[Index].State == EState::Lies && !Boulders[Index].bSinks)) { Part(Index); }
+		}
+	}
 }
 
 void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
@@ -289,17 +316,22 @@ void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
 		return;
 	}
 	FBoulder& One = Boulders[Index];
-	One.At = Shot.At(UWarShafts::SeenToStrike(Shot));
+	const float Over = UWarShafts::SeenToStrike(Shot);
+	One.At = Shot.At(Over);
 	One.State = EState::Falls;
 	One.Since = GetWorld()->GetTimeSeconds();
-	const bool bStruck = !Shot.Struck.IsEmpty();
 	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
-	// Off somebody it drops before his feet; on the ground it rolls on.
-	One.Speed = bStruck ? Way * -FMath::FRandRange(50.f, 110.f) + Side * FMath::FRandRange(-90.f, 90.f) + FVector(0.f, 0.f, 90.f)
-		: Way * FMath::FRandRange(200.f, 290.f) + Side * FMath::FRandRange(-40.f, 40.f) + FVector(0.f, 0.f, 130.f);
+	One.bMissed = Shot.Struck.IsEmpty();
+	if (One.bMissed) // the rule ends its way at the height of a breast; to be seen it goes on until it meets the ground
+	{
+		One.Speed = (Shot.At(Over) - Shot.At(Over - 0.02f)) / 0.02f;
+		return;
+	}
+	// Off somebody it drops before his feet.
+	One.Speed = Way * -FMath::FRandRange(50.f, 110.f) + Side * FMath::FRandRange(-90.f, 90.f) - FVector(0.f, 0.f, 60.f);
 	if (!UWarSight::Hides(GetWorld(), One.At))
 	{
-		Knock(bStruck ? One.At : FVector(One.At.X, One.At.Y, GroundAt(One.At) + 12.f), Way, bStruck ? 1.f : 0.65f);
+		Knock(One.At, Way, 1.f);
 	}
 }
 
