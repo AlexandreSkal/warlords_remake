@@ -2382,8 +2382,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2524,7 +2524,12 @@
           "sources": [
             "vfx/attack@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Drives over free ground, shoots, breaks down; every part there, string at the knobs, no doll in the seat",
+            "date": "2026-12-30T18:31:51.234Z"
+          }
         }
       ]
     },

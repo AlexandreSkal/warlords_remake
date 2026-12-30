@@ -36,13 +36,19 @@ effects of `orcs/wolfrider`, approved by the agent `art-reviewer` in the place o
 
 - [x] Reuse check (reviewer: pass)
 - [x] High detail: `model/{body,wolf,sword,shield}` v001; `model/tack` v001 refused (fur like wood grain, a strap end through the hide), v002 and v003 approved
-- [x] Light model: v001 refused with the tack, v002 and v003 approved
+- [x] Light model: v001 refused with the tack, v002 and v003 approved; v004 (colours, see Unreal) approved
 - [x] Rig: `rig/body` v001 refused (shield through his thigh, chest strap broke in the howl, fur through the hide), v002 approved with `model/assembled` v002
 - [x] Animation: idle, walk, run, attack, idle-howl v002 approved. Death v001 refused (the dead wolf hovered), v002 refused (the loose sword went through his leg), v003 approved
-- [ ] Unreal
+- [ ] Unreal: `model/assembled` v003 refused (the game took the navy fur of the wolf for cloth of the side and dyed it); v005 refused (the wolf was right, but the
+  joined model still had the old cap and mantle, as `join.py` was not run again). `team_blue.py` mends both. Rig v003 refused for the same reason
 - [x] Voice: `voice/lines` v001 (reviewer: pass; no person heard it. "Good dog!" may be another text)
 - [x] Picture: `picture/card` v001 (reviewer: pass), in the game
 - [x] Effects: none to make. His blow is a plain cut, which needs no effect of its own; WBC2 shows only the skull of Disease over the enemy he struck, after an upgrade,
   the same for Zombie, Goblin and Wolfrider: a mark of the rule, not of this unit
 
 One Tripo run (the wolf). The riding kit learned `tall`, `level`, `elbow`, `jaw`, `face`, `brush`, `guard`, `skin`, `clear`, `trunk` and `GAIT`, all off for the other riders.
+
+## Reused and new
+
+- Reused: body, sword method and tusks of the Orc, skeleton and riding kit of the Humans, four-legged bones of the horse.
+- New: the wolf (Tripo), hide, girth and chest strap, shield, the gaits of a wolf. `shared-parts.json` offers his bones and gaits to the War Dog.
