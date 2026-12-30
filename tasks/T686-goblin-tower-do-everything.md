@@ -58,3 +58,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 - Effects: plain arrows, already in the game (`arrows` in `content/effects/library.json` names the tower). Nothing made for `vfx/attack`.
 - Filming a match by script: `?Level=knight` in the map options answers "How strong is the computer?"; without it the match stands still and side 2
   has no colour (grey). `War.Hud bring` counts from the first Dwarven Smith, also one of the computer.
+- `model/assembled` v002 approved. Tests in the primary checkout after the import: Orcs and Buildings 61 of 62, the other groups without the screen
+  158 of 159. The two that fail are of others: `Buildings.Works` only for the Battleyard (T684), `Wolfrider.Blow` (T677).
+- For the owner: mark "Check in the game"; the blue of the shields; a tall crane beside a narrow tower.
+- Kept remarks: `check_backs.py` of the stages 0.12 % (limit 0.05 %) from crane and scaffold of `kit/site_orcs.py`, for a task of the kit.
