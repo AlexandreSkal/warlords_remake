@@ -61,6 +61,7 @@ export and import every Orc building of the game again. The Beast Pit has large 
 `check_backs.py -- <going-up.npz>@0.3` looks for holes in the half built walls; crane and scaffold alone give about 130 rays.
 
 The Orc Tower (`../orc_tower.py`, T690) has `window` and `door` of timber set in a round wall, `floor` round with a hatch and `horn` on a stub.
-`shaped_wall` takes a list of heights as `rows`, and `upright=True` for openings that stand over each other. New pictures: `brownwall` (the lumpy wall as
-a dirty foot) and `bluewall` (the same under a worn coat in the colour of the side), in the room `terrace` and `plankdoor` gave up. Only the Orchold
-uses those two, and it is not in the game yet: same scale, half the pixels.
+`shaped_wall` takes a list of heights as `rows`, and `upright=True` for openings that stand over each other. New pictures, all from `clodwall.png`, which is
+cut out of the approved back view of the tower: `redwall`, `footwall` (dirty, red again at 1.8 m) and `bluewall` (from 1.2 to 3.0 m under a worn coat in the
+colour of the side), 3.6 m wide. They stand in the room `terrace` and `plankdoor` gave up: only the Orchold uses those two, and it is not in the game
+yet: same scale, half the pixels. A beam of `darklog` needs its picture turned (`lengthwise`), or the grain runs across it.

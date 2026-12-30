@@ -138,6 +138,11 @@ def crane_pieces(C, up=.045, down=.845):
             return
         for i in range(4):                      # boulders, or bricks, in a sling of ropes, on two poles
             a = i * math.pi / 2 + .5
+            if cargo == "bricks":               # up at the corners of the pile, then to the hook (T690)
+                q = vec(.92 if i in (0, 3) else -.92, .36 if i < 2 else -.36, 0)
+                b.beam("hay", h + q + UP * (L + .04), h + q + UP * (L + .88), .055)
+                b.beam("hay", h + q + UP * (L + .86), h + UP * (L + 1.4), .055)
+                continue
             b.beam("hay", h + vec(math.cos(a) * .62, math.sin(a) * .5, L + .12), h + UP * (L + 1.4), .055)
         for y in (-.28, .28):
             pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)

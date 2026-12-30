@@ -71,7 +71,7 @@ def shaped_wall(b, place, top, rows, n, hours, thick=.42, parts=5, mat="brick", 
     jag = g.uniform(-.05, .05, (rows + 1, n))
     jag[0] = jag[-1] = 0
     if heights:                                                     # level where the picture begins again: a face across it would be moved on it
-        step = textures.REGIONS[mat][4]
+        step = textures.REGIONS[mat][4] / 2                      # and half way, where another picture may begin
         jag[[i for i, h in enumerate(heights) if abs(h / step - round(h / step)) < 1e-6]] = 0
 
     def hole_at(j, z):

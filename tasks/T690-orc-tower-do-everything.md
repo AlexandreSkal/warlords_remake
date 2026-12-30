@@ -50,3 +50,5 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 
 - Reuse check passed. Its remarks taken over: brown lumpy foot, no board joints in the blue, dark hatch, less orange wood.
 - Card: first drawing approved, `picture/card` v001, in the game.
+- Stages v001 refused (wall like field stones, a hard line at the foot, grain across the beams, horns of the stock like logs). v002: the wall is cut from
+  the approved back view (`clodwall.png`), the foot goes over into it, grain along the beams, curved hollow horns, stock clear of the door.
