@@ -430,6 +430,20 @@
               "store": "content",
               "size": 4073979,
               "sha256": "c05a52bc53966a1566af212aae911648bc987ceb8171b045a444d476956fc27b"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3598121,
+              "sha256": "55ff175319053716dce9741002ad7237b9832e5f2d988b957f47de133dc2ca2e"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2678230,
+              "sha256": "ae65ec00c5cadc701cfd3742571e7a26ed54f458dc59205c885ff8c797886d58"
             }
           ],
           "tool": {
