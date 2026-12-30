@@ -135,6 +135,9 @@ class Building(base.Building):
             faces += tube([b, b + d * tip * .55, bend], [rad[-1], rad[-1] * .52, .012], n, "pole", min(1.9, tip))
         for z, turns in ropes:
             faces += self.rope(a + d * z, d, np.interp(z / long, t, rad), turns)
+        if mat == "coal":                                   # burnt through, no fresh wood at its ends
+            for f in faces:
+                f.mat = "coal"
         return self.put(mat, faces + list(more), phase, at)
 
     def rope(self, c, d, r, turns=3, thick=.17, n=8):

@@ -1564,6 +1564,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:47:35.007Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1901599,
+              "sha256": "58a486eaeffb3dd2de0dbec388f505046096a745a182b44bafeb513527d9efad"
+            },
+            {
+              "name": "orchold-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10722700,
+              "sha256": "31a31ba927d94cf9b53fba766b986bfb090c2eaf357c34ac06395abfb1e79ecf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold: sólido"
@@ -1607,12 +1635,47 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:47:35.251Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2739065,
+              "sha256": "9dd3ee00e26ad355a669d7411cb61a8bd62fabd74ff8ab80e90966bf2f603f2c"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1850682,
+              "sha256": "15aa3f71c16faf810128aabfba9919ba8ecf5f0141c3b9a5c9f363b4c610222f"
+            },
+            {
+              "name": "orchold-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7594976,
+              "sha256": "5bb0ff8df92cb2c29a962611b5621e7791c8fd7915b1cd3d5cc6e6dc21d084a3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold pronto para o jogo"
     },
     "model/stage-2": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -1636,6 +1699,39 @@
               "store": "media",
               "size": 7996152,
               "sha256": "cb8324eee02d1802e944b587172f0242d6e4f0945000659d10c0e1341a22c06d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Mound, posts, ridge and rafters are those of the finished building; scaffold, crane and stock whole, 12,737 triangles, 1 material",
+            "date": "2026-12-30T14:42:46.166Z"
+          }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:47:35.686Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2484906,
+              "sha256": "8e41258f6438198c9a07e022f61cac6a1dce8394c10d5435b97aad546dd23600"
+            },
+            {
+              "name": "orchold-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8016708,
+              "sha256": "32478f5c2ecbfc45c0d4bbb4a740b4422c6a1eae8a61e600e3c72963dce2f501"
             }
           ],
           "tool": {

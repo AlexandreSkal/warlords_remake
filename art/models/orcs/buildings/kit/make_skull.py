@@ -153,7 +153,7 @@ lowo = head.copy()
 lowo.data = head.data.copy()
 scene.collection.objects.link(lowo)
 n = sum(len(p.vertices) - 2 for p in lowo.data.polygons)
-apply(lowo, "DECIMATE", ratio=520 / n, use_symmetry=True, symmetry_axis="X")
+apply(lowo, "DECIMATE", ratio=760 / n, use_symmetry=True, symmetry_axis="X")
 apply(lowo, "TRIANGULATE")
 only(lowo)
 bpy.ops.object.mode_set(mode="EDIT")
@@ -230,6 +230,10 @@ d = lowo.data
 uv = d.uv_layers.active.data
 nor = d.corner_normals
 tri = np.array([[(*d.vertices[d.loops[i].vertex_index].co, *nor[i].vector, *uv[i].uv) for i in p.loop_indices] for p in d.polygons], np.float32)
+t = np.clip((tri[..., 2] - .22) / .52, 0, 1)        # the few triangles leave the crown square: it is drawn in to a round brain case
+mid = tri[..., 1][t > 0].mean()
+tri[..., 0] *= 1 - .52 * t ** 2.2
+tri[..., 1] = mid + (tri[..., 1] - mid) * (1 - .30 * t ** 2.2)
 np.savez_compressed(HERE / "skull.npz", t=tri)
 print("SKULL", len(tri), "triangles", tri[..., :3].reshape(-1, 3).min(0).round(2), tri[..., :3].reshape(-1, 3).max(0).round(2))
 

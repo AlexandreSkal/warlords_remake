@@ -34,6 +34,25 @@ def tent(eave_x, eave_z, ridge_z, y, sag=.6, wave=.12, lift=0.0, ridge_x=CX):
     return at
 
 
+def old_slope(e):
+    """A slope of level 1, and the hides on it, which hang over the pole at the eave (e: -1 the building's right, 1 its left)."""
+    slope = tent(CX + e * 6.9, (6.05, 6.15), (9.25, 10.65), (-2.1, 7.3), .55)
+
+    def over(u, v):
+        p, q = slope(u, v), slope(u, EAVE)
+        lift = max(0, EAVE_POLE(u) + .30 - q[2])
+        return p + UP * lift * math.exp(-((p[0] - q[0]) / 1.3) ** 2)
+    over.eave, over.ridge = slope.eave, slope.ridge
+    return slope, over
+
+
+EAVE = 1.15 / 6.9                                         # where that pole lies on the slope
+
+
+def EAVE_POLE(y):                                         # noqa: N802
+    return 6.25 + .1 * (y + 1.9) / 9.3
+
+
 def under(*roofs, gap=.07):
     """Height of the underside of these roofs at (x, y); the higher one where two lie over each other."""
     def z(x, y):
@@ -120,6 +139,7 @@ def level_1(b):
     b.stones((x1 + .1, y0 + .6), (x1 + .1, y1 - .4), 1.25, (.45, .9))
     b.stones((x1 - .5, y1 + .1), (x0 + .5, y1 + .1), 1.3, (.5, .9))
     b.stones((x0 - .1, y1 - .4), (x0 - .1, y0 + .6), 1.25, (.45, .9))
+    b.stone((CX + .1, y1 + .05, 0), (.85, .62, .95))             # at the foot of the ridge post
     ridge_post(b)
     for i, (e, y) in enumerate(((-1, -1.0), (1, -1.0), (1, 2.8), (1, 6.6), (-1, 6.6), (-1, 2.8))):
         edge_post(b, e, y, .23 + .012 * i)
@@ -130,10 +150,10 @@ def level_1(b):
     b.log((CX, -1.9, 8.55), (CX, 6.8, 9.95), .3, 0, (), "wall", at=.45, n=6)
     for e in (-1, 1):
         b.log((CX + e * 5.75, -1.9, 6.25), (CX + e * 5.75, 7.4, 6.35), .2, phase="wall", at=.47, n=6)
-        slope = tent(CX + e * 6.9, (6.05, 6.15), (9.25, 10.65), (-2.1, 7.3), .55)
+        slope, over = old_slope(e)
         for i in range(5):
             b.rafter(slope, -1.3 + i * 2.0, at=.49 + .012 * i)
-        b.hides(slope, (-2.1, 7.3), (0, 1), rows=2, cols=1, nu=6, nv=3)
+        b.hides(over, (-2.1, 7.3), (0, 1), rows=2, cols=1, nu=6, nv=3)
     b.log((CX, -2.5, 9.3), (CX, 7.4, 10.8), .3, 0, ((1.1, 3), (6.2, 3)), "top", n=7)
     # ramp
     for e in (-1.5, 1.5):
@@ -157,9 +177,8 @@ def level_1(b):
     ash = [c + vec(math.cos(a) * 1.15, math.sin(a) * .95, .02) for a in np.arange(9) * math.tau / 9]
     b.put("stone", [Face(ash, [p[:2] for p in ash], None, "stone")], "ware", .88)
     for i, (a, up, far, r) in enumerate(((.3, .42, .30, .15), (1.5, .30, .42, .12), (2.5, .46, .22, .16), (3.7, .24, .50, .13), (4.6, .40, .30, .14), (5.6, .30, .36, .12))):
-        d = vec(math.cos(a), math.sin(a) * .85, 0)              # burnt logs that fell in, no two alike; their outer ends are still wood
-        b.log(c + d * .98 + UP * .10, c - d * far + UP * up, r, 0, (), "ware", "coal", n=6, at=.885 + .003 * i, wobble=.14)
-        b.log(c + d * 1.22 + UP * .09, c + d * .90 + UP * .13, r * 1.04, 0, (), "ware", "darklog", n=6, at=.885 + .003 * i)
+        d = vec(math.cos(a), math.sin(a) * .85, 0)              # burnt logs that fell in, no two alike
+        b.log(c + d * 1.18 + UP * .09, c - d * far + UP * up, r, 0, (), "ware", "coal", n=6, at=.885 + .003 * i, wobble=.14)
     for p in ((x1 + 1.05, -4.9), (x1 + 1.05, .6), (x1 + 1.0, 6.3)):   # posts with shields along the right side
         b.log((*p, -.2), (*p, 3.3), .44, 0, ((2.75, 2),), "wall", at=.50)
         b.shield((p[0] + .52, p[1], 2.1), (1, 0, -.05), 1.0, at=.96)
@@ -228,7 +247,7 @@ def level_2(b):
     b.log((2.88, -2.92, FLOOR - .3), (2.88, -2.92, 7.1), .42, 1.5, ((2.3, 3), (3.9, 4)), "wall")   # the tall post at the end of the rail
     b.log((CX, -1.9, 8.55), (CX, 6.8, 9.95), .3, 0, (), "wall", n=6)
     # the left slope is that of level 1; the right one reaches down over the house
-    left = tent(CX - 6.9, (6.05, 6.15), (9.25, 10.65), (-2.1, 7.3), .55)
+    left = old_slope(-1)[1]
     right = tent(9.5, (5.95, 6.0), (9.25, 10.65), (-2.3, 7.9), .45)
     roof = under(left, right)
     for y in (-2.0, 7.0):
