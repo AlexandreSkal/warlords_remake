@@ -50,10 +50,12 @@
       "done": "2026-12-30T17:28:42.405Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T19:37:17.935Z",
+      "by": "agent",
+      "concept": "v001"
     }
-  },
-  "auto": {
-    "started": "2026-12-30T14:41:33.536Z"
   },
   "slots": {
     "concept/option-a": {

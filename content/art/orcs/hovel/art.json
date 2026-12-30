@@ -1065,6 +1065,72 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:45.914Z",
+          "author": "claude",
+          "note": "Real match, built with its card, beside Goblins, a Wolfrider and an Ogre. in-game: the game camera close; in-match: with the screen of the match; in-game-stages: 12%, 23.5%, 56% and finished; in-game-ruin: what is left when destroyed; in-game-red: the colour of another side, set by script; in-game.mp4: the construction by Progress.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4223898,
+              "sha256": "3d3d21da37a43ddf45a519af5bc835667b897aacca4c4a9b5388ad32de3af43d"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3827592,
+              "sha256": "6525c23d99fadb671cf5ba13223b5cd81522679004f667ab2074004816d47783"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4128942,
+              "sha256": "7867799e4412bc269443d8471cfe15d040d26ff1151ed79dee7624f940743169"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4154012,
+              "sha256": "11ce019e57d9545cbe9f027a191bd1ebbd93e4342cbb03342dbd64454a51160e"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4324978,
+              "sha256": "2b4431b941ac05498e0919b21dafadd691d4c63d310516fd5db9db524febfdcc"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2430548,
+              "sha256": "858d476b49d3fc03c0cf6ab2e37aa89fa10f9dd5af9fe0cded434257b68a119f"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same building as the approved model and concept, all parts of WBC2 on the right side; 12164/6080/2190 triangles in three versions by distance; construction by Progress, own ruin, side colour changes shield cross, windings and cloth only; size right beside Goblins and Ogre.",
+            "date": "2026-12-30T19:35:49.731Z"
+          }
+        }
+      ],
+      "title": "Hovel in the game"
     }
   }
 }
