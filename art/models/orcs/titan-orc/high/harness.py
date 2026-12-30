@@ -113,8 +113,8 @@ def patch(y0, y1, a0, a1, ny, na, up, most, times, hem=(0, 0, 0), seed=0, lie=0)
 flank = lambda a: .42 if abs(math.degrees(a)) > 50 else .55
 P, N = patch(-.655, -.100, -76, 76, 64, 90, .010, flank, 8, (.016, 5, 5), 1.7); h.sheet(P, N, .014, 'hide', size=.7)
 for s in (1, -1):                                                                                            # iron sheets lie on the cloth and the flank; each overlaps the next
-    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 97, .036), (-.43, -.15, 50, 107, .050), (-.20, .060, 44, 88, .034))):
-        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 34, (.012, 1.0, 1.0), i * 2.1 + s, lie=.004 if i == 2 else .012)
+    for i, (y0, y1, a0, a1, up) in enumerate(((-.66, -.40, 46, 97, .036), (-.43, -.15, 50, 107, .050), (-.185, .060, 42, 77, .024))):
+        P, N = patch(y0, y1, s * a0, s * a1, 40, 40, up, flank, 34, (.012, 1.0, 1.0), i * 2.1 + s, lie=.006 if i == 2 else .012)
         h.sheet(P, N, .016, 'iron', edge=True, size=.42, at=(rnd.random(), rnd.random()))
         for a, b in ((4, 3), (13, 3), (26, 3), (35, 3), (3, 15), (36, 15), (4, 27), (35, 27), (13, 35), (26, 35)): b = b if s > 0 else b; h.nail(P[a, b] + N[a, b] * .015, N[a, b], .013)
 harness = h.done()

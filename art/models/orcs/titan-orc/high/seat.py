@@ -131,11 +131,11 @@ for s, name in ((1, 'l'), (-1, 'r')):
     T, C1 = (Vector(v) for v in knees[s]); down = C1 + SHIN * .135; breeches.append(sleeve('breeches_' + name, [(mir(T - KNEE * .10, s), .118), (mir(T + KNEE * .10, s), .122), (mir(C1 - KNEE * .06, s), .126), (mir(C1 + SHIN * .035 + Vector((0, .010, 0)), s), .138), (mir(down + Vector((0, .022, 0)), s), .146)], HIDE, 'pelvis', .035, True))
     a, b = (Vector(v) for v in arms[s]); a = a + Vector((-.02, .010, -.005)); sleeve('shoulder_' + name, [(mir(a - (b - a) * .15 + Vector((-.02, .035, 0)), s), .104), (mir(a + (b - a) * .3 + Vector((0, .016, 0)), s), .103), (mir(a + (b - a) * .70, s), .056)], SKIN, 'upperarm_' + name)
     sleeve('yoke_' + name, [((s * .055, .055, 1.440), .085), ((s * .15, .075, 1.445), .108), ((s * .25, .080, 1.375), .112), ((s * .27, .080, 1.30), .100)], YOKE, 'chest')
-    for half in (0, 1):                                                                                     # his flank under the arm, just inside the jerkin: what was drawn along with the arm leaves no hole
+    for part_ in (0, 1, 2):                                                                                 # his flank under the arm, just inside the jerkin: what was drawn along with the arm leaves no hole
         line = []
-        for z in (1.34, 1.24, 1.14, 1.04, .96):
-            at_ = (arm < .02) & (plate < .5) & own_side(s) & (abs(Z - z) < .02) & (A > .10); w = np.percentile(A[at_], 98); y0, y1 = np.percentile(Y[at_ & (A > w - .07)], (3, 97)); r = min(.5 * (y1 - y0), .135); line.append(((s * (w - r - .003), (y0 + r, y1 - r)[half] , z), r))
-        sleeve('flank%d_' % half + name, line, YOKE, 'chest')
+        for z, less in ((1.36, .003), (1.26, .003), (1.17, .006), (1.08, .014), (.99, .034)):
+            at_ = (arm < .02) & (plate < .5) & own_side(s) & (abs(Z - z) < .02) & (A > .10); w = np.percentile(A[at_], 98) - less; y0, y1 = np.percentile(Y[at_ & (A > w - .07)], (2, 98)) + np.array([less, -less]); r = min(.5 * (y1 - y0), .100); line.append(((s * (w - r), (y0 + r, (y0 + y1) / 2, y1 - r)[part_], z), r))
+        sleeve('flank%d_' % part_ + name, line, YOKE, 'chest')
     sleeve('blade_' + name, [((s * .15, .140, 1.43), .070), ((s * .25, .160, 1.36), .088), ((s * .33, .125, 1.25), .080)], SKIN, 'chest')
 
 # --- the skirt: a plain sheet falls over breeches, lizard and saddle, and the skirt of the high model follows it
@@ -200,8 +200,8 @@ for q, bone in extra:                                                           
     d_ = bpy.data.meshes.new('one'); b2.to_mesh(d_); b2.free(); one = bpy.data.objects.new(q.name.replace('shoulder', 'skin'), d_); bpy.context.scene.collection.objects.link(one); bpy.context.view_layer.objects.active = one; r_ = one.modifiers.new('r', 'REMESH'); r_.mode = 'VOXEL'; r_.voxel_size = .004; bpy.ops.object.modifier_apply(modifier='r')
     armt = BVHTree.FromPolygons([v.co for v in ix], [[ix[v] for v in f.verts] for f in mine]); trees = [armt] + [BVHTree.FromPolygons([v.co for v in z.data.vertices], [p.vertices[:] for p in z.data.polygons]) for z in (q, blade)]
     paint = [v for v in ix if v.index < n and far.get(v, 1) > .022 and pure[v.index]]; pt = KDTree(len(paint)); [pt.insert(v.co, i) for i, v in enumerate(paint)]; pt.balance(); reach = KDTree(len(ix)); [reach.insert(v.co, i) for i, v in enumerate(ix)]; reach.balance(); fars = [far.get(v, 1) for v in ix]
-    a0, b0 = (Vector((v[0] * sd, v[1], v[2] - SEAT)) for v in arms[sd]); u = (b0 - a0).normalized(); s0 = float(np.median([(v.co - a0).dot(u) for v, d in far.items() if d < .001])) + .025; end = .475; tpose = [A[v.index] for v in ix]; along = lambda c: tpose[reach.find(c)[1]]          # along the arm as it was in the T-pose: under the arm the skin of his side goes with it
-    b2 = bmesh.new(); b2.from_mesh(one.data); bmesh.ops.delete(b2, geom=[v for v in b2.verts if along(v.co) > end + .030], context='VERTS'); meet = [v for v in b2.verts if sorted(t.find_nearest(v.co)[3] for t in trees)[1] < .036]; print('meet', len(meet), 'of', len(b2.verts))
+    a0, b0 = (Vector((v[0] * sd, v[1], v[2] - SEAT)) for v in arms[sd]); u = (b0 - a0).normalized(); s0 = float(np.median([(v.co - a0).dot(u) for v, d in far.items() if d < .001])) + .025; end = .475; tpose, low = [A[v.index] for v in ix], [Z[v.index] for v in ix]; along = lambda c: tpose[reach.find(c)[1]]          # along the arm as it was in the T-pose: under the arm the skin of his side goes with it
+    b2 = bmesh.new(); b2.from_mesh(one.data); bmesh.ops.delete(b2, geom=[v for v in b2.verts if along(v.co) > end + .030 or low[reach.find(v.co)[1]] < 1.26], context='VERTS'); meet = [v for v in b2.verts if sorted(t.find_nearest(v.co)[3] for t in trees)[1] < .036]; print('meet', len(meet), 'of', len(b2.verts))
     for _ in range(60): bmesh.ops.smooth_vert(b2, verts=meet, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     b2.verts.ensure_lookup_table(); hue = np.zeros((len(b2.verts), 3)); own_w = np.zeros(len(b2.verts)); free_ = np.zeros(len(b2.verts)); ids = [v.index for v in ix]
     for i, v in enumerate(b2.verts):

@@ -38,4 +38,21 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
+- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX (concept approved)
+
+Tripo, one run each: rider `01a2c754-95ce-7433-90d2-e7056e1cfdcc`, skull `01a2c757-a236-769c-a2d4-caabb80c14a5`.
+
+## Refused by the reviewer
+
+- `model/body`, `model/standard`, `model/harness` v001; `model/body` and `model/harness` v002: open shoulders, torn sleeves, rear iron sheets that stood off.
+
+## Remarks of the reviewer that stay
+
+- Card: belly leather darker than in the concept, small teeth missing, banner wider, rider a little dark.
+- Standard: sides of the skulls plainer than their middle, red eyes a little large, the cloth hangs only from its top edge.
+- Concept of the gaze: the front of the streak must be seen travelling, bright up to the hit, the heap no wider than the victim.
+
+## Only a person can judge
+
+- The voice: nobody has heard it. The line with "Gornak" may be less crisp.
+- Whether the calm crocodile is massive enough for a Titan, and whether the wide skirt may hide so much of the saddle.
