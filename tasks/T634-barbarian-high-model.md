@@ -1,7 +1,7 @@
 ---
 id: T634
 title: High detail and light models of the Barbarian
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T634-barbarian-high-model
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the 3D models of the Barbarian, body, shield and spear
 ---
 
@@ -43,3 +43,7 @@ What the backlog showed on 2026-12-29, 21:20:
 - Known: the brackets of the shield grip are a little angular in the light model, seen only from behind and close.
 - Not rigged, not seen in Unreal. No independent reviewer ran.
 - Next: approval, then join and rig (`blender`).
+
+## Review
+
+The owner approved the four models on 2026-12-29 (chat).
