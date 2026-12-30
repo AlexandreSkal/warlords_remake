@@ -1434,6 +1434,35 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:48:27.190Z",
+          "author": "claude",
+          "note": "Real match beside Goblins, a Wolfrider and an Ogre. in-game: the game camera close; in-match: with the screen of the match; in-game-stages: 12%, 33%, 56% and finished; in-game-ruin: what is left when destroyed; in-game-red: the colour of another side, set by script; in-game.mp4: the construction by Progress.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4220316,
+              "sha256": "665c2f2d626d3c133d2cf0b113f10b810260b12f00842f37b8606c63aa32fb7e"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Totem in the game"
     }
   }
 }
