@@ -1,7 +1,7 @@
 ---
 id: T675
 title: Gobshooter of the Orcs, from the approved concept to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T675-gobshooter-do-everything
@@ -49,13 +49,15 @@ the approved views.
 
 ## State
 
-- [x] views  - [x] 3D  - [x] rig v003  - [x] animation v003 (attack and death: see below)  - [x] Unreal  - [x] voice  - [x] picture  - [ ] VFX (see below)
+- [x] views  - [x] 3D  - [x] rig v003  - [x] animation v003 (attack and death: see below)  - [x] Unreal  - [x] voice  - [x] picture  - [x] VFX
 - Found in the game: the crowds of Unreal know one size of a bone, not three (`AnimSequenceTransformProvider.usf`), so the string, which grew only
   along itself, stuck out behind the knobs. Now it grows evenly: attack and death become v004.
-- Unreal: `model/assembled` v002 passed; the step `audit` is the owner's.
+- Unreal: `model/assembled` v002 passed, v003 shows the final attack and the death of a machine; the step `audit` is the owner's.
 - VFX: `vfx/attack` v001 refused (the earth burst before he was down and beside him; a pale ring with flat discs; a doll in the seat for a frame).
-  v002 answers all three; the clip `animation/attack` v006 hides him between the frames too. Damage, speed, range and area are untouched; the
+  v002 refused (a flat cloud that hid him), v003 passed: jets of earth round him, clods that lie about. The clip `animation/attack` v006 hides him between the frames too. Damage, speed, range and area are untouched; the
   shot leaves one frame earlier (21 of 51), on the last frame he is seen in the seat.
 - Frame time: not measured on its own (the PC was full). One pool of at most 64 goblins, written twice for each shot, as the arrows.
+- Remarks on the effect that stay: the jets do not darken in the shadow of a soldier; the last jet fades as a wedge; the head of the dead goblin
+  merges into his shadow; the soldiers bleed about 10 frames before the earth flies (the damage follows the rules).
 - Remarks of the reviewer that stay: small bake stains on the goblin (elbow, calf) that show only close up; the next goblin grows at frames 35-37 in
   the open; the raised hand is half open; no bounce when the thrown goblin lands in Death.
