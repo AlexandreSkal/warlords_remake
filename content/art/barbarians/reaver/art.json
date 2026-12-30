@@ -352,8 +352,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -402,8 +402,8 @@
       ]
     },
     "model/axe": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -445,8 +445,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -500,6 +500,111 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:11.960Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,835 triangles; the right hand closed round the great axe, the left one ready for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 696198,
+              "sha256": "df257b0d62ef7a68f8bbdbfa173ab8afe4fc945c186ef0de77af84b71fa79055"
+            },
+            {
+              "name": "reaver-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10183180,
+              "sha256": "23d6fc7f49b8717c4d9265662a709f4d5a805ceebc1b9d923260a1275631e0b5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:12.068Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and weapon_r, 24 bones; the hair follows the head, the skirt the thighs. The poses are a test, no animation",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558865,
+              "sha256": "d1c4e9a81bab064d5bc5471f8900aa86d69e3a1fd24d9ff24851b3c52cec0f61"
+            },
+            {
+              "name": "reaver.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10213172,
+              "sha256": "b9f7327b94e930ef3090821084b81e7c05a0ee407b68ed1b01e8188f61246871"
+            },
+            {
+              "name": "SK_Reaver.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8549404,
+              "sha256": "e4bb39362f271c76b6eabd85516b644583d6e32728476b117fedaa71831382ac"
+            },
+            {
+              "name": "reaver.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9771429,
+              "sha256": "66294f23d10740928357426cebc3c292819ced505a677241899ca203f084836e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 804,
+              "sha256": "68b512026a0e0e6dc5a26f6e3926c41906e9015973c79eca2b7a3112b109be76"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; bent in five poses and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -520,6 +625,16 @@
     },
     "views": {
       "done": "2026-12-30T00:59:28.546Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:40.603Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:40.671Z",
       "by": "claude",
       "concept": "v002"
     }

@@ -187,8 +187,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -237,8 +237,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -284,6 +284,111 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:12.359Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,831 triangles; hands loosely closed, empty as in the concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 692812,
+              "sha256": "c1e5cbb3b2c2a17ebbe3493a7673a4734f69a2dad628a5d2f2d8cd6045bff391"
+            },
+            {
+              "name": "thrall-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9044764,
+              "sha256": "e2461a52acd460e91ad3102b7fc6e097c386a8e5ddef5b668df357522c55dc5a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:12.480Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, 23 bones; the cloth and the rope swing with the thighs. The poses are a test, no animation",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 610201,
+              "sha256": "89c1b4af6db99a773dc9f106bc9ec3dc405cbbe58b4c1bbb4ef8d58a9490f9b9"
+            },
+            {
+              "name": "thrall.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9070588,
+              "sha256": "e82f5d566ca76c844e34051a2e1a3841b9709043557e6303064b0317c12aa637"
+            },
+            {
+              "name": "SK_Thrall.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7868188,
+              "sha256": "212db97d8411989b92f9624fb174fe2bb78c21cd4f2c7d0c22efbbca541b57e6"
+            },
+            {
+              "name": "thrall.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8783049,
+              "sha256": "9338e8da32524af8741faf54afeb69181229fb4bcca7adbf468d0b38faa9b9db"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 794,
+              "sha256": "d14d31a97a1c36c4354639f31a7e87d08ef032eca289ea569cd1a6423f1ffc1b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; bent in five poses and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -304,6 +409,16 @@
     },
     "views": {
       "done": "2026-12-30T00:59:26.763Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:40.831Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:40.891Z",
       "by": "claude",
       "concept": "v001"
     }
