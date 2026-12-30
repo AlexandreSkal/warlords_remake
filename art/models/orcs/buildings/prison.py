@@ -274,7 +274,7 @@ def make(level):
     b.crane = dict(at=(8.41, 1.0), hook=(2.81, .6), head=18.1, put=puts, over=overs, cargo=[("bricks", .46), ("logs", .84)])
     wall(b)
     stair(b)
-    floor = [vec(math.cos(a) * 3.3, math.sin(a) * 3.3, .06) for a in np.arange(18) * math.tau / 18]
+    floor = [vec(math.cos(a) * 3.55, math.sin(a) * 3.55, .06) for a in np.arange(18) * math.tau / 18]
     b.put("earth", [polygon(floor)], "base", .03)
     # boulders: two tall ones at the stair, the others round the foot
     for e in (-1, 1):
@@ -399,7 +399,7 @@ def laid(b, first, turn, shift, share=1.0):
         p.faces = [Face(f.co @ m.T + shift, f.uv, None if f.no is None else f.no @ m.T / share, f.mat) for f in p.faces]
 
 
-def ruin():
+def ruin(level):
     """What is left of a destroyed Prison: the ragged foot of the tower, its logs across each other, two cages that fell, the rocks and some spikes."""
     b, thick, wide = Building("Prison"), .75, WIDE
     top = lambda i: 1.5 + 1.25 * math.sin(i * .42 + 1.2) + .55 * math.sin(i * 1.9) + (0 if i % 7 else -.5)  # noqa: E731

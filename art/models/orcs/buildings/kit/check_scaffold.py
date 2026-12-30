@@ -35,6 +35,8 @@ for level in map(int, levels or (1, 2, 3, 4, 5)):
     # boulders and the earth may touch the feet of its poles
     for name, pieces in ((level, b.pieces), (level - 1, designs.make(which, level - 1).pieces if level > 1 else [])):
         hard = [p for p in pieces if p.mat not in ("stone", "mound", "earth")]
+        if level == 1 and getattr(b, "leave", None):        # what comes when the scaffold is gone
+            hard = [p for p in hard if (getattr(p, "at", None) or 0) < b.leave[1] + .02]
         if not hard:
             continue
         (a, of_a), (c, of_c) = tree(site), tree(hard)

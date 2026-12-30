@@ -361,6 +361,10 @@
     "prison": {
       "art": "orcs/prison",
       "painted": true
+    },
+    "beast-pit": {
+      "art": "orcs/beast-pit",
+      "painted": true
     }
   }
 }
