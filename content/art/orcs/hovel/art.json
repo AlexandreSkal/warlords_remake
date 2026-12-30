@@ -681,6 +681,50 @@
         }
       ],
       "title": "Construção"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:01:47.089Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 151792,
+              "sha256": "1bb634b174faf031ae83cfbc489c79dcdb503a07b479af9e85aa95d674a88ab0"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 285832,
+              "sha256": "76d1a7f8203cbb263f4fa7182d3477db0959766add2c99213b7a49b00e574733"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "hovel",
+              "art": "orcs/hovel",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Reviewer: view, outline and every part of the WBC2 building in the materials of the approved design, night place of the class, still known at 64 px",
+            "date": "2026-12-30T19:01:47.177Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
