@@ -411,6 +411,48 @@
             "views/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:47:35.277Z",
+          "author": "claude",
+          "note": "Hair in thin uneven locks from under the cap, no wider than it, wisps beside the jaw; the apron begins under the buckle, whose bar is whole",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 689854,
+              "sha256": "ccac30ba4eaf193361d500253ebf34c6ebb62899450363da48d45f659bc23923"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1706941,
+              "sha256": "db7ae3ce848140c9d518f39a4325cf7910bbf02d31ed65128f1ea8b5c948960f"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27699916,
+              "sha256": "4591c7a36b24d505f39c078057e62ad2985fd064b0e979bd287a00852bff47dc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "adorn.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Hair, belt and apron looked at from close by beside the views"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -659,6 +701,55 @@
             "model/staff@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:47:35.807Z",
+          "author": "claude",
+          "note": "Hair in separate pointed locks, as the high detail; apron under the buckle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 679284,
+              "sha256": "29e54791a07b78764b91e54b29c06194a4854cb92ae3d62e680467570bd3ba77"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1632627,
+              "sha256": "3bf12b8defc407bd8277f21be8f3308642dfe6739fc5801c9b47af48d802dbaa"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18170680,
+              "sha256": "d641937e9fec0fc5cfeccd2925f28deba0eb10a7f0d2fef6a00adcf015d2f6c3"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1032924,
+              "sha256": "206797f7aa71089b6f111d3152ddc37094c910c015dce0507a1134a2eb8d2407"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "adorn.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at from close by from behind, both sides and ahead; 5,965 triangles with the staff"
+          },
+          "sources": [
+            "model/body@v004"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -937,6 +1028,468 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:36.260Z",
+          "author": "claude",
+          "note": "Joined in Blender from the light pieces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 413499,
+              "sha256": "2c59b4bfd7e9926a67d7f079a643174dc188ed6c5a04f1313f7eba96a362de3f"
+            },
+            {
+              "name": "goblin-shaman-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9681292,
+              "sha256": "95e1c86745d88c0e188b88f23c56c0c51cafa0ab4f589916a33627376832cd87"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:23:43.910Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3936689,
+              "sha256": "2489faec4506758a30e41827c46418476deb2e1cf8dd4e7bfbd5fa67ac65e927"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2887210,
+              "sha256": "48f3bee76437595584a8d07b1e171637d810836ae2937d8318ebd0ab53120546"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2859730,
+              "sha256": "fd4f0a1636a6f1c5655494822019b98ea1eab44483dd9c689a147292803aa49a"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2850854,
+              "sha256": "5285c6f5dfe7814ab8fb578c9986727b39eb0f9f635bfa9297c03f14e2ffee34"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2312739,
+              "sha256": "c1aff720d1f9b7906c9032422d0570c3377b31ba65b6551a2aca3a4d4de515de"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/goblin-shaman.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:36.451Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton, staff and two bones for the apron, 26 bones; each lock of hair moves as one piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1339746,
+              "sha256": "04ae7a2b7c3a15eb66890b7cf3e10178770e9dc3a001ded2c5323ad5235eae40"
+            },
+            {
+              "name": "goblin-shaman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9707728,
+              "sha256": "6bfb75272398dddb81a916528198651ca36cef34f6342f6665e3b2210f269cf0"
+            },
+            {
+              "name": "SK_GoblinShaman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8896972,
+              "sha256": "88abe8f2ee6301ebea8717c43b3d07794a860bb8130bd711c6d31ad862e03ace"
+            },
+            {
+              "name": "goblin-shaman.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9407598,
+              "sha256": "5dc486f822ac8967f3dc1c239de1350926bd0288c9d9b9ba2a0b6785245f5f6d"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 796,
+              "sha256": "ff42df03b437d2084be69ab32a2a03be01d0733c166d5ca125ab48271c1e6d42"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; test poses looked at from both sides"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:37.059Z",
+          "author": "claude",
+          "note": "Walk made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 499298,
+              "sha256": "26ae3120a265bf5bdc1eebd194e80d8e8f8fe7a15e51efce3eec841ff55c69bc"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 439642,
+              "sha256": "2c2d44f3de8e6c1f6bc448ee9ff3e210022154f6ea5ce0176ed1a4d33a9e6107"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 819056,
+              "sha256": "0e924852dd1c66c59059ab6b990734f22ff7ee791f6ebdd5e75b1ccc44a8368f"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1010784,
+              "sha256": "dffe39ce733d7d951eda107a16f0c912c37a08c64d7058d7f153de9e7a73df1e"
+            },
+            {
+              "name": "A_GoblinShaman_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 224044,
+              "sha256": "f5674a387782bc880fad91f314685cc02d172f01ea97dc9e09f7a90da6014f77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:37.722Z",
+          "author": "claude",
+          "note": "Run made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 430430,
+              "sha256": "a0884bbb06a769214c8491a7023edc0e32d31f61ea5e2a1e17dd918e01a78c0e"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 485298,
+              "sha256": "c5675e8ceca91b3dc18375d0ba95ea84170a66078a9c470c98951192086e6e6c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1006928,
+              "sha256": "efc2ca8b08f80a3604502ca67e9032eee6d212c12e961812d4428a8f64eaa1fb"
+            },
+            {
+              "name": "A_GoblinShaman_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 201676,
+              "sha256": "85fd5d9f078f9773448f3230da2ca21a18504d1dd73bd6737abf6fb14c2fb9af"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:38.247Z",
+          "author": "claude",
+          "note": "Idle made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 448086,
+              "sha256": "8beabc8a1309301adfc3fbcda0d667c120e6fb76ca20b49b53eb75288b260836"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 201379,
+              "sha256": "a27790e95d915b6180ad7fd9794daaed8a0b2d34b7bcfc276c31afa760a4ca6c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1017480,
+              "sha256": "c5dd6d167b35c2227fc0a4ceb27e3288da3c0513110949395f6259b16405c8d7"
+            },
+            {
+              "name": "A_GoblinShaman_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 266684,
+              "sha256": "8d5cf81fbaafffa1c47ed7dc8fa89a53f889bea225dcdc29ed135a569dc036c6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:38.776Z",
+          "author": "claude",
+          "note": "Attack made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 467428,
+              "sha256": "99c5bcf1f5978fec1ea0c4a794300bc62ed402af8159431cbf5ba6186acd7455"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 530029,
+              "sha256": "3607effd4dc27dec1c0f6940e2300877b2720a15615211c6b1f0a5311c6b350b"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 889701,
+              "sha256": "cdb2f73d00180ee51869768fd3a3a2150408494b68bc124a6e322b873ef7f8e3"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1018176,
+              "sha256": "bb42cea022389e2f60089587174ffb3a2935add8b13d23511702cbcc9154f414"
+            },
+            {
+              "name": "A_GoblinShaman_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 266764,
+              "sha256": "16f61a0f62654a8e0d5013633aa35fe451af1a754c64cc4c321608e6a67f7bd4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:47:39.334Z",
+          "author": "claude",
+          "note": "Death made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 434590,
+              "sha256": "4ca4e57629c6bc83425df03b638f3428e24e9c066690e47fa1c74ca20e9c8750"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 940102,
+              "sha256": "e09507d8efd6d6a106d38647b802c828fa851f844b2ca12cdacb61bd0f32a800"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1388926,
+              "sha256": "d04a1eb6c6d6a97cc8b0340736040f68f801794bcc5b1223806b28adb6979c7a"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1022868,
+              "sha256": "bf249f7e17fe0768387b69bc5e366817a466747e7196051d0d23b8eb326cabc4"
+            },
+            {
+              "name": "A_GoblinShaman_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 268988,
+              "sha256": "ea8f06793ab9a962e1faddda8fa824976612a2319fbed16242c89cf7cac24fb5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

@@ -502,7 +502,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
   The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
-- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566; the Giant Bat, T671): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
@@ -709,7 +709,7 @@ Solids by script like those of the Humans, with the same `work.py`, `export.py` 
 A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard, Hovel, Shaman's Hut, Totem): `kit/run.py ruin` in place of `make_rubble.py`.
 A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
-`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are.
+`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target.
 
 ## Mines: the Ore Mine (T381)
 

@@ -141,6 +141,14 @@ for i, w in enumerate(U.get('worn', {}).values()):
     k = worn == i + 1; b = w['bone']
     if b == 'skin': W[k] = W[np.flatnonzero(skin)[[np.linalg.norm(co[skin] - c, axis=1).argmin() for c in co[k]]]]; continue
     W[k] = only(**b(X, Y, Z))[k] if callable(b) else only(**(b if isinstance(b, dict) else {b: 1.}))[0]
+if 'locks' in U:                                                                 # loose pieces that lie whole in this place, such as locks of hair: each moves as one, or it is drawn long between head and back (T680)
+    k = skin & U['locks'](X, Y, Z); piece_of = np.arange(n)
+    while True:
+        low_ = np.minimum(piece_of[edges[:, 0]], piece_of[edges[:, 1]]); new_ = piece_of.copy(); np.minimum.at(new_, edges[:, 0], low_); np.minimum.at(new_, edges[:, 1], low_)
+        if (new_ == piece_of).all(): break
+        piece_of = new_
+    own_ = [q for q in np.unique(piece_of[k]) if k[piece_of == q].all()]; print('locks', len(own_))
+    for q in own_: W[piece_of == q] = W[piece_of == q].mean(0)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear(); strip = hang.strip(U, o, co, skin) if 'hang' in U else np.zeros(n, bool)

@@ -103,7 +103,9 @@ namespace WarHudDemo
 	{
 		static TWeakObjectPtr<UWorld> Of;
 		static FVector From;
-		const UWarBody* Smith = First(World, World.GetSubsystem<UWarMatch>()->Side(1)->Race == TEXT("humans") ? TEXT("peasant") : TEXT("dwarven-smith"));
+		const TMap<FName, FString> Builders = {{TEXT("humans"), TEXT("peasant")}, {TEXT("orcs"), TEXT("kobold")}};
+		const FString* Builder = Builders.Find(World.GetSubsystem<UWarMatch>()->Side(1)->Race);
+		const UWarBody* Smith = First(World, Builder ? *Builder : TEXT("dwarven-smith"));
 		if (Smith && Of != &World)
 		{
 			Of = &World;

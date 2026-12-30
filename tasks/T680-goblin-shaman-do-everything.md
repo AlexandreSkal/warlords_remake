@@ -1,7 +1,7 @@
 ---
 id: T680
 title: Goblin Shaman of the Orcs, from the approved views to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T680-goblin-shaman-do-everything
@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: true
 waiting_on: owner
-owner_action: decide on the 3D of the Shaman, refused three times (hair, buckle); see "What the reviewer refused in v003"
+owner_action: approve body, light model, assembled, rig, clips and `vfx/attack` of the Goblin Shaman in the Hub
 ---
 
 ## Goal
@@ -42,15 +42,14 @@ The reviewer passed this list. No Tripo run.
 
 ## State
 
-- [ ] 3D: `model/staff` v002 approved. `model/body` and `model/light` **refused three times (v001, v002, v003), so the run stopped trying**
-      (two failed new versions). Open findings below; nothing of his models is approved.
-- [ ] rig: `rig/unit.py` and the changes of the kit are in git and pass `verify.py` on the refused v003. Not published, not reviewed: waits for 3D.
-- [ ] animation: keys of the five clips in `animation/keys.py`, `verify.py` passed on v003. Not published, not reviewed: waits for 3D.
-      The attack adapts `dwarves/runelord animation/attack@v002` (WBC2 sheet `AONXf`).
-- [ ] Unreal: waits for 3D, rig and animation.
+- [x] 3D: `model/staff` v002 approved. `model/body` and `model/light` v004 answer the three findings below (2026-12-30, asked by the owner in the chat
+      of T674) and wait for the owner in the Hub.
+- [x] rig and animation: `rig/body` and the five clips made on v004, `kit/verify.py` passes; they wait for the owner. New in the kit: `locks`, loose hair
+      that moves piece by piece.
+- [x] Unreal: imported and filmed in a match, `model/assembled` v002.
 - [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
 - [x] picture: `picture/card` v001 approved, in the game. Its first drawing was refused (feather cut by the edge, torn ears, no cord on the staff).
-- [ ] VFX: `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
+- [x] VFX: `vfx/attack` v001, in review. `vfx/concept` v002 approved (v001 refused: rings on the breastplates in the picture of the game). The effects are in the code and tested
       (`Warlords.Game.Effects.Shaman`); `vfx/attack` waits for his model in Unreal, to be filmed with him. "Effects" in `unreal/NOTES.md`.
       The place where the shot leaves the staff (`magic`, `staffs` in `content/effects/settings.json`) was measured on clips of v003: check it with the new rig.
       Seen in the scenes `lightning`, `berserker` and `light-darkness` with a stand-in; time of a frame not measured.
@@ -75,9 +74,8 @@ Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn
 
 ## Next
 
-New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, then the film of the effect, in the order of the "Do everything" run.
+Import, film of a match with his spell, `vfx/attack`; then the owner approves in the Hub.
 
-## Checks
+## Taken up again (owner, 2026-12-30)
 
-- Primary checkout, after the merge (2026-12-30): built; `Warlords.Game.Effects`, `.Orcs` and `.Combat` pass, `Effects.Shaman` among them.
-  The whole `Warlords.Game` was not run: `Hud.Screen.Upgrade` takes over 20 GB and other chats were using the memory.
+Hair and buckle are mended (v004), rig and clips made on them.

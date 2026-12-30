@@ -160,6 +160,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 		Gazers.Add(FName(*FString(Each.Key)), {float(Gaze->GetNumberField(TEXT("size"))), float(Gaze->GetNumberField(TEXT("aside"))) * 100.f,
 			FVector2f(HeadBack[0]->AsNumber(), HeadBack[1]->AsNumber()) * 100.f});
 	}
+	for (const auto& [Id, Size] : Json->GetObjectField(TEXT("blows"))->Values)
+	{
+		Blows.Add(FName(*FString(Id)), float(Size->AsNumber()));
+	}
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
 	{
@@ -179,6 +183,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	if (UWarExperience* Lessons = Collection.InitializeDependency<UWarExperience>())
 	{
 		Lessons->OnLevel.AddUObject(this, &UWarEffects::Ascend);
+	}
+	if (UWarCombat* Combat = Collection.InitializeDependency<UWarCombat>())
+	{
+		Combat->OnBlow.AddUObject(this, &UWarEffects::Pound);
 	}
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
@@ -468,6 +476,19 @@ void UWarEffects::Plunge(const FVector& Ground)
 	Stain(EWarStain::Dent, Ground, 85.f, 0.35f);
 }
 
+void UWarEffects::Pound(const UWarBody& By, const UWarBody& Target)
+{
+	const float* Size = Blows.Find(By.Type);
+	if (!Size)
+	{
+		return;
+	}
+	const FVector Way = (By.Place() - Target.Place()).GetSafeNormal2D();
+	FVector At = Target.Place() + Way * Target.Radius();
+	At.Z = UWarCombat::GroundOf(Target);
+	Thud(At, *Size);
+}
+
 void UWarEffects::Thud(const FVector& At, float Size)
 {
 	for (int32 Index = 0; Index < 16; ++Index)
@@ -529,7 +550,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 		}
 		else
 		{
-			Beam(Shot.From, At);
+			Beam(Shot.From, BeamEnd(Shot, At));
 		}
 		return;
 	}
@@ -585,6 +606,20 @@ void UWarEffects::Started(const FWarShot& Shot)
 	{
 		Balls.Add(Shot.Id, {Index, PuffBorn[Index]});
 	}
+}
+
+FVector UWarEffects::BeamEnd(const FWarShot& Shot, const FVector& At)
+{
+	for (const TWeakObjectPtr<UWarBody>& Each : Shot.Struck)
+	{
+		if (const UWarUnit* Struck = Cast<UWarUnit>(Each.Get()); Struck && Struck->GetWorld()->GetSubsystem<UWarCombat>()->Fighter(*Struck).Arms->bFlies)
+		{
+			// Of its capsule and not GroundOf and TopOf: the blow may have killed it, and the dead are flat to those two.
+			const ACharacter* Body = Cast<ACharacter>(Struck->GetOwner());
+			return Body ? FVector(At.X, At.Y, Struck->Place().Z + 0.56f * Body->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) : At;
+		}
+	}
+	return At;
 }
 
 void UWarEffects::Beam(const FVector& From, const FVector& To)

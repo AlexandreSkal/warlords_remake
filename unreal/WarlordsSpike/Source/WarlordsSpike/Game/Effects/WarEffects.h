@@ -91,6 +91,8 @@ public:
 	EWarMagic MagicOf(FName Type) const;
 	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
 	FVector SeenAt(const FWarShot& Shot, float Time) const;
+	/** Where the lightning of a shot ends: in the body of the flier it struck, which hangs at the top of its capsule, and not under its feet (T691). */
+	static FVector BeamEnd(const FWarShot& Shot, const FVector& At);
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
@@ -129,6 +131,8 @@ public:
 	void Plunge(const FVector& Ground);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
+	/** The weapon of a giant comes down on somebody: dust and a dent where he stands, for those named in `blows` of the settings (T674). */
+	void Pound(const UWarBody& By, const UWarBody& Target);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
 	void Crumble(const FVector& At, float Radius, float Seconds);
 	/** Fire poured from a mouth onto the ground, which goes from To to End; it ends with the life of By. Only to be seen. */
@@ -195,6 +199,7 @@ private:
 	TMap<FName, EWarMagic> MagicOfUnit;
 	TMap<FName, FVector2f> Staffs; // cm ahead of him and over the ground
 	TMap<FName, FWarGazer> Gazers;
+	TMap<FName, float> Blows; // how large the dust is, 1 as under a stone of the Catapult
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
 	TArray<FCrumbling> Crumbles;

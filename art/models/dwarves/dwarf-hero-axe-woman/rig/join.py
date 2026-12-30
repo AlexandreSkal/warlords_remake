@@ -1,7 +1,7 @@
 """Join the light body and the standard of the Axe Woman in one mesh with one texture set; her axe stays a mesh of its own (T606, method of T583).
 
 blender -b --factory-startup --python-exit-code 1 -P join.py -- <dir with body-, weapon- and standard-light.glb> <out dir> [--shape]
-Metres, 1.44 m tall (1.50 before small_head()), facing -Y, T-pose. No finger bones: both hands are closed, the right one round the axe, the left one round
+Metres, 1.50 m tall, facing -Y, T-pose. No finger bones: both hands are closed, the right one round the axe, the left one round
 the standard. Writes axe-woman-joined.blend; the vertex attribute `part` marks the pieces of the body mesh: 0 body, 1 standard.
 The object WarAxe has its origin where the hand closes, haft +Z to the head, blade +X ("Sockets" in art/pipeline/README.md).
 grip.json has the line of both hafts. --shape stops before the bake.
@@ -20,7 +20,6 @@ from bake import _pixels
 
 R = .0245                                                        # radius of both hafts in the hands; 0.033 and 0.029 in model/light, too thick for her fingers
 HOLD = {'axe': .17, 'standard': .84}                             # height of the hand on each piece, from its lower end
-HEAD, NECK = .82, (0, .030, 1.150)                              # size of her head, and the point it shrinks to
 LONG = .80                                                       # length of the axe
 src, out, *more = sys.argv[sys.argv.index('--') + 1:]
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -43,6 +42,20 @@ c = ju.points(axe); c = c[c[:, 2] < .35]; mid = (c.min(0) + c.max(0)) / 2; axe.d
 print('triangles', {o.name: ju.count(o) for o in (body, axe, standard)}, 'haft', (c.max(0) - c.min(0))[:2].round(3))
 
 
+def outward(new):
+    """New faces look to the same side as the old ones they touch; the old ones stay as they are (recalc_face_normals turned the open coat inside out)."""
+    left = set(new)
+    while left:
+        ready = [(f, l) for f in left for l in f.loops if l.link_loop_radial_next != l and l.link_loop_radial_next.face not in left]
+        if not ready: break
+        done = set()
+        for f, l in ready:
+            if f in done: continue
+            done.add(f)
+            if l.link_loop_radial_next.vert == l.vert: f.normal_flip()
+        left -= done
+
+
 def free_hair():
     """Her hair and the steel cap on her right shoulder touch in the T-pose and grew together: cut them apart. Each side is closed by itself."""
     me = body.data; img = next(i for i in bpy.data.images if i.name.startswith('body') and 'color' in i.name); px = _pixels(img); size = px.shape[0]
@@ -51,7 +64,7 @@ def free_hair():
         q = [l[uvs].uv for l in f.loops]; w = np.random.default_rng(f.index).dirichlet(np.ones(len(q)), 24); u = (w @ np.array(q) * size).astype(int) % size; c = px[u[:, 1], u[:, 0], :3]; warm[f] = float((c[:, 0] > c[:, 2] * 1.6).mean()) > .5
     for _ in range(3):                                           # the leather rim of the cap is warm too, but small
         share = {f: (lambda t: sum(l for l, k in t if k) / max(sum(l for l, _ in t), 1e-9))([(e.calc_length(), warm[g]) for e in f.edges for g in e.link_faces if g != f]) for f in bm.faces}; warm = {f: share[f] > (.34 if warm[f] else .66) for f in bm.faces}
-    near = lambda c: -.36 < c.x < -.135 and 1.10 < c.z < 1.30
+    near = lambda c: -.36 < c.x < -.075 and 1.08 < c.z < 1.31
     border = [e for e in bm.edges if len(e.link_faces) == 2 and warm[e.link_faces[0]] != warm[e.link_faces[1]] and all(near(v.co) for v in e.verts)]
     bmesh.ops.split_edges(bm, edges=border); new = []
     for v in bm.verts: v[H] = sum(warm.get(f, False) for f in v.link_faces) * 2 > len(v.link_faces)
@@ -72,7 +85,7 @@ def free_hair():
     flat = lambda f: abs(sum(a[uvs].uv.cross(b[uvs].uv) for a, b in zip(f.loops, [*f.loops][1:] + [f.loops[0]]))) / 2; own = {f for f, _ in new}; zone = lambda f: near(f.calc_center_median())
     dense = float(np.median([np.sqrt(flat(f) / f.calc_area()) for f in bm.faces if f not in own and f.calc_area() > 1e-5])); spot = {}
     for k in (True, False): g = max((f for f in bm.faces if f not in own and warm.get(f) == k and zone(f)), key=flat); spot[k] = sum((l[uvs].uv for l in g.loops), Vector((0, 0))) / len(g.loops)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    outward(own); bm.normal_update()
     for i, (f, k) in enumerate(new):
         c = f.calc_center_median(); x = (f.verts[1].co - f.verts[0].co).normalized(); y = f.normal.cross(x)
         for l in f.loops: l[uvs].uv = spot[k] + Vector(((l.vert.co - c).dot(x), (l.vert.co - c).dot(y))) * .05 * dense + Vector((i % 7, i // 7)) * 1e-5
@@ -116,34 +129,40 @@ def free_cape():
             if w not in path: path.append(w); continue
             i = path.index(w); ring = path[i:]; path = path[:i + 1]
             for t in tessellate_polygon([[v.co for v in ring]]) if len(ring) > 2 else ():
-                if ring[0][L] == 0 and sum(ring[j].co.z for j in t) > 2.85: continue      # on the shoulder it would come through the cape, which never lifts there
+                if ring[0][L] == 0 and sum(ring[j].co.z for j in t) > 3.03: continue      # on the shoulder it would come through the cape, which never lifts there
                 if len(set(t)) == 3 and not bm.faces.get([ring[j] for j in t]): new.append(bm.faces.new([ring[j] for j in t]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    outward(new); bm.normal_update()
     for i, f in enumerate(new):                                  # small flat pieces of one colour, each a UV island of its own
         c = f.calc_center_median(); x = (f.verts[1].co - f.verts[0].co).normalized(); y = f.normal.cross(x)
         for l in f.loops: l[uvs].uv = spot[f.verts[0][L]] + Vector(((l.vert.co - c).dot(x), (l.vert.co - c).dot(y))) * .05 * dense + Vector((i % 7, i // 7)) * 1e-5
     print('cape', len(cape), 'faces; split', len(border), 'edges, closed with', len(new), '; still open', sum(len(e.link_faces) == 1 and e not in before for e in bm.edges), 'mixed', sum(len({v[L] for v in f.verts}) > 1 for f in bm.faces)); bm.to_mesh(me); bm.free(); me.update()
 
 
-def small_head():
-    """The head at HEAD of its size, from the bottom of the neck (owner, T612): 5.2 heads tall like the other dwarfs, 4.4 before.
-    The body keeps its size, so she gets shorter. Collar and braids follow less and less downwards, cap and cape less and
-    less outwards: their inner rims stay close to the hair, which hides where they were cut."""
-    me = body.data; H, L = me.attributes['hair'].data, me.attributes['cape'].data; ramp = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(min(max((x - a) / (b - a), 0), 1)); at = Vector(NECK)
-    for i, v in enumerate(me.vertices):
-        c = v.co
-        worn = L[i].value or (c.x < -.135 and c.z < 1.30 and not H[i].value); side = 1 - ramp(abs(c.x), .15, .36)
-        k = ramp(c.z, .98, 1.17) * (side if worn else 1 - (1 - side) * (1 - ramp(c.z, 1.14, 1.22))); v.co = c.lerp(at + (c - at) * HEAD, k)
-    me.update(); print('HEAD', HEAD, 'tall', round(max(v.co.z for v in me.vertices), 3))
+def plain_collar():
+    """The collar came with a small woven pattern, which the style of the race forbids: plain dark leather, and no relief."""
+    me = body.data; bm = bmesh.new(); bm.from_mesh(me); uvs = bm.loops.layers.uv.active; bs = next(n for n in me.materials[0].node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    img = bs.inputs['Base Color'].links[0].from_node.image; nm = bs.inputs['Normal'].links[0].from_node.inputs['Color'].links[0].from_node.image
+    a, q = _pixels(img), _pixels(nm); size = a.shape[0]; on = np.zeros((size, size), bool); assert q.shape == a.shape
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if not (1.185 < c.z < 1.285 and abs(c.x) < .100 and -.12 < c.y < .13): continue
+        p = np.array([l[uvs].uv for l in f.loops]) * size; m = np.vstack([p[:3].T, [1, 1, 1]])
+        if abs(np.linalg.det(m)) < 1e-6: continue
+        x0, y0 = np.maximum(p.min(0).astype(int) - 1, 0); x1, y1 = np.minimum(p.max(0).astype(int) + 2, size); gx, gy = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1))
+        on[y0:y1, x0:x1] |= (np.einsum('ij,jkl->ikl', np.linalg.inv(m), np.stack([gx, gy, np.ones(gx.shape)])) > -.03).all(0)
+    warm = (a[..., 0] > a[..., 2] * 1.55) & (a[..., 0] > .16); blue = a[..., 2] > a[..., :2].max(-1) * 1.15; on &= ~warm & ~blue
+    a[on, :3] = np.array([.105, .090, .078]) + (a[on, :3].mean(-1, keepdims=True) - .2) * .06; q[on, :3] = (.5, .5, 1)
+    for im, v in ((img, a), (nm, q)): im.pixels.foreach_set(v.ravel()); im.update(); im.pack()
+    bm.free(); print('collar', int(on.sum()), 'texels')
 
 
 free_hair()
 free_cape()
-small_head()
+plain_collar()
 
-# --- hands, measured on the left one: palm to x 0.74, fingers to 0.845, the thumb beside them ----------------------------------
-thumb = lambda c: c.y < (-.030 if c.x < .690 else -.0145) and c.x < .78
-HAND = dict(is_thumb=thumb, wrist=.652, knuckle=.712, mid=.046, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.680, -.030), start=(.655, .695), cuts=(.004, .038, .074))
+# --- hands, measured on the left one: palm to x 0.72, fingers to 0.819, the thumb beside them ----------------------------------
+thumb = lambda c: c.y < (-.030 if c.x < .690 else -.020) and c.x < .760
+HAND = dict(is_thumb=thumb, wrist=.640, knuckle=.695, mid=.044, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.668, -.030), start=(.648, .685), cuts=(.004, .038, .074))
 GRIP = {s: ju.bend_hand(body, s, **HAND) for s in 'rl'}
 
 
@@ -169,7 +188,7 @@ o = ju.join([body, standard], 'AxeWoman'); json.dump(GRIP, open(os.path.join(out
 print('SHAPE', ju.count(o), '+', ju.count(axe), 'triangles')
 if '--shape' in more: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'axe-woman-shape.blend')); sys.exit()
 axe.hide_render = True
-ju.one_texture(o, 'axewoman', 2048, 1024, lambda c, part: 1.6 if part == 0 and c.z > 1.16 and abs(c.x) < .16 and c.y < 0 else False)
+ju.one_texture(o, 'axewoman', 2048, 1024, lambda c, part: 1.6 if part == 0 and c.z > 1.27 and abs(c.x) < .12 and c.y < 0 else False)
 axe.hide_render = False; axe.data.materials[0].name = 'M_WarAxe'; axe.data.uv_layers[0].name = 'UVMap'
 for n in axe.data.materials[0].node_tree.nodes:
     if n.type == 'NORMAL_MAP': n.uv_map = 'UVMap'

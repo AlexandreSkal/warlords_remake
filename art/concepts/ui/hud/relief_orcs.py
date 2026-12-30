@@ -263,7 +263,7 @@ def sun(s, scene, w, h):
             u, v = (a - x) / half, (b - y) / tall
             edge = lambda along, k: .05 + .05 * np.abs(np.sin(along * k))
             return (np.abs(u) < 1 - edge(b / tall, pull * .9)) & (np.abs(v) < 1 - edge(a / half, pull * .8))
-        s.sheet(x - half, y - tall, x + half, y + tall, -.035 if half < 100 else .06, painted(), 5.2, .45 if half < 100 else 1, lambda a, b: folds(a, b) * .6 - .10 * np.clip(1 - ((a - x) / half) ** 2, 0, 1) * np.clip(1 - ((b - y) / tall) ** 2, 0, 1), keep, sign, offset=(.52, .12))
+        s.sheet(x - half, y - tall, x + half, y + tall, -.035 if half < 100 else .06, painted(), 5.2, .45 if half < 100 else .6, lambda a, b: folds(a, b) * .6 - .10 * np.clip(1 - ((a - x) / half) ** 2, 0, 1) * np.clip(1 - ((b - y) / tall) ** 2, 0, 1), keep, sign, offset=(.52, .12))
         for e in (-1, 1):
             n = max(4, int(2 * tall / (r * 3.2)))
             for i in range(n):
@@ -286,9 +286,9 @@ def sun(s, scene, w, h):
     elif scene in ('sheet', 'game-sheet'):                    # before the red wall of the later Orchold
         middle, sides = (577, (157, 1022)) if scene == 'sheet' else (587, (163,))
         s.sheet(-20, -20, w + 20, h + 20, .42, s.mat('mudwall', (.33, .26, .22), .72, .5, key='far'), 4.2, 3, s.lumps(4, 70, .05), offset=(.05, .1))
-        stretched(middle, 330, 166, 292, 15, (middle, 178, 158))
+        stretched(middle, 330, 166, 292, 15, (middle, 186, 140))
         for x in sides:
-            s.sheet(x - 118, 70, x + 118, 742, .10, ochre(), 4.6, 2, lambda a, b: folds(a, b) - .06 * np.sin((a - x) / 118 * 5), lambda a, b: b < 700 + 18 * np.sin(a * .09) + 14 * np.sin(a * .21), offset=(.3, .8))
+            s.sheet(x - 118, 70, x + 118, 742, .10, ochre(), 4.6, .7, lambda a, b: folds(a, b) - .06 * np.sin((a - x) / 118 * 5), lambda a, b: b < 700 + 18 * np.sin(a * .09) + 14 * np.sin(a * .21), offset=(.3, .8))
             s.pole((x - 150, 62, -.02), (x + 150, 58, -.02), 13)
             for i in range(7):
                 s.lash((x - 105 + 35 * i, 60, -.02), (1, 0), 13, 2, 5)

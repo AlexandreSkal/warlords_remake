@@ -84,8 +84,8 @@
       "title": "Guerreira do Machado"
     },
     "concept/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -292,7 +292,7 @@
       "title": "Machado"
     },
     "views/body": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -387,12 +387,58 @@
             "concept/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:01:08.636Z",
+          "author": "claude",
+          "note": "Proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1721816,
+              "sha256": "ead7d3fab13eb1f3dd09b2282802f6751e9b31aea79384ca9a96bbe06b5f73cd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1557838,
+              "sha256": "a5e4b1e6487d54b3b2dcf53e284e3020e206f8acccbdd55364330c5374cb5506"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 923794,
+              "sha256": "eba5a6bf7c5a8017ef223edd461c179246dc3fe6f6428180da4c835114d5e016"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 943046,
+              "sha256": "1c865cf0bbb016f813d31af583d7c2770e0ca5a887ae42f2e3ff1531d703af73"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em T-pose"
     },
     "model/body": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -475,6 +521,53 @@
             "views/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:13:13.067Z",
+          "author": "claude",
+          "note": "New model on the proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20817652,
+              "sha256": "e410dfb051a3fe9964c22c2b6f0c4291ef9d0028acb57c16bf3d3ff7c1d08350"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4085616,
+              "sha256": "d97b5df4fe0eadac2e15af43da60b8698f220b8ae28a1b271c760f440fce71fa"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1321026,
+              "sha256": "9608e909cb68f55fa37129a0cd49f6b44f02d5dd3b79360c2d44c944f9cd2e8d"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2c8f7-c643-7abb-92aa-60788fb59205"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em alta definição"
@@ -521,7 +614,7 @@
       "title": "Machado"
     },
     "model/light": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -618,13 +711,64 @@
             "model/weapon@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:13:13.424Z",
+          "author": "claude",
+          "note": "Light model of the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18343956,
+              "sha256": "5491b24e0bff9de3ef9e26ca6937e22fb2faedbd0af68539f77a6a9a63043e55"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3703452,
+              "sha256": "c9de294c3f2f38a9ceaa18c275f7af53accc984e64bc04a99fb3bedffb34a482"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4077801,
+              "sha256": "f6cfbf76b1c208a69c43ba99dc74997523850305c9e6c90221b0f9036f0f63a6"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1258646,
+              "sha256": "b9994409f60523a102b0e10575fc6edb4d2585e05542103984740806135f0d69"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/weapon@v001"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Modelo leve"
     },
     "model/assembled": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -801,13 +945,69 @@
             "model/light@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:44:29.809Z",
+          "author": "claude",
+          "note": "The new body, with the proportions of the Dwarf Hero; the weapon apart, 5,556 + 440 triangles (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7435181,
+              "sha256": "2af0e4b02a1c9461c1ef3c10ad26c269484e8acc84b54add555153e89de53f34"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11833041,
+              "sha256": "aa3079db17127f16d4a12b3f7ddc888d776ca6236448a715f2445f7dd887bcf1"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15014864,
+              "sha256": "7097348b9db3dc1f15e394de33a5bc42703ff5220684b2e79ca5a93c3e2e7933"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938716,
+              "sha256": "7a1cb65226886ac7b207570160d348da404b0c8f00c995fa3faf266d61d7a485"
+            },
+            {
+              "name": "axe-woman-joined.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14318813,
+              "sha256": "8efcea71f603bec0c8842f5eda0f8397b59f090a3c0542120d4f93b95b7c5ee8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/join.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Personagem montada"
     },
     "rig/body": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1040,13 +1240,90 @@
             "model/assembled@v003"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:44:30.366Z",
+          "author": "claude",
+          "note": "Skeleton in the new body, 34 bones; the cape lies on the arm and follows it (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10862467,
+              "sha256": "e154836ae1e47f8409eec2488d29be57278ae46502a27780530cafaa404afb74"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2276721,
+              "sha256": "529e71a376528ad5d1508d7b249b681a63428284eb2e64d75ba0f4b22f5e39af"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1124227,
+              "sha256": "4916a144807381225f067f6769b7eb86bcd5d0cf31578a3fc7d705d7d8c01608"
+            },
+            {
+              "name": "axe-woman.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15014864,
+              "sha256": "7097348b9db3dc1f15e394de33a5bc42703ff5220684b2e79ca5a93c3e2e7933"
+            },
+            {
+              "name": "SK_AxeWoman.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9858076,
+              "sha256": "c1f807c042df867d1d168eea7043ccccd790ff639f59cbf58e77cdf6138ebfda"
+            },
+            {
+              "name": "SM_WarAxe.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2938716,
+              "sha256": "7a1cb65226886ac7b207570160d348da404b0c8f00c995fa3faf266d61d7a485"
+            },
+            {
+              "name": "axe-woman.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14367847,
+              "sha256": "254e0eb7ddecd1e0ab65d43aa8945a1094958891c5932d8c31237b49b327904c"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1131,
+              "sha256": "d7bb39d67e26b09498c9358035cab8bc0a6be67d45c32b50780931669c60c2bd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/assembled@v004"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Esqueleto"
     },
     "animation/idle": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1160,12 +1437,68 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:31.082Z",
+          "author": "claude",
+          "note": "Standing, on the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 769357,
+              "sha256": "917e0e24430c2af25d7f8dfa965a9e8364d927a72a1bd7ecb04c6ade304eb468"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546014,
+              "sha256": "248037957eda26e1ff33a56ff50ce91d84117acc3155043219242c0c5b970ad6"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1548648,
+              "sha256": "0a6b1198217e33674403315b5cd62cd7a84dd890aa795bd2a256da0fe103413a"
+            },
+            {
+              "name": "A_AxeWoman_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 421804,
+              "sha256": "2c946348ed715c1c802af08a1e8ea092915811cee96315fccd28fd011b50542f"
+            },
+            {
+              "name": "axe-woman-clips.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 14951142,
+              "sha256": "83db44e06dc8ccae62735860388ec379947b7f69b051c0a41655d6e1d950d5ef"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/walk": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1279,12 +1612,68 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:31.497Z",
+          "author": "claude",
+          "note": "Walk, 78 cm/s, on the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 898406,
+              "sha256": "43ef323811de59a4225eeaad63d63fbe318879b9ef75d0d01c3db819431fbe8d"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 841318,
+              "sha256": "b35cb78d0ab67c7a1e6397557831c69ba7157cedde3c44728477af4eb1fd0ed3"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1334118,
+              "sha256": "ab8c7eff8d7752835ef75b56ce5206fad926f02c86a4973aaa9d9007b2787ee0"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1523564,
+              "sha256": "046c0543f0dd6bb086cdafadc3dcf8ce01f1793807aff6a7342795bf48966447"
+            },
+            {
+              "name": "A_AxeWoman_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 293980,
+              "sha256": "3e93ae6380c7c556980fd8b588499bbb1119d5db0f56668fabe08d689b783b92"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/run": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1384,12 +1773,61 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:31.881Z",
+          "author": "claude",
+          "note": "Run, 454 cm/s, on the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 920512,
+              "sha256": "48a50fcc5518a8098e6849ea467559d8a366a6128c3f65fbb1ce45b19d34d5eb"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 911278,
+              "sha256": "869420164714cdd404726b1a786af24a28f2b191449e3677a49ca25db4b7a682"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1520460,
+              "sha256": "b3b8ba8430fdeb4db3f65b8fea40b36804199116f0979013145e64e60df3a54a"
+            },
+            {
+              "name": "A_AxeWoman_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273180,
+              "sha256": "b0cc3ca209a867c9149f70769457faf4d002e2ce8ee91e1a601fd4f75a65783c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/attack": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1503,12 +1941,68 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:32.166Z",
+          "author": "claude",
+          "note": "One-handed blow, hit on frame 24, on the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 758727,
+              "sha256": "b5b52c6a096ae08afc17153b5681b57eb2ce1168260da3cde53bd06321a170c8"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 957012,
+              "sha256": "72353c78f8513a4267ad96015ced6311c37069cda053645dd1769c12eb215567"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1290811,
+              "sha256": "889fbebd911fbd4f05a8bfee4c21753965a71a6ca58422810af6fe3c6d997c90"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1533828,
+              "sha256": "9a675f77e49f1efc2a8dbfad25ba31c2696520bc99d395a0b9ef923d5cab2a30"
+            },
+            {
+              "name": "A_AxeWoman_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 337868,
+              "sha256": "932c513501404d865b342e8caae3a623fb469cd0241d0108c4fe1787a9f89393"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/death": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1622,6 +2116,62 @@
             "rig/body@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:32.542Z",
+          "author": "claude",
+          "note": "Falls on the face, both pieces beside, on the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 499106,
+              "sha256": "c3be2c95735514a442f966aedd65ff8c2bac2264039f1ef800e503b61c10155e"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 987261,
+              "sha256": "c647a4528cdf782a84940b0eae6ca139e82b6d00d9fca2afc85b58e2f70bb4f5"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1259357,
+              "sha256": "abb3c7693028c66d0eb33bb5217c8b19d722f8a557c3fab71bee108c14aa9056"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1543216,
+              "sha256": "ce9cd301830dbd1d9a9c90ab2d81674dce93190156f0bd8c988bf67640168032"
+            },
+            {
+              "name": "A_AxeWoman_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 351708,
+              "sha256": "52200968eefbae3370ac3fe0e0bd2f9b40a8cc96e139524031d08376ab04d106"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1692,6 +2242,62 @@
             "rig/body@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:44:32.897Z",
+          "author": "claude",
+          "note": "Lifts and swings the standard, on the new body (T700)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 683946,
+              "sha256": "76a15b521b39044af4e97b824d678156cf3fa56f443f41fd5a736c133b7774f5"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 786046,
+              "sha256": "145432ab986dbea0ebd17e0c7d4a1e5b3176213e6a11c00f60b52db1ccb8b466"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 603918,
+              "sha256": "d7c7bcff9b59bf6aea4cc48984cd9511ef34ab7491d43a6a33ccb4ffcc5adcff"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1551648,
+              "sha256": "63ef544b1464b0eeabebf5ccf009f3edf01407777803825e5ba6a13ce0ed885e"
+            },
+            {
+              "name": "A_AxeWoman_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 424348,
+              "sha256": "9b84de64ea2ca83336e9fd949cf0e1c9b51757157dd63de21c609c6e6adfc62b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-axe-woman/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Convert"

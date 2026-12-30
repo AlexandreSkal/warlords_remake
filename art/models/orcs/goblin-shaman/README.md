@@ -8,13 +8,12 @@ Light pieces: front +X, his left +Y, up +Z.
 |---|---|---|
 | `bare.py` | the high body: collar laid flat, throat, breast and back of the cap painted from the views, shorter tusks | the Goblin's `body-high.glb` |
 | `../../dwarves/hero-bodies/make_light.py` | the light body, 4,220 triangles | `bare.glb`: `4220 .69 from=.79 blue=36456B more=.026,.055,.034,1.7 near=.0 unwrap=45 hands=1.5 more=.043,.342,.058,2.0 more=.036,.034,.032,1.6` |
-| `adorn.py` | crown, apron, crystal and hair, high and light (1,498) from one picture | the views and `bare.glb` |
+| `adorn.py` | crown, apron, crystal and hair, high and light (1,470) from one picture | the views and `bare.glb` |
 | `make_staff.py` | the staff, high and light (266) | its views |
 | `merge.py` | body and adornment in one file | both |
 
-- The hair is a fringe from under the cap over nape and shoulders, and a lock before each shoulder (`drape`, `lock`). Its lift is evened between
-  neighbours: pushed out point by point it folded into scales.
-- What the apron hides starts behind the buckle, or a gap shows from the side.
+- The hair is locks of their own (`strand`): flat, pointed, closed, laid over what is below them; no sheet. v001 to v003 had one mass, refused each time.
+- The apron begins under the buckle and stands whole ahead of `y` in `APRON` of `rig/unit.py`; a row behind it makes the kit take it for the jerkin.
 
 ## Rig and clips
 
