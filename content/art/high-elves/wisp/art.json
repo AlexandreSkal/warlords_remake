@@ -7,8 +7,8 @@
   "unitId": "wisp",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -79,8 +79,8 @@
       "title": "Fiel: Esfera de Vidro e Núcleo de Ouro"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -212,8 +212,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -271,8 +271,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -373,6 +373,122 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:57.931Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 100140,
+              "sha256": "8cb8391f1ee125148e2d893a951ff7e1eedcd1777d681fd7cad47233a7ea1149"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6793016,
+              "sha256": "00d5a813cfd9147a4692c7fece7c00bf4920ec2a6c083bbe33fd581790af943e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_wisp.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Glass, core and crystal of the new drawing, no metal"
+          },
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:58.259Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 120537,
+              "sha256": "dddf61d8f34602f7a44aa3d8c11505cf8dd7452cda3d8552c99045547582c9a5"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6382468,
+              "sha256": "a5ec3ee923339e51e6baa69ac85120d35c20a2f8c502e4044159c7b6597dde3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "2,184 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T22:04:13.171Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "concept": {
+      "done": "2026-12-30T22:04:13.382Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "gear": {
+      "done": "2026-12-30T22:04:13.617Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-30T22:04:13.806Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:04:14.006Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-30T22:04:14.197Z",
+      "by": "agent",
+      "concept": "v003"
     }
   }
 }

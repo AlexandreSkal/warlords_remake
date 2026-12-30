@@ -435,6 +435,239 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:32.816Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 208517,
+              "sha256": "ca8ff4e33d2993458ab9889362c833cec7629e7565f0bf6d8d2bb75f5eb42720"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13809792,
+              "sha256": "b1c00c9ebf0ba5873e59ed27a3d946811e8eb9e1e89a7aaa57d43e8e35e1b6a8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "64bc3d9b-2668-4fc4-a0a2-d5c9f794e89c"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/helmet": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:33.424Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "helmet-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 270226,
+              "sha256": "bc47005840d1d3aa5f506a2c6ea9b30dc570580b40e347b6546fb74f32445b4d"
+            },
+            {
+              "name": "helmet-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8587352,
+              "sha256": "83181f7c469b344e5ebd5ee0b4b9bbec8d88fd7c30fb13756164c0e338ba9fd6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "b407967d-c774-4709-8c9b-d65ee8519d88"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/helmet@v001"
+          ]
+        }
+      ]
+    },
+    "model/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:33.938Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bow-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 105037,
+              "sha256": "e13c2e03e34ff78272a818c06c6c1db695892eaefa8d0e0ab65dd87ece578a4a"
+            },
+            {
+              "name": "bow-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7072216,
+              "sha256": "608781df56617f22b6f86dfdd75b39dd246cf404d0ea8d28e3cabaffd01b9e50"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "8c89bd52-6e30-4bfc-bf0a-fb60f1966440"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/bow@v001"
+          ]
+        }
+      ]
+    },
+    "model/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:34.612Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "quiver-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 152928,
+              "sha256": "8eb2f1552f1ac336b47965cc76f28fdd4276ab745fec7217a8003884dedc57db"
+            },
+            {
+              "name": "quiver-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7681212,
+              "sha256": "a15923c1cf2101b1f1d56faf078d40656b89e4e19f2ca3c7e7b667b6c6a9709d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "e2cc5d25-ec36-4b7b-a81b-af685ebf6555"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The quiver of the Longbow"
+          },
+          "sources": [
+            "views/quiver@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:34.925Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 236085,
+              "sha256": "1dfc55c75beca98e7eeaf2d8c307f033e1365c60d0ad36efeb4270eece0e7a9e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16067672,
+              "sha256": "2d6163f61f54e8bd221c762470d586744a5853b797b7ca9adccba1cb2053682e"
+            },
+            {
+              "name": "helmet-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4512352,
+              "sha256": "651804ec8ea80fda392a18b2111d88a3f91162008c50416770b8e2840d73d9e7"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2034552,
+              "sha256": "28b92dfcf5c35b183296f1362cc80cb1c655926ae7e015ddce85a30e876d1f78"
+            },
+            {
+              "name": "quiver-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4199004,
+              "sha256": "b3322cc4626e243cb774f151b19dc8d73a7421317e8b283a83605fc72ed8533f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,908 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/helmet@v001",
+            "model/bow@v001",
+            "model/quiver@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -456,6 +689,16 @@
     "views": {
       "done": "2026-12-30T19:27:15.019Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:49.858Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:50.115Z",
+      "by": "agent",
       "concept": "v002"
     }
   }
