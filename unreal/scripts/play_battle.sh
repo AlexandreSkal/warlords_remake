@@ -20,6 +20,8 @@ build="$(git -C "$here" rev-parse --short HEAD)"
 if [ "${3:-}" != "--run" ]; then
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash -WarBatch="$name" -WarBuild="$build"
 fi
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-match}" -- "$here/$(basename "$0")" "$@"
 out="${MATCHES_DIR:-$here/../../../warlords-media/matches}"
 mkdir -p "$out/logs"; out="$(realpath "$out")"; log="$out/logs/$name.log"
 timeout "${MATCH_TIMEOUT:-1800}" "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" "$map" -game -nullrhi -unattended -WarSky=fine -nosplash -nosound \

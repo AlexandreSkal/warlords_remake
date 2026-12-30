@@ -286,8 +286,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -328,8 +328,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -389,6 +389,363 @@
           "code": "VA01"
         }
       ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:13.611Z",
+          "author": "claude",
+          "note": "A heavy stride, after sheet w; captured walk, 103 cm/s, for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 373693,
+              "sha256": "30b44667c37fa35da86353fef7e1be83dabf9b296aee08f67ab692464058706e"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 266001,
+              "sha256": "1b02ae90aba59c13871bfcf39ce1dce0b0dc069e70870dd1d8bfd0a32b3861ca"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 529969,
+              "sha256": "b3ba6484556dd86386fa49fe3de853f81fad25b1bc94b1dcc4fba0c87a2664b4"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 806704,
+              "sha256": "90b31f3beb5dc1c3b43afac727a4c8259731a51ebd4a56bfad93cff1311a4e70"
+            },
+            {
+              "name": "A_Thrall_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214268,
+              "sha256": "91a78dfd37f1181b7863df1691a3612e3b059cae70d0a0ffc55f36f688804305"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:13.891Z",
+          "author": "claude",
+          "note": "The way to move in the match: an easy captured run, 345 cm/s, played at 1.11; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371193,
+              "sha256": "21914e0df30454da12ad2b405aa6fedffebbe402ee71aac9c0fb5d81bbf82fb2"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 364478,
+              "sha256": "d34824a6f9fde950aed18ef49e39164638661ec7195321291f94723c3ab52530"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 802380,
+              "sha256": "6691855e666c93bea29c7c056981aa8c146d7b16262c0e806ad5475667d93194"
+            },
+            {
+              "name": "A_Thrall_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 188988,
+              "sha256": "3bdaf1f5a0f64b110900f8e571d0c1337943ba93c2ed85b53e087a08bd52568c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:14.178Z",
+          "author": "claude",
+          "note": "Stands broad with his hands at his sides; captured stance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 354119,
+              "sha256": "ae340410ebf962feb6699bf81d4d03b38a61ddb52d55760a55270f73f2122956"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 261400,
+              "sha256": "2a4fed16ba0b6844a325b2f85486cb61172216a2fd6bfc9cfb1a540e42398705"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 825920,
+              "sha256": "b6a42850a408b77ac271ca076b45ce53e71ace00ff99a106d587fd3ffbbb9365"
+            },
+            {
+              "name": "A_Thrall_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 340604,
+              "sha256": "0bec5bfa86eb1e5d97c5b43b2ebf456b25ad5cb47cbd2ca7935ad8d781a99dcc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:14.464Z",
+          "author": "claude",
+          "note": "Draws back his fist and steps deep into a great blow with it, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 405634,
+              "sha256": "06641e1dd7a0500adea88318f4c085bcf810ceb38f8def5e0d46a5e10e48e3de"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 522573,
+              "sha256": "dc77a9dfc70db953cc9d88e0030d84881e2703f4ffa511e3ad604a678a121ad3"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 880938,
+              "sha256": "d68228e3a086be71e3cc4172e0d39843aa77101c298c9c2b133d54221c0e3af4"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812360,
+              "sha256": "bef293ffc57759b035b2cf38c75573fa31926e0c7d0f4bf7805ac4d86330feaf"
+            },
+            {
+              "name": "A_Thrall_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 237340,
+              "sha256": "2ee0740c3b231f8b3688b6e2d9a664ffd7257ca632f2fe8a91cc3b8979241029"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:04:43.311Z",
+          "author": "claude",
+          "note": "Draws back his fist and takes a short step into a great blow with it, after sheet f; captured hook. Hits on frame 21 of 44. The hand stays half open: the light rig has no fingers",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 399738,
+              "sha256": "4fd382b0b07f2c549ba6605dcc83ce8cddec29e387996d146e279478e4ed051f"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 503952,
+              "sha256": "796aad5bde21d7a355fbec998869917deee7975cc1923a918f141aa6e6e7835e"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 869940,
+              "sha256": "aa2af638cd61bd89b5e25bbe674d307c7822715e39ca8cc956648fa7e3b26fa3"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812360,
+              "sha256": "4f5557904284872d2648dd63465de7b7491984f81914a5921c42e050bacf135d"
+            },
+            {
+              "name": "A_Thrall_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 237420,
+              "sha256": "3a2d5d83d6477fee30edcfa7cc774b4c07acbe33f0d0cd4f5fd3e0416b603b81"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:56:14.734Z",
+          "author": "claude",
+          "note": "Goes over backwards and lies on his back, after sheet d; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 399606,
+              "sha256": "80db5abfcb77aa115ef2878938cda67a0fd3be3cfd95bf6ee0923e144eaf5e13"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 563043,
+              "sha256": "bf12dc8245bb27d32846bd6435ab26f499ddba9bf19f1599d6e2cb59e484ab60"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 981965,
+              "sha256": "c979461e70954251aeb5f54471939523c807bbd05f005c84c332dab8f62e60db"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 812864,
+              "sha256": "93b7cdada9009f88d1a82bd9ed61d70213ce25120803f0258eb2f518271da4ef"
+            },
+            {
+              "name": "A_Thrall_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 244492,
+              "sha256": "22ee2f94a8d418d1d063744932e0343e9e3eb2ff6f81bc2f8499707cbf94a388"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; every frame strip looked at, also beside WBC2"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -419,6 +776,11 @@
     },
     "light": {
       "done": "2026-12-30T01:10:40.891Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T01:56:09.521Z",
       "by": "claude",
       "concept": "v001"
     }

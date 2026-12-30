@@ -1,7 +1,7 @@
 ---
 id: T637
 title: T-pose, gear and views of the six Minotaur units
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T637-minotaur-tpose-views
@@ -13,8 +13,6 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the T-pose, gear and views of the six units on their art pages; read and approve the base prompt on /races/minotaurs/reference
 ---
 
 ## Goal
@@ -37,3 +35,7 @@ Owner, 2026-12-29 (chat): "aprovado todos, pode seguir pra pose em T e vistas". 
 - Checks: every sheet and view looked at, faces, hands and hooves enlarged; `art-cli.js validate`; art and race tests of the Hub.
   No independent reviewer ran.
 - The base prompt of the race is still a draft: the approval in the chat was taken for the concepts only.
+
+## Approval
+
+Owner, 2026-12-29 (chat): all but the Basilisk approved (`views/approve-views.sh`); the Basilisk is drawn again in T646. The base prompt is still a draft.

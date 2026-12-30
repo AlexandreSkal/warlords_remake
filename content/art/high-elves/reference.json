@@ -2,15 +2,15 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "high-elves",
-  "background": "",
-  "prompt": "",
+  "background": "An old, proud people in white towers on high, clear ground, under the moon and beside trees with golden leaves. They live for centuries, so nothing is made in a hurry and nothing is thrown away: armour is polished, mended and handed on.\n\nThey fight from far away and in good order: the bow, the long spear, the rider who hunts dragons. Their sign is the crescent moon. Steel is silver and pale, gold marks what is sacred, and ice is the magic they trust.\n\nNext to the Humans they are taller, slimmer and cleaner; next to the Barbarians cold and calm. They are not kind: they look at the younger peoples as at children. The Wood Elves are their cousins in leather and green, the Dark Elves the ones who left.\n\nWBC2 gives the scale mail, the golden leaf shoulders, the crescent, the winged horse helmet, the pale stone towers with golden spheres and twisted spires. The Lord of the Rings Online gives the long coat with thin leaf lines, War in the North cloth and thin armour in one, Master of Magic the long narrow face. It is an invented people.",
+  "prompt": "PEOPLE: a High Elf of an old proud kingdom of white towers, from an invented people in a dark, grown-up fantasy war game. Not a Human with glued ears, not a fairy, not a doll, not a fashion model.\nBODY: tall, 1.85 m, about 8 heads; slim, long limbs, long neck, straight back; lean trained muscles of an archer and dancer, never bulky, never thin and weak; natural proportions. Women are as tall and strong as the men.\nFACE: long and narrow, high cheekbones, straight fine nose, long chin, thin closed mouth; large, slightly slanted pale grey or blue eyes with a cold calm look; ageless, small lines that show centuries. No beard. Long pointed ears that rise straight up beside the head, about as long as the nose and a half, clearly seen. Fair cool skin.\nHAIR: smooth, pale gold or silver, combed back behind the ears.\nCLOTHES: slim, well made and used for a long time: silver steel in fine scales or smooth plates, pale cloth, warm brown leather, old soft gold in the form of long leaves. The crescent moon is their sign. Small scratches, dull spots, worn edges: real metal, never chrome.\nTEAM COLOUR: worn medium blue (#2F5FA8) on a few large pieces of cloth or leather named below; nothing else is blue.\nFEELING: proud, cold, exact; an old army that has never needed to shout.\nIMAGE: realistic, natural proportions, worn real materials, no cartoon, no plastic skin, no glow, no thin filigree everywhere, no text.",
   "images": [
     {
       "id": "wbc2-face-highelf",
       "group": "WBC2, portraits",
       "name": "HighElf picture",
       "file": "extracted/xcr/HeroFaces/HighElf.bmp",
-      "take": ""
+      "take": "First source: long golden hair, silver band on the brow, proud look. Dress her as a warrior"
     },
     {
       "id": "wbc2-face-heropic5",
@@ -38,42 +38,42 @@
       "group": "WBC2, units",
       "name": "Longbow",
       "file": "extracted/reference-sheets/high-elves/longbow-portrait.png",
-      "take": ""
+      "take": "Scale mail, golden leaf shoulders, tall bow"
     },
     {
       "id": "wbc2-moonguard",
       "group": "WBC2, units",
       "name": "Moonguard",
       "file": "extracted/reference-sheets/high-elves/moonguard-portrait.png",
-      "take": ""
+      "take": "Tall eared mask helmet, smooth steel plates, layered shoulder cape"
     },
     {
       "id": "wbc2-mystic",
       "group": "WBC2, units",
       "name": "Mystic",
       "file": "extracted/reference-sheets/high-elves/mystic-portrait.png",
-      "take": ""
+      "take": "Pale robe, wide collar, silver band and buckle"
     },
     {
       "id": "wbc2-iceguard",
       "group": "WBC2, units",
       "name": "Iceguard",
       "file": "extracted/reference-sheets/high-elves/iceguard-portrait.png",
-      "take": ""
+      "take": "Crescent on shoulders and apron, very long thin spear"
     },
     {
       "id": "wbc2-dragon-knight",
       "group": "WBC2, units",
       "name": "Dragon knight",
       "file": "extracted/reference-sheets/high-elves/dragon-knight-portrait.png",
-      "take": ""
+      "take": "Winged horse helmet, kite shield, mail on the horse"
     },
     {
       "id": "wbc2-titan-high-elf",
       "group": "WBC2, units",
       "name": "Titan high elf",
       "file": "extracted/reference-sheets/high-elves/titan-high-elf-portrait.png",
-      "take": ""
+      "take": "Golden dragon with a mane of spines, plumed rider"
     },
     {
       "id": "lotro-elf",
@@ -101,5 +101,9 @@
     }
   ],
   "links": [],
-  "proofs": []
+  "proofs": [],
+  "approved": {
+    "date": "2026-12-30",
+    "hash": "4a2cc5bcf582b4842be90188ab5a4e17bfe4c4c13a843bfeb1dd8be9630ca6d6"
+  }
 }

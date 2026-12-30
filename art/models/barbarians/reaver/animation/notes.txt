@@ -1,0 +1,6 @@
+Walk: A swaggering stride with the great axe in both hands across his body, after sheet w; captured walk, 106 cm/s, for when he is slowed
+Run: The way to move in the match: leans into a captured run with the axe at his side, 501 cm/s, played at 1.14; WBC2 has only the walk
+Idle: The axe across his thighs, blades low at his right, the ball up at his left, as WBC2 holds it; captured stance
+Attack: Swings the axe back and up over his head and brings it down with both hands, after sheet f; captured chop of wood. Hits on frame 25 of 50, then the right hand alone takes the axe back
+Convert: Lays the axe on the ground, stands over it and takes it up again, after sheet c; captured lift from the ground
+Death: Thrown on his back; the axe flies up out of his hands and drops beside him, after sheet d; captured fall

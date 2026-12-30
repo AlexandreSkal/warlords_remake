@@ -702,6 +702,111 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:07:34.258Z",
+          "author": "claude",
+          "note": "Man, bare horse, two wings (one mesh, mirrored) and spear in one mesh and one texture set: 5,981 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1216252,
+              "sha256": "defd9248199649a7ede5cfb932e91dddd89494ba9f770a1b47ec983e1d419ec1"
+            },
+            {
+              "name": "titan-barbarian-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3476188,
+              "sha256": "b56718e72c2b5ff1685c69bf5c2177ce106169ca802ae9ed2e81f6948278c606"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/check_rig.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:07:34.368Z",
+          "author": "claude",
+          "note": "35 bones: horse 22, three a wing (shoulder, elbow, wrist), rider 6 and weapon_r; no bones for his legs, low back, head and hands",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1310736,
+              "sha256": "0ea4704fee9dc3496a20f1f1125c119994be723f3927aafc06b357e787de9ff6"
+            },
+            {
+              "name": "titan-barbarian.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3502084,
+              "sha256": "80d936c2d7c27bc0209ed822ead032cb28c944639ed458c8461b2894c95e80f3"
+            },
+            {
+              "name": "SK_Titan.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 3159260,
+              "sha256": "9a290f121e0f5995d156541ac4d07c1c16347f8bafbec00cfb94bffd6fb50499"
+            },
+            {
+              "name": "titan-barbarian.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3268170,
+              "sha256": "5ed2176d0a7ba6b18469a3e70c9c3fb575adaad1b86fe0089c8259f2fba08b2e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 813,
+              "sha256": "6701acc71e6b8c62eddcb406bb66fc528e40e3f18d9acd2ff77ba93a82dfc5ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/check_rig.py passes; bent and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -732,6 +837,11 @@
     },
     "light": {
       "done": "2026-12-30T01:10:41.809Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T02:07:34.749Z",
       "by": "claude",
       "concept": "v001"
     }

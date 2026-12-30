@@ -968,7 +968,7 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1006,11 +1006,46 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:46.873Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 689316,
+              "sha256": "e44b7dcbe68099e2e07101a62e86599705d83af6dba2a3c8ba10c81969e3368a"
+            },
+            {
+              "name": "knight-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10541760,
+              "sha256": "5051afa427a71a9446fba8f3c7182a6adbfe91bc894019869caaa039d75c6e02"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "rig/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1069,11 +1104,67 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.050Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 926943,
+              "sha256": "e6ebb308577f3f502c6e43f9dc95907627026bb5bbb92ef2149b9af09a6fe7a3"
+            },
+            {
+              "name": "knight.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10569088,
+              "sha256": "47a6fdeaf7325b3e75803218d275f537029e0e55e66e393d66ee07e860462091"
+            },
+            {
+              "name": "SK_Knight.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8986956,
+              "sha256": "6a7cdd13bb72de6d3e70a4859732fd0769f41e57e3a8e9227c95f9c1b170692c"
+            },
+            {
+              "name": "knight.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10214063,
+              "sha256": "3249760cc821fa0c7c1d03e52d0ecf3c1a532a7ccbe931b13f73e618fae94899"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 763,
+              "sha256": "676721d9d4a0fd91a73a76295f05db0b5eb4e9c2dd7f84991413e087e087c953"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/idle": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1125,11 +1216,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.509Z",
+          "author": "claude",
+          "note": "sword upright, shield at his left side; the horse breathes, turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 414548,
+              "sha256": "0eb58ef334975626da31ce5801e5fcfe42a34bbcb102e8c2366b988eb35b72a8"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 189243,
+              "sha256": "dac49a9b63df1a7832b3d2345734db9eed8241d1b51760fb2b8d8778d149a434"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1132044,
+              "sha256": "bb201bdb6f246ad055ee06a16be2a0d56a876458bb876c1f2e53604a3bac77ff"
+            },
+            {
+              "name": "A_Knight_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 416332,
+              "sha256": "c89e19fbf35e073b9b78a3e54e2043ddd7c9ac4d32a147abf5b208365e01d05f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/walk": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1188,11 +1328,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.780Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 515363,
+              "sha256": "02b24e31aeda9bc83dc8b068edf86a39b83c0d8c6568ec26f238e99a01bb9667"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 290573,
+              "sha256": "cc85bfc1599b410ccf561a352909c00308d64a3f8f8ff8a62212ebd4c5e53431"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 698266,
+              "sha256": "1e827bfff2eb3abe7b974d85d325d660df124affa353ae01d965c5fc633cda6f"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1115732,
+              "sha256": "4f65cf0031b0e8f4714a7017bfec0c103200ff98bc6e4c0e368790855eaa58c5"
+            },
+            {
+              "name": "A_Knight_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315644,
+              "sha256": "83eadb382bdbbe05929c6f8445b9aa4930744ea482cc8f4cfbbc53070b89c5b5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/run": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1244,11 +1440,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.126Z",
+          "author": "claude",
+          "note": "gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 517220,
+              "sha256": "2abc6f37632556c42ef102734f0f3dc89e0e30a417690d042a2cd7514795fc88"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 410007,
+              "sha256": "7279cb8e3b93e2808a5b84a19b6b4d76ddc8dc84671f66d56355533d9b1de3f0"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1109700,
+              "sha256": "2dcfcd63a5d20fe123cdc3b71a0ecb78a2b0eb6259299acbff0bf3df45683160"
+            },
+            {
+              "name": "A_Knight_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272876,
+              "sha256": "ec2c3c9f1f3be6eb4dfd16279544e81bcf154b65a6bb419bb6163ad95b76a1be"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/attack": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1307,11 +1552,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.412Z",
+          "author": "claude",
+          "note": "sword back over the shoulder, then low and forward beside the horse, as AHDXf; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 507309,
+              "sha256": "48e0f027296f59eb490d45cf67b36b948f78788b1cd4e073e06b3d61ac5ebeb6"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 436407,
+              "sha256": "ba421a0a59770422c1dcfd30c0dbbcde48576d5e50a3b9606e3684d060441b47"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1179737,
+              "sha256": "52e03447f075b09cd51e24e51b243c1759740afeaf856ed3fc7d3538d2ef454c"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1117984,
+              "sha256": "889c2163a7b104f154a78723d563cfadafea93c87995986ca15fb83eb6e4318b"
+            },
+            {
+              "name": "A_Knight_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 323212,
+              "sha256": "edeb672ad40375dda78ee7650023de5a476f2d205474fd0114d48f0960b299b0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/idle-rear": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1370,11 +1671,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.739Z",
+          "author": "claude",
+          "note": "now and then the horse rears and he lifts the sword, as AHDXa",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 529822,
+              "sha256": "c339dbc9d74ee23893805845b604c9bd85f6d459f9564e03f61b3234c437a89e"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 459620,
+              "sha256": "1626d974671d76b83ad552502aad4a303174f1de97ee63cbe0b0d36d072a67d6"
+            },
+            {
+              "name": "IdleRear-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1007965,
+              "sha256": "6fbde6463d9a33da0a86f27625cbbad9d45f71d4bdb576df012b37e9c97321f6"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1125988,
+              "sha256": "45338844567acb748b3246e02aa84a1bacf5e2789577f9c78fff3d9a59386ce1"
+            },
+            {
+              "name": "A_Knight_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 367532,
+              "sha256": "4dd0bb86af3c7ca0d2d59e8ee9ac6618c7669b451ae106ef19586a91150712c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/death": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1433,6 +1790,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:49.115Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, loses the sword, lands on his shoulder and rolls on his back, the shield over him. The horse rolls on its left side, kicks, lifts its head and lies still. Not after WBC2 (owner, T649)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 472327,
+              "sha256": "e95fe4f40a0059ee7ed6d8a8de9f03c6320d367c6c6de7aa7863ad92911a53a8"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 734351,
+              "sha256": "1de2b78c5620b34c28976cdb18bac2f45506611bb9c9b252d61f7bca2077db59"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1143124,
+              "sha256": "f12ade76085842ad03641edd4397fe67ae3f8a2fc143702c30565e8a3ae5d92d"
+            },
+            {
+              "name": "A_Knight_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 421948,
+              "sha256": "7e129f4102ceb89a83fdbc0aafc4db9f3af5da5010dc5c5c73270872715fa8fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }

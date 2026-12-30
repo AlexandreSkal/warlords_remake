@@ -8,7 +8,9 @@
 //        [--from stage/slot@vNNN,...]   (what it was made from in other slots)
 //        [--verdict pass|soft_fail|hard_fail] [--reason text]
 //   node hub/server/art-cli.js link <race> <unit> <stage> <slot> <vNNN> [stage/slot@vNNN ...]   (none clears it)
-//   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN>
+//   node hub/server/art-cli.js approve <race> <unit> <stage> <slot> <vNNN> [--by reviewer --reason text]
+//        (the reviewer approves only in a "Do everything" run of the owner, T650)
+//   node hub/server/art-cli.js auto <race> <unit> end   (such a run is over: the reviewer approves no more)
 //   node hub/server/art-cli.js request <race> <unit> <stage> <slot> <note> [--from vNNN]
 //   node hub/server/art-cli.js delete <race> <unit> [<stage> <slot> [vNNN]]   (moves files to the trash)
 //   node hub/server/art-cli.js step <race> <unit> [<step> [done|undo]] [--author a]   (no step lists the ten art steps)
@@ -16,14 +18,16 @@
 //   node hub/server/art-cli.js style <race>   (how the race looks and the approved pictures to attach)
 //   node hub/server/art-cli.js prompt <race> [--draft]   (the base prompt of the race, only when the owner approved it; --draft gives it anyway)
 //   node hub/server/art-cli.js codes <race> <unit>   (the VA01 ids people use, with their slot@vNNN; fills the missing ones)
+//   node hub/server/art-cli.js parts [<word> ...]   (models made already in every unit: sword, spear, horse; look before making one)
 //   node hub/server/art-cli.js validate
 // Uses HUB_CONTENT_DIR and HUB_ART_MEDIA_DIR like the Hub server.
 import { createReadStream } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addFile, approveVersion, codeVersions, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setStep, titleSlot, updateArt } from './art.js';
+import { addFile, approveVersion, codeVersions, createArt, deleteArt, linkVersion, listArt, readArt, requestVersion, setAuto, setStep, titleSlot, updateArt } from './art.js';
 import { artSteps } from './art-steps.js';
 import { loadRaceStyle } from './race-style.js';
+import { madeParts } from './shared-parts.js';
 import { loadReferenceBoard } from './race-reference.js';
 
 const hub = fileURLToPath(new URL('../', import.meta.url));
@@ -74,8 +78,13 @@ try {
     console.log(stage + '/' + slot + ' ' + version + ' from ' + (sources.join(', ') || 'nothing'));
   } else if (command === 'approve') {
     const [race, unit, stage, slot, version] = args;
-    await approveVersion(content, { race, unit, stage, slot, version });
-    console.log('Approved ' + stage + '/' + slot + ' ' + version);
+    await approveVersion(content, { race, unit, stage, slot, version, by: options.by, reason: options.reason });
+    console.log('Approved ' + stage + '/' + slot + ' ' + version + (options.by ? ' by the ' + options.by : ''));
+  } else if (command === 'auto') {
+    const [race, unit, action] = args;
+    if (action !== 'end') throw new Error('Usage: auto <race> <unit> end. Only the owner starts it, in the Hub.');
+    await setAuto(content, { race, unit, on: false });
+    console.log('The reviewer approves nothing more of ' + race + '/' + unit);
   } else if (command === 'request') {
     const [race, unit, stage, slot, note] = args;
     await requestVersion(content, { race, unit, stage, slot, note, from: options.from });
@@ -96,6 +105,7 @@ try {
     if (!progress) throw new Error('No art steps for this unit.');
     console.log(art.name + (level === 1 ? '' : ' level ' + level) + ': ' + progress.done + ' of ' + progress.total + ' art steps');
     if (progress.converting) console.log('CONVERTS BUILDINGS: ' + progress.converting);
+    for (const line of progress.reuse ?? []) console.log('REUSE ' + line);
     for (const entry of progress.steps) {
       const open = entry.id === progress.next;
       console.log((entry.state === 'done' ? '[x] ' : '[ ] ') + entry.id + ' - ' + entry.name +
@@ -131,6 +141,13 @@ try {
       }
     }
     console.log(given + ' new');
+  } else if (command === 'parts') {
+    const found = await madeParts(content, media, args);
+    for (const part of found) {
+      console.log(part.art + ' ' + part.ref + (part.approved ? ' (approved)' : ' (in review)') + (part.note ? ': ' + part.note : ''));
+      console.log('  picture: ' + (part.picture ?? 'none, render the model') + '\n  model: ' + part.model);
+    }
+    if (!found.length) console.log('Nothing made' + (args.length ? ' with ' + args.join(' or ') + '. Try other names, or no word for all of them.' : ' yet.'));
   } else if (command === 'validate') {
     const units = await listArt(content);
     const broken = units.filter(unit => unit.error);
@@ -138,7 +155,7 @@ try {
     console.log(units.length + (units.length === 1 ? ' unit' : ' units') + ', ' + (broken.length ? broken.length + ' with problems' : 'no problems'));
     if (broken.length) process.exitCode = 1;
   } else {
-    throw new Error('Commands: create, set, title, add, link, approve, request, delete, step, style, prompt, codes, validate.');
+    throw new Error('Commands: create, set, title, add, link, approve, auto, request, delete, step, style, prompt, codes, parts, validate.');
   }
 } catch (error) {
   console.error(error.message);

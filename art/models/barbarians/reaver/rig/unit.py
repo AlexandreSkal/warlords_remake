@@ -12,7 +12,7 @@ def hair(x, y, z, rgb):
 
 
 U = dict(
-    wbc2='ABGX', stands=2, sheets={},
+    wbc2='ABGX', stands=2, sheets={'w': 20, 'f': 18, 'a': 18, 'c': 37, 'd': 17},          # frames of each WBC2 sheet
     name='Reaver', slug='reaver', height=1.90, piece='axe',
     # the axe comes 1 long: metres and origin, the ball at its foot. Two hands: the right one under the blade, the left one slides on the shaft.
     fit={'axe': (1.95, (0, 0, -.5))}, hold=.95, tall=1.95, twist=90,
@@ -24,5 +24,7 @@ U = dict(
     trunk={'pelvis': (0, -.005, 1.010), 'spine_01': (0, -.015, 1.110), 'spine_02': (0, -.015, 1.215), 'spine_03': (0, -.005, 1.330), 'neck_01': (0, .020, 1.490), 'head': (0, .012, 1.575), 'clavicle_l': (.035, 0, 1.445), 'upperarm_l': (.215, .035, 1.430), 'thigh_l': (.130, 0, .970)},
     hem=.86, waist=1.10, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,
     legs=lambda x, y, z, rgb: (z < .80) | ((z < 1.0) & blue(rgb)),
+    ball=.14,                                                                   # half the spiked ball at the foot of the axe: lying down, the shaft is that high there
+    stretch=.15,                                                                # long strides and a deep stoop
     rigid=[(hair, 'head')],
 )

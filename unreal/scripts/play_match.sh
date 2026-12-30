@@ -40,6 +40,8 @@ if [[ ! "${1:-}" =~ ^--(check|hands|fog|level|menu|build|raise|steps|watch)$ ]];
   exec "$engine/Engine/Binaries/Linux/UnrealEditor" "$project" "$map" -game -vulkan -windowed -ResX=1920 -ResY=1080 -nosplash "$@"
 fi
 [ -n "${2:-}" ] || { echo "$1 needs a folder for the pictures"; exit 1; }
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-unreal}" -- "$here/$(basename "$0")" "$@"
 log="${UE_LOG:-/tmp/claude-1000/ue_match.log}"
 mkdir -p "$2"
 MATCH_OUT="$(realpath "$2")"

@@ -35,6 +35,7 @@ U = dict(
     trunk={'pelvis': (0, .020, 1.000), 'spine_01': (0, .015, 1.095), 'spine_02': (0, .015, 1.205), 'spine_03': (0, .025, 1.330), 'neck_01': (0, .045, 1.500), 'head': (0, .035, 1.590), 'clavicle_l': (.035, .025, 1.455), 'upperarm_l': (.215, .050, 1.440), 'thigh_l': (.120, .020, .965)},
     hem=.80, waist=1.07, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True, tuck=(.145, -.092, .77, .95, .050),
     legs=lambda x, y, z, rgb: (z < .73) | ((z < 1.0) & ~flap(x, y, z) & bare(rgb)),
+    stretch=.16,                                                                # long strides and a deep stoop
     rigid=[(lambda x, y, z, rgb: (abs(x) < .145) & ((y < -.092) | (y > .115)) & (z > .73) & (z < 1.04), swing),
            (lambda x, y, z, rgb: (z > .44) & (z < .580), lambda x, y, z: dict(calf_l=(x > 0) * 1., calf_r=(x < 0) * 1.))],
 )

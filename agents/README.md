@@ -91,6 +91,32 @@ the same one four times and mixed their files.
 - It works for the sessions of `pc-gamer`. Another clone sees only what was pushed.
 - Tests: `cd agents && python3 -m unittest test_new_task`.
 
+## Memory of the PC
+
+The PC has 31 GB for the owner's game and every session. On 2026-12-29 it ran out and Linux killed Unreal four times in 15
+minutes. So nobody, Claude or Codex, starts heavy work without the memory it is expected to need (owner, 2026-12-29; T652):
+
+    agents/with-ram.py blender -- blender -b ... -P make_clips.py     a job by name
+    agents/with-ram.py 6 -- <command>                                 or its GB
+    agents/with-ram.py unreal --check                                 only asks; 0 there is room, 75 there is not
+
+1. **Heavy** is Blender, Unreal, C++ builds, bakes, Ghidra and anything expected to take 2 GB or more. The scripts of
+   `unreal/scripts/` that start Unreal ask by themselves; everything else, Blender above all, is started through the command.
+   Before opening something it cannot hold, such as a GUI program, use `--check`.
+2. **With room it runs at once. Without, it waits**, looking every 15 seconds for 20 minutes, then ends with 75 and has run
+   nothing. Run it in the background, with a time limit that counts these 20 minutes.
+3. **After a 75, try again in 20 minutes**: start the same command again in the background and do light work meanwhile. After the
+   third 75 (an hour) stop, write in the task file what is left to run, and tell the owner.
+4. Never close or kill the work of others to make room, never set `WARLORDS_RAM_HELD` by hand and never give a lower number
+   to get in.
+
+It counts what others reserved and do not use yet, so two sessions do not take the same memory, and keeps 2 GB free. The
+estimates are `JOBS` in the script. Each run writes its real peak to `~/.cache/warlords-ram/peaks.tsv`: when it is far from the
+estimate, correct `JOBS`. `WARLORDS_RAM=<job or GB>` before a script of Unreal changes its estimate, for a job known to be
+larger or smaller. `build_and_test.sh` with `Warlords` or `Warlords.Game` includes `Hud.Screen.Upgrade` and asks for 22 GB;
+when they are never free, run the other tests in parts and say that this one did not run. The windows the owner opens to play
+(`play_match.sh`, `play_battle.sh` without `--`) do not wait. Tests: `cd agents && python3 -m unittest test_with_ram`.
+
 ## Scratch files
 
 `/tmp` is 16 GB of memory shared by every session. On 2026-12-27 old sessions filled it and the work of others stopped

@@ -64,16 +64,42 @@ class Mocap:
         return turns, move
 
 
-def plant(low, feet, last, loop, stride, grip=.35):
+class Take:
+    """A captured deed that begins and ends as the unit stands (T648), used like Mocap.
+    stand: the Mocap of the Idle clip, whose first frame is the stance; keys: (frame of the clip, captured frame), so that parts can be slowed down;
+    into, out: frames between which he goes over from the stance and back (out=None: he stays, a death); his feet step over one after the other.
+    at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays;
+    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands."""
+    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), **more):
+        self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
+
+    def share(self, f, first=0, last=1):
+        """How much of him is in the deed: 0 = stands. first, last: the part of the going over in which a foot goes."""
+        s = lambda a, b: (lambda t: t * t * (3 - 2 * t))(min(max(((f - a) / (b - a) - first) / (last - first), 0), 1)); w = s(*self.into); return w * (1 - s(*self.out)) if self.out else w
+
+    def __call__(self, f):
+        q0, m0 = self.stand(1); q1, m1 = self.by(f); w = self.share(f); turns = {b: q0[b].slerp(q1[b], w) for b in q1}
+        for b, up in ((b + s, up + s) for s in ('_l', '_r') for b, up in (('upperarm', 'clavicle'), ('lowerarm', 'upperarm'), ('hand', 'lowerarm'))):          # joint by joint, or a turned hand goes the wrong way round
+            turns[b] = turns[up] @ (q0[up].inverted() @ q0[b]).slerp(q1[up].inverted() @ q1[b], w)
+        move, home = {}, m1['pelvis'] * (1 - self.follow)
+        for k, v in m1.items():
+            v = v - Vector((home.x, home.y, 0)) + Vector((self.at[1], -self.at[0], 0)); v = Vector(a + (b - a) * w_ for a, b, w_ in zip(m0[k], v, (self.wide[1], self.wide[0], self.wide[2] if k == 'pelvis' else 1))); part = w if k == 'pelvis' else self.share(f, *((0, .6) if k == 'foot_l' else (.4, 1))); move[k] = m0[k].lerp(v, part)
+            if k != 'pelvis': gap = v - m0[k]; gap.z = 0; move[k].z += min(gap.length * .5, self.step) * 4 * part * (1 - part)
+        return turns, move
+
+
+def plant(low, feet, last, loop, stride, grip=.35, press=False):
     """How much to lift each foot so that the soles stand on the ground: down while that foot carries him, never below.
-    low[frame, side] = its lowest point, feet[frame, side] = its vertices, stride = metres per loop."""
+    low[frame, side] = its lowest point, feet[frame, side] = its vertices, stride = metres per loop.
+    A loop without a stride stands; press: feet that hang less than 5 cm over the ground come down to it."""
     soles, planted = {}, set()
     for (f, s), z in low.items():
         i, j = (f, f + 1) if f < last else (1, 2); v = feet[f, s][:, 2].argmin(); step = feet[j, s][v, 1] - feet[i, s][v, 1]          # of the point that touches
+        if press or loop and not stride: soles[f, s] = -z * min(max((.08 - z) / .05, 0), 1); continue
         down = loop and abs(step - stride / (last - 1)) < grip * stride / (last - 1)
         if down: planted.add((f, s))
         soles[f, s] = -z if down else max((.008 if loop else 0) - z, 0)
-    if loop:
+    if loop and stride:
         for s in ('_l', '_r'):
             v = [soles[f, s] for f in range(1, last)]
             for i in range(last - 1): soles[i + 1, s] = v[i] if (i + 1, s) in planted else max(v[i] if v[i] > 0 else -low[i + 1, s], .25 * v[i - 1] + .5 * v[i] + .25 * v[(i + 1) % (last - 1)])

@@ -17,6 +17,15 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `one-hand-chop.json` | Quaternius Universal Animation Library 2, `TreeChopping_Loop` (a blow with one hand, feet planted) | CC0 1.0 |
 | `lying-to-standing.json` | Quaternius Universal Animation Library 2, `LayToIdle` | CC0 1.0 |
 | `fall-back.json` | Quaternius Universal Animation Library, `Death01` | CC0 1.0 |
+| `athlete-run.json` | CMU 16_45, run (T648) | CMU, see below |
+| `leaning-run.json` | CMU 16_55, run (T648) | CMU, see below |
+| `easy-run.json` | CMU 35_20, run (T648) | CMU, see below |
+| `wood-chop.json` | CMU 79_01, chopping wood with two hands (T648) | CMU, see below |
+| `lift-from-ground.json` | CMU 143_11, stoops, lays down and lifts (T648) | CMU, see below |
+| `slip-back.json` | CMU 90_18, falls on the back (T648) | CMU, see below |
+| `strong-stand.json`, `strong-stand-long.json`, `strong-stand-mirrored.json` | CMU 137_41, standing broad; three loops of it (T648) | CMU, see below |
+| `big-hook.json` | Quaternius Universal Animation Library 2, `Melee_Hook` and `Melee_Hook_Rec` (T648) | CC0 1.0 |
+| `knocked-back.json` | Quaternius Universal Animation Library 2, `Hit_Knockback` (T648) | CC0 1.0 |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"
 (https://ianxmason.github.io/100style, CC BY 4.0) and say it was changed.
@@ -33,4 +42,6 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 - 100STYLE heads and necks lean 18 to 45 degrees further forward than ours, because the
   rest pose of that skeleton has a straight neck. Give `head=` to `Mocap` to level them (T196).
 - CMU (mocap.cs.cmu.edu) may be used in sold products, but not resold as data.
+  The credits must say: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from
+  NSF EIA-0196217." We read the BVH release of B. Hahne (GitHub `una-dinosauria/cmu-mocap`) with `mocap.py part <file.bvh> <first> <last> <out.json> "<credit>"`.
 - Do not use Bandai Namco's set: non-commercial, no derivatives.

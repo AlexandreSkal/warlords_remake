@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "shooting-range",
+  "name": "Shooting Range",
+  "kind": "building",
+  "unitId": "basr",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:46.313Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4317760,
+              "sha256": "e5521ca841c3bfe3b390a5e5a3a66d4793e37bd1859708b7dcd78a4e4a3df92a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3260038,
+              "sha256": "29d19888e35c83a3e07a875c0ff80fe2eff5c1c8997fc2870af9c9405a85673c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: long court, golden hoops over the targets"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Arcos Dourados"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:46.425Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4317760,
+              "sha256": "e5521ca841c3bfe3b390a5e5a3a66d4793e37bd1859708b7dcd78a4e4a3df92a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3260038,
+              "sha256": "29d19888e35c83a3e07a875c0ff80fe2eff5c1c8997fc2870af9c9405a85673c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: long court, golden hoops over the targets"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:08:46.529Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1133568,
+              "sha256": "4d09880f1364dab9f4ee2d277e5645339d6298ab09682a492628dbfae801a61b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1252934,
+              "sha256": "55b7994429183b929bdfce3aaf354b555f85e9bc3aa5ebc5c8314ca013793879"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1198930,
+              "sha256": "80e7f925df986cb3c4ff63049ba42a2f5eccc1d0c89cc94390aaec6a25ca07a8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1171952,
+              "sha256": "e5312478373e384184d1ca76636ab98bbe87f69c59402e2cbb6b44cc915f88da"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

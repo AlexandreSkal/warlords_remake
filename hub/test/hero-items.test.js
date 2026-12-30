@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { heroMagicRoute } from '../server/hero-magic.js';
-import { itemPicture, itemSlots, itemsBySlot } from '../public/hero-items.js';
+import { itemOrigins, itemPicture, itemSlots, itemsBySlot } from '../public/hero-items.js';
 import { matchRoute } from '../public/routes.js';
 
 const content = fileURLToPath(new URL('../../content/', import.meta.url));
@@ -40,6 +40,10 @@ test('items are grouped in the order of the hero sheet, and one without a known 
     [['Weapon', ['b', 'd']], ['Boots', ['a']], ['Without a slot', ['c']]]);
 });
 
+test('weapon, shield, standard, helm and armor change the look of the hero, the rest is a picture', () => {
+  assert.deepEqual(itemSlots.filter(({ model }) => model).map(({ id }) => id), ['weapon', 'shield', 'standard', 'helm', 'armor']);
+});
+
 test('every slot of the hero sheet has an item, each with a picture and no value yet', async () => {
   const root = join(content, 'heroes/items');
   const items = await Promise.all((await readdir(root)).map(async id =>
@@ -47,6 +51,7 @@ test('every slot of the hero sheet has an item, each with a picture and no value
   assert.deepEqual(itemsBySlot(items).map(({ id }) => id), itemSlots.map(({ id }) => id));
   assert.equal(items.filter(({ origin }) => origin === 'artifact').length, 24);
   for (const item of items) {
+    assert.ok(itemOrigins[item.origin], item.id);
     assert.ok((await stat(join(root, item.id, 'picture.jpg'))).size > 10_000, item.id);
     assert.deepEqual(Object.keys(item).filter(key => /effect|cost|value|bonus|stat|power/i.test(key)), [], item.id);
   }

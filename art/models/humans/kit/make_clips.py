@@ -26,6 +26,15 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   burst     (clip) after this frame nothing of him is left: he is far under the ground (a Titan)
   gone      (clip) from frame a to frame b his hand is empty, the piece flies (T638)
   floor     1 = the staff touches the ground with its lowest point
+  In a captured clip (T648):
+  ride      1 = hold goes with the chest, 0 = it stays where it is in the world (a spear on the ground); ride2 for hold2
+  trace     1 = the hand with the piece goes where the captured hand goes, hold no longer counts; up and rune still turn the piece. trace2: the other piece
+  own2      1 = the other piece turns as the captured hand does, up2 and rune2 no longer count
+  other     (clip) keys of its own for the other piece, at other frames than those of the first
+  lock      (clip) the standing foot of a run stays on its spot of the ground
+  spread    degrees the captured arms go further from the trunk (left, right)
+  loose     the arm goes as captured, not along ru and rf
+  round     1 = the elbow of the other arm points as captured and its hand turns round the shaft by itself, as its forearm comes
   shoulders left forward, right forward, left up, right up
 """
 import json, math, os, runpy, sys
@@ -35,16 +44,17 @@ from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools')]
-from captured import curve, plant
+from captured import Take, curve, plant
 from humanoid_rig import BONES
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py'))
-FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
+FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'ride': (1,), 'trace': (0,), 'ride2': (1,), 'trace2': (0,), 'own2': (0,), 'spread': (0, 0), 'round': (0,), 'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
 M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
 BARE, TWO = not U.get('piece'), bool(U.get('other'))
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 SIDES = (('_l', 1), ('_r', -1))
+SECOND = ('hold2', 'up2', 'rune2', 'loose2', 'ride2', 'trace2', 'own2') + (('el',) if TWO else ())
 MIDDLE = ('pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head')
 smooth = lambda t: (lambda t: t * t * (3 - 2 * t))(min(max(t, 0), 1))
 
@@ -55,6 +65,20 @@ def turn(yaw, pitch, roll=0):
 
 def basis(a, b):
     a = Vector(a).normalized(); b = Vector(b); b = (b - a * b.dot(a)).normalized(); return Matrix((a, b, a.cross(b))).transposed()
+
+
+def lock(feet, s, step, n, locks):
+    """Moves the ankle so that the point of the sole that touches goes with the ground, `step` metres a frame; what is left over goes into the swing."""
+    down = [f for f in range(1, n + 1) if feet[f][:, 2].min() < .006 and feet[f % n + 1][:, 2].min() < .012]
+    if not down or len(down) == n: return
+    first = next(f for f in down if (f - 2) % n + 1 not in down); stand = [first]
+    while stand[-1] % n + 1 in down: stand.append(stand[-1] % n + 1)
+    off, run = {first: Vector()}, Vector()
+    for f in stand: v = feet[f][:, 2].argmin(); go = feet[f % n + 1][v] - feet[f][v]; run = run - Vector((go[0], go[1] - step, 0)); off[f % n + 1] = run.copy()
+    mean = sum(off.values(), Vector()) / len(off); off = {f: v - mean for f, v in off.items()}; a, b = off[stand[-1] % n + 1], off[first]; swing = n - len(stand)
+    for i in range(1, swing): w = smooth(i / swing); off[(stand[-1] + i) % n + 1] = a.lerp(b, w)
+    for f, v in off.items(): locks[f, s] = locks.get((f, s), Vector()) + v
+    locks[n + 1, s] = locks[1, s]
 
 
 def path(clip_keys, xs, value):
@@ -103,9 +127,9 @@ def main():
 
     for name, clip in CLIPS.items():
         if only and name not in only: continue
-        keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; source, soles, lifts, prev, worst = clip.get('mocap'), {}, {}, {}, {}
+        keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; keys2 = {k: {**REST, **v} for k, v in clip.get('other', clip['keys']).items()}; xs2 = sorted(keys2); source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
-        aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); aimed2 = path(keys, xs, lambda k: basis(W(*k['up2']), W(*k['rune2']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
+        aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); aimed2 = path(keys2, xs2, lambda k: basis(W(*k['up2']), W(*k['rune2']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
         free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, -O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + F, 'lu'), ('lowerarm' + F, 'lf'))}
         fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + M, 'ru'), ('lowerarm' + M, 'rf'))}
         wrist = lambda m, M=M: m['upperarm' + M] @ (H['lowerarm' + M] - H['upperarm' + M]) + m['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M])      # the captured one, seen from the shoulder
@@ -114,7 +138,7 @@ def main():
         middle2 = sum((wrist(source(f)[0], F) for f in range(1, last)), Vector()) / (last - 1) if source else None
 
         def solve(f, lift=0):
-            k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {})
+            k = {c: [curve(x_, [k_[x][c][i] for x in x_], f) for i in range(len(REST[c]))] for c in REST for x_, k_ in [(xs2, keys2) if c in SECOND else (xs, keys)]}; m, move = source(f) if source else ({}, {})
             have = 1 if m else 0
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
@@ -129,19 +153,28 @@ def main():
                 fa, fl, fu, fp = k['foot' + s]; w = math.radians(FOOT_OUT * o)
                 pole = Matrix.Rotation(math.radians(k['hips'][0] * .5), 3, 'Z') @ W(math.cos(w), math.sin(w), 0); ank = W(fa, fl, fu)
                 if clip.get('limp'): pole = pole.lerp(R['pelvis'] @ W(1, .15 * o, 0), smooth(-fp / 30))      # off the ground the knees point where his belly does
-                if m: pole = pole.lerp(m['thigh' + s] @ W(1, 0, 0), have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))), have)
+                if m: pole = pole.lerp(m['thigh' + s] @ W(1, 0, 0), have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) + locks.get((f, s), Vector()), have)
                 legs(R, P, s, ank, pole)
                 for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
+            for (s, o), a in zip(SIDES, k['spread'] if m else ()):
+                if a: away = Quaternion(R['spine_03'] @ W(1, 0, 0), math.radians(o * a)); m.update({b + s: away @ m[b + s] for b in ('upperarm', 'lowerarm', 'hand')})
             # right arm: the hand is fixed to the staff
             hold, piece = W(*k['hold']), aimed(f)
             if m:                                                              # rides on the chest, with some of the captured swing
-                y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold = P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold - H['spine_03']) + (wrist(m) - middle) * clip['swing']; piece = Matrix.Rotation(.35 * yaw, 3, 'Z') @ piece
+                y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold = hold.lerp(P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold - H['spine_03']) + (wrist(m) - middle) * clip.get('swing', 0), k['ride'][0]); piece = Matrix.Rotation(.35 * yaw * k['ride'][0] * (1 - k['trace'][0]), 3, 'Z') @ piece
+                hold = hold.lerp(P['upperarm' + M] + wrist(m) + piece @ staff0 @ (Vector(g['at']) - H['hand' + M]), k['trace'][0])
             low = min((piece @ v).z for v in wood) + hold.z; touch = min(max(k['floor'][0], 0), 1)
             hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it
-            miss = arm(R, P, M, piece @ staff0, g['at'], hold, W(*k['er'])); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
+            elbow = lambda side, w, own: own if not w else own.normalized().lerp((m['upperarm' + side] @ (H['lowerarm' + side] - H['upperarm' + side])).normalized(), w)
+            miss = arm(R, P, M, piece @ staff0, g['at'], hold, elbow(M, k['trace'][0] if m else 0, W(*k['er']))); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
             if loose:                                                            # the arm goes its own way
-                for b, t in fallen.items(): R[b] = R[b].to_quaternion().slerp(t(f).to_quaternion(), loose).to_matrix()
-                R['hand' + M] = R['hand' + M].to_quaternion().slerp(R['lowerarm' + M].to_quaternion(), loose).to_matrix()
+                if isinstance(source, Take):
+                    was = {**R}
+                    for b in fallen: a = par[b]; R[b] = R[a] @ (was[a].inverted() @ was[b]).to_quaternion().slerp(m[a].inverted() @ m[b], loose).to_matrix()
+                    R['hand' + M] = R['lowerarm' + M] @ (was['lowerarm' + M].inverted() @ was['hand' + M]).to_quaternion().slerp(Quaternion(), loose).to_matrix()
+                else:
+                    for b, t in fallen.items(): R[b] = R[b].to_quaternion().slerp(m[b] if m else t(f).to_quaternion(), loose).to_matrix()
+                if not isinstance(source, Take): R['hand' + M] = R['hand' + M].to_quaternion().slerp(R['lowerarm' + M].to_quaternion(), loose).to_matrix()
             if m: R.update({b: m[b].to_matrix() for b in ('upperarm' + F, 'lowerarm' + F)}); R['hand' + F] = m['lowerarm' + F].slerp(m['hand' + F], .4).to_matrix()
             else: R.update({b: t(f) for b, t in free.items()}); R['hand' + F] = R['lowerarm' + F]
             if BARE:
@@ -149,14 +182,22 @@ def main():
                 for (s, o), a in zip(SIDES, k['bend']): R['hand' + s] = R['hand' + s] @ Matrix.Rotation(math.radians(-o * a), 3, 'Y')
             if TWO:
                 hold2, piece2 = W(*k['hold2']), aimed2(f); loose2 = min(max(k['loose2'][0], 0), 1)
-                if m: y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold2 = P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold2 - H['spine_03']) + (wrist(m, F) - middle2) * clip.get('swing2', clip['swing']); piece2 = Matrix.Rotation(.35 * yaw, 3, 'Z') @ piece2
-                low = min((piece2 @ v).z for v in wood2) + hold2.z; hold2.z += max(-low, 0); held = {}; far = arm(held, P, F, piece2 @ second0, g2['at'], hold2, W(*k['el']))
+                if m: y = R['spine_03'] @ W(1, 0, 0); yaw = math.atan2(y.x, -y.y); hold2 = hold2.lerp(P['spine_03'] + Matrix.Rotation(.6 * yaw, 3, 'Z') @ (hold2 - H['spine_03']) + (wrist(m, F) - middle2) * clip.get('swing2', clip.get('swing', 0)), k['ride2'][0]); piece2 = Matrix.Rotation(.35 * yaw * k['ride2'][0], 3, 'Z') @ piece2; piece2 = piece2.to_quaternion().slerp((m['lowerarm' + F].slerp(m['hand' + F], .4).to_matrix() @ second0.inverted()).to_quaternion(), k['own2'][0]).to_matrix(); hold2 = hold2.lerp(P['upperarm' + F] + wrist(m, F) + piece2 @ second0 @ (Vector(g2['at']) - H['hand' + F]), k['trace2'][0])
+                low = min((piece2 @ v).z for v in wood2) + hold2.z; hold2.z += max(-low, 0); held = {}; far = arm(held, P, F, piece2 @ second0, g2['at'], hold2, elbow(F, k['trace2'][0] if m else 0, W(*k['el'])))
                 for b in held: R[b] = held[b].to_quaternion().slerp(R[b].to_quaternion(), loose2).to_matrix()
                 if not loose2: worst['l'] = max(worst.get('l', (0, 0)), (far[0], f)); worst['wl'] = max(worst.get('wl', (0, 0)), (far[1], f))
+            share = min(max(k['round'][0], 0), 1)
             if left:                                                             # thumb to the head of the staff
-                up_ = piece.col[0].copy(); held = {}; hand = basis(up_, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
-                far = arm(held, P, F, hand, l['at'], hold + up_ * k['slide'][0] - piece.col[1] * k['draw'][0], W(*k['el']))
-                for b in held: R[b] = R[b].to_quaternion().slerp(held[b].to_quaternion(), left).to_matrix()
+                side_ = elbow(F, share if m else 0, W(*k['el'])); up_ = piece.col[0].copy(); held = {}; hand = basis(up_, palms(f).col[1]) @ basis(l['along'], (0, 0, -1)).inverted()
+                far = arm(held, P, F, hand, l['at'], hold + up_ * k['slide'][0] - piece.col[1] * k['draw'][0], side_)
+                for _ in range(3 if share else 0):          # the hand goes round the shaft until it is straight on its forearm
+                    ahead = held['lowerarm' + F] @ (H['hand' + F] - H['lowerarm' + F]); turned = basis(up_, ahead.cross(up_)) @ basis(l['along'], (0, 0, -1)).inverted()
+                    hand = hand.to_quaternion().slerp(turned.to_quaternion(), share).to_matrix(); far = arm(held, P, F, hand, l['at'], hold + up_ * k['slide'][0], side_)
+                if isinstance(source, Take):                                     # joint by joint, or an arm that lets go turns the wrong way round
+                    was = {**R}
+                    for b in ('upperarm' + F, 'lowerarm' + F, 'hand' + F): a = par[b]; R[b] = R[a] @ (was[a].inverted() @ was[b]).to_quaternion().slerp((held.get(a, was[a]).inverted() @ held[b]).to_quaternion(), left).to_matrix()
+                else:
+                    for b in held: R[b] = R[b].to_quaternion().slerp(held[b].to_quaternion(), left).to_matrix()
                 if left == 1: worst['l'] = max(worst.get('l', (0, 0)), (far[0], f)); worst['wl'] = max(worst.get('wl', (0, 0)), (far[1], f))
             if not loose: worst['r'] = max(worst.get('r', (0, 0)), (miss[0], f)); worst['wr'] = max(worst.get('wr', (0, 0)), (miss[1], f))
             for b in BONES:
@@ -193,7 +234,10 @@ def main():
             for f in range(1, last + 1):
                 solve(f); sc.frame_set(f); co = body()
                 for s, _ in SIDES: feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
-            soles.update(plant(low, feet, last, clip['loop'], source.stride, clip.get('grip', .35)))
+            soles.update(plant(low, feet, last, clip['loop'], source.stride, clip.get('grip', .35), getattr(source, 'press', False)))
+            for _ in range(3 if clip.get('lock') else 0):
+                for f in range(1, last + 1): solve(f); sc.frame_set(f); co = body(); feet.update({(f, s): co[sole[s]] for s, _ in SIDES})
+                for s, _ in SIDES: lock({f: feet[f, s] for f in range(1, last + 1)}, s, source.stride / (last - 1), last - 1, locks)
         worst.clear()
         for f in range(1, last + 1):
             solve(f)
@@ -206,7 +250,7 @@ def main():
         n = {'stand': 1, 'own': 0, **U['sheets']}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
         if source: info[name]['motion'] = [d['credit'] for d in source.d]
-        if source and clip['loop']: info[name].update(strideMetres=round(source.stride, 3), walkSpeed=round(100 * source.stride * FPS / (last - 1)))
+        if source and clip['loop'] and source.stride: info[name].update(strideMetres=round(source.stride, 3), walkSpeed=round(100 * source.stride * FPS / (last - 1)))
         info[name].update({'events': {e: clip[e] for e in ('hit', 'release', 'burst') if e in clip}} if {'hit', 'release', 'burst'} & set(clip) else {})
     first = 'Idle' if 'Idle' in info else next(iter(info)); rig.animation_data.action = bpy.data.actions[first]; sc.frame_start, sc.frame_end = 1, info[first]['frames'][1] - 1; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)
