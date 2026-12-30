@@ -46,8 +46,9 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
 
 - Card: first drawing refused (one post missing), second approved: `picture/card` v001.
 - Stages: v001 refused (braces ended under the beams), v002 answers it. First reuse check refused the skull; it now starts from the staff itself.
-- Checks of the solid: scaffold 0 touch, movement 0.04 mm, load of the crane 0 touch. `check_backs.py` finds 66 of 80,815 rays (0.08 %, its
-  limit is 0.05 %): grazing edges of shields and ropes, two at most in one place.
-- Pictures of the kit: `pole` is now 512 px; the room holds `wornlog`, `oxskull`, `oldshield1/2`. Nothing else moved.
+- Models v001 refused: a split log cut the foot rope, the shields of the rack crossed, `check_backs.py` over its limit. v002, and stages v003 and
+  film v002 from the same solid, answer it, with white cut tips, studs, darker rungs and a warmer skull.
+- Checks of the solid: scaffold 0 touch, movement 0.04 mm, load of the crane 0 touch, `check_backs.py` 24 of 81,000 rays (0.03 %, limit 0.05 %).
+- Pictures of the kit: `pole` is now 512 px; the room holds `wornlog`, `oxskull`, `paletip`, `oldshield1/2`. Nothing else moved.
 - Reuse check, stages v002 and `animation/construction` v001 passed. Remarks kept: the blue shield of the rack is almost hidden; the crane of the
   kit carries its load away again; the rack stands empty for a moment.

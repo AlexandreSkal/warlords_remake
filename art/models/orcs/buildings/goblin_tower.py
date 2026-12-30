@@ -32,7 +32,7 @@ def pale_tip(p):
     low = min(q.uv[:, 0].min() for q in f)
     for q in f:
         u = (q.uv[:, 0] - low) / (wide - low) * 2
-        q.mat, q.uv = "horn", np.stack([np.clip(1 - np.abs(1 - u), 0, 1), .12 + .86 * q.uv[:, 1] / long], 1)
+        q.mat, q.uv = "paletip", np.stack([np.clip(1 - np.abs(1 - u), 0, 1), q.uv[:, 1] / long], 1)
 
 
 def feet(b):
@@ -48,11 +48,11 @@ def feet(b):
         for k in range(5):                                         # short split logs round the foot, uneven at the top
             a = math.atan2(sy, sx) + (k - 2) * .62
             q = vec(sx * (FOOT - .12) + math.cos(a) * .50, sy * (FOOT - .12) + math.sin(a) * .50, -.15)
-            b.log(q, q + vec(-math.cos(a) * .10, -math.sin(a) * .10, g.uniform(1.0, 1.75) + .15), g.uniform(.17, .24), 0, (), "wall",
+            b.log(q, q + vec(-math.cos(a) * .10, -math.sin(a) * .10, g.uniform(.80, 1.25) + .15), g.uniform(.17, .24), 0, (), "wall",
                   "log" if k % 2 else "wornlog", at=at + .125 + .004 * k, n=6)
-        c = p(1.75) - vec(sx * .20, sy * .20, 0)
-        turns = b.rope(c, UP, .64, 4, .17, 10)                     # seen from within too: between the logs one looks into the ring
-        within = [Face(np.concatenate([(f.co[:, :2] - c[:2]) * .95 + c[:2], f.co[:, 2:]], 1)[::-1], f.uv[::-1], None, "rope") for f in turns[10:20]]
+        c = p(1.75) - vec(sx * .14, sy * .14, 0)
+        turns = b.rope(c, UP, .69, 4, .17, 10)                     # seen from within too: between the logs one looks into the ring
+        within = [Face([lo.co[1], lo.co[0], up.co[3], up.co[2]], [lo.uv[1], lo.uv[0], lo.uv[0] + (0, .5), lo.uv[1] + (0, .5)], None, "rope") for lo, up in zip(turns[:10], turns[20:30])]
         b.put("rope", turns + within, "wall", at + .15)
 
 
@@ -78,7 +78,7 @@ def planks(b, z, half, at, hole=0.0):
             d = g.uniform(-.05, .05, 4)
             h = z - .07 + g.uniform(-.035, .035)
             y0, y1 = y0 + (d[0] if k == 0 else .012), y1 + (d[1] if k == len(parts) - 1 else -.012)
-            b.beam("board", (x + d[2] * .3, y0, h), (x + d[3] * .3, y1, h + g.uniform(-.02, .02)), w * g.uniform(.93, .99), .15,
+            b.beam("board", (x + d[2] * .3, y0, h), (x + d[3] * .3, y1, h + g.uniform(-.02, .02)), w * g.uniform(.955, .995), .15,
                    across=(1, 0, 0), phase="wall", solid=False).at = at + .0055 * (i + .4 * k)
 
 
@@ -100,7 +100,7 @@ def ladder(b):
         b.log(a + (e, 0, 0), c + (e * .9, 0, 0), .105, 0, (), "wall", "wornlog", at=.735 + .004 * i, n=6)
     for i in range(8):
         p = a + (c - a) * (i + .55) / 8.4
-        b.log(p - (.74, .06, .02 * (-1) ** i), p + (.74, -.06, .02 * (-1) ** i), .075, 0, (), "wall", "pole", at=.745 + .003 * i, n=5)
+        b.log(p - (.74, .06, .02 * (-1) ** i), p + (.74, -.06, .02 * (-1) ** i), .10, 0, (), "wall", "wornlog", at=.745 + .003 * i, n=5)
 
 
 def rails(b):
@@ -121,17 +121,23 @@ def disc(c, out, up=UP):
     return np.asarray(c, float), o, s, np.cross(o, s)
 
 
-def iron_work(c, o, s, u, r, boss, n, turn=0.0):
-    """Rusty rim with a thickness, and a boss: faces before the board of a shield."""
+def iron_work(c, o, s, u, r, boss, n, turn=0.0, studs=0):
+    """Rusty rim with a thickness and studs, and a boss: faces before the board of a shield."""
     a = turn + np.arange(n) * math.tau / n
     ring = lambda q, h: c + np.cos(a)[:, None] * s * q + np.sin(a)[:, None] * u * q + o * h  # noqa: E731
-    outer, inner, back = ring(r, .07), ring(r * .83, .13), ring(r, -.05)
+    outer, inner, back = ring(r, .07), ring(r * .83, .088), ring(r, -.05)
     faces = []
     for i in range(n):
         j = (i + 1) % n
         e = unit(ring(r, 0)[i] + ring(r, 0)[j] - 2 * c)
         faces.append(Face([outer[i], outer[j], inner[j], inner[i]], [(.3 * i, 0), (.3 * i + .3, 0), (.3 * i + .27, .17), (.3 * i + .03, .17)], None, "rust"))
         faces.append(Face([back[i], back[j], outer[j], outer[i]], [(.3 * i, .2), (.3 * i + .3, .2), (.3 * i + .3, .32), (.3 * i, .32)], [e] * 4, "rust"))
+    if studs:
+        for e in turn + (np.arange(studs) + .5) * math.tau / studs:
+            q = c + (math.cos(e) * s + math.sin(e) * u) * r * .92 + o * .09
+            d = (math.cos(e) * s + math.sin(e) * u) * .062, (math.cos(e) * u - math.sin(e) * s) * .062
+            four = [q + d[0], q + d[1], q - d[0], q - d[1]]
+            faces += [Face([four[k], four[(k + 1) % 4], q + o * .06], [(0, 0), (.1, 0), (.05, .1)], None, "iron") for k in range(4)]
     m = 8
     a = turn + np.arange(m) * math.tau / m
     low, mid, top = ring_of(c, a, s, u, boss, o * .12), ring_of(c, a, s, u, boss * .66, o * (.12 + boss * .52)), c + o * (.12 + boss * .72)
@@ -178,7 +184,7 @@ def horde_shield(b, c, out, r, at):
     """The shield with the sign of the kit, behind the rim and the broad iron boss of the sheet."""
     p = b.shield(c, out, r * .97, at=at, n=16)
     c, o, s, u = disc(c, out)
-    p.faces = [f for f in p.faces if f.mat != "darklog"] + iron_work(c, o, s, u, r, r * .36, 16)[0] + [boards_behind(c, o, s, u, r, 16)]
+    p.faces = [f for f in p.faces if f.mat != "darklog"] + iron_work(c, o, s, u, r, r * .36, 16, studs=10)[0] + [boards_behind(c, o, s, u, r, 16)]
     return p
 
 
@@ -200,7 +206,7 @@ def skull(b, c, size, at):
     p = b.skull(c, (0, -1, 0), size, at=at, ox=True)
     c = np.asarray(c, float)
     for e in (-1, 1):
-        h = b.horn(c + vec(e * .25, .02, .43) * size, c + vec(e * .84, -.14, .98) * size, .135 * size, vec(e * .30, 0, -.21) * size, 9, 8, at=at + .002, sink=.0)
+        h = b.horn(c + vec(e * .15, .03, .41) * size, c + vec(e * .84, -.14, .98) * size, .135 * size, vec(e * .30, 0, -.21) * size, 9, 8, at=at + .002, sink=.0)
         b.pieces.remove(h)
         p.faces = p.faces + h.faces
     return p
@@ -281,15 +287,14 @@ def stock(at, wall=None):
     out += [(p, .05 + .002 * i, .395 + .34 * (14 - i) / 15) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
     x, y = x + 3.75, y + .85
-    q.log((x - .9, y + 2.9, .95), (x + 2.6, y + 2.9, 1.0), .10, mat="wornlog", n=5)          # a rack for the shields, between the feet
-    for e in (x - .7, x + 2.4):
+    q.log((-2.35, y + 2.9, .95), (2.35, y + 2.9, 1.0), .10, mat="wornlog", n=5)          # a rack for the shields, between the feet
+    for e in (-2.15, 2.15):
         for d in (-.5, .5):
             q.log((e, y + 2.9 + d, -.05), (e, y + 2.9 - d * .15, 1.2), .08, mat="wornlog", n=5)
-    out += [(p, .06 + .002 * i, .985) for i, p in enumerate(q.pieces)]
+    out += [(p, .06 + .002 * i, .950) for i, p in enumerate(q.pieces)]
     q.pieces.clear()
-    for i in range(4):
-        at_ = (x - .25 + i * .72, y + 2.42 - .03 * i, .92)
-        horde_shield(q, at_, (0, -1, .32), .88, None) if i == 1 else old_shield(q, at_, (0, -1, .32), .88, None, 12)
+    for i, at_ in enumerate((-1.52, 0, 1.52)):                     # side by side, that of the Horde in the middle
+        horde_shield(q, (at_, y + 2.42, .80), (0, -1, .32), .75, None) if i == 1 else old_shield(q, (at_, y + 2.42, .80), (0, -1, .32), .74, None, 12)
     out += [(p, .07 + .002 * i, .88 + .025 * i) for i, p in enumerate(q.pieces)]
     return out
 

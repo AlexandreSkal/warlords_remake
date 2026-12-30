@@ -22,9 +22,11 @@ REGIONS = {
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 512, 512, 3.0), "board": (0, 3584, 1024, 512, 3.0),
     "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
-    "wornlog": (3584, 3072, 512, 512, 3.0), "oxskull": (3072, 3584, 512, 512, None), "oldshield1": (3584, 3584, 256, 256, None), "oldshield2": (3840, 3584, 256, 256, None),   # free: (3584, 3840, 512, 256)
+    "wornlog": (3584, 3072, 512, 512, 3.0), "oxskull": (3072, 3584, 512, 512, None), "oldshield1": (3584, 3584, 256, 256, None), "oldshield2": (3840, 3584, 256, 256, None),
+    "paletip": (3584, 3840, 512, 256, None),
 }
 TEAM = ("shield", "blue")
+TIP_UP = True     # the top row of a picture is v = 1
 RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
 ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue", "rust": "clay"}
@@ -187,6 +189,17 @@ def main():
     drawing("oldshield1", relief=4, rough=.7)     # cut out of the approved views of the Goblin Tower (T686)
     drawing("oldshield2", relief=4, rough=.7)
     drawing("oxskull", relief=4, rough=.6)
+    # the point of a post: bark cut away down to the white wood, chipped at its lower edge, with dark runs (T686)
+    w, h = inner("paletip")
+    grain = load("log", (w, h), (0, 0, 1, .5)) @ np.array((.3, .59, .11), np.float32)
+    grain = np.clip(grain / grain.mean(), .5, 1.5)[..., None]
+    up = np.linspace(1, 0, h, dtype=np.float32)[:, None] if TIP_UP else np.linspace(0, 1, h, dtype=np.float32)[:, None]
+    chips = clouds(w, h, ((2, 9), (3, 23), (7, 47)), 51)
+    runs = clouds(w, h, ((2, 17), (2, 41)), 52)
+    bark = np.clip((chips * .55 - up + .02) * 14, 0, 1)[..., None]
+    dark = (np.clip((runs - .56) * 6, 0, 1) * np.clip(1.15 - up * 1.3, 0, 1))[..., None] * .75
+    pale = np.array((226, 214, 192), np.float32) / 255 * grain ** .6
+    put("paletip", ((pale * (1 - dark) + np.array((52, 38, 30), np.float32) / 255 * dark) * (1 - bark) + np.array((116, 66, 38), np.float32) / 255 * grain * bark).astype(np.float32), relief=5, rough=.75)
     if (src / "skull.png").exists() or (src / "skull" / "tile.png").exists():
         drawing("skull", relief=5, rough=.65)
         drawing("burntskull", relief=5, rough=.65)

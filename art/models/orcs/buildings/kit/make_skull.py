@@ -204,7 +204,7 @@ mix.inputs[0].default_value = 1
 bone = stain.outputs["Color"]
 if OX:
     r.elements[0].position, r.elements[1].color, r.elements[2].position = .16, (.42, .30, .19, 1), .80
-    s.elements[0].position, s.elements[0].color, s.elements[1].position, s.elements[1].color = .30, (.50, .36, .21, 1), .50, (.80, .71, .55, 1)
+    s.elements[0].position, s.elements[0].color, s.elements[1].position, s.elements[1].color = .40, (.40, .25, .12, 1), .58, (.76, .64, .45, 1)
 
     def step(what, low, high):
         m = N("ShaderNodeMapRange")
@@ -242,7 +242,7 @@ if OX:
         at.inputs["Location"].default_value, at.inputs["Rotation"].default_value, at.inputs["Scale"].default_value = place, (0, 0, turn), half
         L(geo.outputs["Position"], at.inputs[0])
         L(at.outputs[0], by.inputs[0])
-        return step(by.outputs["Value"], .98, 1.14)
+        return step(by.outputs["Value"], 1.08, 1.24)
 
     speck = math_("MINIMUM", speck, math_("MAXIMUM", within((0, -.42, -.50), (.075, .20, .21)), step(xyz.outputs[1], -.355, -.375)))
     for e in (-1, 1):
