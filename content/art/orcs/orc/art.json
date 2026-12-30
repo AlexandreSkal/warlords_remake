@@ -289,6 +289,153 @@
         }
       ],
       "title": "Sword"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:01.836Z",
+          "author": "claude",
+          "note": "One Tripo run; a spike behind the cap taken away in Blender; cloth on the right wrist only, as in the concept",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1034113,
+              "sha256": "57f45a9b07cc804da7de26e8c7eadefc9eb85663e7eee7097825f298c43bf4fc"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1952421,
+              "sha256": "4d61f63bd8b50350f9dcb772c3e81a67455e135d756a6a0d86ea39e356886911"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19989528,
+              "sha256": "3ddfd77c8636b1ad59ab8bd310929f23432f5c34155af34fd282041675973e4f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c712-d93b-7090-b181-01451328408b"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:02.024Z",
+          "author": "claude",
+          "note": "Solid after the outline of the approved views, no credits",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943152,
+              "sha256": "3b0023dc5ffd08ef44d4b06395aba52e6e54b6c7baf9d57ecebf8994916d2056"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15335728,
+              "sha256": "b3fb429a2206e7c039b4182e3d9d64885d1d5c76b37d609ba80b7c118c9144d8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/orc/light/make_sword.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:21:02.146Z",
+          "author": "claude",
+          "note": "5,828 of 6,000 triangles: body 5,440, sword 388",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1029715,
+              "sha256": "ba208f51ac514761ddd9ecf8a45d9f6c3c7ade6cbfa435ecc4d931bd8ab65ca4"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1844748,
+              "sha256": "04efaf9188e75eb30dd9f5f5e8d2f183f0badd135fe8bb57061ab5eff9cc19cd"
+            },
+            {
+              "name": "sword-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1947596,
+              "sha256": "2385d4cfe98134d1ebe065cf850211005e71c710b6abdca0c6d227c9a92832d8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18275588,
+              "sha256": "6b978df2b7606f39c5b2fd472b2a233c5eff51aaf01dac365ca778448d7d1a58"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4592012,
+              "sha256": "2ac2fc8a2535f2f4a0c3a70fb9b059ddebe688cc6649690dc0b42549c126429f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_sword.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

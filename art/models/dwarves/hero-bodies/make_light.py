@@ -1,10 +1,11 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048] [tusks=y,z,radius,gain]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
-the cloth of the team gets the blue of the race. A weapon is reduced as it is and keeps its place, head at -Y.
+the cloth of the team gets the blue of the race. `tusks`: in a ball on the front of both sides, y off the middle, more triangles
+are left, and above its middle a triangle is all tusk or all cheek (Orc, T668). A weapon is reduced as it is and keeps its place, head at -Y.
 Axes: front +X, up +Z. Writes <piece>-light.glb and .blend, prints STATS.
 """
 import os
@@ -13,6 +14,7 @@ import sys
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../dwarf-infantry/light'))
 from bake import _pixels, bake_from_high, export, load_high, unwrap
@@ -21,7 +23,7 @@ args = sys.argv[sys.argv.index('--') + 1:]
 blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
 start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
 seam = float(next((a[7:] for a in args if a.startswith('unwrap=')), 60))  # lower where two parts share texels, as thin reins did with the chest of a horse (T635)
-src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size='))]
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size=', 'tusks='))]
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
@@ -72,6 +74,23 @@ class Stretch:
         q = self.centre + (p - self.centre) * (1 / k if back else k)[:, None]; q[:, self.axis] = old if back else np.interp(t, self.at, self.to); return q
 
 
+class Ball:
+    """Swell what lies in a ball, and undo it: it keeps more triangles."""
+    def __init__(self, centre, radius, gain):
+        t = np.linspace(0, 1, 2001); self.c, self.r = np.array(centre), t * radius; self.to = self.r * (1 + (gain - 1) * (1 - t * t * (3 - 2 * t))); assert (np.diff(self.to) > 0).all(), 'gain too large'
+
+    def go(self, p, back=False):
+        d = p - self.c; r = np.linalg.norm(d, axis=1); a, b = (self.to, self.r) if back else (self.r, self.to); near = (r < a[-1]) & (r > 1e-9); k = np.ones(len(p)); k[near] = np.interp(r[near], a, b) / r[near]; return self.c + d * k[:, None]
+
+
+def texels(t, uv, margin=2):
+    """The part of the picture a triangle covers, with some texels of margin."""
+    q = np.array([uv[i].uv for i in t.loops]) * size; x0, y0 = np.maximum(np.floor(q.min(0)).astype(int) - 3, 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 3, size)
+    gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); inside = np.ones(gx.shape, bool); e = np.roll(q, -1, 0) - q; turn = np.sign(e[0, 0] * e[1, 1] - e[0, 1] * e[1, 0])
+    for k in range(3): inside &= turn * (e[k, 0] * (gy - q[k, 1]) - e[k, 1] * (gx - q[k, 0])) > -margin * np.hypot(*e[k])
+    return slice(y0, y1), slice(x0, x1), inside
+
+
 def move(f):
     p = np.empty(len(low.data.vertices) * 3); low.data.vertices.foreach_get('co', p)
     low.data.vertices.foreach_set('co', f(p.reshape(-1, 3)).ravel()); low.data.update()
@@ -83,10 +102,16 @@ if body:
     p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4]
     warps = [*([Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand.mean(0)[0], 0, hand.mean(0)[2]))] if len(hand) else []),  # a horse has none (T607)
              Stretch(2, [(Z(.77), 1), (Z(.85), HEAD)], (head[0], 0, 0))]
+balls = []
+for a in args:
+    if a.startswith('tusks='):
+        y, z, radius, gain = map(float, a[6:].split(',')); v = np.array([v.co for v in low.data.vertices])
+        for o in (1, -1): k = np.hypot(v[:, 1] - o * y, v[:, 2] - z) < radius / 3; balls.append(Ball((v[k, 0].max() - radius / 4, o * y, z), radius, gain))
+warps = balls + warps
 for q in warps: move(q.go)
 m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)
 bpy.ops.object.modifier_apply(modifier='d')
-for q in warps[::-1]: move(lambda v: q.go(v, True))
+for q in warps[::-1]: move(lambda v, q=q: q.go(v, True))
 c = np.array([q.center for q in low.data.polygons]); r = (c[:, 2] - bottom) / H
 if body: print('triangles: head', int((r > .82).sum()), 'hands', int((abs(c[:, 1]) > .385).sum()), 'legs', int((r < .25).sum()), 'all', len(c))
 bm = bmesh.new(); bm.from_mesh(low.data); bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges); bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -108,15 +133,27 @@ if fur:
     for t in low.data.loop_triangles:
         c = np.mean([low.data.vertices[i].co for i in t.vertices], 0)
         if not (fur[0] < (c[2] - bottom) / H < fur[1] and abs(c[1]) > .105): continue
-        q = np.array([uv[i].uv for i in t.loops]) * size; x0, y0 = np.maximum(np.floor(q.min(0)).astype(int) - 3, 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 3, size); count += 1
-        gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); inside = np.ones(gx.shape, bool); e = np.roll(q, -1, 0) - q; turn = np.sign(e[0, 0] * e[1, 1] - e[0, 1] * e[1, 0])
-        for k in range(3): inside &= turn * (e[k, 0] * (gy - q[k, 1]) - e[k, 1] * (gx - q[k, 0])) > -2 * np.hypot(*e[k])  # two texels of margin
-        here[y0:y1, x0:x1] |= inside
+        y, x, inside = texels(t, uv); here[y, x] |= inside; count += 1
     for k in PICTURES: i = picture(k); a = _pixels(i); a[here] = far[k][here]; i.pixels.foreach_set(a.ravel()); i.update(); i.pack()
     print('fur baked from farther out:', count, 'triangles')
 
-img = next(i for i in bpy.data.images if i.name.endswith('_color')); a = _pixels(img); c = a[..., :3].copy()
+img = next(i for i in bpy.data.images if i.name.endswith('_color')); a = _pixels(img)
+if balls:                                                       # rays of the cheek met the tusk before it, and the other way round
+    uv = low.data.uv_layers.active.data; low.data.calc_loop_triangles(); count = 0; was = a.copy()
+    skin = next(n for n in high.data.materials[0].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].links[0].from_node.image; hp, hs = _pixels(skin), skin.size[0]; far_uv = high.data.uv_layers.active.data
+    def is_tusk(at):                                            # what the nearest place of the high model is
+        f = high.data.polygons[high.closest_point_on_mesh(at)[3]]; u = np.mean([far_uv[i].uv for i in f.loop_indices], 0); p = hp[int(u[1] * hs) % hs, int(u[0] * hs) % hs]; return p[0] > p[1] * 1.10
+    todo = []
+    for t in low.data.loop_triangles:
+        m = np.mean([low.data.vertices[i].co for i in t.vertices], 0)
+        if any(np.linalg.norm(m - q.c) < q.r[-1] * .6 and m[2] > q.c[2] for q in balls): todo.append((sum(is_tusk(Vector(m * .5 + k * .5)) for k in (*(np.array(low.data.vertices[i].co) for i in t.vertices), m)) > 2, t))
+    for tusk, t in sorted(todo, key=lambda v: v[0]):             # the tusks last: they share the edges
+        y, x, inside = texels(t, uv, .7); p = was[y, x, :3]; good = p[..., 0] > p[..., 1] * 1.10 if tusk else p[..., 0] < p[..., 1] * 1.08; odd = inside & ~good
+        if odd.any() and (inside & good).any(): a[y, x, :3] = np.where(odd[..., None], np.median(p[inside & good], 0), a[y, x, :3]); count += 1
+    print('tusks: triangles put right', count)
+c = a[..., :3].copy()
 blue = np.clip((c[..., 2] - np.maximum(c[..., 0], c[..., 1]) * 1.25) / .06, 0, 1); sure = blue > .9
+if balls: img.pixels.foreach_set(a.ravel()); img.update(); img.pack()
 if body and sure.sum() > 1000:
     grey = c @ np.array([.3, .59, .11], np.float32)
     fold = np.clip(grey / grey[sure].mean(), .35, 1.7)[..., None]
