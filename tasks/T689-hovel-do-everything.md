@@ -56,6 +56,7 @@ Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looke
 | Solid, work, checks | 12,560 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 16 of 45,704 rays |
 | Construction stages | v001 refused: the straw sheaves read as logs. v002 (loose stalks; also a smeared wall, flat stones, a tan shield) approved by the reviewer |
 | 3D, film | v001 of each, reviewed after the stages |
-| Card, Unreal | next |
+| Card | `picture/card` v001 approved by the reviewer, in the game |
+| Unreal | next: `/Game/Warlords/Hovel`, its own ruin (`ruin` in `hovel.py`) |
 
 VFX: none, it has no attack and no spells.
