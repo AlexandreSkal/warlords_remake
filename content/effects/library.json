@@ -179,6 +179,26 @@
       ],
       "games": {}
     },
+    "gaze": {
+      "name": "Gaze that turns to stone",
+      "state": "made",
+      "units": [
+        "orcs/titan-orc"
+      ],
+      "tells": "Whose eyes strike, whom, and who has turned to stone.",
+      "ours": [
+        "Both eyes of the lizard flare red while it winds up. The shot is a narrow pale streak from the eyes to where it is now, with stone dust that drifts out of it; at the target a short pale flash, dust and chips.",
+        "Who dies of it leaves no body and no blood: stones as tall as he was stand for a moment, then fall into a heap no wider than he was.",
+        "The same look as the approved concept of the Basilisk, at half the size for him when he is in the game. In WBC2 both throw a pink bolt and leave grey stones; damage, speed and range are the ones of the rules."
+      ],
+      "clips": [
+        {
+          "file": "gaze",
+          "label": "On earth elementals, by the rules"
+        }
+      ],
+      "games": {}
+    },
     "breath": {
       "name": "Dragon breath",
       "state": "made",
@@ -210,7 +230,8 @@
       "units": [
         "dwarves/ballista",
         "dwarves/dwarf-crossbow",
-        "dwarves/tower-dwarf"
+        "dwarves/tower-dwarf",
+        "orcs/goblin-tower"
       ],
       "tells": "Where the shots come from and how many.",
       "ours": [

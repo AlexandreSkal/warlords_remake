@@ -35,11 +35,14 @@ effects of `orcs/wolfrider`, approved by the agent `art-reviewer` in the place o
 ## Progress
 
 - [x] Reuse check (reviewer: pass)
-- [ ] High detail
-- [ ] Light model
-- [ ] Rig
-- [ ] Animation
+- [x] High detail: `model/{body,wolf,sword,shield}` v001; `model/tack` v001 refused (fur like wood grain, a strap end through the hide), v002 and v003 approved
+- [x] Light model: v001 refused with the tack, v002 and v003 approved
+- [x] Rig: `rig/body` v001 refused (shield through his thigh, chest strap broke in the howl, fur through the hide), v002 approved with `model/assembled` v002
+- [x] Animation: idle, walk, run, attack, idle-howl v002 approved. Death v001 refused (the dead wolf hovered), v002 refused (the loose sword went through his leg), v003 approved
 - [ ] Unreal
 - [x] Voice: `voice/lines` v001 (reviewer: pass; no person heard it. "Good dog!" may be another text)
-- [ ] Picture
-- [ ] Effects
+- [x] Picture: `picture/card` v001 (reviewer: pass), in the game
+- [x] Effects: none to make. His blow is a plain cut, which needs no effect of its own; WBC2 shows only the skull of Disease over the enemy he struck, after an upgrade,
+  the same for Zombie, Goblin and Wolfrider: a mark of the rule, not of this unit
+
+One Tripo run (the wolf). The riding kit learned `tall`, `level`, `elbow`, `jaw`, `face`, `brush`, `guard`, `skin`, `clear`, `trunk` and `GAIT`, all off for the other riders.

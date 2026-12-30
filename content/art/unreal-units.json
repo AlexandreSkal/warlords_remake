@@ -652,6 +652,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Ogre/BP_OgreUnit",
+      "name": "BP_OgreUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5951,
+      "vertices": 5758,
+      "farVertices": 452,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 100
+        },
+        {
+          "clip": "Run",
+          "speed": 304
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Peasant/BP_PeasantUnit",
       "name": "BP_PeasantUnit",
       "meshes": 1,
@@ -971,6 +998,33 @@
         {
           "clip": "Run",
           "speed": 356
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Wolfrider/BP_WolfriderUnit",
+      "name": "BP_WolfriderUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 35,
+      "topBone": "root",
+      "triangles": 5883,
+      "vertices": 5659,
+      "farVertices": 456,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 588,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 125
+        },
+        {
+          "clip": "Run",
+          "speed": 606
         }
       ],
       "movingClips": []

@@ -23,6 +23,8 @@ _pieces = work.Plan.pieces
 def pieces(self, p):
     if getattr(p, "at", None) is None:
         return _pieces(self, p)
+    if getattr(p, "way", None) is not None:   # comes from there; (0, 0, 0): simply there (T687)
+        return [(p, p.at, p.way, .014)]
     if getattr(p, "rise", 0):                 # earth that is heaped up from below
         return [(p, p.at, (0, 0, -p.rise), .03)]
     return [(p, p.at, (0, 0, 1.0 if p.phase == "wall" else .5), .018)]
@@ -31,7 +33,38 @@ def pieces(self, p):
 work.Plan.pieces = pieces
 import site_orcs  # noqa: E402
 
-work.scaffold, work.crane_pieces, work.stock = site_orcs.scaffold, site_orcs.crane_pieces, site_orcs.stock
+_plan = work.Plan.__init__
+
+
+def plan(self, b):
+    _plan(self, b)
+    self.leave = getattr(b, "leave", None)    # hours when the scaffold goes, for a building with pieces in its place
+    self.decks = getattr(b, "decks", None)    # hours when its decks go up, one after the other
+    site_orcs.GOODS = getattr(b, "goods", "hides")
+
+
+work.Plan.__init__ = plan
+work.scaffold, work.crane_pieces = site_orcs.scaffold, site_orcs.crane_pieces
+_crane_for, _now = work.crane_for, []
+
+
+def crane_for(b, plan, high=None):
+    """A design may set its own crane (`b.crane`: at, hook, head, put and over of its eight loads, cargo), stock and pieces of the work alone."""
+    _now[:] = [b]
+    own = getattr(b, "crane", None)
+    if not own:
+        return _crane_for(b, plan, high)
+    C = work.Crane(own["at"], own["hook"], own["head"], plan.height)
+    C.put, C.over, C.cargo = list(own["put"]), list(own["over"]), own.get("cargo")
+    return C
+
+
+def stock(at, wall):
+    b = _now[0]
+    return (getattr(b, "stock", None) or site_orcs.stock)(at, wall) + list(getattr(b, "while_working", ()))
+
+
+work.crane_for, work.stock = crane_for, stock
 
 _seen = work.seen
 
@@ -44,6 +77,7 @@ def seen(faces, tree):
     up = Vector((0, 0, 1))
     for i, f in enumerate(faces):
         n = f.normal()
+        keep[i] = keep[i] or getattr(f, "stay", False)
         if not keep[i] and n[2] > .2 and len(f.co) <= 8:
             w = mix[:, :len(f.co)]
             spots = w / w.sum(1, keepdims=True) @ f.co + n * .008
@@ -63,7 +97,7 @@ def seen(faces, tree):
     twins = {}                                # a strand seen from one side keeps its other side too: the rays are few, the match has many cameras
     for i, f in enumerate(faces):
         if len(f.co) == 3:
-            twins.setdefault(tuple(sorted(map(tuple, f.co.round(4)))), []).append(i)
+            twins.setdefault(tuple(sorted(map(tuple, (f.co if f.no is None else f.co - f.normal() * .004).round(2)))), []).append(i)
     for same in twins.values():
         if len(same) > 1 and any(keep[i] for i in same):
             for i in same:
@@ -72,12 +106,23 @@ def seen(faces, tree):
 
 
 work.seen = seen
+_shade = work.shade
+
+
+def shade(faces, tree, reach=1.8):
+    return [t * getattr(f, "tint", 1.0) for t, f in zip(_shade(faces, tree, reach), faces)]
+
+
+work.shade = shade
 
 if __name__ == "__main__":
     i = sys.argv.index("--") + 1
     what = sys.argv.pop(i)
     if what == "work":
         work.main()
+    elif what == "ruin":
+        import ruin
+        ruin.main()
     elif what == "show":
         import show
         show.main()

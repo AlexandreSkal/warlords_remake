@@ -1094,6 +1094,8 @@ bool FWarBannersTest::RunTest(const FString&)
 WAR_TEST(FWarStyleTest, "Buildings.Style")
 bool FWarStyleTest::RunTest(const FString&)
 {
+	TestEqual(TEXT("the model of a building is named after it"), WarBuildingLook::AssetName(TEXT("Trading Post")), FString(TEXT("TradingPost")));
+	TestEqual(TEXT("without the apostrophe, which no asset may have (T688)"), WarBuildingLook::AssetName(TEXT("Shaman's Hut")), FString(TEXT("ShamansHut")));
 	const auto Name = [](FName Type, int32 Level, const TCHAR* Style) { return WarBuildingLook::ClassOf(Type, Level, FName(Style))->GetName(); };
 	TestEqual(TEXT("the owner plays with the original base (2026-12-25)"), WarBuildingLook::StyleOf(TEXT("dwarves")), FName(TEXT("wbc2")));
 	TestTrue(TEXT("a race without styles has none"), WarBuildingLook::StyleOf(TEXT("daemons")).IsNone());

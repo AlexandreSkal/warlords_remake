@@ -25,10 +25,10 @@ enum class EWarShock : uint8 { Ring, Creep };
 enum class EWarBlood : uint8 { Red, Black, Green };
 
 /** The colour of what a mage throws; the material knows it by its number (T607). */
-enum class EWarMagic : uint8 { Blue, White, Black };
+enum class EWarMagic : uint8 { Blue, White, Black, Red, Pale };
 
 /** The colour of the light of a spell; the material knows it by its number (T662). */
-enum class EWarGlow : uint8 { Blue, Gold, Violet, Ember, White };
+enum class EWarGlow : uint8 { Blue, Gold, Violet, Ember, White, Red };
 
 /** One puff as it is born. A Jet is a whole breath, from its first flame to the last: Speed is its way in cm, Falls how
  * many seconds it pours and Strength its length in parts of the 8 m its film shows. A Billow is a ball of fire that boils and turns to smoke.
@@ -50,6 +50,14 @@ struct FWarPuff
 	float Grown = 100.f;                 // and at its end
 	float Strength = 1.f;
 	float Age = 0.f;                     // seconds it has lived already, for a steady stream
+};
+
+/** A beast whose look is its shot: only how it is drawn (`gaze` in content/effects/settings.json). */
+struct FWarGazer
+{
+	float Size = 1.f;                           // of the streak and its flash; 1 is as wide as a man's breast
+	float Aside = 0.f;                          // cm from the middle of its head to each eye
+	FVector2f Drawn = FVector2f::ZeroVector;    // cm ahead and up: its eyes while the head is drawn back
 };
 
 /**
@@ -81,6 +89,8 @@ public:
 	EWarBlood BloodOf(const UWarBody& Body) const;
 	/** The colour of the magic of a type, from the settings. */
 	EWarMagic MagicOf(FName Type) const;
+	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
+	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
 	int32 Lights() const { return Flashes.Num(); }
 
@@ -175,6 +185,7 @@ private:
 	TArray<TWeakObjectPtr<AActor>> Fallen; // oldest first
 	TMap<FName, EWarBlood> BloodOfRace, BloodOfUnit;
 	TMap<FName, EWarMagic> MagicOfUnit;
+	TMap<FName, FWarGazer> Gazers;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
 	TArray<FCrumbling> Crumbles;
