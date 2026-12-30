@@ -1,7 +1,7 @@
 ---
 id: T687
 title: Prison of the Orcs, from the approved sides to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T687-prison-do-everything
@@ -67,6 +67,5 @@ building. `vfx/attack` stays empty.
 
 ## Done and next
 
-Done: stages, high and light model, construction film, card, the game. No effect to make. Next, for the owner: look at it in the game and mark the step
-`game`; judge whether the colour of the side, seen only inside the ring of logs, is enough in a full base. Small remarks of the reviewers left as
-they are: cages darker than the concept, clay faceted from close by, tall crane, the last eighth of the film is still, flat facets on a cage of the ruin.
+Approved by the owner on 2026-12-30, step `game` marked. Done: stages, high and light model, construction film, card, the game. No effect to make.
+Small remarks of the reviewers left as they are: cages darker than the concept, clay faceted from close by, tall crane, the last eighth of the film is still, flat facets on a cage of the ruin.
