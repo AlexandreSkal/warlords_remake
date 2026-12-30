@@ -1,7 +1,7 @@
 ---
 id: T644
 title: Etheria as a war map in the way of WBC2, with castles, banners and what can be attacked
-status: review
+status: done
 implementer: claude      # session opened by the owner, 2026-12-29
 reviewer: claude
 branch: claude/T644-etheria-war-map
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 2
 attempts: 2
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Open /world/provinces, attack a few provinces and say if banners, stars, sword and the new map stay
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -52,3 +52,5 @@ visible, and a map that still is a map but more real and less cartoon.
 ## Review
 
 No independent critic ran.
+
+The owner approved it on 2026-12-30 ("Gostei pode levar"); taken into the game in T659.

@@ -54,6 +54,12 @@ The rules of a match. The server decides; clients see what is replicated.
   `warlords.WeatherVolume 0.5`. It plays the rain too, and a thunder after each flash: near ones soon and loud (T547).
   In a match rain begins and ends by chance (T555): `FWarTestWorld` and `-WarSky=fine`, which the scripts of pictures
   pass, keep it fine, for rain changes Combat. `-WarSeed` brings the same weather again.
+- `Campaign/` (T659): `FWarEtheria` has the provinces of `content/world/etheria.json`, their shapes and the rules of who takes what, without
+  a screen; `UWarCampaign` is the map over the start menu and, in a match opened with `?Province=<id>`, waits for `UWarVictory`: a victory
+  takes the province, then the other races move, also after a defeat. Saved in `Saved/Campaign.json`; a run with `-unattended` uses
+  `CampaignOfChecks.json`. Drawn by `Hud/SWarCampaignMap`, the page around it is `Hud/SWarCampaign.cpp`. Chances, colours and battlefield:
+  `content/world/etheria/campaign.json`; a province can name its own map with `battlefield` in `etheria.json`. Check:
+  `unreal/scripts/play_match.sh --campaign <folder>`; in its steps `tap province-<id>` clicks on a province.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns

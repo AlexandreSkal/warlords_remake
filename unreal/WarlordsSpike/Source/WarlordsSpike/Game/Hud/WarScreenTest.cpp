@@ -3,6 +3,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Buildings/WarWallShooters.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Computer/WarVictory.h"
@@ -1306,6 +1307,58 @@ bool FWarScreenStartTest::RunTest(const FString&)
 		Do(EKeys::I, [&] { Screen.SwitchCheat(EWarCheat::Instant); });
 		TestFalse(TEXT("and on again"), Screen.HasCheat(EWarCheat::Instant));
 		Screen.PressKey(EKeys::Escape);
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenCampaignTest, "Hud.Screen.Campaign")
+bool FWarScreenCampaignTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarCampaign& Now = Screen.Campaign();
+		Now.File = FPaths::ProjectIntermediateDir() / TEXT("CampaignOfTheScreenTest.json");
+		IFileManager::Get().Delete(*Now.File);
+		FString Went;
+		Screen.Start().Ask(TEXT("L_Match"), false, [&](const FString&, const FString& Options) { Went = Options; });
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click) { bKeys ? (void)Screen.PressKey(Key) : Click(); };
+		Do(EKeys::C, [&] { Screen.Start().OpenCampaign(); });
+		TestTrue(TEXT("the map opens over the menu"), Now.IsOpen() && Screen.Start().IsAsking());
+		Do(EKeys::Escape, [&] { Now.Close(); });
+		TestTrue(TEXT("and closes again, to the menu"), !Now.IsOpen() && !Screen.IsMenuOpen() && Screen.Start().IsAsking());
+		Do(EKeys::C, [&] { Screen.Start().OpenCampaign(); });
+		Do(EKeys::R, [&] { Now.NextRace(); });
+		TestEqual(TEXT("the other race"), Now.Race(), TEXT("Humans"));
+		Do(EKeys::R, [&] { Now.NextRace(); });
+		for (int32 Index = 0; Index < int32(EWarMapView::Count); ++Index)
+		{
+			const EWarMapView What = EWarMapView(Index);
+			const bool bWas = Now.Shows(What);
+			const FKey Keys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six};
+			Do(Keys[Index], [&] { Now.Switch(What); });
+			TestTrue(FString(War::Words(What)) + TEXT(" can be switched"), Now.Shows(What) != bWas);
+		}
+		Do(EKeys::V, [&] { Screen.OpenViews(true); });
+		TestTrue(TEXT("the small menu"), Screen.ShowsViews());
+		Do(EKeys::Tab, [&] { Now.PointAt(Now.Table().Realms()[0].Race); });
+		TestEqual(TEXT("the lands of a race"), Now.Pointed(), Now.Table().Realms()[0].Race);
+		Do(EKeys::Equals, [&] { Now.Eye.Zoom(1.5); });
+		TestTrue(TEXT("nearer"), Now.Eye.Near > 1.4);
+		Do(EKeys::Zero, [&] { Now.Eye.Whole(); });
+		TestTrue(TEXT("the whole map"), Now.Eye.Near == 1.0);
+		TestFalse(TEXT("the keys of the menu and the match rest"), Screen.PressKey(EKeys::O) || Screen.PressKey(EKeys::H));
+		Do(EKeys::Enter, [&] { Now.Attack(); });
+		TestTrue(TEXT("nothing to attack yet"), Now.IsOpen() && Went.IsEmpty());
+		Do(EKeys::Period, [&] { Now.Choose(Now.Targets()[0]); });
+		TestTrue(TEXT("a province to attack"), Now.WhyNot().IsEmpty());
+		const FString Id = Now.Table().Provinces()[Now.Chosen()].Id;
+		Do(EKeys::N, [&] { Now.StartAnew(); });
+		TestTrue(TEXT("a new campaign asks first"), Now.AsksAnew());
+		Do(EKeys::Enter, [&] { Now.Attack(); });
+		TestTrue(TEXT("the battle for it begins"), Went.Contains(TEXT("Province=") + Id) && !Now.IsOpen() && !Screen.Start().IsAsking());
+		IFileManager::Get().Delete(*Now.File);
 	}
 	return true;
 }

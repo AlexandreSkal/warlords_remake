@@ -503,7 +503,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -540,6 +540,55 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T11:59:06.523Z",
+          "author": "claude",
+          "note": "In the Unreal game (T658): in-game.png on guard; in-match.png and in-game.mp4: the leap with a spin on a red Berserker; convert.mp4: roars and takes a red Armory",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1575659,
+              "sha256": "12f0745865240ef51fef9030af88a6bf8c3f042c976c35441d5168ecdef2baec"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1862867,
+              "sha256": "756765afad416e1c0be23692f168faea8f4ecebc49d5bb284ed831600fa626fe"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1255337,
+              "sha256": "0f22799ae5921beca577525f0cfaea1f8ff98d171e14c074f815567535082805"
+            },
+            {
+              "name": "convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 575145,
+              "sha256": "f731504bc32f3d409c7cc5b48c8835196ff676ae0bb223d194659e4f773f1fcf"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/reaver.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; seen standing, fighting and dying or striking in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -607,8 +656,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -726,8 +775,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -831,8 +880,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -936,8 +985,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1055,8 +1104,8 @@
       ]
     },
     "animation/convert": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1174,8 +1223,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1326,6 +1375,16 @@
     },
     "blender": {
       "done": "2026-12-30T01:56:09.350Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "animation": {
+      "done": "2026-12-30T11:44:48.998Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "unreal": {
+      "done": "2026-12-30T11:59:06.757Z",
       "by": "claude",
       "concept": "v002"
     }

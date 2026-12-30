@@ -278,6 +278,6 @@ shaft(False)
 shaft(True)
 stone()
 shock()
-for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone")):
+for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone")):
     shape(each, wears)
 print("effects made")

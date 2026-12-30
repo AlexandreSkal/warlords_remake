@@ -8,7 +8,7 @@
 
 inside/tripo/tripo-far-sober.png is the land, seen as real and already on the provinces. war/ holds what Tripo Studio drew:
 warmap.png (a drawn map on a table, of which only sheet and table are used), castles.png (on magenta), banners.png and
-sword.png (transparent). Writes content/world/etheria/war/: map.jpg, castle-<race>.webp, banner-<race>.webp, sword.webp.
+sword.png (transparent). Writes content/world/etheria/war/: map.jpg, castle-<race>.png, banner-<race>.png, sword.png and star.png: PNG, because Unreal reads no WebP.
 """
 import sys
 from pathlib import Path
@@ -177,6 +177,19 @@ def without_magenta(picture):
     return np.dstack([colour, alpha * 255]).round().astype(np.uint8)
 
 
+def star():
+    """What glitters on a province that can be attacked, for the game; the Hub draws its own as SVG."""
+    size, big = 64, 256
+    ys, xs = (np.mgrid[0:big, 0:big] - (big - 1) / 2) / (big / 2) * 1.75
+    ray = np.clip((1.7 - np.abs(xs) - np.abs(ys)) / 1.7, 0, 1)
+    cross = np.abs(xs * ys) < 0.02 * ray ** 0.5
+    glow = np.exp(-(np.hypot(xs, ys) / 0.62) ** 2) * 0.6
+    alpha = np.maximum(cross * (ray > 0), glow)
+    middle = np.exp(-(np.hypot(xs, ys) / 0.35) ** 2)[..., None]
+    colour = np.array([255, 214, 60]) * (1 - middle) + np.array([255, 250, 220]) * middle
+    return Image.fromarray(np.dstack([colour, alpha * 255]).round().astype(np.uint8)).resize((size, size), Image.LANCZOS)
+
+
 def main(folder):
     out = content / "war"
     out.mkdir(exist_ok=True)
@@ -192,11 +205,12 @@ def main(folder):
                                 ("banner", np.asarray(Image.open(war / "banners.png").convert("RGBA")), 180)):
         for race, cut in cells(picture):
             cut.thumbnail((tall, tall), Image.LANCZOS)
-            standing(cut).save(out / f"{kind}-{race}.webp", quality=88, method=4)
+            standing(cut).save(out / f"{kind}-{race}.png", optimize=True)
     sword = Image.open(war / "sword.png").convert("RGBA")
     sword = sword.crop(sword.getchannel("A").point(lambda value: 255 * (value > 20)).getbbox())
     sword.thumbnail((260, 260), Image.LANCZOS)
-    standing(sword).save(out / "sword.webp", quality=88, method=4)
+    standing(sword).save(out / "sword.png", optimize=True)
+    star().save(out / "star.png", optimize=True)
 
 
 if __name__ == "__main__":

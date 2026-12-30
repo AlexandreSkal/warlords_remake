@@ -1,5 +1,6 @@
 // The menu the game begins with (T330): SWarScreen::StartMenu.
 #include "Framework/Application/SlateApplication.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
@@ -29,6 +30,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 	const auto Row = [this](FWords Text, TFunction<void()> Do, float High = 42.f, float Pixels = 18.f) { return SNew(SBox).HeightOverride(High)[PlainButton(MoveTemp(Text), Pixels, MoveTemp(Do))]; };
 
 	const TSharedRef<SScrollBox> List = SNew(SScrollBox);
+	List->AddSlot().Padding(0.f, 3.f, 8.f, 14.f)[Named(TEXT("campaign"), Row([] { return FString(TEXT("Campaign of Etheria (C)")); }, [Menu] { Menu->OpenCampaign(); }, 58.f, 22.f))];
 	for (int32 Index = 0; Index < MostLayouts; ++Index)
 	{
 		List->AddSlot().Padding(0.f, 3.f, 8.f, 3.f)
@@ -75,7 +77,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 			ShownWhen([Menu] { return Menu->Now().bOwn; }, SNew(SBox).WidthOverride(130.f).Padding(FMargin(8.f, 0.f, 0.f, 0.f))[Row([] { return FString(TEXT("Delete")); }, [Menu] { Menu->Forget(); })])
 		];
 
-	return ShownWhen([Menu] { return Menu->IsAsking(); },
+	return ShownWhen([this, Menu] { return Menu->IsAsking() && !Screen->Campaign().IsOpen(); },
 		SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"))).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.75f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[

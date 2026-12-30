@@ -8,8 +8,8 @@
   "unitId": "bko0",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -48,8 +48,8 @@
       "title": "Fiel: Salão Aberto de Couro"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -146,8 +146,8 @@
       ]
     },
     "concept/level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -237,8 +237,8 @@
       ]
     },
     "concept/level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -328,8 +328,8 @@
       ]
     },
     "concept/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -363,8 +363,8 @@
       ]
     },
     "views/level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -419,8 +419,8 @@
       ]
     },
     "concept/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -454,8 +454,8 @@
       ]
     },
     "views/level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -510,8 +510,8 @@
       ]
     },
     "upgrade/to-level-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -550,8 +550,8 @@
       "title": "Orchold Level 2"
     },
     "upgrade/to-level-3": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -590,8 +590,8 @@
       "title": "Orchold Level 3"
     },
     "upgrade/to-level-4": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -630,8 +630,8 @@
       "title": "Orchold Level 4"
     },
     "upgrade/to-level-5": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -668,6 +668,18 @@
         }
       ],
       "title": "Orchold Level 5"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:48.664Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:48.774Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }

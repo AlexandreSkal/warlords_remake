@@ -12,6 +12,7 @@
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
@@ -153,6 +154,10 @@ void AWarGameMode::StartPlay()
 	}
 	// The computer plays all sides but the first; from this one on with L_Match?Computers=1.
 	FirstComputer = UGameplayStatics::GetIntOption(OptionsString, TEXT("Computers"), 2);
+	if (UGameplayStatics::HasOption(OptionsString, TEXT("Province"))) // a battle of the campaign (T659)
+	{
+		GetWorld()->GetSubsystem<UWarCampaign>()->Fight(UGameplayStatics::ParseOption(OptionsString, TEXT("Province")), UGameplayStatics::ParseOption(OptionsString, TEXT("Race")));
+	}
 	// The player's hero is kept in Saved/SaveGames; ?Hero=none plays with a new one and saves nothing.
 	const FString Slot = UGameplayStatics::HasOption(OptionsString, TEXT("Hero")) ? UGameplayStatics::ParseOption(OptionsString, TEXT("Hero")) : TEXT("WarlordsHeroes");
 	const bool bSaves = Slot != TEXT("none");
@@ -226,6 +231,10 @@ void AWarGameMode::AskWhatToPlay()
 	{
 		UGameplayStatics::OpenLevel(this, FName(*(Map == Here ? Path : TEXT("/Game/Warlords/Maps/") + Map)), true, Options);
 	});
+	if (UGameplayStatics::HasOption(OptionsString, TEXT("Campaign")))
+	{
+		GetWorld()->GetSubsystem<UWarStartMenu>()->OpenCampaign();
+	}
 }
 
 FVector AWarGameMode::Parade(UWarMatch& Match, int32 Side, const FVector& At, int32 Each) const

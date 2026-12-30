@@ -287,7 +287,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -324,6 +324,48 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T11:59:06.824Z",
+          "author": "claude",
+          "note": "In the Unreal game (T658): in-game.png standing; in-match.png and in-game.mp4: strikes a red Dwarven Smith",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1606202,
+              "sha256": "7aec25463fd2c8a9acbdc06c47940420120df6e691d1b3a4d7bfff5c93df2ebd"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1864533,
+              "sha256": "d67dba007425a310e9867a14a876749bc46d86b37d5d04c0de25bc299805d3f6"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 458522,
+              "sha256": "54b24b8e30a2ea571cc964570a5e2e0b2faaf52a8dd3398fb83cf75d02f323c7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/thrall.json; L_Match, camera of the match"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Audit without warnings; seen standing, fighting and dying or striking in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -391,8 +433,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -454,8 +496,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -510,8 +552,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -615,8 +657,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -790,8 +832,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -942,6 +984,16 @@
     },
     "blender": {
       "done": "2026-12-30T01:56:09.521Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T11:44:49.152Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T11:59:06.998Z",
       "by": "claude",
       "concept": "v001"
     }

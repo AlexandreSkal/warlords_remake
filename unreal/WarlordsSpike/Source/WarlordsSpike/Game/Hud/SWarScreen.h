@@ -5,6 +5,7 @@
 
 class AWarScreen;
 class SConstraintCanvas;
+class SWarCampaignMap;
 struct FSlateBrush;
 struct FWarButton;
 struct FWarScreenArt;
@@ -90,6 +91,8 @@ private:
 	TSharedRef<SWidget> LevelChoice();
 	/** In SWarStartMenu.cpp. */
 	TSharedRef<SWidget> StartMenu();
+	/** In SWarCampaign.cpp. */
+	TSharedRef<SWidget> CampaignPage();
 	/** A rule of a test, switched by Do. Index: of EWarCheat. */
 	TSharedRef<SWidget> CheatButton(int32 Index, TFunction<bool()> On, TFunction<void()> Do, float Pixels);
 	TSharedRef<SWidget> Menu();
@@ -107,6 +110,7 @@ private:
 	AWarScreen* Screen = nullptr; // it removes this widget before it goes
 	const FWarScreenArt* Art = nullptr;
 	TSharedPtr<SConstraintCanvas> Canvas;
+	TSharedPtr<SWarCampaignMap> Etheria;
 	int32 OverButton = INDEX_NONE;
 	int32 OverCard = INDEX_NONE;
 	TArray<TWeakPtr<SWidget>> CardSpots, ButtonSpots;

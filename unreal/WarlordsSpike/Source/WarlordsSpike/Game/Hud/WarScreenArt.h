@@ -17,6 +17,8 @@ struct FWarScreenArt
 {
 	/** Pictures receives the textures, for the caller to keep alive. */
 	static TSharedRef<FWarScreenArt> Load(TArray<TObjectPtr<UTexture2D>>& Pictures);
+	/** A picture with its smaller versions, so that it does not break up in a small place; null when it cannot be read. CutOut: told whether its first corner is empty. */
+	static UTexture2D* ReadShrinking(const FString& File, bool* CutOut = nullptr);
 	/** The places of the layout at 1920 x 1080, by region. */
 	static TMap<FName, FBox2D> ReadLayout(const FString& File);
 	/** Where a region holds on when the screen is wider: 0 left, 0.5 the middle, 1 right. */
