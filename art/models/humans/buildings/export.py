@@ -52,6 +52,8 @@ def unreal(which, level, src, tex, art):
     if info["smoke"]:
         x, y, z = info["smoke"]
         b["smoke"] = fbx.faced(np.array((x, y, z))).tolist()
+        if info.get("smokeColour"):
+            b["smokeColour"] = info["smokeColour"]
         puffs, phase = [], []
         for i in range(10):
             q = [np.array((x + a * .1, y, z + c * .1, 0, -1, 0, (a + 1) / 2, (c + 1) / 2)) for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))]

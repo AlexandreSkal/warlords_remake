@@ -155,12 +155,17 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0):
-        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line."""
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, blunt=0.0):
+        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; blunt: a worn round tip, this part of its root.
+        n even: its picture is mirrored half way round, on an edge."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
         t = np.linspace(0, 1, k + 1)
+        if blunt:
+            t = np.concatenate([np.linspace(0, .92, k - 2), (.96, .987, 1)])
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
         rad = r * (1 - t) ** .75 * (1 + .06 * np.cos(t * 9))
+        if blunt:
+            rad = r * (1 - (1 - blunt) * t) * np.sqrt(np.maximum(1e-4, 1 - np.maximum(0, (t - .95) / .05) ** 2))
         rad[-1] = .01
         faces = tube(path, rad, n, "horn")
         long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))
@@ -328,8 +333,9 @@ class Building(base.Building):
                             s += wide * g.uniform(.75, 1.15)
                 self.put(mat, [h for f in faces for h in halves(f)], phase, at)
 
-    def straw_cone(self, c, r, z0, z1, rows=4, n=12, phase="roof", at=None):
-        """A bee hive of straw in rings with ragged lower edges, a horn grows out of its top."""
+    def straw_cone(self, c, r, z0, z1, rows=4, n=12, phase="roof", at=None, torn=False, hours=None):
+        """A bee hive of straw in rings with ragged lower edges, a horn grows out of its top. torn: loose strands hang out of every ring, as on
+        a roof seen from near; hours: from and to, for rings that come one after the other."""
         c = np.asarray(c, float)
         g = rnd(*c, r, z0)
         bulge = lambda t: r * (1 - t) ** .72  # noqa: E731
@@ -339,8 +345,8 @@ class Building(base.Building):
             ang = np.arange(n * 2 + 1) * math.tau / (n * 2)
             drop = g.uniform(.05, .30, n * 2 + 1) * (np.arange(n * 2 + 1) % 2 * .8 + .3)
             drop[-1] = drop[0]
-            h = z1 - z0
-            lo = np.stack([c[0] + np.cos(ang) * (bulge(t0) + .16), c[1] + np.sin(ang) * (bulge(t0) + .16), z0 + h * t0 - drop], 1)
+            h, over = z1 - z0, .30 if torn else .16
+            lo = np.stack([c[0] + np.cos(ang) * (bulge(t0) + over), c[1] + np.sin(ang) * (bulge(t0) + over), z0 + h * t0 - drop], 1)
             hi = np.stack([c[0] + np.cos(ang) * max(bulge(t1), .16), c[1] + np.sin(ang) * max(bulge(t1), .16), np.full(len(ang), z0 + h * t1 + .04)], 1)
             inn = lo * (1, 1, 1) - np.stack([np.cos(ang) * .3, np.sin(ang) * .3, np.full(len(ang), -.10)], 1)
             for i in range(n * 2):
@@ -350,7 +356,14 @@ class Building(base.Building):
                 u = ang[[i, i + 1, i + 1, i]] * r
                 faces.append(Face(f, np.stack([u, [.02, .02, 1.15, 1.15]], 1), no, "straw"))
                 faces.append(Face([inn[i], inn[i + 1], lo[i + 1], lo[i]], np.stack([u, [.0, .0, .12, .12]], 1), None, "straw"))
-            self.put("straw", faces, phase, at)
+                for _ in range((3 if k == 0 else 2) if torn else 0):
+                    s0 = g.uniform(0, .6)
+                    a, z = lo[i] + (lo[i + 1] - lo[i]) * s0 + UP * .03, lo[i] + (lo[i + 1] - lo[i]) * (s0 + g.uniform(.18, .4)) + UP * .03
+                    o = np.array((math.cos(ang[i]), math.sin(ang[i]), 0))
+                    tip = (a + z) / 2 + o * g.uniform(.02, .16) - UP * g.uniform(.12, .42) + unit(z - a) * g.uniform(-.12, .12)
+                    on = [(u[0] + .1, .30), (u[0] + .25, .30), (u[0] + .17, .02)]
+                    faces += [Face([tip, z, a], on[::-1], [no[0]] * 3, "straw"), Face([a, z, tip], on, None, "straw")]
+            self.put("straw", faces, phase, at if hours is None else hours[0] + (hours[1] - hours[0]) * t0)
 
     def rafter(self, surface, u, r=.13, under=.26, phase="wall", at=None, points=(.02, .35, .7, .97)):
         """A pole that follows the roof from inside."""

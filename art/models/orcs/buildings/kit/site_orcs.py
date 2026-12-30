@@ -138,11 +138,15 @@ def stock(at, wall):
     """Boulders, raw logs and rolled hides laid out in front, each kind for itself; used up as the work goes on."""
     b, out = Building("stock"), []
     x, y = at
-    for i in range(9):
+    for i in range(18 if wall == "loose bricks" else 0):       # raw mud bricks, `b.stock_of` of the design
+        r, c = divmod(i, 6)
+        g = rnd(i, x, y, 7)
+        b.beam("brick", (x + .1 + c * .84 + g.uniform(-.04, .04), y - .35 + g.uniform(-.06, .06), .2 + r * .38), (x + .1 + c * .84 + g.uniform(-.06, .06), y + .45 + g.uniform(-.06, .06), .2 + r * .38), .70, .36, across=(1, 0, 0))
+    for i in range(9 if wall != "loose bricks" else 0):
         r, c = divmod(i, 5)
         g = rnd(i, x, y)
         b.stone((x + .5 + c * 1.0 + r * .5, y + g.uniform(-.15, .15), r * .55), (.52, .45, .62), n=5)
-    out += [(p, .03 + .002 * i, .16 + .34 * (8 - i) / 9) for i, p in enumerate(b.pieces)]
+    out += [(p, .03 + .002 * i, .16 + .34 * (len(b.pieces) - 1 - i) / len(b.pieces)) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
     for r, m in enumerate((4, 3, 2)):
         for c in range(m):

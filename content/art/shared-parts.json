@@ -1269,6 +1269,12 @@
           "name": "Orchold",
           "how": "part",
           "own": "first user"
+        },
+        {
+          "building": "basm",
+          "name": "Shaman's Hut",
+          "how": "part",
+          "own": "wall with holes, torn straw, cloth, brew, vat and kettle, now in the kit (shaped.py)"
         }
       ]
     }

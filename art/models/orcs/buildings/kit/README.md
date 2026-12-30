@@ -7,6 +7,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 |---|---|
 | `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
 | `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
+| `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of rope, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip and `straw_cone` can be `torn` |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
@@ -30,6 +31,8 @@ Among the views, `frame=x,y,metres` gives all sides one scale and one ground lin
 building to measure by. `sheet-front`, `sheet-corner` and `sheet-back` are for the sheets of the stages.
 
 `b.scaffolds` (level 1) and `b.climb` (the climb to a higher level) are runs of scaffold: only where something changes, clear of posts and roof.
+
+A design may lay out its stock itself: `b.stock_at` (x, y) and `b.stock_of = "loose bricks"` for a building of brick. `b.smoke_colour` with `b.smoke` gives coloured steam.
 
 Phase `frame` is seen only during the work: what has to stay (poles under a roof) is `wall`.
 

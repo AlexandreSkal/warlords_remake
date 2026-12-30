@@ -5,6 +5,7 @@
 A building is made of pieces cut from these materials, so nothing is baked: `kit.py` puts each face on its place here. The materials and
 drawings were made after the approved sheets of the Orchold (prompts.md); height, relief and gloss are read from them here.
 REGIONS: x, y, width, height in pixels; metres of the tile, or None for a drawing used once as a whole."""
+import math
 import sys
 
 import numpy as np
@@ -18,15 +19,16 @@ REGIONS = {
     "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "earth": (3072, 1024, 1024, 1024, 6.0),
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
     "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
-    "ember": (3584, 2048, 256, 256, 1.0), "slime": (3840, 2048, 256, 256, 1.0), "brew": (3584, 2304, 512, 256, None), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
+    "ember": (3584, 2048, 256, 256, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3712, 2432, 128, 64, 1.0),
+    "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3584, 2560, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
     "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
 }
-TEAM = ("shield", "blue")
+TEAM = ("shield", "blue", "paint", "cloth")
 RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
-ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue"}
+ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog"}
 REGIONS.update({k: REGIONS[v] for k, v in ALIAS.items()})
 
 
@@ -196,14 +198,27 @@ def main():
             there[on] = 1
         return light, there
     w, h = inner("slime")
-    l, _ = foam(w, h, 420, 21, 6, 30)
+    l, _ = foam(w, h, 200, 21, 4, 18)
     put("slime", np.clip((.22 + l)[..., None] * np.array((.36, .54, .10), np.float32), 0, 1), relief=6, rough=.45)
     w, h = inner("brew")
-    l, on = foam(w, h, 130, 22, 3, 15)
+    l, on = foam(w, h, 110, 22, 2, 8)
     heaps = clouds(w, h, (5, 11, 23), 23)
     on = on * (heaps > .52)
     dark = np.array((.055, .052, .028), np.float32) * (.6 + clouds(w, h, (4, 9, 21), 24))[..., None] + np.clip(heaps - .42, 0, 1)[..., None] * np.array((.22, .36, .05), np.float32)
     put("brew", dark * (1 - on)[..., None] + (.2 + l)[..., None] * np.array((.42, .66, .10), np.float32) * on[..., None], relief=5, rough=.82)
+    # torn cloth in soft folds that run down, dirtier in streaks; and the same blue as paint on iron, chipped (T688)
+    w, h = inner("cloth")
+    x, y = np.meshgrid(np.arange(w) / w, np.arange(h) / h)
+    fold = .5 + .28 * np.sin(math.tau * (3 * x + .10 * np.sin(math.tau * y))) + .16 * np.sin(math.tau * (7 * x + .3 + .08 * np.sin(math.tau * 2 * y)))
+    weave = .5 + .5 * np.sin(math.tau * x * 58) * np.sin(math.tau * y * 58)
+    old = clouds(w, h, (3, 8, 19), 25)
+    a = np.array((47, 95, 168), np.float32) / 255 * ((.62 + .42 * fold) * (.93 + .10 * weave))[..., None]
+    dirt = np.clip((old - .55) * 2.4, 0, .5)[..., None]
+    put("cloth", (a * (1 - dirt) + np.array((34, 50, 78), np.float32) / 255 * dirt).astype(np.float32), relief=5, rough=.95)
+    w, h = inner("paint")
+    chip = np.clip((clouds(w, h, (6, 14, 31), 26) - .56) * 9, 0, 1)[..., None]
+    a = np.array((47, 95, 168), np.float32) / 255 * (.72 + .38 * clouds(w, h, (5, 12, 27), 27))[..., None]
+    put("paint", (a * (1 - chip) + np.array((78, 66, 60), np.float32) / 255 * chip).astype(np.float32), relief=5, rough=.6)
     for name, k in (("slime", .10), ("brew", .06)):
         x, y, w, h, _ = REGIONS[name]
         glow[y:y + h, x:x + w] = color[y:y + h, x:x + w] * k
