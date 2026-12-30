@@ -17,6 +17,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`; 
 | `prompts.md` | The prompts of the pictures |
 
 Metres of the art, front to -Y, ground at 0; the match shows it at half size. A piece with `at` (0 to 1) says when it is built.
+`b.dye = {"share": …, "pure": …}` of a design makes the colour of the side stronger in Unreal only, for parts that `tint` darkens or that lie in the shade (Beast Pit).
 A piece that stays from one level to the next must be made with the same numbers: the work tells them apart by their shape.
 
 ```bash

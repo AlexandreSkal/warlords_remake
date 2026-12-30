@@ -415,7 +415,7 @@ def main():
     t, mark = triangles(faces, shade(faces, tree), team)
     np.savez_compressed(out / f"{name}-light.npz", t=t.astype(np.float32), mark=mark.astype(np.float32))
     low, high = t[..., :3].reshape(-1, 3).min(0), t[..., :3].reshape(-1, 3).max(0)
-    info = dict(name=b.name, triangles=len(t), low=low.round(2).tolist(), high=high.round(2).tolist(), hulls=[np.round(h, 3).tolist() for h in b.hulls], lights=b.lights, smoke=getattr(b, "smoke", None), smokeColour=getattr(b, "smoke_colour", None))
+    info = dict(name=b.name, triangles=len(t), low=low.round(2).tolist(), high=high.round(2).tolist(), hulls=[np.round(h, 3).tolist() for h in b.hulls], lights=b.lights, smoke=getattr(b, "smoke", None), smokeColour=getattr(b, "smoke_colour", None), dye=getattr(b, "dye", {}))
 
     s, C = Sheet(), crane_for(b, plan)
     def put(piece, start, end=AFTER, path=(0, 0, .6), dur=.02, leaves=False):
