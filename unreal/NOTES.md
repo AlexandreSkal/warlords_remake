@@ -1310,7 +1310,8 @@ timed by itself.
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
 - The goblin of the Gobshooter (T675): `UWarThrown` (`Effects/WarThrown.h`), one pool of goblins (`M_FxThrown`, `fx_thrown_place.ush`; shape and picture
   from `scripts/blender/make_goblin.py` out of the rigged model, `content/effects/goblin.fbx`, `goblin-color.png`). One instance for the whole way,
-  written as he leaves and as it ends: he flies head over heels, strikes with `Thud`, lies there and sinks. One in eight lives (`bRiderLives`): then no body
+  written as he leaves and as it ends: he leaves upright, flies head over heels, drops back from whom he hits, and
+  0.24 s later (`FallSeconds` and `Falls` in the shader, the same number) `Plunge` throws up dark earth under him and `UWarStones::Clods` lit clods; he lies there and sinks. One in eight lives (`bRiderLives`): then no body
   lies there. `Kick` raises dust under both wheels (`wheels`: cm in front of where he leaves, and to the side), and he carries a little off. Which missiles look so, how many stay and how long: `thrown` in `content/effects/settings.json`. Scene `gobshooter`.
 - Spells of the mages (T662): rules in `UWarCombat::Cast` from `content/mechanics/spellcaster.json`; looks in `UWarSpells` (`Effects/WarSpells.h`), which hears
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)

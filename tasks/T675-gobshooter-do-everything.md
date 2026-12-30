@@ -49,8 +49,13 @@ the approved views.
 
 ## State
 
-- [x] views  - [x] 3D  - [x] rig v003  - [x] animation v003 (attack and death: see below)  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX (concept v003 approved)
+- [x] views  - [x] 3D  - [x] rig v003  - [x] animation v003 (attack and death: see below)  - [x] Unreal  - [x] voice  - [x] picture  - [ ] VFX (see below)
 - Found in the game: the crowds of Unreal know one size of a bone, not three (`AnimSequenceTransformProvider.usf`), so the string, which grew only
   along itself, stuck out behind the knobs. Now it grows evenly: attack and death become v004.
+- Unreal: `model/assembled` v002 passed; the step `audit` is the owner's.
+- VFX: `vfx/attack` v001 refused (the earth burst before he was down and beside him; a pale ring with flat discs; a doll in the seat for a frame).
+  v002 answers all three; the clip `animation/attack` v006 hides him between the frames too. Damage, speed, range and area are untouched; the
+  shot leaves one frame earlier (21 of 51), on the last frame he is seen in the seat.
+- Frame time: not measured on its own (the PC was full). One pool of at most 64 goblins, written twice for each shot, as the arrows.
 - Remarks of the reviewer that stay: small bake stains on the goblin (elbow, calf) that show only close up; the next goblin grows at frames 35-37 in
   the open; the raised hand is half open; no bounce when the thrown goblin lands in Death.
