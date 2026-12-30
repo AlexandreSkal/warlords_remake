@@ -89,6 +89,8 @@ public:
 	/** Kept for the next match too. */
 	static void SetBlood(int32 Level);
 
+	/** The place the next puff gets: it moves on with each one. */
+	int32 NextPlace() const { return NextPuff; }
 	/** Its place in the pool, or none when nobody sees it. */
 	int32 Puff(const FWarPuff& New);
 	/** Radius in cm; it spreads for Spreads seconds. Seconds 0: as long as the settings say. */
@@ -107,6 +109,8 @@ public:
 	void Flash(const FVector& At, float Seconds, float Strength, const FLinearColor& Colour);
 	/** Somebody has gained a level: a pool of warm light round his feet and motes that rise from it (T657). */
 	void Ascend(const UWarUnit& Unit);
+	/** Loose dust under one wheel of a machine that jerks along Way as it shoots (T675). */
+	void Kick(const FVector& At, const FVector& Way);
 	/** Where a stone comes down. */
 	void Thud(const FVector& At, float Size = 1.f);
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */

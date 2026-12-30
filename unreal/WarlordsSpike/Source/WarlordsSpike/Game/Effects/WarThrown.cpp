@@ -24,6 +24,8 @@ namespace
 	constexpr int32 ThrownNumbers = 19; // as M_FxThrown reads them
 	constexpr float Onward = 110.f;     // cm he slides past the place where he strikes
 	constexpr float Back = 90.f;        // cm he drops back from a wall
+	constexpr int32 MostWisps = 9;      // of the dust he carries off: only as he leaves, or a long battle has room for nothing else
+	constexpr float WispSeconds = 0.09f;
 }
 
 void UWarThrown::Initialize(FSubsystemCollectionBase& Collection)
@@ -50,6 +52,8 @@ void UWarThrown::Initialize(FSubsystemCollectionBase& Collection)
 		FLook& New = Looks.Add(FName(*FString(Each.Key)));
 		New.Mesh = FName(*Look->GetStringField(TEXT("mesh")));
 		New.Turns = Look->GetNumberField(TEXT("turns"));
+		const TArray<TSharedPtr<FJsonValue>>& At = Look->GetArrayField(TEXT("wheels"));
+		New.Wheels = FVector2f(At[0]->AsNumber(), At[1]->AsNumber());
 		New.Gone.Init(0.0, Most);
 	}
 	Missiles->OnEnd.AddUObject(this, &UWarThrown::Ended);
@@ -144,6 +148,14 @@ void UWarThrown::Fly(const FWarShot& Shot)
 	const double Born = GetWorld()->GetTimeSeconds() - Shot.Seen;
 	Look.Gone[Index] = 0.0;
 	InAir.Add(Shot.Id, {Shot.Kind->Id, Index, Born});
+	if (Shot.By.Arms) // the front of the machine jumps as it shoots
+	{
+		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), Aside(-Way.Y, Way.X, 0.f);
+		for (const float Side : {-Look.Wheels.Y, Look.Wheels.Y})
+		{
+			Effects->Kick(FVector(Shot.From.X, Shot.From.Y, Shot.From.Z - Shot.By.Arms->Leaves.Y) + Way * Look.Wheels.X + Aside * Side, Way);
+		}
+	}
 	Write(Look, Index, Shot, Born, Born + Shot.Seconds, Born + Shot.Seconds + 5.0, Shot.To + FVector(0.f, 0.f, Look.Flat));
 }
 
@@ -160,6 +172,20 @@ void UWarThrown::Tick(float DeltaTime)
 		if (Shot.Wait <= 0.f && IsThrown(Shot.Kind->Id) && !InAir.Contains(Shot.Id) && !(UWarSight::Hides(GetWorld(), Shot.From) && UWarSight::Hides(GetWorld(), Shot.To)))
 		{
 			Fly(Shot);
+		}
+		FFlight* Flight = InAir.Find(Shot.Id);
+		if (Flight && Flight->Wisps < MostWisps && Shot.Seen > Flight->Wisps * WispSeconds)
+		{
+			FWarPuff Wisp;
+			Wisp.Kind = EWarPuff::Dust;
+			Wisp.At = Shot.At(Shot.Seen);
+			Wisp.Speed = FVector(0.f, 0.f, -15.f);
+			Wisp.Seconds = 0.7f;
+			Wisp.Size = 22.f;
+			Wisp.Grown = 48.f;
+			Wisp.Strength = 0.45f * (1.f - float(Flight->Wisps) / MostWisps);
+			Effects->Puff(Wisp);
+			++Flight->Wisps;
 		}
 	}
 }

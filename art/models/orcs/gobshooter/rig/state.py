@@ -55,7 +55,7 @@ class Machine:
             for i, a in enumerate(k['limbs']): child(f'bow_{s}_0{i + 1}', turn(0, k['broken'] if s == 'l' and i == 1 else 0, a * w))
         for s, (a, b) in CORD.items():
             n = 'cord_' + s; a = m['seat'] @ H['seat'].inverted() @ a; end = a + V(k['cord'][s]) if k['cord'] else m[f'bow_{s}_03'] @ H[f'bow_{s}_03'].inverted() @ b; d = V(end) - a; q = m['seat'].to_3x3() @ H['seat'].to_3x3().inverted() @ H[n].to_3x3()
-            m[n] = T(a) @ (q.col[1].rotation_difference(d).to_matrix() @ q).to_4x4() @ Matrix.Diagonal((1, d.length / (CORD[s][1] - CORD[s][0]).length, 1, 1))      # longer or shorter, never thinner
+            m[n] = T(a) @ (q.col[1].rotation_difference(d).to_matrix() @ q).to_4x4() @ Matrix.Scale(d.length / (CORD[s][1] - CORD[s][0]).length, 4)      # shorter and thinner alike: the crowds of Unreal know one size of a bone, not three (AnimSequenceTransformProvider.usf)
         for w in HUBS:
             if not k['loose']: m[w] = H[w] @ turn(k['wheels']); continue
             px, py, head, tilt, spin = k['loose'][w]; q = turn(z=head) @ turn(y=tilt if w[-1] == 'l' else -tilt) @ turn(spin); m[w] = T((px, py, .001 - self.low(q, self.wheel[w]))) @ q

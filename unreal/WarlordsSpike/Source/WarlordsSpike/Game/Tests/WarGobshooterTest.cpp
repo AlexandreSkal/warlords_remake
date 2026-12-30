@@ -1,6 +1,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/WarCatalog.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarThrown.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarMatch.h"
@@ -28,8 +29,14 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	Machine->Stance = EWarStance::StandGround;
 	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
 	const UWarThrown& Thrown = *Test.World->GetSubsystem<UWarThrown>();
+	const UWarEffects& Effects = *Test.World->GetSubsystem<UWarEffects>();
+	TestEqual(TEXT("no dust yet"), Effects.NextPlace(), 0);
 	TestTrue(TEXT("it shoots"), Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 8.f) >= 0.f);
 	TestTrue(TEXT("he is seen on his way, and lies nowhere yet"), Thrown.Flying() == 1 && Thrown.Lying() == 0);
+	const int32 Kicked = Effects.NextPlace();
+	TestTrue(FString::Printf(TEXT("dust under both wheels, %d"), Kicked), Kicked >= 10);
+	Test.Run(1.f);
+	TestTrue(TEXT("he carries some off, a little"), Effects.NextPlace() > Kicked && Effects.NextPlace() <= Kicked + 9);
 	TestTrue(TEXT("he hurts nobody before he is there"), Near->Hits == Near->MaxHits);
 	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 5.f);
 	TestTrue(TEXT("both feel him"), Near->Hits < Near->MaxHits && Beside->Hits < Beside->MaxHits);

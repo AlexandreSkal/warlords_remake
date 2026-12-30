@@ -411,6 +411,22 @@ void UWarEffects::Blaze(const FVector& At, float Size)
 	Stain(EWarStain::Light, At, 520.f * Size, 1.f, 0.f, 0.8f);
 }
 
+void UWarEffects::Kick(const FVector& At, const FVector& Way)
+{
+	for (int32 Index = 0; Index < 5; ++Index)
+	{
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = At + Aside(22.f, 10.f);
+		New.Speed = Way * FMath::FRandRange(-110.f, 60.f) + Aside(45.f, FMath::FRandRange(15.f, 60.f));
+		New.Seconds = FMath::FRandRange(0.6f, 1.1f);
+		New.Size = FMath::FRandRange(18.f, 32.f);
+		New.Grown = FMath::FRandRange(55.f, 95.f);
+		New.Strength = 0.7f;
+		Puff(New);
+	}
+}
+
 void UWarEffects::Thud(const FVector& At, float Size)
 {
 	for (int32 Index = 0; Index < 16; ++Index)

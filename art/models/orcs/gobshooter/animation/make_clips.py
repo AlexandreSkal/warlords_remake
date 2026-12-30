@@ -67,7 +67,7 @@ def attack(f):
 
 def torn(f):
     """The string tears at the knobs: both halves whip back to the seat and their stumps hang there, swinging."""
-    k = [(3, (.90, -1.78, .06)), (5, (.95, -.70, .42)), (7, (.62, .22, .34)), (10, (.16, .22, -.34)), (13, (.03, -.02, -.42)), (16, (.07, .10, -.41)), (20, (.05, .06, -.42)), (60, (.05, .06, -.42))]; x, y, z = (keys(f, *[(a, p[i]) for a, p in k]) for i in range(3)); return {'l': (x, y, z), 'r': (-x, y, z)}
+    k = [(3, (.90, -1.78, .06)), (5, (.95, -.70, .42)), (7, (.74, .52, .40)), (10, (.36, .86, -.30)), (13, (.18, .62, -.66)), (16, (.24, .70, -.62)), (20, (.22, .66, -.66)), (60, (.22, .66, -.66))]; x, y, z = (keys(f, *[(a, p[i]) for a, p in k]) for i in range(3)); return {'l': (x, y, z), 'r': (-x, y, z)}
 
 
 def death(f):

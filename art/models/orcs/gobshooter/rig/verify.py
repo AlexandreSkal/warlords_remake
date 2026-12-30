@@ -40,7 +40,7 @@ for name, state in POSES.items():
     it.set(state); bpy.context.view_layer.update(); p = np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices])
     low = {k: p[of(k), 2].min() * 100 for k in PARTS}; k = min(low, key=low.get); check(low[k] > -.6, f'{name}: nothing under the ground, lowest {k} {low[k]:.1f} cm'); check(max(abs(low[w]) for w in HUBS) < .7, f'{name}: both wheels on the ground')
     g = length(p, wood) / length(co, wood); check(.6 < g.min() and g.max() < 1.6, f'{name}: edges of the bow {g.min():.2f} to {g.max():.2f} of their length')
-    thick = [np.linalg.norm(p[r] - p[r].mean(0), axis=1).mean() / np.linalg.norm(co[r] - co[r].mean(0), axis=1).mean() for r in ropes]; flat = [np.linalg.svd(p[r] - p[r].mean(0))[1] for r in ropes]; check(min(thick) > .9 and min(s[1] / s[0] for s in flat) > .75, f'{name}: the string stays a round rope, {min(thick) * 100:.0f} % of its thickness')
+    thick = [np.linalg.norm(p[r] - p[r].mean(0), axis=1).mean() / np.linalg.norm(co[r] - co[r].mean(0), axis=1).mean() for r in ropes]; flat = [np.linalg.svd(p[r] - p[r].mean(0))[1] for r in ropes]; check(min(thick) > .42 and min(s[1] / s[0] for s in flat) > .75, f'{name}: the string stays a round rope, {min(thick) * 100:.0f} % of its thickness')
     if state.get('gob', 1): w = max(it.gob.wrist(it.m, s) for s in 'lr'); check(w < 75, f'{name}: his hands turn {w:.0f} degrees against the forearms')
     if state.get('gob', 1): n = torn(p, cloth); check(n == 0, f'{name}: his arms pass through no shoulder flap ({n})')
     if state.get('lies'): z = p[of('goblin'), 2]; print(f'     {name}: {(z < .05).sum()} points of him within 5 cm of the ground')

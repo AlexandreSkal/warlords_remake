@@ -278,6 +278,8 @@ def thrown():
     draws it. The card moves and turns him all the way and lays him down, like the arrows."""
     file = os.path.realpath(os.path.join(HERE, "../../../content/effects/goblin-color.png"))
     paint = matgraph.import_textures({"T_FxGoblin": (file, "color")}, FOLDER[:-1])["T_FxGoblin"]
+    paint.set_editor_property("never_stream", True)  # the instance is as large as his way, so the engine would load a small one
+    unreal.EditorAssetLibrary.save_loaded_asset(paint)
     m = matgraph.material(FOLDER + "M_FxThrown")
     m.set_editor_property("used_with_instanced_static_meshes", True)
     m.set_editor_property("tangent_space_normal", False)

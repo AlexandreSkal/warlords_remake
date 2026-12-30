@@ -3173,7 +3173,7 @@
     },
     "animation/attack": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -3348,12 +3348,68 @@
             "reason": "Order of WBC2, 2.08 s, next goblin clear of winch and flaps; remark: he grows in the open at frames 35-37",
             "date": "2026-12-30T16:45:31.538Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:03:09.440Z",
+          "author": "claude",
+          "note": "The movement of v003. Only the string changed: it gets shorter and thinner alike, half as thick for the moment after the shot, because Unreal knows one size of a bone; before, it stuck out behind the knobs in the game.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 796277,
+              "sha256": "2ba34cc53e303b52719b6203c4729b08d7c863c17338040aba6b32d82b549208"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 798506,
+              "sha256": "1de3458181c8b132d47a7dd70c7ad98259df7c87cc64a771dadeda39d6f16693"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1625677,
+              "sha256": "88bef37534766cbe74125663a90ea34a8ae76bfd4e82a653fc525f75d908dd34"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1352980,
+              "sha256": "94428025ffd8abf65a03cf3067c58b9c678bcb0fe5809517597f8a360b649829"
+            },
+            {
+              "name": "A_Gobshooter_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354044,
+              "sha256": "fd5c9702e6aca21a1597de986693f4001f6581b39e36f6c34b148221ff642499"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/death": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -3528,6 +3584,62 @@
             "reason": "One steady fall, nothing passes through anything, wreck on the ground; remark: hard landing without a bounce",
             "date": "2026-12-30T16:45:31.712Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T17:03:10.296Z",
+          "author": "claude",
+          "note": "The movement of v003. Only the torn string changed: it grows evenly, whips back and hangs from the seat to the ground.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 584651,
+              "sha256": "4b04a04a91b2917ef2418071132a747cb822678a5963e6428055fa3484d89560"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 637348,
+              "sha256": "c92f2a2410d31e27a124c2107da261c5eb693614e42cd26880d80250595b2196"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1323641,
+              "sha256": "3960d15dcc7bd8c508a43eab039222454c6308dccb782410e6c85bb8f42543b4"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1350892,
+              "sha256": "73d33ae56c260cb2c80fc55f88c7efcc2a0a045e70dbd6a16bd9c8169270a868"
+            },
+            {
+              "name": "A_Gobshooter_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 365132,
+              "sha256": "ef2d11ab400532a91a07ac34333675c87c9489e1d380a885be477a8739985529"
+            }
+          ],
+          "tool": {
+            "name": "Blender",
+            "script": "art/models/orcs/gobshooter/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -3576,8 +3688,8 @@
       "title": "Picture on the cards"
     },
     "vfx/concept": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -3684,7 +3796,12 @@
           "sources": [
             "rig/body@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Dead goblin lies on the earth, one scale, burst 1.9 m inside the splash, both strings, eight equal soldiers; remarks for the effect: brown crown as in the sheet, soft wisp or none, mixed clods",
+            "date": "2026-12-30T16:55:27.292Z"
+          }
         }
       ]
     }

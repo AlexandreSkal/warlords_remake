@@ -49,4 +49,8 @@ the approved views.
 
 ## State
 
-- [x] views  - [x] 3D  - [ ] rig (v002 in review)  - [ ] animation (v002 in review)  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX
+- [x] views  - [x] 3D  - [x] rig v003  - [x] animation v003 (attack and death: see below)  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX (concept v003 approved)
+- Found in the game: the crowds of Unreal know one size of a bone, not three (`AnimSequenceTransformProvider.usf`), so the string, which grew only
+  along itself, stuck out behind the knobs. Now it grows evenly: attack and death become v004.
+- Remarks of the reviewer that stay: small bake stains on the goblin (elbow, calf) that show only close up; the next goblin grows at frames 35-37 in
+  the open; the raised hand is half open; no bounce when the thrown goblin lands in Death.

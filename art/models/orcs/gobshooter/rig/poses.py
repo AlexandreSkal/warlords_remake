@@ -3,7 +3,7 @@ from mathutils import Matrix
 from gob import BRACED, FLY, LIMP, SIT, WAVE
 from machine import RUN
 OPEN = (-9, -15, -13)
-TORN = {'l': (.05, .06, -.42), 'r': (-.05, .06, -.42)}                                             # what is left of the string hangs down beside the beam
+TORN = {'l': (.22, .66, -.66), 'r': (-.22, .66, -.66)}                                             # what is left of the string hangs to the ground beside the beam
 lying = lambda x, y, z, turn=0: Matrix.Translation((x, y, z)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Translation((0, -.56, -.955))
 POSES = {
     'seated': dict(),

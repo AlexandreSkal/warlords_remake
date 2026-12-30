@@ -36,8 +36,8 @@ public:
 	virtual TStatId GetStatId() const override;
 
 private:
-	struct FLook { FName Mesh; float Turns = 1.f; float Flat = 25.f; UInstancedStaticMeshComponent* Pool = nullptr; int32 Next = 0; TArray<double> Gone; };
-	struct FFlight { FName Kind; int32 Index = 0; double Born = 0.0; };
+	struct FLook { FName Mesh; float Turns = 1.f; float Flat = 25.f; FVector2f Wheels = FVector2f::ZeroVector; UInstancedStaticMeshComponent* Pool = nullptr; int32 Next = 0; TArray<double> Gone; };
+	struct FFlight { FName Kind; int32 Index = 0; double Born = 0.0; int32 Wisps = 0; };
 
 	void Fly(const FWarShot& Shot);
 	void Ended(const FWarShot& Shot, const FVector& At);
