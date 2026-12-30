@@ -1,6 +1,6 @@
 # Giant of the Orcs (T674)
 
-Files are in the Hub (`model/*`, `rig/body`, `animation/*`); nothing heavy is in git. Axes of the models: front +X, up +Z, longest side 1.
+Files are in the Hub (`model/*`, `rig/body`, `animation/*`); nothing heavy is in git. The model of Tripo, the mended body and the blend of the clips: `~/Projects/warlords-media/orcs/t674/`. Axes of the models: front +X, up +Z, longest side 1.
 
 | Piece | High | Light |
 |---|---|---|

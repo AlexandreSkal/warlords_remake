@@ -33,4 +33,10 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
+- [x] 3D: `model/club` v001, `model/body` and `model/light` v003 (v001 and v002 refused), `model/assembled` v001; one Tripo run
+- [x] rig: `rig/body` v001
+- [ ] animation: `idle` v001 approved; `walk`, `run`, `attack`, `death` v001 refused, v002 with the reviewer
+- [ ] Unreal: `unreal/units/goblin.json`, test `Goblin.Blow` and row in `attack-rate.json` written; then import, audit, pictures in a match
+- [x] voice: `voice/lines` v001, nobody heard it
+- [x] picture: `picture/card` v001, in the game
+- [x] VFX: none. He strikes with a club; "Causes Disease" of WBC2 is no rule of the game yet

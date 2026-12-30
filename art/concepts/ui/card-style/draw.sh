@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Draw one card of the style test (T580) with Codex ImageGen: draw.sh <a|b|c|d> <name> <out folder>
+# BASE=<race>: the base prompt of that race stands before the rest, for a person of it (T669).
 # cards.tsv: name, pictures of the subject (first is the pose), what it shows. Exit 75: image limit.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/../../../.." && pwd); style=$1 name=$2; mkdir -p "$3"; out=$(realpath "$3")/$style-$name.png
@@ -26,7 +27,13 @@ if [ "$style" = d ]; then
   place="The place behind, the same for every card of this class: $(grep -P "^$class\t" "$here/classes.tsv" | cut -f2) Here: $spot"
   if [ -n "$same" ] && [ -e "$(dirname "$out")/$same" ]; then magick "$(dirname "$out")/$same" "$work/class.png"; args+=(-i class.png); place+=" class.png is a finished card of this class: the same place, stone, light and colours behind, seen from another spot; never its subject."; fi
 fi
-{ cat "$here/prompt.txt"; echo; grep -v '^anchor: ' "$here/style-$style.txt"; printf '\nThe subject: %s\n%s\n' "$shows" "$place"; } > "$work/prompt.txt"
+base() {
+  [ -n "${BASE:-}" ] || return 0
+  node "$root/hub/server/art-cli.js" prompt "$BASE" --draft
+  printf '\nThat was the people the subject belongs to. Where the pictures of the subject and the text below differ from it, they win: its own body, clothes and feet, and a painting, no photograph.\n\n'
+}
+base > "$work/base.txt"
+{ cat "$work/base.txt" "$here/prompt.txt"; echo; grep -v '^anchor: ' "$here/style-$style.txt"; printf '\nThe subject: %s\n%s\n' "$shows" "$place"; } > "$work/prompt.txt"
 cd "$work"
 timeout 600 codex exec --skip-git-repo-check -s workspace-write -C "$work" "${args[@]}" - < prompt.txt > log.txt 2>&1 || true
 [ ! -s out.png ] || { cp out.png "$out"; echo "$out"; exit 0; }
