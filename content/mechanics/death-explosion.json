@@ -34,6 +34,11 @@
           "titan-dwarf",
           "lightning-ball",
           1.125
+        ],
+        [
+          "titan-human",
+          "lightning-ball",
+          1.125
         ]
       ]
     },
@@ -88,5 +93,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program: 0x517b30 throws, 0x5341a0 hurts, table 0x61a300 has the places; a place off the map is left out. There a blast takes a square of 8 x 8 cells; here a circle of 4 cells, the ring that is seen (T582). The armor is that against the damage type of the unit. In Unreal a unit needs this rule and a row in bursts; the second of the row is the burst frame of its clip (frame 28 at 24 a second for the Titan of the Dwarves)."
+  "notes": "WBC2 program: 0x517b30 throws, 0x5341a0 hurts, table 0x61a300 has the places; a place off the map is left out. There a blast takes a square of 8 x 8 cells; here a circle of 4 cells, the ring that is seen (T582). The armor is that against the damage type of the unit. In Unreal a unit needs this rule and a row in bursts; the second of the row is the burst frame of its clip (frame 28 at 24 a second for the Titans of the Dwarves and of the Humans)."
 }

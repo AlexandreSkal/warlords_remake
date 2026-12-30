@@ -1,7 +1,7 @@
 ---
 id: T607
 title: The Humans from concept to Unreal, approved by the agent at every step
-status: in-progress
+status: review
 implementer: claude
 reviewer: claude
 branch: claude/T607-humans-autonomous-flow
@@ -38,16 +38,16 @@ there are any, pictures.
 | Peasant | AHBX | in the game, approved by the owner |
 | Pikeman, Squire | AHIX, AHMX | 10 of 10 steps, in the game |
 | White, Red, Black Mage | AHGW, AHGR, AHGB | 10 of 10 steps, in the game; magic in white, fire and violet (`vfx/attack`) |
-| Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | 4 of 10: options, concept, parts, views. Next needs Tripo, then a horse skeleton |
-| Pegasus, Titan, Hero | AAPE, ATHX, – | 4 of 10, the same. The Titan's views are already uploaded |
+| Mercenary, Knight, Knight Lord | AHCX, AHDX, AHEX | 10 of 10 steps, in the game: one skeleton of 34 bones for horse and rider |
+| Pegasus, Titan, Hero | AAPE, ATHX, – | 10 of 10 steps, in the game; the Hero has four portraits to choose from (`hero-portraits`) |
 | Catapult, Eagle | ASCA, AAEG | shared, made with the Dwarves |
 | Palace (5 levels), Barracks, Smithy, Archery Range, Cathedral, Library | BKP0-4, BABA, BPSM, BPAC, BPCA, BPLI | 8 of 8 steps, in the game |
-| Stables, Market, Tower | BPSB, BPMA, BWTC | in the game with all their art; the steps stay open until the drawn options B and C are complete |
+| Stables, Market, Tower | BPSB, BPMA, BWTC | 8 of 8 steps, in the game |
 | Eyrie, walls | BAE0, BWG0-2, BWRA | shared |
 | Panels of the match | | `hud-panels`, 4 of 4 steps, in the game |
 | Voices | | all eleven units; the Hero has no lines in WBC2 |
-| Cards | | painted for all eleven units and eight buildings, in the game; the Tower still shows its 3D model |
-| Upgrades | | drawn, except Palace levels 2 to 5, which show the 3D Palace |
+| Cards | | painted for all eleven units and nine buildings, in the game |
+| Upgrades | | drawn, with Palace levels 2 to 5 |
 | Playable in Unreal | | yes: "Play the Humans" in the start menu, or `?Race=humans`; the computer still plays Dwarves |
 
 ## Approved by the agent
@@ -71,16 +71,17 @@ there are any, pictures.
 | 2026-12-29 | Panels, `hud-panels`: option A, the lion | the blue banner would stay blue for a player of another colour; every page opened in a match |
 | 2026-12-29 | Barracks, Archery Range, Cathedral: options B and C drawn, every step closed on option A | same building and parts, seen in the picture of the match |
 | 2026-12-29 | Painted cards of eleven units and eight buildings | same person or building as the concept, the place of their class; read in the match |
+| 2026-12-29 | Stables, Market, Tower: options B and C drawn, every step closed on option A; cards of the Tower and of Palace levels 2 to 5 | same building in each picture |
+| 2026-12-29 | Mercenary, Knight, Knight Lord, Pegasus, Titan, Hero: models from Tripo, light set, rig, clips | 5,380 to 5,934 triangles, 24 to 34 bones; `kit/verify.py`, `ride_verify.py`, `check_rig.py` pass; strips and films seen beside the WBC2 sheets |
+| 2026-12-29 | The same six in Unreal | audit without warnings; filmed in the game camera |
+| 2026-12-29 | Cards of the buildings | replaced by those of T642, after the WBC2 buildings, as the owner asked |
+| 2026-12-29 | Four portraits of the Hero | a leader of this race, the four are different men |
 
 ## Open
 
-- Tripo has no credits left (`insufficient_balance`): the bodies of Mercenary, Knight, Knight Lord, Pegasus, Titan and Hero wait for the owner. Buildings do not need it.
-- The image quota of Codex is a daily one and ran out again on 2026-12-29 at 14:28; back at 21:01. The Codex coordinator shares it. Still to draw:
-  Stables B (sheet and in-game) and the in-game picture of Stables C, Market C and Tower C, then `art/concepts/humans/buildings/options.sh` closes
-  the steps; the cards `human-tower` and `human-palace-2` to `-5`; four portraits of the Hero (`art/concepts/humans/hero-portraits/`: the first
-  try looked beaten and ill, the prompt now asks for a leader).
+- The Pegasus falls and dies as the Griffon does: WBC2 shows only a cloud of light. The riders fall with the horse; in WBC2 the Knights are thrown off.
+- The computer builds and trains only Dwarves: an order of buildings, researches and an army of the Humans are not decided yet (`content/mechanics/computer-player.json`).
 - Researches whose rule we do not have (`waits` in `content/balance/buildings/humans.json`) are not offered.
-- The computer cannot play Humans.
 - `art/pipeline/tools/join_unit.py` gave faces to some parts 1/50 of their texture (the first Pikeman lost his face). Mended in
   `charts()`. Dwarfs joined with it before were not checked.
 

@@ -691,6 +691,128 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:12:06.475Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2432875,
+              "sha256": "0b0e60710bfcc22d9c35b1de9036e010f9281b5332d74a321d179400e6986dc5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3208374,
+              "sha256": "20cce825c28b08190fd4a12a61c16cca5501b4ac55e17531578258910b7ab7d3"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VB01"
+        }
+      ],
+      "title": "Nosso estilo: Coudelaria de Taipa"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:12:06.621Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2727434,
+              "sha256": "144bbea43ea436bcab007039134c2ae42150b657b9c2d2567dbfe6d975fd3980"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3213795,
+              "sha256": "5ad7f4db138075b1639d9e34371c944fd6fe2f6715bc83ca919064efa4221b95"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against wbc2-details.md"
+          },
+          "code": "VC01"
+        }
+      ],
+      "title": "Moderna: Haras com Baias Abertas"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:07:14.338Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-30T01:07:14.339Z",
+      "by": "owner",
+      "concept": "v001"
     }
   },
   "steps": {

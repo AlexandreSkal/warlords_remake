@@ -177,6 +177,33 @@ bool FWarHumansStartTest::RunTest(const FString&)
 	return true;
 }
 
+/** The blow of each unit lands on the frame its clip shows it (content/mechanics/attack-rate.json). */
+WAR_TEST(FWarHumansBlowsTest, "Humans.Blows")
+bool FWarHumansBlowsTest::RunTest(const FString&)
+{
+	FHumanWorld Test;
+	struct FBlow { const TCHAR* Unit; float Frame, Frames; };
+	for (const FBlow& Each : {FBlow{TEXT("human-hero"), 15, 34}, {TEXT("titan-human"), 22, 42}, {TEXT("pegasus"), 17, 32}, {TEXT("mercenary"), 15, 36}, {TEXT("knight"), 15, 36},
+		{TEXT("knight-lord"), 15, 36}, {TEXT("pikeman"), 18, 36}, {TEXT("squire"), 25, 42}, {TEXT("white-mage"), 21, 42}, {TEXT("red-mage"), 21, 42}, {TEXT("black-mage"), 21, 42}})
+	{
+		const FWarFighter Now = Test.World->GetSubsystem<UWarCombat>()->Fighter(*Test.Unit(Each.Unit, 1, 0.f, 0.f));
+		TestTrue(FString(Each.Unit) + TEXT(" strikes with its clip"), FMath::IsNearlyEqual(Now.Arms->Contact, (Each.Frame - 1.f) / (Each.Frames - 1.f), 0.001f));
+	}
+	const FWarFighter Titan = Test.World->GetSubsystem<UWarCombat>()->Fighter(*Test.Unit(TEXT("titan-human"), 1, 0.f, 0.f));
+	TestTrue(TEXT("their Titan strikes with his sword"), !Titan.Arms->Missile);
+
+	// His end: ten blasts around him, also for his own; one lands 1 cell and 4 cells away.
+	UWarUnit* Dies = Test.Unit(TEXT("titan-human"), 1, 0.f, 9000.f);
+	UWarUnit* Near = Test.Unit(TEXT("knight"), 1, 200.f, 8200.f);
+	const float Before = Near->Hits;
+	Dies->Hurt(100000.f, nullptr);
+	Test.Run(1.f);
+	TestEqual(TEXT("nothing before he bursts"), Near->Hits, Before);
+	Test.Run(4.f);
+	TestTrue(TEXT("then his blasts strike"), !Near->IsAlive() || Near->Hits < Before);
+	return true;
+}
+
 /** Each building, unit, research and level by its key and by its button. */
 WAR_TEST(FWarHumansScreenTest, "Humans.Screen")
 bool FWarHumansScreenTest::RunTest(const FString&)

@@ -593,6 +593,692 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "views/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:51.660Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788389,
+              "sha256": "7df3f90d5d64a142ac74da6bf596c98fc3f46b85cf22a077096f416e31f2f14c"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 787150,
+              "sha256": "dbcedf4ad7a9647530045ec74cea3d3d5541c45e9babe2945ee014ac50e755ef"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 765003,
+              "sha256": "798c3a331401feb568098ed4b36dd11812e0a7c090bed95c9dc96d860019c4a1"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 764373,
+              "sha256": "53d8122f1b050d5979782c84a1874e68e2e46b5a47d3850c88f29de18ac550ca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/kit/make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every side of the sword"
+          },
+          "sources": [
+            "concept/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:52.729Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 53267168,
+              "sha256": "28eab2517cd7ac8fdeb2e1511a22392286f7bcf04d85bbe7720d2352cb1f394b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1290607,
+              "sha256": "cb0f50e4fb7f9b8edb41d67baef1473499e669694bec3269f6678161fb9e67ac"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1282052,
+              "sha256": "5a03b99a9090a44579d6fdfd5d022f59558839009e9a227e1a1bc04cc969e352"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1323939,
+              "sha256": "049d5e2fb10f77cd26fd9009189744e1e58530c487eb99ae3be638bb206b0970"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1227963,
+              "sha256": "5e8db7381fce41bf7fc94d53068644764566d58382b36304f264c2bf9c8817ce"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1223649,
+              "sha256": "c4447196ac0370c31481ff30fc7851a16198f555ee58b0003c1894c15b9c9d1f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:54.093Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54428556,
+              "sha256": "35c89022384a63d495eb0a11e100a62ae9199aa3fa3d0b737cd94a2c26810ee8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like its views"
+          },
+          "sources": [
+            "views/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:54.580Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1502420,
+              "sha256": "589d6362c62d1a880e69bce2d7bcd502cdb88e34839236293cf05a4fc5af0d46"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/humans/kit/make_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like its views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:54.964Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15934932,
+              "sha256": "43ee500af8291917fb73535b308d8887e24267d86021c09e66c161a1334862e4"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15845664,
+              "sha256": "c0da8ae24c65cfd7ccdb8cf2a6e554767349935d3ac5d303c3c559d0220c2d84"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1496484,
+              "sha256": "68f8a11cff64444477d68a78cb796de1f95d9651d89fd2cfd1f9197b273f9a89"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1279258,
+              "sha256": "c7a45ef0ccea9331fc59a972bfa869291fe8496fdd5733a4f16a4d00285c6cdb"
+            },
+            {
+              "name": "corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1278681,
+              "sha256": "457fda3e29121933626c4b790f00c769133bae3839f1e7174780dbaaf3ce41e9"
+            },
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1313892,
+              "sha256": "ea6305ab191ec6fdfd2abe04400210c04be6a15c57f4941b6409c5e4378e3c27"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1220317,
+              "sha256": "46dff6785863f4139dc51617bf8da06c1376e2a22a0c5ed0affb59f7fb7815b3"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1218577,
+              "sha256": "a599e68cdefba2d655ac15bb5bfa1a9a5d21f883d6f07ce9b07486982eee1470"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:56.272Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3424845,
+              "sha256": "a34cef342baf5bd0e7c5235e30f1930f09b24224d1aa466eaba00bcda0c04102"
+            },
+            {
+              "name": "mercenary-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10189352,
+              "sha256": "9a72be458ecdce9b3f5f2b9043409c34d027634fd36986fe4840fce8756366cf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:56.560Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 933742,
+              "sha256": "3d8c9c1e075190e39045c5eae3b15ae8b762e49b7e4a2279ee5750d1640c4e31"
+            },
+            {
+              "name": "mercenary.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10218276,
+              "sha256": "21c1b1ecd76d0406157af299f02d6e68267c2ae69beafd227f61745ff0b886bf"
+            },
+            {
+              "name": "SK_Mercenary.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8687692,
+              "sha256": "32ba629c873429f9667c5355a7c242ffabf7ff50a905d99a96a3d62b7cd2a92a"
+            },
+            {
+              "name": "mercenary.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9839445,
+              "sha256": "0bc630c044491e7e5564311c1fa0540edc664919bd7c3f88c023fd225dc3e8fd"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 791,
+              "sha256": "5ab9db3c04a7b4f290e3a1303fbbb4021dbf98f4487e114836e954d4dec56583"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.127Z",
+          "author": "claude",
+          "note": "sword upright, reins in the left hand; the horse breathes, turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 467924,
+              "sha256": "47f9228b32fd2478107da424d4e0480be816c5ba0f7c7a17d9dd496513615035"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 202119,
+              "sha256": "56435a7976604f3548753174851574517e00e8c8f4e385eecf0a94e5d49708f8"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1059320,
+              "sha256": "5ad0ddc83b1040ef24de7bcd21101620546042a4a4bed66a95b222798a10f5b2"
+            },
+            {
+              "name": "A_Mercenary_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 406508,
+              "sha256": "87520f5f3780e3b39e7aa66f37dbd02cde603e51e604edde4d2a922892e6c0b1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.455Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 587683,
+              "sha256": "d54124ce9b0698179ffabc530e50b8fcd046bf16baa9013f57ac579e99954fbc"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 316343,
+              "sha256": "92b7a380da86b17e2e15a2dde5b8b1d4916afd3777eb0f71e0787a0f79a6dff5"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 732852,
+              "sha256": "e3d333e263ac914c76368c5065039508810b706db7704441ad8b2fd92861e2b4"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1042572,
+              "sha256": "b2097a2e669316b5b167992a6145c6ba79411d52427bff682714c628b6cc9e4d"
+            },
+            {
+              "name": "A_Mercenary_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 307212,
+              "sha256": "2c7f9adcbebe120d49b04eff5adc0be2f13915c67fc2a53a09deac2b9a960386"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:57.802Z",
+          "author": "claude",
+          "note": "gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 577155,
+              "sha256": "bb2b88e8976d1283d3e169dd966db89d3b34d837c0ac350887768fc8ddd80135"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 457925,
+              "sha256": "86fafa714cad41f8bd7d3441b50085cd4702d7507432ca1a4af1af9ca5511ba3"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1036468,
+              "sha256": "e6829e3c43d9371621bb6840b8394b4ec2a09eaf82010fc2632c6338abb3501d"
+            },
+            {
+              "name": "A_Mercenary_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 265628,
+              "sha256": "0f6cbe3e744f8ff829226650f1381e5a6f4c570acb8eb44d081c5a3ebb0022e8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:58.086Z",
+          "author": "claude",
+          "note": "sword back over the shoulder, then low and forward beside the horse, as AHCXf; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 571898,
+              "sha256": "42f35c67c1bacccdbe2adf5bba603fbcd6fb1dea42120da3be71bc0ec0a65e75"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 468290,
+              "sha256": "7e877b36640e6354ead977a854e7dc73013a34e31324fb255dacb0bbe8ed1c89"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1082566,
+              "sha256": "68a6e7c41ceb651f9c7dc8b5f48ba1e7097bd50e0db295f0d30ed4fb641f793c"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1044668,
+              "sha256": "1ef103ae7d2fa7f09df3bd3d62000a10d38056a3fa702fb3053e4682440f61b4"
+            },
+            {
+              "name": "A_Mercenary_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 314572,
+              "sha256": "6523fa9ce04c84a189e71bba3366c6969229b323500c1e39a9211b048af5e1ab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:54:58.486Z",
+          "author": "claude",
+          "note": "struck, the horse throws up its head, its legs give way and it falls on its right side with him; the sword flies ahead. AHCXd",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 416962,
+              "sha256": "99a803184c3b10d014f30e9bc9d0edb555a5a1a283a158c3306dec775a21d421"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 534034,
+              "sha256": "c731e1329f7154b5db6f02cbe551d7df5037a54eb9409cb01825590c4cdc1e5c"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 985293,
+              "sha256": "1719d837d0ae63a53d331fe2225a63cf7d09f902c70c35c7ee02c96b5be78454"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1059944,
+              "sha256": "85bcbf67bac41b0e290705f17a16081ac1af6483038a570ae12ce7c694dd10a7"
+            },
+            {
+              "name": "A_Mercenary_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 365244,
+              "sha256": "6b49c72701af04901c0850fbecf542fe192fe5fbb59e92d0ac009337cb0deec9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -613,6 +1299,36 @@
     },
     "views": {
       "done": "2026-12-29T12:24:28.919Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T00:54:54.821Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T00:54:56.175Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T00:54:57.057Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T00:54:58.848Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T01:08:09.454Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T01:08:09.507Z",
       "by": "claude",
       "concept": "v001"
     }

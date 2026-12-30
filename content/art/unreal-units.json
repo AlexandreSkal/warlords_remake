@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-29T12:37:18Z",
+  "audited": "2026-12-30T00:58:48Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -463,6 +463,114 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/HumanHero/BP_HumanHeroUnit",
+      "name": "BP_HumanHeroUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 25,
+      "topBone": "root",
+      "triangles": 5380,
+      "vertices": 4580,
+      "farVertices": 437,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 488,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 128
+        },
+        {
+          "clip": "Run",
+          "speed": 422
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Knight/BP_KnightUnit",
+      "name": "BP_KnightUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5845,
+      "vertices": 5729,
+      "farVertices": 506,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 115
+        },
+        {
+          "clip": "Run",
+          "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/KnightLord/BP_KnightLordUnit",
+      "name": "BP_KnightLordUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5808,
+      "vertices": 5526,
+      "farVertices": 465,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 588,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 115
+        },
+        {
+          "clip": "Run",
+          "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Mercenary/BP_MercenaryUnit",
+      "name": "BP_MercenaryUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5620,
+      "vertices": 5909,
+      "farVertices": 491,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 625,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 115
+        },
+        {
+          "clip": "Run",
+          "speed": 600
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Minotaur/BP_MinotaurUnit",
       "name": "BP_MinotaurUnit",
       "meshes": 1,
@@ -512,6 +620,33 @@
         {
           "clip": "Run",
           "speed": 421
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Pegasus/BP_PegasusUnit",
+      "name": "BP_PegasusUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 31,
+      "topBone": "root",
+      "triangles": 5654,
+      "vertices": 4422,
+      "farVertices": 387,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 606,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 400
+        },
+        {
+          "clip": "Run",
+          "speed": 606
         }
       ],
       "movingClips": []
@@ -647,6 +782,33 @@
         {
           "clip": "Run",
           "speed": 482
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/TitanHuman/BP_TitanHumanUnit",
+      "name": "BP_TitanHumanUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5934,
+      "vertices": 4928,
+      "farVertices": 431,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 588,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 300
+        },
+        {
+          "clip": "Run",
+          "speed": 441
         }
       ],
       "movingClips": []

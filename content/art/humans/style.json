@@ -43,5 +43,8 @@
     { "name": "Clothes", "text": "Loose and mended: frayed hems, big stitches, patches, dried mud." },
     { "name": "Shapes", "text": "Few big clear shapes that read from the game camera (38 degrees). Blue on the shoulders and all around the body." },
     { "name": "Avoid", "text": "Cartoon looks, inflated muscles, clean or bright cloth, ornate metal, crackled or mottled surfaces." }
+  ],
+  "heroBodies": [
+    { "id": "promoted-sergeant", "name": "Sargento Promovido", "summary": "Plate over mail and a blue surcoat with the lion, short beard, longsword and lion standard.", "art": "human-hero", "portraits": ["option-a", "option-b", "option-c", "option-d"] }
   ]
 }

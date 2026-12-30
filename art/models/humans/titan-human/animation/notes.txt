@@ -1,0 +1,6 @@
+Walk: Heavy strides with the sword upright in both hands, after sheet w; 301 cm/s at his size, for when he is slowed
+Run: The way to move in the match, long quick strides, 440 cm/s played at 1.34; WBC2 has only the walk
+Idle: The sword upright before his right shoulder, as WBC2 holds him; the slow breathing is ours
+Attack: Heaves the sword up over the right shoulder, steps in and brings it down before him; hits on frame 22 of 42
+Death: Staggers back and falls full length on his back, the sword beside him; WBC2 has only the burst
+Burst: Sinks on one knee behind his sword, throws the head back and bursts on frame 28; nothing is left of him, as in WBC2
