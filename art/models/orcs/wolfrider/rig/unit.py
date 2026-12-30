@@ -24,7 +24,7 @@ U = dict(
     wbc2='AOCX', stands=2, sheets={},      # WBC2 gives the deed, not the frames
     name='Wolfrider', slug='wolfrider', height=1.90, piece='sword',
     fit={'sword': (.92, (0, 0, -.5)), 'shield': (.60, (0, 0, 0))},              # the light pieces are 1 long: metres and origin, the pommel and the middle of the planks
-    other=dict(piece='shield', hold=0, strap=(.749, .040, 1.602), turn=180, loops=dict(board=.027, grip=3.8, strap=4.4)),      # the grip in his fist, the strap round his thick forearm
+    other=dict(piece='shield', hold=0, strap=(.749, .040, 1.602), turn=180, loops=dict(board=.027, grip=3.5, strap=4.0)),      # the grip in his fist, the strap round his thick forearm
     hold=.096, tall=.92, twist=90,
     thumb=lambda c: c.y < -.054 and c.x < .870,
     hands=dict(r=HAND, l=dict(HAND, cuts=(.018, .058))), over=dict(r=1.35, l=1.25), thumb_at=.034, hollow=(.84, 1.04), fold=(.34, .0235), face=(1.58, .11),

@@ -575,6 +575,315 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:51.842Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1145794,
+              "sha256": "b4f1ad80d24f745abe63b354b2373d247ec6f2e6deee1ebc7966550ee66dbd3e"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943687,
+              "sha256": "5f4721fbb9e2feb7028d2ff2e7dbef99d4aff4cce37bd27019093225e02aefca"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32757976,
+              "sha256": "eef89ebc6beaac42bc6b4ff0f1f6fe85fc79ad72aeac776ba7701bb9471473b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/adapt_orc.py",
+            "reused": "orcs/orc model/body@v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The Orc made leaner: points of the mail cut, leather band, longer boots, amber eyes, duller skin and blue; no Tripo run"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wolf": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.103Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wolf-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788462,
+              "sha256": "f606eadf34674bc589656b38a49d96464494306911f31e82b532ee0897dbf769"
+            },
+            {
+              "name": "wolf-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1156410,
+              "sha256": "b25fb89a280fe066adcb50a444bc9821cb8a51efc64ae3173a243616b5327aef"
+            },
+            {
+              "name": "wolf-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 36678152,
+              "sha256": "d3d0769ea860bfc64d4371ffe21f4df41bc2037c49bea0ddd4af2d4f681f25a4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-4c80-708e-833e-74f91bae0176",
+            "script": "art/models/orcs/wolfrider/light/mend_wolf.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, fangs and paws of the approved views; the small teeth back to ivory"
+          },
+          "sources": [
+            "views/wolf@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.354Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 544873,
+              "sha256": "ddcbf8e680a0878573ad95f52edace617204145e3cb3692bc197aeebe876190a"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9167556,
+              "sha256": "031b2a0f8a388cdbb1e62f942ea3b6c44e4f0452849166bcd691b84ed4671fca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/sword_view.py, art/models/orcs/orc/light/make_sword.py",
+            "reused": "orcs/orc model/sword@v002"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape and iron of the approved sheet, grip and guard of the sword of the Orc"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.496Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3145545,
+              "sha256": "a272b7c7599530cf65f0f02dfe9745c2f3ebb54280596d198997af13fa3dc729"
+            },
+            {
+              "name": "shield-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10897824,
+              "sha256": "bb68ee7c5cbe134220bc6a0babdfe48368bf7a4f013883915ac083c4c7429d61"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/make_shield.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Solid from its views: planks, studded rim, hide with its own thickness, bar, grip and strap"
+          },
+          "sources": [
+            "views/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/tack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.647Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tack-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1036360,
+              "sha256": "a074b55f1e437db8df78abb97a970c3734ecbf00f50697764f47b3350364867e"
+            },
+            {
+              "name": "tack-high-worn.png",
+              "kind": "image",
+              "store": "content",
+              "size": 820591,
+              "sha256": "0555abc48812bd5bff3e1ac6d7607b0cdcab0eecc9308da82b7f2d035cfe01f2"
+            },
+            {
+              "name": "tack-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20007704,
+              "sha256": "f87980c13b0ed54cbb77949ec4e65a294bea00ad92c3a1137b51dbd156a8df03"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Fur hide, girth and chest strap with a buckle, laid over the wolf"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.871Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2099522,
+              "sha256": "ece610ee3ba841c1bc955f30a700044b5d057ffc17c6e2be632e2f8d9701ff09"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3083306,
+              "sha256": "1c6095f1f4aab08f51041a740cd473495a3abdeded9ad8f6a5cb93818ad5c0d8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16871316,
+              "sha256": "61f083ab37b4ed18fa50a2f6e7b84328f3b8a0012ae7b9f20e076e630014226b"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21807212,
+              "sha256": "4c1ef8023b448580a72b71ac25bf34cc6aca4b116bb55af0656f05f39326ff08"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2981684,
+              "sha256": "a095c14ba93e61de158c2e333707d39691418e19d32706d0d1bde92f32926e78"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3379288,
+              "sha256": "4659416d76f0f704e4dcd807beef611562a1b300089cf0b4de05a71c88b75451"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, amber.py, tusks.py, make_shield.py, make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,883 of 6,000 triangles once joined; the skin nobody sees under the hide is left out"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wolf@v001",
+            "model/sword@v001",
+            "model/shield@v001",
+            "model/tack@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

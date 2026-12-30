@@ -159,4 +159,6 @@ for name, fine, size in (('tack-high', True, 2048), ('tack-light', False, 1024))
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=wolves[1]); o = next(x for x in bpy.data.objects if x.type == 'MESH'); bm = bmesh.new(); bm.from_mesh(o.data); M = o.matrix_world
 def under(p): p = M @ p; u, v = (p.x - (X0 + X1) / 2) / (X1 - X0) * 2, math.atan2(p.y, p.z - MID) / (SPAN * (1 - .10 * (p.x - (X0 + X1) / 2) / (X1 - X0) * 2)); return abs(u) < .90 and abs(v) < .92 and math.hypot(p.y, p.z - MID) > .055
 hid = [f for f in bm.faces if all(under(v.co) for v in f.verts)]; print('skin under the hide', len(hid)); bmesh.ops.delete(bm, geom=hid, context='FACES'); bm.to_mesh(o.data); bm.free()
-bpy.ops.import_scene.gltf(filepath=os.path.join(out, 'tack-light.glb')); bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'horse-light.glb'), export_format='GLB'); print('WEARS', sum(len(x.data.polygons) for x in bpy.data.objects if x.type == 'MESH'))
+bpy.ops.import_scene.gltf(filepath=os.path.join(out, 'tack-light.glb')); all_ = [x for x in bpy.data.objects if x.type == 'MESH']; bpy.ops.object.select_all(action='DESELECT')
+for x in all_: x.select_set(True); x.data.uv_layers.active.name = 'u'
+bpy.context.view_layer.objects.active = all_[0]; bpy.ops.object.join(); bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'horse-light.glb'), export_format='GLB'); print('WEARS', sum(len(x.data.polygons) for x in bpy.data.objects if x.type == 'MESH'))
