@@ -389,6 +389,950 @@
         }
       ],
       "title": "Shield"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:23:38.125Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 95704,
+              "sha256": "f18c322c36316cbe3e1a7632f1f51a717358a1c17b3deb9f5b3f4b7715782821"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 48138,
+              "sha256": "d4d11ff8143f0e8c4ca10b7cd69cc8d40fb00ba1917c78e8af78b2e0f6c62a47"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 90052,
+              "sha256": "110bcda047474773002a0c13d7ec968f28a5f2c284aaa3e48dd6ec38f19252d5"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 46172,
+              "sha256": "81c19540ee8b5faa7a7a005d238fd9b0cbb39b7eaf77a0ed8245ec3ff4a5ddcb"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 155138,
+              "sha256": "2db92d79d45f69fbae29b62c6e1fc6688d8c66e768eff7f6586bef7db04ccbe1"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 79288,
+              "sha256": "9abb9e5c82a2a2eca8a4e1c80ea92cd8975d6ddd22c4913756a5bd37438b1281"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 63342,
+              "sha256": "19c3a7d5227f80500560dc56fefe63210dbe3b544069bee1f4d63db5af3d1bab"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 33052,
+              "sha256": "763e04824f4c3c0fa5b37cd718971824e8ecd055d126144b70299fea44393af6"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 91502,
+              "sha256": "2093c64e0b44fec8488f0eced122960561f20cba630254c9cd2ee61ee23126ca"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 48156,
+              "sha256": "033643572e0483877606f3e29bd82728e380910c469df3cbb08aef6930967990"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 67906,
+              "sha256": "24c359926cf4924ed568910c62094e2a80992fc2e9b066ccec4b20e5f3ebacd2"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37126,
+              "sha256": "7b10c802039794f84aa4d5619349d0af6b36c88baeb067c493a94a4792dc0f03"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 289622,
+              "sha256": "6145b6eaf5dfe44397ad548074a03e2745b79bbf6ac8722d9a4f88bfe3f16da6"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 147472,
+              "sha256": "cd37dfd7a03b3886bb084e128c3836ec7f3f1f031614c652ce771cfd1c1205bc"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 118640,
+              "sha256": "ea6e3e0f4e6f81ef093189cbeb824a9ecc8e6332ad41c3b14b111bdcf7892882"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 60466,
+              "sha256": "4df22078b7943bc4d7ce168e9332176ad133e3ec051e18a746557e6e25754bd6"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 8 lines of WBC2 there, lengths within 0.05 s, loudness levelled, words recognised in six of eight as in the originals; no person heard it",
+            "date": "2026-12-30T14:30:34.285Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:53:43.781Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 154051,
+              "sha256": "78409753d7c99a33ed1cd9474b9a8f7d665a4ef8c10e74c85259644f77b9663a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 221650,
+              "sha256": "a35dc417ba239960a6589b92c53ba3f963c8eee918f91b36b0feb2745f027d84"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "wolfrider",
+              "art": "orcs/wolfrider",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same rider, wolf and weapons as the approved concept, sides right, place and light of the cavalry, clear at 60 pixels",
+            "date": "2026-12-30T14:53:43.841Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:51.842Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1145794,
+              "sha256": "b4f1ad80d24f745abe63b354b2373d247ec6f2e6deee1ebc7966550ee66dbd3e"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1943687,
+              "sha256": "5f4721fbb9e2feb7028d2ff2e7dbef99d4aff4cce37bd27019093225e02aefca"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 32757976,
+              "sha256": "eef89ebc6beaac42bc6b4ff0f1f6fe85fc79ad72aeac776ba7701bb9471473b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/adapt_orc.py",
+            "reused": "orcs/orc model/body@v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The Orc made leaner: points of the mail cut, leather band, longer boots, amber eyes, duller skin and blue; no Tripo run"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wolf": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.103Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wolf-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788462,
+              "sha256": "f606eadf34674bc589656b38a49d96464494306911f31e82b532ee0897dbf769"
+            },
+            {
+              "name": "wolf-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1156410,
+              "sha256": "b25fb89a280fe066adcb50a444bc9821cb8a51efc64ae3173a243616b5327aef"
+            },
+            {
+              "name": "wolf-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 36678152,
+              "sha256": "d3d0769ea860bfc64d4371ffe21f4df41bc2037c49bea0ddd4af2d4f681f25a4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-4c80-708e-833e-74f91bae0176",
+            "script": "art/models/orcs/wolfrider/light/mend_wolf.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, fangs and paws of the approved views; the small teeth back to ivory"
+          },
+          "sources": [
+            "views/wolf@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.354Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 544873,
+              "sha256": "ddcbf8e680a0878573ad95f52edace617204145e3cb3692bc197aeebe876190a"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9167556,
+              "sha256": "031b2a0f8a388cdbb1e62f942ea3b6c44e4f0452849166bcd691b84ed4671fca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/sword_view.py, art/models/orcs/orc/light/make_sword.py",
+            "reused": "orcs/orc model/sword@v002"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape and iron of the approved sheet, grip and guard of the sword of the Orc"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.496Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3145545,
+              "sha256": "a272b7c7599530cf65f0f02dfe9745c2f3ebb54280596d198997af13fa3dc729"
+            },
+            {
+              "name": "shield-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10897824,
+              "sha256": "bb68ee7c5cbe134220bc6a0babdfe48368bf7a4f013883915ac083c4c7429d61"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/make_shield.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Solid from its views: planks, studded rim, hide with its own thickness, bar, grip and strap"
+          },
+          "sources": [
+            "views/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/tack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.647Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "tack-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1036360,
+              "sha256": "a074b55f1e437db8df78abb97a970c3734ecbf00f50697764f47b3350364867e"
+            },
+            {
+              "name": "tack-high-worn.png",
+              "kind": "image",
+              "store": "content",
+              "size": 820591,
+              "sha256": "0555abc48812bd5bff3e1ac6d7607b0cdcab0eecc9308da82b7f2d035cfe01f2"
+            },
+            {
+              "name": "tack-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20007704,
+              "sha256": "f87980c13b0ed54cbb77949ec4e65a294bea00ad92c3a1137b51dbd156a8df03"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/wolfrider/light/make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Fur hide, girth and chest strap with a buckle, laid over the wolf"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:58:52.871Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2099522,
+              "sha256": "ece610ee3ba841c1bc955f30a700044b5d057ffc17c6e2be632e2f8d9701ff09"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3083306,
+              "sha256": "1c6095f1f4aab08f51041a740cd473495a3abdeded9ad8f6a5cb93818ad5c0d8"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16871316,
+              "sha256": "61f083ab37b4ed18fa50a2f6e7b84328f3b8a0012ae7b9f20e076e630014226b"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 21807212,
+              "sha256": "4c1ef8023b448580a72b71ac25bf34cc6aca4b116bb55af0656f05f39326ff08"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2981684,
+              "sha256": "a095c14ba93e61de158c2e333707d39691418e19d32706d0d1bde92f32926e78"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3379288,
+              "sha256": "4659416d76f0f704e4dcd807beef611562a1b300089cf0b4de05a71c88b75451"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, amber.py, tusks.py, make_shield.py, make_tack.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,883 of 6,000 triangles once joined; the skin nobody sees under the hide is left out"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wolf@v001",
+            "model/sword@v001",
+            "model/shield@v001",
+            "model/tack@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:09:58.927Z",
+          "author": "claude",
+          "note": "Rider, wolf, tack, sword and shield in one mesh and one texture set: 5,883 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3004583,
+              "sha256": "a3a7d959ded1283ec7ae29ab483dd599818de472eb9d5f044537b1b1471d4f2b"
+            },
+            {
+              "name": "wolfrider-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11276500,
+              "sha256": "923e336ac64bf9f3f16a94322da1cac01f89f1ef2da02413323b709cac336a36"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:09:59.674Z",
+          "author": "claude",
+          "note": "35 bones: the wolf (23, its lower jaw too), the rider with legs of his own (11) and weapon_r; the shield goes with his left forearm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2052756,
+              "sha256": "fd7788ba69aa6675870c06fa77a2eb1aea69b51494eb0fea93cf1783581433cd"
+            },
+            {
+              "name": "wolfrider.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11298912,
+              "sha256": "ad8f278ae1a48e2595a9d19bedb474977dbda37efbf1fcbcb88973ee811730bd"
+            },
+            {
+              "name": "SK_Wolfrider.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9972860,
+              "sha256": "6321b8c7d29ab19d06a345896b7b66e894863708364e683b47d17d5fb4c24b11"
+            },
+            {
+              "name": "wolfrider.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10928814,
+              "sha256": "250a79a1d65f5f97dc17b9b32d5cf7f43de7b2e211add368f0045379be8a29a5"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 909,
+              "sha256": "2ae37063e093e67441fec6d5b7b2f1db3281596385e3151a9c96d23b5763d0bb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:01.323Z",
+          "author": "claude",
+          "note": "sword upright in his right hand, shield on the left arm; the wolf breathes with half open jaws, looks to both sides and swings its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 598499,
+              "sha256": "56be1e9f6daa3556e3e395ab20d44be9f5848579b5ccaf9213ee6c3e5797fece"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 280119,
+              "sha256": "37fda09fb1ef1711913565594cdc11043d5746df35a90726f153a633341ab1dc"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1130476,
+              "sha256": "cdd58f534aa0cea7d12ae630af8759e8b9458b4ec21c0910cdf2b7cce5f66dee"
+            },
+            {
+              "name": "A_Wolfrider_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 416044,
+              "sha256": "cdc8560b6d1e67ab6567e11b4034e0f638589f2559c0b4e3d4031a31f6e16f7a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:02.424Z",
+          "author": "claude",
+          "note": "four beats of a walk, 125 cm/s, head low as a wolf goes; paws follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 693209,
+              "sha256": "98c04596998e1c686a10815a334840f95e665e99a0866226d1fe9bfac466fc85"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 467470,
+              "sha256": "b1beb1111d4cafc3878bf97a696e244b4e619ce8a2068d9960b769c4bcd30b04"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1113388,
+              "sha256": "9f00006f43f87da77070e9dc0c21db8cd0ea777a4baeffb7c686779624e1ef6a"
+            },
+            {
+              "name": "A_Wolfrider_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 312396,
+              "sha256": "a07308f9433392e697a373977d6275c665672859c5dce631ad98e985ccfe8765"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:03.685Z",
+          "author": "claude",
+          "note": "gallop, 606 cm/s, his balance speed; the back of the wolf rounds and stretches, he leans over its neck with the sword high",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 621621,
+              "sha256": "92caa25f725728caf234df41a6b98f1005197c6b16654569809094e1c11b6cec"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 503594,
+              "sha256": "5cae0b0521e89cf35ad677d6fa63df3d2a38c3d6a5f543f872abe07be2b64bf9"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1107536,
+              "sha256": "2d6d0b505c35c7e03c3b6993c92429c48811649bd3134d0f906d33690425758a"
+            },
+            {
+              "name": "A_Wolfrider_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 268988,
+              "sha256": "538db60b57dd509e29040f5393a77780424ad686ac6aaa14aedc2d8ae832e981"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:04.414Z",
+          "author": "claude",
+          "note": "a cut, his kind of attack: the wolf crouches while he draws the sword back over the shoulder, lunges with the cut beside its neck and snaps its jaws; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 688186,
+              "sha256": "36042512e3c110e46cdf677788a38ee0fcfb726716ddbed6d2410053e58cac5b"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 561393,
+              "sha256": "a2ec88150fcc54feef62da002baba508b8acefb704c01acec8e7911d749f6660"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1115132,
+              "sha256": "6887b4576e336961a35fde92ded529d7c130d183fd19b9662934f3189ef12bc8"
+            },
+            {
+              "name": "A_Wolfrider_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 322460,
+              "sha256": "2874bc771ba35b6228e9200c69fe16c9a698ac1dfcf0a12f3bc283269371e1d7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-howl": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:05.480Z",
+          "author": "claude",
+          "note": "now and then the wolf throws its head up and howls; he lifts the sword to it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleHowl-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 667322,
+              "sha256": "04bacae43b3ce90508a19def42f7849583dcf4fe09b3d4a7769062b6776c9ff1"
+            },
+            {
+              "name": "IdleHowl.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 474807,
+              "sha256": "2b2edaffcd6eecfac02d361590a9173630ae50ff17555b19948fbb4267f41624"
+            },
+            {
+              "name": "IdleHowl.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1129776,
+              "sha256": "3b7ea26b112db2985166b1bab66132f0dc1e54417eb8679d72035ee66a61c32b"
+            },
+            {
+              "name": "A_Wolfrider_IdleHowl.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 403868,
+              "sha256": "293784dcce2aec21a9dccd9d734ebab21527cd8b07ff8218c8f9025e7f6eb32e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T15:10:06.653Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs slide ahead and its chest strikes the ground; he is thrown over its right shoulder, the sword leaves his hand; the wolf rolls on its side and lies still",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 601731,
+              "sha256": "a21532c8ca6b953093e24c77dff530cfe9bf6d15ddb49265611a35bf22619ddd"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 888965,
+              "sha256": "39f29a09f585c3457ca41ace350216ae02edada8c5b4473cac6d5047cd2da692"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1140824,
+              "sha256": "416c3a6a882a8193088ebc307214b093d5b2438befb2259036f4007ef27563a2"
+            },
+            {
+              "name": "A_Wolfrider_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 420716,
+              "sha256": "3401cda8d8829653b7f3923e5d56423f254a963db7710f52bee50136f05ca263"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/orcs",
+            "reused": "humans/mercenary rig/body, orcs/orc rig/body"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check_rig.py and ride_verify.py pass; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

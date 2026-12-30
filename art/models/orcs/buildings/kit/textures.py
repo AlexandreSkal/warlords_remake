@@ -1,0 +1,201 @@
+"""The one picture set of every building of the Orcs (T667): colour, normal (GL), ORM and glow, 4096 px.
+
+    python3 textures.py <folder with <name>.png or <name>/tile.png> <out dir>
+
+A building is made of pieces cut from these materials, so nothing is baked: `kit.py` puts each face on its place here. The materials and
+drawings were made after the approved sheets of the Orchold (prompts.md); height, relief and gloss are read from them here.
+REGIONS: x, y, width, height in pixels; metres of the tile, or None for a drawing used once as a whole."""
+import sys
+
+import numpy as np
+
+PREFIX, PICTURES = "orcs", "OrcBuildings"
+PLAIN = 2048
+DYE = {"kind": 7, "worn": .066, "share": .46, "pure": .60}  # told by main(): usual brightness of the blue on the shields
+SIZE, PAD = 4096, 12
+REGIONS = {
+    "hide": (0, 0, 1024, 1024, 9.0), "brick": (1024, 0, 1024, 1024, 4.2), "straw": (2048, 0, 1024, 1024, 6.0), "mound": (3072, 0, 1024, 1024, 5.0),
+    "log": (0, 1024, 1024, 1024, 3.0), "plank": (1024, 1024, 1024, 1024, 5.0), "stone": (2048, 1024, 1024, 1024, 4.0), "earth": (3072, 1024, 1024, 1024, 6.0),
+    "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
+    "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
+    "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
+    "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
+    "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
+    "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
+}
+TEAM = ("shield", "blue")
+RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
+# the names the shared work of the Humans asks for (scaffold, crane, stock)
+ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue"}
+REGIONS.update({k: REGIONS[v] for k, v in ALIAS.items()})
+
+
+def main():
+    from pathlib import Path
+    from PIL import Image, ImageFilter
+    src, out = map(Path, sys.argv[1:3])
+    out.mkdir(parents=True, exist_ok=True)
+    rnd = np.random.default_rng(7)
+
+    def load(name, size, crop=None):
+        f = src / name / "tile.png"
+        im = Image.open(f if f.exists() else src / f"{name}.png").convert("RGB")
+        if crop:
+            im = im.crop([int(v * im.width) for v in crop])
+        return np.asarray(im.resize(size, Image.LANCZOS), np.float32) / 255
+
+    def blur(a, r):
+        """Blur that tiles."""
+        h, w = a.shape[:2]
+        p = int(r * 3) + 1
+        b = np.pad(a, ((p, p), (p, p)) + ((0, 0),) * (a.ndim - 2), "wrap")
+        def one(c):
+            return np.asarray(Image.fromarray(c.astype(np.float32)).filter(ImageFilter.GaussianBlur(r)) if False else gauss(c, r))
+        b = one(b) if b.ndim == 2 else np.stack([one(b[..., i]) for i in range(b.shape[2])], 2)
+        return b[p:p + h, p:p + w]
+
+    def gauss(c, r):
+        k = np.exp(-.5 * (np.arange(-int(r * 3), int(r * 3) + 1) / r) ** 2)
+        k = (k / k.sum()).astype(np.float32)
+        f = np.fft.rfft
+        n0, n1 = c.shape
+        def along(x):
+            m = x.shape[1]
+            K = f(np.roll(np.pad(k, (0, m - len(k))), -(len(k) // 2)))
+            return np.fft.irfft(f(x, axis=1) * K, m, axis=1).astype(np.float32)
+        return along(along(c).T).T
+
+    def seamless(a, border=.10):
+        """The two ends of the tile grow into each other."""
+        for axis in (0, 1):
+            n = a.shape[axis]
+            b = int(n * border)
+            t = np.linspace(0, 1, b, dtype=np.float32)
+            t = (t * t * (3 - 2 * t)).reshape((b, 1, 1) if axis == 0 else (1, b, 1))
+            head = np.take(a, range(b), axis)
+            tail = np.take(a, range(n - b, n), axis)
+            mixed = tail * (1 - t) + head * t   # what follows the cut edge
+            body = np.take(a, range(b, n - b), axis)
+            a = np.concatenate([body, mixed], axis)
+        return a
+
+    def even(a, r=140, keep=.35):
+        """Large bright and dark clouds out, so that the tile does not show."""
+        low = blur(a, r)
+        mean = a.mean((0, 1), keepdims=True)
+        return np.clip(a * (mean / np.maximum(low, .02)) ** (1 - keep), 0, 1)
+
+    def bumps(h, strength):
+        dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * strength
+        dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * strength
+        n = np.stack([-dx, dy, np.ones_like(dx)], 2)
+        return n / np.linalg.norm(n, axis=2, keepdims=True) * .5 + .5
+
+    color, normal, orm, glow = (np.zeros((SIZE, SIZE, 3), np.float32) for _ in range(4))
+    normal[:] = (.5, .5, 1)
+    orm[:] = (1, .9, 0)
+
+    def inner(name):
+        return REGIONS[name][2] - 2 * PAD, REGIONS[name][3] - 2 * PAD
+
+    def put(name, c, relief=6.0, rough=.88, metal=0.0, deep=.55):
+        """relief: strength of the normals read from the light of the picture; deep: how dark its hollows get."""
+        x, y, w, h, tile = REGIONS[name]
+        light = c @ np.array((.3, .59, .11), np.float32)
+        height = .6 * light + .4 * blur(light, 3)
+        big = blur(light, 9)
+        hollow = np.clip((big - light) * 3.2, 0, 1)
+        n = bumps(height, relief)
+        o = np.stack([1 - deep * hollow, np.clip(rough + .25 * hollow - .10 * (light - light.mean()), .2, 1), np.broadcast_to(np.float32(metal), light.shape)], 2)
+        how = "wrap" if tile else "edge"
+        for sheet, v in ((color, c), (normal, n), (orm, o)):
+            sheet[y:y + h, x:x + w] = np.pad(np.clip(v, 0, 1), ((PAD, PAD), (PAD, PAD), (0, 0)), how)
+
+    def toned(a, rgb, keep=.6):
+        """Its mean colour drawn to rgb (0 to 255)."""
+        m, want = a.mean((0, 1)), np.array(rgb, np.float32) / 255
+        return np.clip(a * (keep + (1 - keep) * want / np.maximum(m, .01)), 0, 1)
+
+    def clouds(w, h, cells, seed):
+        g, total = np.random.default_rng(seed), np.zeros((h, w), np.float32)
+        for k, c in enumerate(cells):
+            im = Image.fromarray(np.tile(g.random((c, c), np.float32), (3, 3))).resize((w * 3, h * 3), Image.BICUBIC)
+            total += np.asarray(im)[h:2 * h, w:2 * w] * .5 ** k
+        return (total - total.min()) / np.ptp(total)
+
+    def tile(name, source=None, tone=None, keep=.0, gain=1.0, flat=.35, crop=None, turn=False, sooty=0, **k):
+        """sooty: how black its scattered dark patches get; turn: a quarter, so that the grain runs along u, as `along` in the kit wants it for boards."""
+        w, h = inner(name)
+        a = load(source or name, (int(w * 1 / .9) // 2 * 2, int(h * 1 / .9) // 2 * 2), crop)
+        a = np.rot90(load(source or name, a.shape[:2], crop)).copy() if turn else a
+        a = even(a, keep=flat)
+        a = seamless(a)
+        a = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
+        if tone:
+            a = toned(a, tone, keep)
+        if sooty:
+            c = clouds(w, h, (3, 7, 17, 41), len(name) + 40)
+            a = a * (1 - sooty * np.clip((c - .52) * 3.2, 0, 1))[..., None]
+        put(name, a * gain, **k)
+
+    tile("hide", flat=.6, relief=5, rough=.78, tone=(158, 92, 40), keep=.30, sooty=.55)
+    tile("brick", relief=7, tone=(96, 44, 38), keep=.3)
+    tile("straw", relief=7, tone=(176, 112, 52), keep=.5, flat=.5)
+    tile("mound", relief=8, tone=(98, 74, 60), keep=.45)
+    tile("greylog", "log", relief=6, tone=(132, 120, 104), keep=.1)
+    tile("log", relief=6, tone=(112, 74, 47), keep=.2)
+    tile("darklog", "log", relief=6, tone=(104, 72, 48), keep=.2)
+    tile("pole", "log", relief=5, tone=(160, 116, 72), keep=.2)
+    tile("plank", turn=True, relief=8, tone=(112, 80, 54), keep=.4)
+    tile("board", "log", turn=True, relief=6, tone=(122, 86, 56), keep=.35, crop=(0, 0, .5, 1))
+    tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
+    tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
+    tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
+    tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
+    tile("rope", relief=9, rough=.95, deep=.8)
+    tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
+    tile("cut", "logend", relief=5, crop=(.25, .25, .75, .75), tone=(172, 128, 82), keep=.3)
+
+    def drawing(name, crop=None, **k):
+        put(name, load(name, inner(name), crop), **k)
+
+    a = load("shield", inner("shield"))          # a worn blue: the wood under it comes through
+    grey = (a @ np.array((.3, .59, .11), np.float32))[..., None] * np.array((1.02, 1.0, .94), np.float32)
+    put("shield", a + (grey - a) * (.18 + .45 * clouds(*inner("shield"), (6, 17, 45), 12)[..., None] ** 2), relief=5, rough=.8)
+    drawing("logend", relief=6)
+    drawing("archdoor", (.25, 0, .75, 1), relief=6)
+    drawing("plankdoor", (.25, 0, .75, 1), relief=7)
+    drawing("horn", relief=4, rough=.5)
+    if (src / "skull.png").exists() or (src / "skull" / "tile.png").exists():
+        drawing("skull", relief=5, rough=.65)
+        drawing("burntskull", relief=5, rough=.65)
+
+    w, h = inner("iron")
+    a, b = clouds(w, h, (4, 9, 21), 1), clouds(w, h, (9, 31, 77), 2)
+    rust = np.clip((b - .5) * 4, 0, 1)[..., None] * .5
+    put("iron", np.array((74, 72, 72), np.float32) / 255 * (.7 + .5 * a)[..., None] * (1 - rust) + np.array((92, 56, 38), np.float32) / 255 * rust, relief=9, rough=.55, metal=.55)
+    w, h = inner("blue")
+    grain = load("plank", (w, h)) @ np.array((.3, .59, .11), np.float32)
+    put("blue", np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8, relief=6)
+    w, h = inner("ember")
+    fire = np.clip(np.array((1.0, .40, .09), np.float32) * (.30 + clouds(w, h, (4, 9, 23), 5))[..., None], 0, 1)
+    put("ember", fire, relief=2)
+    x, y, w, h, _ = REGIONS["ember"]
+    glow[y:y + h, x:x + w] = color[y:y + h, x:x + w]
+    put("void", np.full((*inner("void")[::-1], 3), .020, np.float32), relief=0)
+    w, h = inner("coal")
+    put("coal", (.03 + .10 * clouds(w, h, (5, 13, 40), 8))[..., None] * np.array((1, .92, .86), np.float32), relief=8, rough=1)
+
+    for kind, v in (("color", color), ("normal", normal), ("orm", orm), ("glow", glow)):
+        Image.fromarray((np.clip(v, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f"{PREFIX}_{kind}.png", compress_level=2)
+    # what the dye of the side needs to know: usual brightness of the blue
+    for name in TEAM:
+        x, y, w, h, _ = REGIONS[name]
+        c = color[y:y + h, x:x + w]
+        lin = ((c + .055) / 1.055) ** 2.4
+        blue = lin[(c[..., 2] > c[..., 0] * 1.4)]
+        print("TEXTURES", name, "usual brightness", round(float((blue @ np.array((.3, .59, .11))).mean()), 4), "colour", blue.mean(0).round(3).tolist())
+
+
+if __name__ == "__main__":
+    main()

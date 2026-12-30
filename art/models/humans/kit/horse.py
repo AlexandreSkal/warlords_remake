@@ -40,8 +40,9 @@ def armature(B):
 def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 
-def weights(co, edges, J, cloth=None, skirt=.4, thick=.125):
-    """Weights by bone name for the points of a horse. cloth(x, y, z): what hangs round the legs, moves with the trunk and only `skirt` of it with the leg under it."""
+def weights(co, edges, J, cloth=None, skirt=.4, thick=.125, look=(-.8, .35), low=False, brush=.15):
+    """Weights by bone name for the points of a horse. cloth(x, y, z): what hangs round the legs, moves with the trunk and only `skirt` of it with the leg under it.
+    low: a belly that hangs lower than the elbows (a wolf, T677) is told from the leg by its distance; brush: half the width of the tail."""
     J = {**{k[:-2]: v for k, v in J.items() if k.endswith('_l')}, **J}; n = len(co); X, Y, Z = co.T; W = {b[0]: np.zeros(n) for b in bones(J)}; hang = cloth(X, Y, Z) if cloth else np.zeros(n, bool)
 
     def chain(share, first, keys):
@@ -50,7 +51,7 @@ def weights(co, edges, J, cloth=None, skirt=.4, thick=.125):
         W[rest] += left
 
     def past(at, way): way = np.array(way, float) / np.hypot(*way); return (Y - at[1]) * way[0] + (Z - at[2]) * way[1]
-    t1, t2, t3 = (J[f'tail_0{i}'] for i in (1, 2, 3)); tail = ramp(Y, t1[1] - .06, t1[1] + .03) * (abs(X) < .15) * ((Z < t1[2] + .12) | (Y > t1[1] + .02)); tail = np.where(Z < t1[2] - .32, ((Y > J['foot'][1] + .10) & (abs(X) < .15) | (Y > J['foot'][1] + .05) & (abs(X) < .08)), tail)
+    t1, t2, t3 = (J[f'tail_0{i}'] for i in (1, 2, 3)); tail = ramp(Y, t1[1] - .06, t1[1] + .03) * (abs(X) < brush) * ((Z < t1[2] + .12) | (Y > t1[1] + .02)); tail = np.where(Z < t1[2] - .32, ((Y > J['foot'][1] + .10) & (abs(X) < brush) | (Y > J['foot'][1] + .05) & (abs(X) < .08)), tail)
     chain(tail, 'tail_01', [('tail_02', -Z, -t2[2] - .10, -t2[2] + .10), ('tail_03', -Z, -t3[2] - .10, -t3[2] + .10)])
     legs = np.zeros(n)
     middle = J
@@ -60,12 +61,12 @@ def weights(co, edges, J, cloth=None, skirt=.4, thick=.125):
             top, low = J[leg[0]], J[leg[-1]]; bottom = J[leg[1]][2] + .42 * (top[2] - J[leg[1]][2]) if leg is FRONT else J['calf'][2] - .06       # below it the leg stands free of the belly
             axis = [np.interp(Z, [J[q][2] for q in leg[::-1]], [J[q][i] for q in leg[::-1]]) for i in (0, 1)]; far = np.hypot(X * k - axis[0], (Y - axis[1]) * .8)
             free = half & side & ~hang; up = (1 - ramp(Z, bottom, top[2] + .16)) * (1 - ramp(far, thick, thick * 2.3)) * ramp(X * k, .0, .09)
-            amount = np.where(free, np.where(Z < bottom, np.where(Z < J[leg[1]][2] + (.10 if leg is FRONT else -.25), 1, 1 - ramp(far, .15, .24)), up), 0) * (1 - tail); under = half & side & hang; amount = np.where(under, skirt * (1 - ramp(Z, bottom - .2, top[2])) * (1 - ramp(far, .10, .34)), amount); legs += amount
+            amount = np.where(free, np.where(Z < bottom, np.where(Z < J[leg[1]][2] + (.10 if leg is FRONT and not low else -.10 if leg is FRONT else -.25), 1, 1 - ramp(far, .15, .24)), up), 0) * (1 - tail); under = half & side & hang; amount = np.where(under, skirt * (1 - ramp(Z, bottom - .2, top[2])) * (1 - ramp(far, .10, .34)), amount); legs += amount
             keys = [(f'{q}_{s}', past(J[q], (.5 * (J[leg[i + 2]][1] - J[leg[i]][1]) if i + 2 < len(leg) else 0, -.5 * (J[leg[i]][2] - J[leg[i + 2]][2]) if i + 2 < len(leg) else -1)), -.07 if i + 2 < len(leg) else -.045, .07 if i + 2 < len(leg) else .03) for i, q in enumerate(leg[1:])]
             if under.any(): keep = np.where(under, amount, 0); W[f'{leg[0]}_{s}'] += keep; amount = amount - keep
             chain(amount, f'{leg[0]}_{s}', keys)
     J = middle; nk, hd = J['neck_01'], J['head']; way = (hd[1] - nk[1], hd[2] - nk[2]); s1, s2 = J['spine_01'][1], J['spine_02'][1]
-    chain(np.clip(1 - legs - tail, 0, 1), 'pelvis', [('spine_01', -Y, -s1 - .17, -s1 + .17), ('spine_02', -Y, -s2 - .16, -s2 + .16), ('neck_01', past(nk, way), -.16, .20), ('head', past(hd, (-.8, .35)), -.10, .06)])
+    chain(np.clip(1 - legs - tail, 0, 1), 'pelvis', [('spine_01', -Y, -s1 - .17, -s1 + .17), ('spine_02', -Y, -s2 - .16, -s2 + .16), ('neck_01', past(nk, way), -.16, .20), ('head', past(hd, look), -.10, .06)])
     names = list(W); M = np.stack([W[k] for k in names], 1); M[M < .01] = 0; M /= np.maximum(M.sum(1, keepdims=True), 1e-6); a, b = edges.T; near = np.maximum(np.bincount(np.r_[a, b], minlength=n), 1)[:, None]
     soft = (ramp(Z, J['lowerarm'][2], J['lowerarm'][2] + .15) * (1 - ramp(Z, nk[2] - .05, nk[2] + .08)) * .6 * (1 - tail))[:, None]           # crotch, belly and armpits: share with the neighbours
     for _ in range(8): mean = np.zeros_like(M); np.add.at(mean, a, M[b]); np.add.at(mean, b, M[a]); M = M * (1 - soft) + mean / near * soft

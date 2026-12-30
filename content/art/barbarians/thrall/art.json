@@ -5,6 +5,56 @@
   "unit": "thrall",
   "name": "Thrall",
   "unitId": "thrall",
+  "steps": {
+    "options": {
+      "done": "2026-12-29T21:33:02.731Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-29T21:33:02.777Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:26.684Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:26.763Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:40.831Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:40.891Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T01:56:09.521Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T11:44:49.152Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T11:59:06.998Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T15:21:34.829Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -949,53 +999,6 @@
           "code": "VA02"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-29T21:33:02.731Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-29T21:33:02.777Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T00:59:26.684Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T00:59:26.763Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-30T01:10:40.831Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-30T01:10:40.891Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "blender": {
-      "done": "2026-12-30T01:56:09.521Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-30T11:44:49.152Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "unreal": {
-      "done": "2026-12-30T11:59:06.998Z",
-      "by": "claude",
-      "concept": "v001"
     }
   }
 }
