@@ -367,6 +367,200 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:33.237Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 876714,
+              "sha256": "dc716886b3bbd151a1d0f9ec96b2e63b2763a0c3b85e37dffe9893899f12faf6"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1303942,
+              "sha256": "4a8e5eb11954776efe357d0ee0c4daa83db19fd693e7c61f8b15a0cfc15d33d0"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 54257604,
+              "sha256": "9b4c0d952aa259001da55e62f01d0dd6d97e64c1bb278c761b8db6c8f8fd3374"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4bd-826b-7bdd-90ce-9fdff2c4cc3d"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss lowered and colours brought back to the views"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/axe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:33.457Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "axe-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 461549,
+              "sha256": "7e2f71ee2696547833576d736e3359a766b3f5d9eca3052ddbd814e9eedb2369"
+            },
+            {
+              "name": "axe-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14288952,
+              "sha256": "537a83406d2cc4dbe7207611247d535ff077a0fdbf6353e581a6c7ea7d625cf8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c4-d5b1-798f-9919-7afdbc4d814d"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Blade and wrapped shaft of the approved views"
+          },
+          "sources": [
+            "views/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:33.613Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 449876,
+              "sha256": "495750d72ab0d3e2e6f014d1864559cdc5a06fb7ed37338835cdd32c6dd6c215"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 57659168,
+              "sha256": "99228799fc75fe04195c32d2dd3e18cab43a221df2b0d85c61a8523ee9f47044"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c4-e8ff-7012-a36d-87d29be37609"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Head from Tripo, rest of the pole added in Blender (mend.py); bronze put right"
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:35.154Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1783024,
+              "sha256": "b9ef2ac7af32860491844aeb4cb341b74d4f320cc9d24e87c1254bb18389f4bc"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13865440,
+              "sha256": "2b9fade1172fef5dad683fb9959e1c1c046883ef83df76c9d3e82f449397dbff"
+            },
+            {
+              "name": "axe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2812632,
+              "sha256": "f82637839937b1b5388bed1deb4f2e032703470d78c16781e9e9b68dbc4750f6"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2939080,
+              "sha256": "031252d9cbd9a7a8c55e2b28deaaab83eda04b8b887335dbb47b20954be01523"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,869 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/axe@v001",
+            "model/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

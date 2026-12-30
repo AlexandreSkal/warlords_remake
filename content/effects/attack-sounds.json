@@ -29,7 +29,8 @@
     "lightning-ball": {"unit": "Missile7", "building": "Missile25"},
     "rock": {"unit": "Missile4", "building": "Missile22"},
     "stone": {"unit": "Missile4", "building": "Missile22"},
-    "runestone": {"unit": "Missile4", "building": "Missile22"}
+    "runestone": {"unit": "Missile4", "building": "Missile22"},
+    "ice": {"unit": "Missile7", "building": "Missile25"}
   },
   "buildings": { "made": "stone", "weapons": { "tower": "bow", "mortar": "fire" } },
   "units": {

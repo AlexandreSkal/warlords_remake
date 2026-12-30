@@ -244,7 +244,7 @@ int32 UWarEffects::Puff(const FWarPuff& New)
 		float(New.Speed.X), float(New.Speed.Y), float(New.Speed.Z), New.Seconds,
 		New.Falls, New.Size, New.Grown, float(New.Kind), FMath::FRand(), New.Strength };
 	// The material moves it; the mesh only has to be about as large as its way, or it is culled.
-	const float Reach = New.Grown * 2.f + New.Speed.Size() * (New.Kind == EWarPuff::Jet || New.Kind == EWarPuff::Bolt || New.Kind == EWarPuff::Beam ? 2.f : New.Seconds * 0.6f);
+	const float Reach = New.Grown * 2.f + New.Speed.Size() * (New.Kind == EWarPuff::Jet || New.Kind == EWarPuff::Bolt || New.Kind == EWarPuff::Beam || New.Kind == EWarPuff::Ribbon ? 2.f : New.Seconds * 0.6f);
 	Puffs->SetCustomData(Index, Numbers, false);
 	Puffs->UpdateInstanceTransform(Index, FTransform(FQuat::Identity, New.At, FVector(FMath::Max(Reach / 50.f, 1.f))), true, false, true);
 	return Index;
@@ -789,6 +789,14 @@ void UWarEffects::Flare(const FVector& At, EWarMagic Colour, float Size)
 	});
 	const FLinearColor Lights[] = {Blue, FLinearColor(1.f, 0.85f, 0.55f), FLinearColor(0.5f, 0.16f, 1.f)};
 	Flashes.Add({At + FVector(0.f, 0.f, 40.f), Now(), 0.4f, 0.55f * Size, Lights[int32(Colour)]});
+}
+
+void UWarEffects::Flash(const FVector& At, float Seconds, float Strength, const FLinearColor& Colour)
+{
+	if (!Hidden(At))
+	{
+		Flashes.Add({At, Now(), Seconds, Strength, Colour});
+	}
 }
 
 void UWarEffects::Ascend(const UWarUnit& Unit)

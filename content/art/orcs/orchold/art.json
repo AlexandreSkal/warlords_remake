@@ -6,6 +6,21 @@
   "name": "Orchold",
   "kind": "building",
   "unitId": "bko0",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:48.664Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:48.774Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T13:03:26.637Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -668,18 +683,6 @@
         }
       ],
       "title": "Orchold Level 5"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:48.664Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:48.774Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

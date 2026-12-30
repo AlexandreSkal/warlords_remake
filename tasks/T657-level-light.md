@@ -1,7 +1,7 @@
 ---
 id: T657
 title: The light of a new level
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T656-runelord-plain-stones
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at "New level" at /game/effects
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -38,3 +38,5 @@ Owner, 2026-12-30: go on with the light of a new level. WBC2 shows a pool of war
 ## Review
 
 No independent critic ran.
+
+Approved by the owner on 2026-12-30 ("aprovado").
