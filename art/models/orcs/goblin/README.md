@@ -22,3 +22,11 @@ blender -b --factory-startup -P light/make_club.py -- <repo>/content/art/orcs/go
 - `unwrap=45`: with 60 the edge of an ear shared texels with the cap. `near=.0`: all of him is baked from close by, or tusks, buckle and back flap paint what lies behind them.
 - `more`: buckle, and face with tusks, keep more triangles. The small teeth come after the bake, which cannot hold them.
 - Tripo left a peg under the chin and one on each front edge of the cap, two knobs on the left tusk and nearly no small teeth: `mend.py` has the places.
+
+## Rig and clips
+
+The kit of the Humans with `KIT_UNITS=art/models/orcs`: `join.py`, `rig.py`, `make_clips.py`, `export.py`, `verify.py`; measures in `rig/unit.py`, keys and
+sources of the motion in `animation/`. Built 1.80 m, drawn at `size` .75.
+
+- The throat shares its weights between chest, neck and head (`throat`), or it tears by 20 cm when he lifts his head.
+- `steps` keeps his feet on their spots in Attack and Death, `nod` puts his face on the ground, `lay` his arms.
