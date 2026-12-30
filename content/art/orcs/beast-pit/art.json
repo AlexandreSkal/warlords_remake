@@ -1350,6 +1350,35 @@
         }
       ],
       "title": "Construção"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T18:31:54.138Z",
+          "author": "claude",
+          "note": "Real match on L_Match with the Orcs: built by a Kobold by true clicks, beside Goblin, Ogre and Wolfrider, sides blue and red",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3698151,
+              "sha256": "776f203758144ce35ab24ffcd74f46e144ea51d7fed44e82575d64b38fc5705f"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/light@v004",
+            "animation/construction@v004"
+          ]
+        }
+      ]
     }
   }
 }
