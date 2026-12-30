@@ -457,6 +457,384 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:18.238Z",
+          "author": "claude",
+          "note": "Glass, core and crystal, 2,184 triangles; two materials on purpose, glass and solid",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 83931,
+              "sha256": "52c9662baca0512fb01e17c00b30b094faa57944a320231dfe9b6df9e55da32b"
+            },
+            {
+              "name": "wisp-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6403704,
+              "sha256": "ef2cbf0573b548ba04d4a0c5bc35924ce864e94b5adbc88153fb6d942d6cffeb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:18.419Z",
+          "author": "claude",
+          "note": "5 bones: glass, core and crystal on the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 371640,
+              "sha256": "b7db2c3c1d70e7ef3c6ed2a24bc4e34ba9006617d1b9f787fa965ffb82b6a473"
+            },
+            {
+              "name": "wisp.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6410048,
+              "sha256": "d37603e0ab0fa1c3ef95e4ca97006e2a3df132752de0cfdd0997289944ff6922"
+            },
+            {
+              "name": "SK_Wisp.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 6452892,
+              "sha256": "a5c278935b0dd5c8ec3c366a77ae4d6e952b9bfb6b95af46ed124823ba7e68a3"
+            },
+            {
+              "name": "wisp.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 6243777,
+              "sha256": "fa5af93dc9a7721abd570121800f6eb55d86e743d54778db66a3e94205ee3d8c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:18.698Z",
+          "author": "claude",
+          "note": "hangs in the air; glass and core turn against each other, the core glows in two beats, the crystal follows a little late",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 452140,
+              "sha256": "fa41fc4e276e3c34c0bcd0ca5da2b427e0b6b35c11ba19943658e19e9ff895cf"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1023096,
+              "sha256": "ab2247d495b6d040e8e53f5e273cd46d27ec0fede0dd92ac689af7a06fdc5f12"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6738984,
+              "sha256": "874290a4bef8c4467492aeac5ccc71a6c19c4c2631d47213f7a7a6a054313507"
+            },
+            {
+              "name": "A_Wisp_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 91708,
+              "sha256": "a534904862310c371ec2eb441d4158aa0895b0b038d39e40c896546d4c0f25ba"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:18.925Z",
+          "author": "claude",
+          "note": "drifts, 360 cm/s",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 450308,
+              "sha256": "0eeb1d745179ede817f0be473c5ea227b364ab6df44a8e30b331f51d3ebd687b"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 768040,
+              "sha256": "5f3210afc7dc30e41d9e29374dd246858f927200f245820831f7fbf9ae878a10"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6737184,
+              "sha256": "46991c97ee7d4b399044066138b2fab0d2b34f27472a15376079f1c506b84593"
+            },
+            {
+              "name": "A_Wisp_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 76652,
+              "sha256": "29050a07d66b25b97e21937292fae27bc78f355b542011a273556d2693e7d0a6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:19.191Z",
+          "author": "claude",
+          "note": "flies with quick small waves, 513 cm/s, its speed in the balance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 446667,
+              "sha256": "82e43a6e5bc34b1f5bfe66cde0c08028dfbdbeea2e63704b0176a2793d4d77f2"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 677604,
+              "sha256": "c9cd062fdad0e42b29315ea0debe825bff0fea053808506915053232017c053f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6733964,
+              "sha256": "9df6461f9d19055c8e6763606c065a0bbbb5c1b0e35f27c9783a979c9f7b20dc"
+            },
+            {
+              "name": "A_Wisp_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 61340,
+              "sha256": "7a4815b6f4f2d821ab61e8f3a4b65644e5ddf9ebdbf4e60d34897fa089470458"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:19.499Z",
+          "author": "claude",
+          "note": "draws back and dims, then swells and throws its light at the enemy (hit at frame 16)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 475722,
+              "sha256": "36514b33d969845ba7890175051acf4e423f844199ba9671c1c2eea1b0383134"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 915177,
+              "sha256": "8e9b2fa6fb48a0a3dd30db3f4a48dc9a9ced5eb10a8d0791f0747c7e70596c0c"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6734820,
+              "sha256": "c99842860dc4d268503e2ae4ae724e7c22d8bde336cc9b8217d6066ab3afe9bf"
+            },
+            {
+              "name": "A_Wisp_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 63484,
+              "sha256": "c4289646d770253ad2800426ba8f99cb60fb92f8f0a813b5fef67835434b275f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:19.743Z",
+          "author": "claude",
+          "note": "the light swells once more and goes out, the crystal drops to the ground and stays",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 299426,
+              "sha256": "8e03c2ed05091de56fa3846aad0857cd6a19917029bee64ae406bb8eda811901"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 482063,
+              "sha256": "60425b19d48caefb86dcc6c09ff0df48b58674eaa208cc63ac03dc07f1c07d49"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6737176,
+              "sha256": "25e732a825f79771835b991186d6f0dd423692a3f4d4fc6476e161a15c00ce39"
+            },
+            {
+              "name": "A_Wisp_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 69916,
+              "sha256": "8acdd4c22b88340fded76516adedf26a25e52ae9ddec3254fa600c0a6112dbd5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

@@ -1,0 +1,5 @@
+Idle: hovers with deep slow beats, the second softer; the tail swings behind like a whip and it looks about
+Walk: flies at an easy pace, 400 cm/s
+Run: fast flight, neck and tail stretched, 588 cm/s, its speed in the balance
+Attack: rears over the enemy with its wings high, drops claws ahead (hit at frame 16), rakes and climbs back
+Death: thrown up, loses the air, wings and tail stream up as it drops (land at frame 28), neck and wings come down last

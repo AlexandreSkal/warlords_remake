@@ -366,6 +366,377 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:16.767Z",
+          "author": "claude",
+          "note": "One mesh, 5,899 triangles; wheels, lever and the six columns of bolts cut loose along their edges",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 87732,
+              "sha256": "3e5a7eb874aacde0e61d6a901c0fe8cd2d2077c8f16f47b95df799f213c79fb7"
+            },
+            {
+              "name": "scorpion-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9986164,
+              "sha256": "cef02071081826333ddaee404cdf2a81665206d2efd307e82dc56909d689eff1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:16.889Z",
+          "author": "claude",
+          "note": "13 bones: wheels, lever, rack, the bundle that draws the arms, one for each column of bolts",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 372646,
+              "sha256": "578644f46570f071e82c0d2b79737ae2681292f1224a54161708387f88579556"
+            },
+            {
+              "name": "scorpion.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10012560,
+              "sha256": "0f4b6aa97103770d5bf176bcd2f52dfb948b0751ced2ca52c35839484d783f20"
+            },
+            {
+              "name": "SK_Scorpion.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8515340,
+              "sha256": "09f35095ad9a071680f06a605026320d11aba56d84f2fc6f0f29a339a8f82d19"
+            },
+            {
+              "name": "scorpion.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9597852,
+              "sha256": "a57b07c158ab3626ef20f2b96e2a05ac712f9faf1191491706135c0c03656245"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:17.142Z",
+          "author": "claude",
+          "note": "stands on wheels and legs; arms and ropes creak under the pull",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 333809,
+              "sha256": "d59c5b555459d6376cfeca2cc1aea05adbbfee73feef8f37ae597c03a46ab474"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 140758,
+              "sha256": "e069e643f74402312c93753b0f4c31b86a87dfa0e47a1cc32764891c1cbcd372"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1085988,
+              "sha256": "dede27811837145680a63e1be7e85ab8277ae1e9b4f2396a96a4adef0a6a9645"
+            },
+            {
+              "name": "A_Scorpion_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 156124,
+              "sha256": "9bc43891677c81bda01e4a959f4d2d88f0242906b8125169aec63a7628766a9a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:17.367Z",
+          "author": "claude",
+          "note": "lifts its rear legs and rolls on two wheels, 204 cm/s; nobody pushes it, as in WBC2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 768070,
+              "sha256": "d8ff0f7279a6f538bf367e056fe8b79e58a777d0174ef3b78867602a6f716a82"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 314687,
+              "sha256": "be21bcb3c832098d09599817bb4386e641be6558a479dae3e750fd4ddc5691fa"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1087132,
+              "sha256": "2856f881efd9d01bed0408466edfdd930dd9320803db0556eb4854c9f9d078b9"
+            },
+            {
+              "name": "A_Scorpion_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 132396,
+              "sha256": "f71e290c17f24e584ee1ba4e523632f7c36b6fa57cba724e2a86a17ea7e2a3da"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:17.592Z",
+          "author": "claude",
+          "note": "rolls faster and rattles, 340 cm/s, fits its balance speed of 333",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 626610,
+              "sha256": "07fd2d2104e9af9a7e4546c21bc894fa16a130dfeb6f78147c36fde949f84749"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 496716,
+              "sha256": "910acd437005011090067c45d33ecab123702d70b6f5e439f750d30c63676be2"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1086812,
+              "sha256": "cfbf5f00e7dc01d18d01bf035b73ee9b153879f46eec47e5a01f030e018d4890"
+            },
+            {
+              "name": "A_Scorpion_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 127004,
+              "sha256": "8963bc69571c6ecee6d23872d1eddf8e8eeb0a1e372034a2c6996ba83bbc7e81"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:17.802Z",
+          "author": "claude",
+          "note": "the lever pumps three times, arms and ropes draw to the winch; from frame 30 the six columns of bolts leave from the middle out, new bolts slide in from behind",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 613632,
+              "sha256": "ae0f4400630e20ae9bc0559b493554d3884270e90cea93f7e52ea3fac6c01eef"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 406772,
+              "sha256": "8c439ebb87172b85181416183a973b8d76366e7e01c693153c1d703bb0841512"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1097500,
+              "sha256": "e21e23a425b9bc3789c16deec3e30785c615ca385b9b7f97034434998f41c9fb"
+            },
+            {
+              "name": "A_Scorpion_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 141164,
+              "sha256": "8cbb38546479537cf08af0004cff79c14d519331087cb918681a65ba2a3ba00e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:35:18.025Z",
+          "author": "claude",
+          "note": "the axle breaks, the wheels fall outward, the nose hits the ground, the rack leans out and the lever topples",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 524031,
+              "sha256": "fb4ecf912d1e938db02b9c553749ce45a33a5baf6556964f6340bbf2f9a34ea2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 464045,
+              "sha256": "f3faab02d5883db496bc5db28049fed33b67c7a2572bb9557144f30a6eca3a6c"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1102192,
+              "sha256": "0bf719c277c80dcce891e8d94fb1890edfca5f6616402e8d30fa9552ab93d018"
+            },
+            {
+              "name": "A_Scorpion_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 151276,
+              "sha256": "a4573d548b4b0ba653112bb6f0efea43de220809f916c31603d26a2f9f5f0355"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/high-elves/units"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

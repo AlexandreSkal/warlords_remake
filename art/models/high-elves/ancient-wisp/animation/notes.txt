@@ -1,0 +1,5 @@
+Idle: hangs in the air; glass and core turn against each other, the core glows in two beats, the crystal follows a little late
+Walk: drifts, 280 cm/s
+Run: flies with heavy waves, 421 cm/s, its speed in the balance
+Attack: draws back and dims, then swells and throws its light at the enemy (hit at frame 21)
+Death: the light swells once more and goes out, the crystal drops to the ground and stays
