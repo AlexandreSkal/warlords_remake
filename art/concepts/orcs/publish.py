@@ -48,11 +48,11 @@ def main():
             else: art('create', 'orcs', u, UNITS[u][0], '--unit-id', u)
         have = lambda: json.load(open(path))['slots']
 
-        def put(slot, files, title=None, origin=None, reason='Every part of wbc2-details.md looked for in every view'):
+        def put(slot, files, title=None, origin=None, reason='Every part of wbc2-details.md looked for in every view', soft=False):
             stage, name = slot.split('/')
             if slot in have(): return
             for i, f in enumerate(files):
-                more = ['--version', 'v001'] if i else ['--tool', TOOL, '--verdict', 'pass', '--reason', reason, *(['--title', title] if title else []), *(['--from', origin] if origin else [])]
+                more = ['--version', 'v001'] if i else ['--tool', TOOL, '--verdict', 'soft_fail' if soft else 'pass', '--reason', reason, *(['--title', title] if title else []), *(['--from', origin] if origin else [])]
                 art('add', 'orcs', u, stage, name, f, '--author', 'claude', *more)
             print(u, slot, len(files))
 
@@ -85,7 +85,7 @@ def main():
         for n in range(2, 6):
             if u == 'orchold' and os.path.exists(src(f'level-{n}-sheet')):
                 d = f'{out}/level-{n}'; cut(src(f'level-{n}-sheet'), d, 'sheet'); put(f'concept/level-{n}', [d + '/sheet.png'], None, 'concept/character@v001' if n == 2 else f'concept/level-{n - 1}@v001')
-                if os.path.exists(src(f'level-{n}-views')): cut(src(f'level-{n}-views'), d, 'figures', *four(f'level-{n}-views')); put(f'views/level-{n}', fours(d), None, f'concept/level-{n}@v001', 'Four sides compared with the sheet and with each other')
+                if os.path.exists(src(f'level-{n}-views')): cut(src(f'level-{n}-views'), d, 'figures', *four(f'level-{n}-views')); put(f'views/level-{n}', fours(d), None, f'concept/level-{n}@v001', 'The two sides are nearly mirrored: the terrace on the left and the pergola on the right are not told apart. The sheet counts for the model' if n < 4 else 'Four sides compared with the sheet and with each other', n < 4)
 
 
 main()
