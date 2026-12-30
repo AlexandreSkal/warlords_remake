@@ -25,6 +25,16 @@
       "done": "2026-12-30T11:49:44.361Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T13:47:44.259Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T13:47:44.376Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -289,6 +299,907 @@
         }
       ],
       "title": "Club"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:12.952Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 81874,
+              "sha256": "d4634a2433bba665a793029965bf4913cdf0d8d684af5542fbb10e674f793282"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 45006,
+              "sha256": "a3ec31b6ebff387f316858c564212af5d08b5d549661f2bf8f62f25d7cd978e0"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 65282,
+              "sha256": "6190b4a346c8e02b77a5a5e23f85b6d93eb09fce4cd8add3a8941734feca690c"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37992,
+              "sha256": "1cc645d818eba9718e52d669e246963e6996592cce335bd63ebb13ef00ddefe5"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 106498,
+              "sha256": "07582868b891a1bc72a8d359bcc870d360c3315b95fd091b2721ed0638120617"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 60790,
+              "sha256": "466e51733987d6235dfe69be786178ad19fd1ac24d1d7dea989970485b8d6e03"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 66562,
+              "sha256": "736908f913fd4a62c9130995c5fee0f51ead32f0df3c6fe9a63d77644a8dc622"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 37992,
+              "sha256": "96be5492e39738cf0f0acd317c5df9a8fa4294ac3dc62132755ddc44d5f563bd"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 80898,
+              "sha256": "fa411b6790ae371c2de1d44aebb30f51047baf375d75c4b6e49b7d74c5598598"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 47636,
+              "sha256": "10f825bd22a4153bf455264326198bfa41d452c37e8cadb31051ad0fd814930c"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 101126,
+              "sha256": "70e086ed97c4cae7c37c1de0bb3804b043279945cd4feaf43b68d208d9aa742a"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 55528,
+              "sha256": "5791d7394382eb406bdaac49ac6009dc7172a8bfe379d65a470ede97771cd205"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 116918,
+              "sha256": "6dc49259873f9d9caa17a50ef1167c129c9221fc6ff798b12e3fc8efbf85c285"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 60352,
+              "sha256": "8695fb7c611327bcb3f7e7d7bc90dc3176d6e06c63fc429820447227c3851b58"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 299778,
+              "sha256": "55f861fbef4f98521d9131c1916cea9cdb4abf0bec6062ae954ca223126c66a2"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 164656,
+              "sha256": "722cfb01e50d3b79c3f7fa512a4b0a1ffb3b1bfb23aeab7b8b35120fd9300ea7"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 8 WBC2 lines whole, at -18 LUFS, rhythm and pitch follow the originals; measured, not heard",
+            "date": "2026-12-30T13:13:42.675Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "model/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.519Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1153906,
+              "sha256": "24f3429881606c5e84d5ad169add03f6d0f4e77c511ac0c735b5794a82ddc538"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4821225,
+              "sha256": "afda7cedbdef020bfc25b8beecb05f6e51cb985ba7320c7ff0e1f10c7fb1d5dd"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9356588,
+              "sha256": "0b43f817a2ca0a97420566fa1132c1c9f9470d12d55e5da4ea063802694108de"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; two knobs taken off the left tusk (mend.py)"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:32:59.465Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1145318,
+              "sha256": "eb132e57b9fef1f54d2d54acadd98adff2b7714a01ac8bb8bb5302bd8efe71e7"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3011069,
+              "sha256": "58e65f6bde47cd050de0fa7b88ed3a538f57b63195ae4863c699db01174a73b5"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14622712,
+              "sha256": "4e0b6b1b2b3a62b1bad75560ffd48ba60e46b05f6abb334927e9e82eb86435e0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b",
+            "settings": "mend.py, teeth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same Tripo model, mended in Blender: pegs of chin and cap gone, left tusk is the twin of the right one, row of small teeth, amber eyes, ochre jerkin, dull buckle"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:40:48.605Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1144570,
+              "sha256": "0793efa5ce955d9eb8f059ebe5b4a3e65342b036f1074dd9d3443a575a2b614f"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4922384,
+              "sha256": "9254baf69391089f6d9bae816a4fa0760ea1b12a47d6dad0af5bc42cd3e03795"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14617848,
+              "sha256": "89c6a6a1e48ebd5512a14579e7d1498e8d886e2bff86a2a496531677ad7837fc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b",
+            "settings": "mend.py, teeth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The whole buckle in one dull iron, no grey rim on the cap; the rest as v002"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the approved views in face, tusks, ears, cap, fur, jerkin, shoulder flaps, belt and feet; the buckle is one dull iron with a clean outline. Remarks: rust spots on the buckle, a small notch at the left tusk, very regular small teeth.",
+            "date": "2026-12-30T13:47:44.108Z"
+          }
+        }
+      ]
+    },
+    "model/club": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.728Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "club-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 583118,
+              "sha256": "1c607b3d982bfbf5e3b91285be6575167e29263b610a656c589948458ba1f1eb"
+            },
+            {
+              "name": "club-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15268444,
+              "sha256": "a79e4f3a8278774495157ab9cf15c4195b4544989acdb4e89112d8051e834f96"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/club@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Outline, thickness, pommel, chipped edge and dark tip follow both approved views; made in Blender, no credits",
+            "date": "2026-12-30T13:20:49.030Z"
+          }
+        }
+      ],
+      "title": "Club"
+    },
+    "model/light": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:17:15.880Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2093132,
+              "sha256": "53b57ce77971e9123bc0bfe55d9a6d9288043b82ad99c96526b3375fa39e7c12"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4775212,
+              "sha256": "bcf94430d72c1f206e07f5526a8cc95a6530b5e209cd57ab49bd0e4f84fa17e1"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14592988,
+              "sha256": "9fa429da8f0b618b538b84302cd5ca74e71a14f8631145c6fbea691131b5cfa6"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,856 of 6,000 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/club@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:32:59.679Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1143210,
+              "sha256": "73fbe21a2458e073b73d34fb0ab5707af2bd351993af608df8df66fa293a1a20"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2937878,
+              "sha256": "56a41790df59cdfda80d2ad378cda968f7fb82fd9dc96543f2fc8cfdeefe9a39"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14467856,
+              "sha256": "08e1fa437f7d608707def9c980ee0e30e66050fe13731f984af552f8c369c606"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, teeth.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,850 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v002",
+            "model/club@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:40:49.033Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1141197,
+              "sha256": "1556be6422457c448195a93d535c78c972b3039004a3e2005a1edbfe66a5d4fa"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6203160,
+              "sha256": "685d8b77d9994a9db58d2a9c8aefebbece0dbadb57e5eeed36fab896f22bdd57"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14406024,
+              "sha256": "1f66225c12b2725ddb94b2cd790c45fc2cb8eedfe1a3678daacf19a5a62b2483"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, teeth.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Baked from close by all over: clean buckle, thighs and collar; 5,844 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v003",
+            "model/club@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Buckle clean, no spilled grey, torn patches on the thighs gone; 5,850 triangles with the club. Remarks: jagged finger tips to round when the hand closes, slivers at the cap flaps, maps to 1024 at the join.",
+            "date": "2026-12-30T13:47:44.162Z"
+          }
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:48.579Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the right hand closed round the club, the left half closed; 5,908 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1291190,
+              "sha256": "229c5cc5d094c084a023d570a96d975c14fb3f9b99a690ef170ada66d79d85b5"
+            },
+            {
+              "name": "goblin-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9764212,
+              "sha256": "8fb98a19a4082b79a5d627db6cc9154ba3ff3b70805ad6efb800a86dba4054e7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:48.717Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bone of the club, 24 bones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1025550,
+              "sha256": "b63727828833ab361a5f9225532610c6fe0087395ca10576c87c4cc41a18ed77"
+            },
+            {
+              "name": "goblin.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9791420,
+              "sha256": "adb62c12fe6abef50ed696814c2feb07adb177c57e6d4bf297b24e2048a6074c"
+            },
+            {
+              "name": "SK_Goblin.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8698668,
+              "sha256": "88c359612d7a495f3203804ab133ee75c987b2f77c38b120fe7bada04f6790b3"
+            },
+            {
+              "name": "goblin.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9494022,
+              "sha256": "cecfed02b5b60709b047fddfbc7932ce08b47bf88e4fb5086fca46270093eeb8"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 796,
+              "sha256": "3f3ba89dba7ee1eb4ef141bb21b80ab0403b832c6f227506a60ec809ebf64bc4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:49.102Z",
+          "author": "claude",
+          "note": "Stooped, swaying stride with the club hanging low at his side, after sheet w; captured heavyset-walk and swing-shoulders-walk (100STYLE), for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 406824,
+              "sha256": "4d0c498aeb44a31a7b9582eafb1aa6101635a590448ca6557edfc94b78c17afe"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 324602,
+              "sha256": "feb101471bdda6b1f22c750730541695ab9444bc79a98a872dd8e8a406b9ce4d"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 695701,
+              "sha256": "3542ec8e0270f4c46b8bc71bceddca563d42efb6f66462573136609792a24d37"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 835048,
+              "sha256": "9a430ca1dd6209269055706b65c397308bacf21c853c35668efdcd6f709c8710"
+            },
+            {
+              "name": "A_Goblin_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 208284,
+              "sha256": "0f2572ef5837f128dcf52599c9c0e61a8ac6c5512f8601aa1452218ee9686dfe"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:49.677Z",
+          "author": "claude",
+          "note": "The way to move in the match at his balance speed (plays at 1.39); captured athlete-run; WBC2 has only the walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 348370,
+              "sha256": "921958a83dc2d5d06c377d5d6b7c96c09c5c94fc275dd233cf32a139409314ad"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 351827,
+              "sha256": "8a4916c5461de7bd4962bb27a78485f4f6887b366acf2c93bd0a3d4e66e7a8ee"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 831476,
+              "sha256": "65a0742337ad10159385f00d398f80242d425c16da4b1db9e68334e8dfa0bf0e"
+            },
+            {
+              "name": "A_Goblin_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187580,
+              "sha256": "30e516cac79615e1913eb190df14596060d9228630b4ba2b32557a4944a2da67"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:50.301Z",
+          "author": "claude",
+          "note": "Stooped, long arms hanging, the club low and ahead, as WBC2 holds him; captured brute-stand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 358829,
+              "sha256": "fa7aa9770ad7a11e20acd41cd469bead440ae29a8063ef060debc203fd45d451"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 144810,
+              "sha256": "0135fbe9c409cd25fe145d35c097c822554142e5e8a7b9df003f9c3613cad846"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 840904,
+              "sha256": "a90cbbd49e91d1d9d5aa39799325aeda213d520e9433ad446da7730021b33909"
+            },
+            {
+              "name": "A_Goblin_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248044,
+              "sha256": "c350f0fc4c92ebae5365bd47b010ac14edd2fefe62c19efd9491ff110b84dbc0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:50.589Z",
+          "author": "claude",
+          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (CMU)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 433960,
+              "sha256": "9e8880a5247ce13be79157a37d31e485e27b61bfa934406aed3c22e3b918f784"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 537518,
+              "sha256": "e88a9f5dc4588c0f63fd3bf34af319b05f99d8ba60a47083f52ba9f10032081d"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 895249,
+              "sha256": "58bfb58a948a56ffffdc8040c9a5e2cb1526fcaaed8cd5d60d38a29a0ed30f48"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 840312,
+              "sha256": "1f3f99afa39b98c87156a0f3c39d094395872b97d710f4794250a9f3b8eca735"
+            },
+            {
+              "name": "A_Goblin_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 236028,
+              "sha256": "e4a37df8de7b74714cdc5f3a329be02c5f96a8eb7d77d2da9653ecccea48d48d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:49:50.963Z",
+          "author": "claude",
+          "note": "Arms and club fly up, he falls on his face and the club drops beside him, after sheet d; captured fall-on-face (CMU 90_16)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 363234,
+              "sha256": "455cfb3850e6eec4645bd11d603b9b0c780a64c934477fb858e4b57342b5c8b2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 698650,
+              "sha256": "e5b10109807ad66999b659e7c9d5d83b68c7d10a2716f19cbf6fe98376ea6a68"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1129240,
+              "sha256": "3f255bb1a687b810c41bafe8f19d0a700504964f6345e0cd5665db491e638d40"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 845920,
+              "sha256": "436659a6f53429dbcdb419e7485c8bdf059ce882e0270af2f1d0c82571280994"
+            },
+            {
+              "name": "A_Goblin_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 250220,
+              "sha256": "cb0d965d899a5cf934e46b611c867aee84b2118c27b4ca446c79ab7d73b88b1d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
