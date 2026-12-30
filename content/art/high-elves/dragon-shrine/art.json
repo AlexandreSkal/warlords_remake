@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "dragon-shrine",
+  "name": "Dragon Shrine",
+  "kind": "building",
+  "unitId": "bpds",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:12.397Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3564225,
+              "sha256": "b7ca11d0978ea8f29068234fce58178ae0d4481f6e81fe19d4637b03b4b16dcc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3287267,
+              "sha256": "e70c82f7bb03c3e8f29a87d7d48ef1712589cee1559f41ff34b48922580be361"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: obelisk with golden crescent in a round basin"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Pedra na Água"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:12.490Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3564225,
+              "sha256": "b7ca11d0978ea8f29068234fce58178ae0d4481f6e81fe19d4637b03b4b16dcc"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3287267,
+              "sha256": "e70c82f7bb03c3e8f29a87d7d48ef1712589cee1559f41ff34b48922580be361"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: obelisk with golden crescent in a round basin"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:12.585Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2192117,
+              "sha256": "29e63c18d40219a9b96b32980b783661d142a5c2adba1c058def9851ef1620bc"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1794250,
+              "sha256": "14ced045c038f1a949998bc5e8fde49fb8faa93ff0ad2f4baa40120d026c9b73"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2140861,
+              "sha256": "f3c5656ba368e4c3fa8d70cd95e2f6456fd39ac3927ad480da3fd0055d7c8bbd"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1905782,
+              "sha256": "8aff14260caeb8fb1c68e9454861721a2ff36b8874c6587952f46e55fb631463"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -35,3 +35,4 @@ models start. No 3D in this task.
 ## Checked
 
 - Tech tree: 33 of 33 upgrade cards of the High Elves have a picture (`upgrade-cli.js list high-elves`), all 12 races 365 of 365.
+- Owner, 2026-12-29 (chat): the first seven and the base prompt approved ("Aprovo todos"); go on with the rest.

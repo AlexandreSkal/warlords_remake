@@ -1,7 +1,7 @@
 ---
 id: T643
 title: Skeleton of the Reaver and the Thrall of the Barbarians
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T643-barbarian-reaver-thrall-rig
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the join and the rig of the Reaver and the Thrall on their art pages
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -31,3 +31,7 @@ Owner, 2026-12-29 (chat): "aprovado tudo, pode seguir com o esqueleto do Reaver 
 - How, and what the kit got: `art/models/barbarians/units/RIG.md`. No Tripo credits used.
 - No clips yet, not seen in Unreal. No independent reviewer ran.
 - Next: clips of both, then join and rig of the Rider, War Dog and Titan.
+
+## Review
+
+Approved by the owner, 2026-12-29 (chat): "aprovado, pode fazer as animações do Reaver e do Thrall".

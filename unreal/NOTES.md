@@ -689,6 +689,8 @@ Solids written by script, no Tripo: `art/models/humans/buildings/`. All of them 
 A checkout needs the folders `ArcheryRange` to `Tower`, `Palace2` to `Palace5` and `HumanBuildings` in `Content/Warlords`, the units `Pikeman`, `Squire`,
 `WhiteMage`, `RedMage`, `BlackMage`, `Mercenary`, `Knight`, `KnightLord`, `Pegasus`, `TitanHuman`, `HumanHero`, and `make_effects.py` for the magic of the mages. Without them `Warlords.Game.Humans` fails.
 `film_effects.sh <out-dir> humans 300 2900` films the last six as they run, strike and fall; `human-titan-death 150 3400` the end of the Titan.
+When a rig changes its bones, delete the folder of that unit in `Content/Warlords` before the import: Unreal adds the new bones to the old skeleton and
+keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight and Knight Lord, whose riders are thrown off since T649).
 
 ## Mines: the Ore Mine (T381)
 

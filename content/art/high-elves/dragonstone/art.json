@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "dragonstone",
+  "name": "Dragonstone",
+  "kind": "building",
+  "unitId": "bpdi",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:50.331Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3079605,
+              "sha256": "23acc4e14fdb0accca10bd1b0b8def03376bcbdc9cbd5856a13a70669b87e1c7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3219940,
+              "sha256": "36f93cb44257b7b43cd04e20c4c320238d7720b8f49081d355283e95767b9b88"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: golden crescent on a six-sided altar in an open ring of stone"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Altar do Crescente"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:50.429Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3079605,
+              "sha256": "23acc4e14fdb0accca10bd1b0b8def03376bcbdc9cbd5856a13a70669b87e1c7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3219940,
+              "sha256": "36f93cb44257b7b43cd04e20c4c320238d7720b8f49081d355283e95767b9b88"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: golden crescent on a six-sided altar in an open ring of stone"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:50.533Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2105105,
+              "sha256": "782a6f475db91af08b8d7b9981f50d75c760f62d7599fe8fb2aeee1dea6daa22"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1609216,
+              "sha256": "cc8782d7464a8b9a412c4bb0dd61003466fbbd032da2df6a3d20a87320bed044"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2025407,
+              "sha256": "a51addaacded6125fb3895aa2c0bdcb8707bea0d81c28ca5c785200c5d304c46"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1616661,
+              "sha256": "364d60a88a93df3c4ce3df12c9fe145af93a46ceb9923cac1d2228f4f89d3f30"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
