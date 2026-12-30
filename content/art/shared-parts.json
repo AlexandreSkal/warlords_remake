@@ -498,7 +498,7 @@
         {
           "unit": "ogre",
           "how": "motion",
-          "own": "blue-grey skin, tunic of raw hide, spiked club"
+          "own": "blue-grey skin, tunic of raw hide, spiked club (`art/models/orcs/ogre/light/make_club.py`); rig and clips started from those of the Giant, left-handed too"
         },
         {
           "unit": "giant",
