@@ -82,3 +82,51 @@ def paint(o, names, M):
 
 def bind(o, rig, names, M):
     paint(o, names, M); o.parent = rig; o.modifiers.new('Armature', 'ARMATURE').object = rig
+
+
+# --- a winged horse with a rider (T651): `wing` in RIDE = dict(root=(x, y, z) where the left arm of the wing leaves the body, spread=size beside the horse,
+# joints=(elbow, wrist) in metres from the root). The light wing is the left one as make_light leaves it: 1 long along its Y, tip at +Y, leading edge +Z.
+def wing_ends(G):
+    r = Vector(G['root']); return [r] + [r + Vector((d, 0, 0)) for d in G['joints']]
+
+
+def wing_bones(G):
+    """Three bones a wing under `spine_02`: shoulder, elbow, wrist; +Y to the tip, +Z out of the upper side."""
+    B = []
+    for s, k in (('l', 1), ('r', -1)):
+        for i, p in enumerate(wing_ends(G)): y = Vector((k, 0, 0)); z = Vector((0, 0, 1)); B.append((f'wing_{s}_0{i + 1}', f'wing_{s}_0{i}' if i else 'spine_02', Vector((k * p.x, p.y, p.z)), Matrix((y.cross(z), y, z)).transposed()))
+    return B
+
+
+def wing(path, k, G):
+    """The left wing, spread level and weighted; mirror() makes the right one after the texture, so both share the picture."""
+    import join_unit as ju
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path); new = [x for x in bpy.data.objects if x not in old]; o = next(x for x in new if x.type == 'MESH'); t = o.matrix_world.copy(); o.parent = None; o.data.transform(t); o.matrix_world = Matrix(); o.name = 'wing'
+    for x in new:
+        if x != o: bpy.data.objects.remove(x)
+    ju.weld(o); o.data.transform(Matrix.Scale(k * G['spread'], 4) @ Matrix(((0, 1, 0, 0), (0, 0, -1, 0), (-1, 0, 0, 0), (0, 0, 0, 1)))); p = ju.points(o); r = Vector(G['root'])
+    o.data.transform(Matrix.Translation(r - Vector((p[:, 0].min() + G.get('in_', .05), p[:, 1].min() + G.get('lead', .10), 0)))); x = ju.points(o)[:, 0] - r.x; e, w = G['joints']
+    a, b, c = ramp(x, 0, .16), ramp(x, e - .14, e + .14), ramp(x, w - .14, w + .14); paint(o, ['spine_02', 'wing_l_01', 'wing_l_02', 'wing_l_03'], np.stack([1 - a, a * (1 - b), b * (1 - c), c], 1)); return o
+
+
+def mirror(o, part):
+    """The faces of this part again on the other side, with the weights of the bones of that side."""
+    import bmesh
+    swap = {g.index: (o.vertex_groups.get(g.name.replace('_l_', '_r_')) or o.vertex_groups.new(name=g.name.replace('_l_', '_r_'))).index for g in list(o.vertex_groups) if g.name.startswith('wing_l_')}
+    bm = bmesh.new(); bm.from_mesh(o.data); lay = bm.verts.layers.int['part']; dl = bm.verts.layers.deform.active; last = max(v[lay] for v in bm.verts) + 1
+    own = [f for f in bm.faces if f.verts[0][lay] == part]; new = bmesh.ops.duplicate(bm, geom=list({g for f in own for g in (f, *f.edges, *f.verts)}))['geom']
+    for v in new:
+        if isinstance(v, bmesh.types.BMVert): v.co.x *= -1; v[lay] = last; d = dict(v[dl].items()); v[dl].clear(); [v[dl].__setitem__(swap.get(g, g), w) for g, w in d.items()]
+    bmesh.ops.reverse_faces(bm, faces=[f for f in new if isinstance(f, bmesh.types.BMFace)]); bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
+def drop(o, B, names):
+    """Without these bones: their skin goes with the bone above, as do the bones under them. For a unit that would pass the limit of bones."""
+    for k in names:
+        up = next(b[1] for b in B if b[0] == k); g = o.vertex_groups.get(k)
+        if g:
+            to = o.vertex_groups.get(up) or o.vertex_groups.new(name=up); had = [(v.index, e.weight) for v in o.data.vertices for e in v.groups if e.group == g.index]
+            for i, w in had: to.add([i], w, 'ADD')
+            o.vertex_groups.remove(g)
+        B = [(n, up if p == k else p, at, axes) for n, p, at, axes in B if n != k]
+    return B
