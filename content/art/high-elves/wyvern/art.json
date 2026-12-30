@@ -1,0 +1,178 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "wyvern",
+  "name": "Wyvern",
+  "unitId": "wyvern",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:52.521Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612923,
+              "sha256": "2851ae47cede34462cfe7e3f753363d466893cc5765ed05ae5ab5e1827e41a97"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2821706,
+              "sha256": "21650a8da1748b92c22e6b7d873d44789159357ff409bc9f33d85ca4ee5c3820"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: red wyvern on two legs, torn wings, blue collar, long tail"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Vermelho de Coleira Azul"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:52.621Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1384547,
+              "sha256": "69ecdc6d81b9aa88081a920c734cfa472c2280f2bf40692107cc96d4fe72d210"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2612923,
+              "sha256": "2851ae47cede34462cfe7e3f753363d466893cc5765ed05ae5ab5e1827e41a97"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2821706,
+              "sha256": "21650a8da1748b92c22e6b7d873d44789159357ff409bc9f33d85ca4ee5c3820"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: red wyvern on two legs, torn wings, blue collar, long tail"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:52.792Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 958810,
+              "sha256": "a3e7ce446c827eb0a17ed62e28890f84a4802825e7ef0f8e7cb2f53eb08b2235"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:52.859Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 958810,
+              "sha256": "a3e7ce446c827eb0a17ed62e28890f84a4802825e7ef0f8e7cb2f53eb08b2235"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 707759,
+              "sha256": "9c9d2d530b24b3b0712a1c262f662e8c07e11f23af74e09574338250d86d5b49"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1005136,
+              "sha256": "ae9d3aaddf796dd599db77eac01df923935919857e75f8d018f2ecec7dd3d467"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 876937,
+              "sha256": "dce879c783423117cf98a9241980d8b6b007af6f049f59ae2fd5a69183f00202"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}
