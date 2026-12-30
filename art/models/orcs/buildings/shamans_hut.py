@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from kit import UP, Building, Face, rnd, tube, unit, vec
-from round import ring_tube, straw_dome
+from kit import UP, Building, Face, halves, rnd, tube, unit, vec
+from round import ring_tube, straw_dome, thatch
 from shaped import across, cloth, drop, edge_of, flat_stone, loop, mix, open_turned, ring, shaped_wall
 
 HUT = (-2.55, .25)
@@ -74,17 +74,44 @@ def the_hut(b):
         b.put("pole", tube([p + o * 2.45 + UP * .10, q], [.11, .09], 5, "pole", 2.9), "frame", .47 + .006 * i)
     tied(b, ring(HUT, .60, 7.16, 10, .04), .13, .538, "frame")
     top, r = 7.75, 3.55
-    tiers = [(WALL + .02 + (top - WALL) * t, r * (1 - t) ** .72 + .10) for t in (0, .19, .38, .57, .76)] + [(7.14, 1.00)]
-    straw_dome(b, HUT, tiers, n=30, at=lambda t: .67 + .145 * t, ropes=False, hug=True)
-    for k in (1, 2, 3):                                                 # thin brown ropes round the straw, a little askew
-        z, q = tiers[k]
-        tied(b, [vec(x + math.cos(a) * (q + .17), y + math.sin(a) * (q + .17), z + .10 + .07 * math.sin(a * 2 + k * 1.7)) for a in np.arange(24) * math.tau / 24], .05, .835 + .006 * k, mat="brownrope")
     # the great horn, out of the top of the straw
     a, tip, bend = vec(x + .28, y, 6.7), vec(x - 1.45, y - .15, 11.5), vec(.50, 0, .2)
     at = lambda t: a * (1 - t) ** 2 + ((a + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t ** 2  # noqa: E731
     thick = lambda t: .84 * (1 - .74 * t)   # noqa: E731
     b.horn(a, tip, .84, bend, 12, 13, at=.86, sink=.16, blunt=.26)          # its worn tip is round
-    for t in (.135, .175):
+    # the straw: four tiers, and above them it closes round the foot of the horn, which stands beside the middle
+    tiers = [(WALL + .02 + (top - WALL) * t, r * (1 - t) ** .72 + .10) for t in (0, .19, .38, .57, .76)]
+    tier = lambda t: .67 + .145 * t                                      # noqa: E731
+    straw_dome(b, HUT, tiers, n=30, at=lambda t: tier(t * .8), ropes=False, mat="thatch", tufts=False)
+    root = at(.150)
+    rows = [(*q, x, y) for q in tiers] + [(root[2] - .13, thick(.150) + .20, root[0], root[1]), (root[2] + .02, thick(.150) - .06, root[0], root[1])]
+    way_ = [0, .19, .38, .57, .76, .97, 1]
+
+    def roof(a, t, out=.12):
+        z, q, cx, cy = (np.interp(t, way_, [v[i] for v in rows]) for i in range(4))
+        return vec(cx + math.cos(a) * (q + out), cy + math.sin(a) * (q + out), z)
+    collar, n = [], 30
+    for lo, hi in ((.70, .87), (.87, .97), (.97, 1)):
+        for i in range(n):
+            e = [i * math.tau / n, (i + 1) * math.tau / n]
+            co = [roof(e[0], lo), roof(e[1], lo), roof(e[1], hi), roof(e[0], hi)]
+            no = [unit(vec(math.cos(v), math.sin(v), 1.1)) for v in (*e, *e[::-1])]
+            collar += halves(Face(co, [(e[0] * 1.3, lo * 4), (e[1] * 1.3, lo * 4), (e[1] * 1.3, hi * 4), (e[0] * 1.3, hi * 4)], no, "thatch"))
+    b.put("thatch", collar, "roof", tier(.86))
+
+    def soot(a, t):                                                     # burnt and rotten in patches
+        s_ = math.sin(a * 2 + 1.3 + t * 5) * math.sin(a * 5 - t * 7) + .5 * math.sin(a * 9 + t * 13)
+        return 1 - .55 * min(max((s_ - .45) * 2.2, 0), 1)
+    for p in b.pieces:
+        if p.mat == "thatch":
+            for f in p.faces:
+                m = f.co.mean(0)
+                f.tint = f.tint * soot(math.atan2(m[1] - y, m[0] - x), min(max((m[2] - WALL) / (root[2] - WALL), 0), 1))
+    thatch(b, roof, 4.4, 950, 104, lambda t: tier(.12 + .88 * t), soot)
+    for k in (1, 2, 3):                                                 # thin brown ropes round the straw, a little askew
+        path = [roof(v, way_[k] + .02 + .02 * math.sin(v * 2 + k * 1.7), .21) for v in np.arange(30) * math.tau / 30]
+        tied(b, path, .055, .835 + .006 * k, mat="brownrope")
+    for t in (.165, .205):
         q = at(t)
         tied(b, ring(q, thick(t) + .09, q[2], 14, .02), .11, .885)
     d = unit(at(.86) - at(.80))
@@ -93,14 +120,14 @@ def the_hut(b):
     band = tube([at(.835), at(.85), at(.875), at(.89)], [thick(.835) * .98, thick(.835) + .07, thick(.88) + .07, thick(.89) * .98], 9, "cloth")
     b.put("cloth", band, "ware", .905)
     knot = at(.85) + vec(-.30, -.12, -.02)
-    cloth(b, knot, knot + vec(-1.25, -.15, -4.4), 1.0, (.55, -.83), .32, 1, .92)
-    cloth(b, knot + vec(.05, .10, 0), knot + vec(-.42, .30, -3.5), .75, (.95, .35), .26, 2, .93, n=8, m=3)
+    cloth(b, knot, knot + vec(-1.25, -.15, -4.4), 1.0, (.55, -.83), .32, 1, .92, loose=False)
+    cloth(b, knot + vec(.05, .10, 0), knot + vec(-.42, .30, -3.5), .75, (.95, .35), .26, 2, .93, n=8, m=3, loose=False)
     # worn blue paint on the horn: patches that lie on it
     m = 36
     turn_ = np.arange(m + 1) * math.tau / m
-    lo = .655 + .030 * np.sin(turn_ * 2 + .6) + .020 * np.sin(turn_ * 5 + 2) + .026 * np.abs(np.sin(turn_ * 8.5)) + .012 * np.sin(turn_ * 18 + 1)
+    lo = .60 + .030 * np.sin(turn_ * 2 + .6) + .020 * np.sin(turn_ * 5 + 2) + .026 * np.abs(np.sin(turn_ * 8.5)) + .012 * np.sin(turn_ * 18 + 1)
     hi = .765 + .016 * np.sin(turn_ * 3 + 1) + .014 * np.sin(turn_ * 7) + .012 * np.sin(turn_ * 18)
-    bare = np.clip((np.cos(turn_ - 3.6) - .55) * .5, 0, 1)                 # rubbed off on one side
+    bare = np.clip((np.cos(turn_ - .6) - .55) * .5, 0, 1)                 # rubbed off on one side
     lo = lo + bare * .5
     first = unit(np.cross(d, UP))
     def on(t, q):

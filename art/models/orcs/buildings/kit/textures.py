@@ -20,7 +20,7 @@ REGIONS = {
     "earth": (3072, 1664, 512, 384, 6.0), "mud": (3584, 1664, 256, 384, 3.0), "oldiron": (3840, 1664, 256, 384, 2.0),   # the wall, clay and iron of the Prison (T687)
     "shield": (0, 2048, 512, 512, None), "logend": (512, 2048, 512, 512, None), "rope": (1024, 2048, 512, 512, .72), "iron": (1536, 2048, 512, 512, 2.0),
     "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
-    "ember": (3584, 2048, 256, 256, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3584, 2560, 256, 256, 1.0),
+    "thatch": (3584, 2048, 256, 256, 1.5), "ember": (3712, 2432, 128, 64, 1.0), "brew": (3584, 2304, 256, 128, None), "slime": (3584, 2432, 128, 128, .8), "void": (3584, 2560, 256, 256, 1.0),
     "paint": (3712, 2496, 128, 64, 1.0), "cloth": (3840, 2304, 256, 256, 2.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 512, 512, 3.0), "board": (0, 3584, 1024, 512, 3.0),
@@ -169,6 +169,11 @@ def main():
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("redrope", "rope", relief=9, rough=.95, deep=.8, tone=(112, 44, 32), keep=.0)
     tile("brownrope", "rope", relief=7, rough=.95, deep=.8, tone=(104, 68, 40), keep=.0)
+    # thin golden stalks that run down, for a roof seen from near (T688)
+    w, h = inner("thatch")
+    a = clouds(w, h, ((2, 29), (3, 61), (4, 117), (6, 232)), 33)
+    a = np.clip((a - a.mean()) / a.std() * .24 + 1, .35, 1.7)[..., None] * (.86 + .28 * clouds(w, h, (3, 7), 34))[..., None]
+    put("thatch", np.clip(np.array((178, 121, 52), np.float32) / 255 * a, 0, 1), relief=6, rough=.92)
     # the brick again, smeared with pale clay from the foot to half its height: goes over into the clean one above without a seam
     x, y, w, h, _ = REGIONS["brick"]
     a = color[y + PAD:y + h - PAD, x + PAD:x + w - PAD]

@@ -151,9 +151,10 @@ def edge_bricks(b, path, z, at, thick=.5, seed=0):
             t += .75
 
 
-def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0, hug=False):
+def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0, hug=False, mat="straw", tufts=True):
     """tiers: (height, radius) of the lower edge of each tier from the eave up, and of the crown at the end.
-    hug: every tuft lies along the straw since T684, so it changes nothing; Shaman's Hut still gives it."""
+    hug: every tuft lies along the straw since T684, so it changes nothing.
+    tufts: False leaves out the broad ones and the crown, for a roof that gets `thatch`."""
     c = np.asarray(c, float)
     z_, r_ = (np.array([t[i] for t in tiers], float) for i in (0, 1))
     a = np.arange(n + 1) * math.tau / n
@@ -177,14 +178,14 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
         for lo, hi, v0, v1 in zip(rows, rows[1:], v, v[1:]):
             for i in range(n):
                 co, uv = [lo[i], lo[i + 1], hi[i + 1], hi[i]], [(a[i] * r0, v0), (a[i + 1] * r0, v0), (a[i + 1] * r0, v1), (a[i] * r0, v1)]
-                faces += halves(Face(co, uv, [no[i], no[i + 1], no[i + 1], no[i]], "straw"))
+                faces += halves(Face(co, uv, [no[i], no[i + 1], no[i + 1], no[i]], mat))
         deep = .55 if k == 0 else .22
         inn = rows[0] - way * deep + UP * .16
         for i in range(n):                                       # the underside of the edge
-            faces.append(Face([inn[i], inn[i + 1], rows[0][i + 1], rows[0][i]], [(a[i] * r0, .3), (a[i + 1] * r0, .3), (a[i + 1] * r0, .04), (a[i] * r0, .04)], None, "straw"))
+            faces.append(Face([inn[i], inn[i + 1], rows[0][i + 1], rows[0][i]], [(a[i] * r0, .3), (a[i + 1] * r0, .3), (a[i + 1] * r0, .04), (a[i] * r0, .04)], None, mat))
         for lo, hi in ((inn, rows[1] - way * .08), (rows[1] - way * .08, rows[2])):     # its inner side, seen until the crown closes it
             for i in range(n):
-                faces += halves(Face([lo[i + 1], lo[i], hi[i], hi[i + 1]], [(a[i + 1] * r0, .2), (a[i] * r0, .2), (a[i] * r0, .9), (a[i + 1] * r0, .9)], None, "straw"))
+                faces += halves(Face([lo[i + 1], lo[i], hi[i], hi[i + 1]], [(a[i + 1] * r0, .2), (a[i] * r0, .2), (a[i] * r0, .9), (a[i + 1] * r0, .9)], None, mat))
         def strand(base, h0, long_, wide, lift):                 # a tuft that hangs, seen from both sides
             x = base + g.uniform(-.5, .5) * math.tau / n
             w = wide / 2 / max(r0, .5)
@@ -198,19 +199,21 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
             u = x * r0
             tri, on = [m, q, p], [(u, .16), (u + wide / 2, .16 + long_), (u - wide / 2, .16 + long_)]
             up_ = unit(vec(math.cos(x), math.sin(x), 0) * slope[0] + UP * slope[1])
-            faces.append(Face(tri, on, [up_] * 3, "straw"))
+            faces.append(Face(tri, on, [up_] * 3, mat))
             faces.append(behind(faces[-1]))
-        for i in range(round(n * (1.5 if k == 0 else 1.2))):
+        for i in range(round(n * (1.5 if k == 0 else 1.2)) if tufts else 0):
             strand(i * math.tau / round(n * (1.5 if k == 0 else 1.2)), .03, g.uniform(.18, .52), g.uniform(.16, .5), g.uniform(.03, .16))
-        for i in range(round(n * 1.9)):
+        for i in range(round(n * 1.9) if tufts else 0):
             strand(i * math.tau / round(n * 1.9), g.uniform(.22, .80), g.uniform(.28, .62), g.uniform(.16, .42), g.uniform(.12, .22))
-        b.put("straw", faces, "roof", at(k / (len(tiers) - 1)))
+        b.put(mat, faces, "roof", at(k / (len(tiers) - 1)))
         if ropes and k:                                          # wound round, a little askew, sagging between the tufts
             m, tilt = 22, g.uniform(0, math.tau)
             t = np.arange(m + 1) * math.tau / m
             z, r = at_(.13)
             path = np.array([(c[0] + math.cos(x) * (r + .09), c[1] + math.sin(x) * (r + .09), z + .06 * math.sin(x + tilt) + .025 * math.sin(x * 7)) for x in t])
             b.put("redrope", ring_tube(path, .085, 5, "redrope"), "roof", at((k + .6) / (len(tiers) - 1)))
+    if not tufts:
+        return
     g = rnd(*c, 99, seed)                                        # the crown: straw tied up round the root of the horn
     z, r = z_[-1], r_[-1]
     faces = []
@@ -218,9 +221,44 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
         x = i * math.tau / 14
         q = [vec(c[0] + math.cos(x + e) * r * s, c[1] + math.sin(x + e) * r * s, z + h) for e, s, h in ((-.3, 1.05, -.05), (.3, 1.05, -.05), (g.uniform(-.15, .15), g.uniform(.75, 1.2), g.uniform(.3, .6)))]
         on = [(x * 3, .3), (x * 3 + .3, .3), (x * 3 + .15, .9)]
-        f = Face(q, on, None, "straw")
+        f = Face(q, on, None, mat)
         faces += [f, behind(f)]
-    b.put("straw", faces, "roof", at(1.0))
+    b.put(mat, faces, "roof", at(1.0))
+
+
+def thatch(b, place, slope, count, edge, at, tint=lambda a, t: 1.0, mat="thatch", seed=0, layers=5):
+    """Thin loose bundles of straw all over a roof, after those of the Hovel (T689): place(a, t) a point of it, a the angle round it, t from 0 at the
+    eave to 1 at the crown; slope: metres from one to the other; edge: how many fray the eave. Laid layer by layer from below, at(share)."""
+    g, laid = rnd(slope, count, seed), [[] for _ in range(layers)]
+
+    def tuft(a, t, long, wide, lift, bright):
+        e = 1e-2
+        root, side = place(a, t), unit(place(a + e, t) - place(a - e, t))
+        no = unit(np.cross(side, place(a, min(1, t + e)) - place(a, min(1, t + e) - 2 * e)))
+        no = no if no[2] > 0 else -no
+        low = t - long / slope                                   # its tip follows the roof; past the edge it hangs
+        tip = place(a, max(low, 0)) + UP * min(low, 0) * slope * .9 + no * (.03 + lift) + side * g.uniform(-.6, .6) * wide
+        m, u, w, h = root * .62 + tip * .38 + no * .05, g.uniform(0, 6), wide / 2, min(long, 1.1)
+        for q, uv in (([tip, m + side * w, m - side * w], [(u, 0), (u + w, h * .62), (u - w, h * .62)]),
+                      ([root, m - side * w, m + side * w], [(u, h), (u - w, h * .62), (u + w, h * .62)])):      # pointed at both ends: a square end reads as a shingle
+            f = Face(q, uv, [no] * 3, mat, bright)
+            if f.normal() @ no < 0:
+                f = Face(q[::-1], f.uv[::-1], [no] * 3, mat, bright)
+            into = laid[min(layers - 1, int(t * layers))]
+            into.append(f)
+            if low < 0:                                          # seen from both sides only where it hangs
+                into.append(behind(f))
+                into[-1].tint = bright * .7
+    steps = np.linspace(0, 1, 21)
+    size = np.array([np.linalg.norm(place(0, t) - place(math.pi, t)) for t in steps])
+    for _ in range(count):                                       # as many for each piece of roof: fewer where it gets narrow
+        a, t = g.uniform(0, math.tau), min(max(g.choice(steps, p=size / size.sum()) + g.uniform(-.025, .025), .03), 1)
+        tuft(a, t, g.uniform(.45, .95), g.uniform(.08, .19), g.uniform(0, .06), tint(a, t) * g.choice([.72, .88, 1.0, 1.12]))
+    for i in range(edge):
+        a = (i + g.uniform(-.4, .4)) * math.tau / edge
+        tuft(a, g.uniform(.01, .06), g.uniform(.38, .75), g.uniform(.12, .26), 0, tint(a, 0) * g.choice([.85, 1.0, 1.12]))
+    for k, faces in enumerate(laid):
+        b.put(mat, faces, "roof", at((k + .5) / layers))
 
 
 def ring_tube(path, r, n, mat):
