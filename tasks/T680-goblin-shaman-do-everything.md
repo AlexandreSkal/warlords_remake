@@ -41,10 +41,30 @@ No Tripo run.
 
 ## State
 
-- [ ] 3D
-- [ ] rig
-- [ ] animation
-- [ ] Unreal
-- [ ] voice
-- [ ] picture
-- [ ] VFX
+- [ ] 3D: `model/staff` v002 approved. `model/body` and `model/light` **refused three times (v001, v002, v003), so the run stopped trying**
+      (two failed new versions). Open findings below; nothing of his models is approved.
+- [ ] rig: `rig/unit.py` and the changes of the kit are in git and pass `verify.py` on the refused v003. Not published, not reviewed: waits for 3D.
+- [ ] animation: keys of the five clips in `animation/keys.py`, `verify.py` passed on v003. Not published, not reviewed: waits for 3D.
+      The attack adapts `dwarves/runelord animation/attack@v002` (WBC2 sheet `AONXf`).
+- [ ] Unreal: waits for 3D, rig and animation.
+- [x] voice: `voice/lines` v001 approved by the reviewer. No person has heard it; listen to select-4 and order-4 first.
+- [ ] picture: waits for the image tool, which has been at its limit.
+- [ ] VFX: code of Lightning, Berserker, Light/Darkness and the shot from the staff written; see below.
+
+## What the reviewer refused in v003
+
+1. **blocking**, body: the hair is a thick collar of leaf-shaped plates, over both shoulder flaps and the upper half of the blue back patch. The views show a
+   few thin grey strands from under the cap, between the ears, ending at the top edge of the patch, and wisps beside the jaw. Keep it to the width of
+   the cap, narrow uneven locks on the neck, two or three tips over the patch, nothing on the shoulder flaps, front wisps from under the cap.
+2. **blocking**, body: the straight top edge of the apron cuts the lower corners of the buckle, whose lower bar is a ragged sliver with a brown
+   lump under it. Apron behind the buckle; clean bar and lump.
+3. **blocking**, light: the hair is one flat sheet with large triangular points, strips with straight ends over the shoulders, black undersides from
+   behind, a stray diamond patch under the cap, strands that bend at the edges. Follow the mended high model.
+4. remarks: a dark band as high as a bone between buckle and first bone; straight lower edge of the light apron; stair-stepped feather
+   outlines with small holes in the high model; the skull is a hollow shell cut straight above the brow (seen in profile only).
+
+Hair is `drape`, `lock` and `hair` in `art/models/orcs/goblin-shaman/light/adorn.py`; refused before for flat sheets with blue tips (v002).
+
+## Next
+
+New `model/body` and `model/light` that answer 1-3, a new reviewer, then rig, clips, Unreal, picture and effect in the order of the "Do everything" run.
