@@ -162,6 +162,8 @@ def wall(b):
             for d in DENS:
                 if ang[k[0]] < d < ang[k[-1]]:
                     faces += passage(d, f0, f1, ang)
+            for f in faces:
+                f.tint *= .84 if (f.mat or "clay") == "clay" and r else 1
             b.put("clay" if r else "mound", faces, "wall", HOURS[r] + .066 * e / len(parts))
 
 
@@ -187,8 +189,8 @@ def passage(d, f0, f1, ang):
     cut = []
     for f in faces:
         for g in halves(f):
-            g = g.cut(tall(g.co) * f1 - g.co[:, 2])
-            g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0) if f0 else g
+            g = g.cut(tall(g.co) * f1 + .03 - g.co[:, 2])            # the layers overlap a little: no slit between them
+            g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0 + .03) if f0 else g
             if g is not None:
                 cut.append(g)
     lid, h = [], [rim(t) * f1 for t in turns]                     # its top: all from the outer face to the pit but the opening itself
@@ -223,9 +225,9 @@ def stakes(b):
         b.log((*p[:2], .1), (*q[:2], rim(a) - .12 - g.uniform(0, .25)), .10, 0, (), "frame", "pole", n=5, at=.13 + .002 * i)
     for d in DENS:
         for x in (-1.9, 1.9):
-            p, n, s = den(d)
-            q = p + s * x - n * .5
-            b.log((*q[:2], .1), (*q[:2], rim(d) - .2), .10, 0, (), "frame", "pole", n=5, at=.18)
+            t = jamb(d, x)
+            q = (inner(t, rim(t) * .8) + outer(t, rim(t) * .8)) / 2
+            b.log((*q[:2], .1), (*q[:2], rim(t) - .35), .10, 0, (), "frame", "pole", n=5, at=.18)
 
 
 def dens(b):
@@ -235,18 +237,19 @@ def dens(b):
         end = np.array([p + s * x * .92 + UP * (z * .92 - .02) - n * .64 for x, z in ring])
         f = Face(end, .1 + .2 * np.array(ring), None, "void")
         f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
-        b.put("void", [f], "wall", HOURS[2] + .068 + .004 * i)       # the dark behind
+        b.put("void", [f], "wall", HOURS[2] + .084 + .002 * i).still = True       # the dark behind, once the wall over it is closed
         way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)
         # the thick round arch: the door frame of the kit in worn blue wood, its blocks pulled apart and uneven
         first, g = len(b.pieces), rnd(d, 5)
-        b.door(p + n * .32, n, 2 * HALF, LEGS + ARCH, "blue", .36, arch=ARCH / HALF, leaf=False)
+        b.door(p + n * .42, n, 2 * HALF, LEGS + ARCH, "blue", .36, arch=ARCH / HALF, leaf=False)
         for k, q in enumerate(b.pieces[first:]):
             c, push, size = q.middle(), n * g.uniform(-.08, .08), g.uniform(.95, .985)
             for f in q.faces:
                 f.co = c + (f.co - c) * size + push
-            q.phase, q.at = "wall", HOURS[2] + .012 + .004 * k + .012 * i
+                f.co = f.co - n * (((f.co - c) @ n < 0) * .30)[:, None]      # deep into the wall behind, which is round
+            q.phase, q.at = "wall", HOURS[2] + .072 + .004 * k + .012 * i
             tinted(q, g.uniform(.27, .43))
             for f in q.faces:
                 f.stay = True
@@ -322,7 +325,7 @@ def post(b, deg, i):
     z = rim(deg) + (1.45 if i != 2 else 1.1)
     p = spot(deg, -.12)
     p = p, z, b.log((p[0], p[1], -.15), (p[0], p[1], z), .47, 0, ((z - .62, 3),), "wall", at=(.19 if i % 2 == 0 else .33) + .008 * i, n=9, thin=.93, wobble=.04, mat="darklog")
-    tinted(p[2], .62, "darklog"), tinted(p[2], .50, "logend")
+    tinted(p[2], .62, "darklog"), tinted(p[2], .42, "logend")
     return p
 
 
@@ -351,9 +354,9 @@ def litter(b):
                 co = np.array(co)
                 far = np.linalg.norm((co[:, :2] - (x, y)) / (1.15, .8), axis=1)
                 on = np.stack([a[k] * r + (co[:, :2] - (x, y)) @ (-math.sin(a[k]), math.cos(a[k])), 1.36 - far / r * .95 / 1.15], 1)
-                f = Face(co, on, None, "straw", .50)
+                f = Face(co, on, None, "greylog", .70)
                 faces += halves(f)
-        b.put("straw", faces, "ware", .935 + .006 * i)
+        b.put("greylog", faces, "ware", .935 + .006 * i)
         for k in range(5):
             u, v = g.uniform(-.75, .75, 2)
             bone(b, (x + u * r, y + v * r * .7, FLOOR + .27), g.uniform(0, math.tau), g.uniform(.65, 1.15), .075, .955 + .005 * i + .001 * k)

@@ -718,6 +718,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:58.682Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1824001,
+              "sha256": "eeb74ae138853bebd6223a3e5893490946919b3ccac0b87323e57251038ea6c8"
+            },
+            {
+              "name": "beast-pit-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10928176,
+              "sha256": "90f200fe8b7a7fa6fb849ab8ef39417ba838f4199688714c88d511d0a9b053cc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Beast Pit: sólido"
@@ -761,6 +789,41 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:58.916Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2715272,
+              "sha256": "0401e55d4a56761b416c11f726b6394c8b118a1dc5cbcf019ee134e132796760"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1781136,
+              "sha256": "d20c6d4de1d4bf3dfcfda035d047206e044f118d60b9382e05bdc5417f1b9dcb"
+            },
+            {
+              "name": "beast-pit-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7711044,
+              "sha256": "415661ee4ccf6ce353af3aa647982cfad7f96b237466ae9cd05b0c8d38f2eef6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Beast Pit pronto para o jogo"
@@ -790,6 +853,34 @@
               "store": "media",
               "size": 7726228,
               "sha256": "882870fa1b25693bd938ad8f3275838bc632fb8502ba6ea2fe81e632cad484c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.212Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2454305,
+              "sha256": "047d25e9a08876b737384b2f261e573310f7dc5b72b683de10e938ea530ab2b0"
+            },
+            {
+              "name": "beast-pit-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7724020,
+              "sha256": "9820356ea2d6aace00dc3551033225479f1961cd45933ae7bfca34b879169aa3"
             }
           ],
           "tool": {
@@ -833,6 +924,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.404Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2459378,
+              "sha256": "54695a32b02fa3b87e564b7e80ca4d1642bd903641fed4b8a190b0ef0d4db05d"
+            },
+            {
+              "name": "beast-pit-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7949100,
+              "sha256": "e99d24644ffa76491dc6f3a15d50fa4ce1fa95feadcdbbeb863aa93302dba9bc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
@@ -855,6 +974,27 @@
               "store": "media",
               "size": 738690,
               "sha256": "b4ed2506d798fa3b0f290f4d056c11edf5dec9ab178e40ba42657ff09b5892d0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:21:59.606Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 546070,
+              "sha256": "7fa1a0d06fb6b224d088bc7eb43a60840560d33d45655274e1d40f9d4dd49db3"
             }
           ],
           "tool": {
