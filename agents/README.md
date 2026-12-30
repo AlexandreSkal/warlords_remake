@@ -38,7 +38,8 @@ Never put secrets, tokens, passwords or one-time codes in them.
    tests, regenerates data if the task touches extractors, and starts the
    critic on the diff. Findings go into the task file under `## Review`.
 5. **Close.** No blocking findings → merge into `main` with `--no-ff`,
-   update `PROGRESS.md` in the merge commit, status → `done`. Otherwise
+   update `PROGRESS.md` in the merge commit, status → `done`, push, then
+   `agents/finish-task.py T<n>` ("When a task is done"). Otherwise
    status → `changes` and back to step 3.
 
 ## Validation and critics
@@ -90,6 +91,25 @@ the same one four times and mixed their files.
 - A number is never used again; gaps are fine. The reservations are in `.git/warlords-tasks/reserved` of the primary checkout.
 - It works for the sessions of `pc-gamer`. Another clone sees only what was pushed.
 - Tests: `cd agents && python3 -m unittest test_new_task`.
+
+## When a task is done
+
+Every finished task takes its leftovers with it (owner, 2026-12-30; T660). A worktree is 7 to 18 GB. As soon as the task is
+`done` on `main`, merged and pushed, whoever closed it runs, from the primary checkout:
+
+    agents/finish-task.py T<n>            removes ../warlords-T<n>, the local branch and ~/.cache/warlords-T<n>
+    agents/finish-task.py T<n> --check    only says what would go
+    agents/finish-task.py --done          the same for every worktree whose task is done
+
+- **Only `done` or `retired`.** A task in `review` keeps its worktree, because the owner may ask for changes. When the owner
+  approves, set `done`, commit, push and clean in the same turn.
+- It deletes nothing when work is not committed, merged or pushed, when a process works in the folder, or when an ignored file
+  (`Content/`, `SourceArt/`) exists only there. It says why: solve that, never delete the folder by hand or with `--force`.
+- Scratch with a `.blend`, `.glb` or `.fbx` that is not in `~/Projects/warlords-media/` stays. Copy what is worth keeping
+  there, then run it again with `--scratch-checked`.
+- It never touches `warlords-media/`, the branch on GitHub, or `/tmp`: scratch there follows "Scratch files".
+- It compares ignored files by name, not by content: import into the primary checkout before closing the task.
+- Tests: `cd agents && python3 -m unittest test_finish_task`.
 
 ## Memory of the PC
 

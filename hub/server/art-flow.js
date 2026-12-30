@@ -311,7 +311,7 @@ export const workRules = (first, stop, end = '') => [
   '- Then reserve your task with `agents/new-task.sh claude <slug>`: it gives the number, the branch and your own worktree. Never pick a number yourself; if it fails, do not go on in a folder that exists. Work there and merge into main as review.',
   '- ' + stop,
   '- The owner is on the phone. Decide what you can by the documents and ask only when you cannot go on.',
-  '- After the merge and the push, delete the scratch files this session made, and only those ("Scratch files" in agents/README.md).',
+  '- After the merge and the push, delete the scratch files this session made, and only those ("Scratch files" in agents/README.md). When the owner approves and the task is `done` and pushed, run `agents/finish-task.py T<n>` from the primary checkout: it removes the worktree.',
   '- Finish with a short summary in Portuguese: what to look at and what to decide.' + end,
 ];
 
