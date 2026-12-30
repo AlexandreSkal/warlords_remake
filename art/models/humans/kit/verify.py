@@ -2,7 +2,7 @@
 
 blender -b --python-exit-code 1 -P verify.py -- <unit> <rig dir> <out dir of make_clips.py> [A_*.fbx from export.py]
 ... -P verify.py -- <unit> <rig dir> --rig [SK_*.fbx]      only the rig, before it has clips (T643)
-`round` in unit.py: a piece like a boulder, that points nowhere and lies on one point (T679).
+`round` in unit.py: a piece like a boulder, that points nowhere and lies on one point (T679). `stands=False`: a unit that is off the ground in his Idle.
 The rig: shared bones, limits of the unit standard, weights, textures. The clips: ground, cuts, wrists, jumps, loops, feet, pace.
 """
 import json, os, runpy, sys
@@ -100,6 +100,7 @@ for c in (*GAITS, 'Idle'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
     check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f} cm)')
+for s in 'lr' if U.get('stands', True) else (): z = data['Idle'][1][:, np.isin(main, [f'foot_{s}', f'ball_{s}']) & skin, 2].min(1); check(np.abs(z).max() < .01, f'Idle: foot_{s} stands on the ground in every frame (off by {np.abs(z).max() * 100:.1f} cm at most, frame {np.abs(z).argmax() + 1})')
 for c in [c for c in info if c not in (*GAITS, 'Idle', 'Death', 'Burst')]: check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 if 'Burst' in data: check(gap(stand, data['Burst'][0][0]) < 1e-3, 'Burst: starts on Idle frame 1')

@@ -1,0 +1,274 @@
+#include "Game/Effects/WarBoulders.h"
+
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Dom/JsonObject.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarEffects.h"
+#include "Game/Effects/WarShafts.h"
+#include "Game/Vision/WarSight.h"
+#include "Game/WarMatch.h"
+#include "Game/WarTiming.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+
+namespace
+{
+	constexpr int32 Most = 96;          // at a time; the one that lies longest leaves first
+	constexpr float Heavy = 1500.f;     // cm/s2, as the rocks of the RuneLord
+	constexpr float Bounce = 0.22f;     // of its fall
+	constexpr float Drag = 330.f;       // cm/s2 it loses while it rolls
+	constexpr float Tumbles = 7.f;      // radians a second in the air
+	constexpr float DustEvery = 0.028f; // seconds, of its tail
+}
+
+void UWarBoulders::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Missiles = Collection.InitializeDependency<UWarMissiles>();
+	Effects = Collection.InitializeDependency<UWarEffects>();
+	const FString File = FPaths::ProjectDir() / TEXT("../../content/effects/settings.json");
+	FString Text;
+	TSharedPtr<FJsonObject> Json;
+	const TSharedPtr<FJsonObject>* Own = nullptr;
+	if (!Missiles || !Effects || !FFileHelper::LoadFileToString(Text, *File) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json)
+		|| !Json->TryGetObjectField(TEXT("boulders"), Own))
+	{
+		UE_LOG(LogWar, Error, TEXT("no boulders to see: none in %s"), *File);
+		return;
+	}
+	LiesFor = (*Own)->GetNumberField(TEXT("lies"));
+	SinksFor = FMath::Max((*Own)->GetNumberField(TEXT("sinks")), 0.01);
+	for (const auto& Each : (*Own)->GetObjectField(TEXT("shooters"))->Values)
+	{
+		SizeOf.Add(FName(*FString(Each.Key)), float(Each.Value->AsNumber()));
+	}
+	Missiles->OnEnd.AddUObject(this, &UWarBoulders::Ended);
+}
+
+void UWarBoulders::OnWorldBeginPlay(UWorld& World)
+{
+	Super::OnWorldBeginPlay(World);
+	if (SizeOf.IsEmpty())
+	{
+		return;
+	}
+	UStaticMesh* Shape = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Warlords/Effects/SM_FxBoulder.SM_FxBoulder"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Shape)
+	{
+		UE_LOG(LogWar, Warning, TEXT("no SM_FxBoulder: run scripts/ue/make_effects.py"));
+	}
+	Host = World.SpawnActor<AActor>();
+	Look = NewObject<UInstancedStaticMeshComponent>(Host);
+	Look->SetStaticMesh(Shape);
+	Look->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Look->SetCastShadow(true);
+	// As for the arrows (T611): there they are never missed, and cost draws in every frame.
+	Look->bAffectDistanceFieldLighting = false;
+	Look->SetAffectDynamicIndirectLighting(false);
+	Look->SetReceivesDecals(false);
+	Look->RegisterComponent();
+	TArray<FTransform> None;
+	None.Init(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector), Most);
+	Look->AddInstances(None, false, true);
+	Boulders.SetNum(Most);
+}
+
+bool UWarBoulders::DoesSupportWorldType(const EWorldType::Type Type) const
+{
+	return Type == EWorldType::Game || Type == EWorldType::PIE;
+}
+
+TStatId UWarBoulders::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UWarBoulders, STATGROUP_Tickables);
+}
+
+bool UWarBoulders::Draws(const FWarShot& Shot) const
+{
+	return Shot.By.Sheet && Shot.Kind && Shot.Kind->Id == TEXT("rock") && SizeOf.Contains(Shot.By.Sheet->Id);
+}
+
+int32 UWarBoulders::Seen() const
+{
+	int32 Count = 0;
+	for (const FBoulder& Each : Boulders) { Count += Each.State != EState::None; }
+	return Count;
+}
+
+float UWarBoulders::GroundAt(const FVector& At) const
+{
+	FHitResult Hit;
+	const FVector Up(0.f, 0.f, 1500.f);
+	// Units are pawns and buildings are WorldDynamic, so only the land answers.
+	return GetWorld()->LineTraceSingleByObjectType(Hit, At + Up, At - Up, FCollisionObjectQueryParams(ECC_WorldStatic)) ? Hit.ImpactPoint.Z : At.Z;
+}
+
+int32 UWarBoulders::Free()
+{
+	int32 Best = 0;
+	for (int32 Index = 0; Index < Boulders.Num(); ++Index)
+	{
+		if (Boulders[Index].State == EState::None)
+		{
+			return Index;
+		}
+		const auto Rank = [&](const FBoulder& One) { return (One.State == EState::Lies ? 0.0 : 1e9) + One.Since; };
+		if (Rank(Boulders[Index]) < Rank(Boulders[Best])) { Best = Index; }
+	}
+	return Best;
+}
+
+void UWarBoulders::Show(int32 Index, bool bHidden, float Sunk)
+{
+	const FBoulder& One = Boulders[Index];
+	const float Scale = bHidden || One.State == EState::None ? 0.f : One.Size / 100.f; // the mesh is 1 m across
+	Look->UpdateInstanceTransform(Index, FTransform(One.Turn, One.At - FVector(0.f, 0.f, Sunk), FVector(Scale)), true, true, true);
+}
+
+void UWarBoulders::Roll(FBoulder& One, float DeltaTime) const
+{
+	const float Radius = One.Size * 0.47f;
+	One.Speed.Z -= Heavy * DeltaTime;
+	One.At += One.Speed * DeltaTime;
+	const float Floor = GroundAt(One.At) + Radius;
+	if (One.At.Z <= Floor)
+	{
+		One.At.Z = Floor;
+		One.Speed.Z = One.Speed.Z < -220.f ? -One.Speed.Z * Bounce : 0.f;
+		const FVector Flat(One.Speed.X, One.Speed.Y, 0.f);
+		const FVector Slower = Flat.GetSafeNormal() * FMath::Max(float(Flat.Size()) - Drag * DeltaTime, 0.f);
+		One.Speed.X = Slower.X;
+		One.Speed.Y = Slower.Y;
+	}
+	const FVector Flat(One.Speed.X, One.Speed.Y, 0.f);
+	One.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, Flat).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Flat.Size() / Radius * DeltaTime) * One.Turn;
+}
+
+void UWarBoulders::Tick(float DeltaTime)
+{
+	WAR_TIME(Boulders);
+	Super::Tick(DeltaTime);
+	if (!Look || GetWorld()->IsPaused())
+	{
+		return;
+	}
+	const double Now = GetWorld()->GetTimeSeconds();
+	OwedDust += FMath::Min(DeltaTime, 0.1f);
+	const int32 Puffs = FMath::FloorToInt32(OwedDust / DustEvery);
+	OwedDust -= Puffs * DustEvery;
+	for (const FWarShot& Shot : Missiles->InTheAir())
+	{
+		if (Shot.Wait > 0.f || !Draws(Shot))
+		{
+			continue;
+		}
+		int32 Index = Boulders.IndexOfByPredicate([&](const FBoulder& Each) { return Each.State == EState::Flies && Each.Shot == Shot.Id; });
+		if (Index == INDEX_NONE)
+		{
+			Index = Free();
+			Boulders[Index] = {EState::Flies, Shot.Id, Shot.From, FVector::ZeroVector, FQuat(FMath::VRand(), FMath::FRand() * UE_TWO_PI), SizeOf[Shot.By.Sheet->Id], Now};
+		}
+		FBoulder& One = Boulders[Index];
+		const FVector Was = One.At, Way = (Shot.To - Shot.From).GetSafeNormal2D();
+		One.At = Shot.At(Shot.Seen);
+		One.Turn = FQuat(FVector::CrossProduct(FVector::UpVector, Way).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Tumbles * DeltaTime) * One.Turn;
+		const bool bHidden = UWarSight::Hides(GetWorld(), One.At);
+		Show(Index, bHidden);
+		for (int32 Each = 0; Each < Puffs && !bHidden; ++Each)
+		{
+			// The dirt that still hangs on it.
+			FWarPuff New;
+			New.Kind = EWarPuff::Dust;
+			New.At = FMath::Lerp(Was, One.At, (Each + FMath::FRand()) / Puffs) + FMath::VRand() * One.Size * 0.2f;
+			New.Speed = Way * 60.f + FMath::VRand() * 18.f;
+			New.Seconds = FMath::FRandRange(0.22f, 0.42f);
+			New.Size = One.Size * 0.3f;
+			New.Grown = One.Size * 0.75f;
+			New.Strength = 0.22f;
+			if (FMath::FRand() < 0.15f)
+			{
+				New.Falls = 980.f;
+				New.Size = New.Grown = FMath::FRandRange(3.f, 6.f);
+				New.Strength = 2.f; // above 1: earth, not dust
+			}
+			Effects->Puff(New);
+		}
+	}
+	for (int32 Index = 0; Index < Boulders.Num(); ++Index)
+	{
+		FBoulder& One = Boulders[Index];
+		if (One.State == EState::Falls)
+		{
+			for (float Left = FMath::Min(DeltaTime, 0.25f); Left > 0.f; Left -= 0.02f) { Roll(One, FMath::Min(Left, 0.02f)); }
+			Show(Index, UWarSight::Hides(GetWorld(), One.At));
+			if (One.Speed.IsNearlyZero(1.0) || Now - One.Since > 4.0)
+			{
+				One.State = EState::Lies;
+				One.Since = Now;
+			}
+		}
+		else if (One.State == EState::Lies && Now > One.Since + LiesFor)
+		{
+			const float Part = float(Now - One.Since - LiesFor) / SinksFor;
+			if (Part >= 1.f) { One.State = EState::None; }
+			Show(Index, UWarSight::Hides(GetWorld(), One.At), One.Size * Part);
+		}
+	}
+}
+
+void UWarBoulders::Ended(const FWarShot& Shot, const FVector& At)
+{
+	const int32 Index = Boulders.IndexOfByPredicate([&](const FBoulder& Each) { return Each.State == EState::Flies && Each.Shot == Shot.Id; });
+	if (Index == INDEX_NONE)
+	{
+		return;
+	}
+	FBoulder& One = Boulders[Index];
+	One.At = Shot.At(UWarShafts::SeenToStrike(Shot));
+	One.State = EState::Falls;
+	One.Since = GetWorld()->GetTimeSeconds();
+	const bool bStruck = !Shot.Struck.IsEmpty();
+	const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.f);
+	// Off somebody it drops before his feet; on the ground it rolls on.
+	One.Speed = bStruck ? Way * -FMath::FRandRange(50.f, 110.f) + Side * FMath::FRandRange(-90.f, 90.f) + FVector(0.f, 0.f, 90.f)
+		: Way * FMath::FRandRange(200.f, 290.f) + Side * FMath::FRandRange(-40.f, 40.f) + FVector(0.f, 0.f, 130.f);
+	if (!UWarSight::Hides(GetWorld(), One.At))
+	{
+		Knock(bStruck ? One.At : FVector(One.At.X, One.At.Y, GroundAt(One.At) + 12.f), bStruck ? 1.f : 0.65f);
+	}
+}
+
+void UWarBoulders::Knock(const FVector& At, float Size)
+{
+	for (int32 Index = 0; Index < 14; ++Index)
+	{
+		const float Turn = Index / 14.f * UE_TWO_PI + FMath::FRand() * 0.5f;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), FMath::FRandRange(-0.3f, 0.8f));
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = At + Out * 16.f * Size;
+		New.Speed = Out * FMath::FRandRange(50.f, 125.f) * Size;
+		New.Seconds = FMath::FRandRange(0.45f, 0.85f);
+		New.Size = 26.f * Size;
+		New.Grown = FMath::FRandRange(48.f, 82.f) * Size;
+		New.Strength = FMath::FRandRange(0.55f, 0.95f);
+		Effects->Puff(New);
+	}
+	for (int32 Index = 0; Index < 20; ++Index)
+	{
+		const float Turn = FMath::FRand() * UE_TWO_PI;
+		FWarPuff New; // clods of earth, a few large ones and many small
+		New.Kind = EWarPuff::Dust;
+		New.At = At + FMath::VRand() * 12.f * Size;
+		New.Speed = FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * FMath::FRandRange(30.f, 150.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(120.f, 330.f) * Size);
+		New.Falls = 980.f;
+		New.Seconds = FMath::FRandRange(0.45f, 0.75f);
+		New.Size = New.Grown = (Index < 4 ? FMath::FRandRange(11.f, 16.f) : FMath::FRandRange(3.f, 8.f)) * Size;
+		New.Strength = 2.f;
+		Effects->Puff(New);
+	}
+}

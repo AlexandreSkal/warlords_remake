@@ -23,20 +23,9 @@ def stone(i, x, y): p = pic(f'stone-{i}'); o.alpha_composite(p, (int(x - 50), in
 def troll(f, x): shadow(x, FLOOR, 95, 150); p = pic(f'troll-{f:02d}'); o.alpha_composite(p, (int(x - 340), int(FLOOR - 340 - 161)))        # 161: from the ground to the middle of the picture
 
 
-def clods(x, y, n, far, size=1., near=.30):
-    """Pieces of earth, lit from the left: a few big ones, many small."""
-    e = ImageDraw.Draw(o)
-    for i in range(n):
-        a, r, q = random.uniform(3.3, 6.1), far * random.uniform(near, 1) ** .8, (random.uniform(7, 11) if i % 7 == 0 else random.uniform(1.5, 4.5)) * size; px, py = x + math.cos(a) * r, y + math.sin(a) * r * .85; turn = random.random() * 6; k = random.randint(-10, 14)
-        e.polygon([(px + math.cos(b + turn) * q * random.uniform(.65, 1.1), py + math.sin(b + turn) * q * random.uniform(.55, 1.)) for b in (0, .9, 1.9, 3., 4.1, 5.2)], fill=(56 + k, 42 + k, 30 + k, 255))
-        if q > 5: e.polygon([(px - q * .55, py - q * .1), (px - q * .1, py - q * .65), (px + q * .35, py - q * .35), (px - q * .05, py)], fill=(98 + k, 78 + k, 58 + k, 255))
-
-
-def strike(x, y, foot, r):
-    """Where it hits a body: a torn puff with a dark lower edge, no wider than the one it hits, and earth thrown up."""
-    for i in range(16): a = i / 16 * 6.283; dust(x + math.cos(a) * r * .55, y + math.sin(a) * r * .45, r * .30, .20, 6, 1, (112, 92, 70))
-    for i in range(10): a = random.random() * 6.283; dust(x + math.cos(a) * r * .5, y - r * .15 + math.sin(a) * r * .4, r * .26, .24, 6, 1, (170, 146, 116))
-    clods(x, y + r * .1, 40, r * 1.25, r / 80, .5); dust(x, foot, r * .45, .16, 12, 2.)
+def burst(x, y, r, back):
+    """The dust of the blow: torn, thrown up and back, back is -1 when he is thrown to the right."""
+    for i in range(22): a = random.uniform(-.7, 1.9); q = r * random.uniform(.15, 1.) ** .8; dust(x + back * math.cos(a) * q * .95, y - math.sin(a) * q, r * random.uniform(.12, .30), random.uniform(.24, .42), 6, 1, random.choice([(112, 92, 70), (148, 124, 96), (172, 148, 118)]))
 
 
 troll(14, 200); troll(21, 610); dust(735, FLOOR - 330, 26, .10, 10); troll(25, 1010)
@@ -45,16 +34,15 @@ for i, (x, y, t) in enumerate(way):
     shadow(x, FLOOR, 36, 95)
     for k in range(9): dust(x - 34 - k * 13, y + (14 - i * 11) * k * .30, 12 + k * 1.9, .15 * (1 - k / 10) * (1.25 - i * .3), 7)
     stone(t, x, y)
-shadow(2100, FLOOR, 75, 150); p = pic('dwarf-struck'); o.alpha_composite(p, (2100 - 260, FLOOR - 260 - 78)); strike(2050, FLOOR - 105, FLOOR, 78); stone(4, 2022, FLOOR - 112); dust(2060, FLOOR - 85, 34, .22, 14)
-shadow(2430, FLOOR, 44, 150); clods(2430, FLOOR - 6, 16, 62, .6); dust(2430, FLOOR - 8, 44, .16, 20, 1.5); stone(3, 2430, FLOOR - 30); dust(2430, FLOOR + 8, 32, .18, 12, 1.6)
-shadow(2760, FLOOR + 4, 44, 170); dust(2690, FLOOR - 8, 34, .08, 14, 1.8); stone(1, 2760, FLOOR - 30)
-shadow(3070, FLOOR + 6, 40, 130); p = pic('stone-1'); m = p.getchannel('A'); e = ImageDraw.Draw(m); e.polygon([(0, 100)] + [(i * 5, 60 + 5 * math.sin(i * 1.3) + random.randint(-3, 3) - abs(i - 10) * .5) for i in range(21)] + [(100, 100)], fill=0); p.putalpha(m); o.alpha_composite(p, (3020, FLOOR - 42)); clods(3070, FLOOR + 24, 26, 44, .5); dust(3070, FLOOR + 20, 26, .12, 14, 1.8)
+at = json.load(open(os.path.join(src, 'where.json'))); tx, ty = at['sheet']; shadow(2130, FLOOR, 75, 150); burst(2130 + tx - 14, FLOOR - 78 + ty, 82, -1); o.alpha_composite(pic('dwarf-struck'), (2130 - 260, FLOOR - 260 - 78)); dust(2130 + tx, FLOOR - 78 + ty + 6, 15, .20, 8)
+shadow(2450, FLOOR + 2, 44, 170); dust(2446, FLOOR - 14, 46, .15, 20, 1.4); o.alpha_composite(pic('stone-miss'), (2450 - 130, FLOOR - 130)); dust(2440, FLOOR + 14, 24, .14, 8, 1.6)
+shadow(2780, FLOOR + 4, 44, 170); dust(2700, FLOOR - 8, 34, .08, 14, 1.8); stone(1, 2780, FLOOR - 30)
+shadow(3080, FLOOR + 2, 40, 120); o.alpha_composite(pic('stone-sunk'), (3080 - 130, FLOOR - 130))
 d = ImageDraw.Draw(o)
-for x, t in ((200, '1  heaves it up'), (610, '2  hurls it over the shoulder'), (1010, '3  the hand is empty'), (1500, '4  low arc, turning, a thin tail of dust that is soon gone'), (2090, '5  strikes one: dust and clods'), (2430, '6  a miss: less, on the ground'), (2760, '7  rolls on a little, lies'), (3070, '8  sinks away after 2 s')): d.text((x, 790), t, font=small, fill=(240, 232, 216, 255), anchor='mm')
+for x, t in ((200, '1  heaves it up'), (610, '2  hurls it over the shoulder'), (1010, '3  the hand is empty'), (1500, '4  low arc, turning, a thin tail of dust that is soon gone'), (2110, '5  strikes one: dust and clods'), (2450, '6  a miss: less, on the ground'), (2780, '7  rolls on a little, lies'), (3080, '8  sinks away after 2 s')): d.text((x, 790), t, font=small, fill=(240, 232, 216, 255), anchor='mm')
 d.text((30, 24), 'orcs/troll: the thrown boulder, all at one scale', font=font, fill=(240, 232, 216, 255)); d.line((30, 832, 30 + 200 / 1.53 * 2, 832), fill=(240, 232, 216, 255), width=3); d.text((300, 832), '2 m in the game', font=small, fill=(240, 232, 216, 255), anchor='lm'); o.convert('RGB').save(out)
 
-if game:                                                                         # the same dust and earth on the picture of scene.py
-    o = pic('scene'); at = json.load(open(os.path.join(src, 'where.json'))); m = at['metre']
-    for i, (x, y) in enumerate(at['tail'][1:]): dust(x, y, m * (.10 + .012 * i), .13 * (1 - i / 12), 7)
-    (x, y), (_, foot) = at['hit'], at['foot']; ball = o.crop([int(v) for v in (x - m * .3, y - m * .3, x + m * .3, y + m * .3)]); k = Image.new('L', ball.size); ImageDraw.Draw(k).ellipse((m * .03, m * .03, m * .57, m * .57), fill=235)
-    strike(x, y, foot, m * .62); o.paste(ball, (int(x - m * .3), int(y - m * .3)), k.filter(ImageFilter.GaussianBlur(3))); o.convert('RGB').save(game[0])
+if game:                                                                         # the same dust on the picture of scene.py, behind the one it hits
+    o = pic('scene'); m = at['metre']; x, y = at['touch']
+    for i, (px, py) in enumerate(at['tail'][1:]): dust(px, py, m * (.10 + .012 * i), .13 * (1 - i / 12), 7)
+    burst(x - m * .1, y, m * .62, -1); o.alpha_composite(pic('struck')); dust(x, y + m * .04, m * .11, .22, 8); dust(at['foot'][0], at['foot'][1], m * .3, .10, 12, 2.); o.convert('RGB').save(game[0])

@@ -1,6 +1,6 @@
 """The materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxIce shards of ice (T662), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
+the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxIce shards of ice (T662), M_FxBoulder the boulder of a Troll (T679), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
 fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
@@ -273,8 +273,22 @@ def ice():
     matgraph.finish(m)
 
 
+def boulder():
+    """What a Troll throws (T679): his own boulder with its own picture. The processor moves it: there are few."""
+    m = matgraph.material(FOLDER + "M_FxBoulder")
+    m.set_editor_property("used_with_instanced_static_meshes", True)
+    g = matgraph.Graph(m)
+    path = os.path.realpath(os.path.join(HERE, "../../../content/effects/boulder.png"))
+    skin = matgraph.import_textures({"T_FxBoulder": (path, "color")}, FOLDER[:-1])["T_FxBoulder"]
+    unreal.EditorAssetLibrary.save_loaded_asset(skin)
+    look = g.node(unreal.MaterialExpressionTextureSample, texture=skin)
+    g.out(look, MP.MP_BASE_COLOR, "RGB")
+    g.out(g.scalar("Rough", 0.95), MP.MP_ROUGHNESS)
+    matgraph.finish(m)
+
+
 def shape(name, look):
-    """A mesh of scripts/blender/make_arrows.py, make_rocks.py or make_ice.py."""
+    """A mesh of scripts/blender/make_arrows.py, make_rocks.py, make_ice.py or make_boulder.py."""
     task, ui = unreal.AssetImportTask(), unreal.FbxImportUI()
     for key, value in dict(import_mesh=True, import_as_skeletal=False, mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH,
                            import_materials=False, import_textures=False, import_animations=False).items():
@@ -317,6 +331,7 @@ shaft(True)
 stone()
 ice()
 shock()
-for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone"), ("SM_FxIce", "M_FxIce")):
+boulder()
+for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone"), ("SM_FxIce", "M_FxIce"), ("SM_FxBoulder", "M_FxBoulder")):
     shape(each, wears)
 print("effects made")

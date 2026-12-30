@@ -30,6 +30,11 @@
       "done": "2026-12-30T14:54:52.700Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T16:38:11.207Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -600,8 +605,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -752,7 +757,12 @@
             "model/body@v001",
             "model/boulder@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Shape, colours and limits of the approved high model; the ivory behind the tusks, the blue on the thighs and the pale lines are gone; boulder closed, 5,946 of 6,000 triangles",
+            "date": "2026-12-30T16:38:10.888Z"
+          }
         }
       ]
     },
@@ -830,6 +840,41 @@
             "model/light@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:04.392Z",
+          "author": "claude",
+          "note": "Answers the review of v002: the holes under the cloth are gone, the mesh is closed (0 open edges of 8,904). 5,936 triangles, one mesh, one texture set of 2048, 1024 and 1024",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 498501,
+              "sha256": "ba6a2b05a973c85b90699b824218337569b0ed57b77edc18a670292ee07153d9"
+            },
+            {
+              "name": "troll-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10541252,
+              "sha256": "1f4fa2c0ab944ee5c3e3be4ce2239ab198bc9000f824b313af75460367ae27f6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Open edges counted: none; kit/verify.py --rig passes"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -970,6 +1015,76 @@
             "model/assembled@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:04.761Z",
+          "author": "claude",
+          "note": "Answers the review of v002: nothing under the cloth is cut away any more, so no hole opens when he lies or bends. after-fix.png: Death 30, 36, 42, 54 from 15 and 50 degrees; Attack 18, 23, 28, 34, 40, 46 from the front and his left",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1312931,
+              "sha256": "f935136766c002ad3c989857319963d68cdf3f41454c5a7c2102a059560860db"
+            },
+            {
+              "name": "after-fix.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5103773,
+              "sha256": "82e1b65568dd5435d4b04ffceae64c26e160a17031a5c97650ed4894b603310b"
+            },
+            {
+              "name": "stance.png",
+              "kind": "image",
+              "store": "content",
+              "size": 440486,
+              "sha256": "f9d469dd45a91efc718a89ee214f998d2045e0860b9cb2635af8ebd2d499a54e"
+            },
+            {
+              "name": "troll.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10565828,
+              "sha256": "93b597fc5a8e75446eab229770ac08a122ae718bdebde18b375ff3fda7c91ef7"
+            },
+            {
+              "name": "SK_Troll.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9557196,
+              "sha256": "92792f15bc718f6716fb813dc1d1c145e357282ae21b0cf45e46cd063018a456"
+            },
+            {
+              "name": "troll.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10262587,
+              "sha256": "eaf45758409d77aa9e30805a4e9e9ae2b35997edd1fd8cd9293976ae6ec326bf"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 607,
+              "sha256": "4afb89eb6745ab984a5309065df9da1e344d80323fad58fd8927eb930f60130d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "0 open edges; kit/verify.py --rig passes"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1089,6 +1204,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:06.425Z",
+          "author": "claude",
+          "note": "A slow, heavy stride, stooped, the boulder on his left hip, the free arm swinging low, after sheet w; captured walk, for when he is slowed. Boulder nearer to belly and hip than in v002",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 515214,
+              "sha256": "83c39a1f08bcc7f2005cf48dc36d904469fdf22db682d308d0574709d119b27e"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 359556,
+              "sha256": "2b66c39f8536d3d9e875cb5a2941018b2d586d495ace44c95078d0afff00d6fa"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 777592,
+              "sha256": "8c82bfab3d78c7640e1291c411088b093a9a6d17523f7c36190c55d85b1ac665"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 848676,
+              "sha256": "8b5c60426f3ae3f8d867d5f2349b52dcf1e94e76e42f8b58e20dd8a025e8af74"
+            },
+            {
+              "name": "A_Troll_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 227628,
+              "sha256": "79e291cd31d0f0d8a372bc9c103c8af62a1f54155a463abfd51247e8a6977070"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that the feet stand still in Idle; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1194,6 +1365,55 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:07.252Z",
+          "author": "claude",
+          "note": "The way to move in the match: a lumbering jog, the boulder held tight on his hip; captured run at his balance speed. Boulder nearer to belly and hip than in v002",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 514987,
+              "sha256": "abbd18af6e2345ac3ffb6c169ecd3a45410da4c078f6f59b0ed2fd6ac5047587"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 554227,
+              "sha256": "fc2933ccdd7b5e577052c7e66559c7a1f6828bca42eac74f408d670c43611571"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 844124,
+              "sha256": "73dfb5e5bb2122119ccd0c3769107a1e8d78a7933544c016b9027f6c3c99ff73"
+            },
+            {
+              "name": "A_Troll_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 198380,
+              "sha256": "dde16bbfddbf5f4aa2d8ec13dd3d6b6a16f874a20eed75ac4920786ad34407c5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that the feet stand still in Idle; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1299,6 +1519,55 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:05.665Z",
+          "author": "claude",
+          "note": "Stands stooped and breathes, the boulder on his left hip, the right hand hanging half closed, as in the concept; captured stance. Answers the review of v002: both soles stay flat and still in every frame, knees, hips and chest take the breath",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 486634,
+              "sha256": "a60612d64431738bce2d567803db32bdb7517b765fa7a4630d1b044898624eef"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 208890,
+              "sha256": "c29d4d03d8698870e4d1fea8231ef6de0e8ef5880c9a3d91dbdcd2f74b68dba7"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 854680,
+              "sha256": "dcf7c928bc54283f6e748d582cfdc9c650bb5e7f65bd441131ab30185762a68e"
+            },
+            {
+              "name": "A_Troll_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271708,
+              "sha256": "e63a1a9a99bb0f27d0fc493e9ba1652e3d99b5bdc69a9f6bced5266c8faf4184"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that the feet stand still in Idle; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1418,6 +1687,62 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:08.157Z",
+          "author": "claude",
+          "note": "Heaves the boulder up behind his head with the left arm and hurls it over the shoulder, his weight takes him down after it, there his hand finds the next boulder and he straightens up with it, after sheet f; captured throw, mirrored. The boulder flies on frame 23 of 56, the hand is empty from 24 to 35. Same throw as v002, starting and ending on the new Idle",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 547652,
+              "sha256": "225fb80cfcb0a6e23f2566bcff32bc42bdb9a1c409945e3d7455fb53be658545"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 654016,
+              "sha256": "0e1eaf20dc9a2dcbe8cd71fa010f686b493a9b5d0d365596c6477a0896f13ff4"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1038618,
+              "sha256": "fbb6c39c7d22d46ac33e4cc594102e67e5071337f916d53db8aadabe282a7436"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 857388,
+              "sha256": "831303042631461301d105914162195bdda00124176bb72f6e3768fd2bdc9194"
+            },
+            {
+              "name": "A_Troll_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 271292,
+              "sha256": "3a9b98bf24350f941e5a156d93f31200500d146ef9508832f5289b487d51ae1a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that the feet stand still in Idle; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1537,12 +1862,68 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:51:09.249Z",
+          "author": "claude",
+          "note": "Rears up, the boulder slips out of his hand and drops beside him, his knees give way and he pitches forward on his face, after sheet d; captured fall. Answers the review of v002: the feet stay where they stood and the body falls over them, knees first; the boulder rolls as far as it goes and stops at frame 25",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 453801,
+              "sha256": "b4f8981f0dc776fe60270aa22e2096b6a4805c9531c45c4124d2e966f8a2ea2d"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 625249,
+              "sha256": "e0e5af65300bfe2f73b45f10f922846a6e3efc9aa758b5369dee9c6616929f9d"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1035985,
+              "sha256": "cfd55e9a9ea5c5dc924a8a7d2243344cb283c0792462fa7d7ef07c8639458a56"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 859124,
+              "sha256": "91c8a8adfaad927dbd82a16ab0082df2810c03b8cdbb3fcf3377185cd4c67fd3"
+            },
+            {
+              "name": "A_Troll_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 261516,
+              "sha256": "c1a84cf6352d5c1c98593b010f2c68524698a7a085c383e51d56c0c507fa19cd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes, also that the feet stand still in Idle; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "vfx/concept": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1616,6 +1997,47 @@
             "animation/attack@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:39:39.284Z",
+          "author": "claude",
+          "note": "Answers the review of v002: the boulder touches the one it hits and he is thrown back, his head stays clear, the dust bursts back and up from the contact, the clods are lit pieces of earth of mixed sizes, the enemy wears red, the poses fit the way the boulder has gone, the sinking boulder is cut by the ground in 3D with a rim of earth. in-game.png is a render of the models at the angle of the match camera on the ground of the match: one boulder in the air, one at the strike",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 804955,
+              "sha256": "23cfecf49853baa350abafa39714e54103236c72d8c076d3f737e9769d56cef7"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3388235,
+              "sha256": "c7ea7b641befaa98f2dca5c077eb9eff7abfa3fc6b57f71ccef82204219e2e89"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/troll/vfx/scene.py, moments.py, sheet.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One boulder and one throw in both pictures, one struck, his neighbours clear, no light"
+          },
+          "sources": [
+            "model/assembled@v002",
+            "animation/attack@v002"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Round brown stone, turning, low arc, thin dust, no light, as WBC2; his own boulder of 55 cm, left hand; one struck, neighbours clear, no area hit",
+            "date": "2026-12-30T16:41:01.375Z"
+          }
         }
       ]
     }

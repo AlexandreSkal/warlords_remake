@@ -20,6 +20,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   draw, nock, arrow, tip   (a bow) how far behind the bow the other hand is; 1 = the string is in it; 1 = the arrow is in it,
             else in the quiver; where the arrow points before it lies on the bow
   drop      (clip) lowers the hips of a captured walk, so that the straight leg still reaches the ground
+  reach     (clip) 1 = the hips never go higher than both legs reach the ground: no foot is pulled up by a breath (T679)
+  go        (clip) (from, to, metres): the hips go that much further forward than captured, so that a body falls over feet that stay (T679)
   bend      how far left and right hand are bent back, in degrees (palms ahead when a mage pushes)
   Without a piece both arms are free: lu, lf, lt and ru, rf, rt.
   hold2, up2, rune2, loose2   (`other` in unit.py) the same for what the other hand holds; its elbow is el, its loose arm lu, lf, lt
@@ -109,6 +111,8 @@ def main():
     share = lambda v, *k: sum(g.weight for g in v.groups if names[g.group].startswith(k))
     trunk = np.array([part[v.index] == 0 and share(v, 'clavicle', 'upperarm', 'lowerarm', 'hand', 'calf', 'foot', 'ball') < .4 for v in mesh.data.vertices])
     if 'rags' in U: trunk &= ~np.array([d.value == 3 and v.co.z < U['rags'] for v, d in zip(mesh.data.vertices, mesh.data.attributes['cloth'].data)])      # the loose points of a cloth do not hold a fallen body up (T673)
+    knees = np.array([part[v.index] == 0 and share(v, 'thigh', 'calf') > .8 and v.co.z > .2 for v in mesh.data.vertices])
+    if 'rags' in U: knees &= np.array([d.value != 3 for d in mesh.data.attributes['cloth'].data])
     sole = {s: np.array([share(v, 'foot' + s, 'ball' + s) > .5 for v in mesh.data.vertices]) for s, _ in SIDES}
     g = grip['staff']; staff0 = basis(g['up'], g['front']).inverted(); l = grip[F[1]]; info = {}
     home = Vector(g['at']); own = Matrix.Identity(3) if BARE else rig.data.bones['weapon' + M].matrix_local.to_3x3(); wood = [Vector()] if BARE else [staff0 @ (v.co - home) for v in mesh.data.vertices if part[v.index] == 1 and share(v, 'weapon' + M) > .5]          # the staff, seen from the right hand
@@ -172,6 +176,11 @@ def main():
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))
             P['pelvis'] = H['pelvis'] + W(*k['pelvis']).lerp(move.get('pelvis', Vector()), have) + Vector((0, 0, lift - clip.get('drop', 0))); R['pelvis'] = turn(*k['hips'])
+            if 'go' in clip: a, b, by = clip['go']; P['pelvis'] = P['pelvis'] + W(by * smooth((f - a) / (b - a)), 0, 0)
+            if clip.get('reach') and m:
+                for s, _ in SIDES:
+                    hip = P['pelvis'] + m['pelvis'].to_matrix() @ (H['thigh' + s] - H['pelvis']); v = H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) - hip
+                    far = ((H['calf' + s] - H['thigh' + s]).length + (H['foot' + s] - H['calf' + s]).length) * .995; P['pelvis'].z -= max(-v.z - math.sqrt(max(far * far - v.x * v.x - v.y * v.y, 0)), 0) * (1 - smooth((v.to_2d().length / far - .5) / .2))
             for i, b in enumerate(MIDDLE[1:4]): R[b] = turn(*(h + c * (i + 1) / 3 for h, c in zip(k['hips'], k['chest'])))
             R['head'] = turn(*k['head']); R['neck_01'] = R['spine_03'].to_quaternion().slerp(R['head'].to_quaternion(), .5).to_matrix()
             for b in MIDDLE: to(b)
@@ -251,6 +260,8 @@ def main():
                         q = Quaternion().slerp(v.rotation_difference(d), w_).to_matrix()
                         for c in ('upperarm' + s, 'lowerarm' + s, 'hand' + s)[i:]: R[c] = q @ R[c]
                         at_ = at_ + R[b] @ (H[end] - H[b])
+                    if 'thick' in clip:                                          # and a big hand lies along the ground, its fingers not in it
+                        v = R['hand' + s] @ (H['hand' + s] - H['lowerarm' + s]); d = Vector((v.x, v.y, max(v.z, .12 * v.length))); R['hand' + s] = Quaternion().slerp(v.rotation_difference(d), w_).to_matrix() @ R['hand' + s]
             for b in BONES:
                 n, pa = b['name'], b['parent']; p = rig.pose.bones[n]
                 q = (rest[n].inverted() @ (R[pa].inverted() if pa else Matrix.Identity(3)) @ R[n] @ rest[n]).to_quaternion()
@@ -286,6 +297,9 @@ def main():
                 solve(f); sc.frame_set(f); co = body()
                 for s, _ in SIDES: feet[f, s] = co[sole[s]]; low[f, s] = co[sole[s], 2].min()
             soles.update(plant(low, feet, last, clip['loop'], source.stride, clip.get('grip', .35), getattr(source, 'press', False)))
+            for f in range(1, last + 1) if stands else ():                        # a leg that does not reach puts the foot elsewhere: out of the ground once more
+                solve(f); sc.frame_set(f); co = body()
+                for s, _ in SIDES: soles[f, s] += max(-co[sole[s], 2].min(), 0)
             for _ in range(3 if clip.get('lock') else 0):
                 for f in range(1, last + 1): solve(f); sc.frame_set(f); co = body(); feet.update({(f, s): co[sole[s]] for s, _ in SIDES})
                 for s, _ in SIDES: lock({f: feet[f, s] for f in range(1, last + 1)}, s, source.stride / (last - 1), last - 1, locks)
@@ -294,7 +308,7 @@ def main():
             solve(f)
             if 'settle' not in clip: continue
             for _ in range(3):                                                   # he comes to rest on the ground, never in it
-                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); low = body()[trunk, 2].min()
+                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
         print('CLIP', name, last, {k: (round(v[0], 3), v[1]) for k, v in worst.items()})

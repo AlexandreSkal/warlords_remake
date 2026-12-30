@@ -63,7 +63,7 @@ U = dict(
     fit={'boulder': (.36, (0, 0, 0))}, turn={'boulder': -90}, hold=0, tall=.18, round=True,    # the pinch of its texture lies in the palm
     thumb=lambda c: c.y < -.112 - max(0, c.x - 1.18) * .5 and c.x < 1.26,
     hands=dict(l={**HAND, 'r': .170, 'knuckle': 1.165, 'mid': -.005, 'most': 85, 'thumb': (42, 0), 'cuts': (.060,)}, r={**HAND, 'r': .060, 'most': 85, 'thumb': (10, 0), 'cuts': ()}),       # round the boulder; the right one empty, half closed
-    over={}, hollow=(.40, 1.00), fold=(.45, .016), face=(1.42, .24), slice=.045,
+    over={}, fold=(.30, .026), face=(1.42, .24), slice=.045,
     joints=dict(knee=.500, ankle=.165, elbow=.770, wrist=1.060, el=.770, wr=1.065), leg_x=(.12, .45), broad=2.05, arm_top=1.90, pit=((1.16, 1.34), (.17, .22)),
     trunk={'pelvis': (0, .040, .900), 'spine_01': (0, .050, 1.030), 'spine_02': (0, .060, 1.170), 'spine_03': (0, .070, 1.320), 'neck_01': (0, -.040, 1.560), 'head': (0, -.130, 1.590), 'clavicle_l': (.060, .040, 1.500), 'upperarm_l': (.420, .035, 1.470), 'thigh_l': (.235, .030, .860)},
     hem=.74, waist=1.03, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,

@@ -1,0 +1,62 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WarBoulders.generated.h"
+
+class UInstancedStaticMeshComponent;
+class UWarEffects;
+class UWarMissiles;
+struct FWarShot;
+
+/**
+ * The boulder a Troll throws, to look at (T679): the one he holds, turning on its way with a thin tail of dust. Where it strikes
+ * it knocks up dust and earth, no wider than the one it hits, drops, rolls a little, lies and sinks into the ground.
+ * Who throws one is in `boulders` of content/effects/settings.json. It only listens to the match and changes nothing.
+ */
+UCLASS()
+class WARLORDSSPIKE_API UWarBoulders : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	/** Its shooter throws a boulder, so nobody else draws this shot. */
+	bool Draws(const FWarShot& Shot) const;
+	/** Those in the air and on the ground. */
+	int32 Seen() const;
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	/** The mesh is loaded before the first throw, or that one would hold the game. */
+	virtual void OnWorldBeginPlay(UWorld& World) override;
+	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+private:
+	enum class EState : uint8 { None, Flies, Falls, Lies };
+	struct FBoulder
+	{
+		EState State = EState::None;
+		uint32 Shot = 0;                                             // while it flies
+		FVector At = FVector::ZeroVector, Speed = FVector::ZeroVector; // cm, cm/s
+		FQuat Turn = FQuat::Identity;
+		float Size = 55.f;                                           // cm across
+		double Since = 0.0;                                          // seconds of the world when State began
+	};
+
+	void Ended(const FWarShot& Shot, const FVector& At);
+	int32 Free();
+	void Show(int32 Index, bool bHidden, float Sunk = 0.f);
+	void Roll(FBoulder& One, float DeltaTime) const;
+	float GroundAt(const FVector& At) const;
+	/** Dust and earth thrown up at At; Size 1 is a blow on somebody. */
+	void Knock(const FVector& At, float Size);
+
+	UPROPERTY(Transient) TObjectPtr<UWarMissiles> Missiles;
+	UPROPERTY(Transient) TObjectPtr<UWarEffects> Effects;
+	UPROPERTY(Transient) TObjectPtr<AActor> Host;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Look;
+	TMap<FName, float> SizeOf; // by the shooter, cm
+	TArray<FBoulder> Boulders; // one for each instance
+	float LiesFor = 0.f, SinksFor = 0.f, OwedDust = 0.f;
+};

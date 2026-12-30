@@ -1256,6 +1256,27 @@
       ]
     },
     {
+      "id": "thrown-boulder",
+      "name": "Boulder to throw",
+      "summary": "One round stone of 256 triangles. The Catapult's is carved and worn by an iron band, the Troll's is the same ball made uneven, with its own paint (art/models/orcs/troll/light/make_boulder.py).",
+      "base": {
+        "art": "dwarves/asca",
+        "slot": "model/ball"
+      },
+      "uses": [
+        {
+          "unit": "catapult",
+          "how": "base",
+          "own": "smooth and round"
+        },
+        {
+          "unit": "troll",
+          "how": "part",
+          "own": "uneven, brown-grey, 55 cm, held in the left hand and thrown"
+        }
+      ]
+    },
+    {
       "id": "orc-building-kit",
       "name": "Kit of the Orc buildings",
       "summary": "Logs with rope, hides, straw, brick, mound, boulders, horns, shields and doors by script, with one sheet of pictures (art/models/orcs/buildings/kit/README.md).",
