@@ -18,6 +18,9 @@ PREFIX = getattr(textures, "PREFIX", "humans")  # the Orcs use these scripts wit
 BLUE = (.026, .106, .360)
 VIEWS = {"game": (38, 0, 1400, 1000), "front": (38, -28, 1000, 1000), "back": (38, 152, 1000, 1000), "eye": (6, -28, 1000, 1000),
          "body-front": (0, 0, 1000, 1000), "body-left": (0, 90, 1000, 1000), "body-back": (0, 180, 1000, 1000), "body-right": (0, -90, 1000, 1000)}
+PLAIN = getattr(textures, "PLAIN", 0)              # sides as large as this on an empty background, instead of the grey one
+if PLAIN:
+    VIEWS.update({k: (*v[:2], PLAIN, PLAIN) for k, v in VIEWS.items() if k.startswith("body")})
 
 
 def picture(path, colour):
@@ -149,12 +152,16 @@ def work_pictures(a):
     floor = ground()
     low, high = moment(d, crane, .9)[0][..., :3].reshape(-1, 3), None
     low, high = low.min(0), low.max(0)
+    if PLAIN:                                       # the crane and its load too
+        for p in {v.split(":")[-1] for v in a[3:]}:
+            q = moment(d, crane, float(p))[0][..., :3].reshape(-1, 3)
+            low, high = np.minimum(low, q.min(0)), np.maximum(high, q.max(0))
     high[2] = max(high[2], crane.HEAD)
     for v in a[3:]:
         view, p = v.split(":") if ":" in v else ("game", v)
         ob = mesh(*moment(d, crane, float(p)), mat)
         body = view.startswith("body")
-        floor.hide_render = body
+        floor.hide_render, sc.render.film_transparent = body, bool(body and PLAIN)
         camera(sc, low, high, *VIEWS[view], close=1.0 if body else .84, flat=body)
         sc.render.filepath = str(out / f"at-{p}{'' if view == 'game' else '-' + view}.png")
         bpy.ops.render.render(write_still=True)
@@ -175,7 +182,7 @@ def main():
         tilt, turn, w, h = VIEWS[v]
         body = v.startswith("body")
         floor.hide_render = body
-        sc.render.film_transparent = False
+        sc.render.film_transparent = bool(body and PLAIN)
         camera(sc, p.min(0), p.max(0), tilt, turn, w, h, flat=body)
         sc.render.filepath = str(out / f"{v}.png")
         bpy.ops.render.render(write_still=True)

@@ -35,9 +35,11 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orchold with its five levels, all 
 | Work: hours of every piece, treadwheel crane, scaffold, stock, shader code, export, film | adapt | `art/models/humans/buildings/` (T607), same scripts; squared timber becomes raw poles |
 | Logs, posts, rails, ladders, ramp, pergola, stair | new in Blender by script, no credits | `asba model/log` is one smooth trunk of a ram, 12 kinds of length are needed here |
 | Rope windings | new by script | `dwarf-runner model/rope` is a coil on a belt |
-| Hide roofs, straw cones, mound, brick walls, boulders, horns | new by script | nothing made |
+| Hide roofs, straw cones, mound, brick walls, boulders, horns | new by script | tusks (Trading Post), `lumps()` and straw (Eyrie) exist but do not look like these; no credits |
+| Fireplace, doors, windows, turrets | new by script | drawings of the kit; no credits |
+| What a destroyed Orchold leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
 | Shield with the sign of the horde | new by script, flat round board with a drawing | the shields made so far carry signs of other races |
-| Beast skull | new, one Tripo run | nothing made; comes back on the Goblin Tower |
+| Beast skull | adapt (`kit/make_skull.py`) | `minotaurs/horned-skull model/staff@v001`; the reviewer refused a new one from Tripo. No credit spent |
 | Whole building, five levels, high detail | the solid of the script, no Tripo | as the Humans and the clay Citadel: five loose Tripo models cannot share walls from level to level |
 
 ## Done and next

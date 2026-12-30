@@ -10,6 +10,7 @@ import sys
 import numpy as np
 
 PREFIX, PICTURES = "orcs", "OrcBuildings"
+PLAIN = 2048
 DYE = {"kind": 7, "worn": .066, "share": .46, "pure": .60}  # told by main(): usual brightness of the blue on the shields
 SIZE, PAD = 4096, 12
 REGIONS = {
@@ -148,7 +149,7 @@ def main():
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
     tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
-    tile("terrace", "earth", relief=9, tone=(98, 88, 76), keep=.1, crop=(0, 0, 1, .5), sooty=.35)
+    tile("terrace", "earth", relief=9, tone=(98, 88, 76), keep=.1, crop=(0, 0, 1, .5))
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("bone", "horn", relief=4, rough=.6, crop=(0, 0, 1, .6))
     tile("cut", "logend", relief=5, crop=(.25, .25, .75, .75), tone=(172, 128, 82), keep=.3)

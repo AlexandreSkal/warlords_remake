@@ -1,0 +1,27 @@
+# Kit of the Orc buildings (T667)
+
+Every building of the Orcs is a solid written by script from these pieces, so that its sides, stages, levels, light model and
+work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: copy how it does things.
+
+| File | What it is |
+|---|---|
+| `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
+| `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
+| `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
+| `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
+| `prompts.md` | The prompts of the pictures |
+
+Metres of the art, front to -Y, ground at 0; the match shows it at half size. A piece with `at` (0 to 1) says when it is built.
+A piece that stays from one level to the next must be made with the same numbers: the work tells them apart by their shape.
+
+```bash
+M=~/Projects/warlords-media/art/orcs/buildings-kit; W=~/.cache/orc-building; K=art/models/orcs/buildings/kit
+python3 $K/textures.py $M/img $W/tex
+run="blender -b --factory-startup --python-exit-code 1 -P $K/run.py --"      # through agents/with-ram.py
+$run work orchold 1 $W/out                                      # light model and work; levels 2 to 5: the climb from the level below
+$run show $W/out/orchold-light.npz $W/tex $W/hub/orchold game front back eye body-front body-left body-back body-right
+$run show $W/out/orchold-going-up.npz $W/tex $W/hub/orchold 0.3 eye:0.3 body-front:0.3
+```
+
+Look at the straight sides (`body-*`) before a review: gaps between roof and wall only show there.
+The Hub gets it with `art/concepts/orcs/buildings/publish.sh`.

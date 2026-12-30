@@ -83,8 +83,8 @@ def level_1(b):
         b.log((CX + e * 2.95, -7.75, -.2), (CX + e * 2.95, -7.75, 2.1), .58, 0, ((1.05, 4),), "wall", at=.40 + .01 * e, n=10)
         b.beam("board", (CX + e * 2.75, -7.5, 1.55), (CX + e * 2.75, -4.4, 3.45), .42, .34, phase="ware", solid=False).at = .69
         # the skulls on their posts
-        b.log((CX + e * 3.15, -4.5, 1.8), (CX + e * 3.15, -4.5, 5.2), .42, 0, ((1.1, 2),), "wall", at=.42 + .01 * e)
-        b.skull((CX + e * 3.15, -4.65, 5.75), (0, -1, 0), 2.0, at=.94 + .01 * e, soot=e < 0)
+        b.log((CX + e * 3.15, -4.5, 1.8), (CX + e * 3.15, -4.5, 5.45), .42, 0, ((1.1, 2),), "wall", at=.42 + .01 * e)
+        b.skull((CX + e * 3.15, -4.7, 5.55), (0, -1, 0), 2.0, at=.94 + .01 * e, soot=e < 0)
     # fire
     c = vec(CX, -2.6, 2.6)
     for i in range(9):
@@ -158,12 +158,12 @@ def level_2(b):
     x0, x1, y0, y1 = TERRACE
     mound(b)
     for k in range(3):       # raw planks round the mound
-        z = (k + .02, k + .98)
+        z = (k, k + 1.0)
         for i, x in enumerate((x0, x0 + 6.0)):
-            b.box("plank", (x, x + 5.96), (y0 - .07 * ((i + k) % 2), y0 + .5), z, "wall", along=(1, 0, 0), solid=False)
-            b.box("plank", (x, x + 5.96), (y1 - .3, y1 + .07 * ((i + k) % 2)), z, "wall", along=(1, 0, 0), solid=False)
+            b.box("plank", (x, x + 6.0), (y0 - .07 * ((i + k) % 2), y0 + .5), z, "wall", along=(1, 0, 0), solid=False)
+            b.box("plank", (x, x + 6.0), (y1 - .3, y1 + .07 * ((i + k) % 2)), z, "wall", along=(1, 0, 0), solid=False)
         for j, (ya, yb) in enumerate(((y0, y0 + 7.4), (y0 + 7.4, y1))):
-            b.box("plank", (x0 - .06 * ((j + k) % 2), x0 + .3), (ya + .02, yb - .02), z, "wall", along=(0, 1, 0), solid=False)
+            b.box("plank", (x0 - .06 * ((j + k) % 2), x0 + .3), (ya, yb), z, "wall", along=(0, 1, 0), solid=False)
         b.box("plank", (x1 - .3, x1), (y0 + .02, -2.0), z, "wall", along=(0, 1, 0), solid=False)
     b.box("earth", (x0 + .1, x1 - .1), (y0 + .1, -1.2), (2.3, FLOOR - .04), "wall", solid=False)
     b.box("earth", (x0 + .1, x1 + .4), (-1.2, y1 - .1), (2.3, FLOOR - .04), "wall", solid=False)
@@ -172,6 +172,7 @@ def level_2(b):
     b.log((CX, -1.9, 8.55), (CX, 6.8, 9.95), .3, 0, (), "wall", n=6)
     side_house(b)
     porch(b)
+    b.box("plank", (3.2, 4.5), (-5.75, -2.0), (0, FLOOR), "wall", along=(1, 0, 0), solid=False)   # the mound ends under the porch
     # brick pillar and arch of the hall
     b.box("brick", (-8.2, -7.2), (-1.5, -.5), (FLOOR, 6.4), "wall")
     n, r = 9, (5.0, 2.75)
@@ -231,8 +232,8 @@ def hall(b, level):
     b.box("earth", (x0 - .08, -5.25), (-4.58, -1.0), (FLOOR - .14, FLOOR), "wall", solid=False)
     stair(b)
     side_house(b)
-    prism(b, "brick", -1.6, 7.3, [(-7.5, FLOOR), (4.2, FLOOR), (4.2, 9.0), (CX, 12.35), (-7.5, 8.75)])
-    prism(b, "brick", -1.98, 7.28, [(3.45, 7.2), (8.58, 5.45), (8.58, 6.75), (4.2, 8.9), (3.45, 8.9)] if level == 3 else [(3.45, 7.2), (8.58, 5.45), (8.58, 6.25), (4.2, 8.25), (3.45, 8.55)]).solid = False
+    prism(b, "brick", -1.6, 7.3, [(-7.5, FLOOR), (4.2, FLOOR), (4.2, 9.55), (CX, 12.95), (-5, 10.5), (-7.5, 9.2)])
+    prism(b, "brick", -1.98, 7.28, [(3.45, 7.2), (8.58, 5.45), (8.58, 7.3), (4.2, 9.5), (3.45, 9.5)] if level == 3 else [(3.45, 7.2), (8.58, 5.45), (8.58, 6.55), (4.2, 8.65), (3.45, 8.9)]).solid = False
     for x, y in ((-7.5, -1.6), (4.0, -1.6), (-7.5, 7.3), (4.1, 7.3)):     # thick corners
         b.box("brick", (x - .5, x + .5), (y - .42, y + .42), (FLOOR if x < 0 or y < 0 else 0, 8.3), "wall", top=.1)
     for x in (-5.7, -4.0, .1, 1.8):
@@ -256,6 +257,7 @@ def hall(b, level):
 def level_3(b):
     hall(b, 3)
     porch(b)
+    b.box("terrace", (3.2, 4.5), (-5.75, -2.0), (0, FLOOR), "wall", solid=False)
     right = tent(9.6, (6.95, 7.0), (13.0, 13.3), (-2.6, 7.9), .35)
     for i in range(5):
         b.rafter(right, -1.9 + i * 2.2, phase="frame")
@@ -267,7 +269,7 @@ def level_3(b):
 
 def level_4(b, level=4):
     hall(b, level)
-    prism(b, "brick", -7.0, -1.9, [(3.4, 0), (9.0, 0), (9.0, 6.1), (3.4, 8.55)])
+    prism(b, "brick", -7.0, -1.9, [(3.4, 0), (9.0, 0), (9.0, 6.4), (3.4, 8.95)])
     for x in (3.6, 8.8):
         b.box("brick", (x - .42, x + .42), (-7.35, -6.6), (0, 5.6 if x > 5 else 7.4), "wall", top=.08)
     right = tent(5.6, (9.25, 9.35), (13.0, 13.3), (-2.6, 7.9), .30)
