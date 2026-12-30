@@ -393,6 +393,10 @@
     "shamans-hut": {
       "art": "orcs/shamans-hut",
       "painted": true
+    },
+    "hovel": {
+      "art": "orcs/hovel",
+      "painted": true
     }
   }
 }

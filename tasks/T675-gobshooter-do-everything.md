@@ -56,6 +56,7 @@ the approved views.
 - VFX: `vfx/attack` v001 refused (the earth burst before he was down and beside him; a pale ring with flat discs; a doll in the seat for a frame).
   v002 refused (a flat cloud that hid him), v003 passed: jets of earth round him, clods that lie about. The clip `animation/attack` v006 hides him between the frames too. Damage, speed, range and area are untouched; the
   shot leaves one frame earlier (21 of 51), on the last frame he is seen in the seat.
+- Primary checkout (2026-12-30): imported, audited without a change, 265 tests of `Warlords.Game` passed; `Hud.Screen.Upgrade` was not run (over 20 GB).
 - Frame time: not measured on its own (the PC was full). One pool of at most 64 goblins, written twice for each shot, as the arrows.
 - Remarks on the effect that stay: the jets do not darken in the shadow of a soldier; the last jet fades as a wedge; the head of the dead goblin
   merges into his shadow; the soldiers bleed about 10 frames before the earth flies (the damage follows the rules).

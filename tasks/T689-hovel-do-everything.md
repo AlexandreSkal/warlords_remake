@@ -1,0 +1,62 @@
+---
+id: T689
+title: Hovel of the Orcs, from the approved sides to the Unreal game
+status: in_progress
+implementer: claude
+reviewer: owner
+branch: claude/T689-hovel-do-everything
+depends_on: [T633, T666, T667]
+area: [art, gameplay]
+scope: [content/art/orcs/hovel/**, content/art/shared-parts.json, content/balance/buildings/orcs.json, art/models/orcs/buildings/**, art/models/humans/buildings/show.py, art/concepts/orcs/buildings/hovel/**, content/ui/pictures/**, art/concepts/ui/card-style/**, unreal/NOTES.md, tasks/T689-*, PROGRESS.md]
+validation: [unit, manual]
+critics: [art-reviewer]
+max_attempts: 2
+attempts: 0
+needs_owner_approval: true
+---
+
+## Goal
+
+Owner, 2026-12-30 (Hub, "Do everything"): the Hovel, all that is left: construction stages, 3D, animation, Unreal, picture, effects. The
+`art-reviewer` approves in the place of the owner, only for `orcs/hovel`.
+
+## Decisions
+
+- One solid by script with the kit of the Orc buildings (T667), no Tripo, no credits: `art/models/orcs/buildings/hovel.py`. Stages, light model
+  and work come from it. `concept/character` and `views/body`, approved by the owner, are not made again.
+- The sheet shows two spears from the front and three from behind, the left side three: there are three, the third hides behind the others from the front.
+- It stands turned by 45 degrees on its plot: the camera of the match looks from the corner, and so sees door and shield as the sheet and WBC2
+  do. The path then lies on the column of cells its footprint leaves free.
+- The plot (5 x 3 cells) is less deep than the round hut: `over` in `content/balance/buildings/orcs.json`, as other buildings have it.
+
+## Reuse list
+
+Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looked for: spear pike lance shield chimney pipe door cloth banner straw.
+
+| Part | Proposal | From |
+|---|---|---|
+| Mud wall with doorway | reuse | `shaped.shaped_wall` (Shaman's Hut), picture `mudwall` of the Prison |
+| Straw roof | adapt | `round.straw_dome` of the Battleyard with thin pointed tufts in place of its broad ones, and a round cap |
+| Red ropes | reuse | `redrope`, `round.ring_tube` (Battleyard) |
+| Logs, rafters, rope, plank and iron pictures | reuse | `kit.log`, `kit.tube`, the shared sheet |
+| Torn blue strips | reuse | `shaped.cloth` (Shaman's Hut) |
+| Path of flat stones | reuse | `shaped.flat_stone` |
+| Ring of flat stones round the foot | new by script | `kit.stone` makes boulders; these are close-set slabs |
+| Spears | adapt | the shape of `barbarians/titan-barbarian model/spear@v001` (iron head) with the barbs and blue windings of the sheet, few triangles and the shared sheet of pictures; the flint spears of the Barbarians would show another race |
+| Shield of pale hide with the blue cross | new by script | `kit.shield` has the sign of the horde, `orcs/wolfrider model/shield@v001` a patch of fur on bare boards, `old_shield` of `goblin_tower.py` wedges and a big boss; the cross identifies this house in WBC2 |
+| Door of raw planks with a slanted brace | new by script | `plankdoor` and `archdoor` have bands of bone or iron painted on; the doors of `battleyard.py` and `shamans_hut.py` are written for their own walls |
+| Iron chimney | reuse | `turned`, picture `oldiron` of the Prison |
+| Scaffold, crane, work, export, film | reuse | `kit/site_orcs.py`; sheaves of straw (`sheaf`) are new in the kit |
+| What a destroyed one leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
+
+## Done and next
+
+| Part | State |
+|---|---|
+| Solid, work, checks | 12,560 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 16 of 45,704 rays |
+| Construction stages | v001 refused: the straw sheaves read as logs. v002 (loose stalks; also a smeared wall, flat stones, a tan shield) approved by the reviewer |
+| 3D, film | v001 of each, reviewed after the stages |
+| Card | `picture/card` v001 approved by the reviewer, in the game |
+| Unreal | next: `/Game/Warlords/Hovel`, its own ruin (`ruin` in `hovel.py`) |
+
+VFX: none, it has no attack and no spells.
