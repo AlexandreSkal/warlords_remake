@@ -34,7 +34,15 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [x] 3D  - [x] rig  - [x] animation  - [ ] Unreal  - [x] voice (nobody heard it)  - [x] picture  - [ ] VFX (concept approved, code written)
+- [x] 3D  - [x] rig  - [x] animation  - [x] Unreal (the step "Check in the game" is the owner's)  - [x] voice (nobody heard it)  - [x] picture  - [x] VFX
+
+Made new: his body (one Tripo run, high detail), rig measures, throw, the C++ of the boulder (`Game/Effects/WarBoulders.*`).
+Reused: the ball of `dwarves/asca` for the boulder, the humanoid skeleton and the kit of the Humans, the captures of the Kobold.
+Other work this touched: the kit got clip options and two checks (feet stand in Idle, the dead lie on the ground);
+`time_battle.sh` takes another shooter (`LOOK_SHOOTER`); `check_hud.py` knows `look house`, the same lines as in T675.
+
+For the owner to judge: the base prompt of the Orcs, still not approved; the voice; the shade of the blue cloth; the belly over the
+band; how long the boulder lies (1.2 s); the strength of the hit; the weight of the run at 1.17; the next boulder just appears in his hand.
 
 ## Reviews (`art-reviewer`)
 
