@@ -50,8 +50,8 @@ No Tripo run, no credits.
 |---|---|
 | Solid, work, ruin, checks | done: 12,902 triangles (limit 15,000), ruin 6,059 |
 | Construction stages | v003 approved by the reviewer. v001 refused (cut wall tops looked like clay), v002 (walls grew without their windows) |
-| 3D | v001 passed; v002 (small repairs that the film asked for) in review |
-| Construction film | v001 refused (brick over the empty doorway before the arch, bank without an inner side); v002 in review |
-| Unreal | exported, waits for the import in the primary checkout |
+| 3D | v002 approved by the reviewer |
+| Construction film | v002 approved. v001 refused: brick over the empty doorway before the arch, bank without an inner side |
+| Unreal | imported in the primary (`BP_Battleyard`); match pictures next |
 | Card | words in `cards.tsv` (`orc-battleyard`); the image tool is at its limit |
 | VFX | none: it has no attack and no spells |
