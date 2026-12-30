@@ -15,7 +15,7 @@ const layouts = [
   'heroes/professions/*.json', 'heroes/classes/*/class.json',
   'heroes/abilities/*.json', 'heroes/skills/*.json', 'heroes/items/*/item.json',
   'magic/*/school.json', 'magic/*/spells/*/spell.json',
-  'world/world.json', 'world/etheria.json', 'world/maps/*/map.json',
+  'world/world.json', 'world/etheria.json', 'world/etheria/borders.json', 'world/maps/*/map.json',
   'neutral/units/*/{id}.json', 'neutral/objects/*/{id}.json',
   'balance/units/*.json', 'mechanics/*.json', 'attributes/*.json', 'mechanics-map/*.json',
 ].map(layout => layout.split('/'));

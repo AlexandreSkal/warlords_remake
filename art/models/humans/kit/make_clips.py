@@ -24,6 +24,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   Without a piece both arms are free: lu, lf, lt and ru, rf, rt.
   hold2, up2, rune2, loose2   (`other` in unit.py) the same for what the other hand holds; its elbow is el, its loose arm lu, lf, lt
   burst     (clip) after this frame nothing of him is left: he is far under the ground (a Titan)
+  gone      (clip) from frame a to frame b his hand is empty, the piece flies (T638)
   floor     1 = the staff touches the ground with its lowest point
   shoulders left forward, right forward, left up, right up
 """
@@ -38,7 +39,7 @@ from captured import curve, plant
 from humanoid_rig import BONES
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
-U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(HERE, '..', unit, 'animation/keys.py'))
+U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py'))
 FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
 M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
 BARE, TWO = not U.get('piece'), bool(U.get('other'))
@@ -168,6 +169,7 @@ def main():
             if not loose and not BARE: q, at = Quaternion(), Vector()                         # fixed in the hand
             if not BARE and 'weapon' + M in prev and q.dot(prev['weapon' + M]) < 0: q.negate()
             if not BARE: prev['weapon' + M] = q; p.rotation_quaternion = q; p.location = at; p.keyframe_insert('rotation_quaternion', frame=f); p.keyframe_insert('location', frame=f)
+            if 'gone' in clip or any('gone' in c for c in CLIPS.values()): a, b = clip.get('gone', (0, 0)); p.scale = [.001 if a <= f <= b else 1] * 3; p.keyframe_insert('scale', frame=f)
             if TWO:
                 at2 = P['upperarm' + F] + R['upperarm' + F] @ (H['lowerarm' + F] - H['upperarm' + F]) + R['lowerarm' + F] @ (H['hand' + F] - H['lowerarm' + F]) + R['hand' + F] @ (home2 - H['hand' + F]); p = rig.pose.bones['weapon' + F]; back = own2.inverted() @ R['hand' + F].inverted()
                 q, at = ((back @ (piece2 @ second0) @ own2).to_quaternion(), back @ (hold2 - at2)) if loose2 else (Quaternion(), Vector())
@@ -206,7 +208,7 @@ def main():
         if source: info[name]['motion'] = [d['credit'] for d in source.d]
         if source and clip['loop']: info[name].update(strideMetres=round(source.stride, 3), walkSpeed=round(100 * source.stride * FPS / (last - 1)))
         info[name].update({'events': {e: clip[e] for e in ('hit', 'release', 'burst') if e in clip}} if {'hit', 'release', 'burst'} & set(clip) else {})
-    first = 'Idle' if 'Idle' in info else name; rig.animation_data.action = bpy.data.actions[first]; sc.frame_start, sc.frame_end = 1, info[first]['frames'][1] - 1; sc.frame_set(1)
+    first = 'Idle' if 'Idle' in info else next(iter(info)); rig.animation_data.action = bpy.data.actions[first]; sc.frame_start, sc.frame_end = 1, info[first]['frames'][1] - 1; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-clips.blend'), compress=True)
 

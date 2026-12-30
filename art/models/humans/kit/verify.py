@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../pipeline/tools'))
 import pace
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../..')); unit, src, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
-U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(HERE, '..', unit, 'animation/keys.py')); limit = load(ROOT + '/content/art/unit-standard.json')['limits']; shared = load(ROOT + '/art/pipeline/skeletons/humanoid.json')
+U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py')); limit = load(ROOT + '/content/art/unit-standard.json')['limits']; shared = load(ROOT + '/art/pipeline/skeletons/humanoid.json')
 info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
 
@@ -120,6 +120,11 @@ if HAS:
     W = np.flatnonzero(wood); y = co0[W, 1]; head, butt = W[y < y.min() + .30], W[y > y.max() - .05]
     axis = lambda v: (lambda d: d / np.linalg.norm(d))(v[head].mean(0) - v[butt].mean(0))
     event = info['Attack']['events']; B, V, cuts = data['Attack']; hit = list(event.values())[0] - 1; d = axis(V[hit])
+    if 'release' in event and C['CLIPS']['Attack'].get('gone'):                  # thrown: it flies on where it pointed, and the hand is empty until he takes the next one
+        size = np.array([np.linalg.norm(b[f'weapon_{M}'][:3, 0]) for b in B]); a, b = C['CLIPS']['Attack']['gone']
+        check(-d[1] > .88, f'Attack: the piece points ahead when he throws it, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
+        reach = -at(B, f'hand_{M}')[:, 1]; check(reach[hit] > reach.max() - .03, f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+        check(a == hit + 2 and (size[a - 1:b] < .01).all() and np.allclose(np.r_[size[:a - 1], size[b:]], 1, atol=1e-3), f'Attack: the hand is empty from frame {a} to {b} and full on the others')
     if 'hit' in event:
         check(-d[1] > .88, f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
         reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')

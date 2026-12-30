@@ -16,7 +16,7 @@ sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools'), os.path.join(HERE
 from humanoid_rig import build_armature, BONES
 from bake import _pixels
 
-unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']; MAIN = U.get('hand', 'r')
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']; MAIN = U.get('hand', 'r')
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '-joined.blend'))
 o = bpy.data.objects[N]; me = o.data; n = len(me.vertices)
@@ -79,7 +79,7 @@ for s, q in ((1, 'l'), (-1, 'r')):
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
 T, C, A = (np.array(J[k]) for k in ('thigh_l', 'calf_l', 'foot_l'))
-HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW) if 'legs' not in U else skin & U['legs'](*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z))); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
+HEM, WAIST = U['hem'], U['waist']; ochre = U['trousers'](rgb); LOW = HEM - .05; legs = skin & (Z < LOW) if 'legs' not in U else skin & U['legs'](*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z))); tree = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(p.vertices) for p in me.polygons if skin[p.vertices[0]]])
 for i in np.flatnonzero(skin & (Z >= LOW) & (Z < .86)) if 'legs' not in U else ():          # trousers inside the tunic: they look away from the axis of the leg and have cloth in front of them
     s = 1 if X[i] > 0 else -1; t = (Z[i] - C[2]) / (T[2] - C[2]); a = C + (T - C) * t; d = Vector((X[i] - s * a[0], Y[i] - a[1], 0)); r = d.length; d.normalize()
     hit = tree.ray_cast(Vector(co[i]) + d * .004, d, .16)[0]; legs[i] = np.dot(d, no[i]) > .1 and r < .15 and (hit is not None or (r < .118 and ochre[i] and Z[i] < HEM + .02))
@@ -90,6 +90,9 @@ if U.get('robe'):                                                               
         legs[i] = np.dot(d, no[i]) > -.2 and tree.ray_cast(Vector(co[i]) + d * .004, d, .22)[0] is not None
     for _ in range(2): a = around(legs * 1.); legs = legs & (a > .15) | (skin & (Z < .92) & (a > .75))
 cloth = skin & (Z < WAIST) & ~legs
+if 'tuck' in U:                                                                  # the thigh right behind a flap of cloth goes back a little, or a bent leg comes through it
+    x, y, lo, hi, by = U['tuck']; k = skin & (abs(X) < x) & (Z > lo) & (Z < hi) & (Y > y) & (Y < .02); legs |= k; cloth &= ~k; print('tucked', int(k.sum()))        # y: before it is the flap
+    for i in np.flatnonzero(k): me.vertices[i].co.y += by * float(ramp(Z[i], lo, lo + .06)) * float(ramp(.02 - Y[i], 0, .05))
 for i in np.flatnonzero(legs & (Z > HEM - .01)) if 'legs' not in U else ():                       # nobody sees the trousers in there: thinner, so that a step does not push them through the cloth
     s = 1 if X[i] > 0 else -1; a = C + (T - C) * (Z[i] - C[2]) / (T[2] - C[2]); k = 1 - .30 * float(ramp(Z[i], HEM - .01, HEM + .08)); me.vertices[i].co = (s * a[0] + (X[i] - s * a[0]) * k, a[1] + (Y[i] - a[1]) * k, Z[i])
 for s, q in ((1, 'l'), (-1, 'r')):
@@ -122,9 +125,9 @@ if 'fork' in U:                                                                 
     for _ in range(4): W = np.where(fork[:, None], .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 for s, q in ((1, 'l'), (-1, 'r')): W[X * s > J['hand_l'][0] + .010] = only(**{'hand_' + q: 1.})[0]
 for mask, bone in U.get('rigid', []):
-    k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))
+    k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))
     if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
-    W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
+    W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()

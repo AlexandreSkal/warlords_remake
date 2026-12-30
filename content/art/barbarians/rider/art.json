@@ -96,8 +96,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -131,8 +131,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -187,8 +187,8 @@
       ]
     },
     "concept/horse": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -222,8 +222,8 @@
       ]
     },
     "views/horse": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -278,8 +278,8 @@
       ]
     },
     "concept/spear": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -313,8 +313,8 @@
       ]
     },
     "views/spear": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -367,6 +367,213 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.681Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1069346,
+              "sha256": "9d3885343c9aa3e54406ccecec13f86deb8da9c5f083201ece2faf947e3cef61"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 927131,
+              "sha256": "1a8505feb3702fe6169f68942ec3545844a159751344d3f9a40e29339faa0150"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30236756,
+              "sha256": "ad41dcc3e98ffd9f89b2f653676e50c7d799c7839cceffe6981f84bea9fc75f3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-b928-7486-be9b-0d4e910f67fc"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.934Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1391780,
+              "sha256": "db63abbe41ea9a7f227f196079b62c26a755ab5e36450a56f8c54930458f1e86"
+            },
+            {
+              "name": "horse-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 905104,
+              "sha256": "689e3428add1faa34a9f3b7636ead772e6c0e0458a61bbd86cc445bd2d802c49"
+            },
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30663060,
+              "sha256": "ffcbb7a27fa5625b7d9c9a5941d10617ff8a6f7b3531e6a5708d1f4f736b23df"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-c526-702a-aa15-9da77ca20b50"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane, bridle, saddle and cloth of the approved views"
+          },
+          "sources": [
+            "views/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.153Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409704,
+              "sha256": "9550f1478a995e60e25e4f9262f936f91148c4cf1747349e871c170c19d2533b"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1914864,
+              "sha256": "cb2179480642369af21284cffbe30118e5e8d47221f995669dfc436782cee663"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:49.028Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1061451,
+              "sha256": "95f8c0bd5f95bfb97bb09c47a68a46f274a9966e0ceccb4502bb0c681f69faae"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1790160,
+              "sha256": "98076b68b6328dfa885199704f20f60002eceacc273c4eaf118ef633681b0f86"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14802632,
+              "sha256": "6467add7bc02c836601283460d499df84c185efb8537e317e4902d89787ae159"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14034928,
+              "sha256": "b3fbec6b27b7a908facf033ba43a02697a6dae4410d23980620d5ea36c7bf00e"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1151864,
+              "sha256": "8a10c485a02c076002b261ac136c03793f0c0caf6268c3b877fa71171ad84ec9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,839 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/horse@v001",
+            "model/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -377,6 +584,16 @@
     },
     "concept": {
       "done": "2026-12-29T21:33:03.641Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:27.394Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:27.480Z",
       "by": "claude",
       "concept": "v001"
     }

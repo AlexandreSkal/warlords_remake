@@ -1,6 +1,9 @@
 """The spear of the Barbarian as a solid, high detail and light, painted by its approved views (T634).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_spear.py -- <views/spear dir> <out dir>
+    blender -b --factory-startup --python-exit-code 1 -P make_spear.py -- <views/spear dir> <out dir> [widest,wrap,blade,shaft] [neck]
+
+The four measures are shares of the length from the point, read on front.png; without them, those of the Barbarian. `neck`: the
+blade narrows to a neck above the wrap, so the drawn outline counts down to it (Titan, T635).
 
 Tripo grew roots along the thin shaft, so the solid follows the outlines of front.png and left.png and takes its colours
 from them. 1 long, point up (+Z), flat side to +X, origin at the middle, like the pieces of Tripo.
@@ -12,9 +15,10 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../dwarves/dwarf-infantry/light'))
 from bake import bake_from_high, export
 
-views, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True)
+views, out, *more = sys.argv[sys.argv.index('--') + 1:]; os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-WIDEST, WRAP, BLADE, SHAFT = .138, .147, .162, .224  # shares of the length from the point, measured on front.png
+NECK = 'neck' in more
+WIDEST, WRAP, BLADE, SHAFT = next((map(float, m.split(',')) for m in more if m != 'neck'), (.138, .147, .162, .224))  # shares of the length from the point, measured on front.png
 
 
 def outline(name):
@@ -38,6 +42,7 @@ def build(name, sides, blade, wrap, shaft):
         bm.faces.new(rows[0]); bm.faces.new(rows[-1])
     def ring(t, n, x, y): return [bm.verts.new((x * math.cos(q), y * math.sin(q), .5 - t)) for q in (2 * math.pi * i / n for i in range(n))]
     def edge(t):  # below its widest place the blade runs down into the wrap
+        if NECK: k = float(np.interp(t, (WRAP, BLADE), (1, .8))); t = min(t, WRAP); return half('left', t) * k, half('front', t) * k
         k = float(np.interp(t, (WIDEST, WRAP, BLADE), (1, .86, .5))); t = min(t, WIDEST); return half('left', t) * k, half('front', t) * k
     loft([ring(t, 4, *edge(t)) for t in blade])
     loft([ring(t, sides, half('left', t), half('front', t)) for t in wrap])
@@ -89,6 +94,6 @@ bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'spear-high.glb'), use_sele
 print('STATS spear-high', sum(len(p.vertices) - 2 for p in high.data.polygons)); bpy.data.objects.remove(high)
 
 high = fine()
-low = build('spear_light', 8, [.0015, .03, .07, .11, WIDEST, WRAP, BLADE], [WRAP, .170, .195, SHAFT], [SHAFT - .006, 1])
+low = build('spear_light', 8, [.0015, round(WIDEST * .217, 3), round(WIDEST * .507, 3), round(WIDEST * .797, 3), WIDEST, *([(WIDEST + WRAP) / 2] if NECK else []), WRAP, BLADE], [WRAP, round(WRAP + (SHAFT - WRAP) * .3, 3), round(WRAP + (SHAFT - WRAP) * .62, 3), SHAFT], [SHAFT - .006, 1])
 bake_from_high(high, low, out, 1024, .004, .012, angle=35)
 export(low, high, out, 'spear-light')

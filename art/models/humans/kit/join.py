@@ -1,19 +1,20 @@
 """Join the light body of a Human and what he holds in one mesh with one texture set (T607, method of the Peasant, T303).
 
 blender -b --python-exit-code 1 -P join.py -- <unit> <dir with the *-light.glb> <out dir> [--draft] [--shape]
-The measures are in ../<unit>/rig/unit.py. Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
+The measures are in ../<unit>/rig/unit.py, or in $KIT_UNITS/<unit> for another race (T638). Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
 the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
 the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture,
---foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand.
+--foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand. `fit`: size in metres and origin of a light
+piece that comes 1 long; `other` with `tilt`: a shield in his fist, its bar (own Y) along the hand, turned back this many degrees from where the fist points (T638).
 """
-import json, os, runpy, sys
+import json, math, os, runpy, sys
 import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../../pipeline/tools'))
 import join_unit as ju
 
-unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py'))['U']
+unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']
 SIZE, SMALL = (512, 512) if '--draft' in sys.argv else (2048, 1024)            # colour 2048 px, normal and ORM 1024 (unit standard)
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -24,6 +25,7 @@ def load(name):
     m = o.matrix_world.copy(); o.parent = None; o.data.transform(m); o.matrix_world = Matrix(); o.name = name
     for x in new:
         if x != o: bpy.data.objects.remove(x)
+    if name in U.get('fit', {}): k, at = U['fit'][name]; o.data.transform(Matrix.Scale(k, 4) @ Matrix.Translation(-Vector(at)))        # origin given in the light piece
     ju.weld(o); return o
 
 
@@ -55,6 +57,10 @@ def held(o, g, by, twist):                                                      
 
 if piece: held(piece, g, U['hold'], U.get('twist', 0))
 if second and 'strap' in T: second.data.transform(Matrix(((0, -1, 0, T['strap'][0]), (0, 0, -1, T['strap'][1]), (1, 0, 0, T['strap'][2]), (0, 0, 0, 1))) @ Matrix.Translation((0, 0, -T['hold'])))      # a shield on the back of his left forearm, its top where his thumb is
+elif second and 'tilt' in T:
+    h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; a = math.radians(T['tilt']); x = Vector(h['away']) * math.cos(a) + Vector((0, 0, math.sin(a))); y = -Vector(h['along']); y = (y - x * y.dot(x)).normalized(); z = x.cross(y); y = z.cross(x)
+    if x.cross(y).z < 0: y = -y; z = -z
+    second.data.transform(Matrix.Translation(h['at']) @ Matrix((x, y, z)).transposed().to_4x4()); GRIP['second'] = {'up': list(z), 'front': list(x), 'at': h['at']}
 elif second: h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; held(second, h, T['hold'], T.get('twist', 0)); GRIP['second'] = {'up': h['along'], 'front': h['away'], 'at': h['at']}
 GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.get('tall', 0) - U.get('hold', 0), 'foot': -U.get('hold', 0)}
 

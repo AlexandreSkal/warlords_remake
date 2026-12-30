@@ -12,7 +12,7 @@ REF = Path(os.environ.get('WBC2_REF', '/home/asantos/Projects/warlords/reverse-e
 sys.path.insert(0, str(REF / 'scripts'))
 import rle_sprite
 
-unit, src, out, *names = sys.argv[1:]; HERE = Path(__file__).resolve().parent; U = runpy.run_path(str(HERE.parent / unit / 'rig/unit.py'))['U']
+unit, src, out, *names = sys.argv[1:]; HERE = Path(__file__).resolve().parent; U = runpy.run_path(str(Path(os.environ.get('KIT_UNITS', HERE.parent)) / unit / 'rig/unit.py'))['U']
 SHEET = {'stand': U['stands'], **U['sheets']}; SCALE = U.get('view', 3.6)                          # cells per direction row
 P = 480
 
