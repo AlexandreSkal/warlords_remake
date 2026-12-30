@@ -67,7 +67,7 @@ class Relief:
     log = property(lambda s: s.mat('log', (.47, .44, .38), .60, .6))
     dark = property(lambda s: s.mat('log', (.33, .305, .265), .55, .6, key='dark'))
     tip = property(lambda s: s.mat('log', (.74, .72, .62), .52, .5, key='tip'))
-    rope = property(lambda s: s.mat('rope', (.66, .60, .50), .8, .7))
+    rope = property(lambda s: s.mat('rope', (.92, .84, .68), .8, .7))
     horn = property(lambda s: s.mat('horn', (.74, .70, .62), .62, .3, .6))
     bone = property(lambda s: s.mat('horn', (.70, .66, .57), .5, .35, .7, key='bone'))
     brick = property(lambda s: s.mat('mudwall', (.42, .34, .29), .74, .5))
@@ -214,28 +214,32 @@ class Relief:
 
 
 def sign_picture(seed=5, size=1024):
-    """The black sun with a ring of ragged white rays, painted by hand (standard of the Orc Hero)."""
+    """The black sun with a ring of ragged white rays (standard of the Orc Hero), painted with a coarse brush: worn, thin, never round."""
     g = np.random.default_rng(seed)
     y, x = np.mgrid[0:size, 0:size]; x, y = (x + .5) / size * 4 - 2, (y + .5) / size * 4 - 2
+    waves = lambda scales, wide=1.0: sum(np.sin(x * g.normal(0, q) + y * g.normal(0, q * wide) + g.uniform(0, 6)) for q in scales) / len(scales) ** .5
+    x, y = x + .022 * waves([5, 9, 14]), y + .022 * waves([5, 9, 14])            # the hand
     r, a = np.hypot(x, y), np.arctan2(y, x)
-    noise = sum(np.sin(x * u + y * v + f) * k for u, v, f, k in [(g.normal(0, s), g.normal(0, s), g.uniform(0, 6), 1 / (1 + i % 3)) for i, s in enumerate([9, 22, 40] * 5)]) / 5
-    streak = sum(np.sin(x * u + y * v + f) for u, v, f in [(g.normal(0, 60), g.normal(0, 12), g.uniform(0, 6)) for _ in range(12)]) / 12
-    high = np.full(x.shape, .53)
-    n = 16
-    for i in range(n):                                        # long and short rays, each bent its own way
-        c, long, half = math.tau * i / n + g.uniform(-.06, .06), g.uniform(1.06, 1.2) if i % 2 == 0 else g.uniform(.80, .92), g.uniform(.15, .185)
-        bend = g.uniform(-.25, .25)
-        t = np.clip((r - .50) / (long - .50), 0, 1)
-        off = np.abs((a - c - bend * t * .5 + .05 * np.sin(t * 9 + i) + np.pi) % math.tau - np.pi)
-        high = np.where((off < half * (1 - t) ** 1.15) & (r < long), np.maximum(high, r + .001), high)
-    white = (r < high) | (r < .55 + .02 * noise)
-    black = r < .455 + .014 * noise
-    worn = np.clip(.86 + .30 * noise + .35 * streak, .35, 1)
+    edge = .012 * waves([24, 36, 55, 80])
+    high = np.full(x.shape, .49)
+    n = 14
+    for i in range(n):                                        # long and short rays, each drawn in one stroke
+        c, half, bend = math.tau * i / n + g.uniform(-.10, .10), g.uniform(.15, .20), g.uniform(-.22, .22)
+        long = g.uniform(1.0, 1.22) if i % 2 == 0 else g.uniform(.74, .95)
+        t = np.clip((r - .44) / (long - .44), 0, 1)
+        off = np.abs((a - c - bend * t * .5 + np.pi) % math.tau - np.pi)
+        high = np.where((off + edge * 1.5 < half * (1 - t) ** g.uniform(1.0, 1.3)) & (r < long), np.maximum(high, r + .03), high)
+    white = r + edge < high
+    round_ = .44 + .012 * np.sin(2 * a + 1) + .009 * np.sin(3 * a + 4)
+    black = r + edge * .35 < round_
+    along = a * 9 + 1.6 * waves([3, 4])                       # the hairs of the brush: along the rays
+    hairs = sum(np.sin(along * k + g.uniform(0, 6)) for k in (3.1, 5.3, 8.7, 13.9)) / 4
+    patch = waves([4, 6, 9, 14, 20])
+    thin = np.clip(.80 + .22 * patch + .42 * hairs * np.clip((r - .4) * 2.2, .3, 1), 0, 1)
     out = np.zeros((size, size, 4), np.float32)
-    out[..., :3] = np.where(black[..., None], (.012, .010, .009), (.40, .355, .28))
-    out[..., 3] = np.where(black, np.clip(worn + .12, 0, .97), np.where(white, worn * .92, 0))
-    for _ in range(2):
-        out[..., 3] = (out[..., 3] + np.roll(out[..., 3], 1, 0) + np.roll(out[..., 3], 1, 1) + np.roll(out[..., 3], (1, 1), (0, 1))) / 4
+    out[..., :3] = np.where(black[..., None], (.012, .010, .009), (.44, .385, .30))
+    out[..., 3] = np.where(black, np.clip(.90 + .12 * patch, .4, .97), np.where(white, thin * .95, 0))
+    out[..., 3] = (out[..., 3] + np.roll(out[..., 3], 1, 0) + np.roll(out[..., 3], 1, 1) + np.roll(out[..., 3], (1, 1), (0, 1))) / 4
     im = bpy.data.images.new('sign', size, size, alpha=True, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
     im.pixels.foreach_set(out.ravel()); im.update()
     return im
@@ -245,26 +249,28 @@ def sign_picture(seed=5, size=1024):
 
 def sun(s, scene, w, h):
     folds = s.lumps(3, 60, .05)
-    painted = lambda: s.mat('hide', (.42, .37, .31), .64, .5, sign=sign_picture(), key='sign')
-    def wall(sign=None, sag=0):
-        s.sheet(-20, -20, w + 20, h + 20, .05, painted() if sign else s.hide, 4.6, 3, folds, sign=sign, offset=(.13, .31))
+    OCHRE = ((.54, .44, .33), .80, .5)                        # the hides of the Orchold, brighter than those of the wall
+    painted = lambda: s.mat('hide', *OCHRE, sign=sign_picture(), key='sign')
+    ochre = lambda: s.mat('hide', *OCHRE, key='ochre')
+    back = lambda: s.mat('hide', (.22, .19, .17), .5, .5, key='back')
+    def wall(mat=None, size=4.6, sign=None):
+        s.sheet(-20, -20, w + 20, h + 20, .05, mat or s.hide, size, 1.5 if sign else 3, folds, sign=sign, offset=(.13, .31))
     def stretched(x, y, half, tall, r, sign):
-        """A hide laced into a frame of poles, the sign in its middle."""
+        """A hide laced into a frame of poles, the sign on it."""
         g = s.rnd(x, y)
-        s.sheet(-20, -20, w + 20, h + 20, .42, s.mat('hide', (.22, .19, .17), .5, .5, key='back'), 4.6, 4, folds, offset=(.13, .31))
         pull = 12 if half > 100 else 7
         def keep(a, b):                                       # drawn to the lacing, slack between
             u, v = (a - x) / half, (b - y) / tall
             edge = lambda along, k: .05 + .05 * np.abs(np.sin(along * k))
             return (np.abs(u) < 1 - edge(b / tall, pull * .9)) & (np.abs(v) < 1 - edge(a / half, pull * .8))
-        s.sheet(x - half, y - tall, x + half, y + tall, .06, painted(), 5.2, .45 if half < 100 else 1, lambda a, b: folds(a, b) * .6 - .10 * np.clip(1 - ((a - x) / half) ** 2, 0, 1) * np.clip(1 - ((b - y) / tall) ** 2, 0, 1), keep, sign, offset=(.52, .12))
+        s.sheet(x - half, y - tall, x + half, y + tall, -.035 if half < 100 else .06, painted(), 5.2, .45 if half < 100 else 1, lambda a, b: folds(a, b) * .6 - .10 * np.clip(1 - ((a - x) / half) ** 2, 0, 1) * np.clip(1 - ((b - y) / tall) ** 2, 0, 1), keep, sign, offset=(.52, .12))
         for e in (-1, 1):
             n = max(4, int(2 * tall / (r * 3.2)))
             for i in range(n):
                 b = y - tall + 2 * tall * (i + .5) / n
                 s.tube([(x + e * half * .90, b, -.02), (x + e * half * .98, b + r * .3, -.06), (x + e * (half + r * 1.2), b + r * .5, .0)], r * .17, s.rope, 1, 8, along=(0, .6))
             s.pole((x + e * (half + r * .7), h + 40, .02), (x + e * (half + r * .7), y - tall - r * 2.0, .02), r)
-        for e, end in ((-1, 1), (1, 1)):
+        for e in (-1, 1):
             b = y + e * (tall + r * .5)
             if b - r > h or b + r < 0:
                 continue
@@ -277,25 +283,28 @@ def sun(s, scene, w, h):
                 s.tube([(a, y + e * tall * .88, -.04), (a + r * .2, y + e * tall * .97, -.10), (a + r * .4, b + e * r * .6, -.12)], r * .17, s.rope, 1, 8, along=(0, .6))
     if scene == 'slab':
         wall()
-    elif scene in ('sheet', 'game-sheet'):
+    elif scene in ('sheet', 'game-sheet'):                    # before the red wall of the later Orchold
         middle, sides = (577, (157, 1022)) if scene == 'sheet' else (587, (163,))
+        s.sheet(-20, -20, w + 20, h + 20, .42, s.mat('mudwall', (.33, .26, .22), .72, .5, key='far'), 4.2, 3, s.lumps(4, 70, .05), offset=(.05, .1))
         stretched(middle, 330, 166, 292, 15, (middle, 178, 158))
-        for x in sides:                                       # plain hides on poles, each with an ox skull
-            s.sheet(x - 118, 70, x + 118, 742, .10, s.hide, 4.6, 2, lambda a, b: folds(a, b) - .06 * np.sin((a - x) / 118 * 5), lambda a, b: b < 700 + 18 * np.sin(a * .09) + 14 * np.sin(a * .21), offset=(.3, .8))
+        for x in sides:
+            s.sheet(x - 118, 70, x + 118, 742, .10, ochre(), 4.6, 2, lambda a, b: folds(a, b) - .06 * np.sin((a - x) / 118 * 5), lambda a, b: b < 700 + 18 * np.sin(a * .09) + 14 * np.sin(a * .21), offset=(.3, .8))
             s.pole((x - 150, 62, -.02), (x + 150, 58, -.02), 13)
             for i in range(7):
                 s.lash((x - 105 + 35 * i, 60, -.02), (1, 0), 13, 2, 5)
             s.ox_skull(x, 150, 104, -.12, 1.0)
-    elif scene == 'frieze':
-        s.sheet(-20, -20, w + 20, h + 20, .05, painted(), 3.4, 1.5, s.lumps(8, 34, .04), sign=(279, 40, 62), offset=(.1, .55))
+    elif scene == 'frieze':                                   # a calm hide under the titles; the sign whole, left of them
+        s.sheet(-20, -20, w + 20, h + 20, .05, painted(), 5.0, .7, s.lumps(8, 34, .03), sign=(70, 43, 27), offset=(.1, .55))
         s.pole((-10, 7, -.05), (w + 10, 8, -.05), 6)
         for i in range(13):
-            x = 21 + 43 * i
-            s.lash((x, 7, -.05), (1, 0), 6, 2, 3.2)
-    else:
-        x, half, r = {'well': (440, 62, 7), 'hero': (344, 66, 8), 'army': (290, 60, 7)}[scene]
-        y = h * .5 + 1
-        stretched(x, y, half, y - r * 2.4 if scene != 'hero' else 84, r, (x, y - (0 if scene != 'hero' else 2), half * .92))
+            s.lash((21 + 43 * i, 7, -.05), (1, 0), 6, 2, 3.2)
+    elif scene == 'army':                                     # the cards lie over the rest: the sign has the free corner
+        wall(s.mat('hide', (.42, .37, .31), .64, .5, sign=sign_picture(), key='corner'), sign=(324, 39, 29))
+    else:                                                     # the sign up at the right: words may stand under it
+        x, y, half, tall, r, sign = {'well': (456, 76, 66, 62, 6, (490, 54, 24)), 'hero': (344, 113, 66, 84, 8, (346, 111, 54))}[scene]
+        wall()
+        s.sheet(x - half - 4, y - tall - 4, x + half + 4, y + tall + 4, .0, back(), 4.6, 4, folds)
+        stretched(x, y, half, tall, r, sign)
 
 
 # ---------------------------------------------------------------- the skull in the red wall

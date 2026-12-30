@@ -16,6 +16,31 @@
       "done": "2026-12-30T11:49:49.526Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T19:36:55.160Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:36:55.323Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T19:39:58.441Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T19:39:58.657Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T19:39:58.860Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -102,8 +127,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -841,6 +866,186 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:39:56.723Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1778247,
+              "sha256": "14966a763f83668813ad0a182b99ac10fee949fbb3309c2d80230541deda073c"
+            },
+            {
+              "name": "shamans-hut-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11120280,
+              "sha256": "700c915dca355ba7dc736d7e4d11bbc081f4206fe91cb60a63bad806882749dd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Shaman's Hut: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:39:57.043Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559781,
+              "sha256": "dc001bc452850c88aac09d93f9d3d78df3cdf614fe13d8473f30c28d47b1684c"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1775156,
+              "sha256": "6dbb8790b888fbaec722cf6f7e534199ae676c73859642717aadde54c65cb73a"
+            },
+            {
+              "name": "shamans-hut-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7887652,
+              "sha256": "eaaa8642ccbde31e0f72efd41a6b152f63ecaa0affc2d29eb68cbaee09f8e7db"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Shaman's Hut pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:39:57.448Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2405810,
+              "sha256": "931bbd535f9221f06bf1018d8f9d9f48a4c41e718333d9fe1a623980c987402f"
+            },
+            {
+              "name": "shamans-hut-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7076064,
+              "sha256": "a916879b7697bec804048ea65d1cf322c4b2fbcb96da7b414f539c372ed239db"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:39:57.820Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2435691,
+              "sha256": "bd9e967ff6fa6db5ffe9e2cf02d784a82452dabf6695a77adbe3299e37a04034"
+            },
+            {
+              "name": "shamans-hut-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7411680,
+              "sha256": "7c30f63abd5dd7e55eaa2d91a7eedb45acfece022db2061625425312a353633a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:39:58.167Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 666808,
+              "sha256": "d52f314d3c371605dd30d9848a98dbfb5342a9832789a642be1b2f22dea01996"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }
