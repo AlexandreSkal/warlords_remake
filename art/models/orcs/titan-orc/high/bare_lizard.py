@@ -35,6 +35,7 @@ l = a @ np.array([.3, .59, .11], np.float32); eye = np.stack([l * 1.15 + 8, l * 
 
 # --- as in the approved sheet: darker, colder iron grey stone; the horns stay ochre amber
 horn = np.clip((r / np.maximum(b, 1) - 1.55) / .3, 0, 1); a = a * (np.array([.80, .82, .87]) + (np.array([.86, 1.02, 1.05]) - np.array([.80, .82, .87])) * horn[..., None])
+a = a + (a.mean(-1, keepdims=True) * np.array([1.0, .99, .97]) - a) * (.75 * (1 - horn) * (1 - np.clip(red, 0, 1)) * (a[..., 2] > a[..., 0] - 12))[..., None]       # the last blue goes
 f = io.BytesIO(); Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(f, 'PNG'); pic['mimeType'] = 'image/png'; blob[pic['bufferView']] = f.getvalue()
 at, parts = 0, []
 for v, p in zip(doc['bufferViews'], blob): v['byteOffset'], v['byteLength'] = at, len(p); p += b'\0' * (-len(p) % 4); parts.append(p); at += len(p)

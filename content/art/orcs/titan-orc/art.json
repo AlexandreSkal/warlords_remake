@@ -452,6 +452,223 @@
         }
       ],
       "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:36.886Z",
+          "author": "claude",
+          "note": "Tripo in T-pose, then seated by script with both fists on the grip; together-sheet shows all high parts on the lizard",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1948840,
+              "sha256": "4591f1c3dd82e90645b6bc95f43e480c112c63443d1dc0b33e6f5b12b03ceb54"
+            },
+            {
+              "name": "body-tpose-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1730430,
+              "sha256": "d6d22d63d0fa5967bdf4f4cbfa0f2c4d3e87084fb2d6b8c9ae36acc0bb83e5e2"
+            },
+            {
+              "name": "together-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3207620,
+              "sha256": "69166e72141d47b0b879cbd72356447fe1d3ca281e5b0153f91fa534f33f7f2a"
+            },
+            {
+              "name": "together-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4972865,
+              "sha256": "374f42d29e941aafc6a16d72ba9d67bee96f4bde99240ffca4438e714de66c1d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14613400,
+              "sha256": "6575781df99100465ea473c628e26de202ffc79192fd3c1c5047cbc04eb88ecc"
+            },
+            {
+              "name": "body-tpose.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14371300,
+              "sha256": "a5b8420b447b89b0f9dad6b29aeea4ca164980190032420cec74d16476c972b2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c754-95ce-7433-90d2-e7056e1cfdcc",
+            "script": "orcs/titan-orc/high/seat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The rider of the views; a third horn Tripo drew on his brow is gone"
+          },
+          "sources": [
+            "views/body@v001",
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/mount": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:37.579Z",
+          "author": "claude",
+          "note": "Reused, no new Tripo run; horns under the saddle flat, those behind the rider larger",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "mount-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 992357,
+              "sha256": "69656fade99994c87d8948735a8ffdc41ae75d20b50556574a41e1cbe01ecc65"
+            },
+            {
+              "name": "mount-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 40901068,
+              "sha256": "6279ab69fc92e0f0af82fae7d85a9aabea961a967eaf80152ddb5afbae4a821b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/bare_lizard.py",
+            "reused": "minotaurs/basilisk model/body@v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The lizard of the Basilisk without stripe, darker stone, amber eyes"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:37.845Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1231702,
+              "sha256": "c57bf512810ef119242a872f97c507d57d068581bf9178c5a0b71ec1b3cd5c33"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15572572,
+              "sha256": "3a62e23c21bf6f388b7e2c3bb5c0f9ce01b6bd1ed993a2d451aeae24efe16904"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c757-a236-769c-a2d4-caabb80c14a5",
+            "script": "orcs/titan-orc/high/make_standard.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Poles, lashings and banner built on the views; one Tripo skull on both poles, the left one mirrored"
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/harness": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:38.039Z",
+          "author": "claude",
+          "note": "A Blender solid; iron, leather, hide and bone cut from the rider",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "harness-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1552346,
+              "sha256": "d1febc3034440af4801fcfd928816431b9dc32f3afdd92e9694f8c3ff1245248"
+            },
+            {
+              "name": "grip-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 255598,
+              "sha256": "d79ec8af306e1c7360a4a1581dc281215f3781b9f47b8b7370236db57d23c6b6"
+            },
+            {
+              "name": "harness-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7159260,
+              "sha256": "ff18576a61eb43b365aa4414bae1acdf4b53c76616eb31cb3893a73b949c8e06"
+            },
+            {
+              "name": "grip-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5913176,
+              "sha256": "ee3e84b7949112a42c608f85200f7a4bb6f0dfad214315e551dfe612b63f31d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/titan-orc/high/harness.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Straps, saddle cloth and six iron sheets laid on the skin of the lizard, and the bone grip"
+          },
+          "sources": [
+            "concept/character@v001",
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

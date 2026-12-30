@@ -70,7 +70,7 @@ for k in (-1, 1):
         line.append((c, y, k * -10 * np.clip((y - 1100) / 300, 0, 1), r))
     line += [(1023 + k * 52, 1475, -k * 10, 42), (1023 + k * 38, 1500, -k * 12, 40), (1023 + k * 33, 1560, -k * 12, 37), (1023 + k * 31, 1620, -k * 10, 33), (1023 + k * 31, 1735, -k * 8, 31), (1023 + k * 33, 1750, -k * 8, 32), (1023 + k * 35, 1800, -k * 8, 28), (1023 + k * 38, 1860, -k * 8, 22), (1023 + k * 40, 1915, -k * 8, 11), (1023 + k * 41, 1938, -k * 8, 3)]
     line = np.array(line); line[1:-12, 3] = (line[:-13, 3] + line[1:-12, 3] + line[2:-11, 3]) / 3; parts.append(tube(f'pole{k}', line))
-    s = [(1023 + k * 302, 318, 0, 12), (1023 + k * 285, 330, 0, 13), (1023 + k * 262, 348, 0, 13), (1023 + k * 245, 362, 0, 21), (1023 + k * 232, 374, 0, 20)]; parts.append(tube(f'cord{k}', s, 16))
+    s = [(1023 + k * 372, 296, 0, 12), (1023 + k * 302, 318, 0, 12), (1023 + k * 285, 330, 0, 13), (1023 + k * 262, 348, 0, 13), (1023 + k * 245, 362, 0, 21), (1023 + k * 232, 374, 0, 20)]; parts.append(tube(f'cord{k}', s, 16))
 # the lashing where they cross: a belt round both, thick bands on it
 for y0, y1, w, d in ((1412, 1445, 92, 48), (1440, 1478, 90, 50), (1476, 1510, 80, 50), (1508, 1556, 74, 46)):
     n = 48; P, Q, F_ = [], [], []; ys = np.linspace(y0, y1, 7)
@@ -107,10 +107,11 @@ bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
 
 if SKULL != '-':
     old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=SKULL); m = next(x for x in bpy.data.objects if x not in old and x.type == 'MESH'); w = m.matrix_world.copy(); m.parent = None; m.data.transform(w); m.matrix_world = Matrix()
-    for k in (1, -1):                                                                                          # skull.glb is made by set_skull.py: chin at the origin, face +X, upright, 1 = its height without horns
+    bare = m.data.copy()
+    for k in (1, -1):                                                                                          # skull.glb is made by set_skull.py: chin at height 0, the pole at the origin, face +X, upright, 1 = its height without horns
         q = m if k == 1 else m.copy()
-        if k == -1: q.data = m.data.copy(); bpy.context.scene.collection.objects.link(q)
-        q.data.transform(Matrix.Translation(at(1023 + k * 378, 335, 28)) @ (Matrix.Scale(-1, 4, (0, 1, 0)) if k == -1 else Matrix()) @ Matrix.Scale(275 / S, 4)); q.name = f'skull{k}'
+        if k == -1: q.data = bare; bpy.context.scene.collection.objects.link(q)
+        q.data.transform(Matrix.Translation(at(1023 + k * 352, 480, 0)) @ (Matrix.Scale(-1, 4, (0, 1, 0)) if k == -1 else Matrix()) @ Matrix.Scale(275 / S, 4)); q.name = f'skull{k}'
         if k == -1: q.data.flip_normals()
         parts.append(q)
 bpy.ops.object.select_all(action='DESELECT')
