@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The solid of an Orc building in the Hub, for review (the reviewer or the owner approves, never this script):
-#   publish.sh <building> <Name> <work dir> <views|models|films> [level …]     (default: every level that has pictures)
+#   publish.sh <building> <Name> <work dir> <views|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage
 # <work dir>/hub/<solid>/ has the pictures of kit/run.py show, glb/<solid>/ the models, film/<solid>.mp4 the work; <solid> is the id, or id-<level>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); id=$1 name=$2 dir=$3 what=$4; shift 4
@@ -23,7 +23,7 @@ for l in "${@:-1}"; do
     models-1) cp "$g/body.glb" "$tmp/$id-high.glb"; cp "$g/light.glb" "$tmp/$id-light.glb"; cp "$h/front.png" "$tmp/high-game-angle.png"; cp "$h/game.png" "$tmp/light-game-angle.png"; cp "$h/back.png" "$tmp/light-back.png"
       new model body "$name: sólido" "The solid with all its detail. Not from Tripo: no credit spent" "$tmp/high-game-angle.png" "$tmp/$id-high.glb"
       new model light "$name pronto para o jogo" "One picture set for all the buildings of the Orcs" "$tmp/light-game-angle.png" "$tmp/light-back.png" "$tmp/$id-light.glb"
-      for s in 1 2; do p=$([ $s = 1 ] && echo 0.3 || echo 0.56); cp "$g/stage-$s.glb" "$tmp/$id-stage-$s.glb"; cp "$h/at-$p.png" "$tmp/stage-$s-game-angle.png"
+      for s in ${STAGES-1 2}; do p=$([ $s = 1 ] && echo 0.3 || echo 0.56); cp "$g/stage-$s.glb" "$tmp/$id-stage-$s.glb"; cp "$h/at-$p.png" "$tmp/stage-$s-game-angle.png"
         new model stage-$s "$([ $s = 1 ] && echo Fundação || echo "Meia obra")" "The work of the light model at $p, same picture set" "$tmp/stage-$s-game-angle.png" "$tmp/$id-stage-$s.glb"; done ;;
     models-*) cp "$g/body.glb" "$tmp/$id-level-$l-high.glb"; cp "$g/light.glb" "$tmp/$id-level-$l-light.glb"; cp "$h/front.png" "$tmp/level-$l-high-game-angle.png"; cp "$h/game.png" "$tmp/level-$l-light-game-angle.png"; cp "$h/back.png" "$tmp/level-$l-light-back.png"
       new model "level-$l" "Nível $l: sólido" "What stays from level $((l-1)) is the same piece at the same place. Not from Tripo" "$tmp/level-$l-high-game-angle.png" "$tmp/$id-level-$l-high.glb"

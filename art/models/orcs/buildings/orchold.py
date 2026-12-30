@@ -99,10 +99,7 @@ def mound(b):
     x0, x1, y0, y1, h = MOUND
     c = .9
     ring = [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
-    first = len(b.pieces)
     b.heap(ring, h, .6)
-    for i, k in enumerate((3, 4, 5, 2, 6, 1, 7, 0)):          # the upper layer is filled up from behind, its front last
-        b.pieces[first + 8 + k].at = .165 + .0175 * i + (.02 if i > 5 else 0)
 
 
 def edge_post(b, e, y, at):
@@ -127,7 +124,7 @@ def level_1(b):
     for i, (e, y) in enumerate(((-1, -1.0), (1, -1.0), (1, 2.8), (1, 6.6), (-1, 6.6), (-1, 2.8))):
         edge_post(b, e, y, .23 + .012 * i)
     for e in (-1, 1):
-        b.log((CX + e * 5.82, -1.9, 2.82), (CX + e * 5.82, 7.2, 2.88), .27, 0, ((.9, 3), (4.7, 3), (8.5, 3)), "wall", at=.21 + .01 * e, n=6)   # the sill along the side
+        b.log((CX + e * 5.82, -1.9, 2.82), (CX + e * 5.82, 7.2, 2.88), .27, 0, ((.9, 3), (4.7, 3), (8.5, 3)), "wall", at=.345 + .01 * e, n=6)   # the sill along the side
     b.log((CX, -.3, 2.3), (CX, -.3, 8.62), .46, 0, ((.6, 2), (5.0, 3)), "wall", at=.36)
     # ridge, eave poles and rafters
     b.log((CX, -1.9, 8.55), (CX, 6.8, 9.95), .3, 0, (), "wall", at=.45, n=6)
@@ -223,7 +220,8 @@ def porch(b, roof):
 def level_2(b):
     x0, x1, y0, y1 = TERRACE
     boards(b, True)
-    b.box("earth", (x0 + .1, x1 - .1), (y0 + .1, y1 - .1), (2.3, FLOOR - .04), "wall", solid=False)
+    b.box("earth", (x0 + .1, x1 - .1), (y0 + .1, -1.9), (2.3, FLOOR - .04), "wall", solid=False)
+    b.box("earth", (x0 + .1, 3.7), (-1.9, y1 - .35), (2.3, FLOOR - .04), "wall", solid=False)
     ridge_post(b)
     for y in (-1.0, 2.8, 6.6):
         edge_post(b, -1, y, None)
@@ -291,15 +289,15 @@ def hall(b, level, right):
     boards(b, False)
     b.box("earth", (-5.15, x1 - .05), (y0 + .05, -1.0), (2.2, FLOOR), "wall", solid=False)
     b.box("earth", (x0 + .05, -5.15), (-4.45, y1 - .05), (2.2, FLOOR - .01), "wall", solid=False)
-    b.box("earth", (-5.15, 3.4), (-1.0, y1 - .05), (2.2, FLOOR - .01), "wall", solid=False)
+    b.box("earth", (-5.15, 3.7), (-1.7, y1 - .35), (2.2, FLOOR - .01), "wall", solid=False)
     stair(b)
     left = tent(-8.9, (8.55, 8.6), (13.0, 13.3), (-2.6, 7.9), .75)
     roof = under(left, right)
     wall(b, (-7.5, -1.6), (4.2, -1.6), FLOOR - .2, roof)
     wall(b, (4.2, 7.3), (-7.5, 7.3), FLOOR - .2, roof)
     wall(b, (-7.5, 7.3), (-7.5, -1.6), FLOOR - .2, roof)
-    for x, y in ((-7.5, -1.6), (4.0, -1.6), (-7.5, 7.3)):     # thick corners
-        b.box("brick", (x - .5, x + .5), (y - .42, y + .42), (FLOOR, 7.9), "wall", top=.1)
+    for x, y in ((-7.5, -1.6), (4.0, -1.6), (-7.5, 7.12)):     # thick corners
+        b.box("brick", (x - .5, x + .5), (y - .42, y + .42), (FLOOR - .2, 7.9), "wall", top=.1)
     b.loose_bricks((-7.0, -1.6), (3.6, -1.6), (3.3, 7.9), 26, roof=roof,
                    clear=[((x, -1.6, 7.45), .95, 1.0) for x in (-5.9, -4.2, .1, 1.8)] + [((x, -1.6, 5.3), 1.2, .7) for x in (-2.5, -1.0)])
     b.loose_bricks((-7.5, 6.8), (-7.5, -1.0), (3.4, 7.6), 12, roof=roof)
@@ -310,6 +308,7 @@ def hall(b, level, right):
         b.opening((x, -1.6, 7.0 + .08 * math.sin(x * 3)), (0, -1, 0), w, .95, stand=.36)
     for x, z, w in ((-2.85, 4.95, 1.4), (-.75, 5.1, 1.3)):     # the slot, broken in two
         b.opening((x, -1.6, z), (0, -1, 0), w, .5, stand=.32)
+    b.log((CX, -2.2, 12.52), (CX, 7.6, 12.82), .32, phase="wall", n=7)            # the ridge log closes the peak under the hides
     for i in range(5):
         b.rafter(left, -1.9 + i * 2.2, phase="frame")
     b.hides(left, (-2.6, 7.9), (0, 1), rows=3, cols=1, nu=6, nv=2)

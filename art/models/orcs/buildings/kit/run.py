@@ -23,6 +23,8 @@ _pieces = work.Plan.pieces
 def pieces(self, p):
     if getattr(p, "at", None) is None:
         return _pieces(self, p)
+    if getattr(p, "rise", 0):                 # earth that is heaped up from below
+        return [(p, p.at, (0, 0, -p.rise), .03)]
     return [(p, p.at, (0, 0, 1.0 if p.phase == "wall" else .5), .018)]
 
 

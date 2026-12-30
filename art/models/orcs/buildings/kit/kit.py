@@ -220,8 +220,9 @@ class Building(base.Building):
                 self.stone((*p, 0), (s * g.uniform(.85, 1.1), s * g.uniform(.8, 1.0), s * g.uniform(1.0, 1.45)), "stone", phase, at)
             x += step * s / np.mean(size) * g.uniform(.85, 1.15)
 
-    def heap(self, ring, high, lean=1.0, mat="mound", floor="earth", layers=2, parts=8, phase="base", rough=.22, at=None):
-        """A raised floor of trodden earth: ring its foot (x, y, against the clock), leaning inwards by `lean`. Laid in layers, part by part."""
+    def heap(self, ring, high, lean=1.0, mat="mound", floor="earth", phase="base", rough=.22, hours=(.06, .12, .18, .32)):
+        """A raised floor of trodden earth: ring its foot (x, y, against the clock), leaning inwards by `lean`. Heaped up in whole level layers,
+        each at its hour, out of the one below: parts of a layer look like a broken shape when the work stands still."""
         ring = np.asarray(ring, float)
         pts = []
         for a, b in zip(ring, np.roll(ring, -1, 0)):
@@ -230,7 +231,7 @@ class Building(base.Building):
         pts = np.array(pts)
         n, c = len(pts), pts.mean(0)
         g = rnd(*c, high, n)
-        step = layers * 2
+        step = len(hours)
         shell = []
         for k in range(step + 1):
             t = k / step
@@ -242,28 +243,22 @@ class Building(base.Building):
             b = shell[min(k + 1, step)][i] - shell[max(k - 1, 0)][i]
             return unit(np.cross(a, b))
         around = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([pts, pts[:1]]), axis=0), axis=1))])
-        cuts = [round(i * n / parts) for i in range(parts + 1)]
-        for layer in range(layers):
-            k0, k1 = layer * 2, layer * 2 + 2
-            for p0, p1 in zip(cuts, cuts[1:]):
-                faces = []
-                for i in range(p0, p1):
-                    j = (i + 1) % n
-                    for k in range(k0, k1):
-                        co = [shell[k][i], shell[k][j], shell[k + 1][j], shell[k + 1][i]]
-                        no = [unit(smooth_normal(*q) + np.cross(co[1] - co[0], co[3] - co[0]) * .3) for q in ((k, i), (k, j), (k + 1, j), (k + 1, i))]
-                        uv = [(around[i], co[0][2] * 1.15), (around[i + 1], co[1][2] * 1.15), (around[i + 1], co[2][2] * 1.15), (around[i], co[3][2] * 1.15)]
-                        faces.append(Face(co, uv, no, mat))
-                    rim, half = [shell[k1][i], shell[k1][j]], []
-                    for q in (.55,):
-                        half = [rim[1] * (1 - q) + mid[k1] * q, rim[0] * (1 - q) + mid[k1] * q]
-                    for co in ([rim[0], rim[1], half[0], half[1]], [half[1], half[0], mid[k1]]):
-                        co = np.array(co)
-                        faces.append(Face(co, co[:, :2], None, floor))
-                for i, turn in ((p0 % n, False), (p1 % n, True)):   # its two raw ends, only seen during the work
-                    co = [mid[k0], shell[k0][i], shell[k0 + 1][i], shell[k1][i], mid[k1]]
-                    faces.append(Face(polygon(co if turn else co[::-1]).co, polygon(co if turn else co[::-1]).uv, None, mat))
-                self.put(mat, [h for f in faces for h in halves(f)], phase, at)
+        for k, hour in enumerate(hours):
+            k1, faces = k + 1, []
+            for i in range(n):
+                j = (i + 1) % n
+                co = [shell[k][i], shell[k][j], shell[k + 1][j], shell[k + 1][i]]
+                no = [unit(smooth_normal(*q) + np.cross(co[1] - co[0], co[3] - co[0]) * .3) for q in ((k, i), (k, j), (k + 1, j), (k + 1, i))]
+                uv = [(around[i], co[0][2] * 1.15), (around[i + 1], co[1][2] * 1.15), (around[i + 1], co[2][2] * 1.15), (around[i], co[3][2] * 1.15)]
+                faces.append(Face(co, uv, no, mat))
+                rim, half = [shell[k1][i], shell[k1][j]], []
+                for q in (.55,):
+                    half = [rim[1] * (1 - q) + mid[k1] * q, rim[0] * (1 - q) + mid[k1] * q]
+                for co in ([rim[0], rim[1], half[0], half[1]], [half[1], half[0], mid[k1]]):
+                    co = np.array(co)
+                    faces.append(Face(co, co[:, :2], None, floor))
+            p = self.put(mat, [h for f in faces for h in halves(f)], phase, hour)
+            p.rise = high / step + .1
         return shell[-1]
 
     # ---- hides and straw
