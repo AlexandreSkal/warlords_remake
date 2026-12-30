@@ -1436,8 +1436,8 @@
       "title": "Picture on the cards"
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1688,14 +1688,19 @@
             "provider": "unreal",
             "model": "Unreal Engine 5.9"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Four strikes in a real match, all in the body of the flier until the beam is gone; stages, ruin, colour and construction as approved in v001",
+            "date": "2026-12-30T23:05:22.896Z"
+          }
         }
       ],
       "title": "Totem in the game"
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1783,7 +1788,12 @@
             "model": "Unreal Engine 5.9",
             "reused": "effects library: lightning (Lightning of the Titan)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The lightning leaves the eye on the side of its target, ends in the body of the flier and follows it until it is gone; no damage, speed or range changed",
+            "date": "2026-12-30T23:05:22.825Z"
+          }
         }
       ],
       "title": "Lightning of the Totem"
