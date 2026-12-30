@@ -6,13 +6,14 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 | File | What it is |
 |---|---|
 | `textures.py` | One sheet of 4096 px with every material and drawing; the names in `REGIONS` are the materials |
-| `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
+| `kit.py` | The pieces: `log` (pointed, with rope), `rail`, `hides` over a surface, `rafter`, `straw_cone`, `heap` (mound), `stones`, `horn` (`root` closes one that lies about), `chain`, `antlers`, `skull`, `shield` (team colour), `opening`, `leaf` (door), and `box`, `beam`, `loft`, `turned` of the Humans |
 | `shaped.py` | `shaped_wall` (brick on any plan, in courses, with holes for door and windows), `loop` of clay, torn `cloth`, `flat_stone`, `drop` (tusk), first used by `../shamans_hut.py` (T688). The horn also has a `blunt` tip |
 | `make_skull.py`, `skull.npz` | The beast skull, adapted from `minotaurs/horned-skull model/staff@v001` |
 | `site_orcs.py` | Scaffold of raw poles, crane, load and stock of an Orc building site, in place of those of the Humans |
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
 | `check_backs.py` | Fails when faces are seen from behind, where the game draws nothing (shields had no back). Takes `<light.npz>`; frayed strands have two faces and do not count |
 | `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
+| `ruin.py` | `run.py -- ruin <building> <level> <work> [<SourceArt>]`: what is left of a building that makes its own ruin with `ruin(level)`; for one that is open above, where `make_rubble.py` leaves loose shards (Beast Pit) |
 | `prompts.md` | The prompts of the pictures |
 
 Metres of the art, front to -Y, ground at 0; the match shows it at half size. A piece with `at` (0 to 1) says when it is built.
@@ -34,6 +35,9 @@ building to measure by. `sheet-front`, `sheet-corner` and `sheet-back` are for t
 
 A design may lay out its stock itself: `b.stock_at` (x, y) and `b.stock_of = "loose bricks"` for a building of brick. `b.smoke_colour` with `b.smoke` gives coloured steam.
 
+For a building that changes the site (T685, `../beast_pit.py`): `b.decks` the hours of the scaffold's decks, `b.leave` when it goes (pieces after it may
+stand in its place), `b.goods` the third heap of the stock (`horns`). `tint` and `stay` of a face shade one piece of a material.
+
 Phase `frame` is seen only during the work: what has to stay (poles under a roof) is `wall`.
 
 Look at the straight sides (`body-*`) before a review: gaps between roof and wall only show there.
@@ -43,3 +47,7 @@ Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` 
 `knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
 among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
 `publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.
+
+One sheet of pictures for all: a building in the game keeps the places of `REGIONS` it was exported with. After a material moves or shrinks there,
+export and import every Orc building of the game again. The Beast Pit has large faces in `earth` (its floor), `clay`, `mound` and `stone`.
+`check_backs.py -- <going-up.npz>@0.3` looks for holes in the half built walls; crane and scaffold alone give about 130 rays.

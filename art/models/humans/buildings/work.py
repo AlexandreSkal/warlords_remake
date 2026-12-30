@@ -420,7 +420,7 @@ def main():
     s, C = Sheet(), crane_for(b, plan)
     def put(piece, start, end=AFTER, path=(0, 0, .6), dur=.02, leaves=False):
         raw = [g for h in piece.faces for g in kit.on_picture(h, piece.mat)]
-        s.piece(piece, start, end, path, dur, leaves=leaves, raw=raw, tone=[np.maximum(v, .58) for v in shade(raw, tree)] if end == AFTER else None)
+        s.piece(piece, start, end, path, dur, leaves=leaves, raw=raw, tone=[np.maximum(v, .58 * getattr(f, "tint", 1)) for v, f in zip(shade(raw, tree), raw)] if end == AFTER else None)
     wall = {"brick": "brick", "rubble": "rubble"}.get(b.pieces[0].mat, "marble") if which != "smithy" else "brick"
     if level == 1:
         for p in b.pieces:
