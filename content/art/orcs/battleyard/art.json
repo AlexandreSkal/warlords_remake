@@ -641,6 +641,186 @@
         }
       ],
       "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:13.543Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1801488,
+              "sha256": "f0fdb7051ac90858b2e6518d85eaf6609b8d0b858d6c2d61205f15ca74680b16"
+            },
+            {
+              "name": "battleyard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11548500,
+              "sha256": "4e67c45534d8b024c0180edcb94c4a176eac917530a04e64f74cb9eabbeb9b9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Battleyard: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:13.920Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2614442,
+              "sha256": "746549b7b170a8fd181b9f49b990976e6b3a1da48dc1b38379341c255875b15d"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1810617,
+              "sha256": "5b4790f0ce7b6e87546608013652ac05ed3608de3fb2109e65d1c2a6b964c002"
+            },
+            {
+              "name": "battleyard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8053148,
+              "sha256": "5bee11e21da4ea150da6e67136972454347872f6d96d40a0ffd44f648ebf174b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Battleyard pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:14.510Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2430125,
+              "sha256": "d50326bbe6fe688079815e754bc016873250b07f6ede18b87a9ac6d8e5662efc"
+            },
+            {
+              "name": "battleyard-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7373636,
+              "sha256": "2309dacc870346854b7d64dda908accde2f7bcf12c259fc5ec272a41674d4e47"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:14.921Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2495441,
+              "sha256": "2ab159c41807801c4912d9a537f13fbc139fd22a284a73707b887e39114289cd"
+            },
+            {
+              "name": "battleyard-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8223168,
+              "sha256": "5f818c061e9b7c60121d91864b4ff56467b28dce152c7cd02c0270c3a5a170f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:11:15.422Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 588459,
+              "sha256": "6d6d2fdfb1f666f279dd2886733a0b0329f26af73e0263f43e42e0226d5eb4da"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }
