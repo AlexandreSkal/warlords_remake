@@ -49,4 +49,4 @@ the approved views.
 
 ## State
 
-- [ ] views  - [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
+- [x] views  - [x] 3D  - [ ] rig (v002 in review)  - [ ] animation (v002 in review)  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX

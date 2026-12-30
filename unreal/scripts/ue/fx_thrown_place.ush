@@ -1,0 +1,23 @@
+// Somebody who is shot (T675): the CPU writes his way when he leaves and where he comes to lie when it ends;
+// this carries him, turns him head over heels and lays him down. Birth: place, time. Goal: place, seconds of the way.
+// Form: height of the arc, when it ends, when he is gone, whole turns on the way. Rest: where he lies, his heading.
+float3 local = float3(XY, ZW.x) * 200.0 - 100.0; // cm; the import turns y round, both the axis and the coordinate: he looks along +y
+Turned = float3(0, 0, 1);
+if (Time < Birth.w || Time >= Form.z || Goal.w <= 0.0) return Birth.xyz - P;
+const float Falls = 0.55; // seconds from the strike until he lies still
+float ends = min(Form.y - Birth.w, Goal.w), t = min(Time - Birth.w, ends), part = t / Goal.w;
+float3 at = lerp(Birth.xyz, Goal.xyz, part) + float3(0, 0, 4.0 * Form.x * part * (1.0 - part));
+float turns = Form.w * part, after = saturate((Time - Birth.w - ends) / Falls);
+float slide = 1.0 - (1.0 - after) * (1.0 - after);
+at = lerp(at, Rest.xyz, float3(slide, slide, after * after)) + float3(0, 0, 45.0 * after * (1.0 - after));
+turns = lerp(turns, round(turns), slide);
+float s, c;
+sincos(-6.2832 * turns, s, c); // face first, over his head
+float3 n = Own;
+local = float3(local.x, local.y * c - local.z * s, local.y * s + local.z * c);
+n = float3(n.x, n.y * c - n.z * s, n.y * s + n.z * c);
+sincos(Rest.w - 1.5708 + 0.5 * slide * (frac(Birth.w * 7.3) - 0.5), s, c);
+local = float3(local.x * c - local.y * s, local.x * s + local.y * c, local.z);
+Turned = float3(n.x * c - n.y * s, n.x * s + n.y * c, n.z);
+float sinks = saturate((Time - Form.z + 1.2) / 1.2);
+return at + local - float3(0, 0, sinks * 60.0) - P;

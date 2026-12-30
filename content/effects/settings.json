@@ -11,6 +11,7 @@
     "kinds": { "arrow": { "mesh": "SM_FxArrow", "length": 95 }, "bolt": { "mesh": "SM_FxBolt", "length": 170 } },
     "shooters": { "dwarf-crossbow": { "mesh": "SM_FxBolt", "length": 72 }, "barbarian": { "mesh": "SM_FxSpear", "length": 193 } }
   },
+  "thrown": { "most": 64, "seconds": 12, "kinds": { "goblin": { "mesh": "SM_FxGoblin", "turns": 0.8 } } },
   "magic": { "white": ["white-mage"], "black": ["black-mage"] },
   "blood": {
     "black": { "races": ["daemons"], "units": ["daemon"] },
