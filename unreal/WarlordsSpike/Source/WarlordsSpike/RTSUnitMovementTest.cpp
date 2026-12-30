@@ -311,6 +311,13 @@ bool FRTSUnitWalkTest::RunTest(const FString&)
 	TestTrue(TEXT("where it stops its actor is"), A->GetActorLocation().Equals(URTSUnitMovement::Where(*A), 0.01));
 	TestTrue(TEXT("stops and stands"), !Army->IsWalking(*A) && A->GetVelocity().IsNearlyZero() && Army->IsAsleep(*A));
 	TestFalse(TEXT("no way is left"), Army->Way(*A, Left));
+	// A short last step must not play at full running speed.
+	const FVector Start = URTSUnitMovement::Where(*A);
+	Army->Walk(*A, Start + FVector(1.5, 0, 0), 0.1f, false);
+	Tick(1);
+	const double Step = FVector::Dist2D(Start, URTSUnitMovement::Where(*A));
+	TestTrue(TEXT("the stride follows the actual distance on the last step"), Step > 0.0 && FMath::IsNearlyEqual(A->GetVelocity().Size2D() * Frame, Step, 0.01));
+	Army->Stop(*A);
 
 	TestTrue(TEXT("a way to the side"), Army->Walk(*A, Goal + FVector(0, 600, 0), 5.f, false) == ERTSWalk::Walking);
 	Tick(30);

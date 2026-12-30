@@ -878,6 +878,7 @@ void URTSUnitMovement::Step(FUnit& Unit, float DeltaTime)
 	if (bEnd && Move.SizeSquared2D() > FMath::Square(Left))
 	{
 		Move = Way * Left;
+		Speed = Move / DeltaTime; // the animation and nearby walkers see the shortened stride
 	}
 	At += Move;
 	if ((Unit.Ground -= DeltaTime) <= 0.f)
