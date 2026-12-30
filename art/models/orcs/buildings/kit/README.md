@@ -46,7 +46,7 @@ Phase `frame` is seen only during the work: what has to stay (poles under a roof
 Look at the straight sides (`body-*`) before a review: gaps between roof and wall only show there.
 The Hub gets it with `art/concepts/orcs/buildings/publish.sh`.
 
-Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` courses with a doorway, `straw_dome` shaggy tiers with red ropes, `hug=True` lays the tufts along a flat roof; `brownrope` is a thin brown rope (T688).
+Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` courses with a doorway, `edge_bricks` steps on a wall left half built, `pierce` a real opening for a window, `straw_dome` shaggy tiers with red ropes; `brownrope` is a thin brown rope (T688).
 `knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
 among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
 `publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.
