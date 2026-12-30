@@ -2,6 +2,7 @@
   "name": "Thrall",
   "folder": "/Game/Warlords/Thrall",
   "blend": "barbarians/thrall",
+  "rest": true,
   "clips": ["Walk", "Run", "Idle", "Attack", "Death"],
   "idle": "Idle",
   "move": "Walk",

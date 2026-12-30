@@ -289,6 +289,657 @@
         }
       ],
       "title": "Staff"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:08.833Z",
+          "author": "claude",
+          "note": "The Goblin body adapted; crown, skull, bones, shells, apron, crystal and hair made in Blender from the views",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2161219,
+              "sha256": "8d6736ef80779fe2fd6fe98845851d00cb5f9983a02a6bebb9e7ef7685013dd7"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5224284,
+              "sha256": "44f475b3b40375a26d9c7016cf53a097b3ac88e5e060120245a69530de16186d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27021528,
+              "sha256": "207dc2e2827042ede6ac96accb3c8bedf02350be693692894ddc4fea5f35e34b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:12.440Z",
+          "author": "claude",
+          "note": "After the first review: one buckle, hair as locks on nape and beside the neck, feathers and apron closed, bones, crystal and feathers sit on what carries them",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2159037,
+              "sha256": "5cdde3fb3741ab2d2a791af06310c643e6b99013e115df49d5c13f8d0d2930cc"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5211428,
+              "sha256": "9ff3c6313aa07150dd46e0a912394f8746f4d559234257a6f544c4214aeecc93"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27918068,
+              "sha256": "dce24bac4aae3915ed99a89958dff13d504a9143f4ea466d9174106f1abf000d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:22:03.456Z",
+          "author": "claude",
+          "note": "After the second review: hair is one fringe from under the cap to nape and shoulders, grey to the tips; clean throat; no metal above the bones; cord reaches the crystal; amber eyes",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2159179,
+              "sha256": "d084e3c0c3dc8dfeba74bd19f3510af250eb4584a7f38b45067c34d77b065ba8"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5209630,
+              "sha256": "d30993fb890300198bb3d0d0908fea491a1ed9f0f1d11e905d54084f01a7d2bd"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27730388,
+              "sha256": "e34e41a1a4096970883cccd5f6ddb265022659611e90d5a6dbcf0f3022f6bcf9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
+        }
+      ]
+    },
+    "model/staff": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:09.347Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "staff-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1702456,
+              "sha256": "0bb4f81e70da83ddde37280b8420f14d65a4e650ae2868dead546f0e37340ded"
+            },
+            {
+              "name": "staff-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6161948,
+              "sha256": "c9ca9868af870a43f445ca82e6352bd912b7e51c470728b047ed34b33a7ed3e9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_staff.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:13.522Z",
+          "author": "claude",
+          "note": "After the first review: no grey blocks on the head, pictures straightened, blunt foot",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "staff-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1690868,
+              "sha256": "c8826d55fd49b49139129500bcffc752ac5d90e5cba0ed616e775075f2e66a8b"
+            },
+            {
+              "name": "staff-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6936772,
+              "sha256": "89c437d5fe137eefcfdd5c1a24dee5fea76f88b08e0b8f24d0e4aefaceb1b32e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_staff.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Grey blocks gone, blunt foot, agrees with the approved views, 266 triangles in the light one",
+            "date": "2026-12-30T17:02:07.351Z"
+          }
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:36:09.627Z",
+          "author": "claude",
+          "note": "5,992 triangles: body with crown and apron 5,726, staff 266",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2135383,
+              "sha256": "7b1debe790fa06aacf8f5133b9c8b53c0711af1ca60aca7d97112109eb709e70"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5080020,
+              "sha256": "03f4f08b4e3768730ba8d11917d78f4050092168c23ab8a6fe132f071f2a6e3e"
+            },
+            {
+              "name": "staff-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 993145,
+              "sha256": "a2a9ed47b861064f84413319a13d7f3f3fad3babc1eca0e5036e6d6f40afe10c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18120992,
+              "sha256": "a752134b382238e37a44868989c7f588e7cc3a9dbe1973461ab2b919b985fa2e"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1035216,
+              "sha256": "e6388f19e8cb629c946674fe1d6d66a9c42a4cd270f224de936a7580a7dcbe15"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, adorn.py, make_staff.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v001",
+            "model/staff@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:14.143Z",
+          "author": "claude",
+          "note": "5,984 triangles: body with crown and apron 5,718, staff 266",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2133726,
+              "sha256": "afc8ec014c201237c34103a06a9240385fb95d63f20e29b2f3eacfe2f6219c63"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5060220,
+              "sha256": "ac3b16e6cf1547b9233cad3d4a1630e1b350be0298995e70372d1336823d6c7f"
+            },
+            {
+              "name": "staff-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 987633,
+              "sha256": "9dcac042a6794c8ecc74006de06af5dc4045dafa838a763fcf984b8ee66d52d7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18968312,
+              "sha256": "193cb99b894d35a11d736c1e6abb4dc9b98fe6bfb22b406bcda78305ef0efe72"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1810200,
+              "sha256": "2928de1e4264f2056f9dcfacdae3e34ae1d9c13a638363da2e3c54c581c330fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, make_staff.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/staff@v002"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T17:22:03.762Z",
+          "author": "claude",
+          "note": "5,984 triangles: body with crown and apron 5,718, staff 266",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2131798,
+              "sha256": "2379080731da77cca1cf58cb30a739606e4523baec0da52ff91f05f5ea490e78"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5043858,
+              "sha256": "c5f0054bdaac5be2d97b4167839791a7f047726f1f6da629fd2a0910ab8e6f2b"
+            },
+            {
+              "name": "staff-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 987633,
+              "sha256": "9dcac042a6794c8ecc74006de06af5dc4045dafa838a763fcf984b8ee66d52d7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18166940,
+              "sha256": "e11e438411c5c8af443e65b691452ba98a9d4436cc58c5e3f395d7f446b2bac5"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1810200,
+              "sha256": "2928de1e4264f2056f9dcfacdae3e34ae1d9c13a638363da2e3c54c581c330fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, make_staff.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/staff@v002"
+          ],
+          "code": "VA03"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:51:32.945Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 180566,
+              "sha256": "de94f652f1f5ed99159f0de4d769e54b78bd7cd766a0298d433fad508085dbf7"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 91792,
+              "sha256": "a77ea19dd5f5e5a8a388c00a97a89e8bc527cbbddc8e28895a6e116da5349d7e"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 296790,
+              "sha256": "3d802ad3b58fc5032b8663cf905a3078d587bc0d086d73821d4de70fb383d9da"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 149648,
+              "sha256": "4b5187ad6ca098e0488c622a5956dcfcd75ddd77360a2887bcf71c9c8c591790"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 225878,
+              "sha256": "d884ddc23cef18b98093620929e016dc483f0dfdeffb71c89559c53aef3019d7"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 115088,
+              "sha256": "19cada274c4c343260231128087e61b8520f90bf5b8dfac22a96db1f8bf848f5"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 185686,
+              "sha256": "ae012589090695867cc89244377e27c996c0c7bd68afdf91c384a63345945869"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103952,
+              "sha256": "1a0993f255f82d3d5e309ce4482c9802a3a656f8dceeb7b37402f46c3b936282"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 162134,
+              "sha256": "22a7b3e4c526f5078e85b7696bb13b7650ee103a4d0dfbd2d20d4aebda5fede9"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 87568,
+              "sha256": "155342b6ff93663a222a9aba75f4057f35917020a62162119428425d953da7e3"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 187478,
+              "sha256": "4fadbce48070b2f6111bc78073310149b4457a53d930c2ead196a52556a9b914"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103440,
+              "sha256": "671e1f7674be9007594272001426dd37c1b54d060972187c4575650d2766e9d3"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 234582,
+              "sha256": "8942fc73c0a82459516767aabe77979a2fa8acb77ecf032eb68c960bae341d96"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 120208,
+              "sha256": "bca130435e3f5092c91204955648e5c117180a0b9febb8c089d2d8047b4395c3"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 320514,
+              "sha256": "c816fd435519665e6e2062cc8dea65d68db418eb1b862bcb916bf79512a314a0"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 163472,
+              "sha256": "2b8f6a4fe839b364edab60af2c0e296ca8a67f9e6f29f47f82d8fec10868ff94"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 467202,
+              "sha256": "9397c95ccee5edc70c8ebac39c07c57dd242506010fb57ce633fe9caff333e55"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 243600,
+              "sha256": "01c26dbb464385b2aece1f193e85d7a1108a62ab4b379d4669e84f3108532b4e"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All nine WBC2 lines of AONX, each matched to its own original, same sounding length within 0.05 s, even loudness, no clipping, recipe D applied. Nobody heard it: listen to select-4 and order-4 first.",
+            "date": "2026-12-30T16:54:18.808Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "vfx/concept": {
+      "approved": "v002",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:51:16.542Z",
+          "author": "claude",
+          "note": "Attack: a pale blue heart leaves the head of the staff with two threads of light, soft burst on the target. Spells: Lightning, Berserker, Light, Darkness",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2058767,
+              "sha256": "f73b0b318f60354acab7d7710b88260dcbbf267ff8545191cddd1802cab2520d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2733465,
+              "sha256": "aaa257b5cdd338939eb85651f4e35b2bf86ea1d7a6f4ef0941d30c883aac614f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/goblin-shaman/vfx/*.txt"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T17:55:43.391Z",
+          "author": "claude",
+          "note": "v001 with plain breastplates, a scorched mark under who is struck by lightning, embers close to the body",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1991576,
+              "sha256": "7d1e9f8d4e726cc2861c32032d827040c5e476c3ef88519a36e77f229d2b5910"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2389866,
+              "sha256": "8e348161e1f6b21f14369f6b965497f86141bb24668eefe5433d6c586300f2f0"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/goblin-shaman/vfx/*.txt"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The rings on the breastplates that refused v001 are gone; bolt, lightning and embers follow EMM0, EZ09, EZ30 and read at game distance. In Unreal: embers rise unevenly from the ground, column of Light/Darkness close to his own width",
+            "date": "2026-12-30T17:57:34.556Z"
+          }
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T18:01:14.582Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 158708,
+              "sha256": "9085e94737b4a3a834505ecfe29f397bd298f901dbe3ef333aa191f9254aa8cf"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 265750,
+              "sha256": "3286a1197bac55a53f7baaf27ea30bb21b433831f10ba931355b7e7463534890"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "goblin-shaman",
+              "art": "orcs/goblin-shaman",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Crown whole with wall above it, clean ears, cord in both gaps of the staff, eight bones; reads at 60 pixels and is not confused with the Goblin",
+            "date": "2026-12-30T18:01:14.723Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

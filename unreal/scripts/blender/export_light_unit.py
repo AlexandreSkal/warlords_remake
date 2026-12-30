@@ -6,6 +6,8 @@ blender -b --factory-startup --python-exit-code 1 -P export_light_unit.py -- <cl
 Centimetres with bone scale 1, or retargeted and GPU clips shrink (T126).
 `size` in the unit's file makes the body smaller or larger (T560). A flier (`fly_speeds`) keeps the ways of
 its clips in metres, and so its height. For feet on the ground (`walk_speeds`, T571) the ways change with the body.
+`rest` in the unit's file writes SK_<name>_Rest.fbx too, the body in its T-pose: Unreal finds no valid bind pose in the
+file with the clips and takes the first frame of Idle for it, and a fold of a stooped body then never opens (T681).
 Writes SK_<name>.fbx (mesh and all clips) and T_<name>_{color,normal,orm}.png.
 """
 import json
@@ -60,6 +62,11 @@ for action in bpy.data.actions:
                             for v in (k.co, k.handle_left, k.handle_right):
                                 v[1] *= way
                         fc.update()
+sent = dict(use_selection=True, object_types={'ARMATURE', 'MESH'}, apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE',
+            add_leaf_bones=False, path_mode='STRIP', mesh_smooth_type='FACE')
+if spec.get('rest'):
+    bpy.context.view_layer.update()
+    bpy.ops.export_scene.fbx(filepath=os.path.join(out, f'SK_{name}_Rest.fbx'), bake_anim=False, **sent)
 rig.animation_data.action = bpy.data.actions[spec['idle']]
 rig.animation_data.action_slot = rig.animation_data.action.slots[0]
 points = [mesh.matrix_world @ v.co for v in mesh.data.vertices]
@@ -74,9 +81,7 @@ for clip in spec['clips']:
 rig.animation_data.action = bpy.data.actions[spec['idle']]
 bpy.context.scene.frame_set(1)
 bpy.ops.export_scene.fbx(
-    filepath=os.path.join(out, f'SK_{name}.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'},
-    apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE', add_leaf_bones=False, bake_anim=True,
-    bake_anim_use_all_actions=True, bake_anim_use_nla_strips=False, bake_anim_force_startend_keying=True,
-    bake_anim_simplify_factor=0.0, path_mode='STRIP', mesh_smooth_type='FACE')
+    filepath=os.path.join(out, f'SK_{name}.fbx'), bake_anim=True, bake_anim_use_all_actions=True, bake_anim_use_nla_strips=False,
+    bake_anim_force_startend_keying=True, bake_anim_simplify_factor=0.0, **sent)
 print('EXPORT', json.dumps({'height': round(tall, 1), 'width': round(wide, 1), 'top': round(top, 1), 'triangles': sum(len(p.vertices) - 2 for p in mesh.data.polygons),
                             'bones': len(rig.data.bones), 'clips': {a.name: [round(x) for x in a.frame_range] for a in bpy.data.actions}}))

@@ -4,7 +4,7 @@ blender -b --python-exit-code 1 -P rig.py -- <unit> <dir with <unit>-joined.blen
 Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; joints and bands from ../<unit>/rig/unit.py.
 Cloth below the belt follows both thighs, mixed over the middle. The piece in the right hand has a bone of its own,
 `weapon_r` under `hand_r`: +Y to its head, +Z to its flat side (as the RuneLord, T218). A bow (`bow` in unit.py) is `weapon_l` and has
-two more: `string`, the middle of its string, and `arrow`, which waits in the quiver on `spine_03`. --show paints the groups.
+two more: `string`, the middle of its string, and `arrow`, which waits in the quiver on `spine_03`. `hang`: an apron with bones of its own (hang.py). --show paints the groups.
 """
 import json, os, runpy, shutil, sys
 import bpy
@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools'), os.path.join(HERE, '../../dwarves/dwarf-infantry/light')]
 from humanoid_rig import build_armature, BONES
 from bake import _pixels
+sys.path.insert(0, HERE)
+import hang
 
 unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; N, Q = U['name'], U['joints']; MAIN = U.get('hand', 'r')
 os.makedirs(out, exist_ok=True)
@@ -137,10 +139,10 @@ for where, times in U.get('melt', []):                                          
 for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
-o.vertex_groups.clear()
+o.vertex_groups.clear(); strip = hang.strip(U, o, co, skin) if 'hang' in U else np.zeros(n, bool)
 for i, k in enumerate(names):
     g = o.vertex_groups.new(name=k)
-    for v in np.flatnonzero(W[:, i] * (part == 0)): g.add([int(v)], float(W[v, i]), 'REPLACE')
+    for v in np.flatnonzero(W[:, i] * (part == 0) * ~strip): g.add([int(v)], float(W[v, i]), 'REPLACE')
 kind = np.zeros(n, int); g = json.load(open(os.path.join(src, 'grip.json')))['staff']; frame = np.array([g['front'], np.cross(g['up'], g['front']), g['up']])
 if 'bow' in U:                                                   # 1 string, 2 its middle, 3 arrow: found by the shape of the loose pieces
     own = (co - np.array(g['at'])) @ frame.T; label = np.arange(n); e1 = edges[(part[edges] == 1).all(1)]
@@ -160,6 +162,7 @@ if 'bow' in U:                                                   # 1 string, 2 i
     nock = np.array(g['at']) + np.array([-brace, 0, shelf]) @ frame
 for name, k in (('weapon_' + MAIN, (part == 1) * (kind != 2) * (kind != 3)), ('weapon_' + ('r' if MAIN == 'l' else 'l'), part == 2), ('string', kind == 2), ('arrow', kind == 3)):
     if k.any(): o.vertex_groups.new(name=name).add([int(v) for v in np.flatnonzero(k)], 1., 'REPLACE')
+if strip.any(): hang.weigh(U, o, co, strip); cloth, legs, sleeve = cloth & ~strip, legs & ~strip, sleeve & ~strip
 at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 trousers and boots, 3 skirt: for verify.py
 for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
 bpy.ops.object.mode_set(mode='EDIT')
@@ -167,6 +170,7 @@ def extra(name, at, up, front, parent): e = rig.data.edit_bones.new(name); e.hea
 if U.get('piece'): extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
 if U.get('other') and 'strap' not in U['other']: q = 'r' if MAIN == 'l' else 'l'; h = json.load(open(os.path.join(src, 'grip.json')))['second']; extra('weapon_' + q, h['at'], h['up'], h['front'], 'hand_' + q)
 if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
+if 'hang' in U: hang.bones(U, rig)
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))
 if '--show' in sys.argv:
