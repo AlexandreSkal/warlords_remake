@@ -1,0 +1,12 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "giant-bat",
+  "name": "Giant Bat",
+  "unitId": "aaba",
+  "auto": {
+    "started": "2026-12-30T13:11:27.364Z"
+  },
+  "slots": {}
+}

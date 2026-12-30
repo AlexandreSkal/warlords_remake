@@ -12,9 +12,10 @@ OUT = os.environ["MATCH_OUT"]
 MAP = json.load(open(os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", os.environ["MATCH_DATA"], "scatter.json")))
 STARTS = MAP["starts"]
 WEST = "cliffs" not in MAP  # L_Westeros has other places
-BLOCK = (-50, -8) if WEST else (-50, -30)  # open ground in the first base
+LANDS = MAP.get("lands")  # L_Terrains: a picture of each
+BLOCK = tuple(MAP["open"]) if LANDS else (-50, -8) if WEST else (-50, -30)  # open ground in the first base
 # name, place (right, up), metres across the view
-SHOTS = [("start-1", STARTS[0], 60), ("start-2", STARTS[1], 60), *([("middle", (0, 0), 60), ("snow", (0, 76), 60), ("south", (30, -42), 60)] if WEST else [("hill", (0, 0), 60), ("hollow", (-4, 57), 60)]), ("whole", (0, 0), 230)]
+SHOTS = [("start-1", STARTS[0], 60), ("start-2", STARTS[1], 60), *([(name.lower(), place, 60) for name, place in LANDS.items()] if LANDS else [("middle", (0, 0), 60), ("snow", (0, 76), 60), ("south", (30, -42), 60)] if WEST else [("hill", (0, 0), 60), ("hollow", (-4, 57), 60)]), ("whole", (0, 0), 330 if LANDS else 230)]
 s = {"n": 0, "shot": 0, "frames": []}
 
 

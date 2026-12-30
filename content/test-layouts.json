@@ -4,7 +4,8 @@
   "maps": [
     {"id": "L_Match", "name": "Green Valley"},
     {"id": "L_Westeros", "name": "Westeros"},
-    {"id": "L_Field", "name": "Flat field", "field": true}
+    {"id": "L_Field", "name": "Flat field", "field": true},
+    {"id": "L_Terrains", "name": "All terrains"}
   ],
   "layouts": [
     {"name": "Match", "text": "The game as it is: you against the computer, with your own hero.", "opponent": "ask"},

@@ -1,0 +1,12 @@
+// Cards of L_Terrains (T663) turned to the eye: Kind 0 fire, 1 smoke, 2 mist,
+// 3 sparks. Foot: where the card stands; Size: its size in cm. Returns the offset;
+// Seed: 0..1 of its own.
+Seed = frac(sin(dot(Foot.xy, float2(0.0129898, 0.078233))) * 43758.5453);
+float3 right = normalize(View.ViewToTranslatedWorld[0].xyz), up = View.ViewToTranslatedWorld[1].xyz;
+float2 q = float2(UV.x - 0.5, 0.5 - UV.y); // y grows upwards
+float3 at = Foot;
+if (Kind < 0.5) at += right * q.x * Size * (Seed > 0.5 ? 1.0 : -1.0) + float3(0, 0, (q.y + 0.42) * 2.0 * Size);
+else if (Kind < 1.5) at += right * q.x * Size + float3(0, 0, (q.y + 0.45) * Size * 2.2);
+else if (Kind < 2.5) at += right * q.x * Size * 1.6 + up * q.y * Size * 0.75 + float3(0, 0, Size * 0.10);
+else at += right * q.x * Size + float3(0, 0, (q.y + 0.5) * Size);
+return at - P;
