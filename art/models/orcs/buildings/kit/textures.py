@@ -150,7 +150,7 @@ def main():
     tile("board", "log", turn=True, relief=6, tone=(122, 86, 56), keep=.35, crop=(0, 0, .5, 1))
     tile("stone", relief=8, tone=(128, 120, 110), keep=.4)
     tile("earth", relief=6, tone=(88, 72, 58), keep=.4)
-    tile("clay", "earth", relief=5, tone=(112, 64, 48), keep=.1)
+    tile("clay", "earth", relief=7, tone=(120, 72, 46), keep=.1)
     tile("terrace", "plank", turn=True, relief=9, tone=(100, 86, 70), keep=.1, crop=(0, 0, .5, 1))
     tile("rope", relief=9, rough=.95, deep=.8)
     tile("redrope", "rope", relief=9, rough=.95, deep=.8, tone=(112, 44, 32), keep=.0)
@@ -187,7 +187,9 @@ def main():
     put("iron", np.array((74, 72, 72), np.float32) / 255 * (.7 + .5 * a)[..., None] * (1 - rust) + np.array((92, 56, 38), np.float32) / 255 * rust, relief=9, rough=.55, metal=.55)
     w, h = inner("blue")
     grain = load("plank", (w, h)) @ np.array((.3, .59, .11), np.float32)
-    put("blue", np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8, relief=6)
+    paint = np.array((47, 95, 168), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * .8
+    worn = np.clip((clouds(w, h, (7, 19, 47, 97), 21) - .60) * 7, 0, 1)[..., None]      # rubbed off down to the wood, in patches
+    put("blue", paint * (1 - worn) + np.array((92, 66, 46), np.float32) / 255 * np.clip(grain / grain.mean(), .4, 1.6)[..., None] * worn, relief=6)
     w, h = inner("ember")
     fire = np.clip(np.array((1.0, .40, .09), np.float32) * (.30 + clouds(w, h, (4, 9, 23), 5))[..., None], 0, 1)
     put("ember", fire, relief=2)

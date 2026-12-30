@@ -1,6 +1,6 @@
 """Is a face of the light model seen from behind, where it is not drawn or shows its picture mirrored?
 
-    blender -b --factory-startup --python-exit-code 1 -P check_backs.py -- <light.npz> …
+    blender -b --factory-startup --python-exit-code 1 -P check_backs.py -- <light.npz | going-up.npz@<progress>> …
 
 Rays from above and from the sides at every place of a grid: the first face each one meets has to look towards it."""
 import math
@@ -10,9 +10,22 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+def at_moment(file):
+    """The triangles of the work at a moment: its openings must be closed while it stands half built too."""
+    import json
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "humans/buildings"))
+    import work
+    file, p = file.split("@")
+    d = dict(np.load(file))
+    co, there, _ = work.position(d, work.saved_crane(json.loads(Path(file.replace("-going-up.npz", ".json")).read_text())), float(p))
+    first = np.concatenate([[0], np.cumsum(d["size"])[:-1]])
+    return co[np.array([(a, a + i, a + i + 1) for a, n, k in zip(first, d["size"], there) if k for i in range(1, n - 1)])].astype(float)
+
+
 bad = 0
 for file in sys.argv[sys.argv.index("--") + 1:]:
-    t = np.load(file)["t"][..., :3].astype(float)
+    t = at_moment(file) if "@" in file else np.load(file)["t"][..., :3].astype(float)
     tree = BVHTree.FromPolygons([tuple(v) for v in t.reshape(-1, 3)], [(i, i + 1, i + 2) for i in range(0, len(t) * 3, 3)])
     normal = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9)

@@ -59,7 +59,7 @@ def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None,
             no = [unit(way[j] + UP * lean + flat * .5) for j in (i, i + 1, i + 1, i)]
             faces += halves(Face(co, uv, no, mat))
             faces.append(Face([ilo[i + 1], ilo[i], ihi[i], ihi[i + 1]], np.array(uv)[[1, 0, 3, 2]], None, mat))
-            faces[-1].dim = .45                                  # or an open doorway looks walled up
+            faces[-1].tint = .45                                 # or an open doorway looks walled up
             faces.append(Face([hi[i], hi[i + 1], ihi[i + 1], ihi[i]], [(u[i], 0), (u[i + 1], 0), (u[i + 1], thick), (u[i], thick)], None, "brick"))
         b.put("brick", faces, "wall", None if at is None else at(z))
 
