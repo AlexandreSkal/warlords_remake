@@ -1,0 +1,269 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "goblin",
+  "name": "Goblin",
+  "unitId": "goblin",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:46.228Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3617939,
+              "sha256": "9fc8b489c13d999212f73e0176a9ee78c26fa077815085b916bbde8e4007818d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2638439,
+              "sha256": "bab11e519616f432c4111e94150691bba018e3a4f362c873ae440c17ae48d700"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Clava e Ombros Azuis"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:46.316Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1871190,
+              "sha256": "e408eedcc4a9d898177b27787f5f5ccf8a6a05d228ae4a73382562ba742ebf6c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3617939,
+              "sha256": "9fc8b489c13d999212f73e0176a9ee78c26fa077815085b916bbde8e4007818d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2638439,
+              "sha256": "bab11e519616f432c4111e94150691bba018e3a4f362c873ae440c17ae48d700"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:48.022Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1161275,
+              "sha256": "82497b4514f6575e8bde3d1a80cb9178c2d691415f34167d19e8a5a0fc4606b8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:48.069Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1161275,
+              "sha256": "82497b4514f6575e8bde3d1a80cb9178c2d691415f34167d19e8a5a0fc4606b8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 781564,
+              "sha256": "37145db41fdc50a708cd2162db810943466c09d810af665c2edfac94d07c0385"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1146786,
+              "sha256": "2ed13f3f9928b8d55d3f7a9c8b625938f3f3b37727e21a7f5546d213194d5fc2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 807674,
+              "sha256": "1ec7e3016296e0dbcc7df311f0e691a38b6d5dcc2eeae150840ecdad5765ca46"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/club": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:49.232Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-club.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1026961,
+              "sha256": "a1bd6398267790499ab84ff6dea5f40315f7367336e03318c6dbf261a22286fe"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Club"
+    },
+    "views/club": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:50:49.275Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1026961,
+              "sha256": "a1bd6398267790499ab84ff6dea5f40315f7367336e03318c6dbf261a22286fe"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 618123,
+              "sha256": "0ed121715dd7cd257716ad55e2dbdec75f134c24332bdec27554b7fa5a121116"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/club@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Club"
+    }
+  }
+}

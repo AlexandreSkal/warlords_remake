@@ -1,0 +1,269 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "troll",
+  "name": "Troll",
+  "unitId": "troll",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:19.847Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4192254,
+              "sha256": "ad4b3c1512205f017db6e28b4cc6c6895c18112672b8f34ed293cc1265293fef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2797886,
+              "sha256": "56c7ded3fec096a667012def576b35cd3b087724a3daef4cb06a6b6b77216b9c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Montanha com Pedra"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:19.941Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2829390,
+              "sha256": "10d6ae5e057cca8008975b18c5fe398ce257fb09ccb97e1861c60bf5f9e5b362"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4192254,
+              "sha256": "ad4b3c1512205f017db6e28b4cc6c6895c18112672b8f34ed293cc1265293fef"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2797886,
+              "sha256": "56c7ded3fec096a667012def576b35cd3b087724a3daef4cb06a6b6b77216b9c"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:21.558Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2311115,
+              "sha256": "695d4d93b6f8f7e988f815eb247eb6140f64bcbe15dda4f1f121e6f57f40b8db"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:21.604Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2311115,
+              "sha256": "695d4d93b6f8f7e988f815eb247eb6140f64bcbe15dda4f1f121e6f57f40b8db"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1434547,
+              "sha256": "31e1f31da79d19d04effe2856b69157829ccfc0a7d6f4318beee227bce474894"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2327594,
+              "sha256": "9a9b88ef4defc55043045e43876d5d96ffe0eae1b4577a367e29feaca1ab1230"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1444026,
+              "sha256": "42b2e9d896d7049243426505ebe7a41bd9a823e607471da83bae8509871c6612"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/boulder": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:23.425Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-boulder.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992294,
+              "sha256": "907f35e0e821aecd6b409da1ede25a015c031b4f2c2ca8c1e58582521ae068b4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Boulder"
+    },
+    "views/boulder": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:23.475Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3992294,
+              "sha256": "907f35e0e821aecd6b409da1ede25a015c031b4f2c2ca8c1e58582521ae068b4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3943235,
+              "sha256": "3a3fd8240871aec4aed1890e7dda97e35839a7ea0584ef1f94561d3723ecca79"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/boulder@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Boulder"
+    }
+  }
+}

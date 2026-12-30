@@ -1,0 +1,355 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "orc-hero",
+  "name": "Orc Hero",
+  "unitId": "orc-hero",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:49.873Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4076305,
+              "sha256": "9fd89dfaa36a0cc799f76c8c5fcb5b924416961e2f0d0105c6406f26e55f3665"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2748059,
+              "sha256": "7b340cece8cfee7e2a1e0eae653cf9eb2f97d2eb6ad98224f48384559e949c79"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Estandarte do Sol Negro"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:49.968Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2368674,
+              "sha256": "7fd6394389e4e52d5615a99f3676fd1b800d59d80d85652fd10548b88cfdffe6"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4076305,
+              "sha256": "9fd89dfaa36a0cc799f76c8c5fcb5b924416961e2f0d0105c6406f26e55f3665"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2748059,
+              "sha256": "7b340cece8cfee7e2a1e0eae653cf9eb2f97d2eb6ad98224f48384559e949c79"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:51.596Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1657921,
+              "sha256": "ce69d2b3081bef4ec0ecd0956f1d6e4872921506ccb0808901147fb68d008c20"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:51.643Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1657921,
+              "sha256": "ce69d2b3081bef4ec0ecd0956f1d6e4872921506ccb0808901147fb68d008c20"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1039659,
+              "sha256": "2db475888c4fab3a6e3f449bf170b1258ce111d27835b060105ce8e355fbe520"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1659506,
+              "sha256": "142e4518ad526dcace75cf772389b0fa3faf2f210dd66351382a1091c4a1f3eb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1046490,
+              "sha256": "35522aef3bcb858bf1fad160abb04a03f4b4a7ce2d4c6d121ca8fef437f88f41"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:52.878Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-standard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 749713,
+              "sha256": "db418d625e28e672d077ace140ecc1f8c8eac739a241ea72162818af3c48ccda"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Standard of the black sun"
+    },
+    "views/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:52.922Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 749713,
+              "sha256": "db418d625e28e672d077ace140ecc1f8c8eac739a241ea72162818af3c48ccda"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 233156,
+              "sha256": "9d7e45db6cf4d06bdc251ca4ba55731549b3cc403eca0c4368a0e5bf41b3a155"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 766917,
+              "sha256": "b697ae78698b20213203ededc58cb98b05ee5fedce921b9ffe26ab5118c7e0e1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Standard of the black sun"
+    },
+    "concept/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:53.989Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-sword.png",
+              "kind": "image",
+              "store": "content",
+              "size": 625555,
+              "sha256": "aa8e6911198e1dacf857b8e8049bdceb372c4c3cd540402cbb14dbc1dff4409d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sword"
+    },
+    "views/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:54.034Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 625555,
+              "sha256": "aa8e6911198e1dacf857b8e8049bdceb372c4c3cd540402cbb14dbc1dff4409d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 247330,
+              "sha256": "2722be4739268d489cd1e53138b1cc0be98bc02abc38f31e3c986cc85c7ffc07"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Sword"
+    }
+  }
+}

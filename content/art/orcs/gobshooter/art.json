@@ -1,0 +1,155 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "gobshooter",
+  "name": "Gobshooter",
+  "unitId": "gobshooter",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:36.848Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2290542,
+              "sha256": "e5a101046948f7b3a6dcf44d8b4faa2018c265412bb11ceffe389e914e08bf59"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2698285,
+              "sha256": "0343cbdf954a75a824ec69eb6f8277cc78e6d5a7211f2f0c441eb06526af1d3d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Besta que Atira Goblins"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:36.947Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2149346,
+              "sha256": "f07b0e9eafb2f98900059006e2b9589c147069f06c4ab4584d465e122112d6c6"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2290542,
+              "sha256": "e5a101046948f7b3a6dcf44d8b4faa2018c265412bb11ceffe389e914e08bf59"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2698285,
+              "sha256": "0343cbdf954a75a824ec69eb6f8277cc78e6d5a7211f2f0c441eb06526af1d3d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:38.249Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 358866,
+              "sha256": "f3695a3f231701b1a87c8bd38d91644bedf19754b3aa9452cba4bd0a3755e170"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 542778,
+              "sha256": "2b5211b28146c78e4d57de4a507ff6c7c3ef823648942e0f7f38324899316e3e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 279395,
+              "sha256": "deb39b05fa5890c11c6923596a674c793baf96d93bf71974a6694f5a2f87f8ad"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788550,
+              "sha256": "1707dafc88f23c07e4439eb51c1da9c3340f5762938bdb1d3f7015cf2c0df947"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "No right side: it is the left one mirrored but for the crank, which is only on the left. Its goblin is the Goblin"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  }
+}
