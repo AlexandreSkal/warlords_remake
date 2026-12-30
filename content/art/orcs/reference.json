@@ -201,6 +201,10 @@
     "base": {
       "date": "2026-12-30T12:59:41.928Z",
       "left": "The owner approves the base prompt at /races/orcs/reference: the reviewer failed the guide twice; its findings are mended but not reviewed again. Until then use prompt orcs --draft."
+    },
+    "tech": {
+      "date": "2026-12-30T16:43:30.564Z",
+      "left": "The computer does not play the Orcs; Trolls throw no sheep; walls need the model of bone-walls; the test Hud.Screen.Upgrade did not run (22 GB); the reviewer failed it twice, all findings are mended, the owner decides (T666)"
     }
   }
 }

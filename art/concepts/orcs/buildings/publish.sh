@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The solid of an Orc building in the Hub, for review (the reviewer or the owner approves, never this script):
-#   publish.sh <building> <Name> <work dir> <views|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage; BODY=no: not the
-#   sides of the finished building, already approved; AT1, AT2: the moments of the two stages, when the design has its own (`moments`)
+#   publish.sh <building> <Name> <work dir> <views|stages|models|films> [level …]     (default: level 1); STAGES="2": only the model of that stage
+#   AT1, AT2: the moments of the two stages, when the design has its own (`moments`)
 # <work dir>/hub/<solid>/ has the pictures of kit/run.py show, glb/<solid>/ the models, film/<solid>.mp4 the work; <solid> is the id, or id-<level>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); id=$1 name=$2 dir=$3 what=$4; shift 4
@@ -15,7 +15,7 @@ sides() { mkdir -p "$tmp/$1"; for f in front left back right; do cp "$h/$2body-$
 for l in "${@:-1}"; do
   n=$id$([ "$l" = 1 ] || echo "-$l"); h=$dir/hub/$n; g=$dir/glb/$n
   case $what-$l in
-    views-1) [ "${BODY-}" = no ] || { sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png; }
+    views-1|stages-1) [ $what = stages ] || { sides b ""; new views body "$name: quatro lados" "Straight on, from one solid; left is the building's own left" "$tmp"/b/{front,left,back,right}.png; }   # stages: the sides of the finished building are approved already
       for s in 1 2; do p=$([ $s = 1 ] && echo "${AT1-0.3}" || echo "${AT2-0.56}"); t=$([ $s = 1 ] && echo Fundação || echo "Meia obra"); mkdir -p "$tmp/c$s"
         magick \( "$h/at-$p-sheet-front.png" "$h/at-$p-sheet-corner.png" "$h/at-$p-sheet-back.png" -background white -alpha remove -trim +repage -resize 1300x1300 -gravity center -extent 1400x1400 \) +append "$tmp/c$s/sheet.png"; cp "$h/at-$p.png" "$tmp/c$s/in-game.png"
         new concept stage-$s "$t" "The work at $p of the way, with scaffold, crane and stock; in-game.png is the camera of the match" "$tmp/c$s/sheet.png" "$tmp/c$s/in-game.png"
