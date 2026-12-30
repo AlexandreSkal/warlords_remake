@@ -166,6 +166,9 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 
 ## Rules
 
+- Before heavy work on this PC (Blender, Unreal, builds, bakes, anything of 2 GB or more), its estimated memory must be free
+  (owner, 2026-12-29): start it with `agents/with-ram.py <job or GB> -- <command>`. With room it runs; without, it waits 20
+  minutes, ends with 75, and you try again 20 minutes later. The Unreal scripts do it by themselves. "Memory of the PC" in `agents/README.md`.
 - Always test every building, unit recruitment and upgrade through both a
   screen button click and its keyboard shortcut, in the tests of the Unreal
   screen (`Game/Hud/WarScreenTest.cpp`). Verify the resulting structure, unit

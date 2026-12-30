@@ -18,6 +18,8 @@ That is the only way Claude works on Warlords.
   the Hub and commits.
   When Codex is at its image limit, `agy` does the same (owner, 2026-12-24):
   "Images with Antigravity" in `art/pipeline/README.md`.
+- Waiting for memory is not scheduling: `agents/with-ram.py` may wait in the background and be started again after a 75, inside
+  the session the owner opened (owner, 2026-12-29; "Memory of the PC" in `agents/README.md`).
 - The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.

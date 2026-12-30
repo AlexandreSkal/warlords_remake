@@ -7,6 +7,9 @@ engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
 project="$(cd "$(dirname "$0")/../WarlordsSpike" && pwd)/WarlordsSpike.uproject"
 log="${UE_EDITOR_LOG:-/tmp/claude-1000/ue_editor.log}"
 if pgrep -x UnrealEditor >/dev/null; then echo "editor already running"; exit 1; fi
+here="$(cd "$(dirname "$0")" && pwd)"
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-unreal}" -- "$here/$(basename "$0")" "$@"
 for _ in $(seq 1 60); do
   # Count sockets on the port; grep -q would end the pipe early and, with
   # pipefail, make the test fail as if the port were free.
