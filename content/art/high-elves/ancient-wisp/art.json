@@ -48,8 +48,16 @@
     },
     "concept/character": {
       "approved": null,
-      "status": "review",
-      "requests": [],
+      "status": "retake",
+      "requests": [
+        {
+          "id": "r001",
+          "created": "2026-12-30T19:26:50.829Z",
+          "note": "Owner 2026-12-30: no metal bands around it, they take its identity away; only the crystal over its head.",
+          "from": "v002",
+          "closedBy": null
+        }
+      ],
       "versions": [
         {
           "id": "v001",

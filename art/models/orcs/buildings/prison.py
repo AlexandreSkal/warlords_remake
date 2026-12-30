@@ -385,6 +385,7 @@ def make(level):
     for a in beams:
         x, y = math.cos(a) * FAR, math.sin(a) * FAR
         b.hull((x - 1.9, x + 1.9), (y - 1.9, y + 1.9), (LOW, 8.0), .3)
+    b.dye = {"share": 1.5, "pure": .85}                        # the band lies in the shade of the logs, and red was lost there
     return b
 
 

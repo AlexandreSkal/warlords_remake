@@ -35,7 +35,7 @@ Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looke
 
 | Part | Proposal | From |
 |---|---|---|
-| Mud wall with doorway | reuse | `shaped.shaped_wall` (Shaman's Hut), picture `mudwall` of the Prison |
+| Mud wall with doorway | reuse | `shaped.shaped_wall` (Shaman's Hut); its picture `mudfold` is new, out of the approved sides (`mudwall` of the Prison reads as split stone here) |
 | Straw roof | adapt | `round.straw_dome` of the Battleyard with thin pointed tufts in place of its broad ones, and a round cap |
 | Red ropes | reuse | `redrope`, `round.ring_tube` (Battleyard) |
 | Logs, rafters, rope, plank and iron pictures | reuse | `kit.log`, `kit.tube`, the shared sheet |
@@ -47,15 +47,15 @@ Passed by the reviewer. `art-cli.js step` prints the kit of the Orcs only. Looke
 | Door of raw planks with a slanted brace | new by script | `plankdoor` and `archdoor` have bands of bone or iron painted on; the doors of `battleyard.py` and `shamans_hut.py` are written for their own walls |
 | Iron chimney | reuse | `turned`, picture `oldiron` of the Prison |
 | Scaffold, crane, work, export, film | reuse | `kit/site_orcs.py`; sheaves of straw (`sheaf`) are new in the kit |
-| What a destroyed one leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
+| What a destroyed one leaves | adapt | `kit/run.py ruin` with `ruin` of `hovel.py`, after the Battleyard: `make_rubble.py` left loose shards |
 
 ## Done and next
 
 | Part | State |
 |---|---|
-| Solid, work, checks | 12,560 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 16 of 45,704 rays |
+| Solid, work, checks | 12,164 triangles (limit 15,000); scaffold 0 touch; movement 0.02 mm; backs 15 of 45,695 rays |
 | Construction stages | v001 refused: the straw sheaves read as logs. v002 (loose stalks; also a smeared wall, flat stones, a tan shield) approved by the reviewer |
-| 3D, film | v001 of each, reviewed after the stages |
+| 3D, film | v001 refused: the wall had lost the folds and the lime of the approved sides. v002 has them as a picture of its own, `mudfold`; stages v003 with the same wall. All approved by the reviewer. Kept remark: pinholes in the straw by the top rope, 11 cm² at match size from behind |
 | Card | `picture/card` v001 approved by the reviewer, in the game |
 | Unreal | next: `/Game/Warlords/Hovel`, its own ruin (`ruin` in `hovel.py`) |
 
