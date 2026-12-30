@@ -25,6 +25,16 @@
       "done": "2026-12-30T11:49:46.620Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T16:34:56.505Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T16:40:12.583Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -461,8 +471,8 @@
       "title": "Voice"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -619,7 +629,12 @@
           "sources": [
             "views/body@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Forehead clean, flaps blue outside and dark inside, creases of the hide, no false wounds; shape matches concept and views",
+            "date": "2026-12-30T16:34:56.174Z"
+          }
         }
       ]
     },
@@ -713,6 +728,180 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:34:56.713Z",
+          "author": "claude",
+          "note": "Light body 5,350 triangles baked from the high one, light club 375",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4972438,
+              "sha256": "8b530979a8128d8255677c4a36a44654ffd2388bfd0dc75e6353835105db94b6"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7262449,
+              "sha256": "e9251f13b82af29b8781fa2a7e6edde66dc79eaebfc47f69b3f8d5bcfbf94e93"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7954830,
+              "sha256": "9b8f4224de6f3cc4f9f8b8939aba1556596b1eac055b0cb1e3c9bba2db75ef0f"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15197424,
+              "sha256": "37911e148fee132ccfac015cbeba3ef5bf0403a3fee99f9dee3797c7ba138ca7"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4473492,
+              "sha256": "0b662dc44cddeb54a2dbced9acfaa5596b84e9139779c2005505c5b8a35606ca"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "0 open edges; looked at from every side"
+          },
+          "sources": [
+            "model/body@v003",
+            "model/club@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Body and club keep shape and look of the approved high models; 5,725 triangles, closed body, no holes",
+            "date": "2026-12-30T16:40:12.263Z"
+          }
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:40:57.898Z",
+          "author": "claude",
+          "note": "Body and club joined: 5,989 triangles, one mesh, one material. The club is closed in his left hand, as in WBC2; the empty right hand is a loose fist.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1497276,
+              "sha256": "ab18950c4b6c7c30e534527bc788a7f1df3b814350fe367e6859410f183c5a2d"
+            },
+            {
+              "name": "ogre-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10177280,
+              "sha256": "43e98f9db91c2fa0d44aa0a17cf674c5ff308a689e2ad4f04d2195a66d597240"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,989 triangles, one mesh, one material; fingers and thumb wrap the grip"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:40:58.220Z",
+          "author": "claude",
+          "note": "The shared humanoid skeleton. The shoulder flaps go with the arm above and lie on the tunic below; the belly and hem move with the trunk. pose-test.png: the hardest frames of his own clips (idle, arm up, blow, run, lying).",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6861717,
+              "sha256": "49f985f8ac590282af3378c608e036f197959dafa2663989f4ae99a7adf8823d"
+            },
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10205548,
+              "sha256": "cde6203197ee3059e60cd836c29ab7f22d0f06eb312c511b68776769bf8aee35"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8991564,
+              "sha256": "59a60cdabde53d13cd2f2aac0a8aaea1411c6e51fcba0e720d29e8cde1c90f24"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9846500,
+              "sha256": "62c1093c3d42a07e6b010509c3de463452d5bf5697bb031696210233637291a4"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 795,
+              "sha256": "26841c4f294f1db296362cc0a29b637f44eb9a2270ab4f018bb84971d077a929"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shared skeleton, verify.py passes on all five clips"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

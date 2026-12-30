@@ -41,7 +41,8 @@ def cap(x, y, z, rgb):
 def drape(x, y, z):
     """On the shoulder it goes with the arm, the hanging ends stay with the chest; behind, where he lies on it, more so."""
     t = (.18 + .67 * ramp(abs(x), .26, .44)) * (.35 + .65 * ramp(z, 1.16, 1.40)) * (1 - .35 * ramp(y, .12, .27)); left = (x > 0) * 1.; b = .5 * (1 - ramp(y, .12, .27)); c = (1 - t) * b
-    return dict(spine_03=(1 - t) * (1 - b), clavicle_l=c * left, upperarm_l=t * left, clavicle_r=c * (1 - left), upperarm_r=t * (1 - left))
+    cloth = dict(spine_03=(1 - t) * (1 - b), clavicle_l=c * left, upperarm_l=t * left, clavicle_r=c * (1 - left), upperarm_r=t * (1 - left))
+    k = ramp(z, 1.05, 1.42); body = barrel(x, y, z); return {n: cloth.get(n, 0) * k + body.get(n, 0) * (1 - k) for n in {*cloth, *body}}      # the free ends lie on the tunic and move as it does
 
 
 def hair(x, y, z, rgb):
