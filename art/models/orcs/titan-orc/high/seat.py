@@ -27,8 +27,14 @@ BELT, HEM, THIGH = .885, .50, .104; SEAT = .70
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src); o = next(x for x in bpy.data.objects if x.type == 'MESH'); m = o.matrix_world.copy(); o.parent = None; o.matrix_world = Matrix()
 o.data.transform(ju.rot(-90, 'Z') @ Matrix.Scale(TALL, 4) @ m); o.name = 'rider'; ju.weld(o); me = o.data; co = ju.points(o); me.transform(Matrix.Translation((0, 0, -co[:, 2].min())))
 thumb = lambda c: c.y < -.012 and c.x < .850
-hands = {s: ju.bend_hand(o, s, thumb, wrist=.740, knuckle=.862, mid=.075, r=.026, slant=0, most=230, thumb=(50, 35), thumb_root=(.800, .010), cuts=(), start=(.770, .830)) for s in 'lr'}
-co = ju.points(o); n = len(co); X, Y, Z = co.T; E = np.array([e.vertices[:] for e in me.edges]); deg = np.maximum(np.bincount(E.ravel(), minlength=n), 1)
+hands = {s: ju.bend_hand(o, s, thumb, wrist=.740, knuckle=.862, mid=.075, r=.026, slant=0, most=230, thumb=(0, 0), thumb_root=(.800, .010), cuts=(), start=(.770, .830)) for s in 'lr'}
+co = ju.points(o)
+def ease(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+for s in (1, -1):                                                                                            # the thumb closes round the bar; it turns little by little from its root, so that its skin does not tear
+    w = ease(-co[:, 1], -.012, .036) * (co[:, 0] * s > .745) * (1 - ease(co[:, 0] * s, .832, .856)); root = np.array([s * .790, -.002, 1.385])
+    for i in np.where(w > 0)[0]: q = Matrix.Rotation(math.radians(s * 34 * w[i]), 3, 'Z') @ (Matrix.Rotation(math.radians(36 * w[i]), 3, 'X') @ Vector(co[i] - root)); co[i] = root + np.array(q)
+for v, c in zip(me.vertices, co): v.co = c
+n = len(co); X, Y, Z = co.T; E = np.array([e.vertices[:] for e in me.edges]); deg = np.maximum(np.bincount(E.ravel(), minlength=n), 1)
 
 
 def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -226,6 +232,23 @@ for q, bone in extra:                                                           
         if v.is_valid and v.link_faces and A[v.index] < end + .04:
             f, nn, _, dist = under.find_nearest(v.co)
             if dist < .02: t = ramp(A[v.index], end + .010, end + .034); v.co = v.co.lerp(f + nn * .0008, 1 - t)
+def core():
+    """Skin inside each arm and under the armpit, a little under what is seen: whatever stays open there shows skin, not a hole."""
+    made = []
+    for s, name in ((1, 'l'), (-1, 'r')):
+        a, b = (np.array(v) for v in arms[s]); c = np.array(goal) if s == 1 else np.array(goal); own = np.array([v.co for v in bm.verts if v.link_faces and v.index < n and cls[v.index] == 0 and arm[v.index] > .5 and side[v.index] == s]); own = own * [s, 1, 1] + [0, 0, SEAT]; line = []
+        skins = [np.array([v.co for v in z.data.vertices]) * [s, 1, 1] + [0, 0, SEAT] for z, _ in added if z.name == 'skin_' + name]; own = np.concatenate([own] + skins)
+        for p0, p1, ts in ((a, b, (.30, .50, .72)), (b, c, (.28, .45))):
+            u = (p1 - p0) / np.linalg.norm(p1 - p0)
+            for t in ts:
+                p = p0 + (p1 - p0) * t; near = own[abs((own - p) @ u) < .012]; q = near - p; q = q - np.outer(q @ u, u); d = np.linalg.norm(q, axis=1); q = q[d < .16]; e1 = np.cross(u, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1); x, y = q @ e1, q @ e2
+                m = np.array([(np.percentile(x, 3) + np.percentile(x, 97)) / 2, (np.percentile(y, 3) + np.percentile(y, 97)) / 2]) if len(q) > 40 else np.zeros(2); r = np.percentile(np.hypot(x - m[0], y - m[1]), 12) - .004 if len(q) > 40 else .05; line.append((p + e1 * m[0] + e2 * m[1], max(r, .03))); print('core', name, round(t, 2), len(q), m.round(3), round(float(r), 3))
+        made.append((sleeve('core_' + name, [(mir(p, s), r) for p, r in line], SKIN, 'upperarm_' + name), None)); extra.pop(); q = made[-1][0]; v = np.array([v.co for v in q.data.vertices]) * [s, 1, 1] + [0, 0, SEAT]; u = (b - a) / np.linalg.norm(b - a); f = (np.array(goal) - b); f /= np.linalg.norm(f); k = ramp((v - b) @ (u + f), -.06, .06); made[-1] = (q, {'upperarm_' + name: 1 - k, 'lowerarm_' + name: k})
+        p, r = line[0]; made.append((sleeve('pit_' + name, [((s * .235, .110, 1.33), .085), ((s * .280, .100, 1.295), .068), (mir(p * .6 + np.array([.280, .100, 1.295]) * .4, s), .064), (mir(p, s), min(r, .066))], SKIN, 'chest'), None)); extra.pop(); q = made[-1][0]; v = np.array([v.co for v in q.data.vertices]) * [s, 1, 1] + [0, 0, SEAT]; k = ramp((v - np.array([.27, .1, 1.29])) @ ((p - np.array([.27, .1, 1.29])) / np.linalg.norm(p - np.array([.27, .1, 1.29]))) , .0, .10); made[-1] = (q, {'chest': 1 - k, 'upperarm_' + name: k})
+    return made
+
+
+added += core()
 gone = [z for z, _ in extra if z.name in used]; extra = [(z, b) for z, b in extra if z.name not in used] + added; [bpy.data.objects.remove(z) for z in gone]
 stain = (soften((rgb[:, 1] > .84 * red).astype(float), 4) > .10) & (cls == 0) & (Z > 1.0) & (Z < 1.32) & (A > .20) & (arm < .30); me.materials.append(YOKE); lay = bm.loops.layers.uv.active; marked = [f for f in bm.faces if f.material_index == 0 and any(v.index < n and stain[v.index] for v in f.verts)]; print('stain', len(marked))
 for f in marked:                                                                                            # green that was painted on the jerkin under his arm becomes leather

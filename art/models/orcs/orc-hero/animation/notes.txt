@@ -1,0 +1,6 @@
+Walk: A heavy, swaying march with the standard back over his left shoulder and the sword low, after sheet w; captured walk, for when he is slowed
+Run: The way to move in the match: a loaded run at his balance speed, standard on the shoulder; captured run
+Idle: Stands broad and stooped, breathing, the foot of the standard on the ground beside him, the sword low; captured stance
+Attack: Raises the sword up behind his head and brings it down before him in one long cut, the standard held up in the other hand, after sheet f; captured blow. Hits on frame 26 of 46
+Convert: Lifts the standard high and shakes it three times, chest out, then plants it again, after sheet c; plays over and over
+Death: Struck, he staggers and goes over on his back with his arms out; sword and standard fall beside him, after sheet d; captured fall

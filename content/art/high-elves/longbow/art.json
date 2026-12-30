@@ -494,6 +494,439 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:03.023Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, what he wears and holds in place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 491386,
+              "sha256": "7854fb3d7138aec31f574bcadd8e511c22044463769ae921b6267b1a9172e497"
+            },
+            {
+              "name": "longbow-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10716248,
+              "sha256": "d766813b13b6e0a75eb2bd17531996c96f50396268156b971735ef4e2a085d88"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:03.171Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of what he holds",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 203172,
+              "sha256": "ce4814ea9215c40a06eb20a340a46ae78c37699bd00b4fb042b656b6092dde47"
+            },
+            {
+              "name": "longbow.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10743548,
+              "sha256": "46e82f8b8d9112fb1dde950f43bd0521f2f7c829e86f4c999f0202c3a70f2cee"
+            },
+            {
+              "name": "SK_Longbow.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9247756,
+              "sha256": "0d8e41bcc692871617148e0bef21c40636feea7dbad0f134a8aa2cd6be03788d"
+            },
+            {
+              "name": "longbow.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10416326,
+              "sha256": "078adac5541215839d36ddad5eb9da2c231575588246cce18f136d7ae0881d42"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 786,
+              "sha256": "4420e2bf1d0ea19878c6e5bacc63fd5ba2abf2aa22c1c04207a139f8eb4aec28"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:03.556Z",
+          "author": "claude",
+          "note": "An easy, upright stride, the bow level at his side; captured motion",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 423018,
+              "sha256": "d8d4fd2a59115b94223ded0a8ec91afa23a0689c6438264ff146efe1ec2e3720"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 382970,
+              "sha256": "032f7b29e5644293d6c4d5146f6e652a7a88d9a32e5dce8cf4ecbc0ab06ff13a"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1047584,
+              "sha256": "5fd0c7e0f6a2f95baaa3a1db0a1f057f6ac9063585cd8f7440798c8821de80fc"
+            },
+            {
+              "name": "A_Longbow_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 234748,
+              "sha256": "9d3a33d30930acfd11d210a88d32c35f26a3ed968723616c2efd73f919722434"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:03.813Z",
+          "author": "claude",
+          "note": "The way to move at his balance speed; captured run, no foot slides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 419847,
+              "sha256": "5906d790324cf4130910466c80e8c9cc08d68241d8305f654f74b89a8f288e2a"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 434040,
+              "sha256": "6406d772620f8ba43a05ec2e0d1f02783a074ae07c396e8c4cd9db6b3959594c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1044160,
+              "sha256": "0a657570fea2af2f2a6c15860d46492a7b50b42d12cf5dc33201a17c8ca81ff7"
+            },
+            {
+              "name": "A_Longbow_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 211180,
+              "sha256": "ed8349bccd5be513d051632e391cbd50afda8da89c8fa78521afcf9ad0ed11c0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:04.087Z",
+          "author": "claude",
+          "note": "On a light guard, the bow in his left hand; captured breathing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 413390,
+              "sha256": "df4f619e2b9523ca864fa06b1c7d0329354496b0d516ee54ac39ac050e69226b"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 197435,
+              "sha256": "c316ad80e4785067c0a32df394c4425140f7a869f8c06230c6914808913f24e3"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1052664,
+              "sha256": "7a5c8b2974d5d944252c437e9d6a3bd465714e0966173a649f68a90bfdc474e9"
+            },
+            {
+              "name": "A_Longbow_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 278732,
+              "sha256": "40a9dcf9ba91b720f12e68dc3bf0b327d94f09f80eb05dae82dec55091691b8d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:04.351Z",
+          "author": "claude",
+          "note": "Takes an arrow from the quiver, turns his side to the enemy, draws to the cheek and lets go on frame 25 of 44; string and arrow move",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 438206,
+              "sha256": "fadec5eb4fc39487e6c8bebd36dbd135770b9fa3995497ff84336eafa5f705a6"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 493070,
+              "sha256": "9ee776f69997a814e711e16fe20815350d05caf32b5e1b99d254e460e851d25e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1053264,
+              "sha256": "fc7ed25a224ffd990db565d71e9d2e0b4eb5de89ccac6386206dca9eafd92fe3"
+            },
+            {
+              "name": "A_Longbow_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264220,
+              "sha256": "e71ffa3680296f88f9abb189532b64dc8c4a3cf4a017959ceaad3c8e978c9545"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-scout": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:04.631Z",
+          "author": "claude",
+          "note": "Sets the bow upright and shades his eyes to look around",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleScout-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 383526,
+              "sha256": "34d03a91731dd3bbffb4c7ddb3c8f5da20093fdb2f1836f6015c87ac73173d04"
+            },
+            {
+              "name": "IdleScout.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 389796,
+              "sha256": "4f07001fef79eaf47ea784777219e7d64ec7f7a2a6b737a89bc3f3e848c89dae"
+            },
+            {
+              "name": "IdleScout.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1061316,
+              "sha256": "a881931ab460742f2f04e7bcf5fdae95b150776b63dbc0e1d8c4dedf565c672e"
+            },
+            {
+              "name": "A_Longbow_IdleScout.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 333740,
+              "sha256": "b46021cddeea274ddbb59807245487c8dcbc1c523837b17e2a36aba10b36c121"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:04.902Z",
+          "author": "claude",
+          "note": "Struck, rears up, goes to his knees and falls on his face; the bow lands beside him",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 396287,
+              "sha256": "c759cfef8219e10db30b01e55ed726b9eb7e1a12626f73babb17e12d36a2b956"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 543285,
+              "sha256": "47285c26219683cf3e72615fa7c4405b7169d3e0025050c5d5ec25eeec500182"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1059052,
+              "sha256": "b9260203904d1ddc44b4a139219e5af8b070ce9a2a5453a4d6c834d782b37ed2"
+            },
+            {
+              "name": "A_Longbow_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 278684,
+              "sha256": "f47349b0a2f68de2121b5533cb3b9dcac19e36492f1fa40d591bf7fe433c1760"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

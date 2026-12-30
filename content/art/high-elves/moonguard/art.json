@@ -668,6 +668,494 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:05.182Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, what he wears and holds in place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 486760,
+              "sha256": "c4c927f000061d6c292d47d9b2ed75470d60750a20f7ccb51b26eb73dfba0117"
+            },
+            {
+              "name": "moonguard-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10076976,
+              "sha256": "6cc333652cf72667258cbc2ecb2505cbedf7a1b9a63116798b0926bc7819bfd2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:05.341Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of what he holds",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 190935,
+              "sha256": "5c9b33b16038c12d9622e75cd3d3973c38941353f09cb855a2930a56e0671b04"
+            },
+            {
+              "name": "moonguard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10105308,
+              "sha256": "7e1218d47a17a4a801b7f58ee454ddd4ccaf805bac43c2ae65e52f5ba4bad0a6"
+            },
+            {
+              "name": "SK_Moonguard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8482684,
+              "sha256": "968d551a30e6c7b2f9d5b14cfca4db33ea96f2f6f78beaf4f099af9fa456d9cb"
+            },
+            {
+              "name": "moonguard.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9764175,
+              "sha256": "3cd99fb6e27346d9d3e9e2b08e7b3e236fc03fb948a8fed48ea1876c37e5b283"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 788,
+              "sha256": "2dad05ac2b4c0ea3416b99026e9d7cb0c002e751d0f3aa5dc69e42fa3ea4ae86"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:05.717Z",
+          "author": "claude",
+          "note": "An easy, upright stride, the bow level at his side; captured motion",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 422064,
+              "sha256": "e945cad4d49b2ef4815ca334a3e5c14fe8cbb12291ae1b04a6a15bcb5e69c0ff"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 374573,
+              "sha256": "59df3fc7be9cba8221349576f2ed18425bacb210c5e96a777b35b1e90e3abf62"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1048744,
+              "sha256": "37e3590ecae930ea7cb55561ae9ebbc008cf75d0ca352b988e2dcd6f4fb8f2e8"
+            },
+            {
+              "name": "A_Moonguard_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 234748,
+              "sha256": "87b1f79f3eb5629e62937a83ca40b6a8cb25456eb89bcf33156bfb7b2b299e82"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:06.002Z",
+          "author": "claude",
+          "note": "The way to move at his balance speed; captured run, no foot slides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 419056,
+              "sha256": "70b88ee5b7519985257f5ef36d4fdfee96ca40943df3e9f2b3fcd426d8fc4eee"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 431969,
+              "sha256": "d31501f902ddd7d2e2f1921183ca57cabd4ba895c1b7ba8322def6ffc9980132"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1045044,
+              "sha256": "fb84ca2d1c08d3c70e10e54d4e24f1a280ac9fb5b89800911d0ed51e8a598052"
+            },
+            {
+              "name": "A_Moonguard_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 211180,
+              "sha256": "a352cc1afbbbb7e87af9e282cd9f28b311c55abbcde6637fcc66c6965e8f162c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:06.267Z",
+          "author": "claude",
+          "note": "On a light guard, the bow in his left hand; captured breathing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 412382,
+              "sha256": "6b308fa1d6311d4cf1c30e51ea1a3e039f39b5670d6e0e299319b4c99f6692ae"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 186146,
+              "sha256": "019a7e4b6399dd63fadfea5981aeee3526d5d16cac1ff4e8115354fb038af9aa"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1053412,
+              "sha256": "663c110068910bbfad96abadfe3d16fe823f5107718499969ada2392ebc88769"
+            },
+            {
+              "name": "A_Moonguard_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 278428,
+              "sha256": "8f0d8d2e543575fe35722a68ba87a45a2e1359ebd086e174e20689e5bb0f4824"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:06.532Z",
+          "author": "claude",
+          "note": "Takes an arrow, sinks to one knee, draws and lets go on frame 25 of 44, as in WBC2; string and arrow move",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 450321,
+              "sha256": "eed3eccb730ef9512d74d990b050fb8fd57c0f71b18794f463f19951e423c331"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 523349,
+              "sha256": "868a82b76d8745b498c22da60b1de9134906b9fee64f1d4ab81537b142793d70"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1054012,
+              "sha256": "5c7548a7fbc8a55726ddfe3e5106335b8fffa73df8c80aae2cac9bda3f03872d"
+            },
+            {
+              "name": "A_Moonguard_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263996,
+              "sha256": "f7c0ea082aab83f49b25e9f3692fdb3da5612a1f1cb4c6e09f0448442c3e32a5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-scout": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:06.786Z",
+          "author": "claude",
+          "note": "Sets the bow upright and shades his eyes to look around",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleScout-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391885,
+              "sha256": "a7922fb3e0769bf662e1264ccbcc8b4d2e42304511b45e005f73d67f17fdcccd"
+            },
+            {
+              "name": "IdleScout.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 386325,
+              "sha256": "5d88d4139ed07c52853d0c9586c244021b51beb16e5da041777553a2ba04ce3f"
+            },
+            {
+              "name": "IdleScout.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1062064,
+              "sha256": "c1a1d9b8291be4bdc9b994e1fa66a10cf20af880856690298037e6c5a415d978"
+            },
+            {
+              "name": "A_Moonguard_IdleScout.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 333740,
+              "sha256": "0806645d38312fd57d5b88ecbf1ad8d2d8426a1d8a661c0e5c54302d7c2e3e19"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:07.044Z",
+          "author": "claude",
+          "note": "Struck, rears up, goes to his knees and falls on his face; the bow lands beside him",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 400198,
+              "sha256": "5aa79c9c1776ab9aff560c28635ca1c18d910e7783af8525842b4f53eb3e9f09"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 529894,
+              "sha256": "9565d01b2256081dd42f3e551113e905a3a627a3fba83e3f514ccf7b84c8a39e"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1060208,
+              "sha256": "453cc24776aeb4f1ff87f61aad02c8efa907858ef26a9ebee2f63a18bcd4b3e5"
+            },
+            {
+              "name": "A_Moonguard_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 278780,
+              "sha256": "e7baf4926f6361f43da975c36386ddfda299b1c97a9c9fe600e1d0cfa0563218"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:07.311Z",
+          "author": "claude",
+          "note": "Lifts the bow level over his head and sways it slowly to both sides, as in WBC2, where it glows; plays over and over",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 423841,
+              "sha256": "952437eeaf2bb5d299f4f5d2eb6b027e8c875704dd2c1e5ab8414d6a2fcd41d7"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 418143,
+              "sha256": "d68281e4a4401e7818dfcd1f3ae4486615a9e75e76d713b90b9453d88cafd093"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1066292,
+              "sha256": "3e5f91368efaa681288322c959976c7e4a9515900519ebe3047798fd42d28761"
+            },
+            {
+              "name": "A_Moonguard_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 364796,
+              "sha256": "368a5faf3188181734428b5123f98bbf6062f04021b9fd6c8e5b38933e99a40f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

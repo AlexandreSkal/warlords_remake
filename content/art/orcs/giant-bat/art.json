@@ -283,6 +283,55 @@
             "concept/option-a@v001"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:49:41.764Z",
+          "author": "claude",
+          "note": "Fur between the eyes in the front views: the bare tan stays round the nose and the mouth, as in head.png. Nothing else changed.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 891156,
+              "sha256": "fa8f4bef8fc5e6e29fd23ba5c275399e196f67c6363c8350db698446779bf42c"
+            },
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 343209,
+              "sha256": "2ae908231944f7d732daecf720fab22b2b5112751afdab25851d109a905b0bb8"
+            },
+            {
+              "name": "head.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1685639,
+              "sha256": "eaf2a87507759a7af0afd504daedd6c15afda384cfadff23b0a1f89f52ef9cb4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2800844,
+              "sha256": "33d7be64cc5ac15434292f4c35a7e83ae866846840f4d986648c476a145bc18a"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "settings": "art/concepts/orcs/giant-bat/muzzle.py on v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The one blocking point of VA04 is answered; the tan ends in a soft edge over the nostrils in both front views"
+          },
+          "sources": [
+            "concept/character@v003"
+          ],
+          "code": "VA05"
         }
       ]
     },
@@ -357,6 +406,742 @@
         }
       ],
       "title": "Voice"
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:37.838Z",
+          "author": "claude",
+          "note": "Straight pictures of the model: the concept is painted over them",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 304398,
+              "sha256": "1912b0a3f83f8971b23f032e18f3095ec794f68190abaa514704451dfcf7a2d5"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 538695,
+              "sha256": "400837ea348d67ef82dc7a6f4344c57e0f707beb960f1e442ecfc268e0465641"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 298032,
+              "sha256": "42f095881bb81e74349e205df21f458b6061d70d454fa188d50e562762d0ce36"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 525106,
+              "sha256": "f17d6eacd624fa8db692c5fabc750f0d6f038522ad8b0594fdadacfae8c9d01e"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 673919,
+              "sha256": "e47e79497b366ea212bb4cb9a5b8fc6018f146751da45debb6747539eee95062"
+            },
+            {
+              "name": "bottom.png",
+              "kind": "image",
+              "store": "content",
+              "size": 625435,
+              "sha256": "e708208791c3412bb0e7260cf0437cbb395a64e9f6f8413b5683c46e7408f39d"
+            },
+            {
+              "name": "front-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1297055,
+              "sha256": "24d0eef6a1c850ed95a62f6546f2713f8b6a76714b65e99636d98917405443c5"
+            },
+            {
+              "name": "back-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1267258,
+              "sha256": "778bf66cd2aad4e82bc5bcb4621e2935445fb81709bd68389e7a1fc0ce329ed6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/pieces.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "They are the model itself"
+          },
+          "sources": [
+            "concept/character@v004"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:38.295Z",
+          "author": "claude",
+          "note": "Straight pictures of the wing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 896495,
+              "sha256": "46d1f905ed9433f230322bfe3d3e3d0e9f74925f9f0acce6d58d763f534c91c4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164832,
+              "sha256": "0368901ba643a37f7add162cc9c4b47eba20ede4f79bb458e9a9d619f42d94f0"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 884311,
+              "sha256": "ad873a4dfbf803073c50a45fa1a839bcf8dcb1d74ed79f547e10fb5e0ff1e1fd"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 162024,
+              "sha256": "64f167774a54378264b3a4f0b847d12c85978d9fef60141ba4ff4f95e9f0d84e"
+            },
+            {
+              "name": "leading.png",
+              "kind": "image",
+              "store": "content",
+              "size": 516370,
+              "sha256": "052310c0d2c204c3e93ec04f32f0362c8dd4536c6c8fcac4352d24d93c731a3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/pieces.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "They are the model itself"
+          },
+          "sources": [
+            "concept/character@v004"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:39.960Z",
+          "author": "claude",
+          "note": "The Firebat body made slimmer, brown, with a muzzle of its own; no Tripo run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 692171,
+              "sha256": "739ef5747b8797daff2bf81dd60351022a765fda6b8ba600b84e61edf4a1a027"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 44969652,
+              "sha256": "fed919fd49c651948fbb63b0da7005d44b2d2143280722ee397732fa9ee81c34"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/high_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "high_set.py; closed, looked at from all sides"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:40.172Z",
+          "author": "claude",
+          "note": "The Firebat wing in the colours of this bat",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 871664,
+              "sha256": "c10f2eae38fdbf82ea5ac560ede8d672340a1167877e5adbef61b40d23f4e4d0"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 35723580,
+              "sha256": "bb2efeaa4d63836fbcf9b1300ae7205e893973876cf2333e1db5165bd92804f3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/high_set.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "high_set.py; looked at from both sides"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:40.894Z",
+          "author": "claude",
+          "note": "5,026 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 542323,
+              "sha256": "3d6f01cca02f939dadb0271963ae50e9637f5f775c8f8e93583a9a9535ad4376"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18099332,
+              "sha256": "a46075af856ff8e4484d24233754f1021965c3485e2902ba7a54af825a568b85"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/make_bat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Inside the unit standard: 5,026 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:41.039Z",
+          "author": "claude",
+          "note": "Body and wings joined on 18 bones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "with-wings-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 365874,
+              "sha256": "567461df07627a739d719853fdd1ff612fd2068611a2919d0de1e6db58dd6331"
+            },
+            {
+              "name": "with-wings-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148886,
+              "sha256": "92f8287c1db24e67279602541d0f72461e715e338a73c693ca9bea98a828c13b"
+            },
+            {
+              "name": "with-wings-top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 672155,
+              "sha256": "1dd28463862dca4aa37527686bd95b32a694c15e5dfb7de42c853c7e1691f0db"
+            },
+            {
+              "name": "giant-bat.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8411280,
+              "sha256": "5e51704f7513e6a3d979da63b337e69639ffb765cb63217b7ec0ef3a822fc416"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/make_bat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "check passes"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:40:56.102Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3936547,
+              "sha256": "d8fe7e925b2e0393ac3c7ceb0c74dd6d38228cb856bfdc71e4b1ca9750e5705e"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2858773,
+              "sha256": "c148658a5005fe51d8cd51249661ce55260161f28298dd763185e272576cf42e"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2856742,
+              "sha256": "6f5f01652802b58be9669c6a143ac34843475928a3cf449bd8eeedba3b0da2f2"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3019200,
+              "sha256": "ed63a7ea50bf6b9387831208c56f4420777e0a6b3be8ec66813aa2e1ff016eb4"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2458894,
+              "sha256": "935cc4a72cbe86588f60eddc1027af947196687cf272835bd5065e275ba9847c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/giant-bat.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:41.272Z",
+          "author": "claude",
+          "note": "The 18 bones and weights of the Firebat",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 344862,
+              "sha256": "84a4c916030072faee6c8d9ac2ecb19fd3a7e3b07f1c18863b984db76ac9bde2"
+            },
+            {
+              "name": "giant-bat.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8411280,
+              "sha256": "5e51704f7513e6a3d979da63b337e69639ffb765cb63217b7ec0ef3a822fc416"
+            },
+            {
+              "name": "SK_GiantBat.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7629788,
+              "sha256": "d7b0f428cc8e2486c144f662de40b3c4df6ec0348e1205289f9fc22a92e7c644"
+            },
+            {
+              "name": "giant-bat.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 7988314,
+              "sha256": "edfb963c40b1d15679e1c36032917654305a1efbb3e37ce370338776f025c800"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/make_bat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the rig pass"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:41.525Z",
+          "author": "claude",
+          "note": "Idle",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 375060,
+              "sha256": "6dce5a0e44c49663c801dff2433faad985680ca1aa4b2928e824e22243ba0be4"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 253448,
+              "sha256": "7e6533275c63ad100bcbea7b4ab8b7853d20e3fe314956f0274f2a842e7ecf98"
+            },
+            {
+              "name": "Idle-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 396519,
+              "sha256": "29109fdc65a2e46593a3d146cde2fc811f8cee3493874cc20df58c042471a6b2"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 687292,
+              "sha256": "0770d4ae7001df67a9fc1f9659b7a1a0842a3515e1d3a9345547b48f0ecb2bd7"
+            },
+            {
+              "name": "A_GiantBat_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 206332,
+              "sha256": "2be226fad9c9e21e3be614a97c388508892676a079e18b249b2b8154511ff1f8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/animation"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the clips pass; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:41.784Z",
+          "author": "claude",
+          "note": "Walk",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 388277,
+              "sha256": "1f503c52abead9204a9547b3772ac4988348db1da3e6f82587c66fa9aea7a25a"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 235623,
+              "sha256": "d7133e3dac44cae1d9bdda0e31b80b913443056515ee651ab01b12a4111573f5"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 684084,
+              "sha256": "920590ca20da848d3d9b05fc068d3e7bc31cad2673f5440603fe9e7f4f058e2f"
+            },
+            {
+              "name": "A_GiantBat_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187292,
+              "sha256": "bf8e74e9a61727e7c21f9f708756c7664f861d9067cfdb4bafa1f4efdfef0438"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/animation"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the clips pass; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:41.984Z",
+          "author": "claude",
+          "note": "Run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 414568,
+              "sha256": "47bc3607350c6d0ef8cacf02f88e2b7f9acccde0bb0ddd5701ef52d62e089688"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 332985,
+              "sha256": "6d4564a13a07f895d1c3b60608fd594717757027491609a1f1e4f9cfaaa500cb"
+            },
+            {
+              "name": "Run-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 399359,
+              "sha256": "3b93f174370d46ee8ae9f9ed7b5ff7cc5505c6749ce49eb95556453872e47f53"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 683172,
+              "sha256": "360b9b2b0c21feead5db1fb85bf00a72b88cf4407b4fe28eb416e5761e80ad7e"
+            },
+            {
+              "name": "A_GiantBat_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 180796,
+              "sha256": "8426b9627fe577b37cbccfb0a3f3d5516d90dffe1d860d4509cdaadb6d341b27"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/animation"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the clips pass; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:42.251Z",
+          "author": "claude",
+          "note": "Attack",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 419943,
+              "sha256": "efe71b48fba8ed2ed3ff444ea8bb44902d2e57bf857fef7e045e954b5b61048e"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 260068,
+              "sha256": "f1022ce2a57b3d1e0a8f3f8803f76e8c506c9169aa955c52f028d17f3310e55e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 682432,
+              "sha256": "d82d4ed8c0bc81003cf9e47a54559120e210ad14fef988ed757fc1de5b3faff6"
+            },
+            {
+              "name": "A_GiantBat_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 173772,
+              "sha256": "a4b20926cd55cb921a6ef037e2ab5b9dc264f34d59a80a2a42b3567f92663797"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/animation"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the clips pass; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:24:42.490Z",
+          "author": "claude",
+          "note": "Death",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 344862,
+              "sha256": "84a4c916030072faee6c8d9ac2ecb19fd3a7e3b07f1c18863b984db76ac9bde2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 257310,
+              "sha256": "d29f50e9b5e60d358970639f57342891d083fd819e076693046b6ed5888a6747"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 687736,
+              "sha256": "52304a4feef17c85fbedcfcc22c1657729577d8fcd2aa0817a4a1ce28ceb47c2"
+            },
+            {
+              "name": "A_GiantBat_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193564,
+              "sha256": "c14bbdafaa510d8e9b70976edb50b34f401f77b3eb0023582d91818a15cd3f7a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/animation"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "All checks of the clips pass; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

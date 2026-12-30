@@ -85,6 +85,11 @@ if ONLY:                                                             # the bake 
             f = part[best[2]]; k = poly_3d_calc([Vector(hv[i]) for i in f.vertices], best[0]); u = sum((hu[l].uv * g for l, g in zip(f.loop_indices, k)), Vector((0, 0))); paint[hidden].append((r, c, hp[int(u.y * hs) % hs, int(u.x * hs) % hs, :3]))
     for r, c, k in paint[1] + paint[0]: px['color'][r, c, :3] = k       # small surfaces share texels: what can be seen wins
     bpy.data.objects.remove(high); print('hood and ears', count[0], 'texels as seen,', count[1], 'hidden')
+    dusk = lambda a: a[:, 2] > 1.02 * a[:, 1]                         # shards of the ear on the cap behind it: a triangle that is mostly blue is cap and has no green
+    for t in np.flatnonzero((mid[:, 2] > .37) & (mid[:, 2] < .47) & (mid[:, 0] < .025) & (abs(mid[:, 1]) > .03) & (abs(mid[:, 1]) < .13)):
+        one = np.zeros(len(tri), bool); one[t] = True; r, c, _ = texels(one); a = px['color'][r, c, :3]; blue = dusk(a); green = a[:, 1] > 1.12 * a[:, 2]
+        if len(a) and blue.mean() > .5 and green.any(): px['color'][r[green], c[green], :3] = np.median(a[blue], 0) * np.clip(a[green].mean(1, keepdims=True) / a[blue].mean(), .85, 1.1); shards = locals().get('shards', 0) + int(green.sum())
+    print('green on the cap', locals().get('shards', 0), 'texels')
 soft = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 UNIT = .09 / 500                                                  # one step of the view the lids were read from: 500 steps for .09, middle at y 0, z .40
 LIDS = {-1: dict(x=(72, 95, 125, 160, 190), top=(131, 122, 119, 128, 148), low=(137, 158, 169, 166, 154), iris=(130, 144)),

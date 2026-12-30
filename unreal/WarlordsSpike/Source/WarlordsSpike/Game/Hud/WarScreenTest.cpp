@@ -1572,6 +1572,21 @@ bool FWarScreenPanelsTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("human-hero")) && !Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() != DwarfBody);
 
+	// And so have the Orcs (T693): none of their pictures is that of another race.
+	UObject* HumanBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	for (const TCHAR* Name : Panels)
+	{
+		Shown.Add(Brushes[Name]->GetResourceObject());
+	}
+	Art->Wear(TEXT("orcs"), Kept);
+	for (const TCHAR* Name : Panels)
+	{
+		TestTrue(FString::Printf(TEXT("%s of the Orcs"), Name), Brushes[Name]->GetDrawType() == ESlateBrushDrawType::Image && !Shown.Contains(Brushes[Name]->GetResourceObject()));
+	}
+	TestTrue(TEXT("their rim and frieze"), Rim->GetDrawType() == ESlateBrushDrawType::Box && Art->HasFrieze());
+	UObject* OrcBody = Art->Picture(TEXT("body"))->GetResourceObject();
+	TestTrue(TEXT("and their hero stands in the sheet"), Art->IsHero(TEXT("orc-hero")) && !Art->IsHero(TEXT("human-hero")) && OrcBody != DwarfBody && OrcBody != HumanBody);
+
 	Art->Wear(TEXT("minotaurs"), Kept); // none yet
 	TestTrue(TEXT("a race without pictures has the Dwarf"), Art->IsHero(TEXT("dwarf-hero")) && Art->Picture(TEXT("body"))->GetResourceObject() == DwarfBody);
 	for (const TCHAR* Name : Panels)

@@ -1,0 +1,6 @@
+Walk: Marches with the spear slanting up in both hands; captured motion
+Run: The way to move at his balance speed, the spear before his chest; captured run
+Idle: On guard, the spear level at his hip, the point ahead; captured breathing
+Attack: Draws the spear back, lunges far with the right foot and drives it home on frame 18; the shaft runs through the left hand
+IdleGuard: Sets the spear on the ground and looks to both sides
+Death: The blow throws him on his back, the spear drops beside him; captured fall

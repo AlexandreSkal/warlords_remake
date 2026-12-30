@@ -6,6 +6,9 @@ the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and gr
 the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture,
 --foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand; `turn` 180 puts its other end at the hand (T677). `fit`: size in metres and origin of a light
 piece that comes 1 long; `other` with `tilt`: a shield in his fist, its bar (own Y) along the hand, turned back this many degrees from where the fist points (T638).
+`worn`: loose pieces that are part of him (helmet, quiver, cloak, bag, T703): {name: dict(size, pin, at, turn, bone)}: metres of its longest side, the point of its box
+(0 to 1 on each axis, as he wears it) that goes to `at`, turns in degrees after it faces as he does. They get `part` 0 and their number from 1 in the vertex attribute `worn`,
+by which rig.py gives them their bone (a name, a dict of weights, a function of the points, or 'skin': as the body under them). No `size`: made on the body, in metres. `body`: his height without them. `hidden`: a function of a point, where faces that no ray leaves go away; `cut`: the same for the body under a piece that is tighter than it (hair in a helmet).
 """
 import json, math, os, runpy, sys
 import bpy, bmesh
@@ -32,7 +35,7 @@ def load(name):
 
 body = load('body'); piece = load(U['piece']) if U.get('piece') else None; T = U.get('other'); second = load(T['piece']) if T else None      # no piece: bare hands; `other`: what the other hand holds
 p = ju.points(body); lo, H = p[:, 2].min(), np.ptp(p[:, 2])
-body.data.transform(Matrix.Scale(U['height'] / H, 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -lo)))
+body.data.transform(Matrix.Scale(U.get('body', U['height']) / H, 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -lo)))
 print('triangles', {o.name: ju.count(o) for o in (body, piece, second) if o})
 thumbs = {q: [v.index for v in body.data.vertices if v.co.x * s > U['hands'][q]['start'][0] and v.co.z > 1.1 and U['thumb'](Vector((abs(v.co.x), v.co.y, 0)))] for q, s in (('r', -1), ('l', 1))}
 GRIP = {q: ju.bend_hand(body, q, U['thumb'], **U['hands'][q]) for q in 'rl'}
@@ -85,10 +88,33 @@ elif second and 'tilt' in T:
 elif second: h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; held(second, h, T['hold'], T.get('twist', 0)); GRIP['second'] = {'up': h['along'], 'front': h['away'], 'at': h['at']}
 GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.get('tall', 0) - U.get('hold', 0), 'foot': -U.get('hold', 0)}
 
+if U.get('worn'):
+    parts = [body]
+    for i, (name, w) in enumerate(U['worn'].items()):
+        x = load(name)
+        if 'size' not in w: parts.append(x); print('worn', name, ju.count(x), 'triangles'); continue        # made on the body, in metres
+        x.data.transform(ju.rot(-90, 'Z'))
+        for deg, axis in w.get('turn', ()): x.data.transform(ju.rot(deg, axis))
+        q = ju.points(x); a, b = q.min(0), q.max(0); k = w['size'] / w.get('long', (b - a).max()); pin = a + (b - a) * np.array(w['pin'])        # long: its own length, when turned pieces have a box that is not it
+        x.data.transform(Matrix.Translation(w['at']) @ Matrix.Diagonal((*(k * np.array(w.get('wide', (1, 1, 1)))), 1)) @ Matrix.Translation(-Vector(pin))); parts.append(x); print('worn', name, ju.count(x), 'triangles', ju.points(x).min(0).round(3), ju.points(x).max(0).round(3))
+    if 'cut' in U:
+        bm = bmesh.new(); bm.from_mesh(body.data); gone = [f for f in bm.faces if U['cut'](f.calc_center_median())]; print('cut', len(gone)); bmesh.ops.delete(bm, geom=gone, context='FACES'); todo = set(bm.faces); crumbs = []
+        while todo:                                                              # crumbs that the cut leaves behind
+            st = [todo.pop()]; isl = list(st)
+            while st:
+                for g in {g for v in st.pop().verts for g in v.link_faces} & todo: todo.remove(g); st.append(g); isl.append(g)
+            if len(isl) < 12 and U['cut'](isl[0].calc_center_median() + Vector((0, 0, .03))): crumbs += isl
+        bmesh.ops.delete(bm, geom=crumbs, context='FACES'); bm.to_mesh(body.data); bm.free(); print('crumbs', len(crumbs))
+    if 'hidden' in U: ju.drop_hidden(parts, U['hidden'])
+    for i, x in enumerate(parts):
+        for d in x.data.attributes.new('worn', 'INT', 'POINT').data: d.value = i
+    bpy.ops.object.select_all(action='DESELECT')
+    for x in parts: x.select_set(True)
+    bpy.context.view_layer.objects.active = body; bpy.ops.object.join()
 if U.get('hollow'): ju.drop_hidden([body], lambda c: U['hollow'][0] < c.z < U['hollow'][1] and abs(c.x) < .3, lowest=-.3)        # high between legs and cloth no game camera can see
 if U.get('fold'):                                                               # folds too small to see pay for the hands
-    top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body)
-    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top and not ('keep' in U and U['keep'](*v.co))], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
+    top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body); worn = bm.verts.layers.int.get('worn')
+    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top and not ('keep' in U and U['keep'](*v.co)) and not (worn and v[worn])], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
 o = ju.join([x for x in (body, piece, second) if x], U['name'])
 if '--foot' in sys.argv:                                                         # a rider: kit/ride.py puts him on his horse and bakes both
     json.dump(GRIP, open(os.path.join(out, 'grip.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); sys.exit()
@@ -96,6 +122,12 @@ if '--shape' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,
 def layout(o):
     """The pieces of the body as always; a standard, long and flat, lies there as it is seen from its front and from its back."""
     ju.charts(o)
+    if 'worn' in o.data.attributes:                                                # worn pieces keep the pieces of their own light model
+        worn = [d.value for d in o.data.attributes['worn'].data]; uv, src_ = o.data.uv_layers.active.data, o.data.uv_layers['src'].data
+        for p in o.data.polygons:
+            i = worn[p.vertices[0]]
+            if i:
+                for l in p.loop_indices: uv[l].uv = (src_[l].uv[0] + 20 + 2 * i, src_[l].uv[1])
     if not second: return
     uv = o.data.uv_layers.active.data; part = o.data.attributes['part'].data; f = Vector(GRIP['second']['front']); u = Vector(GRIP['second']['up']); s = u.cross(f)
     for p in o.data.polygons:

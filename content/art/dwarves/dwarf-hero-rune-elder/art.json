@@ -84,8 +84,8 @@
       "title": "Ancião das Runas"
     },
     "concept/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -253,7 +253,7 @@
       "title": "Bastão de pedra"
     },
     "views/body": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -348,13 +348,59 @@
             "concept/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:01:08.962Z",
+          "author": "claude",
+          "note": "Proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1691591,
+              "sha256": "87e7a2ae91df0ab6dd350dfa72f8374ea0772569c3473349c60f4dae09b97301"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1437661,
+              "sha256": "dd71f0911f02e99c1c6aab7bfc2a134c3e5df4007b1b951136b330fc2a10966b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 881595,
+              "sha256": "6978d8eeb21dc3fb2257dc9eba2c1a96b2d32a0da35f3d65f7917f170d9fc3a2"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 886406,
+              "sha256": "1b0f82a68ceda9c1c2ac08af7cffab6d0d1ed8d4d927c67308babcab2e6afe84"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em T-pose"
     },
     "model/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -482,6 +528,53 @@
             "views/body@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:13:13.860Z",
+          "author": "claude",
+          "note": "New model on the proportions of the Dwarf Hero (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11946472,
+              "sha256": "93400b70c537c24af3dfa2a23a3db63a07f299e64bcf1ff2995b6bad06fac7ba"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3953113,
+              "sha256": "b3577eae1e2e0522050ee1bfca3599805f72c5d26b3668924ae831578c68b322"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1528225,
+              "sha256": "a41a5cb157429a11f9e1e8e0ffbd315b4ca20b43e4056c12d8644d0d7733c7a1"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2c8f7-d17e-719f-917b-927ca69641de"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA04"
         }
       ],
       "title": "Corpo em alta definição"
@@ -528,7 +621,7 @@
       "title": "Bastão de pedra"
     },
     "model/light": {
-      "approved": "v002",
+      "approved": "v004",
       "status": "review",
       "requests": [],
       "versions": [
@@ -672,6 +765,93 @@
             "model/weapon@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T22:13:14.197Z",
+          "author": "claude",
+          "note": "Light model of the new body (T700)",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15703200,
+              "sha256": "1cc8771dbb40b94c9faf55852a5582e439aa9fc012dd244913d7b69c62d12068"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3946650,
+              "sha256": "16af8e1516574452fbdd7d41a071f740a22d1cf98f59ca63beada2828f05f491"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1393620,
+              "sha256": "89efabdfdf2c1962908a552784e5603d300357389594e03df681274e53a0fa26"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v004",
+            "model/weapon@v001"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T22:44:29.651Z",
+          "author": "claude",
+          "note": "The same body with 4,540 triangles in place of 4,690: his boots and the lining of the robe are made new in the rig and need them (T700)",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15776860,
+              "sha256": "b516b1610f982b48774de18bf934273408dce8c0e41f3c73bae589708015b3e8"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4009720,
+              "sha256": "dedddc370cb3e5417847dfb9acf19bc02709579dc46b00271202e8f7aee881b7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "hero-bodies/make_light.py body 4540 .65 .60:.77"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/body@v004",
+            "model/weapon@v001"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Modelo leve"
@@ -765,6 +945,62 @@
             "model/light@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:29.859Z",
+          "author": "claude",
+          "note": "The new body, with the proportions of the Dwarf Hero; the weapon apart, 5,560 + 438 triangles (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7390361,
+              "sha256": "d976fd81cd6b582642fd8a5e91f3855b93903c681488a061358b279092533f2e"
+            },
+            {
+              "name": "assembled-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 11668789,
+              "sha256": "4d204b05555705b7d5bf9da725fb66badb510a65f56996eb48fc0028b6649440"
+            },
+            {
+              "name": "rune-elder.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13543636,
+              "sha256": "26684e910a7dc499e9e3964ac2a790b5ec75d401086b5a6b9826266d24a4c71e"
+            },
+            {
+              "name": "SM_RuneRod.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 3166796,
+              "sha256": "d90b41fba0b12da1d77c5b2ca40b78c2dcad28458eef739dc35749498e92d4da"
+            },
+            {
+              "name": "elder-joined.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12913549,
+              "sha256": "30feff04b04833b8ea825d49319c1231edbf701322936179361bc9bc97b8a54a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/rig/join.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/light@v005"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Modelo montado"
@@ -921,9 +1157,457 @@
             "model/assembled@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:44:30.408Z",
+          "author": "claude",
+          "note": "Skeleton in the new body, 33 bones; the robe has two bones of its own and closed sides, the boots stand free in it (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 10759322,
+              "sha256": "2830dbfd6e76e39767435128ffb31a7046dcff1ac26d24651ce909f7cbb6d878"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2298862,
+              "sha256": "dd1b97b42429845be0741eafb2a02baaa37d19f190365fe2b702571dd65f92e7"
+            },
+            {
+              "name": "game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1123086,
+              "sha256": "0c876286e1fc3df6fa4b936e4dea7a468b5bb7009441c0f3e584c9572ca009b6"
+            },
+            {
+              "name": "rune-elder.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13543636,
+              "sha256": "26684e910a7dc499e9e3964ac2a790b5ec75d401086b5a6b9826266d24a4c71e"
+            },
+            {
+              "name": "SK_RuneElder.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8286076,
+              "sha256": "7e8fae7d61726df6c5836cf55656d47bf01aea527b413ccbb791e0e1363868e6"
+            },
+            {
+              "name": "SM_RuneRod.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 3166796,
+              "sha256": "d90b41fba0b12da1d77c5b2ca40b78c2dcad28458eef739dc35749498e92d4da"
+            },
+            {
+              "name": "rune-elder.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 12968037,
+              "sha256": "75d069aec8a51294e8324aac40519f926817898f0d300c190996c6a38cbe2d47"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1135,
+              "sha256": "cea26181c79a59fc402ad70a4096317ab23b6fce94623dc0475b06240b74d502"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo com esqueleto"
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:31.083Z",
+          "author": "claude",
+          "note": "Standing, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 745781,
+              "sha256": "bdf01a614d46cdfa2778f6e2f879a6e720ab76ba36d5428fc39dedb7d6071bcb"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 501135,
+              "sha256": "c114a8382aeafc2986bef70c4af8840371f8b2e7062caffdd0b9246e84abf234"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1372824,
+              "sha256": "58119f206c257e66cf6536d3a5e8f7a527f90cffdeb77a55d1af300d4a16d0f5"
+            },
+            {
+              "name": "A_RuneElder_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 407276,
+              "sha256": "c33c198e2a20d90f578e66af91f3bb8a57c444939956d3b80559f726d9b42168"
+            },
+            {
+              "name": "rune-elder-clips.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 13512586,
+              "sha256": "07846b18379fb7a893f8ae1277f6c235b0ac82cda439d0cd9e968b39f6fbbf95"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:31.494Z",
+          "author": "claude",
+          "note": "Walk, 87 cm/s, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 895759,
+              "sha256": "651d7d79d1ac5501384563ddf643403b5d7f772e1da8efe53b152df86c429e7b"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 820090,
+              "sha256": "769c29ce7e17dbd28538d00adae11ade97118c53c58834130967ba41df77e53e"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1287993,
+              "sha256": "27374b0bcf81321988548050518036039b3e023431df7d2e9e836d0aa0b20ae6"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1349504,
+              "sha256": "c72e920f5027583edb92a6d38c6548af383002c63ca8325441133897dda99602"
+            },
+            {
+              "name": "A_RuneElder_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 285900,
+              "sha256": "0702ebe3ca86e4bdadc98afe204385efe2da8ade635107dfb34f1ba3f7ab8520"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:31.870Z",
+          "author": "claude",
+          "note": "Run, 441 cm/s, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 878613,
+              "sha256": "e3f1c5ff7c50d636bb5dc12eb19df3e5e1cf1cd655c2a16dbb2fc5575c5f41f1"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 840412,
+              "sha256": "d132fa739f9dcf0bac0415a3ddd9636eafa33cc4b4fe550da48f0fbd8d2e27af"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1344896,
+              "sha256": "125bff40c9641a19fc49dace43a543b31043c21d18ecfc77915597bebb3c1d43"
+            },
+            {
+              "name": "A_RuneElder_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 258364,
+              "sha256": "7f08701a20e34612e3bf5d1b5b90e93464fc33495900353022041707441e20fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:32.165Z",
+          "author": "claude",
+          "note": "One-handed blow, hit on frame 24, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 747831,
+              "sha256": "f3bf1f15dc5121af1edd7d102ac892414e65861048016413ac36c66b0f4b8f05"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 893942,
+              "sha256": "b6e1f508c7403c6e6365a100db99d747dc8417081cb2699d22b25d073eb9ade3"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1235568,
+              "sha256": "da46866927e6dd85de5079f004239b8c830535ed0cbf693dc7a1f3ad9f3d84af"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1360180,
+              "sha256": "30ae0e84e50506fb0c8121f3690a4a3533f04e222ab176b740939aaa6df868bb"
+            },
+            {
+              "name": "A_RuneElder_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 327964,
+              "sha256": "3498bea65b165b42c8e0b743acf8b80e46b44bddf9996d1f29e0dadbc21708e9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:32.520Z",
+          "author": "claude",
+          "note": "Falls on the face, both pieces beside, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495923,
+              "sha256": "81ca3c0021930d050b12ec228363384afe1138725f78bec9649dfd8532e64059"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 982293,
+              "sha256": "012110abdac2c8f970bd5c68e0690c57f770170086d6b3eebed6cabc3601e7f6"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1244883,
+              "sha256": "ec3575ddf32aad56a4380d676283396758bbf110a4e79075b7a343f9fe7b1f8b"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1368728,
+              "sha256": "6ff28fdd0cd13d5551adbe1adc268eccb8ddc5588958793a144c0c49e2df6ca6"
+            },
+            {
+              "name": "A_RuneElder_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 339724,
+              "sha256": "a9af76db97fc62debef56955a6a58bf31576f932cdd57809617b99bdff926b65"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:44:32.900Z",
+          "author": "claude",
+          "note": "Lifts and swings the standard, on the new body (T700)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 681561,
+              "sha256": "e67ad4d2998a2c2931186adb963574cf7f7a324a3c0de82192c5995a75bcf117"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 755615,
+              "sha256": "cf50a63390805dac3ab75f23a1bf041a0585896d93aa6b353c451a6acf980ffc"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 594729,
+              "sha256": "5fd6c815d4fb92b22616472dbacf3b3817cf77d752cb209fae6aad78d28f9c45"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1373828,
+              "sha256": "ce57b6e62c5a23eabeac0ed3b50cb0c3ca7e78a193eb5cd2a986079beb77b9ba"
+            },
+            {
+              "name": "A_RuneElder_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 409884,
+              "sha256": "26be4da95a448fa80a5b19fdde4d71af60027f19612b175020c969e092857877"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/dwarves/dwarf-hero-rune-elder/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "verify.py passes"
+          },
+          "sources": [
+            "rig/body@v003"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
