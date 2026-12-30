@@ -15,7 +15,7 @@ UNITS = {  # name, title of the option, extra drawings: file, slot, title, names
     'wolfrider': ('Wolfrider', 'Fiel: Lobo Gigante e Cimitarra', [('wolf', 'wolf', 'Wolf'), ('shield', 'shield', 'Shield')]),
     'gobshooter': ('Gobshooter', 'Fiel: Besta que Atira Goblins', []),
     'giant': ('Giant', 'Fiel: Placas de Ouro e Chifres', [('weapon', 'mace', 'Mace')]),
-    'titan-orc': ('Titan (Orc)', 'Fiel: Senhor da Horda no Lagarto', [('beast', 'beast', 'Lizard'), ('standard', 'standard', 'Banner between the skulls')]),
+    'titan-orc': ('Titan (Orc)', 'Fiel: Senhor da Horda no Lagarto', [('standard', 'standard', 'Banner between the skulls')]),
     'orc-hero': ('Orc Hero', 'Fiel: Estandarte do Sol Negro', [('standard', 'standard', 'Standard of the black sun'), ('weapon', 'sword', 'Sword')]),
 }
 BUILDINGS = {

@@ -75,7 +75,6 @@ P = {
     'titan-orc/views': body('the RIDER of the Titan, the giant old Orc, standing on the ground without his beast and without the banner', parts('titan-orc', ['on his back two', 'between the poles', 'the BEAST', 'along its back']).replace('he sits cross-legged and calm on the back of the beast, both big hands rest closed on the bone grip in front of him, no weapon', 'here he STANDS on short thick bowed legs, bare green shins, brown leather shoes'), 'the lizard, the poles, the skulls and the banner; nothing in the hands', 'The bone yoke is seen from its end; the round iron shoulder plate.', 'The back of the jerkin with two crossed leather straps for the poles; both iron shoulder plates.', 'As the left side.', 'The skirt of hide hangs all around to the knees.'),
     'orc-hero/views': body('the ORC HERO', parts('orc-hero', ['in the RIGHT hand', 'in the LEFT hand']), 'the sword, the standard and its pole; nothing in the hands', 'The blue plates of the near arm and the foot, the edge of the belly plate in front.', 'The gold collar over the upper back, plain mail with a leather strap below; no belly plate behind.', 'As the left side.'),
     'wolfrider/wolf': beast('the giant WOLF of the Wolfrider', parts('wolfrider', ['the Orc', 'a close cap', 'a short mantle', 'a sleeveless coat', 'bare green', 'in the RIGHT', 'on the LEFT']), 'the rider, his sword and shield'),
-    'titan-orc/beast': beast('the ancient LIZARD of the Titan of the Orcs', parts('titan-orc', ['the RIDER', 'on his head', 'a sleeveless', 'on his back', 'between the poles']) + '\n- where the rider sits the back is plain smooth folded hide with one broad leather girth', 'the rider, the banner, the poles and the skulls'),
     'gobshooter/views': f'''SUBJECT: turnaround sheet of the GOBSHOOTER, a giant crossbow on two wheels, for a 3D game model: the SAME machine four times, EMPTY, without its goblin.
 
 REFERENCE
@@ -104,7 +103,7 @@ if __name__ == '__main__':
     for k, t in P.items():
         u, n = k.split('/'); open(f'{W}/art/concepts/orcs/{u}/{n}-prompt.txt', 'w').write(f'T633 {u} {n}\n' + t); print(k, len(t))
 
-# Shared parts (T645): the Goblin Shaman wears his own things on the body of the Goblin; wolf and lizard are drawn bare, their tack apart.
+# Shared parts (T645): the Goblin Shaman wears his own things on the body of the Goblin; the wolf is drawn bare, his tack apart. The lizard of the Titan is the one of minotaurs/basilisk (T646): not drawn here.
 def change(name, *pairs):
     f = f'{os.path.dirname(os.path.abspath(__file__))}/{name}-prompt.txt'; t = open(f).read()
     for a, b in pairs:
@@ -116,4 +115,3 @@ change('goblin-shaman/views', ('Image 2 gives ONLY layout, pose and camera of th
        'Image 2 is the finished sheet of the common GOBLIN. The Shaman stands on EXACTLY THIS BODY: same height, head, face, ears, tusks, arms, hands, legs, feet and pose in each of the four figures, same places, same order. Only his clothes and his cap differ.'))
 change('wolfrider/wolf', ('- no saddle: only one raw hide with fur as a pad and one broad leather girth, and a thick leather strap round the neck of the wolf that the rider can hold; no bridle, no armour on the wolf',
        '- the wolf is completely BARE: only its own fur, no hide pad, no girth, no strap round the neck, no bridle, no armour'), ('his sword and shield.', 'his sword and shield, the hide pad, the girth and the neck strap.'))
-change('titan-orc/beast', ('with one broad leather girth', 'without any girth or strap'))
