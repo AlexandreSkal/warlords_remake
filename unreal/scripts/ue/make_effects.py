@@ -1,6 +1,6 @@
 """The materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
+the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxIce shards of ice (T662), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
 fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
@@ -235,8 +235,46 @@ def stone():
     matgraph.finish(m)
 
 
+def ice():
+    """Shards that form in the air, fly and break (T662). The card moves them all the way, like the rocks."""
+    m = matgraph.material(FOLDER + "M_FxIce")
+    m.set_editor_property("used_with_instanced_static_meshes", True)
+    m.set_editor_property("tangent_space_normal", False)
+    g = matgraph.Graph(m)
+    xy = g.node(unreal.MaterialExpressionTextureCoordinate)
+    zw = g.node(unreal.MaterialExpressionTextureCoordinate, coordinate_index=1)
+    place = g.hlsl(code("fx_ice_place.ush"), {
+        "XY": (xy, ""),
+        "ZW": (zw, ""),
+        "P": (g.node(unreal.MaterialExpressionWorldPosition,
+                     world_position_shader_offset=unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS), ""),
+        "Time": (g.node(unreal.MaterialExpressionTime), ""),
+        "Birth": (numbers(g, 0, 4), ""),
+        "Way": (numbers(g, 4, 4), ""),
+        "Life": (numbers(g, 8, 4), ""),
+        "Aim": (numbers(g, 12, 3), ""),
+        "Form": (numbers(g, 15, 2), ""),
+    }, {"return": 3})
+    g.out(place, MP.MP_WORLD_POSITION_OFFSET)
+    flat = g.hlsl(FLAT, {"UV": (xy, "")}, {"return": 3})
+    g.out(flat, MP.MP_NORMAL)
+    look = g.hlsl(code("fx_ice_look.ush"), {
+        "XY": (xy, ""),
+        "ZW": (zw, ""),
+        "Way": (flat, ""),
+        "Seed": (to_pixel(g, numbers(g, 15, 1)), ""),
+        "Deep": (g.vector("Deep", (0.05, 0.19, 0.36)), ""),
+        "Pale": (g.vector("Pale", (0.62, 0.82, 0.95)), ""),
+        "Glow": (g.scalar("Glow", 0.55), ""),
+    }, {"return": 3, "Light": 3})
+    g.out(look, MP.MP_BASE_COLOR)
+    g.out(look, MP.MP_EMISSIVE_COLOR, "Light")
+    g.out(g.scalar("Rough", 0.16), MP.MP_ROUGHNESS)
+    matgraph.finish(m)
+
+
 def shape(name, look):
-    """A mesh of scripts/blender/make_arrows.py or make_rocks.py."""
+    """A mesh of scripts/blender/make_arrows.py, make_rocks.py or make_ice.py."""
     task, ui = unreal.AssetImportTask(), unreal.FbxImportUI()
     for key, value in dict(import_mesh=True, import_as_skeletal=False, mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH,
                            import_materials=False, import_textures=False, import_animations=False).items():
@@ -277,7 +315,8 @@ trail()
 shaft(False)
 shaft(True)
 stone()
+ice()
 shock()
-for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone")):
+for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone"), ("SM_FxIce", "M_FxIce")):
     shape(each, wears)
 print("effects made")

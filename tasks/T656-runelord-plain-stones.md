@@ -1,7 +1,7 @@
 ---
 id: T656
 title: The RuneLord throws plain stones, and Doomstones is a volley at one target
-status: review
+status: done
 implementer: claude
 reviewer: claude
 branch: claude/T656-runelord-plain-stones
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at "Stones of the RuneLord" at /game/effects
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -49,3 +49,5 @@ front and none the one behind, unless the first stone kills him: "algo mais natu
 ## Review
 
 No independent critic ran.
+
+Approved by the owner on 2026-12-30 ("aprovado"); the six stones stay.

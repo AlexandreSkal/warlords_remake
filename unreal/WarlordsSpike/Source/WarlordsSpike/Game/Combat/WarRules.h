@@ -47,6 +47,7 @@ struct FWarArms
 	bool bDwarfOnFoot = false;
 	TSharedPtr<const FWarDeathBurst> Death; // null: it just dies
 	FName Dread;             // terror, fear, awe or chaos it spreads
+	float KillMana = 0.f;    // for each enemy unit it kills
 	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
 
 	/** From a unit's or a building's sheet; kept by its id. */
@@ -81,6 +82,9 @@ namespace WarRules
 {
 	/** A type as its sheet says it. */
 	WARLORDSSPIKE_API FWarFighter OnPaper(const FWarSheet& Sheet, bool bBuilding = false);
+
+	/** A row of missile-flight.json; null for none. */
+	WARLORDSSPIKE_API const FWarMissileKind* Missile(FName Kind);
 
 	/** What passes the armor: at least 1, or 0 when it is immune. */
 	WARLORDSSPIKE_API int32 Through(int32 Damage, int32 Armor);

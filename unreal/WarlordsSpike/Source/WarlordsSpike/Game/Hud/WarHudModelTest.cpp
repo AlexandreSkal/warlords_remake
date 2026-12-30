@@ -336,6 +336,16 @@ bool FWarHudStancesTest::RunTest(const FString&)
 	{
 		TestTrue(TEXT("their price is mana"), Stones->PriceText() == TEXT("30 mana") && Stones->Why == TEXT("Needs 10 mana more"));
 	}
+	UWarUnit* Red = Test.Unit(TEXT("red-mage"), 1, 900.f, 0.f);
+	UWarUnit* White = Test.Unit(TEXT("white-mage"), 1, 1200.f, 0.f);
+	UWarUnit* Black = Test.Unit(TEXT("black-mage"), 1, 1500.f, 0.f);
+	const TArray<FWarButton> Mages = WarHud::Spells(*Test.Match, {Red, White, Black});
+	TestEqual(TEXT("two for each mage"), Mages.Num(), 6);
+	for (const FWarButton& Card : Mages)
+	{
+		TestTrue(Card.Name + TEXT(" says what it does: ") + Card.Text, Card.Text.Len() > 20 && !Card.Text.Contains(TEXT("{")) && Card.PriceText().EndsWith(TEXT(" mana")));
+		TestEqual(Card.Name + TEXT(" has a key of its own"), Mages.FilterByPredicate([&](const FWarButton& Each) { return Each.Key == Card.Key; }).Num(), 1);
+	}
 	TestEqual(TEXT("his mana"), Value(WarHud::Panel(*Test.Match, 1, {Lord}), TEXT("Mana")), FString(TEXT("20 / 100")));
 	Test.Run(22.f);
 	TestTrue(TEXT("later he can"), Find(WarHud::Spells(*Test.Match, {Lord}), TEXT("doomstones"))->Why.IsEmpty());

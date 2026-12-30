@@ -706,6 +706,175 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	return true;
 }
 
+/** The spells of the mages of the Humans, two each (T662). */
+WAR_TEST(FWarCombatMageTest, "Combat.MageSpells")
+bool FWarCombatMageTest::RunTest(const FString&)
+{
+	constexpr int32 Fire = int32(EWarDamage::Fire);
+	struct FMageWorld : FCombatWorld
+	{
+		TMap<const UWarBody*, float> Lost;
+		TMap<const UWarBody*, double> When;
+		FMageWorld()
+		{
+			Match->OnHurt.AddLambda([this](UWarBody& Body, float Amount, UWarBody*) { Lost.FindOrAdd(&Body) += Amount; When.FindOrAdd(&Body) = Match->Seconds(); });
+		}
+		/** One who stands there and only does as he is told. */
+		UWarUnit* Mage(FName Type, float X = 0.f, float Y = 0.f, float Mana = 100.f)
+		{
+			UWarUnit* Made = Dummy(Type, 1, X, Y);
+			Combat.GiveMana(*Made, Mana);
+			return Made;
+		}
+		void Say(UWarUnit& Who, FName Spell)
+		{
+			FWarOrder Cast;
+			Cast.Kind = EWarOrder::Cast;
+			Cast.What = Spell;
+			Match->Order(Who.GetSide(), {&Who}, Cast, false);
+			FWarOrder Wait;
+			Wait.Kind = EWarOrder::Garrison;
+			Who.Give(Wait, true);
+		}
+	};
+	{
+		FMageWorld Test;
+		UWarUnit* Red = Test.Unit(TEXT("red-mage"), 1, 0.f, 0.f);
+		UWarUnit* White = Test.Unit(TEXT("white-mage"), 1, 300.f, 0.f);
+		UWarUnit* Black = Test.Unit(TEXT("black-mage"), 1, 600.f, 0.f);
+		TestTrue(TEXT("mana at the start"), FMath::RoundToInt32(Test.Combat.Mana(*Red)) == 20 && FMath::RoundToInt32(Test.Combat.Mana(*White)) == 25 && FMath::RoundToInt32(Test.Combat.Mana(*Black)) == 25);
+		TestTrue(TEXT("they cast by themselves"), Red->Stance == EWarStance::Magic && White->Stance == EWarStance::Magic && Black->Stance == EWarStance::Magic);
+		Test.Run(100.f);
+		TestTrue(TEXT("and at most"), Test.Combat.Mana(*Red) == 40.f && Test.Combat.Mana(*White) == 50.f && Test.Combat.Mana(*Black) == 50.f);
+	}
+	{
+		FMageWorld Test; // White: Heal Group
+		UWarUnit* White = Test.Mage(TEXT("white-mage"));
+		UWarUnit* Hurt = Test.Dummy(TEXT("pikeman"), 1, 900.f, 0.f, 300.f);
+		UWarUnit* Little = Test.Dummy(TEXT("pikeman"), 1, 0.f, 900.f, 300.f);
+		UWarUnit* Far = Test.Dummy(TEXT("pikeman"), 1, 2200.f, 0.f, 300.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, -900.f, 0.f, 300.f);
+		Test.Say(*White, TEXT("heal-group"));
+		Test.Run(0.2f);
+		TestTrue(TEXT("with nobody hurt he keeps his mana"), Test.Combat.Mana(*White) >= 50.f);
+		Hurt->Hits = Far->Hits = Foe->Hits = 100.f;
+		Little->Hits = 290.f;
+		Test.Say(*White, TEXT("heal-group"));
+		Test.Run(0.2f);
+		TestTrue(TEXT("100 hits for a friend"), FMath::IsNearlyEqual(Hurt->Hits, 200.f, 1.f));
+		TestEqual(TEXT("never above all he can have"), Little->Hits, 300.f);
+		TestTrue(TEXT("none far away and none for an enemy"), Far->Hits < 105.f && Foe->Hits < 105.f);
+		TestTrue(TEXT("it costs 40"), Test.Combat.Mana(*White) < 11.f);
+	}
+	{
+		FMageWorld Test; // White: Cure
+		UWarUnit* White = Test.Mage(TEXT("white-mage"), 0.f, 0.f);
+		UWarUnit* Afraid = Test.Dummy(TEXT("dwarf-infantry"), 1, -900.f, 0.f);
+		UWarUnit* Beast = Test.Dummy(TEXT("daemon"), 2, -2300.f, 0.f); // chaos, and too far from the mage
+		Test.Until([&] { return !Test.Combat.Dread(*Afraid).IsNone(); }, 200.f);
+		Test.Say(*White, TEXT("cure"));
+		Test.Run(0.3f);
+		TestTrue(TEXT("he is himself again"), Test.Combat.Dread(*Afraid).IsNone());
+		TestTrue(TEXT("it costs 30"), Test.Combat.Mana(*White) < 21.f);
+		Test.Run(20.f);
+		TestTrue(TEXT("and stays so for a while beside the Daemon"), Test.Combat.Dread(*Afraid).IsNone() && Beast->IsAlive());
+	}
+	{
+		FMageWorld Test; // Red: Ring of Fire
+		UWarUnit* Red = Test.Mage(TEXT("red-mage"));
+		UWarUnit* Close = Test.Dummy(TEXT("pikeman"), 2, 300.f, 0.f);
+		UWarUnit* Edge = Test.Dummy(TEXT("pikeman"), 2, -1100.f, 0.f);
+		UWarUnit* Behind = Test.Dummy(TEXT("pikeman"), 2, 420.f, 0.f);
+		UWarUnit* Out = Test.Dummy(TEXT("pikeman"), 2, 0.f, 1700.f);
+		UWarUnit* Friend = Test.Dummy(TEXT("pikeman"), 1, 0.f, 300.f);
+		Test.Say(*Red, TEXT("ring-of-fire"));
+		Test.Run(2.f);
+		const float Whole = WarRules::Through(120, Test.Combat.Fighter(*Close).Armor[Fire]);
+		TestTrue(TEXT("120 fire damage before the armor, once for each"), Whole > 0.f && Test.Lost.FindRef(Close) == Whole && Test.Lost.FindRef(Edge) == Whole && Test.Lost.FindRef(Behind) == Whole);
+		TestTrue(TEXT("it runs outwards from him"), Test.When.FindRef(Edge) > Test.When.FindRef(Close) + 0.2);
+		TestTrue(TEXT("only 6 cells, and no friend"), Test.Lost.FindRef(Out) == 0.f && Test.Lost.FindRef(Friend) == 0.f && Test.Lost.FindRef(Red) == 0.f);
+		TestTrue(TEXT("it costs 40"), Test.Combat.Mana(*Red) < 3.f);
+	}
+	{
+		FMageWorld Test; // Red: Resist Fire
+		UWarUnit* Red = Test.Mage(TEXT("red-mage"));
+		UWarUnit* Friend = Test.Dummy(TEXT("pikeman"), 1, 600.f, 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("pikeman"), 2, 600.f, 600.f);
+		UWarUnit* Other = Test.Mage(TEXT("red-mage"), 900.f, 300.f);
+		Other->SetSide(2);
+		const int32 Usual = Test.Combat.Fighter(*Friend).Armor[Fire];
+		Test.Say(*Red, TEXT("resist-fire"));
+		Test.Run(0.2f);
+		TestTrue(TEXT("fire does nothing to friends"), Test.Combat.Fighter(*Friend).Armor[Fire] == 9 && Test.Combat.Fighter(*Red).Armor[Fire] == 9);
+		TestEqual(TEXT("enemies burn as ever"), Test.Combat.Fighter(*Foe).Armor[Fire], Usual);
+		Test.Say(*Other, TEXT("ring-of-fire"));
+		Test.Run(2.f);
+		TestTrue(TEXT("nor a ring of the enemy"), Test.Lost.FindRef(Friend) == 0.f && Test.Combat.Mana(*Other) < 3.f);
+		Test.Run(115.f);
+		TestEqual(TEXT("for two minutes"), Test.Combat.Fighter(*Friend).Armor[Fire], 9);
+		Test.Run(5.f);
+		TestEqual(TEXT("and no longer"), Test.Combat.Fighter(*Friend).Armor[Fire], Usual);
+	}
+	{
+		FMageWorld Test; // Black: Hand of Ice
+		UWarUnit* Black = Test.Mage(TEXT("black-mage"));
+		UWarUnit* Front = Test.Dummy(TEXT("dwarf-infantry"), 2, 700.f, 0.f);
+		UWarUnit* Behind = Test.Dummy(TEXT("dwarf-infantry"), 2, 1100.f, 0.f);
+		UWarUnit* Side = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1200.f);
+		UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, -2000.f, 0.f);
+		const float One = WarRules::Through(30, Test.Combat.Fighter(*Front).Armor[int32(EWarDamage::Magic)]);
+		Test.Say(*Black, TEXT("hand-of-ice"));
+		Test.Run(0.3f);
+		TestTrue(TEXT("the shards form before they fly"), Test.Missiles.InTheAir().IsEmpty() && Test.Lost.IsEmpty() && Test.Combat.Mana(*Black) < 31.f);
+		Test.Run(2.f);
+		TestEqual(TEXT("one for each, and the first on its way takes it"), Test.Lost.FindRef(Front), One * 2.f);
+		TestTrue(TEXT("so none for the one behind"), Test.Lost.FindRef(Behind) == 0.f);
+		TestTrue(TEXT("one to the side, none beyond 8 cells"), Test.Lost.FindRef(Side) == One && Test.Lost.FindRef(Far) == 0.f);
+	}
+	{
+		FMageWorld Test; // Black: Drain Mana, and what a kill gives him
+		UWarUnit* Black = Test.Mage(TEXT("black-mage"));
+		UWarUnit* Lord = Test.Dummy(TEXT("runelord"), 2, 1500.f, 0.f);
+		UWarUnit* Friend = Test.Mage(TEXT("white-mage"), 0.f, 600.f);
+		Test.Combat.GiveMana(*Lord, 60.f); // 80
+		Test.Say(*Black, TEXT("drain-mana"));
+		Test.Run(0.2f);
+		TestTrue(TEXT("50 mana less"), FMath::IsNearlyEqual(Test.Combat.Mana(*Lord), 30.f, 1.f));
+		TestTrue(TEXT("a friend keeps his"), Test.Combat.Mana(*Friend) >= 50.f);
+		const float Had = Test.Combat.Mana(*Black);
+		TestTrue(TEXT("it costs 20 and gives none"), FMath::IsNearlyEqual(Had, 30.f, 1.f));
+		UWarUnit* Falls = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, -900.f);
+		Falls->Hurt(1000000.f, Black);
+		TestTrue(TEXT("5 for each he kills"), FMath::IsNearlyEqual(Test.Combat.Mana(*Black), Had + 5.f, 0.1f));
+		Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, -900.f)->Hurt(1000000.f, Friend);
+		TestTrue(TEXT("none for another"), FMath::IsNearlyEqual(Test.Combat.Mana(*Black), Had + 5.f, 0.1f));
+	}
+	// By themselves
+	const auto Alone = [&](const TCHAR* What, FName Type, TFunctionRef<void(FMageWorld&, UWarUnit&)> Prepare, bool bCasts)
+	{
+		FMageWorld Test;
+		UWarUnit* Mage = Test.Unit(Type, 1, 0.f, 0.f);
+		Mage->Hits = Mage->MaxHits = 100000.f;
+		Test.Combat.GiveMana(*Mage, 100.f);
+		Prepare(Test, *Mage);
+		const float Full = Test.Combat.Mana(*Mage);
+		float Least = Full;
+		for (int32 Index = 0; Index < 30; ++Index) { Test.Run(0.1f); Least = FMath::Min(Least, Test.Combat.Mana(*Mage)); }
+		TestEqual(What, Least < Full - 15.f, bCasts);
+	};
+	const auto Hurt = [](float Lacks) { return [Lacks](FMageWorld& Test, UWarUnit&) { Test.Dummy(TEXT("pikeman"), 1, 600.f, 0.f, 300.f)->Hits -= Lacks; }; };
+	const auto Foes = [](int32 Count, float Away) { return [=](FMageWorld& Test, UWarUnit&) { for (int32 Index = 0; Index < Count; ++Index) { Test.Dummy(TEXT("dwarf-infantry"), 2, Away, (Index - 1) * 200.f); } }; };
+	Alone(TEXT("White: a friend lacks 100"), TEXT("white-mage"), Hurt(100.f), true);
+	Alone(TEXT("not for a scratch"), TEXT("white-mage"), Hurt(20.f), false);
+	Alone(TEXT("Red: three within 4 cells"), TEXT("red-mage"), Foes(3, 600.f), true);
+	Alone(TEXT("not two"), TEXT("red-mage"), Foes(2, 600.f), false);
+	Alone(TEXT("Red: somebody who throws fire"), TEXT("red-mage"), [](FMageWorld& Test, UWarUnit&) { Test.Dummy(TEXT("red-mage"), 2, 1300.f, 0.f); }, true);
+	Alone(TEXT("Black: three within 6 cells"), TEXT("black-mage"), Foes(3, 1000.f), true);
+	Alone(TEXT("not two either"), TEXT("black-mage"), Foes(2, 1000.f), false);
+	Alone(TEXT("Black: one with mana"), TEXT("black-mage"), [](FMageWorld& Test, UWarUnit&) { Test.Combat.GiveMana(*Test.Dummy(TEXT("runelord"), 2, 1000.f, 0.f), 50.f); }, true);
+	return true;
+}
+
 /** At 60 frames a second a step of the rules is three frames long: each frame plays a third of the units (T368). */
 WAR_TEST(FWarCombatSpreadTest, "Combat.Spread")
 bool FWarCombatSpreadTest::RunTest(const FString&)

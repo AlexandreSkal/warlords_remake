@@ -1276,6 +1276,10 @@ timed by itself.
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
   `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- Spells of the mages (T662): rules in `UWarCombat::Cast` from `content/mechanics/spellcaster.json`; looks in `UWarSpells` (`Effects/WarSpells.h`), which hears
+  `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
+  moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next
+  spells: rows of `Magic` wisps look like beads. Scenes `heal-group`, `cure`, `ring-of-fire`, `resist-fire`, `hand-of-ice`, `drain-mana`.
 - New level (T657): `UWarExperience::OnLevel`, `UWarEffects::Ascend`: stain `GoldLight` (kind 5 of `fx_stain.ush`) and motes. Scene `level`.
 - `arrows-slow` and `arrows-wall` are scenes too. `LOOK_FPS=60` films what is fast.
 - Cost: 0.02 ms a frame of the game thread with 400 units fighting (`time_battle.sh`, column

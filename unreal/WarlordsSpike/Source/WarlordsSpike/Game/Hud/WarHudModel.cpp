@@ -68,7 +68,22 @@ namespace
 		return FName::NameToDisplayString(StaticEnum<EWarStance>()->GetNameStringByValue(int64(Stance)), false);
 	}
 
-	/** The rows of the spells of units: Unit, Spell, Mana, Damage, Radius. */
+	/** What a spell does, in words: {0} its points, {1} its radius in metres, {2} its stones, {3} its minutes. */
+	FString SpellText(FName Spell, const TArray<FString>& Row)
+	{
+		static const TMap<FName, FString> Texts = {
+			{TEXT("doomstones"), TEXT("Lifts {2} stones and hurls them at the nearest enemy within {1} m. Each does {0} damage to the first it meets")},
+			{TEXT("stonecall"), TEXT("Calls a creature to fight at his side. It takes room in the army")},
+			{TEXT("heal-group"), TEXT("Heals {0} hits of each friend within {1} m")},
+			{TEXT("cure"), TEXT("Frees friends within {1} m from terror, awe and chaos, and guards them for a while")},
+			{TEXT("ring-of-fire"), TEXT("Fire rolls outwards {1} m and does {0} damage to each enemy it passes")},
+			{TEXT("resist-fire"), TEXT("Friends within {1} m take no damage from fire for {3} minutes")},
+			{TEXT("hand-of-ice"), TEXT("Throws a shard of ice at each enemy within {1} m. Each does {0} damage to the first it meets")},
+			{TEXT("drain-mana"), TEXT("Takes {0} mana from each enemy within {1} m who has any")}};
+		return FString::Format(*Texts.FindRef(Spell), {Row[3], FString::Printf(TEXT("%.0f"), FCString::Atof(*Row[4]) * War::Cell / 100.f), Row[5], FString::Printf(TEXT("%.0f"), FCString::Atof(*Row[6]) / 60.f)});
+	}
+
+	/** The rows of the spells of units: Unit, Spell, Mana, Points, Radius, Stones, Seconds. */
 	void EachSpell(FName Unit, TFunctionRef<void(const TArray<FString>&)> Do)
 	{
 		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells")))
@@ -774,12 +789,11 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
 			{
 				return;
 			}
-			const int32 Damage = FCString::Atoi(*Row[3]);
 			FWarButton& Card = Cards.AddDefaulted_GetRef();
 			Card.Id = Spell;
 			Card.Name = FName::NameToDisplayString(Row[1], false);
 			Card.OtherPrice = Row[2] + TEXT(" mana");
-			Card.Text = Damage ? FString::Printf(TEXT("Lifts %s stones and hurls them at the nearest enemy within %.0f m. Each does %d damage to the first it meets"), *Row[5], FCString::Atof(*Row[4]) * War::Cell / 100.f, Damage) : FString(TEXT("Calls a creature to fight at his side. It takes room in the army"));
+			Card.Text = SpellText(Spell, Row);
 			const UWarUnit* By = Caster(Match, Selection, Spell);
 			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
 			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();

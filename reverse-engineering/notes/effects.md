@@ -94,9 +94,6 @@ The 24 units with a file in `unreal/units/` on 2026-12-29, besides the hero.
 
 | Unit | Missing | The rule is in the match |
 |---|---|---|
-| White Mage | Cure, Heal Group | no |
-| Red Mage | Ring of Fire, Resist Fire | no |
-| Black Mage | Hand of Ice, Drain Mana | no |
 | Harpy | poison on the victim, Drain Mana | no |
 | Daemon | summoning of Imps, souls it devours, its aura of Chaos | no; the aura as fear, not checked |
 | Firebat | fire of its bite (damage of fire; WBC2 shows nothing) | yes, the damage |
@@ -106,7 +103,7 @@ The 24 units with a file in `unreal/units/` on 2026-12-29, besides the hero.
 
 1. RuneLord, both spells: made (T640, T656; Doomstones by a rule of our own).
 2. Gaining a level: made (T657).
-3. The mages of the Humans, two spells each, together with their rules.
+3. The mages of the Humans, two spells each, with their rules: made (T662).
 4. Harpy (poison, Drain Mana), then Daemon (summoning, souls).
 5. With each race that comes into the game, by family, so that one effect serves many: spear (Barbarian),
    silver arrow (High Elves, Fey), blue bolt (8 units), lightning in other colours (10 units), then

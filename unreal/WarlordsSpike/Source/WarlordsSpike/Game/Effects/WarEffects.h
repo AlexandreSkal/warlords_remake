@@ -13,7 +13,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /** What a puff is made of; M_FxPuff draws each its own way. */
-enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam, Magic };
+enum class EWarPuff : uint8 { Fire, Smoke, Dust, Blood, Spark, Jet, Lick, Orb, Bolt, Glow, Billow, Beam, Magic, Frost, Ribbon, Veil };
 
 /** What lies on the ground; M_FxStain draws each its own way. */
 enum class EWarStain : uint8 { Blood, Scorch, Dent, Light, BlueLight, GoldLight };
@@ -27,13 +27,18 @@ enum class EWarBlood : uint8 { Red, Black, Green };
 /** The colour of what a mage throws; the material knows it by its number (T607). */
 enum class EWarMagic : uint8 { Blue, White, Black };
 
+/** The colour of the light of a spell; the material knows it by its number (T662). */
+enum class EWarGlow : uint8 { Blue, Gold, Violet, Ember, White };
+
 /** One puff as it is born. A Jet is a whole breath, from its first flame to the last: Speed is its way in cm, Falls how
  * many seconds it pours and Strength its length in parts of the 8 m its film shows. A Billow is a ball of fire that boils and turns to smoke.
  * A Lick is a flame that climbs from At, twice as tall as Size, carried on at Speed.
  * A Beam is lightning that stands from At to At + Speed, straight as a rod, for as long as it lives.
  * A Bolt is one flash of lightning from At to At + Speed, on a card Size wide. An Orb is a ball of it, a Glow only its light; an Orb of Strength 2 bursts.
  * Magic is a glowing wisp; its Strength is its EWarMagic and, behind the point, how strong it is.
- * A Spark of Strength 2 is blue. The graphics card does the rest until it is gone. */
+ * Frost is cold mist, which hardly shines. A Ribbon is one piece of a thread of light from At to At + Speed, Size wide when it is born
+ * and Grown at its end; a Veil is light that stands Size wide and Grown high round a body with its feet at At. The Strength of both is its
+ * EWarGlow and, behind the point, how strong it is. A Spark of Strength 2 is blue. The graphics card does the rest until it is gone. */
 struct FWarPuff
 {
 	EWarPuff Kind = EWarPuff::Smoke;
@@ -98,6 +103,8 @@ public:
 	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
 	/** Where the magic of a mage strikes. */
 	void Flare(const FVector& At, EWarMagic Colour, float Size = 1.f);
+	/** A light that goes out by itself; Strength 1 is that of a Titan's blow. */
+	void Flash(const FVector& At, float Seconds, float Strength, const FLinearColor& Colour);
 	/** Somebody has gained a level: a pool of warm light round his feet and motes that rise from it (T657). */
 	void Ascend(const UWarUnit& Unit);
 	/** Where a stone comes down. */

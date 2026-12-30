@@ -291,6 +291,49 @@
       ],
       "games": {}
     },
+    "mage-spells": {
+      "name": "Spells of the mages of the Humans",
+      "state": "made",
+      "units": [
+        "humans/white-mage",
+        "humans/red-mage",
+        "humans/black-mage"
+      ],
+      "tells": "Who cast, whom it helps or hurts, and how far it reaches.",
+      "ours": [
+        "Each spell begins at the mage and goes from him to whom it works on.",
+        "White Mage. Heal Group: light flies to each wounded friend and rises round him. Cure: white rays out of the ground, and a dark smoke leaves him.",
+        "Red Mage. Ring of Fire: a wave of flames rolls outwards 12 m, hurts when it arrives and leaves the ground scorched. Resist Fire: a warm veil, then a few embers on the unit as long as it is protected.",
+        "Black Mage. Hand of Ice: shards form beside him, fly and burst on the first one in their way. Drain Mana: a violet thread takes hold of the victim and his blue light is drawn out of him and lost."
+      ],
+      "clips": [
+        {
+          "file": "heal-group",
+          "label": "White: Heal Group"
+        },
+        {
+          "file": "cure",
+          "label": "White: Cure, on the three of six who are afraid"
+        },
+        {
+          "file": "ring-of-fire",
+          "label": "Red: Ring of Fire"
+        },
+        {
+          "file": "resist-fire",
+          "label": "Red: Resist Fire"
+        },
+        {
+          "file": "hand-of-ice",
+          "label": "Black: Hand of Ice, on two files of three"
+        },
+        {
+          "file": "drain-mana",
+          "label": "Black: Drain Mana, on two RuneLords"
+        }
+      ],
+      "games": {}
+    },
     "magic": {
       "name": "Spells and hero abilities",
       "state": "idea",
