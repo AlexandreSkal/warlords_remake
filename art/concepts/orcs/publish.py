@@ -64,8 +64,7 @@ def main():
         if os.path.exists(src('views')):
             d = out + '/views'; r = 'Four sides compared with the sheet and with each other'
             if u == 'gobshooter':
-                cut(src('views'), d, 'figures', 'left', 'front', 'back', 'top', '--rows', '--free'); Image.open(d + '/left.png').transpose(Image.FLIP_LEFT_RIGHT).save(d + '/right.png')
-                put('views/body', fours(d) + [d + '/top.png'], None, 'concept/character@v001', 'Right side: the left one mirrored; the machine is symmetrical')
+                cut(src('views'), d, 'figures', 'left', 'front', 'back', 'top', '--rows', '--free'); put('views/body', [f'{d}/{n}.png' for n in ('front', 'left', 'back', 'top')], None, 'concept/character@v001', 'No right side: it is the left one mirrored but for the crank, which is only on the left. Its goblin is the Goblin')
             elif u == 'bone-walls':
                 cut(src('views'), d, 'figures', 'block-front', 'wall-front', 'wall-end', 'block-side'); put('views/body', [f'{d}/{n}.png' for n in ('block-front', 'wall-front', 'wall-end', 'block-side')], None, 'concept/character@v001', r)
             elif b: cut(src('views'), d, 'figures', *four('views')); put('views/body', fours(d), None, 'concept/character@v001', r)
