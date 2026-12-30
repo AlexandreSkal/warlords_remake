@@ -68,6 +68,9 @@ def swing(U, rig, mesh, last, loop, body, clear=.014, first=None):
             at = at + L * np.array((math.cos(A[f, i]), math.sin(A[f, i])))
     if not loop:                                                                         # and it begins to fold in time, not all at once
         for f in range(last - 1, 0, -1): A[f - 1] = np.maximum(np.minimum(A[f - 1], A[f] + .20), np.minimum(need[f - 1], A[f - 1]))
+        for f in range(last - 2, -1, -1):                                                # when he lies still, so does it
+            if np.abs(want[f] - want[-1]).max() > .01: break
+            A[f] = A[-1]
     for f in range(1, last + 1):
         t = A[f - 1]; before = 0.
         for i, b in enumerate(N):

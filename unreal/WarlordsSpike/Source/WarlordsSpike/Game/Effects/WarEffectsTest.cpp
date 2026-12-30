@@ -356,6 +356,72 @@ bool FWarEffectsSpellsTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarEffectsShamanTest, "Effects.Shaman")
+bool FWarEffectsShamanTest::RunTest(const FString&)
+{
+	const FBloodSet Level(1);
+	FEffectsWorld Test;
+	const UWarSpells& Spells = *Test.World->GetSubsystem<UWarSpells>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	const auto Say = [&](UWarUnit& Who, FName Spell)
+	{
+		Combat.GiveMana(Who, 100.f);
+		FWarOrder Cast;
+		Cast.Kind = EWarOrder::Cast;
+		Cast.What = Spell;
+		Test.Match->Order(Who.GetSide(), {&Who}, Cast, false);
+		Test.Run(0.15f);
+	};
+	const auto Still = [&](FName Type, int32 Side, float X, float Y = 0.f)
+	{
+		UWarUnit* Made = Test.Unit(Type, Side, X, Y);
+		Made->Hits = Made->MaxHits = 100000.f;
+		Made->Stance = EWarStance::StandGround;
+		return Made;
+	};
+	UWarUnit* Shaman = Still(TEXT("goblin-shaman"), 1, 0.f);
+	UWarUnit* Orc = Still(TEXT("orc"), 1, 0.f, 500.f);
+	Say(*Shaman, TEXT("berserker"));
+	TestEqual(TEXT("embers fly to him and to his friend"), Spells.Strands(), 2);
+	Test.Run(1.f);
+	TestTrue(TEXT("and the rage stays on them"), Spells.Strands() == 0 && Spells.Raging() == 2 && Combat.Berserk(*Orc) && Spells.Warded() == 0);
+	Say(*Shaman, TEXT("berserker"));
+	Test.Run(1.f);
+	TestEqual(TEXT("once, however often it is cast"), Spells.Raging(), 2);
+	Orc->Hurt(1000000.f, nullptr);
+	Test.Run(0.2f);
+	TestEqual(TEXT("not on the dead"), Spells.Raging(), 1);
+	Test.Run(181.f);
+	TestEqual(TEXT("and not after it is over"), Spells.Raging(), 0);
+
+	Say(*Shaman, TEXT("light-darkness"));
+	TestEqual(TEXT("a light of the sky stands over him"), Test.Effects.Stains(EWarStain::GoldLight), 1);
+	Test.Run(3.f);
+	TestEqual(TEXT("for a moment"), Test.Effects.Stains(EWarStain::GoldLight), 0);
+
+	UWarUnit* Near = Still(TEXT("dwarf-infantry"), 2, 900.f);
+	Still(TEXT("dwarf-infantry"), 2, -900.f);
+	const int32 Marks = Test.Scorched();
+	Say(*Shaman, TEXT("lightning"));
+	TestEqual(TEXT("a bolt from the sky for each enemy, and its mark"), Test.Scorched(), Marks + 2);
+	TestEqual(TEXT("nothing flies from him to them"), Spells.Strands(), 0);
+
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 10.f);
+	if (TestFalse(TEXT("he throws magic"), Missiles.InTheAir().IsEmpty()))
+	{
+		const FWarShot& Shot = Missiles.InTheAir()[0];
+		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D(), First = Test.Effects.Drawn(Shot, 0.f) - Shot.From;
+		TestTrue(TEXT("which is seen to leave the head of his staff"), (First | Way) > 90.f && FMath::Abs(First.Z) < 80.f);
+		TestTrue(TEXT("and to strike where it does"), Test.Effects.Drawn(Shot, Shot.Seconds).Equals(Shot.At(Shot.Seconds), 1.f));
+		FWarShot Close = Shot;
+		Close.To = Close.From + Way * 60.f;
+		TestTrue(TEXT("never beyond one who stands close"), ((Test.Effects.Drawn(Close, 0.f) - Close.From) | Way) <= 60.f);
+	}
+	(void)Near;
+	return true;
+}
+
 WAR_TEST(FWarEffectsLevelTest, "Effects.Level")
 bool FWarEffectsLevelTest::RunTest(const FString&)
 {
