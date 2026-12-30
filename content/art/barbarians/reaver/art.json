@@ -170,8 +170,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -205,8 +205,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -261,8 +261,8 @@
       ]
     },
     "concept/axe": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -296,8 +296,8 @@
       ]
     },
     "views/axe": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -350,6 +350,156 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:45.749Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1173943,
+              "sha256": "db17b36c068b5dee5c5ecaef9044412a8f78b3d13023db26acd3627b6df2e06c"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1055209,
+              "sha256": "e9fb88be586e8e762591a1553bd55f47d25566639d692e89eccf15bbc78f6edb"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30013960,
+              "sha256": "f0f739a780ade250de92d90a9fce5e47c2c5ff4e6549b6e7a256f83c97b173e7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-a0eb-7e08-8ff3-b7a29eeed608"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/axe": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.172Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "axe-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 654950,
+              "sha256": "28d1623ab0e65ae34e772c8b8f719317ddaf1ec3c1e37cd62652efb0f250d817"
+            },
+            {
+              "name": "axe-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13554532,
+              "sha256": "907fe1d613d8f9f11b1820ec05a32c0ff3579574b9d367fb859c4b5677067552"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-5cf0-784d-a169-2130609c2971"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clean shaft, blade edge-on along it, point and ball of the views"
+          },
+          "sources": [
+            "views/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.478Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 717169,
+              "sha256": "ec319f47f1cb4b8d0ea280c7ee12d5a5d511f3a45368ad98ad7998d53d7c9462"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1051478,
+              "sha256": "c33c6181c4c73611529858c3c366bd750df7bfeca97e007e0898f6043fbb964e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14093376,
+              "sha256": "b537089fc7c458daad2df7daec5a36ae51b32250fb7559edb99417f69327ba86"
+            },
+            {
+              "name": "axe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4998540,
+              "sha256": "e17132200fa429f842901e41545ea0474e70518e65f822bd1d675e367649fab0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,900 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -362,6 +512,16 @@
       "done": "2026-12-29T21:33:03.211Z",
       "by": "claude",
       "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:28.468Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:28.546Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }

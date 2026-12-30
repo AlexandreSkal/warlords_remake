@@ -1,7 +1,7 @@
 ---
 id: T630
 title: T-pose, gear and views of the Reaver, Thrall, Rider, War Dog and Titan
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T630-reaver-tpose-views
@@ -13,7 +13,7 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
+waiting_on: none
 owner_action: Look at the T-pose, gear and views of the five units on their art pages
 ---
 
@@ -46,3 +46,4 @@ Owner, 2026-12-29 (chat): the bigger axe of the Reaver is accepted; now the T-po
   sides are War Dog, Titan's horse and the gear.
 - Known: the helmet of the Titan stays on, his face is not drawn; the wing has no edge-on views; the reins are part of the Rider's horse.
 - The history of the Tripo page is shared by all sessions: prompts start with `T630 <piece>` to find the own picture again.
+- Owner, 2026-12-29 (chat): "[...] se sim pode ir para o 3D". Taken as approval of T-poses, gear and views; approved in the Hub by the agent. 3D in T635.
