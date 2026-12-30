@@ -54,9 +54,17 @@ on_front, on_apron, on_side = cut(front, 360, 1060, 0, 540, 1.5, 0, 0), cut(fron
 on_leather, on_gem = cut(back, 700, 930, 885, 1062, 1.5, 1060, 1100), cut(front, 675, 727, 846, 942, 3, 1790, 600)
 
 sheet[1100:1366, 1060:1405] *= np.array([.52, .46, .42], np.float32)                                        # the back of the apron: the leather of his jerkin, dark as the front
-rough = np.random.default_rng(1).uniform(.55, 1.45, (2 * 27, 452, 1)); sheet[:2 * 27, 1060:1512] = np.apply_along_axis(lambda v: np.convolve(v, np.ones(5) / 5, 'same'), 1, np.array([.150, .098, .072]) * rough)      # over the first bone the drawing has the edge of the buckle
+rough = np.random.default_rng(1).uniform(.55, 1.45, (2 * 36, 452, 1)); sheet[:2 * 36, 1060:1512] = np.apply_along_axis(lambda v: np.convolve(v, np.ones(5) / 5, 'same'), 1, np.array([.150, .098, .072]) * rough)      # over the first bone the drawing has the edge of the buckle
 
-on_nape, on_side_ = cut(back, 670, 945, 580, 780, 2, 1060, 1400), cut(front, 560, 840, 500, 780, 1.5, 1620, 1400)
+def strands(w=560, h=420):
+    """Grey hair as in the views, darker at the root: drawn here, for theirs has the blue of the back between the locks."""
+    g = np.random.default_rng(7); t = np.linspace(0, 1, h)[:, None]; u = np.arange(w)[None]; v = np.full((h, w), .15, np.float32)
+    for x, wide, light, bow, turn in zip(g.uniform(0, w, 330), g.uniform(1.3, 4.2, 330), np.sort(g.uniform(.20, .64, 330)) * g.uniform(.8, 1.15, 330), g.normal(0, 7, 330), g.uniform(0, 6, 330)):
+        d = (u - x - bow * np.sin(t * 3.5 + turn) + w / 2) % w - w / 2; k = np.exp(-.5 * (d / wide) ** 2) * np.interp(t, [0, .06, 1], [.4, 1, 1]); v += (light * (1 - .35 * abs(d) / wide * (d > 0)) - v) * np.clip(k, 0, 1) ** .8
+    return (np.clip(v, .08, .7) * np.interp(t, [0, .12, .35], [.45, .7, 1.]))[..., None] * np.array([1.04, 1., .93])
+
+
+put(strands(), 1060, 1400); on_hair = lambda u, t: ((1064 + 552 * u) / SIZE, 1 - (1404 + 410 * t) / SIZE)
 
 
 def feather(pic, tip, base, half, wide=None):
@@ -214,17 +222,54 @@ def crystal(fine):
     c = lambda p: on_gem(701 + p[1] * UNIT * .85, min(max(548 + (.38 - p[2]) * UNIT, 856), 934)); Q = [(0, 1 + i, 1 + (i + 1) % m) for i in range(m)] + [(m + 1, 1 + (i + 1) % m, 1 + i) for i in range(m)]; add(fine, P, Q, [[c(P[i]) for i in f] for f in Q])
 
 
+def cast(p, d): h = TREE.ray_cast(Vector(p), Vector(d))[0]; return np.array(h) if h else None
+def smooth(a, k):
+    """Along the first axis, the ends held."""
+    if k < 1: return a
+    w = np.exp(-.5 * (np.arange(-3 * k, 3 * k + 1) / k) ** 2); w /= w.sum(); return np.apply_along_axis(lambda v: np.convolve(np.pad(v, 3 * k, 'edge'), w, 'valid'), 0, a)
+
+
+def drape(roots, tips, up, n, k):
+    """Lines of hair from roots to tips, lifted along `up` (one for each line) over what lies below, evenly beside each other; the first part stays hidden under what covers the root."""
+    T = np.linspace(0, 1, n + 1); L = roots[:, None] * (1 - T)[None, :, None] + tips[:, None] * T[None, :, None]; h = np.zeros(L.shape[:2])
+    for i in range(len(L)):
+        for j, t in enumerate(T):
+            if t < .2: continue
+            near = [L[i, j]] if k else [L[i, j] * (1 - a - b) + L[min(max(i + di, 0), len(L) - 1), j] * a + L[i, min(max(j + dj, 0), n)] * b for di in (-1, 1) for dj in (-1, 1) for a in (0, .25, .5) for b in (0, .25, .5)]      # wide faces look for lumps between their corners too
+            far = .032 + .020 * (up[i][0] < -.6); high = [np.clip((q - v) @ up[i], -.03, far) for v in [L[i, j]] + near for q in [cast(v + up[i] * far, -up[i])] if q is not None]; h[i, j] = min(max(high), high[0] + .010) if high else 0
+    if k: h = np.max([np.roll(h, d, 0) if d == 0 else np.concatenate([h[max(d, 0):], np.repeat(h[-1:], d, 0)]) if d > 0 else np.concatenate([np.repeat(h[:1], -d, 0), h[:d]]) for d in range(-k // 2, k // 2 + 1)], 0)
+    h = smooth(h, k) + (.005 if k else .006) * (T > .2) * (1 - .5 * T); return L + h[..., None] * up[:, None]
+
+
+def lock(fine, lines, away, u0, u1, under=True):
+    """A closed mass of hair over some lines with the same number of points: outside and underside share the border. away: where each line looks."""
+    m, n = len(lines), len(lines[0]) - 1; T = np.linspace(0, 1, n + 1); P = np.array(lines); N = np.zeros_like(P)
+    for i in range(m):
+        for j in range(n + 1): c = np.cross(P[min(i + 1, m - 1), j] - P[max(i - 1, 0), j], P[i, min(j + 1, n)] - P[i, max(j - 1, 0)]); c /= max(np.linalg.norm(c), 1e-9); N[i, j] = c if c @ (np.array(away[i]) + (0, 0, .5)) > 0 else -c
+    inner = np.array([0 < i < m - 1 for i in range(m)]); ridge = np.random.default_rng(3).normal(size=m) * .0012 * fine
+    top = P + N * ((np.sin(np.pi * np.clip(T * .9 + .08, 0, 1)) * .0055 + ridge[:, None] * T) * inner[:, None])[..., None]; low = P - N * (.001 * inner[:, None] * ((T > 0) & (T < 1)))[..., None]
+    w = lambda j, i: on_hair(u0 + (u1 - u0) * i / (m - 1), T[j]); turn = np.cross(top[1, 0] - top[0, 0], top[1, 1] - top[1, 0]) @ N[1, 0] < 0
+    grid(fine, lambda j, i: top[i, j], w, n, m - 1, turn=turn)
+    if under: grid(fine, lambda j, i: low[i, j], w, n, m - 1, turn=not turn)
+
+
 def hair(fine):
-    """Locks from under the cap: over the blue patch behind, and beside the neck before the shoulders."""
-    behind = ((-.052, .005, .066, .012), (-.040, -.003, .100, .011), (-.026, .006, .074, .012), (-.013, -.005, .104, .010), (.001, .004, .082, .012), (.015, -.006, .110, .011), (.029, .005, .070, .012), (.042, .002, .096, .011), (.054, .007, .070, .011))
-    locks = [(y, .352 - .20 * max(0, abs(y) - .05), y * 1.06 + d, .352 - l, w, -1) for y, d, l, w in behind] + [(s * y, .306, s * (y + d), .306 - l, w, 1) for s in (1, -1) for y, d, l, w in ((.063, -.003, .082, .007), (.071, .002, .060, .008), (.079, .007, .072, .007))]
-    for y0, z0, y1, z1, w, way in locks:
-        n, k = (24, 6) if fine else (3, 1); ts = np.linspace(0, 1, n + 1); line = []
-        for t in ts: y, z = y0 + (y1 - y0) * t + (.004 * math.sin(t * 5 + y0 * 90) if fine else 0), z0 + (z1 - z0) * t; line.append([max(touch(y + e, z, way) * way for e in (-w * .4, 0, w * .4)) + .003 + .004 * math.sin(t * math.pi) - .007 * (t == 0), y, z])
-        for i in range(n - 1, -1, -1): line[i][0] = max(line[i][0], line[i + 1][0] - .012) if way < 0 else line[i][0]
-        def at(i, j): x, y, z = line[i]; u = j / k * 2 - 1; q = w * (1 - .15 * ts[i]) if ts[i] < .45 else w * np.interp(ts[i], [.45, 1], [.93, .10]); return way * (x - .003 * u * u), y + u * q, z
-        def uv(i, j): x, y, z = at(i, j); r = 548 + (.38 - z) * UNIT; return on_nape(806 - y * UNIT, min(max(r, 606), 740)) if way < 0 else on_side_(700 + y * UNIT, min(max(r, 560), 735))
-        grid(fine, at, uv, n, k, turn=way < 0)
+    """His grey hair: a fringe from under the cap, from one ear round the nape to the other, over the shoulders as the side views have it; and a lock before each shoulder."""
+    m, n = (221, 14) if fine else (19, 3); A = np.radians(np.linspace(72, 288, m))
+    ends = np.random.default_rng(11).uniform(.72, 1.06, 40); teeth = 27 if fine else 9
+    def tooth(i): q = i / (m - 1) * teeth; f = abs((q % 1) * 2 - 1); a, b = ends[int(q)], ends[int(q) + 1]; return (.60 + .40 * f) * (b if q % 1 > .5 else a)      # pointed locks of uneven length
+    roots, tips, ups = [], [], []
+    for i, g in enumerate(A):
+        d = np.array([math.cos(g), math.sin(g), 0]); c = np.array([-.010, 0, 0]); x = .0
+        for _ in range(4): z = .300 + .555 * (.025 - x) + .004; r = cast(c + (0, 0, z) + d * .3, -d); x = r[0]
+        b = max(0, -d[0]) ** 1.5; roots.append(r - d * .006); q = tooth(i); tips.append(r + d * (.052 - .030 * b) * q + (0, 0, -(.045 + .075 * b) * q)); u = d * (.35 + b) + (0, 0, 1 - .9 * b); ups.append(u / np.linalg.norm(u))
+    k = 6 if fine else 0; lines = drape(smooth(np.array(roots), k), np.array(tips), np.array(ups), n, k)
+    lock(fine, lines, ups, 0, 1, fine)
+    for s in (1, -1):
+        k = 41 if fine else 4; roots, tips = [], []
+        for i in range(k):
+            y = s * (.062 + .020 * i / (k - 1)); h = cast((.3, y, .304), (-1, 0, 0)); x = min(h[0], .055) - .008; q = i / (k - 1) * (4.5 if fine else 1.5) % 1; z = .304 - .082 * (.60 + .40 * abs(q * 2 - 1)); h = cast((x + .05, y * 1.04, z), (-1, 0, 0)); roots.append((x, y, .304)); tips.append((h[0] if h is not None else x, y * 1.04, z))
+        k = 8 if fine else 0; L = drape(np.array(roots), np.array(tips), np.tile([1., 0, 0], (len(roots), 1)), n, k); lock(fine, L, [(1, 0, 0)] * len(L), .1 if s > 0 else .5, .3 if s > 0 else .7)
 
 
 for fine in (True, False): crown(fine); apron(fine); crystal(fine); hair(fine)

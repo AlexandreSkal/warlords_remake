@@ -13,4 +13,5 @@ U.update(
     hang=dict(mask=APRON, joints=[(0, -.0858, .945), (0, -.0858, .6733), (0, -.0858, .405)], half=.12),
     keep=lambda x, y, z: APRON(x, y, z) or GEM(x, y, z),                          # small pieces the folds are not merged with
     lumps=[GEM],
+    flat=.60, neck=.35,                                                         # lying on his face the crown stands up behind his head
 )

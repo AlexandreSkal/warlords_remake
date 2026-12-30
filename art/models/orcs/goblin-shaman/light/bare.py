@@ -97,24 +97,28 @@ for here, good in ((~throat, clean), (throat, skin | ((red < .57) & (top > .30))
     tree.balance()
     for q in np.flatnonzero(wool & (nape < .99) & here): k = tree.find_n(P[q], 10); near[q] = c[ok[[i for _, i, _ in k]]].mean(0); far[q] = k[0][2]
 fill = (far < .045); px[R[fill], K[fill], :3] = near[fill] * np.clip(.8 + 1.0 * lum[fill], .7, 1.15)[:, None]; c = px[R, K, :3]
+shade = np.array([.20, .185, .17], np.float32) * np.clip(.8 + lum, .8, 1.2)[:, None]; c = np.where(((z < rim) & (z > rim - .040) & (x < .034) & ((abs(y) > .060) | (x < -.02)) & (z > .285) & (abs(y) < .086) & ~((blue > 1.25) & (abs(y) > .076)))[:, None], shade, c)      # in the shadow of the fringe of adorn.py
 px[R, K, :3] = c + (lock - c) * nape[:, None]; print('hair', int((nape > .5).sum()), 'cleaned', int(fill.sum()), 'texels')
 front = view('front'); X0 = 700                                                   # column of his middle
 # the crystal is a solid of its own: leather like that beside it where it hangs
-y0, y1, x0, x1 = 838, 945, 668, 732; patch = front[y0:y1, x0 + 74:x1 + 74] * .82; w = np.zeros(front.shape[:2], np.float32); w[y0 + 8:y1 - 4, x0 + 6:x1 - 6] = 1; w = blur(w[y0 - 20:y1 + 20, x0 - 20:x1 + 20], 4)[20:-20, 20:-20, None]; front[y0:y1, x0:x1] = front[y0:y1, x0:x1] * (1 - w) + patch * w
-zone = (m[:, 0] > .0) & (abs(m[:, 1]) < .125) & (m[:, 2] > .10) & (m[:, 2] < .43)
+y0, y1, x0, x1 = 856, 945, 668, 732; patch = front[y0:y1, x0 + 74:x1 + 74] * .82; w = np.zeros(front.shape[:2], np.float32); w[y0 + 8:y1 - 4, x0 + 6:x1 - 6] = 1; w = blur(w[y0 - 20:y1 + 20, x0 - 20:x1 + 20], 4)[20:-20, 20:-20, None]; front[y0:y1, x0:x1] = front[y0:y1, x0:x1] * (1 - w) + patch * w
+zone = (m[:, 0] > -.05) & (abs(m[:, 1]) < .125) & (m[:, 2] > .10) & (m[:, 2] < .43)
 R, K, P, N = places(zone); y, z = P[:, 1], P[:, 2]
-c = sample(front, X0 + y * UNIT, row(z))
+jaw = P[:, 0] > .085 - 1.2 * (z - .285); gullet = (P[:, 0] > -.045) & (abs(y) < .088) & (z > .212 + np.where(P[:, 0] > 0, 1.7, .9) * np.maximum(abs(y) - .035, 0)) & (z < .300) & ~jaw
+c = sample(front, X0 + np.where(gullet & (z > .235), np.clip(y, -.050, .050), y) * UNIT, row(z))
 wide = front @ np.array([.3, .59, .11], np.float32); wide = blur(np.where(front.min(2) > .97, .42, wide)[600:1300, 350:1050], 28); lit = sample(wide[..., None], X0 + y * UNIT - 350, row(z) - 600)[:, 0]      # the light of the drawing goes, its stains and seams stay
 hide = (1 - ramp(z, .215, .235))[:, None]; c = c * (1 - hide) + c * (.335 / np.maximum(lit, .1))[:, None] ** .9 * np.array([1.03, .97, .78], np.float32) * hide; neck = (ramp(z, .215, .235) * (1 - ramp(z, .272, .285)))[:, None]; c = c + neck * (1 - c) * c * .45
 lum = c @ np.array([.3, .59, .11], np.float32); under = ramp(z, .225, .245) * (1 - ramp(z, .285, .292)); c = c * (1 + under * (np.maximum(lum, .30 - .5 * np.maximum(.30 - lum, 0) * .5) / np.maximum(lum, .02) - 1))[:, None]      # the shadow under his jaw is the light of the drawing
-c = np.where((under > .5)[:, None] & (lum < .10)[:, None], np.array([.34, .35, .14], np.float32) * (.8 + 2 * lum[:, None]), c)
+deep = (under * (1 - ramp(lum, .08, .24)))[:, None]; c = c * (1 - deep) + np.array([.33, .33, .14], np.float32) * (.8 + 1.2 * lum[:, None]) * deep      # its darkest places would turn bright green
 was = px[R, K, :3]; sky = ramp(was[:, 2] / np.maximum(was[:, 0], .01), 1.0, 1.2)
 breast = ramp(z, .125, .165) * (1 - ramp(z, .285, .292)) * (1 - ramp(abs(y), .078, .090)) * ramp(N[:, 0], .05, .35) * (1 - sky)
 at_tusk = (abs(y) > .027) & (abs(y) < .056) & (z > .312) & (z < .365); ivory = at_tusk & (was[:, 0] > .60) & (was[:, 1] > .48) & (was[:, 0] > was[:, 1] * 1.03)
 face = ramp(z, .285, .292) * (1 - ramp(z, .392, .400)) * (1 - ramp(abs(y), .052, .066)) * ramp(N[:, 0], .10, .45) * ~ivory * ~(at_tusk & (c[:, 0] > .55) & (c[:, 1] > .42))        # the tusks of the drawing stand a little elsewhere
 c = c * np.minimum(1, .50 / np.maximum(c @ np.array([.3, .59, .11], np.float32), .01))[:, None] ** (.75 * (z > .235))[:, None]      # no painted shine
-w = np.maximum(breast, face); print('painted from the front', int((w > .5).sum()), 'texels')
+leather = (was[:, 1] / np.maximum(was[:, 0], .01) < .60) & (abs(y) > .058) & (z > .262)      # the straps of the cap
+w = np.maximum(np.maximum(breast, face) * (P[:, 0] > 0), gullet * ~leather * (1 - ramp(z, .285, .300))); print('painted from the front', int((w > .5).sum()), 'texels')
 px[R, K, :3] = px[R, K, :3] * (1 - w[:, None]) + c * w[:, None]
+iris = (abs(y) > .015) & (abs(y) < .055) & (z > .366) & (z < .396) & (P[:, 0] > .05); q = px[R, K, :3]; iris &= (q[:, 0] > .22) & (q[:, 1] < .62 * q[:, 0]); px[R[iris], K[iris], :3] = q[iris] * np.array([1.5, 1.75, .7], np.float32); print('eyes', int(iris.sum()))      # they glow as those of the Goblin
 # thongs on the back of the cap
 back = view('back'); X1 = 806; zone = (m[:, 0] < .02) & (abs(m[:, 1]) < .08) & (m[:, 2] > .335) & (m[:, 2] < .5); R, K, P, N = places(zone); y, z = P[:, 1], P[:, 2]
 c = sample(back, X1 - y * UNIT, row(z)); w = ramp(z, .345, .36) * (1 - ramp(z, .448, .458)) * (1 - ramp(abs(y), .052, .064)) * ramp(-N[:, 0], .25, .5) * ramp(-P[:, 0], .0, .02)

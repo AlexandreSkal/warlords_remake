@@ -306,7 +306,7 @@ def main():
                 w = min(max((f - clip['settle'] + 3) / 3, 0), 1); low = body()[trunk, 2].min()
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
-        if 'hang' in U: still = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if name == 'Idle' or clip['loop'] else still)
+        if 'hang' in U: hung = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if clip['loop'] else still); still = hung if name == 'Idle' else still
         print('CLIP', name, last, {k: (round(v[0], 3), v[1]) for k, v in worst.items()})
         n = {'stand': 1, 'own': 0, **U['sheets']}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])

@@ -139,7 +139,7 @@ for where, times in U.get('melt', []):                                          
 for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
-o.vertex_groups.clear(); strip = skin & U['hang']['mask'](X, Y, Z) if 'hang' in U else np.zeros(n, bool)
+o.vertex_groups.clear(); strip = hang.strip(U, o, co, skin) if 'hang' in U else np.zeros(n, bool)
 for i, k in enumerate(names):
     g = o.vertex_groups.new(name=k)
     for v in np.flatnonzero(W[:, i] * (part == 0) * ~strip): g.add([int(v)], float(W[v, i]), 'REPLACE')
@@ -162,7 +162,7 @@ if 'bow' in U:                                                   # 1 string, 2 i
     nock = np.array(g['at']) + np.array([-brace, 0, shelf]) @ frame
 for name, k in (('weapon_' + MAIN, (part == 1) * (kind != 2) * (kind != 3)), ('weapon_' + ('r' if MAIN == 'l' else 'l'), part == 2), ('string', kind == 2), ('arrow', kind == 3)):
     if k.any(): o.vertex_groups.new(name=name).add([int(v) for v in np.flatnonzero(k)], 1., 'REPLACE')
-if strip.any(): hang.weigh(U, o, co, skin); cloth, legs, sleeve = cloth & ~strip, legs & ~strip, sleeve & ~strip
+if strip.any(): hang.weigh(U, o, co, strip); cloth, legs, sleeve = cloth & ~strip, legs & ~strip, sleeve & ~strip
 at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 trousers and boots, 3 skirt: for verify.py
 for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
 bpy.ops.object.mode_set(mode='EDIT')

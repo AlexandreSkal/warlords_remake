@@ -13,13 +13,23 @@ names = lambda U: [f'apron_{i + 1}' for i in range(len(U['hang']['joints']) - 1)
 parents = lambda U: {n: 'pelvis' if i == 0 else f'apron_{i}' for i, n in enumerate(names(U))}
 
 
-def weigh(U, o, co, skin):
-    """Vertex groups of the strip; returns its points. A row on a joint goes half with each side."""
-    k = skin & U['hang']['mask'](*co.T); z = co[:, 2]; edge = [j[2] for j in U['hang']['joints']]
+def strip(U, o, co, skin):
+    """The points of the loose pieces that lie whole in the mask."""
+    k = skin & U['hang']['mask'](*co.T); same = {}
+    for v in map(tuple, co.round(5)): same.setdefault(v, len(same))                  # a seam of the picture does not part a piece
+    first = np.array([same[v] for v in map(tuple, co.round(5))]); E = first[np.array([e.vertices[:] for e in o.data.edges])]; part = np.arange(len(same))
+    while True:
+        was = part.copy(); np.minimum.at(part, E[:, 0], part[E[:, 1]]); np.minimum.at(part, E[:, 1], part[E[:, 0]])
+        if (was == part).all(): break
+    part = part[first]; k &= ~np.isin(part, part[~k]); assert k.any(), 'no loose piece in the mask of the strip'; return k
+
+
+def weigh(U, o, co, k):
+    """Vertex groups of the strip, whose points are k. A row on a joint goes half with each side."""
+    z = co[:, 2]; edge = [j[2] for j in U['hang']['joints']]
     for i, n in enumerate(names(U)):
         g = o.vertex_groups.new(name=n); lo, hi = -9 if i == len(edge) - 2 else edge[i + 1], 9 if i == 0 else edge[i]
         for v in np.flatnonzero(k & (z >= lo - .004) & (z <= hi + .004)): g.add([int(v)], .5 if min(abs(z[v] - lo), abs(z[v] - hi)) <= .004 else 1., 'REPLACE')
-    return k
 
 
 def bones(U, rig):
@@ -50,11 +60,19 @@ def swing(U, rig, mesh, last, loop, body, clear=.014, first=None):
     top = np.array([np.max([want[idx(i + j)] for j in (-1, 0, 1)], 0) for i in range(n)]); soft = np.array([sum(w[j + 2] * top[idx(i + j)] for j in range(-2, 3)) for i in range(n)])
     if not loop and first is not None: s = np.array([max(1 - i / 4, 0) for i in range(n)])[:, None]; soft = soft * (1 - s) + first * s        # begins as he stands
     if not loop and first is not None and np.abs(want[-1] - want[0]).max() < .35: s = np.array([max(1 - (n - 1 - i) / 4, 0) for i in range(n)])[:, None]; soft = soft * (1 - s) + first * s
+    A = np.array([soft[idx(f)] for f in range(last)])
+    for f in range(last):                                                                # the ground is hard: never into it, not even by the smoothing
+        R, hip = frames[f]; at = np.zeros(2)
+        for i, L in enumerate(long):
+            while (hip + R @ (0, -(at[1] + L * math.sin(A[f, i])), -(at[0] + L * math.cos(A[f, i]))))[2] < .02 and A[f, i] > need[f, i]: A[f, i] -= .004
+            at = at + L * np.array((math.cos(A[f, i]), math.sin(A[f, i])))
+    if not loop:                                                                         # and it begins to fold in time, not all at once
+        for f in range(last - 1, 0, -1): A[f - 1] = np.maximum(np.minimum(A[f - 1], A[f] + .20), np.minimum(need[f - 1], A[f - 1]))
     for f in range(1, last + 1):
-        t = soft[idx(f - 1)]; before = 0.
+        t = A[f - 1]; before = 0.
         for i, b in enumerate(N):
             own = bone[b].matrix_local.to_3x3(); p = rig.pose.bones[b]; p.rotation_mode = 'QUATERNION'; p.rotation_quaternion = (own.inverted() @ Matrix.Rotation(-(t[i] - before), 3, 'X') @ own).to_quaternion(); p.keyframe_insert('rotation_quaternion', frame=f); before = t[i]
-    print('  apron', np.degrees(soft.min(0)).round(), 'to', np.degrees(soft.max(0)).round(), 'degrees'); return soft[0]
+    print('  apron', np.degrees(A.min(0)).round(), 'to', np.degrees(A.max(0)).round(), 'degrees'); return A[0]
 
 
 def through(U, mesh, co, faces):
