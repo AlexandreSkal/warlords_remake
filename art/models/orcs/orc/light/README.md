@@ -1,6 +1,6 @@
 # Orc, high detail and light (T668)
 
-Files are in the Hub (`model/*` v003, sword v002; the reviewer refused v001 for eyes, tusks and guard, v002 for wrist cloth and hem of the hood); nothing heavy is in git. Axes: front +X, up +Z, each piece with its longest side 1.
+Files are in the Hub (`model/body` v003 and `model/sword` v002 approved by the reviewer; `model/light` refused three times, see below); nothing heavy is in git. Axes: front +X, up +Z, each piece with its longest side 1.
 
 | Piece | High | Light |
 |---|---|---|
@@ -25,3 +25,14 @@ blender -b --factory-startup -P make_sword.py -- <views/sword> <out>
 
 - Another number than 5370 folds the head another way: look at the hem of the hood and the ears again.
 - The tusks are taken off before the head is reduced and come back as cones: reduced with it they broke into splinters.
+
+## The light model is not approved
+
+v001 failed for eyes, nose and guard, v002 for the hem of the hood, v003 for two places on the right side:
+
+- A grey-brown band on the skin beside the right wrist cloth. The cause is known: v003 was baked from a high model whose first
+  repair of the cloth had greyed the skin; `model/body` v003 was mended after that bake. Run the commands above again from `model/body`.
+- Green shards on the cap behind the right ear and a grey sliver on its edge; `touch_up.py ... eyes` paints this area from outside.
+
+Remarks: a dark crease over the wrist cloth, a pale shine in his left eye, yellow threads in the folds of the cloth of the high model.
+Look at both wrists all round, both ears from behind and the hem of the hood before the next review.

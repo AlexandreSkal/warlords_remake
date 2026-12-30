@@ -899,6 +899,50 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:14:46.877Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157900,
+              "sha256": "37fb8e348bf7bf77e509caabbf6666502c6dca7720ecbd763511f3bb8378bc34"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 266836,
+              "sha256": "3257b6c2dde298c340f008630a9f74b6093a3eca26518570360c59ae7bc9d9b0"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "orc",
+              "art": "orcs/orc",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The reviewer saw this drawing before it went in: same orc, sword and cloth on his right, place of infantry-orcs, clear at 60 pixels",
+            "date": "2026-12-30T14:15:35.124Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

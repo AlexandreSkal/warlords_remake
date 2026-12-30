@@ -48,7 +48,7 @@ def only(**k):
 
 
 def band(a, w=.055): return (Z0[a] - w, Z0[a] + w)
-S1, S2, S3, NK, HD = band('spine_01'), band('spine_02'), band('spine_03'), band('neck_01', .025), band('head', .030)
+B_ = U.get('bend', .055); S1, S2, S3, NK, HD = band('spine_01', B_), band('spine_02', B_), band('spine_03', B_), band('neck_01', .025), band('head', .030)
 W = chain(Z, [('pelvis', None, S1), ('spine_01', S1, S2), ('spine_02', S2, S3), ('spine_03', S3, NK), ('neck_01', NK, HD), ('head', HD, None)])
 W[skin & (Z > Z0['head'] + .03)] = only(head=1.)[0]
 chin = skin & (Z > Z0['neck_01'] + .035) & (abs(X) < .15) & ((Y < -.035) | (np.hypot(X, Y - .03) > .085)); W[chin] = only(head=1.)[0]        # chin, and what hangs from cap or hood
@@ -129,6 +129,12 @@ for mask, bone in U.get('rigid', []):
     k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))
     if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
     W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') or U.get('tint') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
+if 'hump' in U:                                                                  # a back higher than the head: what is no head there goes with the back (T673)
+    k = skin & U['hump'](X, Y, Z); W[k, ix['spine_03']] += W[k][:, [ix['neck_01'], ix['head']]].sum(1); W[np.ix_(k, [ix['neck_01'], ix['head']])] = 0
+for where, times in U.get('melt', []):                                            # skin that goes over from one bone to the next too fast: the same weights over more rows (T673)
+    k = (skin & where(X, Y, Z))[:, None]
+    for _ in range(times): W = np.where(k, .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
+for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()

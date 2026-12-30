@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: glass sphere, golden core, blue crystal"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:23.415Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2421604,
+              "sha256": "6642911eec1046fd05ee00f9eaae9e870e377458e5eca3c811566ba00e967245"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3239635,
+              "sha256": "b5380bd2ad758e25d6e59f2d1ab2fde3db50e88d5ac2aeaafaf0b948ca804f9b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3121408,
+              "sha256": "12e675da9647094ea93721ec9d7cf4161d7af42409601495ebeefaa42faf2fcf"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -170,7 +208,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }
