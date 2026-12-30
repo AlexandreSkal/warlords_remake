@@ -1,0 +1,17 @@
+Use your image generation tool. Make exactly two separate images and save them in the current folder as sheet.png (landscape 4:3) and in-game.png (landscape 16:9); copy the full size originals from where the tool stores them. Do sheet.png first and give it to the tool as a further reference for in-game.png. Look at each result; if it still has one of the faults below, regenerate that image once. Do nothing else.
+
+These are corrections of two approved-looking drawings of the GIANT BAT of a realistic, grown-up fantasy strategy game. Keep the look, colours, fur, light and realism of image 1 and image 2. Correct the BUILD AND DIRECTION of the animal.
+
+Image 1 (old-sheet.png): the sheet to redraw. Its design, face, colours and materials are right.
+Image 2 (old-in-game.png): the battle to redraw. Its ground, light, camera, enemies and places are right.
+Image 3 (guide-sheet.png): the 3D model of the same animal in the same four views. Its BUILD is right: exact position, direction, size and proportion of every part, the same for the four drawings. Its surface is rough, do not copy that.
+Image 4 (guide-game.png): the same model from the game camera, flying (left) and striking (right). Exact direction of head, wings, bones and claws for the two bats of in-game.png.
+Image 5 (original-game.png): the original of the old game, for the design. Its bright green stripe is BLUE here.
+Image 6 (orc-game.png): the approved orcs of our game.
+
+HOW THE ANIMAL IS BUILT, in every view: the thick dark ARM BONE is the FRONT edge of the wing, on the side of the head. The skin hangs BEHIND it, towards the rear end. The ONE finger bone runs from the wrist BACKWARDS, to the longest point of the scalloped REAR edge. The claw stands at the wrist and points FORWARD, the way the muzzle points, never backwards or up. So with the muzzle towards the viewer, the arm bones and claws are nearest to the viewer and the scallops are farther away, higher in the picture; seen from behind it is the reverse. From strict front the wings are thin, almost edge-on; from the strict side they are edge-on and point at the viewer, not out to left and right. The body is a slim spindle that narrows to the rear; the head is a little wider than it.
+
+sheet.png: the four views of image 3 at the same places, same scale, plain pure white, no shadow, no text: strict front; strict side with the head to the left; from the front, camera 38 degrees down; from behind, camera 38 degrees down.
+in-game.png: as image 2, the flying bat with its shadow at the same place, turned as the left bat of image 4, and at the lower left the second bat as the right one of image 4, its head stretched down to bite a skeleton warrior. Both as small as in image 2: the span a little less than the height of an orc. The six orcs as in image 6: worn blue caps and blue shoulder capes, scale shirts, one curved broad sword, no shields, no axes.
+
+FOR ALL: exactly one head, two ears, two wings, ONE finger bone and ONE claw in each wing. No legs, no tail, no rider, no harness, no fire, no glow, no cartoon. Blue only on the back stripe of the bat.
