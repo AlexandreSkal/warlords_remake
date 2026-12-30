@@ -1,7 +1,7 @@
 ---
 id: T678
 title: Ogre of the Orcs, from the approved views to the Unreal game ("Do everything")
-status: in-progress
+status: review
 implementer: claude
 reviewer: art-reviewer
 branch: claude/T678-ogre-do-everything
@@ -34,8 +34,8 @@ effects of `orcs/ogre`, approved by the agent `art-reviewer` in the place of the
 - [x] 3D: `model/body` v003 (v001, v002 refused), `model/club` v001, `model/light` v001, one Tripo run
 - [x] rig: `model/assembled` and `rig/body` v003 (v001: open right hand, belly folded through itself; v002: thumb of the club hand inside the wood)
 - [x] animation: `walk`, `run`, `idle`, `attack`, `death` v001
-- [ ] Unreal: `unreal/units/ogre.json`, test `Ogre.Blow`, row in `attack-rate.json`, audit without warnings, `model/assembled` v005 in a real match
-  (v004: dead on rising ground his arm and club sank into it); open: build, import and tests in the primary
+- [x] Unreal: `unreal/units/ogre.json`, test `Ogre.Blow`, row in `attack-rate.json`, audit without warnings, `model/assembled` v005 in a real match
+  (v004: dead on rising ground his arm and club sank into it); built, imported and tested in the primary
 - [x] voice: `voice/lines` v001  - [x] picture: `picture/card` v001
 - [x] VFX: none. WBC2 shows no effect for his blow, he casts no spell
 
@@ -48,7 +48,8 @@ effects of `orcs/ogre`, approved by the agent `art-reviewer` in the place of the
 - A fallen body now lies along the ground under it: optional `lies` in `unreal/units/<unit>.json`, by the code that leans machines (`Lean` in
   `RTSUnitRenderer.cpp`), test first in `Warlords.RTSUnits.Rest`. Only the Ogre has it so far.
 - Tests in the worktree: RTSUnits, Ogre, Orcs (with `Orcs.Screen`, every unit by key and by button), Goblin, Barbarians, Humans, Voice, Sound, Combat, Battle,
-  Base, Economy, Buildings, Hero, Vision, Record and Start passed. `Wolfrider.Blow` failed: `attack-rate.json` has no row of the Wolfrider yet (T677).
+  Base, Economy, Buildings, Hero, Vision, Record and Start passed. `Wolfrider.Blow` failed: `attack-rate.json` has no row of the Wolfrider then (T677).
+  In the primary after the merge: RTSUnits (8) and Ogre, Orcs, Goblin, Wolfrider, Combat, Battle, Base (65) passed. Not run: Computer and Hud (memory).
 - Remarks left: skin close to the team blue in the light of the match; the edge of cloth and hide is smeared on the raised left shoulder; the tip of the front flap sticks out in the blow; stiff front corner of the hem;
   the jog takes about four steps a second; the right foot glides 4 cm at the end of the blow; brow and cheeks smoother than the arms.
 - New: body (one Tripo run), club (Blender), card, voice, keys of the clips. Reused: skeleton, captures, kit of the Humans, the start of the Giant's measures.
@@ -57,3 +58,6 @@ effects of `orcs/ogre`, approved by the agent `art-reviewer` in the place of the
 ## Review
 
 `art-reviewer`, a new one for each result; its reasons are in `content/art/orcs/ogre/art.json`.
+`model/assembled` v004 was refused in the match (arm and club sunk into rising ground), v005 passed.
+
+- [ ] owner: step `audit`, "Check in the game"
