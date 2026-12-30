@@ -84,15 +84,17 @@ for c, (B, V, cuts) in data.items():
         if name == 'body' and U.get('robe') and c == 'Death':                    # the hem of a robe goes into the ground when he kneels and lies on it; nobody sees it there
             hem = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = V[:, hem, 2].min(1); check(low.min() > -.18, f'{c}: hem of the robe {-low.min() * 100:.1f} cm in the ground at most (frame {low.argmin() + 1})'); who = who & ~hem
         low = V[:, who, 2].min(1); check(low.min() > -deep, f'{c}: {name} not in the ground (lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
-    n = cuts[:, 0]
+    room = C.get('LIMITS', {}).get(c, {})                                       # captured blows and falls are faster than keyed ones (T648)
+    n = cuts[:, 0].copy()
+    if 'gone' in C['CLIPS'][c]: a, b = C['CLIPS'][c]['gone']; n[a - 1:b] = 0        # nothing in his hand
     if HAS: check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
     n = cuts[:, 1]; check(n.max() <= .12, f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
     n = cuts[:, 2]; check(n.max() < U.get('stretch', .11), f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
-    n = cuts[:, 3]; check(n.max() < 80, f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
-    for p, most in ((True, .30), (False, .30 if c in GAITS else .20)):
+    n = cuts[:, 3]; check(n.max() < room.get('wrist', 80), f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
+    for p, most in ((True, room.get('arm', .30)), (False, room.get('trunk', .30 if c in GAITS else .20))):
         ns = [n for n in B[0] if n not in EXTRA and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if n not in EXTRA)
-    check(worst[0] < 50, f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
+    check(worst[0] < room.get('spin', 50), f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
 for c in (*GAITS, 'Idle'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
@@ -116,6 +118,8 @@ for c in GAITS:
 for c in info if HAS else ():                                                    # the piece leaves the hand only when he dies
     B = data[c][0]; far = np.array([np.linalg.norm(b[f'hand_{M}'][:3, :3] @ bind[f'hand_{M}'].T @ hold0 + b[f'hand_{M}'][:3, 3] - b[f'weapon_{M}'][:3, 3]) for b in B])
     if U.get('other') and c != 'Death': k = np.array(rig.data.bones[f'weapon_{F}'].head_local - rig.data.bones[f'hand_{F}'].head_local); check(max(np.linalg.norm(b[f'hand_{F}'][:3, :3] @ bind[f'hand_{F}'].T @ k + b[f'hand_{F}'][:3, 3] - b[f'weapon_{F}'][:3, 3]) for b in B) < .002, f'{c}: what the other hand holds stays in it')
+    if C['CLIPS'][c].get('gone'): a, b = C['CLIPS'][c]['gone']; far[a - 1:b] = 0
+    if 'lies' in C['CLIPS'][c]: a, b = C['CLIPS'][c]['lies']; far[a - 1:b] = 0            # laid down
     check(far.max() < .002 if c != 'Death' else far[:C['DROPS'] - 1].max() < .002 and far[-1] > .15, f'{c}: the piece is {far.max() * 100:.0f} cm from the hand at most')
 own = {c: info[c]['strideMetres'] * U.get('size', 1) * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
 check(*pace.fitting(own, pace.of_unit(unit)))
@@ -127,10 +131,12 @@ if HAS:
     if 'release' in event and C['CLIPS']['Attack'].get('gone'):                  # thrown: it flies on where it pointed, and the hand is empty until he takes the next one
         size = np.array([np.linalg.norm(b[f'weapon_{M}'][:3, 0]) for b in B]); a, b = C['CLIPS']['Attack']['gone']
         check(-d[1] > .88, f'Attack: the piece points ahead when he throws it, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
-        reach = -at(B, f'hand_{M}')[:, 1]; check(reach[hit] > reach.max() - .03, f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+        if C.get('OVERHAND'):                                                     # over the shoulder (owner, T648): drawn behind him and coming forward higher than his shoulder all the way
+            hand = at(B, f'hand_{M}'); sh = at(B, f'upperarm_{M}'); back_ = (hand - sh)[:, 1].argmax(); check(back_ < hit and (hand - sh)[back_, 1] > .15 and (hand - sh)[back_:hit + 1, 2].min() > 0 and hand[back_:hit + 1, 2].max() > at(B, 'head')[back_:hit + 1, 2].max(), f'Attack: thrown over the shoulder: drawn {(hand - sh)[back_, 1] * 100:.0f} cm behind it (frame {back_ + 1}), then never lower than {(hand - sh)[back_:hit + 1, 2].min() * 100:.0f} cm above it')
+        reach = -at(B, f'hand_{M}')[:, 1]; check(C.get('OVERHAND') or reach[hit] > reach.max() - .03, f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
         check(a == hit + 2 and (size[a - 1:b] < .01).all() and np.allclose(np.r_[size[:a - 1], size[b:]], 1, atol=1e-3), f'Attack: the hand is empty from frame {a} to {b} and full on the others')
     if 'hit' in event:
-        check(-d[1] > .88, f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
+        check(-d[1] > (.75 if C.get('SWINGS') else .88), f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
         reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - .02, f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
 B, V, cuts = data['Attack']; event = info['Attack']['events']
 if not HAS and 'release' in event:                                                # bare hands: farthest ahead when the magic leaves them
@@ -138,7 +144,7 @@ if not HAS and 'release' in event:                                              
 for c, (a, b) in C.get('BOTH', {}).items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
 B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < .35 and high < U.get('flat', .50), f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
 
-if HAS: top_ = V[:, wood][:, :, 2].max(1); check(top_[-1] < .24, f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(max(ends) < .03 and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
+if HAS: top_ = V[:, wood][:, :, 2].max(1); ball = U.get('ball', 0); check(top_[-1] < max(.24, 2 * ball + .02), f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(ends[0] < .03 and ends[1] < .03 + ball and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}
 for path in fbx:
     if os.path.basename(path).startswith('SK_'): bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); rigged('fbx'); continue

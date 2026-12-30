@@ -2,6 +2,10 @@
 
 python3 mocap.py bvh <file.bvh> <first> <last> <out.json> "<credit>"      one averaged walk cycle (100STYLE files)
 python3 mocap.py run <file.bvh> <first> <last> <out.json> "<credit>"      the same for a run captured in curves
+python3 mocap.py part <file.bvh> <first> <last> <out.json> "<credit>" [face=<degrees>] [loop=<frames>] [mirror=1]   that part as it is, 30 a second (T648)
+    face: which way is ahead, in degrees from where his hips look at the first frame, + = to his left; loop: how many frames
+    before <first> are melted into the end, so that it closes; mirror: left and right change places
+Files of CMU (their BVH release of 2010) are known by their names and may be used by all of these; frame 0 is their T-pose.
 blender -b -P mocap.py -- glb <file.glb> <action> <out.json> "<credit>"   one clip as it is (Quaternius files)
 blender -b -P mocap.py -- glb-loop <file.glb> <action> <out.json> "<credit>"   a walk or run in place that closes (Quaternius)
 
@@ -20,6 +24,8 @@ GLB = {'pelvis': 'DEF-hips', 'spine_01': 'DEF-spine.001', 'spine_02': 'DEF-spine
 for s, a, b in SIDES:
     BVH.update({f'clavicle_{s}': a + 'Collar', f'upperarm_{s}': a + 'Shoulder', f'lowerarm_{s}': a + 'Elbow', f'hand_{s}': a + 'Wrist', f'thigh_{s}': a + 'Hip', f'calf_{s}': a + 'Knee', f'foot_{s}': a + 'Ankle', f'ball_{s}': a + 'Toe'})
     GLB.update({f'clavicle_{s}': f'DEF-shoulder.{b}', f'upperarm_{s}': f'DEF-upper_arm.{b}', f'lowerarm_{s}': f'DEF-forearm.{b}', f'hand_{s}': f'DEF-hand.{b}', f'thigh_{s}': f'DEF-thigh.{b}', f'calf_{s}': f'DEF-shin.{b}', f'foot_{s}': f'DEF-foot.{b}', f'ball_{s}': f'DEF-toe.{b}'})
+CMU = {'Hips': 'Hips', 'Chest': 'LowerBack', 'Chest3': 'Spine', 'Chest4': 'Spine1', 'Neck': 'Neck', 'Head': 'Head'}          # those of 100STYLE to those of CMU
+for _, a, _ in SIDES: CMU.update({a + n: a + c for n, c in dict(Hip='UpLeg', Knee='Leg', Ankle='Foot', Toe='ToeBase', Collar='Shoulder', Shoulder='Arm', Elbow='ForeArm', Wrist='Hand').items()})
 UE = {n: {'head': 'Head'}.get(n, n) for n in GLB}                                       # the second Quaternius library has Unreal's names
 YUP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)                         # Y up facing +Z to Z up facing -Y
 
@@ -67,6 +73,10 @@ def read_bvh(path, first, last):
             else: turn = turn @ about(c[0], data[:, k])
             k += 1
         R[n], P[n] = (turn, move) if p < 0 else (R[names[p]] @ turn, P[names[p]] + np.einsum('nij,j->ni', R[names[p]], o))
+    if 'LeftUpLeg' in names:                                                     # CMU: other names, and turns from the T-pose in frame 0
+        assert first == 0, 'CMU files are read from frame 0, their T-pose'
+        R = {n: R[c] @ R[c][0].T for n, c in CMU.items()}; P = {n: P[c] for n, c in CMU.items()}
+        return {n: YUP @ r @ YUP.T for n, r in R.items()}, {n: p @ YUP.T for n, p in P.items()}, {n: YUP @ p[0] for n, p in P.items()}, dt
     rest = {}
     for n, p, o in zip(names, parent, offset): rest[n] = np.array(o) + (rest[names[p]] if p >= 0 else 0)
     return {n: YUP @ r @ YUP.T for n, r in R.items()}, {n: p @ YUP.T for n, p in P.items()}, {n: YUP @ r for n, r in rest.items()}, dt
@@ -129,6 +139,27 @@ def walk_cycle(path, first, last, steps=48):
     return dict(loop=True, seconds=round(float(np.mean(time)), 3), stride=round(float(np.mean(stride)), 4), cycles=len(turns)), q, m
 
 
+def part(path, first, last, face=0, loop=0, mirror=0, fps=30):
+    """A piece of a capture as it is, turned so that he looks ahead; it begins over the origin."""
+    R, P, rest, dt = read_bvh(path, 0, last + 2); n = round((last - first) * dt * fps); x = first + np.arange(n + 1) / fps / dt
+    leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle']); hips = R['Hips'][first]
+    yaw = np.arctan2(-hips[0, 1], hips[1, 1]) + np.radians(face); back = about('Z', np.array([-np.degrees(yaw)]))[0]; floor = min(np.percentile(P[a + 'Ankle'][first:last, 2], 5) for _, a, _ in SIDES)
+    at = lambda v, x: (lambda i: v[i] + (v[i + 1] - v[i]) * (x - i)[:, None])(np.minimum(x.astype(int), len(v) - 2))
+    def take(x):
+        q = np.stack([smooth(quat(back @ R[BVH[b]][np.round(x).astype(int)])) for b in BVH], 1); home = [*P['Hips'][first, :2], 0]
+        m = np.stack([(at(P[j], x) - home) @ back.T for j in ('Hips', 'LeftAnkle', 'RightAnkle')], 1); m[:, 0, 2] -= rest['Hips'][2] - rest['LeftAnkle'][2]; m[:, :, 2] -= floor
+        for i, j in ((1, 'LeftAnkle'), (2, 'RightAnkle')): m[:, i, :2] -= (rest[j] - rest['Hips'])[:2]
+        return q, m / leg
+    q, m = take(x)
+    if loop:                                                                     # its last frames turn into those before the first
+        k = round(loop * dt * fps); q0, m0 = take(x[:k] - k / fps / dt); w = np.linspace(0, 1, k + 1)[1:, None, None]; w = w * w * (3 - 2 * w); e = len(q) - k - 1
+        q0 = q0 * np.where((q0 * q[e:e + k]).sum(-1, keepdims=True) < 0, -1, 1); q[e:e + k] = q[e:e + k] * (1 - w) + q0 * w; m[e:e + k] = m[e:e + k] * (1 - w) + m0 * w; q, m = q[:-1], m[:-1]
+        q /= np.linalg.norm(q, axis=-1, keepdims=True)
+    if mirror:
+        swap = [list(BVH).index(b[:-2] + {'_l': '_r', '_r': '_l'}[b[-2:]] if b[-2:] in ('_l', '_r') else b) for b in BVH]; q = q[:, swap] * [1, 1, -1, -1]; m = m[:, [0, 2, 1]] * [-1, 1, 1]
+    return dict(loop=bool(loop), seconds=round((len(q) if loop else len(q) - 1) / fps, 3), stride=0), q, m
+
+
 def glb_clip(path, action):
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=path); rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); sc = bpy.context.scene
@@ -147,6 +178,7 @@ def glb_clip(path, action):
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     if args[0] in ('bvh', 'run'): info, q, m = {'bvh': walk_cycle, 'run': run_cycle}[args[0]](args[1], int(args[2]), int(args[3])); out, credit = args[4:6]
+    elif args[0] == 'part': info, q, m = part(args[1], int(args[2]), int(args[3]), **{k: float(v) for k, v in (a.split('=') for a in args[6:])}); out, credit = args[4:6]
     else: info, q, m = glb_clip(*args[1:3]); out, credit = args[3:5]
     if args[0] == 'glb-loop': q, m = close(q), close(m); q /= np.linalg.norm(q, axis=-1, keepdims=True); info.update(loop=True, stride=round(ground(m), 4)); print('LOOP', info)
     row = lambda a: [round(float(x), 5) for x in np.ravel(a)]
