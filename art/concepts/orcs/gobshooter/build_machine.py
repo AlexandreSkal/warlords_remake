@@ -52,13 +52,13 @@ def cloth(name, colour):
     n = S.Nodes(name); fine, broad = n.noise(30, 8), n.noise(4, 5); dark = tuple(v * .45 for v in colour[:3]) + (1,)
     c = n.mix(n.ramp(broad, .3, .7), dark, colour)
     c = n.mix(n.math("MULTIPLY", n.ramp(fine, .5, .75), .25), c, tuple(min(1, v * 1.8 + .02) for v in colour[:3]) + (1,))
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(7, 9), .56, .66), .75), c, (.115, .062, .030, 1))              # rubbed through to the brown
+    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(7, 9), .53, .64), .75), c, (.115, .062, .030, 1))              # rubbed through to the brown
     c = n.mix(n.math("MULTIPLY", n.ramp(n.crease(.05), .4, .95), .6), c, (.008, .015, .04, 1))
     return n.finish(c, .9, 0, n.math("ADD", fine, broad), .6, .012)
 
 
 S.M.update(horn=horn("horn"), ivory=ivory("ivory"), seat=leather("seat", (.060, .017, .008, 1), (.255, .070, .022, 1), (.42, .17, .07, 1)),
-           hide=leather("hide", (.10, .035, .014, 1), (.23, .085, .034, 1), (.36, .17, .08, 1)), cloth=cloth("cloth", (.030, .100, .30, 1)))
+           hide=leather("hide", (.10, .035, .014, 1), (.23, .085, .034, 1), (.36, .17, .08, 1)), cloth=cloth("cloth", (.024, .074, .205, 1)))
 
 
 def plate(mat, x, outline, grain=(0, 1, 0), bevel=.010, uneven=0):
@@ -200,7 +200,7 @@ for k in range(1, PANELS):                                                      
 rim = [V(p) for p in seat_rim(12, 5)]; k = len(rim) - 5; rim = rim[k:-1] + rim[:k]                  # rolled edge, a loop from the middle of the front lip
 for _ in range(3): rim = [(rim[i - 1] + p * 2 + rim[(i + 1) % len(rim)]) / 4 for i, p in enumerate(rim)]
 rim = rim + rim[:3]                                                                               # it runs on over its own start, so no joint shows
-S.tube("seat", rim, .026, 16, caps=False)
+S.tube("seat", rim, [.026] * (len(rim) - 3) + [.025, .021, .012], 16, caps=False)
 S.box("cast", (-GROOVE + .012, GROOVE - .012), (SEAT_Y - .24, SEAT_Y + .24), (FLOOR + .006, SEAT_Z - .02), (0, 1, 0), .010, .006)       # runner in the groove
 S.box("oak", (-.215, .215), (SEAT_Y - .22, SEAT_Y + .24), (TOP + RAIL + .004, SEAT_Z + .004), (0, 1, 0), .010, .008)
 random.seed(3)
@@ -228,6 +228,10 @@ a, b = V((0, SEAT_Y + .27, TOW_Z)), V((0, WINCH[0] - .07, WINCH[1] - .085))     
 S.rope("rope", [a.lerp(b, k / 20) + V((0, 0, -.015 * math.sin(math.pi * k / 20))) for k in range(21)], .020)
 S.rod("iron", a - V((0, .06, 0)), a + V((0, .05, 0)), .032, .008); S.winding("rope", a + V((0, .04, 0)), a + V((0, .11, 0)), .024, .012, 3)
 
+# turned pieces and bars: every face looks out, or the bake would get its normals inside out
+import bmesh
+for o_ in scene.objects:
+    if o_.type == "MESH" and not any(m.type == "SOLIDIFY" for m in o_.modifiers): bm = bmesh.new(); bm.from_mesh(o_.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o_.data); bm.free()
 # ends of round bars: the photo lies flat on them
 for o_ in scene.objects:
     if o_.type == "MESH":

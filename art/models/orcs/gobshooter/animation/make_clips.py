@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Matrix, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '../../../../pipeline/tools'), os.path.join(HERE, '../rig')]
 from captured import curve
-from gob import BRACED, LIMP, SIT, WAVE, mix
+from gob import BRACED, LIMP, REACH, SIT, TUMBLE, WAVE, mix, through
 from machine import R, RUN, SEAT_Y, SEAT_Z
 from state import Machine
 FPS, SHOT = 24, 22                                                                                # SHOT: the first frame without the goblin
@@ -52,8 +52,8 @@ def attack(f):
     tip = keys(f, (1, 0), (17, 0), (19, -.4), (SHOT, 9), (25, 27), (28, 35), (30, 33), (36, 0), (51, 0)) if f < 36 else hop(f, 36, 41, 2.6) + hop(f, 41, 44, .7)
     state['tip'] = (max(tip, -.0) if f < 17 or f > 21 else max(tip, 0), 0, 0)
     if f < SHOT:
-        up = ease(f, 2, 6) * (1 - ease(f, 12, 16)); shake = wave((f - 5) / 4.5) * up; g = mix(SIT, WAVE, up); x, y, z = g['hand_r']; g['hand_r'] = (x + .13 * shake * up, y - .05 * shake, z - .02 * abs(shake)); a, b, c = g['finger_r']; g['finger_r'] = (a + .8 * shake, b, c)
-        g = mix(g, BRACED, ease(f, 13, 17)) if f > 12 else g
+        up = ease(f, 3, 7) * (1 - ease(f, 10, 13)); shake = wave((f - 5) / 4.5) * up; g = through(SIT, REACH, WAVE, ease(f, 1, 7)); x, y, z = g['hand_r']; g['hand_r'] = (x + .13 * shake * up, y - .05 * shake, z - .02 * abs(shake)); a, b, c = g['finger_r']; g['finger_r'] = (a + .8 * shake, b, c)
+        g = through(g, REACH, BRACED, ease(f, 10, 18)) if f > 10 else g
         state['gob'] = add(g, lean=2 * shake, nod=-6 * up, look=8 * shake); return state
     if f < 40: state['gob'] = None; return state
     t = min((f - 40) / 9, 1); land = ease(f, 45, 51); jump = {**SIT, 'lean': (20, 34, 44, 50, 20), 'p': (0, .125, .135)}                                                                     # the next one climbs in over the back, from behind the winch
@@ -70,11 +70,11 @@ def death(f):
     loose = {'wheel_fl': (.635 + .78 * glide(f, 4, 16), -1.30 - .18 * glide(f, 4, 16), 10 * glide(f, 4, 16), 88 * fall(f, 5, 16) - abs(ring(f, 16, 6, 5, 4)) * (f >= 16), 24 * glide(f, 1, 10)),
              'wheel_fr': (-.635 - .42 * glide(f, 7, 22), -1.30 - .62 * go, 26 * go, 0, 76 * go)}
     if f < 5: loose = {'wheel_fl': (.635, -1.30, 0, 0, 0), 'wheel_fr': (-.635, -1.30, 0, 0, 0)}; loose = loose if f > 1 else None
-    jolt = hop(f, 1, 5, 1); t = min(max((f - 4) / 17, 0), 1); state = dict(loose=loose, ground=f > 4, tip=(-1.6 * jolt + 8.5 * drop + ring(f, 11, -1.2, 6, 4) * (f >= 11), 4.5 * fall(f, 5, 13), .03 * jolt - .47 * drop + hop(f, 11, 16, .05)),
+    jolt = hop(f, 1, 5, 1); t = min(max((f - 4) / 17, 0), 1); state = dict(loose=loose, ground=f > 4, tip=(1.6 * jolt + 8.5 * drop + ring(f, 11, -1.2, 6, 4) * (f >= 11), 4.5 * fall(f, 5, 13), .03 * jolt - .47 * drop + hop(f, 11, 16, .05)),
         winch=-120 * glide(f, 6, 26), seat=.42 * glide(f, 6, 14), broken=46 * fall(f, 9, 15) + ring(f, 15, 6, 5, 4) * (f >= 15), limbs=[k * glide(f, 5, 8) + ring(f, 8, r, 5, 3) * (f >= 8) for k, r in ((-9, -2), (-15, -3), (-13, -4))])
     if f <= 4: state['gob'] = add(SIT, lean=-6 * jolt, nod=-10 * jolt); return state
-    state['gob'] = mix(SIT, LIMP, ease(f, 3, 20)); bounce = hop(f, 21, 27, .10)
-    state['hop'] = place(-1.42 * t ** .9 - .10 * glide(f, 21, 30), SEAT_Y + .10 * t, SEAT_Z + (.20 - SEAT_Z) * t ** 1.5 + 2.1 * t * (1 - t) + bounce, -34 * t, 0); return state
+    state['gob'] = through(SIT, TUMBLE, LIMP, ease(f, 3, 20)); bounce = hop(f, 21, 27, .10)
+    state['hop'] = place(-1.42 * t ** .9 - .10 * glide(f, 21, 30), SEAT_Y + .10 * t, SEAT_Z + (.08 - SEAT_Z) * t ** 1.5 + 2.1 * t * (1 - t) + bounce, -34 * t, 0); return state
 
 
 def pushed(f):

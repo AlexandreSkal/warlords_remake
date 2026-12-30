@@ -15,6 +15,16 @@
       "done": "2026-12-30T11:49:44.694Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T14:30:25.246Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T14:30:25.525Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -111,8 +121,8 @@
       ]
     },
     "views/body": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -414,7 +424,12 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:23.842Z"
+          }
         }
       ]
     },
@@ -491,8 +506,8 @@
       "title": "Voice"
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -640,13 +655,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:23.732Z"
+          }
         }
       ]
     },
     "concept/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -731,13 +751,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:23.968Z"
+          }
         }
       ]
     },
     "views/wheel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -885,13 +910,18 @@
           "sources": [
             "concept/wheel@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.079Z"
+          }
         }
       ]
     },
     "concept/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -948,13 +978,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.214Z"
+          }
         }
       ]
     },
     "views/bow": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1053,13 +1088,18 @@
           "sources": [
             "concept/bow@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.335Z"
+          }
         }
       ]
     },
     "concept/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1116,13 +1156,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.467Z"
+          }
         }
       ]
     },
     "views/winch": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1221,13 +1266,18 @@
           "sources": [
             "concept/winch@v002"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.586Z"
+          }
         }
       ]
     },
     "concept/seat": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1312,13 +1362,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.689Z"
+          }
         }
       ]
     },
     "views/seat": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1466,13 +1521,18 @@
           "sources": [
             "concept/seat@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, whole and alone, and the sides agree; crank on its own left",
+            "date": "2026-12-30T14:30:24.808Z"
+          }
         }
       ]
     },
     "concept/goblin": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1500,13 +1560,18 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Goblin, unchanged",
+            "date": "2026-12-30T14:30:24.927Z"
+          }
         }
       ]
     },
     "views/goblin": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1555,7 +1620,12 @@
           "sources": [
             "concept/character@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Goblin, unchanged",
+            "date": "2026-12-30T14:30:25.045Z"
+          }
         }
       ]
     }

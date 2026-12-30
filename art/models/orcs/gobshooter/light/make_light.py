@@ -94,5 +94,5 @@ if __name__ == '__main__':
         bm = bmesh.new(); globals()[part](); bm.normal_update(); gone = cull(); bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges)
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); me = bpy.data.meshes.new(part + '_light'); bm.to_mesh(me); bm.free(); low = bpy.data.objects.new(part + '_light', me); bpy.context.scene.collection.objects.link(low)
         n = sum(len(p.vertices) - 2 for p in me.polygons); total += n * (2 if part == 'wheel' else 1); print('PART', part, n, 'triangles, hidden faces', gone)
-        if not SHAPE: bake_from_high(high, low, out, 2048 if part == 'body' else 1024, .022, .07, angle=40); export(low, high, out, part + '-light')
+        if not SHAPE: bake_from_high(high, low, out, 2048 if part == 'body' else 1024, .045 if part == 'seat' else .022, .11 if part == 'seat' else .07, angle=40); export(low, high, out, part + '-light')
     print('MACHINE', total)

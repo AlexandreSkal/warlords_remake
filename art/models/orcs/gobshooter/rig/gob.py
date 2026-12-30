@@ -10,6 +10,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, 'go
 from machine import GOBLIN, SEAT_Y, SEAT_Z
 SIZE, CHAIN = .75, ['goblin', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']
 
+def mix(a, b, t):
+    lerp = lambda x, y: tuple(lerp(p, q) for p, q in zip(x, y)) if isinstance(x, tuple) else x + (y - x) * t
+    return {k: lerp(a[k], b[k]) for k in a}
+
+
+def through(a, m, b, t):
+    """From a to b by way of m."""
+    return mix(a, m, 2 * t) if t < .5 else mix(m, b, 2 * t - 1)
+
+
 SIT = dict(p=(0, .125, .135), lean=(10, 19, 26, 29, 14), turn=0, head=(-6, 0))
 for s in 'lr': SIT.update({'foot_' + s: (.105, -.225, .100), 'toe_' + s: (.20, -.86, -.30), 'sole_' + s: (0, .3, -1), 'knee_' + s: (.55, -.35, 1), 'hand_' + s: (.245, -.165, .245), 'elbow_' + s: (.9, .55, .1), 'finger_' + s: (-.10, -.50, -.86), 'palm_' + s: (-.45, .75, -.45)})
 both = lambda **k: {a + s: v for a, v in k.items() for s in ('_l', '_r')}
@@ -20,12 +30,9 @@ FLY = dict(p=(0, 0, 0), lean=(78, 74, 70, 68, 60), turn=0, head=(28, 0),        
            **both(foot=(.27, .47, .10), toe=(.25, .9, -.1), sole=(0, .1, 1), knee=(.8, -.3, -.6), hand=(.44, -.58, .14), elbow=(.6, .3, .6), finger=(.4, -.9, .1), palm=(0, .1, -1)))
 LIMP = dict(p=(0, 0, 0), lean=(-88, -90, -91, -90, -84), turn=0, head=(-78, 24),                      # flat on his back, head to the rear
             foot_l=(.24, -.50, -.03), foot_r=(.10, -.36, -.02), toe_l=(.5, -.3, .8), toe_r=(.4, -.3, .8), sole_l=(0, -1, -.3), sole_r=(0, -1, -.3), knee_l=(.6, 0, 1), knee_r=(.7, 0, 1),
-            hand_l=(.50, .55, -.04), hand_r=(.48, .10, -.05), elbow_l=(.4, 1, -.2), elbow_r=(.4, -1, -.2), finger_l=(.6, .7, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, 0, 1), palm_r=(0, 0, 1))
-
-
-def mix(a, b, t):
-    lerp = lambda x, y: tuple(lerp(p, q) for p, q in zip(x, y)) if isinstance(x, tuple) else x + (y - x) * t
-    return {k: lerp(a[k], b[k]) for k in a}
+            hand_l=(.50, .55, -.04), hand_r=(.48, .10, -.05), elbow_l=(.4, 1, -.2), elbow_r=(.4, -1, -.2), finger_l=(.6, .7, -.1), finger_r=(.8, -.5, -.1), palm_l=(0, .3, -1), palm_r=(0, .3, -1))
+REACH = {**SIT, 'lean': (5, 12, 18, 20, 7), 'head': (-10, 0), 'hand_r': (.27, -.26, .56), 'elbow_r': (1, .4, -.2), 'finger_r': (-.1, -1, .1), 'palm_r': (0, .1, -1)}      # between the seat and the fist in the air
+TUMBLE = {**mix(SIT, LIMP, .45), **both(hand=(.42, -.05, .42), elbow=(.5, .9, -.3), finger=(.8, -.3, .3), palm=(0, .2, -1))}                                      # thrown off, arms out
 
 
 def frame(d, f): d = d.normalized(); g = (f - d * f.dot(d)).normalized(); return Matrix((d, g, d.cross(g))).transposed()
