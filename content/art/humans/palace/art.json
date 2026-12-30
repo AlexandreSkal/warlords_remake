@@ -1735,6 +1735,41 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T01:13:58.711Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 149882,
+              "sha256": "6ade509a232b9eb361aa627cb896f9157f3e9a348d902ebfeeda6c1e12f83795"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 268298,
+              "sha256": "e20d23902336ce9a7b26fb4a7260129c553885ccbd708125aaa8198a59860ff0"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "picture": {
+              "art": "humans/palace",
+              "turn": 285,
+              "up": 32,
+              "painted": true,
+              "id": "palace"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Picture on the cards"
@@ -1769,6 +1804,38 @@
           "tool": {
             "provider": "tripo-studio",
             "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-2",
+              "code": "BKP1"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:01.324Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152627,
+              "sha256": "b321fc2b20cdd6be85cf5e791b7fa0e2ebeef8a1d58e0bc9e66d409416b5b2b1"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 310858,
+              "sha256": "9afa684794b6a17f5fa66cc134fd869030f5184ab0139dc52fdc501069e07b02"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-2",
               "code": "BKP1"
@@ -1815,6 +1882,38 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:01.666Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 149610,
+              "sha256": "4ff0249fdbd55cd5620ebd3e869d50c2c6b126a28dfcd33f792799c4caf46f43"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 252016,
+              "sha256": "4f8a38d7d219845ae2511914825553d8db34ceed65b8563d950cdd07c77568ff"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "upgrade": {
+              "id": "palace-level-3",
+              "code": "BKP2"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Palace Level 3"
@@ -1855,6 +1954,38 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:01.997Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 146239,
+              "sha256": "c5607bdd1eabdac43cf413390f5ea72ee37a6b078baa04d5721153ad6bf9e9c7"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 234352,
+              "sha256": "aa79bffb1b572167b5ca6df6449dfe118edf55c9e933840df03813e073498a88"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
+            "upgrade": {
+              "id": "palace-level-4",
+              "code": "BKP3"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Palace Level 4"
@@ -1889,6 +2020,38 @@
           "tool": {
             "provider": "tripo-studio",
             "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "palace-level-5",
+              "code": "BKP4"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:14:02.337Z",
+          "author": "claude",
+          "note": "After the WBC2 building: same view and parts (T642)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 140627,
+              "sha256": "74cbc5a261adcba9213eb30bf734310ede36c70b0796d70d48b2b676ccc5439f"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 220654,
+              "sha256": "65f4de78c1b26b6a38fe831b3b672747e7f1e720e09c4257d3bedefffdd26e0e"
+            }
+          ],
+          "tool": {
+            "provider": "codex",
+            "model": "ImageGen",
             "upgrade": {
               "id": "palace-level-5",
               "code": "BKP4"

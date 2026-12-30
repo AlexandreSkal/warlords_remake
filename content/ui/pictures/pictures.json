@@ -299,7 +299,8 @@
     "human-tower": {
       "art": "humans/human-tower",
       "turn": 285,
-      "up": 32
+      "up": 32,
+      "painted": true
     },
     "knight-lord": {
       "art": "humans/knight-lord",
