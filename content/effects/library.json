@@ -205,7 +205,7 @@
     "lightning": {
       "name": "Lightning of the Titan",
       "state": "made",
-      "units": ["dwarves/atdx"],
+      "units": ["dwarves/atdx", "humans/titan-human"],
       "tells": "Who struck, and when he dies: get away from him, friends too.",
       "ours": [
         "Attack: one straight beam of lightning from the hammer of the king to his target, at once, as WBC2 draws it; only faint stray bolts leave it on the way.",
