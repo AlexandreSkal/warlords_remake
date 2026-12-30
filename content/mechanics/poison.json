@@ -3,20 +3,30 @@
   "version": 1,
   "id": "poison",
   "name": "Poison",
-  "status": "proposed",
+  "status": "implemented",
   "category": "combat",
-  "summary": "Hits poison the target, which keeps losing hit points for a while.",
+  "summary": "A blow of a poisoner may poison the unit it hurts. It loses a hit again and again, and recovers none, until little is left of it.",
   "parameters": [
+    {"id": "power", "type": "number", "default": 5, "description": "Strength of the poisoner against Resistance."},
+    {"id": "chance-per-point", "type": "number", "default": 5, "description": "Percent for each point of power - Resistance + 10; at least 1%."},
+    {"id": "duration", "type": "number", "default": 600, "description": "Seconds it lasts."},
+    {"id": "seconds", "type": "number", "default": 0.5, "description": "Seconds for one hit at Resistance 0."},
+    {"id": "seconds-per-resistance", "type": "number", "default": 0.128, "description": "Seconds more for each point of Resistance."},
+    {"id": "least-share", "type": "number", "default": 0.125, "description": "It takes hits only down to this part of the full ones, so it kills nobody by itself."}
+  ],
+  "tables": [
     {
-      "id": "damage",
-      "type": "number",
-      "description": "Damage per second while poisoned."
-    },
-    {
-      "id": "duration",
-      "type": "number",
-      "description": "Seconds the poison lasts."
+      "id": "by-race",
+      "name": "Races against poison and disease",
+      "columns": ["Race", "Resistance added, or immune"],
+      "rows": [
+        ["undead", "immune"],
+        ["orcs", "immune"],
+        ["dwarves", "5"],
+        ["wood-elves", "-5"],
+        ["high-elves", "none"]
+      ]
     }
   ],
-  "notes": "WBC2 values are not documented. Not in the simulation (human_spells.hpp: no poison yet)."
+  "notes": "WBC2 program: 0x511a70, 0x512f40, 0x512360, races 0x51e3d0 (none: the Resistance counts as 0). Machines and titans are immune too, a poisoner is not poisoned, and nobody is poisoned and diseased at once. The table marks Undead (Tips.txt says so too) and Orcs as immune, but the blow of WBC2 does not read that mark; ours does."
 }

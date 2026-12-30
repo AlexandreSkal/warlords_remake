@@ -59,6 +59,18 @@
       "type": "number",
       "default": 20,
       "description": "Mana an enemy must have before a unit drains it by itself."
+    },
+    {
+      "id": "berserk-speed",
+      "type": "number",
+      "default": 4,
+      "description": "Speed a berserk unit gains; its Combat is in the row of the spell."
+    },
+    {
+      "id": "berserk-loss",
+      "type": "number",
+      "default": 1,
+      "description": "Hits a berserk unit loses each second."
     }
   ],
   "tables": [
@@ -287,6 +299,18 @@
           50,
           25,
           2
+        ],
+        [
+          "goblin-shaman",
+          50,
+          25,
+          2
+        ],
+        [
+          "harpy",
+          40,
+          20,
+          2
         ]
       ]
     },
@@ -374,6 +398,42 @@
           8,
           0,
           0
+        ],
+        [
+          "goblin-shaman",
+          "lightning",
+          40,
+          60,
+          8,
+          0,
+          0
+        ],
+        [
+          "goblin-shaman",
+          "berserker",
+          30,
+          6,
+          8,
+          0,
+          180
+        ],
+        [
+          "goblin-shaman",
+          "light-darkness",
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "harpy",
+          "drain-mana",
+          20,
+          50,
+          10,
+          0,
+          0
         ]
       ]
     },
@@ -444,9 +504,33 @@
           3,
           6,
           40
+        ],
+        [
+          "goblin-shaman",
+          "lightning",
+          "enemies",
+          3,
+          6,
+          40
+        ],
+        [
+          "goblin-shaman",
+          "berserker",
+          "both",
+          4,
+          6,
+          0
+        ],
+        [
+          "harpy",
+          "drain-mana",
+          "mana",
+          1,
+          6,
+          0
         ]
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255). Doomstones is our own rule (owner, 2026-12-30, T656): the caster lifts the stones round himself and hurls them one by one at the nearest enemy within the radius, units before buildings; each strikes the first enemy on its way, and when the target falls the next ones go to another. WBC2 hurts every enemy within the radius at once. The mages of the Humans (T662): costs, points and radius are those of WBC2 as its units cast (notes/spells.md). Ours: Ring of Fire hurts when its front arrives and only units; Hand of Ice is one shard for each enemy, which strikes the first on its way, as the stones of the RuneLord; its damage counts as magic; Cure ends terror, fear, awe and chaos and keeps them away for resist-seconds of fear-effect, for there is no poison or disease in our match yet. A spell with nobody to work on is not cast and costs nothing. self-cast is read from the top: the first spell worth it is cast. Whom it counts: enemies, hurt and afraid friends, fire = enemies who do fire damage while the caster is not protected, mana = enemies who have some."
+  "notes": "Source: WBC2 manual appendix, Magery.txt. Simulation: Human mages cast their spells (human_spells.hpp) with 40 mana and 1 mana per second; the Magery table is not used yet. Unit tables: WBC2 program (T250, magic.json), read by Unreal (T255). Doomstones is our own rule (owner, 2026-12-30, T656): the caster lifts the stones round himself and hurls them one by one at the nearest enemy within the radius, units before buildings; each strikes the first enemy on its way, and when the target falls the next ones go to another. WBC2 hurts every enemy within the radius at once. The mages of the Humans (T662): costs, points and radius are those of WBC2 as its units cast (notes/spells.md). Ours: Ring of Fire hurts when its front arrives and only units; Hand of Ice is one shard for each enemy, which strikes the first on its way, as the stones of the RuneLord; its damage counts as magic; Cure ends terror, fear, awe and chaos and keeps them away for resist-seconds of fear-effect, for there is no poison or disease in our match yet. A spell with nobody to work on is not cast and costs nothing. self-cast is read from the top: the first spell worth it is cast. Whom it counts: enemies, hurt and afraid friends, fire = enemies who do fire damage while the caster is not protected, mana = enemies who have some. Goblin Shaman and Harpy (T666): 0x421dd0, 0x4f8690, 0x4f8140, 0x4f8300. Lightning strikes all enemy units within the radius at once. A berserk unit hunts by itself; by itself WBC2 casts it stronger (+8, +5) and only one time in 12. Light/Darkness is never cast by itself here: the computer of WBC2 does it one time in 500."
 }

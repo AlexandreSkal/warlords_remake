@@ -55,9 +55,25 @@
         ["knightly-order", "combat", "knight", 2],
         ["knightly-order", "combat", "knight-lord", 2],
         ["knightly-order", "speed", "knight", 2],
-        ["knightly-order", "speed", "knight-lord", 2]
+        ["knightly-order", "speed", "knight-lord", 2],
+        ["thump", "damage", "ogre", 10],
+        ["no-pain", "missile-resistance", "orc", 1],
+        ["cowards", "against-missile-units", "orc", 1],
+        ["training", "experience", "all", 10],
+        ["eagle-eye-1", "view", "all", 2],
+        ["eagle-eye-2", "view", "all", 1],
+        ["eagle-eye-3", "view", "all", 1],
+        ["eagle-eye-1", "view", "buildings", 2],
+        ["eagle-eye-2", "view", "buildings", 1],
+        ["eagle-eye-3", "view", "buildings", 1],
+        ["wolfpack-1", "speed", "wolfrider", 2],
+        ["wolfpack-2", "speed", "wolfrider", 2],
+        ["wolfpack-3", "speed", "wolfrider", 2],
+        ["rabies", "disease", "wolfrider", 5],
+        ["shaman", "damage", "goblin-shaman", 10],
+        ["harpy-hag", "combat", "harpy", 3]
       ]
     }
   ],
-  "notes": "Source: Help.cfg, program 0x431700 and 0x51ca20; texts, prices and times are in balance/buildings. For: a unit id, a unit tag, all, melee (units without a missile attack), buildings, mines or side. Amounts are what this research adds to the one before. Income is per mine each 4 seconds. build-time, hits and repair-price are shares. Trade and Dwarven Brew open an action and add nothing here. Humans (T607): a research of theirs without a row has \"waits\" in balance/buildings/humans.json and is not offered."
+  "notes": "Source: Help.cfg, program 0x431700 and 0x51ca20; texts, prices and times are in balance/buildings. For: a unit id, a unit tag, all, melee (units without a missile attack), buildings, mines or side. Amounts are what this research adds to the one before. Income is per mine each 4 seconds. build-time, hits and repair-price are shares. Trade and Dwarven Brew open an action and add nothing here. Humans (T607): a research of theirs without a row has \"waits\" in balance/buildings/humans.json and is not offered. Orcs (T666): missile-resistance is the rule of mechanics/missile-resistance; against-missile-units adds so many times the damage to units that shoot, and to Giants, never to titans (Army.cfg, mark M); experience is what new units begin with; disease is the power of mechanics/disease; view is the View number of mechanics/sight."
 }

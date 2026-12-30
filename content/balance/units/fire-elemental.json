@@ -35,7 +35,9 @@
     {
       "mechanic": "fear-effect",
       "params": {
-        "effect": "terror"
+        "effect": "terror",
+        "power": 5,
+        "radius": 5
       },
       "note": "Manual, Psychological Effects: elementals cause fear. The game applies Terror (T088)."
     }
