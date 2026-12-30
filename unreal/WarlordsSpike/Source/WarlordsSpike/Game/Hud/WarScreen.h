@@ -14,6 +14,7 @@ class SWarScreen;
 class UTexture2D;
 class UWarBuildings;
 class UWarMatch;
+class UWarCampaign;
 class UWarStartMenu;
 struct FWarScreenArt;
 
@@ -182,6 +183,13 @@ public:
 	const FString& StartNews() const { return SaveNews; }
 	/** Leaves the match for the menu it began with. */
 	void GoToStart();
+	/** The map of the campaign, or the battle for one of its provinces. */
+	UWarCampaign& Campaign() const;
+	/** The small menu of what the map shows. */
+	bool ShowsViews() const { return bViews; }
+	void OpenViews(bool bOpen) { bViews = bOpen; }
+	/** The first button of the end: the match again, or the map of the campaign. */
+	void AfterEnd();
 	/** Whether rules may be switched while it runs. */
 	bool IsTest() const;
 	bool HasCheat(EWarCheat Cheat) const;
@@ -260,6 +268,7 @@ private:
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
 	bool PressStartKey(const FKey& Key);
+	bool PressCampaignKey(const FKey& Key);
 	bool PressSoundKey(const FKey& Key);
 	void ReadKeys();
 	void ReadRally();
@@ -335,6 +344,7 @@ private:
 	bool bMenu = false;
 	bool bTry = false;
 	bool bSound = false;
+	bool bViews = false;
 	EWarVolume NowSound = EWarVolume::All;
 	FString SaveNews;
 	bool bHadMode = false; // at the end of the last frame

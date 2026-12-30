@@ -1,9 +1,11 @@
 #include "Game/Hud/SWarScreen.h"
 
 #include "Framework/Application/SlateApplication.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Hud/SWarBacking.h"
 #include "Game/Hud/SWarBar.h"
+#include "Game/Hud/SWarCampaignMap.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Vision/WarSight.h"
@@ -213,6 +215,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		+ SOverlay::Slot()[SAssignNew(Canvas, SConstraintCanvas).Visibility(EVisibility::SelfHitTestInvisible)]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[TryPanel()]
 		+ SOverlay::Slot()[StartMenu()]
+		+ SOverlay::Slot()[CampaignPage()]
 		+ SOverlay::Slot()[LevelChoice()]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[SoundPanel()]
 		+ SOverlay::Slot()[Menu()]
@@ -254,6 +257,10 @@ void SWarScreen::Construct(const FArguments& Args)
 
 bool SWarScreen::Find(FName Id, FVector2D& At) const
 {
+	if (FString Province = Id.ToString(); Province.RemoveFromStart(TEXT("province-")))
+	{
+		return Etheria->Find(Province, At);
+	}
 	const auto Is = [&](const FWarButton& Each) { return Each.Id == Id; };
 	const int32 Card = Screen->Cards().IndexOfByPredicate(Is), Button = Screen->Buttons().IndexOfByPredicate(Is);
 	const bool bTrade = Card != INDEX_NONE && Screen->Dialog() == EWarDialog::Trade; // that page has cards of its own
@@ -1001,7 +1008,7 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Camera, sizes, day and weather (F10)")); }, [this] { Screen->OpenTry(true); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)[ShownWhen([this] { return Screen->IsTest(); }, Cheats)]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return FString(Screen->Campaign().IsFighting() ? TEXT("Map of Etheria") : TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Quit")); }, [this] { Screen->Quit(); })])
 			]
 		]);
@@ -1146,10 +1153,14 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 					[
 						Words([this, Won] { return (Won() ? WarHud::Rival(*Screen->Match(), Screen->Side()) + TEXT(" has nothing left to fight with") : FString(TEXT("You have nothing left to fight with"))) + TEXT(", after ") + WarHud::Clock(Screen->Match()->Seconds()); }, 19.f, FArt::Pale)
 					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ShownWhen([this] { return Screen->Campaign().IsFighting(); }, Words([this] { return Screen->Campaign().About(); }, 26.f, FArt::Gold))]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 24.f)[HeroAtTheEnd()]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Play again (Enter)"), [this] { Screen->Restart(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)
+					[
+						Named(TEXT("end-go"), SNew(SBox).HeightOverride(46.f)[PlainButton([this] { return FString(Screen->Campaign().IsFighting() ? TEXT("Back to Etheria (Enter)") : TEXT("Play again (Enter)")); }, 21.f, [this] { Screen->AfterEnd(); })])
+					]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Look at the map"), [this] { Screen->WatchOn(); })]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Start menu"), [this] { Screen->GoToStart(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[ShownWhen([this] { return !Screen->Campaign().IsFighting(); }, Row(TEXT("Start menu"), [this] { Screen->GoToStart(); }))]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row(TEXT("Quit"), [this] { Screen->Quit(); })])
 			]
 		]);

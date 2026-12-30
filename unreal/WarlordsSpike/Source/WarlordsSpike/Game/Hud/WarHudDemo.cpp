@@ -4,6 +4,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
@@ -163,8 +164,12 @@ namespace WarHudDemo
 		const AWarSide* Mine = Now.GetWorld()->GetSubsystem<UWarMatch>()->Side(1); // none on a map just opened again
 		for (int32 Index = 0; Mine && Index < War::Resources; ++Index) { Stock += FString::Printf(TEXT("%s %d "), War::Name(EWarResource(Index)), Mine->Stock[EWarResource(Index)]); }
 		const UWarStartMenu& Menu = Now.Start();
-		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' sheet %d radius %d ranges %d try %d camera %d size %d status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
-			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsSheetOpen(), Now.IsRadiusOn(), Now.AreRangesOn(), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Now.Status());
+		const UWarCampaign& Etheria = Now.Campaign();
+		const TArray<FWarProvince>& Lands = Etheria.Table().Provinces();
+		const FString Atlas = Etheria.IsFighting() ? Etheria.About() : !Etheria.IsOpen() ? FString() : FString::Printf(TEXT("%s hold %d, chosen %s, near %.1f"), *Etheria.Race(),
+			Etheria.Table().Realm(Etheria.Race())->Lands.Num(), Lands.IsValidIndex(Etheria.Chosen()) ? *Lands[Etheria.Chosen()].Id : TEXT("none"), Etheria.Eye.Near);
+		return Stock + FString::Printf(TEXT("selected %d '%s' doing '%s' queue %d buttons %s dialog %d placing %s menu %d layouts %d layout '%s' map '%s' sheet %d radius %d ranges %d try %d camera %d size %d campaign '%s' status '%s'"), Now.Player()->Selection().Num(), *Now.Panel().Title, *Now.Panel().Doing,
+			Now.Panel().Queue.Num(), *Buttons, int32(Now.Dialog()), *Now.Placing().Type.ToString(), Now.IsMenuOpen(), Menu.IsAsking() ? Menu.Layouts().Num() : 0, *Menu.Now().Name, *(Menu.IsAsking() ? Menu.MapName() : FString()), Now.IsSheetOpen(), Now.IsRadiusOn(), Now.AreRangesOn(), Now.IsTryOpen(), Now.Camera(), War::BuildPercent(), *Atlas, *Now.Status());
 	}
 
 	void Run(const TArray<FString>& Args, UWorld* World)
