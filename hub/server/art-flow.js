@@ -334,8 +334,14 @@ function convertingNotes({ converting, stage, slot }) {
     + (stage === 'game' && !slot ? ' Name the clip `convert` in its file in `unreal/units/`, and see it play in a match while the unit converts a mine.' : '');
 }
 
+// What it shares with other units (T645); sounds, card pictures and effects share nothing.
+function reuseNotes({ reuse, slot }) {
+  if (!reuse?.length || (slot && !/^(concept|views|model|rig|animation)\//.test(slot))) return '';
+  return 'Reuse, do not make again what exists ("Shared parts" in art/pipeline/README.md):\n' + reuse.map(line => '- ' + line).join('\n');
+}
+
 // The prompt of one run. `note` is what the owner typed; everything else is ours.
-export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style, converting = '' }) {
+export function buildPrompt(art, { upgrades = '', stage, option, slot, version, note, redo, more, level = 1, along = [], levels = null, style, converting = '', reuse = [] }) {
   const name = (levels && level > 1 ? levelStages(levels) : stagesOf(art)).find(entry => entry.id === stage)?.launch ?? slot;
   const where = art.race + '/' + art.unit;
   const named = levels && (level > 1 || along.length) ? ', ' + levelText([level, ...along]) : '';
@@ -351,6 +357,7 @@ export function buildPrompt(art, { upgrades = '', stage, option, slot, version, 
     levelOrders(art, { stage, slot, level, along, levels }),
     specialNotes(art),
     convertingNotes({ converting, stage, slot }),
+    reuseNotes({ reuse, slot }),
     styleNotes(style),
     slot?.startsWith('voice/') ? 'This is sound, not a picture. Read art/pipeline/voice/README.md first: start from the WBC2 lines and `content/voice/recipe.json`, change only this unit, and put every line in one new version of `voice/lines`, each beside its original. Compare lengths and words with the original, because you cannot hear.' : '',
     upgrades,

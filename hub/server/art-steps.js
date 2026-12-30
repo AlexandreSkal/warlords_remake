@@ -3,6 +3,7 @@
 // `steps` of the unit's art.json. A step counts only when the ones before it
 // count, and the steps after the concept are about one approved concept.
 import { conceptOf, levelSteps, levelsOf } from '../public/building-levels.js';
+import { reuseOf } from './shared-parts.js';
 import { converts, loadStandards } from './unit-standard.js';
 
 const usable = slot => slot?.versions.filter(version => version.verdict?.result !== 'hard_fail') ?? [];
@@ -63,11 +64,13 @@ export function stepProgress(standard, art) {
     return { id, name, tool, rule, state, missing: state === 'done' ? [] : missing,
       ...(state === 'done' ? { date: mark.done, by: mark.by } : {}) };
   });
+  const reuse = reuseOf(standard.shared, art);
   return {
     done: steps.filter(step => step.state === 'done').length,
     total: steps.length,
     next: steps.find(step => step.state !== 'done')?.id ?? null,
     concept: concept?.id ?? null,
+    ...(reuse.length ? { reuse } : {}),
     ...(standard.converting && converts(standard, art) ? { converting: standard.converting } : {}),
     steps,
   };
