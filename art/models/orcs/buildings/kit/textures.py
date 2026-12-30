@@ -21,13 +21,16 @@ REGIONS = {
     "archdoor": (2048, 2048, 512, 1024, None), "plankdoor": (2560, 2048, 512, 1024, None), "horn": (3072, 2048, 512, 1024, None), "skull": (0, 2560, 512, 1024, None), "burntskull": (512, 2560, 512, 1024, None),
     "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
-    "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
+    "darklog": (2048, 3072, 512, 512, 3.0), "redrope": (2560, 3072, 512, 512, .72), "daub": (2048, 3584, 1024, 512, 4.2), "pole": (3072, 3072, 512, 512, 3.0), "board": (0, 3584, 1024, 512, 3.0),
     "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
+    "wornlog": (3584, 3072, 512, 512, 3.0), "oxskull": (3072, 3584, 512, 512, None), "oldshield1": (3584, 3584, 256, 256, None), "oldshield2": (3840, 3584, 256, 256, None),
+    "paletip": (3584, 3840, 512, 256, None),
 }
 TEAM = ("shield", "blue")
+TIP_UP = True     # the top row of a picture is v = 1
 RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
-ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue"}
+ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue", "rust": "clay"}
 REGIONS.update({k: REGIONS[v] for k, v in ALIAS.items()})
 
 
@@ -120,12 +123,12 @@ def main():
     def clouds(w, h, cells, seed):
         g, total = np.random.default_rng(seed), np.zeros((h, w), np.float32)
         for k, c in enumerate(cells):
-            im = Image.fromarray(np.tile(g.random((c, c), np.float32), (3, 3))).resize((w * 3, h * 3), Image.BICUBIC)
+            im = Image.fromarray(np.tile(g.random(c if isinstance(c, tuple) else (c, c), np.float32), (3, 3))).resize((w * 3, h * 3), Image.BICUBIC)
             total += np.asarray(im)[h:2 * h, w:2 * w] * .5 ** k
         return (total - total.min()) / np.ptp(total)
 
-    def tile(name, source=None, tone=None, keep=.0, gain=1.0, flat=.35, crop=None, turn=False, sooty=0, **k):
-        """sooty: how black its scattered dark patches get; turn: a quarter, so that the grain runs along u, as `along` in the kit wants it for boards."""
+    def tile(name, source=None, tone=None, keep=.0, gain=1.0, flat=.35, crop=None, turn=False, sooty=0, worn=0, **k):
+        """worn: how pale the long streaks get where the bark is gone; sooty: how black its scattered dark patches get; turn: a quarter, so that the grain runs along u, as `along` in the kit wants it for boards."""
         w, h = inner(name)
         a = load(source or name, (int(w * 1 / .9) // 2 * 2, int(h * 1 / .9) // 2 * 2), crop)
         a = np.rot90(load(source or name, a.shape[:2], crop)).copy() if turn else a
@@ -134,6 +137,11 @@ def main():
         a = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
         if tone:
             a = toned(a, tone, keep)
+        if worn:
+            c = clouds(w, h, ((3, 11), (7, 29), (15, 61)), 31)[..., None]
+            grain = (a @ np.array((.3, .59, .11), np.float32))[..., None]
+            pale = np.array((204, 186, 166), np.float32) / 255 * (grain / grain.mean()) ** .8
+            a = a + (pale - a) * worn * np.clip((c - .56) * 7, 0, 1)
         if sooty:
             c = clouds(w, h, (3, 7, 17, 41), len(name) + 40)
             a = a * (1 - sooty * np.clip((c - .52) * 3.2, 0, 1))[..., None]
@@ -146,6 +154,7 @@ def main():
     tile("greylog", "log", relief=6, tone=(132, 120, 104), keep=.1)
     tile("log", relief=6, tone=(112, 74, 47), keep=.2)
     tile("darklog", "log", relief=6, tone=(104, 72, 48), keep=.2)
+    tile("wornlog", "log", relief=7, tone=(122, 72, 42), keep=.2, worn=.62, sooty=.5)      # bark half gone (T686)
     tile("pole", "log", relief=5, tone=(160, 116, 72), keep=.2)
     tile("plank", turn=True, relief=8, tone=(112, 80, 54), keep=.4)
     tile("board", "log", turn=True, relief=6, tone=(122, 86, 56), keep=.35, crop=(0, 0, .5, 1))
@@ -180,6 +189,20 @@ def main():
     drawing("archdoor", (.25, 0, .75, 1), relief=6)
     drawing("plankdoor", (.25, 0, .75, 1), relief=7)
     drawing("horn", relief=4, rough=.5)
+    drawing("oldshield1", relief=4, rough=.7)     # cut out of the approved views of the Goblin Tower (T686)
+    drawing("oldshield2", relief=4, rough=.7)
+    drawing("oxskull", relief=4, rough=.6)
+    # the point of a post: bark cut away down to the white wood, chipped at its lower edge, with dark runs (T686)
+    w, h = inner("paletip")
+    grain = load("log", (w, h), (0, 0, 1, .5)) @ np.array((.3, .59, .11), np.float32)
+    grain = np.clip(grain / grain.mean(), .5, 1.5)[..., None]
+    up = np.linspace(1, 0, h, dtype=np.float32)[:, None] if TIP_UP else np.linspace(0, 1, h, dtype=np.float32)[:, None]
+    chips = clouds(w, h, ((2, 9), (3, 23), (7, 47)), 51)
+    runs = clouds(w, h, ((2, 17), (2, 41)), 52)
+    bark = np.clip((chips * .55 - up + .02) * 14, 0, 1)[..., None]
+    dark = (np.clip((runs - .56) * 6, 0, 1) * np.clip(1.15 - up * 1.3, 0, 1))[..., None] * .75
+    pale = np.array((226, 214, 192), np.float32) / 255 * grain ** .6
+    put("paletip", ((pale * (1 - dark) + np.array((52, 38, 30), np.float32) / 255 * dark) * (1 - bark) + np.array((116, 66, 38), np.float32) / 255 * grain * bark).astype(np.float32), relief=5, rough=.75)
     if (src / "skull.png").exists() or (src / "skull" / "tile.png").exists():
         drawing("skull", relief=5, rough=.65)
         drawing("burntskull", relief=5, rough=.65)
