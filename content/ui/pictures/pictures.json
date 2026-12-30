@@ -325,6 +325,10 @@
     "barbarian": {
       "art": "barbarians/barbarian",
       "painted": true
+    },
+    "basilisk": {
+      "art": "minotaurs/basilisk",
+      "painted": true
     }
   }
 }

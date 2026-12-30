@@ -5,6 +5,33 @@
   "unit": "basilisk",
   "name": "Basilisk",
   "unitId": "basilisk",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:50.149Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:50.201Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T12:34:04.398Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T12:34:04.499Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T13:45:40.860Z",
+      "by": "reviewer",
+      "concept": "v002"
+    }
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -548,8 +575,8 @@
       "title": "The lizard of the Orc Titan"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -594,6 +621,95 @@
             "views/body@v003"
           ],
           "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:20:24.968Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 496787,
+              "sha256": "e29c405784ca411917c3d567f8444e7c2af48307584a8a75691430c03c78ec19"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1283234,
+              "sha256": "9dd4009c17769a3c370d9f27947516f65f9acfa9f8419671aa4176c33d4423e3"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 43058824,
+              "sha256": "942526684b87aeb543062586eecb8c2f19b0e8911e5485fc932191ca8fa47a4d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/light/mouth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "v001 of Tripo with the mouth mended: holes through the snout closed by a dark core, 38 pale teeth on the lips"
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:38:58.868Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495922,
+              "sha256": "10f62a2b383ffe0208470fc1cfdd4d47f0f883243b51b2f0ff536c0a7e2ef876"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1845656,
+              "sha256": "0ba23245569bc947304d8a26797acc20a3d57afe06bd5ff9ba56b7f7e3f0361a"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 42901252,
+              "sha256": "b8caafbc11fa66d7f540d905c7f7c4ceda32bd5b6c8037a18ab209b903985ae5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/light/mouth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "v001 of Tripo with the mouth cut open: dark hollow, 23 teeth with their roots behind the lips, slit pupils"
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VE03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved lizard from every side; holes through the snout gone, teeth whole and behind the lips, slit pupils. Remarks: hairline slits by the lower lip only in extreme close-up, pale patches under the rear right teeth, fewer teeth than in the views",
+            "date": "2026-12-30T13:45:40.661Z"
+          }
         }
       ]
     },
@@ -636,30 +752,696 @@
             "model/body@v001"
           ],
           "code": "VE01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:20:25.248Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 498184,
+              "sha256": "1e1bc6e4c13a1bad4d126a7badaa3aad2a89d8d69734d6223aba7478ccb90e95"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1238531,
+              "sha256": "9f7c208c530ca9c617eb8c6f0efde1129e3d142a359ef284d05b8ef06eb49434"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15461864,
+              "sha256": "323e80ac3efcd5009eba12b08e65fe9f3e15091a0eafa8ba6909a35647868568"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/light/mouth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,974 of 6,000 triangles; the same mouth, third horn pointed again"
+          },
+          "sources": [
+            "model/body@v002"
+          ],
+          "code": "VE02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:38:59.283Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 496330,
+              "sha256": "043bd0c335a28b9350701c7c5bd887fcfee041f7e4e005962bac133476177aab"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1768282,
+              "sha256": "d98c6b8bd5b329dbf37fbd4571c5a1cb1d68f8cf559704f1a758e1d5aeaa7bf7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15463868,
+              "sha256": "ce5c374a102db4cbca9adc95cbe0d4630f8688a4c2c2e9c46fdac71993fc091b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/light/mouth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,990 of 6,000 triangles; the same mouth with 20 teeth, third horn pointed, the belly paid the triangles"
+          },
+          "sources": [
+            "model/body@v003"
+          ],
+          "code": "VE03"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T00:51:50.149Z",
-      "by": "claude",
-      "concept": "v001"
     },
-    "concept": {
-      "done": "2026-12-30T00:51:50.201Z",
-      "by": "claude",
-      "concept": "v001"
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:38:21.314Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 132180,
+              "sha256": "b73c6ad35f3c1006ae9b100c7715acbf57a682b9efb1e4ef7e37c8263f891c63"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 66190,
+              "sha256": "3d56069f5b954dfb5f62b696c0914b90ee340cf7ec7825b1d4a901b76684e6ce"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 83368,
+              "sha256": "b2f9471c8b4c450ba86c5a43688fc529ea40c0264c8fe69e9357742734689579"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 41784,
+              "sha256": "0b8f45d0e7b24c4e46c9d7a1f1cf37b9c90cf0755597b8201bb6bb35542d884c"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 219692,
+              "sha256": "7026050a85f476321ba47291f47edcbfa5434e5acee97239c0d82a68e5241f99"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 109946,
+              "sha256": "36a1214ec0028296403b96d9bc08a9ffc0917fc5766e1221bed06a6c7cd4a838"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All three WBC2 lines with recipe D, same length and melody, -18 LUFS as the others; nobody has heard them",
+            "date": "2026-12-30T13:48:25.654Z"
+          }
+        }
+      ],
+      "title": "Voice"
     },
-    "gear": {
-      "done": "2026-12-30T12:34:04.398Z",
-      "by": "claude",
-      "concept": "v002"
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:25.477Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "assembled-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3337456,
+              "sha256": "507fbb9a2daa32e21cf55fed8b3c4938c3469f53680622db09a40e5dd3610b03"
+            },
+            {
+              "name": "basilisk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9691100,
+              "sha256": "1c59f81939e1dfb0c474e9bd2120825eb3d453c57865efdd0292952f77b7c564"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "One mesh, one texture set 2048/1024/1024, 5,990 triangles"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VE01"
+        }
+      ]
     },
-    "views": {
-      "done": "2026-12-30T12:34:04.499Z",
-      "by": "claude",
-      "concept": "v002"
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:25.748Z",
+          "author": "claude",
+          "note": "22 bones of its own for a low lizard: trunk, four legs held by IK, tail of four; the horns stay stiff. Test poses only, not the animation",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4284491,
+              "sha256": "96885e1f447f51eda2c4e0cc119a12d7c67c1724a39df2eb44fe617be6c82987"
+            },
+            {
+              "name": "skeleton.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1122324,
+              "sha256": "d5430380737925edc954ab55b9612b13f639f972167d0762fef84f56efebcdfc"
+            },
+            {
+              "name": "basilisk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9691100,
+              "sha256": "1c59f81939e1dfb0c474e9bd2120825eb3d453c57865efdd0292952f77b7c564"
+            },
+            {
+              "name": "SK_Basilisk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8937084,
+              "sha256": "9abd21921bac81bf6b3ff85a422e0d1d5fbdc6acd2ecdb562a788fcfa63deb63"
+            },
+            {
+              "name": "basilisk.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9404366,
+              "sha256": "e4ce2f1d7e2839e9fe980325890c8f2e8d911408c285214e6c5aef2258b78fab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/rig/rig.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "rig/verify.py passes: weights, limits, edges grow at most 6.6 cm in the test poses"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:26.613Z",
+          "author": "claude",
+          "note": "Stands low and breathes, the tail moves slowly; 96 frames, loop",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2506152,
+              "sha256": "430e1fa92d8f48a0cd71d6c9174ed297c46d1878b0c945eaa5afe04b7480048d"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 950276,
+              "sha256": "c30a875faed8cc88edb7479ba2657bfed25c31287569d5553e4f020f691d1490"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 849392,
+              "sha256": "6a615d4b21c3bd0d02a0d8c5fcfb86f386e839a6aa46bea5a9dfd189f933a472"
+            },
+            {
+              "name": "A_Basilisk_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315580,
+              "sha256": "7dde6c301c48b3956caf2a5cbd1d21f7c2e29c6bf6ffd938b7eeaa6dce2c1cdb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/idle-look": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:27.073Z",
+          "author": "claude",
+          "note": "Now and then it looks to both sides and sweeps its tail, as in WBC2",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleLook-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2924612,
+              "sha256": "93d24ec93b1ef5fc4481858a09861f68fd449f8f9768cbbfddb4f02d3b019eb0"
+            },
+            {
+              "name": "IdleLook.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 401178,
+              "sha256": "770b55e2630530ddf121cc904bc6aec0073d5bb4fb19fcd3108c6899944799b6"
+            },
+            {
+              "name": "IdleLook.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 844996,
+              "sha256": "09e5669de7886312f1ad56ba1b2b25f85e7c8620934310b3a9e512c8e84a671d"
+            },
+            {
+              "name": "A_Basilisk_IdleLook.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 297100,
+              "sha256": "fe86719290e961891626dab790df9837e9f9c7080f91070b5b258b6ea92b35d8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:27.553Z",
+          "author": "claude",
+          "note": "Low lizard walk: body and tail swing against the legs; 85 cm/s, for when it is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5986063,
+              "sha256": "d2b5c6bbb4bed7bb603d5b24f2be7f8af596bfae50897aa42ab3bc83ee7febdd"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1632000,
+              "sha256": "d2267395ad34a3a75419f6c4d41b7090242b034d582e93990f6ef0b31706fa7b"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 826480,
+              "sha256": "449d2c72ec3d138b11e22f873abebb84cd1cbff7c9bd486b2a7cdbf8a9d6e149"
+            },
+            {
+              "name": "A_Basilisk_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 192540,
+              "sha256": "5a6712e54f5685f5a7668777c10a829cb00f37aaaa46c836a62386d8fc924bea"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes: paws follow the ground"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:28.050Z",
+          "author": "claude",
+          "note": "Fast scuttle at 285 cm/s; Speed 4 is 333 cm/s, so it plays at 1.17",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5629970,
+              "sha256": "396f66dd129264875bc2a5070fdb9f75d7ae6d7cb6846ef964f8aeea4eddc254"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1255131,
+              "sha256": "2b1b303f3111750acc244e6ec3416a41bbb86923c8b4b9ef994da42b89dd261c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 821984,
+              "sha256": "ed2c11abda4b31ba5d83d056fbe7ad71eaec9e6a548e7d0fcbb57aefaf7dedaa"
+            },
+            {
+              "name": "A_Basilisk_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 166044,
+              "sha256": "48b988a89739f5ac4545ebbd1f37e657af04f03786de4a398c605523bf82f0eb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes: paws follow the ground"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:28.591Z",
+          "author": "claude",
+          "note": "Braces, lifts the head and stares; the look strikes on frame 23 of 46 as in WBC2 (11 of 24). The red glow comes with the effect",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3201234,
+              "sha256": "c1ccb8056a95773992e9fe5b5bbb6542b2b6b433d2f947cbdb1c01ba9c0641d4"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 376241,
+              "sha256": "b8d81bf716441c52b365f1492ba33009cba95305e6f6c5cfa06db6906b918f00"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 832944,
+              "sha256": "23cb1b25a753054d2fad406baeef47fc2205c2e630c6f26fba173de85d790da2"
+            },
+            {
+              "name": "A_Basilisk_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 226972,
+              "sha256": "c45ecedc8c9ee5952b3bfe60fe6aa6d3409ae1b52dac51bb3ddc769d8eef66d3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:40:29.048Z",
+          "author": "claude",
+          "note": "Rears, falls on its left side, the tail comes down last",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2749406,
+              "sha256": "b55369cf95721fb61a6439f2bdb9916b7c658928c91350bf3614f9a3321e2418"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 460270,
+              "sha256": "57fbe6324cf1bfef4d7ee69090e74a8ef492de448161b919a8e9160bb1044a7a"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 842772,
+              "sha256": "859903e4bb0772460aee0b942fc5d8c81cdf7e22b723bab429a8d706a332466a"
+            },
+            {
+              "name": "A_Basilisk_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263996,
+              "sha256": "9b74dc59fc4f4e998a757c666e05692afe2bdd1d2753d3502b66b093c6206bf7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "minotaurs/basilisk/animation/make_clips.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "animation/verify.py passes; nothing in the ground"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:45:13.111Z",
+          "author": "claude",
+          "note": "The gaze: the eyes flare red, a narrow pale streak of light and stone dust goes to the target, a small flash with chips and grey dust, and who is killed turns to stone and falls apart. From the approved battle picture; WBC2 has a pink and red bolt and the same stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1918735,
+              "sha256": "b1cb9e6f562a8bb1ec039de6a517d419f40d6795ed6036fdb6402bcfbc70c673"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2772227,
+              "sha256": "c0b2854bd88fa33a2a6c14037f68196b14b3f6fd5013acad5c2950c5efe92b9f"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/minotaurs/basilisk/vfx/*.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the approved pictures; never wider than what it hits"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VE01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Red stare, narrow pale streak, flash with chips, then stone falling apart; faithful to WBC2 and the approved battle picture, readable at small size. To carry into the effect: heap no wider than the victim, start at the eye, a bright core up to the hit, strong red and grey",
+            "date": "2026-12-30T13:47:14.939Z"
+          }
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:48:31.618Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 157834,
+              "sha256": "6711c8fe18b5037f9da32990c421687c13126aea847532247fc9441dd56a197e"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 201922,
+              "sha256": "f3c1c3f28ef6dd09c3b158db6da28ef998c1cc55c78ccbd946b42520ac231909"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "basilisk",
+              "art": "minotaurs/basilisk",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved lizard, four legs, whole in the picture, place and technique of the archer class, eyes read at 60 px",
+            "date": "2026-12-30T13:48:31.699Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

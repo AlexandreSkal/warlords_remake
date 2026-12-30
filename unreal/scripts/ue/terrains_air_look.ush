@@ -1,0 +1,61 @@
+// Fire, smoke, mist and sparks that hang over a land of L_Terrains (T663).
+// Kind as in terrains_air_place.ush. Film: fire-lick.png, two films of 32
+// pictures (light, heat, soot). Room: what is free behind the card (cm).
+// Returns colour times opacity; Opacity covers what is behind.
+struct FAir
+{
+    float Hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+    float Noise(float2 p)
+    {
+        float2 i = floor(p), f = frac(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + 1.0), f.x), f.y);
+    }
+    float Cloud(float2 p) { return Noise(p) * 0.55 + Noise(p * 2.1 + 7.3) * 0.29 + Noise(p * 4.3 + 3.1) * 0.16; }
+} air;
+Opacity = 0.0;
+float2 q = float2(UV.x, 1.0 - UV.y);
+if (Kind < 0.5)
+{
+    float at = frac(T / 1.25 + Seed) * 32.0, n = min(floor(at), 31.0), first = Seed > 0.37 ? 32.0 : 0.0;
+    float a = first + n, b = first + fmod(n + 1.0, 32.0);
+    float2 one = (float2(fmod(a, 8.0), floor(a / 8.0)) + UV) / 8.0, two = (float2(fmod(b, 8.0), floor(b / 8.0)) + UV) / 8.0;
+    float3 gas = lerp(Texture2DSample(Film, FilmSampler, one).rgb, Texture2DSample(Film, FilmSampler, two).rgb, at - n);
+    float foot = smoothstep(0.03, 0.28, q.y + (air.Noise(float2(q.x * 5.0, Seed * 60.0)) - 0.5) * 0.2);
+    float light = pow(gas.r, 1.43) * foot * saturate(Room / 30.0), t = saturate(light * lerp(0.65, 1.1, gas.g));
+    float3 c = lerp(float3(0.16, 0.012, 0.002), float3(0.85, 0.12, 0.012), saturate(t * 3.2));
+    c = lerp(c, float3(1.7, 0.52, 0.06), saturate(t * 2.3 - 0.8));
+    c = lerp(c, float3(3.2, 1.6, 0.4), saturate(t * 2.6 - 1.75));
+    float seen = saturate(light * 2.4);
+    Opacity = seen * 0.55;
+    return c * seen * Strength;
+}
+float2 e = q * 2.0 - 1.0;
+if (Kind < 1.5)
+{
+    // A column that climbs, widens and leans with the wind, thin at its top.
+    float wide = lerp(0.28, 0.95, q.y), lean = (q.y * q.y) * 0.35 + (air.Noise(float2(q.y * 2.0 - T * 0.22, Seed * 40.0)) - 0.5) * 0.45 * q.y;
+    float x = (e.x + 0.18 - lean) / wide;
+    float cloud = air.Cloud(float2(x * 1.7 + Seed * 30.0, q.y * 3.2 - T * 0.30));
+    float body = saturate((1.0 - x * x) * 1.25 + cloud * 1.5 - 1.25) * smoothstep(0.0, 0.18, q.y) * smoothstep(1.0, 0.45, q.y) * saturate(1.0 - abs(e.x)) * 1.6;
+    Opacity = saturate(body) * Strength * saturate(Room / 120.0);
+    return lerp(float3(0.10, 0.035, 0.012), Colour, saturate(q.y * 4.0)) * (0.6 + cloud * 0.8) * Opacity;
+}
+if (Kind < 2.5)
+{
+    // Low mist that drifts and never quite closes.
+    float edge = saturate(1.0 - dot(e, e));
+    float cloud = air.Cloud(float2(q.x * 2.2 - T * 0.035 + Seed * 30.0, q.y * 2.6 + T * 0.012));
+    Opacity = saturate(cloud * 1.7 - 0.55) * edge * edge * Strength * saturate(Room / 160.0);
+    return Colour * Opacity;
+}
+// Sparks: each climbs in its own lane, wavers and dies.
+float light = 0.0;
+for (int i = 0; i < 9; ++i)
+{
+    float own = Seed * 91.0 + i * 7.13, life = frac(T * lerp(0.10, 0.22, air.Hash(float2(own, 1.0))) + air.Hash(float2(own, 2.0)));
+    float2 at = float2(0.12 + 0.76 * air.Hash(float2(own, 3.0)) + 0.05 * sin(T * 1.7 + own) * life, life);
+    float2 d = (q - at) * Size;
+    light += saturate(1.0 - length(d) / 4.5) * (1.0 - life) * (0.6 + 0.4 * sin(T * 9.0 + own));
+}
+return float3(1.0, 0.30, 0.05) * light * Strength;
