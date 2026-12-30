@@ -38,6 +38,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             comes up. Between two of them it is lifted over (`lift` metres, .10), after the last one it goes as captured; so no foot slides (T669)
   nod       (clip) [(frame, degrees), ...]: the head bends that much further to the chest than the captured one, the neck half of it (T669)
   lay       (clip) (from, to, metres): lying on his face his feet go that much further back, for the same reason, and feet, elbows and hands come down to the ground (T673)
+  thick     (clip) with `lay`: how high elbow and wrist lie over the ground, for arms thicker than .11 (T679)
   lock      (clip) the standing foot of a run stays on its spot of the ground
   toes      (clip) share of the captured bend of the toes, for a push-off that snaps (T669)
   spread    degrees the captured arms go further from the trunk (left, right)
@@ -245,7 +246,7 @@ def main():
                 w_ = smooth((f - clip['lay'][0]) / (clip['lay'][1] - clip['lay'][0]))
                 for s, _ in SIDES:
                     at_ = P['upperarm' + s]
-                    for i, (b, end, high) in enumerate((('upperarm' + s, 'lowerarm' + s, .11), ('lowerarm' + s, 'hand' + s, .11))):
+                    for i, (b, end, high) in enumerate((('upperarm' + s, 'lowerarm' + s, clip.get('thick', .11)), ('lowerarm' + s, 'hand' + s, clip.get('thick', .11)))):
                         v = R[b] @ (H[end] - H[b]); d = v.copy(); d.z = min(max(high - at_.z, -.97 * v.length), .97 * v.length); flat_ = Vector((v.x, v.y, 0)); d = flat_.normalized() * math.sqrt(v.length ** 2 - d.z ** 2) + Vector((0, 0, d.z))
                         q = Quaternion().slerp(v.rotation_difference(d), w_).to_matrix()
                         for c in ('upperarm' + s, 'lowerarm' + s, 'hand' + s)[i:]: R[c] = q @ R[c]

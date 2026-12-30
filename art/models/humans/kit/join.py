@@ -26,6 +26,7 @@ def load(name):
     for x in new:
         if x != o: bpy.data.objects.remove(x)
     if name in U.get('fit', {}): k, at = U['fit'][name]; o.data.transform(Matrix.Scale(k, 4) @ Matrix.Translation(-Vector(at)))        # origin given in the light piece
+    if name in U.get('turn', {}): o.data.transform(ju.rot(U['turn'][name], 'X'))        # a round piece whose texture has a pole: that goes into the palm (T679)
     ju.weld(o); return o
 
 
