@@ -1058,6 +1058,45 @@
         }
       ],
       "title": "Battleyard in a match"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T17:49:17.633Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 145527,
+              "sha256": "02669b96e1124c5784a0225113de55cf9ce1ec748bc05837d61b211126b4c101"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 277404,
+              "sha256": "93920a782097f125e9112a75a76f887329279d02553b6d35a83823926e946355"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "battleyard",
+              "art": "orcs/battleyard",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
