@@ -1,6 +1,7 @@
 """Check the rig and the clips of a Human (T607, checks of the Peasant T303 and the RuneLord T216).
 
 blender -b --python-exit-code 1 -P verify.py -- <unit> <rig dir> <out dir of make_clips.py> [A_*.fbx from export.py]
+... -P verify.py -- <unit> <rig dir> --rig [SK_*.fbx]      only the rig, before it has clips (T643)
 The rig: shared bones, limits of the unit standard, weights, textures. The clips: ground, cuts, wrists, jumps, loops, feet, pace.
 """
 import json, os, runpy, sys
@@ -12,8 +13,8 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../pipeline/tools'))
 import pace
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../..')); unit, src, out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p))
-U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py')); limit = load(ROOT + '/content/art/unit-standard.json')['limits']; shared = load(ROOT + '/art/pipeline/skeletons/humanoid.json')
-info = load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
+U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; ONLY = out == '--rig'; C = {} if ONLY else runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py')); limit = load(ROOT + '/content/art/unit-standard.json')['limits']; shared = load(ROOT + '/art/pipeline/skeletons/humanoid.json')
+info = {} if ONLY else load(os.path.join(out, 'clips.json')); GAITS = [c for c in info if 'strideMetres' in info[c]]; bad = []
 
 
 def check(ok, text):
@@ -35,6 +36,9 @@ z = np.array([v.co.z for v in me.vertices]); own = np.array([d.value for d in me
 ws = [[g.weight for g in v.groups if g.weight > 0] for v in me.vertices]; check(all(0 < len(w) <= 4 and abs(sum(w) - 1) < 1e-3 for w in ws), 'every vertex weighted, at most 4 bones, sum 1')
 slug = unit.replace('-', '_'); size = {i.name: i.size[0] for i in bpy.data.images if i.users and i.size[0]}; check(size == {slug + '_color': limit['colorTexture'], slug + '_normal': limit['otherTexture'], slug + '_orm': limit['otherTexture']}, f'one texture set at the sizes of the standard {size}')
 uv = np.array([l.uv for l in me.uv_layers[0].data]); check(len(me.uv_layers) == 1 and uv.min() >= -1e-4 and uv.max() <= 1.0001, 'one UV set inside the picture')
+if ONLY:
+    for path in fbx: bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); rigged('fbx')
+    print('RESULT', 'failed: ' + '; '.join(bad) if bad else 'passed'); sys.exit(bool(bad))
 bpy.ops.wm.open_mainfile(filepath=os.path.join(out, unit + '-clips.blend'))
 rig, mesh, sc = bpy.data.objects['Armature'], bpy.data.objects[U['name']], bpy.context.scene
 names = {g.index: g.name for g in mesh.vertex_groups}; part = np.array([d.value for d in mesh.data.attributes['part'].data])       # 0 body, 1 staff

@@ -1,7 +1,7 @@
 ---
 id: T635
 title: High detail and light models of the Thrall, Reaver, Rider, War Dog and Titan of the Barbarians
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T635-barbarian-units-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the 3D models of the five units on their art pages
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -38,3 +38,4 @@ pode ir para o 3D".
 - `make_light.py` has a new option `unwrap=`, and the line of T607 that lets it take animals without hands.
 - Not rigged, not seen in Unreal. No independent reviewer ran.
 - Next: approval, then join and rig (`blender`): two riders on horses, one with wings, and a four-legged animal.
+- Approved by the owner on 2026-12-29 (chat): "aprovado tudo, pode seguir com o esqueleto do Reaver e Thrall" (T643).
