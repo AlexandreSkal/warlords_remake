@@ -15,7 +15,7 @@ def throat(y, z):
 
 
 U = dict(
-    wbc2='AOSX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16}, size=.75, flat=.55,   # frames of each WBC2 sheet; lying on his face his big head is higher than the .50 m of others
+    wbc2='AOSX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16}, size=.75,   # frames of each WBC2 sheet
     name='Goblin', slug='goblin', height=1.80, piece='club',
     fit={'club': (.90, (0, 0, -.5))}, hold=.15, tall=.90,                        # metres and origin of the light club: its foot
     thumb=lambda c: c.y < .014 and c.x < .812,

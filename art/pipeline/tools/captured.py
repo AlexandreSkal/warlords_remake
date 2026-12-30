@@ -75,9 +75,10 @@ class Take:
     stand: the Mocap of the Idle clip, whose first frame is the stance; keys: (frame of the clip, captured frame), so that parts can be slowed down;
     into, out: frames between which he goes over from the stance and back (out=None: he stays, a death); his feet step over one after the other.
     at: (forward, left) moves the whole deed, in metres; follow: how much of the way of the hips over the ground stays;
-    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands."""
-    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), **more):
-        self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
+    wide: (forward, sideways, height) how much of the captured stance stays, 1 = all of it, less = feet and hips nearer to where they are when he stands;
+    planted: his feet stay flat where they stand: True = all the time, (a, b) = until frame a, and by frame b they go as captured (T673)."""
+    def __init__(self, leg, stand, file, keys, into, out=None, at=(0, 0), follow=1, step=.10, wide=(1, 1, 1), planted=False, **more):
+        self.planted, self.by, self.stand, self.into, self.out, self.at, self.follow, self.step, self.wide = planted, Mocap(leg, file, times=keys, **more), stand, into, out, at, follow, step, wide; self.d, self.stride, self.loop, self.frames, self.press = self.by.d, 0, False, keys[-1][0] - 1, True
 
     def share(self, f, first=0, last=1):
         """How much of him is in the deed: 0 = stands. first, last: the part of the going over in which a foot goes."""
@@ -91,6 +92,10 @@ class Take:
         for k, v in m1.items():
             v = v - Vector((home.x, home.y, 0)) + Vector((self.at[1], -self.at[0], 0)); v = Vector(a + (b - a) * w_ for a, b, w_ in zip(m0[k], v, (self.wide[1], self.wide[0], self.wide[2] if k == 'pelvis' else 1))); part = w if k == 'pelvis' else self.share(f, *((0, .6) if k == 'foot_l' else (.4, 1))); move[k] = m0[k].lerp(v, part)
             if k != 'pelvis': gap = v - m0[k]; gap.z = 0; move[k].z += min(gap.length * .5, self.step) * 4 * part * (1 - part)
+        if self.planted:
+            t = 0 if self.planted is True else min(max((f - self.planted[0]) / (self.planted[1] - self.planted[0]), 0), 1); t *= t * (3 - 2 * t)
+            for b in ('foot_l', 'foot_r', 'ball_l', 'ball_r'): turns[b] = q0[b].slerp(turns[b], t)
+            for k in ('foot_l', 'foot_r'): move[k] = m0[k].lerp(move[k], t)
         return turns, move
 
 

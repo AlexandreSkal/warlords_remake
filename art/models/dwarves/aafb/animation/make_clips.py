@@ -1,6 +1,7 @@
 """Key the clips of the Firebat (T541; method of the Dragon, T510). Why it moves like this: README.md.
 
 blender -b --factory-startup --python-exit-code 1 -P make_clips.py -- <dir of rig/body: aafb.blend> <out dir>
+The Giant Bat has the same bones and flies with these clips too (orcs/giant-bat/animation/make_clips.py calls `main`, T671).
 Writes firebat-clips.blend and clips.json. In place, 24 fps; it never stands, so the height is in the clips.
 
 Idle, Walk and Run are wing beats written as waves, two beats in a loop, the second one softer. Attack, Death and Burst are a
@@ -112,8 +113,8 @@ def turns(k):
     return r
 
 
-def main():
-    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, 'aafb.blend'))
+def main(blend='aafb.blend', unit='firebat', loops=LOOPS, keys=KEYS):
+    src, out = sys.argv[sys.argv.index('--') + 1:][:2]; os.makedirs(out, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, blend))
     rig, sc = bpy.data.objects['Armature'], bpy.context.scene; mesh = next(o for o in bpy.data.objects if o.type == 'MESH'); sc.render.fps = FPS; rig.animation_data_create(); info = {}
     for b in rig.pose.bones: b.rotation_mode = 'QUATERNION'
     def key(f, k, prev):
@@ -125,8 +126,8 @@ def main():
         p = rig.pose.bones['pelvis']; p.location = Vector(k['at']); p.keyframe_insert('location', frame=f)
     def lowest(f):
         sc.frame_set(f); m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co[2::3].min()
-    for name in (*LOOPS, *KEYS):
-        act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; loop = name in LOOPS; clip = LOOPS[name] if loop else KEYS[name]
+    for name in (*loops, *keys):
+        act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; loop = name in loops; clip = loops[name] if loop else keys[name]
         last = clip['frames'] + 1 if loop else clip['last']; states = {f: clip['beat']((f - 1) / (last - 1)) for f in range(1, last + 1)} if loop else table(clip); prev = {}
         for f, k in states.items(): key(f, k, prev)
         if 'land' in clip:                                                       # from the impact on it lies on the ground, after one small bounce; the frames before take a growing part of that
@@ -136,7 +137,7 @@ def main():
             prev = {}; [key(f, k, prev) for f, k in states.items()]
         info[name] = dict(frames=[1, last], fps=FPS, loop=loop, **({'flySpeed': clip['speed']} if clip.get('speed') else {}), **({'events': clip['events']} if 'events' in clip else {}))
     rig.animation_data.action = bpy.data.actions['Idle']; sc.frame_start, sc.frame_end = info['Idle']['frames'][0], info['Idle']['frames'][1] - 1; sc.frame_set(1)
-    json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'firebat-clips.blend'), compress=True); print('CLIPS', info)
+    json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f'{unit}-clips.blend'), compress=True); print('CLIPS', info)
 
 
-main()
+if __name__ == '__main__': main()

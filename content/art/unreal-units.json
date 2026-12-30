@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T11:49:26Z",
+  "audited": "2026-12-30T14:39:47Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -431,6 +431,33 @@
         {
           "clip": "Run",
           "speed": 580
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Goblin/BP_GoblinUnit",
+      "name": "BP_GoblinUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5908,
+      "vertices": 4935,
+      "farVertices": 394,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 87
+        },
+        {
+          "clip": "Run",
+          "speed": 393
         }
       ],
       "movingClips": []

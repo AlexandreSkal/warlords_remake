@@ -18,8 +18,8 @@ def hang(x, y, z):
 
 
 def cloth(x, y, z):
-    """The ragged cloth and what is under it: all of it above the knees, and its points between the legs."""
-    return (z < 1.0) & ((z > .585) | ((abs(x) < .135) & (z > .40)))
+    """The ragged cloth and what is under it down to above the knees; below that only its two hanging sheets, in front of and behind the legs, and the fork."""
+    sheet = ((y < -.095) & (abs(x) < .135) & (z > .44)) | ((y > .205) & (abs(x) < .17) & (z > .46)); return (z < 1.0) & ((z > .585) | sheet | ((abs(x) < .075) & (z > .53)))
 
 
 def swing(x, y, z):
@@ -32,7 +32,7 @@ def throat(x, y, z):
     return (abs(x) < .24) & (y < -.03) & (z > 1.08) & (z < 1.36) & ~((y < -.225) & (z > 1.235))
 
 
-KNOBS = ((.995, 1.046), (1.065, 1.120), (1.165, 1.222), (1.268, 1.366), (1.425, 1.500))      # the bony knobs of his spine, by height
+KNOBS = ((.990, 1.061), (1.061, 1.150), (1.150, 1.262), (1.262, 1.392), (1.392, 1.512))      # the bony knobs of his spine, by height, each with its whole rim
 HAND = dict(wrist=.905, knuckle=1.065, mid=-.075, r=.046, slant=-8, most=100, thumb=(0, 0), thumb_root=(.93, -.09), cuts=(.036,), start=(.90, .95))
 U = dict(
     wbc2='AOBX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
@@ -44,6 +44,6 @@ U = dict(
     hem=.76, waist=1.00, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33,
     legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.19, bend=.12, rags=.80, flat=.55,      # flat: from belly to the knobs of his back he is 54 cm deep
     rigid=[(cloth, swing), (lambda x, y, z: sum(heads(x, y, z)) > .02, hang)],
-    melt=[(throat, 14)], lumps=[(lambda x, y, z, a=a, b=b: (abs(x) < .058) & (y > .18) & (z > a) & (z < b)) for a, b in KNOBS],
+    melt=[(throat, 24)], lumps=[(lambda x, y, z, a=a, b=b: (abs(x) < .062) & (y > .18) & (z > a) & (z < b)) for a, b in KNOBS],
     hump=lambda x, y, z: sum(heads(x, y, z)) <= .02,
 )
