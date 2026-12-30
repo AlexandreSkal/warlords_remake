@@ -88,6 +88,44 @@
             "result": "pass",
             "reason": "Looked at against the unit of WBC2: white coat, twisted horn, beard, collar with bell; horn, collar and beard apart for the shared horse"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:47:22.459Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1713488,
+              "sha256": "2a0468190df0c0e78f93ede23a4e819baa4c8f242000e328537ec73296009259"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2616658,
+              "sha256": "7ab8166abd8bc86ec02d29743daea1d1642ef094f7ba035c818edb5ee28afe4a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2981474,
+              "sha256": "a28dfaf30ef03e649771fff5cd0b0a6ef48f4d78dcdab5f8afb6c59271b74f4e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same drawing, the battle scene brighter"
+          }
         }
       ]
     },
@@ -149,7 +187,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
@@ -225,7 +266,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
@@ -294,7 +338,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
@@ -356,7 +403,10 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     }

@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048] [head=1.6] [bake=high.glb] [add=parts.glb] [flat=y0:y1:z0:z1] [skin=y:z0:z1] [band=y0:y1]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048] [head=1.6] [bake=high.glb] [add=parts.glb] [flat=y0:y1:z0:z1] [skin=y:z0:z1] [band=y0:y1] [more=y,z,radius,gain] [near=.8] [hands=1.2]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -9,6 +9,7 @@ the cloth of the team gets the blue of the race. A weapon is reduced as it is an
 the reduced body as they are; `flat` lays loose small things on the front, both sides, on what is behind them, in the measures of the model (T674).
 `skin` bakes the neck up to y off the middle, between two heights, without what is black: locks of hair before it leave torn patches on it.
 `band` makes one smooth sleeve of the wrists between y0 and y1 off the middle, rims and gaps under them too.
+`more` keeps more triangles in a ball on the front of both sides, y off the middle, for tusks that would break (Orc, T668).
 Axes: front +X, up +Z. Writes <piece>-light.glb and .blend, prints STATS.
 """
 import os
@@ -22,15 +23,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 from bake import _pixels, bake_from_high, export, load_high, unwrap
 
 args = sys.argv[sys.argv.index('--') + 1:]
+near = next(([float(v) for v in a[5:].split(':')] for a in args if a.startswith('near=')), None)  # above this share of the height the paint is also baked from close by, or the edge of an ear lands on the cap beside it (Goblin, T669)
+args = [a for a in args if not a.startswith('near=')]
 blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
 start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
 seam = float(next((a[7:] for a in args if a.startswith('unwrap=')), 60))  # lower where two parts share texels, as thin reins did with the chest of a horse (T635)
-src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size=', 'head=', 'bake=', 'add=', 'flat=', 'skin=', 'band='))]
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size=', 'head=', 'bake=', 'add=', 'flat=', 'skin=', 'band=', 'more=', 'near=', 'hands='))]
 option = lambda k: next((a[len(k) + 1:] for a in args if a.startswith(k + '=')), None)
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
-HEAD, HANDS = float(option('head') or 1.6), 1.2  # how much larger each part counts when reducing
+HEAD, HANDS = float(option('head') or 1.6), float(option('hands') or 1.2)  # how much larger each part counts when reducing
 TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
 if blue_of: TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
 os.makedirs(out, exist_ok=True)
@@ -101,6 +104,15 @@ class Stretch:
         q = self.centre + (p - self.centre) * (1 / k if back else k)[:, None]; q[:, self.axis] = old if back else np.interp(t, self.at, self.to); return q
 
 
+class Ball:
+    """Swell what lies in a ball, and undo it: tusks and the like keep more triangles."""
+    def __init__(self, centre, radius, gain):
+        t = np.linspace(0, 1, 2001); self.c, self.r = np.array(centre), t * radius; self.to = self.r * (1 + (gain - 1) * (1 - t * t * (3 - 2 * t))); assert (np.diff(self.to) > 0).all(), 'gain too large'
+
+    def go(self, p, back=False):
+        d = p - self.c; r = np.linalg.norm(d, axis=1); a, b = (self.to, self.r) if back else (self.r, self.to); near = (r < self.r[-1]) & (r > 1e-9); k = np.ones(len(p)); k[near] = np.interp(r[near], a, b) / r[near]; return self.c + d * k[:, None]
+
+
 def move(f):
     p = np.empty(len(low.data.vertices) * 3); low.data.vertices.foreach_get('co', p)
     low.data.vertices.foreach_set('co', f(p.reshape(-1, 3)).ravel()); low.data.update()
@@ -112,10 +124,14 @@ if body:
     p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4]
     warps = [*([Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand.mean(0)[0], 0, hand.mean(0)[2]))] if len(hand) else []),  # a horse has none (T607)
              Stretch(2, [(Z(.77), 1), (Z(.85), HEAD)], (head[0], 0, 0))]
+for a in args:
+    if a.startswith('more='):
+        y, z, radius, gain = map(float, a[5:].split(',')); v = np.array([v.co for v in low.data.vertices])
+        for o in (1, -1): k = np.hypot(v[:, 1] - o * y, v[:, 2] - z) < radius / 3; warps.insert(0, Ball((v[k, 0].max() - radius / 4, o * y, z), radius, gain))
 for q in warps: move(q.go)
 m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) - 2 for q in low.data.polygons)
 bpy.ops.object.modifier_apply(modifier='d')
-for q in warps[::-1]: move(lambda v: q.go(v, True))
+for q in warps[::-1]: move(lambda v, q=q: q.go(v, True))
 c = np.array([q.center for q in low.data.polygons]); r = (c[:, 2] - bottom) / H
 if body: print('triangles: head', int((r > .82).sum()), 'hands', int((abs(c[:, 1]) > .385).sum()), 'legs', int((r < .25).sum()), 'all', len(c))
 bm = bmesh.new(); bm.from_mesh(low.data); bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges); bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -157,6 +173,16 @@ if fur:
         here[y0:y1, x0:x1] |= inside
     for k in PICTURES: i = picture(k); a = _pixels(i); a[here] = far[k][here]; i.pixels.foreach_set(a.ravel()); i.update(); i.pack()
     print('fur baked from farther out:', count, 'triangles')
+if near:  # near=<share of the height>[:<extrusion>]
+    e = near[1] if len(near) > 1 else .005; far = {k: _pixels(picture(k)) for k in PICTURES}
+    for i in [i for i in bpy.data.images if i.name.startswith(low.name)]: bpy.data.images.remove(i)
+    hit = bake_from_high(high, low, out, size, e, e * 2.2, angle=66); uv = low.data.uv_layers.active.data; low.data.calc_loop_triangles(); tris = low.data.loop_triangles
+    tall = np.zeros((size, size), bool); from PIL import Image, ImageDraw; sheet = Image.new('1', (size, size)); pen = ImageDraw.Draw(sheet)
+    for t in tris:
+        if np.mean([low.data.vertices[i].co.z for i in t.vertices]) > bottom + near[0] * H: pen.polygon([tuple(np.array(uv[i].uv) * size) for i in t.loops], fill=1, outline=1)
+    tall = np.array(sheet); tall |= np.roll(tall, 2, 0) | np.roll(tall, -2, 0) | np.roll(tall, 2, 1) | np.roll(tall, -2, 1)
+    for k in PICTURES: i = picture(k); a = _pixels(i); use = tall & hit; a[~use] = far[k][~use]; i.pixels.foreach_set(a.ravel()); i.update(); i.pack()
+    print('baked from close by:', f'{(tall & hit).sum() / max(tall.sum(), 1):.0%} of what is above')
 
 if option('skin'):
     from mathutils import Vector

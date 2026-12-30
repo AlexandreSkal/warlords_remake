@@ -7,8 +7,8 @@ import os,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 M=os.path.expanduser('~/Projects/warlords-media/high-elves-concepts/')
-def mask(im,step=4):
-    g=im.resize((im.width//step,im.height//step)).convert('L').point(lambda v:255 if v<236 else 0).filter(ImageFilter.MaxFilter(5))
+def mask(im,step=4,grow=5,white=236):
+    g=im.resize((im.width//step,im.height//step)).convert('L').point(lambda v:255 if v<white else 0).filter(ImageFilter.MaxFilter(grow))
     return np.array(g)>0
 def load(p):   # some drawings come with a transparent background, dark under it
     im=Image.open(p)
@@ -40,7 +40,10 @@ def label(m):
 def solid(k):   # a white animal: pale spots inside the outline are coat, not background
     f=Image.fromarray(np.pad(k,1).astype('uint8')*255).copy(); ImageDraw.floodfill(f,(0,0),128); return (np.array(f)!=128)[1:-1,1:-1]
 def figures(path,count,fill=False):
-    im=load(path); areas,ids=label(mask(im)); areas.sort(reverse=True); big=areas[:count]
+    im=load(path)
+    for grow,white in ((5,236),(1,236),(1,215),(1,190)):   # figures that nearly touch come apart without the growing
+        areas,ids=label(mask(im,4,grow,white)); areas.sort(reverse=True); big=areas[:count]
+        if len(big)==count and big[-1][0]>=big[0][0]*0.25: break
     if len(big)<count or big[-1][0]<big[0][0]*0.01: sys.exit(f'{path}: found {[a[0] for a in areas[:count+2]]}, wanted {count}')
     groups=[[b] for b in big]
     for a in areas[count:]:   # small loose pieces belong to the figure whose box holds them
