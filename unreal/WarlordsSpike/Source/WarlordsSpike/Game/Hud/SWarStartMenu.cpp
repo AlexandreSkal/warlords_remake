@@ -12,6 +12,57 @@
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SNullWidget.h"
+#include "Widgets/Input/SComboButton.h"
+#include "Framework/MultiBox/MultiBoxBuilder.h"
+#include "Game/WarCatalog.h"
+#include "Game/Vision/WarSight.h"
+#include "Dom/JsonObject.h"
+
+namespace
+{
+	TArray<FName> StartingRaces()
+	{
+		TArray<FName> Result;
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units")))
+		{
+			for (const auto& Row : Table->Rows)
+			{
+				Result.Add(FName(*Row[0]));
+			}
+		}
+		return Result;
+	}
+
+	FString RaceLabel(FName Id)
+	{
+		FString Label = Id.IsNone() ? FString(TEXT("dwarves")) : Id.ToString().Replace(TEXT("-"), TEXT(" "));
+		for (int32 I = 0; I < Label.Len(); ++I)
+		{
+			if (!I || Label[I-1] == ' ') Label[I] = FChar::ToUpper(Label[I]);
+		}
+		return Label;
+	}
+}
+
+TSharedRef<SWidget> SWarScreen::Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, bool bUnits)
+{
+	return SNew(SBox).HeightOverride(40.f)
+	[
+		SNew(SComboButton)
+		.ButtonContent()[Words(Label, 17.f, FLinearColor::White)]
+		.OnGetMenuContent_Lambda([Items, Pick, bUnits]() -> TSharedRef<SWidget>
+		{
+			FMenuBuilder List(true, nullptr);
+			for (FName Id : Items())
+			{
+				const FString Text = bUnits ? FWarCatalog::Get().Unit(Id)->Name : RaceLabel(Id);
+				List.AddMenuEntry(FText::FromString(Text), FText::GetEmpty(), FSlateIcon(),
+					FUIAction(FExecuteAction::CreateLambda([Pick, Id] { Pick(Id); })));
+			}
+			return SNew(SBox).MaxDesiredHeight(360.f)[SNew(SScrollBox) + SScrollBox::Slot()[List.MakeWidget()]];
+		})
+	];
+}
 
 TSharedRef<SWidget> SWarScreen::CheatButton(int32 Index, TFunction<bool()> On, TFunction<void()> Do, float Pixels)
 {
@@ -45,6 +96,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 	}
 
 	const TSharedRef<SVerticalBox> Rules = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Choice([Menu] { return TEXT("Race: ") + RaceLabel(Menu->Now().Race); }, StartingRaces, [Menu](FName Id) { Menu->ChooseRace(Id); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Row([Menu] { return FString::Printf(TEXT("Map: %s (M)"), *Menu->MapName()); }, [Menu] { Menu->NextMap(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Row([Menu] { return FString::Printf(TEXT("Against: %s (O)"), *Menu->OpponentName()); }, [Menu] { Menu->NextOpponent(); })]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 10.f, 0.f, 4.f)[Words(TEXT("Rules of your side"), 17.f, FLook::Dim)];
@@ -81,7 +133,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 		SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"))).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.75f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
-			SNew(SBox).WidthOverride(1120.f).HeightOverride(800.f)
+			SNew(SBox).WidthOverride(1120.f).HeightOverride(864.f)
 			[
 				Framed(TEXT("menu"), 36.f,
 					SNew(SVerticalBox)
@@ -108,4 +160,52 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 					])
 			]
 		]);
+}
+
+TSharedRef<SWidget> SWarScreen::TestTools()
+{
+	using FLook = FWarScreenArt;
+	const auto Units = [this]
+	{
+		TArray<FName> Result;
+		const FWarTable* Starts = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units"));
+		if (Starts)
+		{
+			for (const auto& Row : Starts->Rows)
+			{
+				if (FName(*Row[0]) == TestRace) Result.Add(FName(*Row[1]));
+			}
+		}
+		for (const auto& Each : FWarCatalog::Get().Units)
+		{
+			TArray<FString> Shared;
+			Each.Value.Raw->TryGetStringArrayField(TEXT("races"), Shared);
+			if (Each.Value.Race == TestRace || Shared.Contains(TestRace.ToString()))
+			{
+				Result.AddUnique(Each.Key);
+			}
+		}
+		Result.Sort(FNameLexicalLess());
+		return Result;
+	};
+	const auto Race = Choice([this] { return TEXT("Race: ") + RaceLabel(TestRace); }, []
+	{
+		TArray<FName> Items = StartingRaces();
+		Items.Add(TEXT("common"));
+		Items.Add(TEXT("neutral"));
+		return Items;
+	}, [this](FName Id) { TestRace = Id; Screen->TestUnit = NAME_None; Screen->TestResult.Reset(); });
+	const auto Unit = Choice([this]
+	{
+		const FWarUnitType* Selected = FWarCatalog::Get().Unit(Screen->TestUnit);
+		return Selected ? Selected->Name : FString(TEXT("Choose a unit"));
+	}, Units, [this](FName Id) { Screen->TestUnit = Id; Screen->TestResult.Reset(); }, true);
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[Words(TEXT("Add units"), 24.f, FLook::Gold)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)[Race]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)[Unit]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SBox).HeightOverride(44)[PlainButton([] { return FString(TEXT("Your base (1)")); }, 18, [this] { Screen->GiveTestUnit(Screen->Side()); })]]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SBox).HeightOverride(44)[PlainButton([] { return FString(TEXT("Enemy base (2)")); }, 18, [this] { Screen->GiveTestUnit(2); })]]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(52)[Words([this] { return Screen->TestResult; }, 16, FLook::Pale, true)]]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(44)[PlainButton([this] { return FString(Screen->GetWorld()->GetSubsystem<UWarSight>()->IsOn() ? TEXT("Fog: on (G)") : TEXT("Fog: off (G)")); }, 18, [this] { Screen->ToggleTestFog(); })]];
 }

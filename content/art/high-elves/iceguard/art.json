@@ -443,6 +443,439 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:07.609Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, what he wears and holds in place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 481294,
+              "sha256": "df5c80240a078f8f39a82e6e4bf395acaeb39586c597ed0f71b44073fb52225a"
+            },
+            {
+              "name": "iceguard-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1493228,
+              "sha256": "934f173eaeb466c8558c598817d6975e7cbd05aa9fcd4f2a6306b5cddd010a9a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:07.739Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of what he holds",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 197472,
+              "sha256": "a96e7cb1c1be20afb19a1650707848c983de2d93248a4306d06b48ccaab6a2ce"
+            },
+            {
+              "name": "iceguard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1516568,
+              "sha256": "64ba750a756fa864df8b9e1e6a27ef7306745042fc11dcca06185c321048e3d3"
+            },
+            {
+              "name": "SK_Iceguard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 1472508,
+              "sha256": "dab48d8c3537649d68bc7e07cde832122ce77843f9c532abc3179330260b6632"
+            },
+            {
+              "name": "iceguard.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 1383113,
+              "sha256": "039139bc9f8af5c37b4dc776cefc317beff52c6ebde6da5d0420f1f7d94515e4"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 806,
+              "sha256": "0e46d9e97c9c921c0fb5a2ac459ee790bb16d263b93766448fa5caa2f862a132"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:08.068Z",
+          "author": "claude",
+          "note": "Marches with the spear slanting up in both hands; captured motion",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 401690,
+              "sha256": "7c406a0f42c336ddb215a825325d0343fb9f55209a3590adcb3813b9ab7c36a9"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 328847,
+              "sha256": "d32cdb33c16421097d903a5aee399afc26d79e07afceb1f29914deae7df5a6cd"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 506180,
+              "sha256": "669eed359274f32edbcee176d5c1b2b305eb3b559111ae6ce79f15f4d94329be"
+            },
+            {
+              "name": "A_Iceguard_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 218220,
+              "sha256": "33d614d33d11b93ebf6aaf3e1a896d5aa9eae832657d6b952b89c853ef9e9cbd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:08.330Z",
+          "author": "claude",
+          "note": "The way to move at his balance speed, the spear before his chest; captured run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409733,
+              "sha256": "3d16924be22330d42773169e3b91be7d17b48bc44de5c4d58ad6f3dff12586ac"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 354158,
+              "sha256": "0aa41e6fbfbf902a33bea8fb808763b4865aeaab662f54bbfa30b3093a667156"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 502480,
+              "sha256": "3ba98d41849a7f2d1c1fae58825cd8e26f15767a30c7e97370b3da2246d764f2"
+            },
+            {
+              "name": "A_Iceguard_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 196396,
+              "sha256": "1c4a9522f8aee027e38a893c635e83baaf6cf0a103779653e1f3cbb889838025"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:08.725Z",
+          "author": "claude",
+          "note": "On guard, the spear level at his hip, the point ahead; captured breathing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 397297,
+              "sha256": "b0217598e022d560ce9e6dfca2bd386bf4c8ad786224141353967d07d7178a0a"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 175863,
+              "sha256": "c0a87570fcd90d731b6591e59cb3af5d469363c59cb7f1af27b80eb03545b381"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 510984,
+              "sha256": "3cce31a6f0f8e1eecdd4ea8b8c4e75ad343b0dcd4e6115f649c2850ef40b0757"
+            },
+            {
+              "name": "A_Iceguard_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 259148,
+              "sha256": "f71257a7a9a255f1af3dc10d1a955036cb1a44f5144656ae1e066a81c81e06bd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:08.996Z",
+          "author": "claude",
+          "note": "Draws the spear back, lunges far with the right foot and drives it home on frame 18; the shaft runs through the left hand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 425536,
+              "sha256": "4e65cacf01311faa12407f925b1829319ffd91df94afd9f8eb525a762b4b252f"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 418333,
+              "sha256": "c4c903696bccdf0aa6610bc7f2b5821b9d73919d4aa1ca32037720b1c9e16c44"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 508064,
+              "sha256": "ffd3a62e9e36da27f4de21711aec78498f3a106af6ba0b667013112eb2708e37"
+            },
+            {
+              "name": "A_Iceguard_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 233772,
+              "sha256": "01b9c4fbd5851712a8e10302ad4cea6d03c7b19e54ec2f7d0974f327e4f6516f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-guard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:09.261Z",
+          "author": "claude",
+          "note": "Sets the spear on the ground and looks to both sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleGuard-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 403780,
+              "sha256": "62e7caa7d47d38ec8b68838db6253298975df177608cc778c624df765ccc59af"
+            },
+            {
+              "name": "IdleGuard.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 452187,
+              "sha256": "227fee91641fea7c8efac8b37285a72755e6216c7c925a7d3ebe96faff26c638"
+            },
+            {
+              "name": "IdleGuard.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 525108,
+              "sha256": "e01deac1adc69e465b7638be84385bc465ec2739c99021eee6e0771433072035"
+            },
+            {
+              "name": "A_Iceguard_IdleGuard.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 347356,
+              "sha256": "532df668a96b28f89d4b8486f801208b1a4b12c233cdb7aa695dfa41b8e9933e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:09.545Z",
+          "author": "claude",
+          "note": "The blow throws him on his back, the spear drops beside him; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 365833,
+              "sha256": "f6caf29222bdcd4d979b84b23febc061f63cc1d28d3ba570a6283e9d32c0e0e2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 672318,
+              "sha256": "fef7fb626f8edc5643ccee4871e82a8077d031409bcc54e602d856f4a7278bf3"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 512292,
+              "sha256": "1512be220e34cbc98cd82a4197085d02dda05308ef16111d49125968be452632"
+            },
+            {
+              "name": "A_Iceguard_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 244892,
+              "sha256": "0bf5f6e821eff65295e72a126a6d06550b7bb307af12ed9c98883cc93ee37dc4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {

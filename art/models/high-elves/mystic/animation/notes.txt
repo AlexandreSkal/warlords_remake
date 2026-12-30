@@ -1,0 +1,6 @@
+Walk: An easy stride, the arms clear of bag and satchel; captured motion
+Run: The way to move at his balance speed; captured run
+Idle: The hands before the belt; captured breathing
+Attack: Gathers the light between his hands and pushes it at the enemy with both palms on frame 21
+IdleLight: Lifts the left hand and looks at what grows in it
+Death: Rears up, sinks to his knees and falls on his face; captured fall

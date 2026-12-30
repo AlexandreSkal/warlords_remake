@@ -131,7 +131,8 @@ bool UWarCampaign::Open(FGo Then)
 TArray<FString> UWarCampaign::Playable() const
 {
 	TArray<FString> Found;
-	const auto* Table = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units"));
+	// Test starts may borrow a hero before the race has buildings.
+	const auto* Table = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("tower-of-race"));
 	for (const FWarRealm& Realm : Lands.Realms())
 	{
 		if (Table && Table->Rows.ContainsByPredicate([&](const TArray<FString>& Row) { return Row[0] == War::Slug(Realm.Race); }))

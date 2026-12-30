@@ -1,0 +1,6 @@
+Walk: An easy, upright stride, the bow level at his side; captured motion
+Run: The way to move at his balance speed; captured run, no foot slides
+Idle: On a light guard, the bow in his left hand; captured breathing
+Attack: Takes an arrow from the quiver, turns his side to the enemy, draws to the cheek and lets go on frame 25 of 44; string and arrow move
+IdleScout: Sets the bow upright and shades his eyes to look around
+Death: Struck, rears up, goes to his knees and falls on his face; the bow lands beside him

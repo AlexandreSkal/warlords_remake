@@ -329,7 +329,7 @@
     {
       "id": "elf-archers",
       "name": "Elven archers",
-      "summary": "The same slim archer with a long bow in three armours. Body, bow, quiver and clips once; armour, metal and skin change.",
+      "summary": "The same slim archer with a long bow in three armours. Body, bow, quiver and clips once; armour, metal and skin change. How every elf on foot stands, walks, runs and falls: art/models/high-elves/units/elf.py; all clips of an archer: archer.py beside it (T703).",
       "base": {
         "art": "high-elves/longbow",
         "slot": "model/body"
