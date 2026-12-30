@@ -60,7 +60,7 @@ band; how long the boulder lies (1.2 s); the strength of the hit; the weight of 
 
 ## Tests and cost
 
-- `Warlords.Game` run in parts, all passed except `Hud.Screen.Upgrade` and `Hud.Screen.HeroSheet`, not run in this worktree. `Weather.Turns` failed once on a socket of the engine (port in use) and passed in the next runs.
+- `Warlords.Game` run in parts, all passed except `Hud.Screen.Upgrade`, not run (over 20 GB). `Weather.Turns` failed once on a socket of the engine (port in use) and passed in the next runs.
 - Frame time, 200 units, every second row a Troll: the boulders take 0.7 ms of the game thread on average (1.4 before the last change). Whole frame 9.1 ms in the fight; with crossbows it was 16.9 in an earlier run on a busy PC, so the two do not compare. With no Troll in the match nothing is drawn or moved.
 - After the approval of the effect the code only skips work for boulders that touch nobody; filmed again, looks the same.
 
