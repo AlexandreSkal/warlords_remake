@@ -1185,6 +1185,77 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T18:32:39.993Z",
+          "author": "claude",
+          "note": "Taken in a real match (L_Match, played as the Orcs), camera of the match, with Goblins and a Wolfrider. in-game: finished; in-match: selected, with the screen; in-game-stages: 15, 22, 34, 60, 86 and 100 % of the work; in-game-sides: blue and red player; in-game-far: 80 m across; in-game-ruin: after it was torn down; in-game.mp4: the construction, about three times as fast. Grey blocks and blue cones are stand-ins of other things without art.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3804630,
+              "sha256": "5638ef62cf346ef52de55f8cc57d03207556e592585a6b092f046aba2e7c546a"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3474846,
+              "sha256": "89529ab656751eacd150a859dc4f831aad8adefb6fa16413581b93c4cb6f35f0"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 16713540,
+              "sha256": "c3685ea5351aede811bbb4c9f75aeb754e03bdea57705a3145f715d4f6891bc7"
+            },
+            {
+              "name": "in-game-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3743855,
+              "sha256": "10d3b8d55e0595ec18007bd186a404afcc831205dca1fd8c689ba9dfdc67783c"
+            },
+            {
+              "name": "in-game-far.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3682111,
+              "sha256": "e40f7e7825e854b7811bd85fd1303e66239602176e2f8ebf76b92e236eda6c26"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4035910,
+              "sha256": "5d439e9d0e03b69c227c534fcd23f063f0387021c4b9a6d6240bf88e597a3efc"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1620814,
+              "sha256": "441ae54575d4db858bb9de4131c7d247fa870f838bb5dee08824d0f89464a398"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal 5.9, BP_Prison, camera of the match"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "In the game"
     }
   }
 }
