@@ -1,0 +1,26 @@
+move 960 500
+60
+house Citadel
+look house 0 -22
+guests gobshooter 1 225 -13 -20 -13 -25
+guests goblin 1 225 -10 -17.5 -9.5 -22.5 -10 -28
+guests dwarf-infantry 2 45 11 -20 11.5 -22 11 -24 12.5 -21 12.5 -23 13 -25
+30
+wide 32
+20
+name battle
+reel 1
+70
+shot {OUT}/in-match.png
+40
+shot {OUT}/in-match-2.png
+100
+reel 0
+wide 15
+look house -9 -22
+guests dwarf-infantry 2 45 10 -20 10.5 -22 10 -24 11 -25
+name close
+reel 1
+160
+reel 0
+5
