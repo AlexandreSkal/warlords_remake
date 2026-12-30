@@ -1060,8 +1060,8 @@
       "title": "Battleyard in a match"
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1093,7 +1093,12 @@
               "painted": true
             }
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same view as WBC2 and every part of the approved model: straw dome, horns, plank door, blue board, log grid with bone knuckles, three barred windows; class style kept, clean, and recognisable at 64 px beside the other building cards.",
+            "date": "2026-12-30T17:49:28.850Z"
+          }
         }
       ],
       "title": "Picture on the cards"
