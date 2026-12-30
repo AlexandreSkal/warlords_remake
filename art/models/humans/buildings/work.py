@@ -72,7 +72,9 @@ if (P < Hours.x || P >= Hours.y) return GONE;
 int k = int(round(Kind));
 float far = 1.0 - EASE((P - Hours.x) / abs(More.y));
 if (More.y > 0.0 && Hours.y < 1.5) far = max(far, EASE((P - Hours.y + More.y) / More.y));
-float3 B = A + float3(Path.x, Path.y, More.x) * far;
+float side = far;
+if (abs(Path.x) + abs(Path.y) > 0.001) {{ side = saturate(far * 2.0); far = saturate(far * 2.0 - 1.0); }}
+float3 B = A + float3(Path.x * side, Path.y * side, More.x * far);
 if (k >= 1 && k <= 3) {{
   const float puts[{C.count}] = {row(C.put)};
   const float overs[{C.count}] = {row(over)};
@@ -133,7 +135,8 @@ def position(d, crane, p):
     far = 1 - smooth((p - d["start"]) / d["dur"])
     away = d["leaves"] & (np.minimum(d["end"], 2) < 1.5)
     far = np.where(away, np.maximum(far, smooth((p - d["end"] + d["dur"]) / d["dur"])), far)
-    co = d["co"] + d["path"] * far[face][:, None]
+    far, aside = far[face], np.abs(d["path"][:, :2]).sum(1) > .001      # a path to the side: first straight up, then in (the cages of the Prison, T687)
+    co = d["co"] + d["path"] * np.stack([np.where(aside, np.clip(far * 2, 0, 1), far)] * 2 + [np.where(aside, np.clip(far * 2 - 1, 0, 1), far)], 1)
     turn, lift, wheel = crane.at(p)
     for k in (1, 2, 3):
         use = d["kind"].round() == k

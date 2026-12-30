@@ -23,8 +23,8 @@ _pieces = work.Plan.pieces
 def pieces(self, p):
     if getattr(p, "at", None) is None:
         return _pieces(self, p)
-    if getattr(p, "way", None) is not None:   # pulled up to its place from there: the cages of the Prison
-        return [(p, p.at, p.way, .028)]
+    if getattr(p, "way", None) is not None:   # lifted there, then drawn in: the cages of the Prison
+        return [(p, p.at, p.way, .040)]
     if getattr(p, "rise", 0):                 # earth that is heaped up from below
         return [(p, p.at, (0, 0, -p.rise), .03)]
     return [(p, p.at, (0, 0, 1.0 if p.phase == "wall" else .5), .018)]

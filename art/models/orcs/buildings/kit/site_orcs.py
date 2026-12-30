@@ -123,12 +123,16 @@ def crane_pieces(C, up=.045, down=.845):
     for f in rope.faces:
         f.uv = f.uv * .05  # one stretch from end to end: its two ends move on their own
     take(mid, up + .045, down - .005, (0, 0, 0), False)
-    for i in range(4):                      # boulders in a sling of ropes, on two poles
+    bricks = getattr(C, "cargo", None) == "bricks"
+    for i in range(4):                      # boulders, or bricks, in a sling of ropes, on two poles
         a = i * math.pi / 2 + .5
         b.beam("hay", h + vec(math.cos(a) * .62, math.sin(a) * .5, L + .12), h + UP * (L + 1.4), .055)
     for y in (-.28, .28):
         pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)
-    for x, y, s in ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
+    for i in range(5 if bricks else 0):     # (T687)
+        x, z = (-.44 if i % 2 else .44) if i < 4 else .05, .16 + .34 * (i // 2)
+        b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .32), solid=False)
+    for x, y, s in () if bricks else ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
         b.stone(h + vec(x, y, L + (.14 if s > .31 else .48)), (s, s * .85, s * 1.3), n=5)
     take(KINDS["load"], up + .045, down - .005, (0, 0, 0), False)
     return out
