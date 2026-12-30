@@ -289,6 +289,318 @@
         }
       ],
       "title": "Club"
+    },
+    "voice/lines": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:40:18.513Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 141570,
+              "sha256": "aa405c7b84d911d91b04999273abd3ee9c83a49220addad0519cbcbef8604987"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 76452,
+              "sha256": "317ea54476ed1c6b99e4c4c2ee46a570813246d016eee84a618c1e11a9a09fa0"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 133890,
+              "sha256": "5d94efc58258e998fa70b3e237294a5a659e8f2df5aee0cc663fcaa23538f406"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 77056,
+              "sha256": "e807d1f7546f3ea2818d966a31e3932688772dc0ed334f7691eb201265ea551a"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 134914,
+              "sha256": "ec907e8cbb818834c919e9f35c56ad595b05391f4a5d470eab66ee76421d265c"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 74244,
+              "sha256": "e967223665b9d98d7607333f2365e1d94aa9846e2dba28dad5bcf01b6e49d598"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 168706,
+              "sha256": "20557fbce87b450a8a2c0fb22ba9805bad7b2cba5a84f4104d1e70d66922c51a"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 89984,
+              "sha256": "89b1972425053a1c06c747bbfaae4b45ac91d1ed5fa53a24988ce6f70b30f265"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 120322,
+              "sha256": "7777d8404e3d6b2a63ac65eefbb46cd7faaa01373228cdb9ff157b2d0759cc40"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 68622,
+              "sha256": "ae410590fa4e8203715922f1ffc4b08ea7b99ce63dca95f7d2df7c358889905a"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 213762,
+              "sha256": "030cbcd15ee11286e34991988dd3c2fb6d113f5167d7058841daab19d34d9b99"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 121506,
+              "sha256": "4dcc1ff8f091f43f3cc36be985cf76f06c9b95f97912994f9fc070b0eccbbf66"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 102146,
+              "sha256": "215e0aed188ca35d429aae410e422787f8743979f2fc033ddc264f4eb22e9610"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 65178,
+              "sha256": "8c76269014cc2c602316577d33d39000be7def97f69f8669ea944586b4d7061e"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 191234,
+              "sha256": "3551c5e0494b4027b6426bdb593efc9f47af32e01c08ae813de8b14c2bc2139d"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 106098,
+              "sha256": "f1f0ea9131e6a0c8e312fa547c2e63cad5da075b2fb21248c8c82ba3e84ddf2c"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 148482,
+              "sha256": "7a0064802f75bf49daf44edb95172578bcc9eb760de5ff1ef85837071b5158f8"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 78700,
+              "sha256": "fcd05737112f469d2eaa7f328b8e5578d6f3a742159a3d96e353057d20b88749"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 304386,
+              "sha256": "2bfd3bf7459c77e48ed82b0841d355a2d30444d79886583394f9f8506d4d567a"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 166060,
+              "sha256": "6fc4853a244a9c41ab71a597c85483426fdccafe983a3ff1ffbd1aea627dbd87"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All 10 lines of WBC2 there, same words, lengths and even loudness; no person heard it",
+            "date": "2026-12-30T14:56:39.538Z"
+          }
+        }
+      ],
+      "title": "Voice"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:49:21.350Z",
+          "author": "claude",
+          "note": "One Tripo run; eyes, a crack in the tunic and the blue of the cloth mended in Blender. The back view sent to Tripo had its cut left hand repaired",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1496767,
+              "sha256": "6c5a665d51385086a5c6637aecf7c77aeeb77e3c97dc2aaf2bea980ff536a861"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 15326520,
+              "sha256": "9629694f1c8b5b2118908b90c0078d9b8c03da75ff2efb06366f9b9d95b03ece"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 19422288,
+              "sha256": "07ee4b5946adcebffaddcc9468b52ff5dca16962cbb927366f2120c7cd45845d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c765-f282-7ad3-af86-26207443016c",
+            "settings": "mend_body.py, tune.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides and close-ups compared with the views and the sheet"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/club": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:49:21.556Z",
+          "author": "claude",
+          "note": "Solid in Blender after the views, no credits; the stones are solids of their own",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "club-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 804672,
+              "sha256": "ca0817724390564c394fa9c0d8991d80df8383e58aeaaae54d9c020606415407"
+            },
+            {
+              "name": "club-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12719084,
+              "sha256": "48e12f22aabdcb5d6b39e8435573195fa9993c955fe842d4dcaa328b34c96cd5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/ogre/light/make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with both views"
+          },
+          "sources": [
+            "views/club@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Outline, bound grip, knob and stones follow both views; made in Blender as agreed",
+            "date": "2026-12-30T14:56:39.590Z"
+          }
+        }
+      ]
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:56:39.877Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 160004,
+              "sha256": "badd9aee043a667a2f812af11b39f2021ae2d1b6b4808bdf208bb97cdae2df1a"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 256928,
+              "sha256": "4562c9df1f091ee955ccfafa5f84de0027c67c1b92676b638f00e053305341fa"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "ogre",
+              "art": "orcs/ogre",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same being, clothes and club, the place of the infantry of the Orcs, clear at 60 pixels",
+            "date": "2026-12-30T14:56:39.937Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
