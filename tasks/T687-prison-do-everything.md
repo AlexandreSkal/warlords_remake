@@ -25,7 +25,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Prison, all that is left: construc
 - One solid written by script, `art/models/orcs/buildings/prison.py`, with the kit of T667: finished building, stages, work and light model come
   from one place. No Tripo, no credits. The sides approved by the owner (`views/body` v001) stay; the solid follows them and the sheet.
 - 14 x 13 x 14.5 m in the model, half of it in the match (`art/pipeline/styles/orcs.md`). The door is 3.4 m high: an orc of 3.7 m stoops, as they do.
-- Stages at .19 and .355 of the work (`moments` of the design). The cages come last, pulled up by their beams after the scaffold is gone.
+- Stages at .2135 and .3315 of the work (`moments` of the design): nothing is on its way then. The cages are put together from the beam down;
 
 ## Reuse list (no Tripo model is made)
 

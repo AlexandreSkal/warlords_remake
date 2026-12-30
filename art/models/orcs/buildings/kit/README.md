@@ -44,6 +44,6 @@ among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up.
 
 The Prison (`../prison.py`, T687) has pieces others may want: `cage`, `link` and `hoop` (chains), `strap` and `rivet` (riveted iron), `ring` (a
 swollen collar of clay), `skin` and `wall` (uneven round wall with openings); pictures `mudwall`, `mud`, `oldiron`. A design may also set:
-`b.moments` (the two stages of the export), `b.crane`, `b.stock`, and on a piece `way`: where it comes from, first straight up, then in.
+`b.moments` (the two stages of the export), `b.crane` (its `cargo` may change with the hour), `b.stock`, and on a piece `way`: where it comes from; (0, 0, 0): it is simply there.
 
 **The places on the sheet are baked into the models.** Whoever changes `REGIONS` exports every Orc building to Unreal again with the new sheet.

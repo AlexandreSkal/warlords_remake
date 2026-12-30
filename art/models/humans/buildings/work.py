@@ -72,9 +72,7 @@ if (P < Hours.x || P >= Hours.y) return GONE;
 int k = int(round(Kind));
 float far = 1.0 - EASE((P - Hours.x) / abs(More.y));
 if (More.y > 0.0 && Hours.y < 1.5) far = max(far, EASE((P - Hours.y + More.y) / More.y));
-float side = far;
-if (abs(Path.x) + abs(Path.y) > 0.001) {{ side = saturate(far * 2.0); far = saturate(far * 2.0 - 1.0); }}
-float3 B = A + float3(Path.x * side, Path.y * side, More.x * far);
+float3 B = A + float3(Path.x, Path.y, More.x) * far;
 if (k >= 1 && k <= 3) {{
   const float puts[{C.count}] = {row(C.put)};
   const float overs[{C.count}] = {row(over)};
@@ -135,8 +133,7 @@ def position(d, crane, p):
     far = 1 - smooth((p - d["start"]) / d["dur"])
     away = d["leaves"] & (np.minimum(d["end"], 2) < 1.5)
     far = np.where(away, np.maximum(far, smooth((p - d["end"] + d["dur"]) / d["dur"])), far)
-    far, aside = far[face], np.abs(d["path"][:, :2]).sum(1) > .001      # a path to the side: first straight up, then in (the cages of the Prison, T687)
-    co = d["co"] + d["path"] * np.stack([np.where(aside, np.clip(far * 2, 0, 1), far)] * 2 + [np.where(aside, np.clip(far * 2 - 1, 0, 1), far)], 1)
+    co = d["co"] + d["path"] * far[face][:, None]
     turn, lift, wheel = crane.at(p)
     for k in (1, 2, 3):
         use = d["kind"].round() == k
@@ -423,7 +420,7 @@ def main():
     s, C = Sheet(), crane_for(b, plan)
     def put(piece, start, end=AFTER, path=(0, 0, .6), dur=.02, leaves=False):
         raw = [g for h in piece.faces for g in kit.on_picture(h, piece.mat)]
-        s.piece(piece, start, end, path, dur, leaves=leaves, raw=raw, tone=[np.maximum(v, .58) for v in shade(raw, tree)] if end == AFTER else None)
+        s.piece(piece, start, end, path, dur, leaves=leaves, raw=raw, tone=[np.maximum(v, .58 * getattr(f, "tint", 1)) for v, f in zip(shade(raw, tree), raw)] if end == AFTER else None)
     wall = {"brick": "brick", "rubble": "rubble"}.get(b.pieces[0].mat, "marble") if which != "smithy" else "brick"
     if level == 1:
         for p in b.pieces:

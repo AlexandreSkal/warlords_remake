@@ -2,7 +2,7 @@
 
 After the approved sheet and sides (`content/art/orcs/prison`): a round tower of red mud brick, eighteen pointed logs on it, a wreath of horns,
 four iron cages that hang from beams, a steep stair between two rocks and three rows of spikes round the front half.
-The cages come last: they are pulled up by their beams when the scaffold is gone."""
+The cages are put together in their place, from the beam down: chains, lid, bars, floor. The two behind when the scaffold is gone."""
 import math
 
 import numpy as np
@@ -17,7 +17,16 @@ CAGE_AT, FAR, SIDE = math.radians(37), 5.62, 3.2  # angle from the left or right
 LOW, HIGH = 3.45, 7.35
 BEAM = 9.75
 LOG_R, LOGS = 3.12, 18
-DECKS = (2.0, 4.3, 6.6)                         # of the scaffold: no ladder is half there at the two stages
+DECKS = (2.0, 4.5, 6.6)                         # of the scaffold: no ladder is half there at the two stages
+
+
+ARCS, LAID = 5, (12, 32)                          # each course goes up in five parts; the work rests after these two: the stages
+MOMENTS = .2135, .3315
+
+
+def hour(n):
+    """When part n of the wall is laid."""
+    return .135 + .005 * n + .018 * sum(n > k for k in LAID)
 
 
 def radius(z):
@@ -41,9 +50,15 @@ def wall(b):
         def there(i):
             i = (i + SIDES // 2) % SIDES - SIDES // 2
             return not any(lo <= z0 and z1 <= hi and abs(i) <= n for lo, hi, n in (DOOR, WINDOW))
-        faces = []
-        for i in range(SIDES):
-            if not there(i):
+        first, each = 3, SIDES // ARCS            # begins right of the door
+        for i in range(first, first + SIDES):
+            if (i - first) % each == 0:
+                faces = []
+            here, last = there(i), (i - first) % each == each - 1
+            i = (i + SIDES // 2) % SIDES - SIDES // 2
+            if not here:
+                if last and faces:
+                    b.put("mudwall", faces, "wall", hour(k * ARCS + (i - first) % SIDES // each)).way = (0, 0, .7)
                 continue
             a0, a1 = angle(i), angle(i + 1)
             f = [skin(a0, z0), skin(a1, z0), skin(a1, z1), skin(a0, z1)]
@@ -54,17 +69,20 @@ def wall(b):
                 return unit(np.cross(skin(a + e, z) - skin(a - e, z), skin(a, z + e) - skin(a, z - e)))
             faces += halves(Face(f, uv, [normal(a, z) for a, z in ((a0, z0), (a1, z0), (a1, z1), (a0, z1))], "mudwall"))
             faces.append(Face(g[::-1], uv[::-1], None, "mudwall"))
-            faces.append(Face([f[3], f[2], g[2], g[3]], [(i * wide, 0), ((i + 1) * wide, 0), ((i + 1) * wide, thick), (i * wide, thick)], None, "void" if z1 == WINDOW[0] and abs((i + SIDES // 2) % SIDES - SIDES // 2) <= WINDOW[2] else "mudwall"))      # the sill is dark: seen from above it would close the window
-            if not there(i - 1):
+            faces.append(Face([f[3], f[2], g[2], g[3]], [(i * wide, 0), ((i + 1) * wide, 0), ((i + 1) * wide, thick), (i * wide, thick)], None, "mudwall"))
+            if not there(i - 1) or (i - first) % each == 0:
                 faces.append(polygon([g[0], f[0], f[3], g[3]]))
-            if not there(i + 1):
+            if not there(i + 1) or last:
                 faces.append(polygon([f[1], g[1], g[2], f[2]]))
             faces.append(Face([g[0], g[1], f[1], f[0]], [(0, 0), (wide, 0), (wide, thick), (0, thick)], None, "mudwall"))
-        b.put("mudwall", faces, "wall")
+            if last:
+                b.put("mudwall", faces, "wall", hour(k * ARCS + (i - first) % SIDES // each)).way = (0, 0, .7)
     # the dark behind door and window
-    for (lo, hi, n), at in ((DOOR, .355), (WINDOW, .43)):                                     # when the wall over it is closed
+    for lo, hi, n in (DOOR, WINDOW):                       # there when the tower is closed above
         q = [vec(math.cos(angle(i)) * 2.68, math.sin(angle(i)) * 2.68, 0) for i in range(-n - 1, n + 3)]
-        b.put("void", [polygon([a + UP * (lo - .35), c + UP * (lo - .35), c + UP * (hi + .35), a + UP * (hi + .35)]) for a, c in zip(q, q[1:])], "wall", at)
+        b.put("void", [polygon([a + UP * (lo - .35), c + UP * (lo - .35), c + UP * (hi + .35), a + UP * (hi + .35)]) for a, c in zip(q, q[1:])], "wall", .59).way = (0, 0, 0)
+    q = [[vec(math.cos(angle(i)) * r, math.sin(angle(i)) * r, WINDOW[0] + .012) for r in (2.7, 3.45)] for i in range(-WINDOW[2], WINDOW[2] + 2)]
+    b.put("void", [polygon([c[0], a[0], a[1], c[1]]) for a, c in zip(q, q[1:])], "wall", .59).way = (0, 0, 0)     # a dark sill: brick would close the window for who looks from above
 
 
 def ring(b, z, r, size, high, mat, at, n=36, m=7, seed=1.0, lump=.12):
@@ -140,26 +158,34 @@ def cage(b, turn, front, at):
     d2 = np.cross(s, u)
     c, h, top = d * FAR, SIDE / 2, d * FAR + UP * HIGH
     at_ = lambda x, y, z: top + d2 * x + s * y - u * (HIGH - z)  # noqa: E731
-    faces, bars = [], (-.52, 0, .52)
+    faces, bars, parts = [], (-.52, 0, .52), {}
+    def part(name):                                           # what is made from here on belongs to it
+        nonlocal faces
+        faces = parts.setdefault(name, [])
+    part("post")
     levels = np.linspace(LOW + .2, HIGH - .2, 5)
     for x in (-1, 1):
         for y in (-1, 1):                                     # corners: an angle of two plates
             strap(b, faces, at_(x * (h - .04), y * (h - .04), LOW), at_(x * (h - .04), y * (h - .04), HIGH), .30, .30, d2)
     back = -d2
     for o, w in ((d2, s), (back, -s), (s, -d2), (-s, d2)):     # each side: out, along
+        name = f"side{len(parts)}"
         side = lambda t, z, e: top + o * (h + e) + w * t - u * (HIGH - z)  # noqa: E731
         for k, z in enumerate(levels):
+            part(f"band{4 - k}")
             high = .42 if k in (0, 4) else .25
             j = g.uniform(-.05, .05, 2) * (0 < k < 4)
             strap(b, faces, side(-h - .06, z + j[0], .03), side(h + .06, z + j[1], .03), .10, high, o)
             for t in (-h + .06, h - .06):
                 rivet(faces, side(t, z + j[0], .08), o, .10)
+        part(name)
         for q in bars:
             j = g.uniform(-.06, .06, 2)
             strap(b, faces, side(q * h + j[0], LOW + .1, -.06), side(q * h + j[1], HIGH - .1, -.06), .10, .26, o)
             for z in levels if o is not back else ():         # none towards the tower, nobody sees them
                 rivet(faces, side(q * h + j.mean(), z, .08), o, .085, 3)
-    for z, up in ((LOW, 1), (HIGH, 1)):                       # floor and lid: plates with a rim
+    for z, name in ((LOW, "floor"), (HIGH, "lid")):           # plates with a rim
+        part(name)
         q = [at_(x * (h + .10), y * (h + .10), z - .07) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         p = b.loft("oldiron", q, [v + u * .16 for v in q], solid=False)
         b.pieces.remove(p)
@@ -174,9 +200,11 @@ def cage(b, turn, front, at):
     o, w = (-s if d[0] > 0 else s) if front else d2, None      # the side towards the viewer: a lock with a ring
     w = np.cross(UP, o)
     face = lambda t, z, e: top + o * (h + e) + w * t - u * (HIGH - z)  # noqa: E731
+    part("lock")
     strap(b, faces, face(-.30, 5.40, .14), face(.30, 5.40, .14), .16, .50, o)
     link(faces, face(0, 4.92, .20), u, w, .34, .40, .085, 7)
     # chains up to the beam: the last link lies round it
+    part("chain")
     for t in (-.62, .62):
         a, e = c + d * t + UP * (HIGH + .42), c + d * (t * 1.06) + UP * (BEAM - .36)
         n = 4
@@ -184,14 +212,15 @@ def cage(b, turn, front, at):
             link(faces, a + (e - a) * (i + .35) / n, e - a, d if i % 2 else s0, .16, .33, .06)
         loop = [c + d * t * 1.06 + UP * BEAM + (s0 * math.cos(v) + UP * math.sin(v)) * .50 for v in (np.arange(7) + .0) * math.tau / 6]
         hoop(faces, c + d * t * 1.06 + UP * BEAM, loop, d, .07)
-    p = b.put("oldiron", [h_ for f in faces for h_ in halves(f)], "ware", at)
-    p.way = (*(d[:2] * 4.3), -(LOW - .12))        # from the ground before the spikes
-    return p
+    order = ["chain", "lid", "post", *(k for k in parts if k.startswith("side")), *(f"band{k}" for k in range(5)), "floor", "lock"]
+    for k, name in enumerate(order):                          # hung on the beam from above, piece after piece
+        p = b.put("oldiron", [h_ for f in parts[name] for h_ in halves(f)], "ware", at + .0042 * k)
+        p.way = (0, 0, 0) if name == "chain" else (0, 0, -.45)
 
 
 def stair(b):
     """Six steep steps of brick, uneven and worn."""
-    n, y0, y1, hours = 6, -7.0, -3.5, (.14, .155, .215, .25, .28, .305)
+    n, y0, y1, hours = 6, -7.0, -3.5, (.14, .155, .225, .245, .265, .285)
     for i in range(n):
         g = rnd(i, 7)
         z, y, w = DOOR[0] * (i + 1) / n, y0 + (y1 - y0) * i / n, 1.95 - .10 * i
@@ -214,6 +243,7 @@ def rock(b, x, y, size, high, n=7):
 def stock(at, wall):
     """Bricks, logs and horns laid out in front, each kind for itself, used up as the work goes on."""
     b, out, (x, y) = Building("stock"), [], at
+    still = lambda e: next((m - .001 for m in MOMENTS if m < e < m + .012), e)  # noqa: E731  none on its way at the two stages
     for i in range(24):
         r, c = divmod(i, 8)
         g = rnd(i, x)
@@ -221,7 +251,7 @@ def stock(at, wall):
         q = [(x0 + e[0], y0 + e[1], z0), (x0 + .94 + e[0], y0 + e[2], z0), (x0 + .94 + e[3], y0 + .54 + e[2], z0), (x0 + e[3], y0 + .54 + e[1], z0)]
         m = np.mean(q, 0)
         b.loft("mud", q, [m + (np.array(v) - m) * .86 + UP * .37 for v in q], solid=False)
-    out += [(p, .03 + .001 * i, .16 + .27 * (23 - i) / 24) for i, p in enumerate(b.pieces)]
+    out += [(p, .03 + .001 * i, still(.16 + .27 * (23 - i) / 24)) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
     for r, m in enumerate((4, 3, 2)):
         for c in range(m):
@@ -238,10 +268,10 @@ def stock(at, wall):
 def make(level):
     b = Building("Prison")
     b.smoke, b.stock = None, stock
-    b.moments = (.178, .332)                       # foundation, half built
+    b.moments = MOMENTS                            # foundation, half built
     top = 14.75                                    # over the tips of the logs once they stand
-    puts = [.74, 3.29, 6.29, 9.53, top, top, top, top]
-    b.crane = dict(at=(8.41, 1.0), hook=(2.81, .6), head=18.1, put=puts, over=[z + 1.1 for z in puts], cargo="bricks")
+    puts, overs = [1.75, 3.65, 7.15, 9.7, top, top, top, top], [2.85, 5.3, 8.5, 10.9] + [top + 1.1] * 4      # over the wall of that hour
+    b.crane = dict(at=(8.41, 1.0), hook=(2.81, .6), head=18.1, put=puts, over=overs, cargo=[("bricks", .46), ("logs", .84)])
     wall(b)
     stair(b)
     floor = [vec(math.cos(a) * 3.3, math.sin(a) * 3.3, .06) for a in np.arange(18) * math.tau / 18]
@@ -257,9 +287,9 @@ def make(level):
     for i in range(19):
         a = math.radians(-28 + i * 236 / 18)
         g = rnd(i, 5)
-        s = g.uniform(.42, .68) if i % 4 else g.uniform(.95, 1.15)
-        r = 3.98 + s * .28
-        rock(b, math.cos(a) * r, math.sin(a) * r, s, s * g.uniform(1.0, 1.35) if i % 4 else g.uniform(1.7, 2.6), 6 if i % 4 else 7)
+        s = g.uniform(.42, .68) if i % 4 else g.uniform(.85, 1.0)
+        r = 3.95 + s * .28
+        rock(b, math.cos(a) * r, math.sin(a) * r, s, s * g.uniform(1.0, 1.35) if i % 4 else g.uniform(1.35, 1.75), 6 if i % 4 else 7)
     # door: a frame of rough poles under a broken clay arch, wooden bars
     for e in (-1, 1):
         b.log((e * 1.12, -3.58, 2.3), (e * 1.10, -3.50, 5.95), .20, phase="ware", n=6, at=.72)
@@ -325,7 +355,7 @@ def make(level):
             for f in p.faces:                     # the dark end of the picture is at the root: turned round
                 f.uv = f.uv * (1, -1) + (0, 1)
         along = np.array([root * (1 - t) ** 2 + ((root + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t * t for t in (.03, .15, .27, .36)])
-        fat = g.uniform(.95, 1.1)                 # the clay, or a pale lump, swells round its root
+        fat = .88 if i % 3 == 2 else g.uniform(.95, 1.1)                 # the clay, or a pale lump, swells round its root
         b.put("mud", tube(along, np.array((.52 * fat, .68 * fat, .60 * fat, .26)), 7, "bone" if i % 3 == 2 else "mud"), "ware", .60 + .006 * i)
     # three rows of spikes round the front half
     for row, (r, high) in enumerate(((5.25, 1.55), (6.15, 1.75), (7.0, 1.6))):
@@ -343,7 +373,7 @@ def make(level):
                 h = high * g.uniform(.88, 1.18)
                 b.horn(c - UP * .12, c + vec(*(c[:2] / r * .22), h), .36, vec(*g.uniform(-.05, .05, 2), 0), 6, 3, "ware", .76 + .02 * row + .002 * i, sink=.28)
     for i, a in enumerate(beams):
-        cage(b, a, i < 2, .936 + .0075 * i)
+        cage(b, a, i < 2, (.822, .834, .915, .925)[i])
     for p in b.pieces:                            # nothing hangs under the ground
         if p.mat in ("stone", "horn") and p.low() < 0:
             p.faces = [g for g in (f.cut(f.co[:, 2] + .02) for f in p.faces) if g is not None]
@@ -408,13 +438,13 @@ def ruin():
         b.stone((math.cos(a) * r, math.sin(a) * r, .0 if r > 3.6 else .2), (s, s * .8, s), "mud", "base", None, 6)
     first = len(b.pieces)
     cage(b, 0.0, True, 0)
+    del b.pieces[first]                           # its chains are torn off
     laid(b, first, (0, 0, 0), vec(-FAR, 0, -LOW))
-    b.pieces[first].faces = [f for f in b.pieces[first].faces if f.co[:, 2].min() < HIGH - LOW + .5]      # its chains are torn off
     laid(b, first, (14, 21, 33), vec(-4.7, -1.6, .75))
     first = len(b.pieces)
     cage(b, 0.0, True, 0)
+    del b.pieces[first]
     laid(b, first, (0, 0, 0), vec(-FAR, 0, -LOW))
-    b.pieces[first].faces = [f for f in b.pieces[first].faces if f.co[:, 2].min() < HIGH - LOW + .5]
     laid(b, first, (96, 8, -20), vec(5.0, -1.4, 1.75))
     for i, (x, y, dx, dy, dz) in enumerate(((-2.0, 3.2, -1.5, 2.2, .5), (3.6, 3.6, 2.4, .6, .7), (1.9, -2.4, 2.0, -1.6, .6), (-3.4, -2.9, -.9, -2.0, 1.2), (.2, 2.2, .5, 1.6, 2.4))):
         b.horn((x, y, .5), (x + dx, y + dy, .4 + dz), .42, (0, 0, .3), 6, 4)
