@@ -27,9 +27,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T13:19:40.838Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1275,6 +1272,45 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:18:27.797Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 162291,
+              "sha256": "495de170985448c45f9889103eac33d1e81b1beec46c0c9e85ef46705c960811"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 308554,
+              "sha256": "cc6b00efa035922ee961d310bdd135fe03769dc8a1d9c9c4d740e1ec7b63de2c"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "giant",
+              "art": "orcs/giant",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

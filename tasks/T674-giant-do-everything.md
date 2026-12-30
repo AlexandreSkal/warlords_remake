@@ -34,6 +34,8 @@ effects of `orcs/giant`, approved by the agent `art-reviewer` in the place of th
 - [x] Reuse check: passed by the reviewer
 - [x] Voice: `voice/lines` v001 approved by the reviewer; no person heard it
 - [x] Mace: `model/mace` v001 approved by the reviewer
+- [x] Picture: `picture/card` v001 passed the reviewer (two drawings refused before: bones behind the horns, then too dark) and is in the game files, but it is
+      not marked approved: the permission of the run was ended by mistake before `approve`. The owner approves it in the Hub; `content/ui/pictures/giant.png`
 - [ ] **Body: stopped.** `model/body` and `model/light` v001, v002 and v003 refused. v003 has six digits on each hand (not seen in the reviews before)
       and still a thorn and a lump on the back edge of each shoulder plate. Two new versions failed, so it waits for the owner. What
       to repair, and the recipe: `art/models/orcs/giant/README.md`, "Open". No new Tripo run is needed
@@ -45,6 +47,6 @@ effects of `orcs/giant`, approved by the agent `art-reviewer` in the place of th
 ## Tools changed
 
 - `hero-bodies/make_light.py`: options `head`, `bake`, `add`, `flat`, `skin`, `band`; without them nothing changes. Merged by hand with `more`,
-  `near` and `hands` of T668 and T669; the merged file was only compiled, not run.
+  `near` and `hands` of T668, T669 and T673; the merged file gives the published light body of the Giant again, byte by byte.
 - `art/pipeline/tools/captured.py`: a captured motion can be mirrored, for who fights with the left hand.
 - `kit/verify.py`: limit of the head in a death from `neck` of the unit.

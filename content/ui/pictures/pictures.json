@@ -333,6 +333,10 @@
     "basilisk": {
       "art": "minotaurs/basilisk",
       "painted": true
+    },
+    "giant": {
+      "art": "orcs/giant",
+      "painted": true
     }
   }
 }
