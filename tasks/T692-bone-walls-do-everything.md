@@ -1,0 +1,48 @@
+---
+id: T692
+title: Bone Walls of the Orcs, from the four sides to the Unreal game
+status: in-progress
+implementer: claude
+reviewer: owner
+branch: claude/T692-bone-walls-do-everything
+depends_on: [T592, T633, T665, T666]
+area: [art, gameplay]
+scope: [content/art/orcs/bone-walls/**, art/models/common/walls/**, content/balance/buildings/orcs.json, content/ui/pictures/**, content/art/shared-parts.json, unreal/scripts/**, unreal/NOTES.md, unreal/WarlordsSpike/Source/**, hub/server/schema/**, tasks/T692-*, PROGRESS.md]
+validation: [unit, manual]
+critics: []
+max_attempts: 2
+attempts: 0
+needs_owner_approval: true
+---
+
+## Goal
+
+Owner, 2026-12-30 (Hub, "Do everything"): the Bone Walls, all that is left: stages, 3D, construction film, Unreal, picture, effects. The
+`art-reviewer` approves in the place of the owner, only for `orcs/bone-walls`.
+
+## Decisions
+
+- The wall of all evil races (`BWE0`), so its kit stands beside the stone and wooden ones: `art/models/common/walls/bone.py`. Same grid, same
+  pieces, bake, export and import as T592. Made by script, no Tripo: pieces have to lock to the centimetre.
+- Block 4 x 4 x 5.6 m of the art, section 4 x 2 x 4.8 m; the match shows half. Shooters stand on the bed of skulls, at the walkway of the rules (2.1 m).
+- WBC2 and the concept have no gate, the game has one (T570). It is made of the same pieces; only a person can say if it pleases.
+
+## Reuse list (before the pieces are drawn, and in the place of Tripo)
+
+| Part | Proposal | From |
+|---|---|---|
+| Big skull with fangs, one on each panel | adapt | skull of `orcs/titan-orc model/standard@v002` (Tripo, approved): horns and red eyes off, closed, fangs longer, paler |
+| Small skulls of the bed on top and in the cornice | adapt | the same skull, small, with few faces |
+| Curved horns with a rope at the foot | adapt | `horn()` of `art/models/orcs/buildings/kit/kit.py`: its shape, made as a detailed solid; its picture `horn` |
+| Leg bones as pillars | new by script | nothing made with bone, femur; a lathe shape with four knobs |
+| Core of earth and pressed bone chips, foot of stones and bones | adapt | pictures `clay`, `earth` of the Orc kit; chips and stones by script (`solid.lumps`) |
+| Cornice with flat ledge | new by script | plain box with chips and small skulls of above |
+| Blue band | adapt | `band()` of the stone wall (`common/walls model/body@v002`) without rivets, worn paint |
+| Rope round the horns | reuse | `solid.rope`, `solid.tube` as in the wooden wall |
+| Gate: opening, leaves, frame | adapt | measures and hinges of the gate of `common/walls`; planks of its leaf, bones across; lintel of the cornice, skull in the middle |
+| Building site: core blocks, scaffold, hours of the parts | reuse | `core()`, `scaffold()`, `shell()` of `common/walls/kit.py`; raw poles |
+| Bake, high model, export, import, putting together in the match | reuse | `make_light.py`, `make_high.py`, `export_walls.py`, `import_walls.py`, `WarWallLook.cpp` |
+| Rubble | reuse | `make_rubble.py` |
+| Whole wall from Tripo | no | loose pieces of one run would not lock, and all shapes exist or are simple |
+
+## Done and next
