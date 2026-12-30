@@ -490,6 +490,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
+- A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
+  longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.
 - A machine or beast whose missile starts far from its body (the Catapult, T511; the mouth of the Dragon, T515) has a row in the table `leaves` of
   `content/mechanics/missile-flight.json`: metres in front of its middle and over the ground. Others shoot from 0.7 of their
   height. `top` in its file covers the arm when it swings, or the shadow is dropped.
@@ -1270,7 +1272,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `gobshooter`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1310,6 +1312,11 @@ timed by itself.
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
   `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- The goblin of the Gobshooter (T675): `UWarThrown` (`Effects/WarThrown.h`), one pool of goblins (`M_FxThrown`, `fx_thrown_place.ush`; shape and picture
+  from `scripts/blender/make_goblin.py` out of the rigged model, `content/effects/goblin.fbx`, `goblin-color.png`). One instance for the whole way,
+  written as he leaves and as it ends: he leaves upright, flies head over heels, drops back from whom he hits, and
+  0.24 s later (`FallSeconds` and `Falls` in the shader, the same number) `Plunge` throws up jets of dark earth round him (puff `Dust` with `Strength` above 3; 2.5 to 3 is torn dust) and `UWarStones::Clods` lit clods; he lies there and sinks. One in eight lives (`bRiderLives`): then no body
+  lies there. `Kick` raises dust under both wheels (`wheels`: cm in front of where he leaves, and to the side), and he carries a little off. Which missiles look so, how many stay and how long: `thrown` in `content/effects/settings.json`. Scene `gobshooter`.
 - Spells of the mages (T662): rules in `UWarCombat::Cast` from `content/mechanics/spellcaster.json`; looks in `UWarSpells` (`Effects/WarSpells.h`), which hears
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
   moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next

@@ -1,0 +1,10 @@
+Use the image generation tool, once, with subject-1.png as the picture to edit, and let it paint the WHOLE new picture. Do not compose, mask, cut out or paste anything with scripts or ImageMagick, and do not paste the old figures over the result.
+subject-1.png is a plain render of our real models: every machine, goblin and soldier in it already has its true place, size, pose and design. In the new picture they stand at the same places, at the same size and in the same poses, seen by the same camera: same count, same scale, same colours. Do not move, enlarge, add or remove any figure. A machine has two wheels in front, one flat iron foot at its rear, and one hemp rope at each side from the knob of the bow to the side of the seat.
+It is the strongest moment of the shot in a battle, seen by the game camera. Add only this:
+- the ground: make the plain brown floor the trodden earth with thin grass and small stones of subject-2.png, an approved picture of the game, with its warm low light and its brightness, the figures lit by the same sun and with soft shadows;
+- the upper machine on the left has just shot: a small broken puff of dry dust, a few loose curls, at the ground behind and under its front wheels; not a disc, not a light;
+- the goblin in the air: a very thin short wisp of pale dust on his left;
+- the goblin striking the ground between the two leaning soldiers: a clear thick burst of brown dust thrown up like a crown, with many flying clods of earth and pebbles round him, two metres wide, as wide as one machine wheel is high times two, no wider; he and the soldiers can still be read;
+- the goblin lying dead on his belly lower right: he lies limp and flat on the earth, in a clearly seen shallow dent of loose darker earth with a low rim under his whole body, six small clods round it, no big stones.
+Photographed realism. No flames, no glow, no big clouds, no interface, no health bars, no blood, no text, no logo.
+Save the picture as out.png in this folder, 1672 x 941 or larger.
