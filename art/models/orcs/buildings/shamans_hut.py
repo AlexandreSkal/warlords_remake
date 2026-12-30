@@ -318,3 +318,96 @@ def make(level):
     b.lights = []
     b.stock_of, b.stock_at = "loose bricks", (-1.3, -8.9)                 # clear of the doorway
     return b
+
+
+def broken(b, g, place, a, top, thick, mat="brick"):
+    """A wall broken low: a are the ways it looks, top how high it still stands there; open between the last and the first."""
+    faces, long = [], 0.0
+    for a0, a1, h0, h1 in zip(a, a[1:], top, top[1:]):
+        f = [place(a0, 0), place(a1, 0), place(a1, h1), place(a0, h0)]
+        q = [place(a0, 0, -thick), place(a1, 0, -thick), place(a1, h1, -thick), place(a0, h0, -thick)]
+        w = float(np.linalg.norm(f[1] - f[0]))
+        uv = np.array([(long, 0), (long + w, 0), (long + w, h1), (long, h0)])
+        t = float(g.choice([.85, 1.0, 1.1]))
+        faces += [*halves(Face(f, uv, None, mat, t)), *halves(Face(q[::-1], uv[::-1], None, mat, .75)),
+                  *halves(Face([f[3], f[2], q[2], q[3]], [(long, 0), (long + w, 0), (long + w, thick), (long, thick)], None, mat, 1.25))]
+        long += w
+    for e, h, turn in ((a[0], top[0], 1), (a[-1], top[-1], -1)):
+        f = [place(e, 0), place(e, h), place(e, h, -thick), place(e, 0, -thick)][::turn]
+        faces.append(Face(f, [(0, 0), (0, h), (thick, h), (thick, 0)][::turn], None, mat, 1.1))
+    b.put(mat, faces, "wall")
+
+
+def ruin(level):
+    """What is left of a destroyed Shaman's Hut: both walls broken low, the straw fallen into the hut, the great horn across it, the brew run dry
+    in its vat, the kettle on its side."""
+    b, g = Building("ShamansHut"), np.random.default_rng(6880)
+    x, y = HUT
+    b.heap([hut(math.tau * i / 26, 0, .22 + .10 * math.sin(i * 2.7))[:2] for i in range(26)], .34, .42, rough=.05)
+    b.heap([vat(math.tau * i / 16, 0, .16 + .08 * math.sin(i * 2.1))[:2] for i in range(16)], .26, .3, rough=.04)
+    a = np.linspace(.42, math.tau - .42, 34)                    # open at the door
+    top = np.clip(1.45 + .75 * np.sin(a * 2.2 + 2.2) + .35 * np.sin(a * 6.3) + g.uniform(-.28, .28, len(a)), .4, 2.7)
+    top[[0, -1]] = 1.9, 1.1
+    broken(b, g, hut, a, top, .55)
+    a = np.linspace(.9, math.tau + .35, 24)                     # the vat burst open at its front
+    top = np.clip(1.7 + .8 * np.sin(a * 1.4 - 1.2) + .3 * np.sin(a * 5.1) + g.uniform(-.25, .25, len(a)), .4, 2.7)
+    broken(b, g, vat, a, top, .45)
+    q = np.arange(16) * math.tau / 16                           # what the brew left on its floor, and before it
+    q = np.stack([VAT[0] + np.cos(q) * 1.62, VAT[1] + np.sin(q) * 1.62, 0 * q + .42], 1)
+    b.put("brew", [Face([vec(*VAT, .42), q[i], q[(i + 1) % 16]], [(.5, .5), *[(.5 + (v[0] - VAT[0]) * .28, abs(v[1] - VAT[1]) * .56) for v in (q[i], q[(i + 1) % 16])]], None, "brew") for i in range(16)], "ware")
+    for i in range(9):
+        t, d = i * 2.4, 1.3 * math.sqrt((i + .5) / 9)
+        r = g.uniform(.12, .26)
+        open_turned(b, "slime", (VAT[0] + math.cos(t) * d, VAT[1] + math.sin(t) * d, .40), [(0, r), (r * .45, r * .86), (r * .78, r * .45), (r * .9, 0)], 7, "ware", solid=False)
+    q = np.arange(16) * math.tau / 16
+    q = np.stack([x + np.cos(q) * 3.0, y + np.sin(q) * 2.8, 0 * q + .40], 1)
+    b.put("earth", [Face(q, q[:, :2], None, "earth")], "base")
+    k = len(b.pieces)                                           # what was the roof, a flat heap in the hut
+    straw_dome(b, (x - .05, y + .1), [(.55, 2.55), (1.25, 2.05), (1.85, 1.30), (2.20, .5)], n=22, ropes=False, seed=4, mat="thatch", tufts=False)
+    for p in b.pieces[k:]:
+        for f in p.faces:
+            f.tint = float(g.choice([.5, .75, 1.0]))
+    heap = lambda e, t, out=.05: vec(x - .05 + math.cos(e) * (mix(2.6, .35, t) + out), y + .1 + math.sin(e) * (mix(2.6, .35, t) + out), mix(.6, 2.25, t ** .8) + .12 * math.sin(e * 3 + t * 4))  # noqa: E731
+    thatch(b, heap, 2.8, 330, 40, lambda t: .7, lambda e, t: .7 + .35 * math.sin(e * 3 + t * 7))
+    for px, py, z, turn, lean, long, r in ((-.4, .8, 1.75, 25, 22, 4.6, .11), (-1.2, -.6, 1.75, 150, 20, 4.2, .11), (.6, -.5, 1.5, 250, 24, 4.0, .11), (-1.4, 1.2, 1.5, 100, 20, 3.8, .11),
+                                           (-.9, 2.0, 1.9, 200, 8, 5.0, .17), (1.9, -2.4, 1.1, 300, 21, 3.4, .27), (-3.1, -1.9, 1.3, 215, 26, 3.0, .27)):    # rafters, posts and ends of beams
+        t, l = math.radians(turn), math.radians(lean)
+        d, c = vec(math.cos(t) * math.cos(l), math.sin(t) * math.cos(l), -math.sin(l)), vec(x + px, y + py, z)
+        b.log(c - d * long / 2, c + d * long / 2, r, 0, (), "top", mat="pole" if r < .15 else "log", n=6)
+    # the great horn, fallen forward over the broken wall, its ropes and blue cloth still on it
+    p, tip, bend = vec(x - .5, y + .9, 2.30), vec(x + 3.0, y - 4.3, .72), vec(.35, .25, .35)
+    b.horn(p, tip, .80, bend, 12, 10, "top", None, .02, .62, True, .26)
+    way = lambda t: p * (1 - t) ** 2 + ((p + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t ** 2  # noqa: E731
+    d = unit(way(.84) - way(.78))
+    b.put("rope", b.rope(way(.79), d, .80 * (1 - .74 * .79), 3, .13, 9), "ware")
+    c = way(.84)
+    cloth(b, c + vec(.1, 0, .22), vec(c[0] + 1.7, c[1] + .9, .12), .85, (.5, -.8), .16, 2, n=8, m=3, loose=False)
+    for i, (px, py, r) in enumerate(((-3.55, -4.05, .50), (-2.55, -3.95, .60), (-3.75, -4.75, .52), (-2.85, -4.80, .46), (-2.0, -4.68, .48), (-3.0, -5.42, .52), (-1.95, -5.45, .60), (-1.35, -6.12, .60))):
+        flat_stone(b, px, py, r)
+    b.horn((-4.75, -4.35, -.15), (-4.12, -4.02, 3.35), .56, (-.14, -.10, 0), 10, 6, "ware", None, .12)     # one still stands at the door
+    b.horn((-5.9, -2.1, .30), (-6.6, 1.2, .16), .48, (-.30, 0, .10), 10, 6, "ware", None, .10, .62, True)
+    for i, (px, py, turn) in enumerate(((-2.9, -3.35, 12), (-2.2, -3.6, -9), (-3.5, -3.5, 31))):             # planks of the door
+        d = vec(math.cos(math.radians(turn + 80)), math.sin(math.radians(turn + 80)), .03)
+        c = vec(px, py, .44 + .10 * i)
+        b.beam("plank", c - d * 1.3, c + d * 1.3, .42, .10, across=(-d[1], d[0], 0), phase="trim")
+    # the kettle on its side, among the stones and legs of its stand
+    kx, ky = KETTLE
+    d = unit((.62, -.72, .10))
+    c = vec(kx - .3, ky - .1, 1.20)
+    line = lambda pts: [(h - 3.0, r) for h, r in pts]  # noqa: E731
+    open_turned(b, "iron", c, line([(2.30, .30), (2.42, .62), (2.72, .98), (3.15, 1.20), (3.52, 1.25), (3.60, 1.33)]), 18, "trim", axis=d, solid=False)
+    open_turned(b, "paint", c, line([(3.60, 1.33), (3.67, 1.36), (3.73, 1.28), (3.70, 1.13), (3.55, 1.08)]), 18, "trim", axis=d, solid=False)
+    open_turned(b, "iron", c, line([(3.62, 1.10), (3.10, 1.02), (2.66, .74), (2.44, .0)]), 18, "trim", axis=d, solid=False)
+    for i in range(4):
+        t = math.pi / 4 + i * math.pi / 2
+        flat_stone(b, kx + math.cos(t) * 1.18, ky + math.sin(t) * 1.18, .42, None, .10)
+    for px, py, turn, z in ((.6, 1.1, 20, .30), (-1.0, .9, 115, .32), (1.3, -.5, 80, .28)):
+        d = vec(math.cos(math.radians(turn)), math.sin(math.radians(turn)), 0)
+        b.log(vec(kx + px, ky + py, z) - d * 1.1, vec(kx + px, ky + py, z) + d * 1.1, .19, 0, ((.4, 3),), "ware", n=6)
+    for i in range(30):                                         # bricks thrown out
+        t = g.uniform(0, math.tau)
+        c = hut(t, 0, g.uniform(.5, 1.5)) if i < 20 else vat(t, 0, g.uniform(.4, 1.1))
+        if abs(c[0] - x) < 1.5 and c[1] < y - 3:
+            continue
+        b.stone((c[0], c[1], .10), (g.uniform(.28, .5), g.uniform(.2, .32), .22), "brick", "base", n=5)
+    return b
