@@ -50,17 +50,17 @@ export function vfxOf(art, effects = {}) {
   return used.length ? answer('todo', 'done', { type: 'end' }) : answer('todo', 'todo', { type: 'start' });
 }
 
-const conceptGoal = '`vfx/concept`: how the effect looks, before anything is made in Unreal. `sheet.png` shows its moments in order from left to right (how it is born at the unit, how it travels, how it hits, what it leaves behind), at one scale and beside the unit. `in-game.png` shows it at its strongest in the game camera, in a battle. Use the approved pictures of the unit and link them with `--from`. It must read at once from the game camera, never look wider than what it really hits, and be possible with what `UWarEffects` draws (puffs, marks on the ground, trails, light) or with a small addition to it.';
+export const conceptGoal = '`vfx/concept`: how the effect looks, before anything is made in Unreal. `sheet.png` shows its moments in order from left to right (how it is born at the unit, how it travels, how it hits, what it leaves behind), at one scale and beside the unit. `in-game.png` shows it at its strongest in the game camera, in a battle. Use the approved pictures of the unit and link them with `--from`. It must read at once from the game camera, never look wider than what it really hits, and be possible with what `UWarEffects` draws (puffs, marks on the ground, trails, light) or with a small addition to it.';
 
 const methodRule = 'Follow the method of `art/pipeline/vfx.md`: see what is wrong in frames of a film, choose the technique, tune it by filming it in the game camera, and show the owner a film.';
 
-const unrealRules = [
+export const unrealRules = [
   methodRule,
   'How effects work here: read "Effects" in `unreal/NOTES.md` and `Game/Effects/WarEffects.h`. Effects only listen to the match. What a unit shoots comes from `content/mechanics/missile-flight.json`, and its kind also sets rules: speed, arc and who is hurt. Change no damage, speed, range or area to get a look. When the look must differ from the kind, let the effect be chosen by unit in `content/effects/settings.json`. Other units keep the effect they have.',
   'Test first, as AGENTS.md says, and leave the frame time of a battle as it was. The effect leaves from the right place of the unit (mouth, bow, barrel) on the right frame of its attack.',
   'Content and code of Unreal go into the primary checkout too: build and test there with `unreal/scripts/build_and_test.sh Warlords.Game`; first check that no Unreal is open there, and never close the owner\'s. If one is open, say in the summary what is left to do.',
 ];
-const resultRules = 'Then show it in one new version of each: `vfx/attack` with `effect.mp4` (the effect up close, at least two shots) and `effect.png` (its best frame)'
+export const resultRules = 'Then show it in one new version of each: `vfx/attack` with `effect.mp4` (the effect up close, at least two shots) and `effect.png` (its best frame)'
   + ', and `model/assembled` with the pictures and the film of the unit made again from a real match with this effect: `in-game.png`, `in-match.png` and a short `in-game.mp4` of the attack. The names must start with `in-game` or `in-match`. The model and the clips of the unit do not change.';
 
 // The prompt of one run. order: { stage: vfx-concept | vfx-unreal, effect?, version?, note? } or { slot, version, note }.
@@ -106,6 +106,6 @@ export function buildEffectPrompt({ id, name, state, units }, note) {
     'This chat goes on until the owner accepts the look: each answer is one more round of the same task. Do not ask before the first film.',
     ownerNote(note),
     '',
-    ...workRules('Follow AGENTS.md and agents/profiles/claude-manual.md (section "Runs from the Hub").', 'Stop when the film is in the Hub for review.'),
+    ...workRules('Follow AGENTS.md and agents/profiles/claude-manual.md (section "Runs from the Hub").', 'Never approve for the owner. Stop when the film is in the Hub for review.'),
   ].filter((line, index, all) => line || all[index - 1]).join('\n');
 }

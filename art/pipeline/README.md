@@ -32,6 +32,8 @@ back that step and the ones after it.
 - The Hub marks steps by itself when the owner approves (T371): going on in the Flow
   marks the stages before, and a card marks a step once all it needs is approved.
 - The Hub refuses a step out of order or with something missing.
+- In a "Do everything" run (T650) the agent `art-reviewer` approves in the place of the owner, with `approve ... --by reviewer --reason`;
+  see "Do everything" in `agents/profiles/claude-manual.md`.
 - From step 3 on, only versions newer than the approved concept count. When a
   new concept is approved, steps 3 to 10 go back to redo. If an older version
   still fits the new concept, link it to it (`art-cli.js link`) and mark again.
