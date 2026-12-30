@@ -416,6 +416,84 @@
             "rig/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:53:34.383Z",
+          "author": "claude",
+          "note": "In a real match beside Goblin, Barbarian, Reaver and Dwarf Infantry, with his painted card in the panel; model and import of T658. Film: runs both ways, strikes an enemy Peasant twice, dies",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4073979,
+              "sha256": "c05a52bc53966a1566af212aae911648bc987ceb8171b045a444d476956fc27b"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3598121,
+              "sha256": "55ff175319053716dce9741002ad7237b9832e5f2d988b957f47de133dc2ca2e"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2678230,
+              "sha256": "ae65ec00c5cadc701cfd3742571e7a26ed54f458dc59205c885ff8c797886d58"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T18:16:16.912Z",
+          "author": "claude",
+          "note": "In the match, with the mesh read from the T-pose: the hole in the chest is gone. Beside Goblin, Barbarian, Reaver and Dwarven Infantry; the film shows the run, blows on a Peasant and a Goblin, and the death on level ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4088715,
+              "sha256": "53e3aa85a576a761a5d8d8948ccfed72558facf6676437e357c2944919db9533"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3772075,
+              "sha256": "f5470d7682b5a83b6e362f448f8d394e64b746beb1af15839e84b403d41b7202"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 4122984,
+              "sha256": "3d8984a71e7865c7218c27e1b96b3401fe8912f44e9c66222540042cf1a1cd9f"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },

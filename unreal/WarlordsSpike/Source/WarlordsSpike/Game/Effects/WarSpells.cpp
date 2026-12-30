@@ -8,6 +8,7 @@
 #include "Game/Effects/WarEffects.h"
 #include "Game/Effects/WarShafts.h"
 #include "Game/Vision/WarSight.h"
+#include "Game/Weather/WarWeather.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarTiming.h"
@@ -23,8 +24,9 @@ namespace
 	constexpr float Heavy = 1200.f;     // cm/s2, for splinters
 	constexpr int32 FloorTurns = 16, FloorRings = 3;
 	constexpr float FireGap = 58.f;     // cm between two flames of the ring
-	const FName Heal(TEXT("heal-group")), Cure(TEXT("cure")), Ring(TEXT("ring-of-fire")), Resist(TEXT("resist-fire")), Drain(TEXT("drain-mana")), HandOfIce(TEXT("hand-of-ice"));
-	const FLinearColor Gold(1.f, 0.82f, 0.5f), Warmth(1.f, 0.42f, 0.12f), Violet(0.5f, 0.16f, 1.f), Cold(0.35f, 0.66f, 1.f);
+	const FName Heal(TEXT("heal-group")), Cure(TEXT("cure")), Ring(TEXT("ring-of-fire")), Resist(TEXT("resist-fire")), Drain(TEXT("drain-mana")), HandOfIce(TEXT("hand-of-ice")),
+		Lightning(TEXT("lightning")), Berserker(TEXT("berserker")), LightDarkness(TEXT("light-darkness"));
+	const FLinearColor Gold(1.f, 0.82f, 0.5f), Warmth(1.f, 0.42f, 0.12f), Violet(0.5f, 0.16f, 1.f), Cold(0.35f, 0.66f, 1.f), Rage(1.f, 0.2f, 0.06f);
 
 	/** FMath and not the dice of the match: effects must not change what the rules throw. */
 	FVector Round(float Turn, float Radius, float Up = 0.f)
@@ -374,6 +376,46 @@ void UWarSpells::Cast(const UWarBody& By, FName Spell, const FVector& At, float 
 		}
 		Effects->Flash(Hand, 0.6f, 0.4f, Warmth);
 	}
+	else if (Spell == Berserker)
+	{
+		for (int32 Index = 0; Index < 18; ++Index)
+		{
+			Effects->Puff(Ember(Hand + FMath::VRand() * 14.f, FMath::VRand() * FMath::FRandRange(40.f, 190.f), FMath::FRandRange(0.5f, 1.f), FMath::FRandRange(5.f, 10.f)));
+		}
+		Effects->Flash(Hand, 0.6f, 0.45f, Rage);
+	}
+	else if (Spell == Lightning)
+	{
+		// He calls it: small bolts run up from his staff.
+		Effects->Puff(Wisp(EWarMagic::Blue, Hand, FVector::ZeroVector, 0.45f, 60.f, 150.f, 0.9f));
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			Effects->Bolt(Hand, Hand + Aside(90.f, FMath::FRandRange(190.f, 380.f)), 55.f, FMath::FRandRange(0.16f, 0.34f));
+		}
+		Effects->BlueSparks(Hand, 8, 220.f, 300.f, 4.5f);
+		Effects->Flash(Hand, 0.45f, 0.7f, Cold);
+	}
+	else if (Spell == LightDarkness)
+	{
+		// The sky has turned already: pale gold for the day that comes, violet for the night.
+		const UWarWeather* Sky = GetWorld()->GetSubsystem<UWarWeather>();
+		const bool bNight = Sky && Sky->IsNight();
+		const EWarMagic Colour = bNight ? EWarMagic::Black : EWarMagic::White;
+		const FVector Foot = On(By, 0.f);
+		const float Beside = Wide(By);
+		Effects->Puff(Veil(bNight ? EWarGlow::Violet : EWarGlow::Gold, Foot, Beside * 3.f, 1100.f, 1.7f, 0.9f));
+		Effects->Puff(Veil(EWarGlow::White, Foot, Beside * 1.5f, 1300.f, 1.3f, bNight ? 0.3f : 0.6f, 0.1f));
+		for (int32 Index = 0; Index < 22; ++Index)
+		{
+			// They wind up round him into the sky.
+			const float Turn = FMath::FRand() * UE_TWO_PI;
+			Effects->Puff(Wisp(Colour, Foot + Round(Turn, Beside * FMath::FRandRange(0.7f, 1.6f), FMath::FRandRange(10.f, 120.f)), Round(Turn + UE_HALF_PI, 70.f, FMath::FRandRange(260.f, 620.f)),
+				FMath::FRandRange(0.8f, 1.5f), FMath::FRandRange(9.f, 20.f), 3.f, 0.85f, FMath::FRandRange(0.f, 0.5f)));
+		}
+		Effects->Puff(Wisp(Colour, Hand, FVector::ZeroVector, 0.5f, 60.f, 190.f, 0.9f));
+		Effects->Stain(EWarStain::GoldLight, Foot, Beside + 40.f, bNight ? 0.1f : 0.35f, 0.f, 1.7f);
+		Effects->Flash(Hand, 1.2f, 0.7f, bNight ? Violet : Gold);
+	}
 	else if (Spell == Ring)
 	{
 		FFront New;
@@ -403,6 +445,11 @@ void UWarSpells::Touch(const UWarBody* By, FName Spell, UWarBody& Body)
 	if (Spell == Ring)
 	{
 		Effects->Burn(Body, 1.3f);
+		return;
+	}
+	if (Spell == Lightning)
+	{
+		Smite(Body);
 		return;
 	}
 	FThread New;
@@ -440,7 +487,7 @@ bool UWarSpells::Fly(FThread& Each)
 		return FMath::Lerp(Each.From, Goal, T) + Each.Bend * (4.f * T * (1.f - T)) + FVector::CrossProduct(Goal - Each.From, FVector::UpVector).GetSafeNormal() * Sway;
 	};
 	const FVector At = Along(Part);
-	const EWarGlow Colour = Each.bBack ? EWarGlow::Blue : Each.Spell == Drain ? EWarGlow::Violet : Each.Spell == Resist ? EWarGlow::Ember : Each.Spell == Cure ? EWarGlow::White : EWarGlow::Gold;
+	const EWarGlow Colour = Each.bBack ? EWarGlow::Blue : Each.Spell == Drain ? EWarGlow::Violet : Each.Spell == Resist || Each.Spell == Berserker ? EWarGlow::Ember : Each.Spell == Cure ? EWarGlow::White : EWarGlow::Gold;
 	const float Fades = Each.bBack ? FMath::Clamp((0.9f - Part) * 2.2f, 0.f, 1.f) : 1.f; // what is taken is lost on the way
 	const float Began = FMath::Max(Part - float(GetWorld()->GetDeltaSeconds()) / Each.Seconds, 0.f);
 	constexpr int32 Bits = 3; // so that a bow stays round at any frame rate
@@ -463,7 +510,7 @@ bool UWarSpells::Fly(FThread& Each)
 	}
 	if (FMath::FRand() < 0.5f * Fades)
 	{
-		Effects->Puff(Each.Spell == Resist ? Ember(At, FMath::VRand() * 40.f, 0.6f, 6.f)
+		Effects->Puff(Each.Spell == Resist || Each.Spell == Berserker ? Ember(At, FMath::VRand() * 40.f, 0.6f, 6.f)
 			: Wisp(Each.bBack ? EWarMagic::Blue : Each.Spell == Drain ? EWarMagic::Black : EWarMagic::White, At, FMath::VRand() * 40.f, 0.5f, 8.f, 3.f, 0.7f));
 	}
 	if (Part < 1.f)
@@ -490,6 +537,10 @@ void UWarSpells::Arrive(const FThread& Each, const UWarBody& Body)
 	else if (Each.Spell == Resist)
 	{
 		Warm(Body);
+	}
+	else if (Each.Spell == Berserker)
+	{
+		Enrage(Body);
 	}
 	else if (Each.Spell == Drain)
 	{
@@ -563,10 +614,57 @@ void UWarSpells::Warm(const UWarBody& Body)
 			FMath::FRandRange(0.6f, 1.3f), FMath::FRandRange(4.f, 8.f), FMath::FRandRange(0.f, 0.6f)));
 	}
 	Effects->Stain(EWarStain::Light, Foot, Beside + 110.f, 0.7f, 0.f, 1.2f);
-	if (!Wards.ContainsByPredicate([&](const FWard& Each) { return Each.Body == &Body; }))
+	Keep(Body, false);
+}
+
+void UWarSpells::Keep(const UWarBody& Body, bool bRage)
+{
+	if (!Wards.ContainsByPredicate([&](const FWard& Each) { return Each.Body == &Body && Each.bRage == bRage; }))
 	{
-		Wards.Add({&Body, FMath::FRand()});
+		Wards.Add({&Body, FMath::FRand(), bRage});
 	}
+}
+
+void UWarSpells::Enrage(const UWarBody& Body)
+{
+	// As in WBC2 (EZ30): a column of embers goes up round him, faster than those that keep the fire off.
+	const FVector Foot = On(Body, 0.f);
+	const float High = float(On(Body, 1.f).Z - Foot.Z), Beside = Wide(Body);
+	Effects->Puff(Veil(EWarGlow::Ember, Foot, Beside * 2.6f, High * 1.9f, 1.f, 0.95f));
+	for (int32 Index = 0; Index < 26; ++Index)
+	{
+		Effects->Puff(Ember(Foot + Round(FMath::FRand() * UE_TWO_PI, Beside * FMath::FRandRange(0.5f, 1.2f), High * FMath::FRandRange(0.f, 0.5f)), Aside(45.f, FMath::FRandRange(170.f, 420.f)),
+			FMath::FRandRange(0.5f, 1.1f), FMath::FRandRange(4.f, 9.f), FMath::FRandRange(0.f, 0.45f)));
+	}
+	Effects->Stain(EWarStain::Light, Foot, Beside + 80.f, 0.7f, 0.f, 1.f);
+	Effects->Flash(On(Body), 0.7f, 0.5f, Rage);
+	Keep(Body, true);
+}
+
+void UWarSpells::Smite(const UWarBody& Body)
+{
+	const FVector Heart = On(Body, 0.55f), Foot = On(Body, 0.f), Cloud = Heart + Aside(260.f, 1500.f);
+	// Bent once on its way, with two arms that lead nowhere.
+	const FVector Bend = FMath::Lerp(Cloud, Heart, 0.55f) + Aside(110.f, 0.f);
+	Effects->Bolt(Cloud, Bend, 120.f, 0.30f, 1.4f);
+	Effects->Bolt(Bend, Heart, 120.f, 0.34f, 1.6f);
+	for (int32 Index = 0; Index < 2; ++Index)
+	{
+		Effects->Bolt(Bend, Bend + Aside(300.f, -FMath::FRandRange(120.f, 420.f)), 60.f, FMath::FRandRange(0.14f, 0.24f));
+		Effects->Bolt(Heart, Foot + Round(FMath::FRand() * UE_TWO_PI, FMath::FRandRange(90.f, 170.f), 10.f), 50.f, FMath::FRandRange(0.16f, 0.32f));
+	}
+	FWarPuff New;
+	New.Kind = EWarPuff::Glow;
+	New.At = Heart;
+	New.Seconds = 0.28f;
+	New.Size = 120.f;
+	New.Grown = 260.f;
+	New.Strength = 1.2f;
+	Effects->Puff(New);
+	Effects->BlueSparks(Heart, 10, 330.f, 420.f, 5.f);
+	Effects->Stain(EWarStain::Scorch, Foot, Wide(Body) + 25.f, 0.6f, 0.f, 12.f);
+	Effects->Stain(EWarStain::BlueLight, Foot, Wide(Body) + 190.f, 0.9f, 0.f, 0.45f);
+	Effects->Flash(Heart, 0.4f, 0.7f, Cold);
 }
 
 bool UWarSpells::Roll(FFront& Each)
@@ -634,7 +732,7 @@ void UWarSpells::Tick(float DeltaTime)
 	Wards.RemoveAll([&](FWard& Each)
 	{
 		const UWarBody* Body = Each.Body.Get();
-		if (!Body || !Body->IsAlive() || !Combat->Fireproof(*Body))
+		if (!Body || !Body->IsAlive() || !(Each.bRage ? Combat->Berserk(*Body) : Combat->Fireproof(*Body)))
 		{
 			return true;
 		}
