@@ -408,6 +408,208 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:25:43.382Z",
+          "author": "claude",
+          "note": "The body in high detail; source of the detail, not the game model",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4114105,
+              "sha256": "610876fc8d6ce817a92456dc6d02e78f0c5435521b0023510df6a61290336b9d"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6950430,
+              "sha256": "6fcbb55f21659ba0a49822957e6e19d77afc7ed9aaf06148f57061ef96b6a082"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29796880,
+              "sha256": "8933bca95432d6594d0848a18d1ac6804693f4728acfd6d991c237f2e952190d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2c452-15f8-7e34-9891-cb5c1cc1fcac",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the approved views from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:25:43.583Z",
+          "author": "claude",
+          "note": "Bone points brought back to ivory by script: Tripo made them orange",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "shield-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4428686,
+              "sha256": "41abff302284edc4f07bdd0073bbb87c4716ea00de6783c5423ac63d47d095c9"
+            },
+            {
+              "name": "shield-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 38873452,
+              "sha256": "b9a2d31c0a84903b1fdb4cde9f6a225631c337948a9c1791b33dbf7a527ba782"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "task": "01a2c452-2f4d-7ed5-8339-28aabedac179",
+            "model": "v3.5-20261108",
+            "settings": "multiview, PBR 2K, delight, face limit 1000000"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Like the approved views, grip and strap too"
+          },
+          "sources": [
+            "views/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:25:43.730Z",
+          "author": "claude",
+          "note": "Made in Blender from the approved views: Tripo grew roots along the shaft",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2671583,
+              "sha256": "b8718ae9c5160b445afab81af7315003c2f1047be47de047c28a9ff253d25400"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1639160,
+              "sha256": "99e8e40a1358e40b008361a11467a276d35bb1a666139e16f6bb33600a7b1b76"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/barbarians/barbarian/light/make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Outline and colours are those of the views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:25:43.841Z",
+          "author": "claude",
+          "note": "Body, shield and spear apart, 5,920 triangles together, limit 6,000",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4116494,
+              "sha256": "6c389d1965e2e9e3678d20899c125b009cea7044174879456beb6cea94746b6a"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9183844,
+              "sha256": "ec661c6ee531e0c328ced6d2765173f4bdf4a74329182942617fc3bf076a42ee"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14623248,
+              "sha256": "12fcee63a777efae7bea8c9b31466a6067a9e4a3f0f5686c52ccd714168c95b7"
+            },
+            {
+              "name": "shield-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4280760,
+              "sha256": "0bcb9cb53179edcde3800eb719c78063ff1b5628bcc34d226b42d264bf004696"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1014288,
+              "sha256": "fcbac5466caf2fbbf18943da9f5154417505e425e54555a7ffade501d32f5392"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py, art/models/barbarians/barbarian/light/make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model; verify.py passes"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/shield@v001",
+            "model/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
