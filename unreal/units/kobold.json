@@ -8,6 +8,7 @@
   "move_fast": "Run",
   "attack": "Attack",
   "death": "Death",
+  "walk_speeds": "art/models/orcs/kobold/animation/clips.json",
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
 }

@@ -5,6 +5,7 @@
 - The spikes on the shoulder plates came out melted, one split in two, all of them metal: each is found as what stands out of its plate, pressed flat
   into the gold, and set again as a clean horn at the same place, as high as the better one of the pair (`TWINS`).
 - His right eye was scrambled: a mirrored piece of the left half of the face takes its place. Both eyes go from pale to deep amber.
+- Each hand had a sixth finger: drawn into the palm.
 - The wear of the gold lay in deep pits: half as deep.
 Axes: front +X, his left +Y, up +Z. Writes body-mended.glb (all), body-shape.glb (without horns, what make_light.py reduces) and horns-light.glb (its `add=`).
 """
@@ -18,6 +19,7 @@ from mathutils.bvhtree import BVHTree
 src, out = sys.argv[sys.argv.index('--') + 1:]; os.makedirs(out, exist_ok=True)
 EYE = np.array((.0195, .333))                                     # y, z of his left eye
 PIECE, REACH = np.array((.020, .331)), np.array((.0145, .020))   # the piece of face, an oval whose rim has nearly the same colours on both sides
+EDGE = .080, .124, .150                                          # y, off the middle, of the back edge of the shoulder plates: from, to, and as far as the clean plate beside it
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src)
 o = next(x for x in bpy.context.scene.objects if x.type == 'MESH'); M = o.matrix_world.copy(); o.parent = None; o.data.transform(M); o.matrix_world.identity(); me = o.data
 for x in list(bpy.data.objects):
@@ -103,6 +105,24 @@ feet = np.zeros(n, bool)
 for h in horns[1] + horns[-1]:                                   # and the torn rims round the feet of the others
     d = p - h['foot']; feet |= (np.linalg.norm(np.cross(d, h['way']), axis=1) < h['r'] * 1.75) & (d @ h['way'] > -.004) & (vm > .4) & (abs(p[:, 1]) > .097)
 moved = close_over(feet, moved); flat |= feet
+
+
+# the thorn and the lump on the back edge of each plate: nothing there may stand out farther than the clean plate a finger's breadth beside it
+strap = np.zeros(n, bool); strap[tri[(metal < .30) & ~orange & (colour[:, 0] < colour[:, 2] * 1.75)]] = True; golden_ = ~strap  # the lump by the buckle is no metal, but neither leather
+for s in (1, -1):
+    y = moved[:, 1] * s; d = moved[:, [0, 2]] - (-.03, .14); far, a = np.hypot(*d.T), np.arctan2(d[:, 1], -d[:, 0])
+    i = np.flatnonzero((y > EDGE[1]) & (y < EDGE[2]) & (a > .72) & (a < 1.55) & (vm > .4) & (far > .125) & (far < .20)); at = np.linspace(.76, 1.5, 19)
+    clean = np.array([np.percentile(far[i[abs(a[i] - t) < .05]], 70) for t in at]); line = np.polyfit(at, clean, 3); top = np.polyval(line, np.clip(a, .76, 1.5)) + .001 - .008 * np.clip((.112 - y) / .024, 0, 1)  # the rim rolls in
+    k = golden_ & (y > EDGE[0]) & (y < EDGE[1]) & (a > .76) & (a < 1.5) & (far > top) & (far < .205); out_ = (far - top)[k].max(); w = (top / np.maximum(far, 1e-6))[k][:, None]; moved[np.ix_(k, [0, 2])] = (-.03, .14) + d[k] * w
+    soft = grow(k, 1) & golden_
+    for _ in range(12): moved = np.where(soft[:, None], close_over(soft, moved, 1), moved)
+    flat |= k; print('back edge pressed', int(k.sum()), 'stood out', out_.round(4), 'profile', clean.round(3))
+
+# a sixth finger on the side of the little one of each hand: drawn in until the edge of the palm is closed over it
+for s, lower in ((1, 0), (-1, .0024)):
+    a, b = p[:, 1] * s, p[:, 0] - lower                          # along the arm; to the back, smaller is farther out
+    finger = (a > .4285) & (a < .50) & (b < -.0690 + (a - .4310) * .906) & (b < -.0593 - (a - .4417) * .174)
+    finger = grow(finger, 5); moved[finger, 1] = s * np.minimum(a[finger], .438); moved[finger, 0] = np.maximum(moved[finger, 0], -.068); moved = close_over(finger, moved, 5000); print('sixth finger', int(finger.sum()), 'points')
 print('horns', len(horns[1]), len(horns[-1]), 'flattened points', int(flat.sum()))
 me.vertices.foreach_set('co', moved.ravel()); p = moved
 gold = flat[tri].any(1) & ((metal > .45) | orange); mask = texels(np.flatnonzero(gold), 2.5); ring = np.zeros(n, bool); ring[tri[gold]] = True

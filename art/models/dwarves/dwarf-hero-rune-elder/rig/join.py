@@ -52,21 +52,21 @@ clean_panel()
 tree = BVHTree.FromPolygons([v.co for v in body.data.vertices], [tuple(p.vertices) for p in body.data.polygons]); moved = 0
 for v in body.data.vertices:
     c = v.co
-    if abs(c.x) < .107 and .21 < c.z < .69 and c.y < -.125 and tree.ray_cast(c + Vector((0, -.002, 0)), Vector((0, -1, 0)))[0]: c.y += .015 * min((.69 - c.z) / .10, 1); moved += 1
+    if abs(c.x) < .100 and .21 < c.z < .76 and c.y < -.115 and tree.ray_cast(c + Vector((0, -.002, 0)), Vector((0, -1, 0)))[0]: c.y += .015 * min((.76 - c.z) / .10, 1); moved += 1
 lining = 0
 for v in body.data.vertices:                                     # and 1.2 cm between the robe and its lining behind, above the hem
     c = v.co; ray = Vector((c.x, c.y, 0)).normalized()
-    if c.y > .05 and .205 < c.z < .42:
+    if c.y > .05 and .235 < c.z < .45:
         hit = tree.ray_cast(c + ray * .003, ray)
         if hit[0] and hit[3] < .08: v.co = c - ray * .012; lining += 1
 print('robe behind the panel', moved, 'lining', lining)
 
-# --- hands, measured on the left one: palm to x 0.72, fingers to 0.813, the thumb beside them ---------------------------------
-thumb = lambda c: c.y < -.040 and c.x < .748 and not (.716 < c.x < .748 and c.z > 1.105 and c.y > -.050)
-HAND = dict(is_thumb=thumb, wrist=.636, knuckle=.687, mid=.014, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.660, -.046), start=(.643, .676), cuts=(.004, .030, .058, .086), finger=(1.088, .017))
+# --- hands, measured on the left one: palm to x 0.73, fingers to 0.834, the thumb beside them ---------------------------------
+thumb = lambda c: c.y < (-.035 if c.x < .700 else -.0275) and c.x < .757
+HAND = dict(is_thumb=thumb, wrist=.642, knuckle=.702, mid=.034, r=R, slant=8, most=200, thumb=(62, 18), thumb_root=(.674, -.040), start=(.650, .690), cuts=(.004, .030, .058, .086), finger=(1.100, .016))
 for v in body.data.vertices:                                     # finger tips rounder: the corners at both sides would stand out of the fist as spikes
-    c = v.co; t = min(max((abs(c.x) - .74) / .06, 0), 1)
-    if t and not thumb(Vector((abs(c.x), c.y, c.z))): c.y += (.014 - c.y) * .28 * t
+    c = v.co; t = min(max((abs(c.x) - .76) / .06, 0), 1)
+    if t and not thumb(Vector((abs(c.x), c.y, c.z))): c.y += (.034 - c.y) * .28 * t
 GRIP = {s: ju.bend_hand(body, s, **HAND) for s in 'rl'}
 
 
@@ -92,7 +92,7 @@ o = ju.join([body, standard], 'RuneElder'); json.dump(GRIP, open(os.path.join(ou
 print('SHAPE', ju.count(o), '+', ju.count(rod), 'triangles')
 if '--shape' in more: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'elder-shape.blend')); sys.exit()
 rod.hide_render = True
-ju.one_texture(o, 'elder', 2048, 1024, lambda c, part: 1.6 if part == 0 and c.z > 1.20 and abs(c.x) < .16 and c.y < 0 else False)
+ju.one_texture(o, 'elder', 2048, 1024, lambda c, part: 1.6 if part == 0 and c.z > 1.24 and abs(c.x) < .13 and c.y < 0 else False)
 rod.hide_render = False; rod.data.materials[0].name = 'M_RuneRod'; rod.data.uv_layers[0].name = 'UVMap'
 for n in rod.data.materials[0].node_tree.nodes:
     if n.type == 'NORMAL_MAP': n.uv_map = 'UVMap'

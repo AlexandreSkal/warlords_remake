@@ -2,7 +2,7 @@
 // the pictures, one button to go on and one to ask for something else (T176).
 import { button, el, empty } from '../dom.js';
 import { api } from '../api.js';
-import { approve, idName, isScreen, versionMedia } from '../art-data.js';
+import { approve, idName, isPortraits, isScreen, versionMedia } from '../art-data.js';
 import { autoForm, finishButton, finishVfxButton, isOpen, loadFlow, loadRuns, redoForm, pictureButton, pressOnce, runButton, runDetails, stateBadge, voiceButton, whileVisible } from './runs.js';
 import { upgradesPart } from './upgrades.js';
 
@@ -66,6 +66,14 @@ function decision(art, { action, stages, level }, done, reload) {
         el('article', { class: 'art-slot', 'aria-label': option.title }, el('h3', {}, option.title),
           versionMedia(art, option.key, versionOf(option.key, option.version), option.title),
           runButton('Choose ' + option.title, order({ option: option.key }), done)))) : empty('No options yet.'));
+  } else if (action.type === 'each') {
+    parts.push(el('p', {}, 'The player can choose any of these faces. Approve each one, or request a new version on its card.'),
+      action.options.length ? el('div', { class: 'flow-options' }, action.options.map(option =>
+        el('article', { class: 'art-slot', 'aria-label': option.title }, el('h3', {}, option.title),
+          versionMedia(art, option.key, versionOf(option.key, option.version), option.title),
+          pressOnce('Approve ' + option.title, () => approve(art, option.key, option.version), reload)))) : empty('No portraits yet.'));
+  } else if (action.type === 'asked') {
+    parts.push(el('p', {}, 'A new version was requested for: ' + action.slots.map(key => art.slots[key].title ?? key).join(', ') + '.'));
   } else if (action.type === 'approve') {
     parts.push(el('p', {}, isScreen(art) ? 'Is this the final design? The game is built from it.' : 'Is this the final concept? Everything after it is made from it.'),
       concept(), levels.node, runButton(action.label, order({ version: action.version }), done));
@@ -77,7 +85,7 @@ function decision(art, { action, stages, level }, done, reload) {
     parts.push(el('p', {}, 'It is in Unreal. Approve it to finish the art steps' + (isScreen(art) ? '.' : '; that also approves the animation still in review.')),
       versionMedia(art, action.key, versionOf(action.key, action.version), 'In the game ' + idName(art, action.key, action.version)),
       finishButton(art, action, reload, level));
-  } else parts.push(el('p', {}, 'Finished: it is in the Unreal game and approved.'));
+  } else parts.push(el('p', {}, isPortraits(art) ? 'Finished: every portrait is approved.' : 'Finished: it is in the Unreal game and approved.'));
   if (action.redo) parts.push(redoForm(art, action.redo, done, level));
   return parts.filter(Boolean);
 }
@@ -205,7 +213,7 @@ function reviewedPart(art) {
 }
 
 // The versions a decision shows. This page may have been opened before they came.
-const shownIn = ({ action, vfx }) => [...(action.type === 'pick' ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
+const shownIn = ({ action, vfx }) => [...(['pick', 'each'].includes(action.type) ? action.options : ['approve', 'finish'].includes(action.type) ? [action] : []),
   ...(action.along ?? []).filter(entry => entry.type === 'approve'),
   ...(vfx?.action.version ? [vfx.action] : []), ...(vfx?.action.assembled ? [{ key: 'model/assembled', version: vfx.action.assembled }] : [])];
 const hasAll = (art, flow) => shownIn(flow).every(({ key, version }) => art.slots[key]?.versions.some(entry => entry.id === version));

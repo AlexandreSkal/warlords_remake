@@ -40,7 +40,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   steps     (clip) {'_l': [(from, to), ...], '_r': ...}: the frames in which a foot stands: its ball stays on one spot, also when the heel
             comes up. Between two of them it is lifted over (`lift` metres, .10), after the last one it goes as captured; so no foot slides (T669)
   nod       (clip) [(frame, degrees), ...]: the head bends that much further to the chest than the captured one, the neck half of it (T669)
-  lay       (clip) (from, to, metres): lying on his face his feet go that much further back, for the same reason, and feet, elbows and hands come down to the ground (T673)
+  lay       (clip) (from, to, metres): lying on his face his feet go that much further back, for the same reason, and feet, elbows and hands come down to the ground (T673);
+            a fourth value: how far the feet come down, .09 (T703)
   thick     (clip) with `lay`: (elbows, left wrist, right wrist), how high they lie over the ground, for arms thicker than .11 (T679)
   lock      (clip) the standing foot of a run stays on its spot of the ground
   toes      (clip) share of the captured bend of the toes, for a push-off that snaps (T669)
@@ -210,7 +211,7 @@ def main():
                 if m: pole = pole.lerp(bent, have); ank = ank.lerp(H['foot' + s] + move['foot' + s] + Vector((0, 0, soles.get((f, s), 0))) + locks.get((f, s), Vector()), have)
                 if clip.get('over'): a = [x - y for x, y in zip(k['foot' + s], REST['foot' + s])]; ank = ank + W(a[0], a[1], a[2] if soles else 0)
                 if s in stands: ank = step(f, s, ank, m['foot' + s])
-                if 'lay' in clip: a, b, w_ = clip['lay']; back = ank - P['thigh' + s]; back.z = 0; low_ = smooth((f - a) / (b - a)); ank = ank + back.normalized() * w_ * low_; ank.z -= .09 * low_
+                if 'lay' in clip: a, b, w_, *deep = clip['lay']; back = ank - P['thigh' + s]; back.z = 0; low_ = smooth((f - a) / (b - a)); ank = ank + back.normalized() * w_ * low_; ank.z -= (deep or [.09])[0] * low_
                 if 'splay' in clip: a, b, *w_ = clip['splay']; w_ = w_[0 if s == '_l' else -1]; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
                 legs(R, P, s, ank, pole)
                 for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
@@ -324,7 +325,7 @@ def main():
             solve(f)
             if 'settle' not in clip: continue
             for _ in range(3):                                                   # he comes to rest on the ground, never in it
-                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low
+                w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low; low -= clip.get('bed', 0)      # bed: metres of stiff armour under him
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
         if 'hang' in U: hung = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if clip['loop'] else still); still = hung if name == 'Idle' else still

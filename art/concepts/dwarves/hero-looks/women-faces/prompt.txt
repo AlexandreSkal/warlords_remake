@@ -1,0 +1,9 @@
+Use your image generation tool to make ONE square picture, 1024 x 1024, and save it in this folder as out.png. Look at it: if the face is ugly, masculine, swollen or flat, make it once more. Do nothing else.
+
+A portrait of a DWARF heroine for a dark, grown-up fantasy strategy game, one of four faces the player can choose.
+old.png is the present portrait: KEEP its armour, high collar, blue cape, framing, carved stone wall behind, warm forge light from one side and cold light from the other, and rich oil painting technique. DO NOT keep its face, head shape or neck: the owner finds them very ugly.
+@THIRD@
+WHO: @WHO@
+A handsome, strong woman of the dwarves: wide cheekbones, firm rounded jaw, full cheeks, a slightly broad but well-shaped nose, natural eyebrows, large living eyes. The head has natural human proportions with a full skull and a forehead of normal height, not wider than high, on a short strong neck that can be seen. Skin with pores and small marks of work and war. Sturdy, not thin, not a fashion model, no make-up; but clearly a woman, and attractive.
+Never: a heavy brow ridge, a scowl, bushy eyebrows, a huge square jaw, a double chin, a swollen or squashed face, sideburns or any hair on the face, big ears that stand out, an ogre, a troll, a man in braids, a cartoon.
+Head and shoulders, the head a little under half of the height of the picture, turned slightly to one side, eyes on the viewer. No knotwork, no weapon, no hand, no frame, letters, text, number or signature.

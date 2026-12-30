@@ -29,7 +29,7 @@ namespace WarWallLook
 		FVector At = FVector::ZeroVector; // cm of the match
 		float Yaw = 0.f;
 	};
-	/** /Game/Warlords/Walls/SM_<Stone|Wood><Piece>, or null. */
+	/** /Game/Warlords/Walls/SM_<Stone|Wood|Bone><Piece>, or null: a wall has only the pieces it needs. */
 	WARLORDSSPIKE_API UStaticMesh* Mesh(const FWarBuildingPlan& Plan, const TCHAR* Piece);
 	/** Its parts, along the axes of the world when it stands on the grid of the walls; none without the models. */
 	WARLORDSSPIKE_API TArray<FPart> PartsOf(const FWarBuildingPlan& Plan, const FWarWallLook& Look, bool bFinished);

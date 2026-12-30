@@ -2,7 +2,8 @@
 
 Metres of the art (2 m a cell; the match shows them half as large), a wall runs along X, front -Y, ground 0.
 A Part is one stone course, merlon, log ...: its detail is made with art/concepts/common/solid.py, its light twin is a
-few faces that share one picture (light_set.Piece). A mesh is a list of Placed parts: `meshes(kind)`, kind stone or wood.
+few faces that share one picture (light_set.Piece). A mesh is a list of Placed parts: `meshes(kind)`, kind stone or wood,
+or bone, the wall of the evil races (T692), whose pieces are in bone.py.
 
 stone: post, section, aslant (a section of a line that goes aslant, longer by the root of 2), stub (its end inside a
 post), steps (from a walkway up into a post, with the stones that close the end of the section), merlon (the middle one
@@ -618,7 +619,7 @@ def wood_leaf():
     return [Placed(f, None, .90), Placed(back, move(turn=180), .90), Placed(edge, None, .90)], []
 
 
-def materials(textures):
+def materials(textures, kind="stone"):
     solid.materials(textures, BLUE)
     solid.M.update({
         "log": solid.wood("log", (.060, .036, .021, 1), (.255, .155, .088, 1), (.38, .26, .16, 1), .5, .5),
@@ -627,10 +628,16 @@ def materials(textures):
         "stone": solid.stone("stone", (.110, .092, .070, 1), (.335, .288, .222, 1), 1.6),
         "rock": solid.stone("rock", (.075, .063, .050, 1), (.215, .185, .148, 1), 1.6),
     })
+    if kind == "bone":
+        import bone
+        bone.materials()
 
 
 def meshes(kind):
     """{name: (finished parts, parts of the building site only)}"""
+    if kind == "bone":
+        import bone
+        return bone.meshes()
     if kind == "stone":
         return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Steps": steps(), "Merlon": post_merlon(),
                 "Gate": gate(), "Leaf": leaf(), "Brazier": brazier()}
@@ -646,7 +653,28 @@ def scene(kind, closed=True, gate_line=True):
             made += [("Brazier", move(s * 6)), ("Steps", move(s * 6, turn=0 if s > 0 else 180)), ("Steps", move(s * 18, turn=180 if s > 0 else 0))]
             made += [("Merlon", move(s * 18, turn=q)) for q in (0, 180)] + [("Merlon", move(s * 6, turn=q)) for q in (0, 180)] + [("Merlon", move(s * 18, turn=90 * s))]
     made.append(("Gate", move()))
-    w = OPEN if kind == "stone" else WIDE
+    w = WIDE if kind == "wood" else OPEN
     swing = 0 if closed else 82
     made += [("Leaf", move(-w, .35, turn=swing)), ("Leaf", move(w, .35, turn=180 - swing))]
     return made
+
+
+def sheet(turn=0):
+    """The three figures of a sheet of the bone wall: a block, a section, both joined; each turned on its own place, side by side."""
+    k = math.radians(turn)
+    side = Vector((math.cos(k), math.sin(k), 0))        # to the right in the picture
+    return [(m, Matrix.Translation(side * x) @ move(at)) for x, m, at in ((-7.6, "Post", 0), (-.6, "Free", 0), (6.8, "Post", -2.0), (6.8, "FreeOne", 2.0))]
+
+
+def sides():
+    """Straight on, as the approved sides: block, wall, end of the wall, block from its side. The last two are turned to the eye."""
+    return [("Post", move(-10.2)), ("Free", move(-3.2)), ("Free", move(3.4, turn=-90)), ("Post", move(10.2, turn=90))]
+
+
+def yard(gate=False):
+    """A bent wall as on the in-game picture of the approved concept of the bone wall; a block turns with its wall, as in the match."""
+    if gate:
+        w = OPEN
+        return [("Post", move(-14)), ("Section", move(-10)), ("Post", move(-6)), ("Gate", move()), ("Leaf", move(-w, .35, turn=62)), ("Leaf", move(w, .35, turn=118)), ("Post", move(6)), ("Section", move(6, 4, turn=90)), ("Section", move(6, 8, turn=90)), ("Post", move(6, 12, turn=90))]
+    made = [("Post", move(-10)), ("Post", move(6)), ("Post", move(6, 12, turn=90))]
+    return made + [("Section", move(x)) for x in (-6, -2, 2)] + [("Section", move(6, y, turn=90)) for y in (4, 8)]

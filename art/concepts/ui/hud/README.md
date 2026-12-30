@@ -42,7 +42,7 @@ What is behind the panels, one set for each civilization, in the Hub as `content
   not know the colour of its player. Its small sign in `well` and `army` stands in the corner that the words leave free.
 
 In the game (T554): copy the shades of `panels-<race>.css` to `content/ui/make_panel_art.py` (its metal colours go to `METAL`, its hero to `HERO`, a pale stone is darkened in `LIGHT`,
-its shades to `SHADES`), render `game-sheet` 860x772, for the hero sheet of the match has no bag, and run
+its shades to `SHADES`; a hero who holds something beside him needs `STANDS`, `GAPS` and `PAINT`, and his name in `Wear`, `WarScreenArt.cpp`), render `game-sheet` 860x772, for the hero sheet of the match has no bag, and run
 `python3 content/ui/make_panel_art.py <race>`. The match then shows them to a player of that race, with no change in the
 code: each file of `content/ui/art/panels/<race>/` replaces the plain picture of its name, and what is missing stays plain.
 The dialogs (pause, victory, F10) have words right on the wall, so they use the darker `menu`.

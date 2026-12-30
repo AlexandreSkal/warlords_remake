@@ -994,6 +994,8 @@ TSharedRef<SWidget> SWarScreen::Menu()
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.55f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()[
 			SNew(SBox).WidthOverride(560.f)
 			[
 				Framed(TEXT("menu"), 34.f,
@@ -1010,7 +1012,9 @@ TSharedRef<SWidget> SWarScreen::Menu()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Start again")); }, [this] { Screen->Restart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([this] { return FString(Screen->Campaign().IsFighting() ? TEXT("Map of Etheria") : TEXT("Start menu")); }, [this] { Screen->GoToStart(); })]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f)[Row([] { return FString(TEXT("Quit")); }, [this] { Screen->Quit(); })])
-			]
+			]]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[ShownWhen([this] { return Screen->IsTest(); }, SNew(SBox).WidthOverride(380.f)[Framed(TEXT("menu"), 32.f, TestTools())])]
 		]);
 }
 

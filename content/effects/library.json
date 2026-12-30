@@ -115,11 +115,13 @@
       "state": "made",
       "units": [
         "dwarves/asca",
-        "dwarves/mortar"
+        "dwarves/mortar",
+        "orcs/giant"
       ],
       "tells": "A heavy hit, and where.",
       "ours": [
-        "A burst of dust and a dent in the ground. No flash: nothing burns."
+        "A burst of dust and a dent in the ground. No flash: nothing burns.",
+        "The mace of the Giant of the Orcs raises the same dust where it lands (`blows` in `settings.json`): who stands beside the victim is hit too."
       ],
       "clips": [
         {
@@ -213,7 +215,11 @@
       "clips": [
         {
           "file": "gaze",
-          "label": "By the rules, on plain shapes: neither beast is in the game yet, so the eyes hang in the air"
+          "label": "By the rules: the Titan of the Orcs against a dwarf, who falls to stones, and shapes that can take it"
+        },
+        {
+          "file": "gaze-before",
+          "label": "Before he was in the game, on plain shapes"
         }
       ],
       "games": {}
@@ -401,17 +407,22 @@
     },
     "shaman-magic": {
       "name": "Magic of the Goblin Shaman",
-      "state": "idea",
+      "state": "made",
       "units": [
         "orcs/goblin-shaman"
       ],
       "tells": "Who cast, whom it helps or hurts.",
       "ours": [
-        "In the game, after his approved concept; not filmed with him, because his model is not ready yet (T680).",
+        "In the game, after his approved concept (T680). The film shows his attack; the three spells are drawn and tested, not filmed.",
         "Attack: a pale blue heart leaves the head of his staff with two threads of light, as WBC2 throws it, and bursts softly on the target.",
         "Lightning: a bent bolt falls from the sky on each enemy near him. Berserker: embers rise round him and his friends and stay as long as the rage. Light/Darkness: a column of gold for the day, of violet for the night."
       ],
-      "clips": [],
+      "clips": [
+        {
+          "file": "shaman-magic",
+          "label": "His attack, by the rules, near and from far"
+        }
+      ],
       "games": {}
     },
     "magic": {

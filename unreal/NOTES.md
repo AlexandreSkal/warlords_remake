@@ -490,7 +490,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
-  `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
+  `around DwarfBerserker` (`around StandInUnit`: one without a model), then `beside Type Side Right Up`, puts others, also buildings, next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
   longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.
@@ -502,7 +502,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
   The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
-- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566; the Giant Bat, T671): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
@@ -672,7 +672,7 @@ How the pieces are made and exported: `art/models/common/walls/README.md`. A che
 
     scripts/headless.sh "scripts/ue/import_walls.py"
 
-once, 90 s (`--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
+once, 90 s (`Bone` only that wall, `--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
 the pieces plain shapes stand there. Each piece reads its progress and side colour from its custom data, as `RTSBuilding`.
 
 ### What is left of a destroyed building (T452)

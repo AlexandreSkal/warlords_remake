@@ -126,6 +126,7 @@ for t in T:
     r = .031 + .011 * math.exp(-(t / .30) ** 2) + .013 * max(0, (abs(t) - .70) / .30) ** 1.4; r *= math.sqrt(max(1 - max(0, (abs(t) - .93) / .07) ** 2, .02)); c = Vector((t * .335, bow(t), rise(t))); rings.append([g.bm.verts.new(c + Vector((0, math.cos(a), math.sin(a))) * r * (1 + .06 * math.sin(3 * a + t * 5) + .03 * math.sin(11 * t + 2 * a))) for a in A])
 for i, (a, b) in enumerate(zip(rings, rings[1:])):
     for j in range(32): m = (j + 1) % 32; g.face([a[j], a[m], b[m], b[j]], [(i / 30, j / 32), (i / 30, (j + 1) / 32), ((i + 1) / 30, (j + 1) / 32), ((i + 1) / 30, j / 32)], 'bone')
+for ring, t in ((rings[0], -1), (rings[-1], 1)): f = g.bm.faces.new(ring if t > 0 else ring[::-1]); f.smooth = True; f.material_index = order.index('bone'); [setattr(l[g.lay], 'uv', ((CELL['bone'][0] + .5 + .02 * math.cos(i * math.pi / 16)) / 2, 1 - (CELL['bone'][1] + .5 + .02 * math.sin(i * math.pi / 16)) / 2)) for i, l in enumerate(f.loops)]      # both ends are closed
 for q in range(9):                                                                                           # a cord bound round the middle
     t0 = (q - 4) * .030; ring = []
     for a in np.linspace(0, 2 * math.pi, 29)[:-1]: t = t0 + .012 * math.sin(a); c = Vector((t * .335, bow(t), rise(t))); d = Vector((0, math.cos(a), math.sin(a))); ring.append([g.bm.verts.new(c + d * (.0425 + .0052 * math.cos(w)) + Vector((.0052 * math.sin(w), 0, 0))) for w in np.arange(6) * math.pi / 3])

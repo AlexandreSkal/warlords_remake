@@ -30,12 +30,21 @@ SHADES = {
 METAL = {"dwarves": dict(line="6b552f", card="7a6236", bright="d9ab55", button=("2b2620", "0f0d0c"), hover=("453b2c", "1a1613"),
                          on=("6b4f20", "2a1e0c"), face=("6a6052", "1a1613")),
          "humans": dict(line="7d6a42", card="8d784c", bright="e6c47c", button=("2a2e36", "0e1014"), hover=("414a5a", "171a20"),
-                        on=("7a5f2a", "2e230f"), face=("7d7869", "1c1c1c"))}
+                        on=("7a5f2a", "2e230f"), face=("7d7869", "1c1c1c")),
+         "orcs": dict(line="6a5236", card="806544", bright="e0bd84", button=("31251b", "120d0a"), hover=("4d3a28", "1d150f"),
+                      on=("74451f", "2a160b"), face=("6b5b49", "1a1411"))}
 
 # The hero of a civilization, from the front of its approved concept; without one, the Dwarf stands in
-HERO = {"humans": "content/art/humans/human-hero/concept/character/v001/character-front.png"}
-# How bright the stone stays under the words: that of the Humans is pale
-LIGHT = {"humans": .80}
+HERO = {"humans": "content/art/humans/human-hero/concept/character/v001/character-front.png",
+        "orcs": "content/art/orcs/orc-hero/concept/character/v001/character-front.png"}
+# Where he stands in that picture when something beside him, as a banner, makes it wider: the middle of his body, and the
+# left, top and side of the square with his face, as parts of the width of the picture. GAPS: white that he closes in, by pixel.
+STANDS = {"orcs": (.440, (.312, .112, .248))}
+GAPS = {"orcs": ((1272, 642), (678, 912), (960, 1794, 200), (576, 1806, 200), (780, 1842, 200), (540, 1872, 200))}  # 200: with the shadow on the floor
+PAINT = {"orcs": ((1200, 230, 1540, 640), (820, 460, 990, 540), (720, 540, 1090, 1330), (1090, 640, 1240, 800))}  # white that is paint, ring, tusks and the shine of the plates; what is as white elsewhere is paper seen through mail, ears and cloth
+SHADE = {"orcs": ((985, 1790, 1001, 1790, 1002, 1833, 1036, 1857, 1058, 1859, 1066, 1880, 1067, 1902, 1077, 1914, 1085, 1935, 985, 1935), (1280, 1885, 1312, 1885, 1313, 1912, 1320, 1935, 1280, 1935))}  # shapes: the shadow of the floor left beside a boot and the pole
+# How bright the stone stays under the words: that of the Humans is pale, and the poles of the Orcs lie under small letters
+LIGHT = {"humans": .80, "orcs": .85}
 
 
 def rgb(code):
@@ -78,15 +87,28 @@ def lined(image, *lines):
     return image
 
 
-def figure(path):
-    """A figure cut from the white it is drawn on."""
+def figure(path, middle=None, whole=False, gaps=(), paint=(), shade=()):
+    """A figure cut from the white it is drawn on; middle: the part of the width that comes to the middle; whole: as large as the picture."""
     picture = Image.open(path).convert("RGB")
     marked, (w, h) = picture.copy(), picture.size
-    for corner in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, h - 12)):
-        ImageDraw.floodfill(marked, corner, (255, 0, 255), thresh=60)
+    for corner in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, h - 12), *gaps):
+        ImageDraw.floodfill(marked, corner[:2], (255, 0, 255), thresh=corner[2] if len(corner) > 2 else 60)
+    if paint:
+        paper = ImageChops.darker(ImageChops.darker(*picture.split()[:2]), picture.split()[2]).point(lambda v: 255 if v > 238 else 0)
+        for box in paint:
+            paper.paste(0, box)
+        marked.paste((255, 0, 255), mask=paper)
+    for shape in shade:
+        ImageDraw.Draw(marked).polygon(shape, fill=(255, 0, 255))
     mask = ImageChops.difference(marked, Image.new("RGB", marked.size, (255, 0, 255))).convert("L").point(lambda v: 255 if v else 0)
     picture.putalpha(mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)))
-    return picture.crop(mask.getbbox())
+    if whole:
+        return picture
+    left, top, right, bottom = mask.getbbox()
+    if middle:
+        half = max(middle * w - left, right - middle * w)
+        left, right = round(middle * w - half), round(middle * w + half)  # beyond the picture it is empty
+    return picture.crop((left, top, right, bottom))
 
 
 def main(race):
@@ -132,10 +154,15 @@ def main(race):
     behind = radial(256, 256, *metal["face"], centre=(.5, .3), reach=.62)
     png(behind, "card_back")
     if race in HERO:
-        whole = figure(ROOT / HERO[race])
+        whole = figure(ROOT / HERO[race], STANDS.get(race, (None,))[0], gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()), shade=SHADE.get(race, ()))
         whole.resize((round(whole.width * 1240 / whole.height), 1240), Image.LANCZOS).save(out / "body.png", optimize=True)
         side = round(whole.width * .72)
-        bust = whole.crop(((whole.width - side) // 2, 0, (whole.width - side) // 2 + side, side)).resize((244, 244), Image.LANCZOS)
+        bust = whole.crop(((whole.width - side) // 2, 0, (whole.width - side) // 2 + side, side))
+        if race in STANDS:
+            bust = figure(ROOT / HERO[race], whole=True, gaps=GAPS.get(race, ()), paint=PAINT.get(race, ()), shade=SHADE.get(race, ()))
+            x, y, side = (round(v * bust.width) for v in STANDS[race][1])
+            bust = bust.crop((x, y, x + side, y + side))
+        bust = bust.resize((244, 244), Image.LANCZOS)
         behind.alpha_composite(bust, (6, 12))
     else:
         behind.alpha_composite(Image.open(ROOT / "art/concepts/ui/hud/assets/dwarf-lord.png").convert("RGBA").resize((256, 256), Image.LANCZOS))

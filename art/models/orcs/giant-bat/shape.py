@@ -56,7 +56,7 @@ def paint(src, pos, part):
     c = np.broadcast_to(EARTH, src.shape).copy(); c = lerp(c, BLACK, smooth(-up, -.15, .75) * .85); c = lerp(c, BLACK, smooth(patch, .1, .9) * .45)
     c = lerp(c, BLACK, smooth(y, -.33, -.26) * (1 - smooth(y, -.22, -.12)) * .35); c = lerp(c, STUB, smooth(y, .47, .515))
     head = 1 - smooth(y, -.385, -.31); old = np.clip(light / .30, 0, 1.6)                                  # the drawing of the face: eyes, nostrils and lips stay dark
-    tip = (1 - smooth(y, -.492, -.448)) * (1 - smooth(z, .150, .178)) * (1 - .85 * smooth(ax, .018, .044))             # bare tan only at the end of the muzzle, fur everywhere else
+    tip = (1 - smooth(y, -.500, -.462)) * (1 - smooth(z, .116, .150)) * (1 - .85 * smooth(ax, .014, .044))             # bare tan only at the end of the muzzle, fur everywhere else
     face = lerp(np.broadcast_to(EARTH * 1.15, src.shape), TAN, tip) * (np.clip(old, .30, 1.15) ** .7)[..., None]; c = lerp(c, face, head)
     crown = head * smooth(z, .165, .200); c = lerp(c, EARTH * .72, crown * .8)                                                  # a dark crown
     lid = np.exp(-((ax - EYES[0]) / .020) ** 2 - ((z - EYES[2] - .011) / .010) ** 2) * (y > -.475) * (part == 0); c = c * (1 - .50 * head * lid)[..., None]      # the fur hangs over the upper edge of the eye, a soft shadow

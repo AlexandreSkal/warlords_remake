@@ -30,6 +30,26 @@
       "done": "2026-12-30T14:14:42.167Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:46:15.164Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T22:46:15.345Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T22:46:15.534Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:46:15.712Z",
+      "by": "agent",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -653,6 +673,55 @@
             "model/sword@v002"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:41:28.046Z",
+          "author": "claude",
+          "note": "Baked from the mended body: clean skin beside the right wrist cloth, no green shards on the cap behind the ear",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 862202,
+              "sha256": "949d5917471630522a323818b5586c86541bf6cd942cc5313e0d59b8e5d3ce5b"
+            },
+            {
+              "name": "body-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4786270,
+              "sha256": "d6365c3c2df8bd97bf1d8fb15dc0bc10dc44484abb07627a4d6ee64310af3a17"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18469632,
+              "sha256": "d9cc03beaaea3cdbbf1fd177ad6f86e0beba282f16f4ff6d719253101935bd81"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4345480,
+              "sha256": "68a1aab0ba8f3d1dee6d40559552133fe3977808e565e5cde16ccfe039416595"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Both wrists, both ears and the hood looked at from close beside the high detail"
+          },
+          "sources": [
+            "model/body@v003"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -692,6 +761,97 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:41:28.535Z",
+          "author": "claude",
+          "note": "Joined in Blender from the light pieces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409851,
+              "sha256": "ccaa2886a4e100ed4a670772a8494f122b0c4fc2c91cc4243d419e08e5ad587c"
+            },
+            {
+              "name": "orc-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11315632,
+              "sha256": "4ddd4caaf8f70f9bb92a3dfe63c35915bb6f08158ca3aaf66145ae26e3afc252"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:23:19.016Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3932848,
+              "sha256": "85f92ffc729cfce7b415c843657ef8e79e484e49d4fd70139c411e574a705fd5"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2857326,
+              "sha256": "50b0499dbfd234db58a20d96c5944a3632b132fa7c3c79a8568cea760aabdda5"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2859969,
+              "sha256": "e43df73077daa575a311c5ae710cd502124bb085ee0c0ee8d10f8fc19d0513b0"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3012086,
+              "sha256": "92bbe9e22772be656252b9976f06bbc5d5590da34727fe285ccdbb39aabf6861"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2661444,
+              "sha256": "7bdb87dd4de34e5963067e07827117ca694dc5787b7b5382ac20fa4ed3209e07"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/orc.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -752,6 +912,62 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:41:28.866Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and weapon bone, 24 bones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1292618,
+              "sha256": "fd31451a7d70480f4125cca2c89c5205cb2ed903bafd116ae129b3a202e0c80a"
+            },
+            {
+              "name": "orc.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11336472,
+              "sha256": "20ab29667ffb5a4f4e0514c5565a18c44aeb9eee439f51e50b8bd76c7c69a9a6"
+            },
+            {
+              "name": "SK_Orc.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9877836,
+              "sha256": "3b3b858b113863c7a251dec5f02714c96bb5db255fe8a850e3be66150e714019"
+            },
+            {
+              "name": "orc.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10996351,
+              "sha256": "1bb7d4bc55cf63c98c1ef1835539017711af30d6ae85addae88e5a9e3455af71"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 810,
+              "sha256": "e09807070be8b27ccf00a8a41449567b1acd17b939b6dcf41116556f8588d90a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; test poses looked at from both sides"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -940,6 +1156,307 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:41:29.962Z",
+          "author": "claude",
+          "note": "Walk made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 433070,
+              "sha256": "e30bcf8b7eab051cc437e92309e4f32283d9c5fb519adadda4b16cf3547ed6c6"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 307361,
+              "sha256": "69563e48782bedf67e1f3ac89daa95ef68f483a036ec5df9957588c5d3458d23"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 652799,
+              "sha256": "7b4741e7cedf70db43f87e9fe61bd914bdb8849bb59ea7b01d2f0e6e0274d06e"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 984488,
+              "sha256": "bd80b33ccaa5b10632e10c88d0067ae16cd4e12085efeea80e98fb66b3aefa7a"
+            },
+            {
+              "name": "A_Orc_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 222684,
+              "sha256": "86cf17626a81f9aa0406e3ad1acbade5e926520b01462e6cfd699fe318c74ea7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:41:30.703Z",
+          "author": "claude",
+          "note": "Run made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 433036,
+              "sha256": "faf96c52d96bba39842e3d065f00ca89d59fd5688ddc9ea25bae3e2f723c1fbd"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 390994,
+              "sha256": "33e6d90575a5cf8659551bbd6d603839c5beb62f030fe3250cea708c016aaa4b"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 979040,
+              "sha256": "b8e3cca648607f76b869f0b6c2551cd348aea6db8db1bb5ce87036aabcbcc456"
+            },
+            {
+              "name": "A_Orc_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 193436,
+              "sha256": "819a87e039ff3cac55ee92024692210d579512da79d035f4924215cfa08f1968"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:41:31.117Z",
+          "author": "claude",
+          "note": "Idle made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 391409,
+              "sha256": "5cf6a86365e8be2e4bfaad5ced967787dab6ccda8fc526faf6723e8c0beb0b4f"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 179184,
+              "sha256": "07eeac031f490f8dddffd9cac516b6ee951b8d1c06ce5e57c42c95f4a7d81011"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 991976,
+              "sha256": "c7d19eff6afdb506ba74557f0ba59c3783da88774d83028e1aeb17444c15fdf5"
+            },
+            {
+              "name": "A_Orc_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272108,
+              "sha256": "e33c78eb5ce23094b268b8a21ea5db64ab59e0edfef2506a9b2c2072b02304a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:41:31.583Z",
+          "author": "claude",
+          "note": "Attack made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 452269,
+              "sha256": "eba74afca194615a778a793502ee8383d8466e29ce7a73b085f1031a926cd507"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 633892,
+              "sha256": "ad486babd7a9473c778aed6e18b16b4c372e21eb0b800117bc24e6f5e48fe2b8"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 977742,
+              "sha256": "c7ac4f803cab6a736e5a40269683d546b7ee1646487bd45bc1b138b93a6c59d1"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 995532,
+              "sha256": "06fcdd32871c7ed43e9b28318afc768cf41c247ed8cc009326dc26577713cf54"
+            },
+            {
+              "name": "A_Orc_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 283484,
+              "sha256": "a017c2d4c02aab55d83b5b376ecdabace63f758cf7a4a1c02aaa2cf4a8031c3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:41:32.344Z",
+          "author": "claude",
+          "note": "Death made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 403330,
+              "sha256": "237d69bb4737820dcb1b149ce57c38d7c785bd39088893b9cedfe5cb229df39b"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 515532,
+              "sha256": "1562b82fc8be4f4b82827485a1e76961c3c0c8bf47238494a7697413776ec04b"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 901169,
+              "sha256": "9f8103df6784455939a3b3ac278edad04a8d54fafdec827e73b8d1d01fba21e2"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 994908,
+              "sha256": "78bd3c309b91ddd19670be34842402b663eaa4351a5af706e345ec785e84b1c6"
+            },
+            {
+              "name": "A_Orc_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 259196,
+              "sha256": "0a1c7221c19cfcdd8366502ad52c3793c0577ca2ee03992c464c07876c42b5c5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }

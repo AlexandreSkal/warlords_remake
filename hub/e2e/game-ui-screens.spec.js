@@ -53,3 +53,25 @@ test('a screen of the game has its flow in the UI page: options side by side, ve
   await expect(page.getByRole('region', { name: 'All options' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('the portraits of a hero are approved one by one, and the flow ends (T700)', async ({ page, request, hub }) => {
+  await cp(new URL('../../content/art/screen-standard.json', import.meta.url), join(hub.content, 'art/screen-standard.json'));
+  const { code } = await (await request.post('/api/devices/code', { data: {} })).json();
+  await page.request.post('/api/devices/pair', { data: { code } });
+  await page.request.post('/api/art', { data: { race: 'dwarves', unit: 'hero-portraits', name: 'Dwarf faces', kind: 'screen' } });
+  for (const letter of 'ab') {
+    expect((await request.post('/api/art/dwarves/hero-portraits/concept/option-' + letter + '/files?name=face.png',
+      { headers: { 'Content-Type': 'application/octet-stream' }, data: png() })).status()).toBe(201);
+  }
+  await page.goto('/production/flow');
+  await expect(page.getByRole('region', { name: 'Needs you' }).getByRole('article', { name: 'Dwarf faces' })).toContainText('Approve the portraits');
+  await page.goto('/production/art/dwarves/hero-portraits');
+  const flow = page.getByRole('region', { name: 'Flow' });
+  await expect(flow.getByRole('button', { name: /^Approve/ })).toHaveCount(2);
+  await flow.getByRole('button', { name: /^Approve/ }).first().click();
+  await expect(flow.getByRole('button', { name: /^Approve/ })).toHaveCount(1);
+  await flow.getByRole('button', { name: /^Approve/ }).click();
+  await expect(flow).toContainText('Finished: every portrait is approved.');
+  await page.goto('/production/flow');
+  await expect(page.getByRole('region', { name: 'Finished' }).getByRole('article', { name: 'Dwarf faces' })).toBeVisible();
+});

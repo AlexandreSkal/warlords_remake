@@ -2,6 +2,7 @@
 
 blender -b --python-exit-code 1 -P verify.py -- <unit> <rig dir> <out dir of make_clips.py> [A_*.fbx from export.py]
 ... -P verify.py -- <unit> <rig dir> --rig [SK_*.fbx]      only the rig, before it has clips (T643)
+`locks` in unit.py: thin hair, too thin to tell its inside from its outside, so no arm is measured against these loose pieces (T680).
 `round` in unit.py: a piece like a boulder, that points nowhere and lies on one point (T679). `stands=False`: a unit that is off the ground in his Idle.
 The rig: shared bones, limits of the unit standard, weights, textures. The clips: ground, cuts, wrists, jumps, loops, feet, pace.
 """
@@ -46,7 +47,7 @@ names = {g.index: g.name for g in mesh.vertex_groups}; part = np.array([d.value 
 main = np.array([names[max(v.groups, key=lambda g: g.weight).group] for v in mesh.data.vertices]); arm = np.array([n.startswith(('hand', 'lowerarm', 'upperarm')) for n in main])
 wood, skin, held = main == f'weapon_{M}', part == 0, part > 0; hand_l = np.isin(main, [f'hand_{F}']) & skin; fore_l = np.isin(main, [f'hand_{F}', f'lowerarm_{F}']) & skin
 faces = [tuple(p.vertices) for p in mesh.data.polygons]; group = lambda keep: [f for f in faces if all(keep[i] for i in f)]
-back = np.zeros(len(part), bool) if 'bow' not in U else skin & U['rigid'][0][0](*np.array([v.co for v in mesh.data.vertices]).T); trunk, staff = group(skin & ~arm & ~back), group(held & (main != 'arrow'))
+back = np.zeros(len(part), bool) if 'bow' not in U else skin & np.array([d.value == list(U['worn']).index('quiver') + 1 for d in mesh.data.attributes['worn'].data]) if 'quiver' in U.get('worn', {}) else skin & U['rigid'][0][0](*np.array([v.co for v in mesh.data.vertices]).T); back |= hang.strip({'hang': dict(mask=U['locks'])}, mesh, np.array([v.co for v in mesh.data.vertices]), skin) if 'locks' in U else False; trunk, staff = group(skin & ~arm & ~back), group(held & (main != 'arrow'))
 edges = np.array([e.vertices[:] for e in mesh.data.edges]); edges = edges[skin[edges].all(1)]; length = lambda p: np.linalg.norm(p[edges[:, 0]] - p[edges[:, 1]], axis=1)
 co0 = np.array([v.co for v in mesh.data.vertices]); rest = length(co0)
 HAS = bool(EXTRA); hold0 = np.array(rig.data.bones[f'weapon_{M}'].head_local - rig.data.bones[f'hand_{M}'].head_local) if HAS else None; bind = {b.name: np.array(b.matrix_local)[:3, :3] for b in rig.data.bones}
@@ -94,7 +95,7 @@ for c, (B, V, cuts) in data.items():
     room = C.get('LIMITS', {}).get(c, {})                                       # captured blows and falls are faster than keyed ones (T648)
     n = cuts[:, 0]
     if HAS: check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
-    n = cuts[:, 1]; check(n.max() <= .12, f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
+    n = cuts[:, 1]; check(n.max() <= room.get('inside', .12), f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
     n = cuts[:, 2]; check(n.max() < U.get('stretch', .11), f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
     n = cuts[:, 3]; check(n.max() < room.get('wrist', 80), f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
     for p, most in ((True, room.get('arm', .30)), (False, room.get('trunk', .30 if c in GAITS else .20))):

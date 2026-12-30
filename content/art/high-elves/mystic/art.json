@@ -550,6 +550,439 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:12.200Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, what he wears and holds in place",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 487650,
+              "sha256": "4fcff615cfea8d4538ff1a035cde8c18127097ab7cddce03680d0f345f4281a1"
+            },
+            {
+              "name": "mystic-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9818648,
+              "sha256": "32308c74283c6b0ae4a710e2b302a81e6f24930da3cd2abce55746a82fb676c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:12.348Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of what he holds",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 176692,
+              "sha256": "248ffae5404589c8ec78f3511e9c2a5351ddf3cfec8c09503243fd2500d8a72e"
+            },
+            {
+              "name": "mystic.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9844568,
+              "sha256": "b376c0ea10d8902307a858a00ad54d4df92d7ab041a3757a07776db78c38da70"
+            },
+            {
+              "name": "SK_Mystic.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8465980,
+              "sha256": "4aa79a6c7710959ef2ffdfe4a3072ffb7b6d3167fb6c494ea3cc96e1e52cb035"
+            },
+            {
+              "name": "mystic.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9513253,
+              "sha256": "5d2eadd1a7a968528808046475db2f513c516f855f368225a1fddf8631a5a3fa"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 786,
+              "sha256": "c1ae33f5003dae9ea9dba500bac2152f4856c160ff04680187f2d3e243e6d56b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:12.726Z",
+          "author": "claude",
+          "note": "An easy stride, the arms clear of bag and satchel; captured motion",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 384000,
+              "sha256": "1b43f6ff45b91795c1779efd6efa73263c8c083fe7d7e13fbbf92b15d135b537"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 273085,
+              "sha256": "fc624e1cd1bf760255b45b3c6d6c545c54f4130f82263716f7feebda3e6b5a31"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 903616,
+              "sha256": "c7aee3edb6ea81c22335d13b3b0319ed20ba034d19bd9cd23f590944880013a0"
+            },
+            {
+              "name": "A_Mystic_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 214268,
+              "sha256": "8851792c4b8822a67d126f5557ef5bb4c650f1bce7e45ee3dfc1020b27a541f3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:13.002Z",
+          "author": "claude",
+          "note": "The way to move at his balance speed; captured run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 379249,
+              "sha256": "02274a2bb69baf52ac2d0fc6aede3eaf0abaf3ad7226168ebffa891953463a62"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 417603,
+              "sha256": "ca3b9f3d102b9e0d105c0b7959a3d601a58d6099830d26f44f00586e7352bd6c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 899288,
+              "sha256": "b2db0b7187f081e80191b53fa43b6c42aac5499ec624de07fe80232466abb384"
+            },
+            {
+              "name": "A_Mystic_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 188988,
+              "sha256": "e027ebd27755f8f42be9977fdbdd4828bd9e72d6a88f28fc940046f6c9d87484"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:13.262Z",
+          "author": "claude",
+          "note": "The hands before the belt; captured breathing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 364220,
+              "sha256": "a3f0d3ebdd04750cca7508d1fa4978278a18b88a45a1ca0f8cbe9a7140393f62"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 157685,
+              "sha256": "478b094cfb6c607439dc11e54005ba088f7b3b4a208a9436fe0963a0635d33c6"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 905744,
+              "sha256": "81e315f315b07391e4f52c2b3b5ea65a4bd5032fddc00ffb7035670ee457a711"
+            },
+            {
+              "name": "A_Mystic_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 248636,
+              "sha256": "a7f0e4429f4939f8d7917d701195c67827c776675cb7a29d54e119b98ad1d78c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:13.531Z",
+          "author": "claude",
+          "note": "Gathers the light between his hands and pushes it at the enemy with both palms on frame 21",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 384156,
+              "sha256": "a5dca100472fed60796097c117c0e05e9dc7e2808d4d56dbf2dab1547ff9a217"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 356495,
+              "sha256": "f44cc3ec16c0a2f97d416e008d69b7000645a665311a0acb3b615320d63d9587"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 905988,
+              "sha256": "de0356f5edb7f9657e456d3008bb966233ed1c0e0982ac1f5a351b6efa5aac52"
+            },
+            {
+              "name": "A_Mystic_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 234524,
+              "sha256": "e4f72ee051f9ee7ebb11457ea7d8c2149ca17f497cfb7af09fee38d967260d4e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:13.797Z",
+          "author": "claude",
+          "note": "Lifts the left hand and looks at what grows in it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleLight-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 360122,
+              "sha256": "aeb784929f95c0bbd56fe42e63895eba6ce94c027d443d5a97e799ac12bd58f3"
+            },
+            {
+              "name": "IdleLight.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 240659,
+              "sha256": "4ecfc063f31083f9df2bcdf42794dc8c57e7ab4d8a331379ff4a2508037b30b4"
+            },
+            {
+              "name": "IdleLight.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 910932,
+              "sha256": "e345fcb6cb1aaac5a195abcc2d3cd9cff21b6ee4527be9818e180c291eef82cb"
+            },
+            {
+              "name": "A_Mystic_IdleLight.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 285420,
+              "sha256": "b33aeecff72fd251bf584d0beeb80afbf797a4459eb96b30e8277fc49a2e58cd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:45:14.310Z",
+          "author": "claude",
+          "note": "Rears up, sinks to his knees and falls on his face; captured fall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 371560,
+              "sha256": "3f168faf6c99380aa47b70fad1731c6b28bb5756725a993f691dc2d0e4690c0e"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 459161,
+              "sha256": "c78467c9f76d29a2a21b810cc554a362c18820acbb209195e53640fea6e470cc"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 912760,
+              "sha256": "7049f4a16d9851d1a9f2a1012256a86f296abb9982526366eb2c0132894ddf43"
+            },
+            {
+              "name": "A_Mystic_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 249100,
+              "sha256": "aaef7dbd9a39a6bfd568c88386909a6ef3af0f1f0e0eba5b5fbd6e63b4906880"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
