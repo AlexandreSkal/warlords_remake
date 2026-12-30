@@ -50,6 +50,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<AActor> Host; // keeps the pools alive
 	TMap<FName, FLook> Looks; // by the kind of missile
 	TMap<uint32, FFlight> InAir; // by the shot
+	TArray<TPair<double, FVector>> Strikes; // when he is seen to strike and where: the rules are a little ahead of the eye
 	int32 Most = 0;
 	float Seconds = 0.f;
 };

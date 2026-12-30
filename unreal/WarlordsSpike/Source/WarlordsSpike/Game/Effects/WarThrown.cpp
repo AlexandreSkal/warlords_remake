@@ -167,6 +167,14 @@ void UWarThrown::Tick(float DeltaTime)
 	{
 		return;
 	}
+	for (auto Strike = Strikes.CreateIterator(); Strike; ++Strike)
+	{
+		if (Strike->Key <= GetWorld()->GetTimeSeconds())
+		{
+			Effects->Thud(Strike->Value, 0.8f); // a goblin is no stone: less earth
+			Strike.RemoveCurrent();
+		}
+	}
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{
 		if (Shot.Wait <= 0.f && IsThrown(Shot.Kind->Id) && !InAir.Contains(Shot.Id) && !(UWarSight::Hides(GetWorld(), Shot.From) && UWarSight::Hides(GetWorld(), Shot.To)))
@@ -214,6 +222,6 @@ void UWarThrown::Ended(const FWarShot& Shot, const FVector& At)
 	Write(Look, Flight.Index, Shot, Flight.Born, Ends, Gone, Rest);
 	if (!UWarSight::Hides(GetWorld(), Place))
 	{
-		Effects->Thud(FVector(Place.X, Place.Y, Ground.Z), 0.8f); // a goblin is no stone: less earth
+		Strikes.Add({Ends, FVector(Place.X, Place.Y, Ground.Z)});
 	}
 }

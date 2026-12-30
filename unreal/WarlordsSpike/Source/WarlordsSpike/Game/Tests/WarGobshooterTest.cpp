@@ -41,6 +41,9 @@ bool FWarGobshooterShotTest::RunTest(const FString&)
 	Test.Until([&] { return Missiles.InTheAir().IsEmpty(); }, 5.f);
 	TestTrue(TEXT("both feel him"), Near->Hits < Near->MaxHits && Beside->Hits < Beside->MaxHits);
 	TestTrue(TEXT("then he lies there"), Thrown.Flying() == 0 && Thrown.Lying() == 1);
+	const int32 Before = Effects.NextPlace();
+	Test.Run(0.5f);
+	TestTrue(TEXT("earth flies up where he is seen to strike"), Effects.NextPlace() >= Before + 30 || Before > Kicked + 30);
 	Machine->Hurt(100000.f, nullptr);
 	Test.Run(16.f);
 	TestEqual(TEXT("in the end the ground is clean"), Thrown.Lying(), 0);
