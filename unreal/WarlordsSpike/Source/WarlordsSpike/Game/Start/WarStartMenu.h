@@ -84,6 +84,7 @@ public:
 	FString OpponentName() const;
 
 	void Choose(int32 Which);
+	void ChooseRace(FName Race) { Edited.Race = Race == TEXT("dwarves") ? NAME_None : Race; }
 	void Switch(EWarCheat Cheat);
 	void SwitchUnits();
 	void NextMap();
