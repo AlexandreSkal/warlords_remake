@@ -22,7 +22,8 @@ uv run world.py $W $X/campaign.json    # old map stretched, new lands, provinces
 uv run terrain.py $W             # erosion by rivers (erode.c), volcanoes, height.png                    60 s
 uv run paint.py $W               # colours by climate, water, trees                                      20 s
 uv run verify.py $W $X/campaign.json
-uv run provinces.py $W <approved picture>   # the map fields of content/world/etheria.json, its map.jpg and regions.png    5 s
+uv run provinces.py $W <picture> [--far]    # the map fields of content/world/etheria.json, its map.jpg, borders.json and regions.png    10 s
+uv run test_borders.py           # the tracing of borders (borders.py)
 blender -b --python build.py -- $W --views old,top,undead --samples 48 --save     # Cycles on the processor, up to 1 min a view
 uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 ```
