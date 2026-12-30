@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Choose one of the options B, C or D of the Basilisk on its art page, or say what to change
+owner_action: Choose one of the options B, C, D or E of the Basilisk on its art page, or say what to change
 ---
 
 ## Goal
@@ -34,3 +34,10 @@ round lumps, two loose cones on the shoulders.
 - Tripo Studio, GPT Image 2.5, three pictures at cost 0. Option A stays as an older version; `concept/body` and `views/body` of T637 are of option A and will be replaced.
 - Open: no battle pictures yet, they come for the chosen option; the blue is duller than asked in all three; D has a lump under the belly and a smudged foot.
 - Checks: the three sheets looked at, `art-cli.js validate`, art tests of the Hub. No independent reviewer ran.
+
+## Option E
+
+- Owner, 2026-12-29 (chat): the Basilisk must at least resemble the lizard of the Titan of the Orcs, whose concept is being made (T633).
+- `concept/option-e` v001, "Kin of the Orc lizard": `option-e-sheet-2.txt`, only the sheet of the Orc Titan as reference. The first try
+  (`option-e-sheet.txt`) stayed too near to option D and is not in the Hub. Three points differ on purpose: athletic build, big red eye, blue on the back.
+- Open: more blue; if T633 changes its lizard, the Basilisk has to follow.
