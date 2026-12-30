@@ -5,8 +5,22 @@
   "unit": "hud-panels",
   "name": "Orcs: panel backgrounds",
   "kind": "screen",
-  "auto": {
-    "started": "2026-12-30T19:16:10.791Z"
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:31:40.287Z",
+      "by": "reviewer",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-30T19:39:00.088Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T22:35:48.994Z",
+      "by": "reviewer",
+      "concept": "v001"
+    }
   },
   "slots": {
     "concept/option-a": {
@@ -438,23 +452,6 @@
         }
       ],
       "title": "Na partida, herói bem recortado"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T19:31:40.287Z",
-      "by": "reviewer",
-      "concept": null
-    },
-    "concept": {
-      "done": "2026-12-30T19:39:00.088Z",
-      "by": "reviewer",
-      "concept": "v001"
-    },
-    "unreal": {
-      "done": "2026-12-30T22:35:48.994Z",
-      "by": "reviewer",
-      "concept": "v001"
     }
   }
 }
