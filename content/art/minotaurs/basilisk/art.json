@@ -47,7 +47,7 @@
       "title": "Fiel: Olho Vermelho e Placas Azuis"
     },
     "concept/character": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -92,12 +92,54 @@
             "concept/option-a@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T02:16:43.451Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104782,
+              "sha256": "e43005c9781a6cf0e97dbf20dba88171b547bda2193b72373ccd88de2a6494e6"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2673221,
+              "sha256": "b5c33bf8ed80087ff8e60a3e5ba874b69abe103075494c183c36688f477b8138"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2672919,
+              "sha256": "f95929166289c74f59d139c966036b619731c04295831e46daff06e8e09667fa"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The lizard the owner approved (chat, 2026-12-29), seen from its left"
+          },
+          "sources": [
+            "concept/option-e@v002"
+          ],
+          "code": "VE03"
         }
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -155,12 +197,41 @@
             "concept/option-e@v002"
           ],
           "code": "VE01"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T12:34:04.022Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-stand-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104782,
+              "sha256": "e43005c9781a6cf0e97dbf20dba88171b547bda2193b72373ccd88de2a6494e6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "v002, approved by the owner (chat, 2026-12-29), unchanged"
+          },
+          "sources": [
+            "concept/character@v002",
+            "concept/option-e@v002"
+          ],
+          "code": "VE02"
         }
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -260,6 +331,55 @@
             "concept/body@v002"
           ],
           "code": "VE01"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T12:34:04.118Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 532263,
+              "sha256": "634735c1d61a22e1baec6b09ed7e9dba7553fe055e516e85da0758f498e13d25"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1104782,
+              "sha256": "e43005c9781a6cf0e97dbf20dba88171b547bda2193b72373ccd88de2a6494e6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 547421,
+              "sha256": "33eac7c37304c0ed7dc22face40b24f8bd22a9c6d37a8f48a7a19becb6acd82d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1112800,
+              "sha256": "07498f4962d92d36cdee73daa9cfac13355ea61a1c81d794e67b68a0a7159717"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "v002, approved by the owner (chat, 2026-12-29), unchanged"
+          },
+          "sources": [
+            "concept/body@v003"
+          ],
+          "code": "VE02"
         }
       ]
     },
@@ -363,8 +483,8 @@
       "title": "Living rock"
     },
     "concept/option-e": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -426,6 +546,98 @@
         }
       ],
       "title": "The lizard of the Orc Titan"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:34.173Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495217,
+              "sha256": "5c916d1618fd5ef99b4445936d873f04f8c36f0baea1edaea1b9b2ad21cc2e9c"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 957903,
+              "sha256": "56725e5c750245124235cd67b29360a9db97df70780deb2cffcb0014b8c9c5c8"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29671764,
+              "sha256": "b6abeba5d6e75b82dc494dfa9d3799e1ba0ebd96f9261e040965bd931ff12bdb"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c3-085a-74a1-9348-d239f9d98d87"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The approved lizard with horns, stripe and red eyes"
+          },
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VE01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:35.507Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 496134,
+              "sha256": "6e8aa05840e9da5e0ec4f22b4c3b0e4d7adde62d8f695f7be42268a552e7923f"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15572540,
+              "sha256": "9d931cb4a7f9b88ee5b319c4634077796582e630d7f63f6f6090a337294b81a3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,848 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VE01"
+        }
+      ]
     }
   },
   "steps": {
@@ -438,6 +650,16 @@
       "done": "2026-12-30T00:51:50.201Z",
       "by": "claude",
       "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T12:34:04.398Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T12:34:04.499Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }

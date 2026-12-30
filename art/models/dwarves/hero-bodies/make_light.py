@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [unwrap=60] [size=2048]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -21,7 +21,7 @@ args = sys.argv[sys.argv.index('--') + 1:]
 blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the cloth of the approved concept
 start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
 seam = float(next((a[7:] for a in args if a.startswith('unwrap=')), 60))  # lower where two parts share texels, as thin reins did with the chest of a horse (T635)
-src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap='))]
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size='))]
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
@@ -94,7 +94,7 @@ bmesh.ops.join_triangles(bm, faces=bm.faces, angle_face_threshold=.35, angle_sha
 print('open edges', sum(len(e.link_faces) == 1 for e in bm.edges), 'edges of more than two faces', sum(len(e.link_faces) > 2 for e in bm.edges))
 bm.to_mesh(low.data); bm.free()
 if low.data.validate(verbose=False): print('repaired: faces that lay on each other')
-size = 2048 if body else 1024
+size = int(next((a[5:] for a in args if a.startswith('size=')), 2048 if body else 1024))  # a machine reduced as a weapon still fills most of its unit's picture (T655)
 unwrap(low, seam, .003 if body else .006)
 PICTURES = '_color', '_normal', '_orm'
 picture = lambda k: next(i for i in bpy.data.images if i.name.endswith(k))

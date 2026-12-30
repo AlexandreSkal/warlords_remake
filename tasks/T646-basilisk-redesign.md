@@ -1,7 +1,7 @@
 ---
 id: T646
 title: The Basilisk drawn again, the same lizard as the Orc Titan
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T646-basilisk-redesign
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at option E v002 of the Basilisk (sheet, battle) and its body views v002, and approve them or say what to change
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -53,3 +53,4 @@ round lumps, two loose cones on the shoulders.
 - Known: in the battle the pale beam leaves the snout, not the eye; that is for the effect to decide.
 - Tripo Studio, five pictures in this round and the one before it, all at cost 0.
 - Checks: sheet, battle and four views looked at; `art-cli.js validate`; tests of art and shared parts. No independent reviewer ran.
+- Approved by the owner on 2026-12-29 (chat): "aprovado o basilisco, pode seguir pro 3D"; registered in T655 with `approve-e.sh`.
