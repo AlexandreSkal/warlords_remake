@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:40.545Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T17:04:44.543Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -166,8 +171,8 @@
       ]
     },
     "concept/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -252,14 +257,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:43.709Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "views/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -386,14 +396,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:44.052Z"
+          }
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -478,14 +493,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:43.894Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -612,7 +632,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Both stages stand on the footprint of the approved Battleyard in the same red brick; the tower has its windows and slits, the yard wall its six window notches, and the four sides agree with the sheet and the in-game picture",
+            "date": "2026-12-30T17:04:44.226Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"

@@ -75,6 +75,8 @@ def door(b):
         lean = .02 * (-1) ** i
         ring = [(x0 + a, d, .12), (x0 + c, d, .12), (x0 + c + lean, d, top[1]), (x0 + a + lean, d, top[0])]
         b.slab("pole", ring, .16, "trim", along=(0, 0, 1), solid=False)
+    arch = [(x0 - r, 0), (x0 + r, 0)] + [(x0 + r * math.cos(e), high - r + r * math.sin(e)) for e in np.arange(9) * math.pi / 8]
+    b.put("void", [Face([(x, y + .26, z) for x, z in arch], [(.1 + .3 * (x - x0 + r), .2 * z) for x, z in arch], None, "void")], "trim")   # dark between the planks
     for z in (1.15, 3.0):                                       # two bands of iron with nails
         b.beam("iron", (x0 - r - .02, y + .06, z), (x0 + r + .02, y + .04, z + .05), .24, .08, across=UP, phase="trim", solid=False)
         for i in range(5):
@@ -110,11 +112,11 @@ def tower(b):
     for d in (-122, -72, -30, 18, 150, 100):
         p, o = spot(d, 5.72, -.02)
         rd.pierce(b, walls, p, o, .52, .60)
-        window(b, p, o, .52, .60, .505, .13)                    # its frame as soon as the course over it stands
+        window(b, p, o, .52, .60, .505, .08)                    # its frame as soon as the course over it stands
     for d in (-138, -42, 172, 122):
         p, o = spot(d, 3.05, -.02)
         rd.pierce(b, walls, p, o, .34, .95)
-        window(b, p, o, .34, .95, .445, .12)
+        window(b, p, o, .34, .95, .445, .07)
     # squared logs that stick out under the roof, and a few lower ones
     k = len(b.pieces)
     for d in (-140, -106, -50, -8, 36, 78, 124, 170, 205):
@@ -170,7 +172,7 @@ def yard(b):
     b.box("earth", (X0, x), y, (-.1, .10), "base", solid=False).at = .15
     for x in (1.0, 3.75, 6.5):                                   # three barred windows on each long side
         for y, o in ((Y0, -1), (Y1, 1)):
-            window(b, (x, y, 2.05), (0, o, 0), 1.05, 1.15, .665, .30, 3)
+            window(b, (x, y, 2.05), (0, o, 0), 1.05, 1.15, .665, .17, 3)
     # posts at the far corners, tied to the wall
     for i, y in enumerate((Y0 - .05, Y1 + .05)):
         b.log((X1 + .18, y, -.2), (X1 + .18, y, YARD + .02), .30, 0, (), "wall", mat="darklog", at=.20 + .01 * i, more=[
