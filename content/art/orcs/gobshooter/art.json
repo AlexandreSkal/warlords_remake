@@ -35,6 +35,11 @@
       "done": "2026-12-30T14:54:42.949Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T16:42:47.605Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -2421,8 +2426,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2612,7 +2617,12 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Arms clear of the shoulder flaps, wrists at most 73 degrees, round string in every pose, 5870 triangles and 34 bones; remarks: small bake stains on the goblin, half-open raised hand",
+            "date": "2026-12-30T16:42:47.375Z"
+          }
         }
       ]
     },

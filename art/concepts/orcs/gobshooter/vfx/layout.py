@@ -16,9 +16,11 @@ def put(meshes, x, y, turn=0, z=0, more=Matrix()):
 shot, ready, stand, runs = still(attack, 24), still(attack, 1), still(foe, 1), still(run, 6)
 old = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=gob); o = next(o for o in bpy.data.objects if o not in old and o.type == 'MESH'); me = o.data.copy(); me.transform(o.matrix_world); [bpy.data.objects.remove(x) for x in list(bpy.data.objects) if x not in old]
 m = bpy.data.materials.new('g'); m.use_nodes = True; t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(skin); m.node_tree.links.new(t.outputs[0], next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color']); me.materials.clear(); me.materials.append(m)
+lies = me.copy()                                                                                 # as fx_thrown_place.ush lays him down: on his belly, his legs sunk to the ground
+for v in lies.vertices: k = min(max((v.co.y - .2) / .45, 0), 1); v.co.z = max(v.co.z - .30 * k * k * (3 - 2 * k), -.25)
 rx = lambda a: Matrix.Rotation(math.radians(a), 4, 'X'); ry = lambda a: Matrix.Rotation(math.radians(a), 4, 'Y')
-s.render.engine = 'BLENDER_EEVEE'; s.render.resolution_x, s.render.resolution_y = 1672, 941; s.view_settings.view_transform = 'Standard'; w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[0].default_value = (.30, .26, .23, 1); bg.inputs[1].default_value = 1.0
-sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 3.5; sun.data.color = (1, .85, .65); sun.rotation_euler = (math.radians(50), 0, math.radians(30))
+s.render.engine = 'BLENDER_EEVEE'; s.render.resolution_x, s.render.resolution_y = 1672, 941; s.view_settings.view_transform = 'Standard'; w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[0].default_value = (.30, .26, .23, 1); bg.inputs[1].default_value = 1.6
+sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 4.5; sun.data.color = (1, .85, .65); sun.rotation_euler = (math.radians(50), 0, math.radians(30))
 bpy.ops.mesh.primitive_plane_add(size=200); g = bpy.data.materials.new('ground'); g.use_nodes = True; b = next(n for n in g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.10, .075, .055, 1); b.inputs['Roughness'].default_value = 1; bpy.context.object.data.materials.append(g)
 c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera = c; c.data.type = 'ORTHO'
 def look(name, at, wide, el):
@@ -26,8 +28,8 @@ def look(name, at, wide, el):
     for o in list(s.collection.objects):
         if o.name[0] == 'o': bpy.data.objects.remove(o)
 E_ = 90                                                                                          # models face -Y; turned by 90 they face +X, to the right of the picture
-put(shot, -5.6, 0, E_); put([me], -3.1, 0, E_, 2.3, rx(12)); put([me], -.4, 0, E_, 1.9, rx(200)); put([me], 2.8, -.3, E_, .55, rx(38)); put(stand, 1.6, .5, -90); put(stand, 3.9, .5, -90); put([me], 6.6, 0, E_, .24)
-look('sheet-layout.png', (0, 0, 1.6), 16, 8)
-put(shot, -6.6, 2.2, E_ - 8); put(ready, -6.4, -2.4, E_ - 4); put([me], -.6, 1.7, E_, 3.0, rx(200)); put([me], 3.6, -.2, E_, .55, rx(38)); put([me], 5.8, -2.2, 60, .24)
-for i, (x, y) in enumerate(((2.5, .6), (4.8, .5), (6.6, 2.8), (4.4, 3.0), (7.6, .4), (3.0, -3.2), (7.7, -2.6), (5.4, -4.0))): put(stand if i < 2 else runs, x, y, -90 + (i * 37 % 30 - 15))
-look('in-game-layout.png', (0, -.2, .8), 21, 38)
+put(shot, -5.0, 0, E_); put([me], -2.55, 0, E_, 1.75, rx(10)); put([me], -.1, 0, E_, 2.0, rx(205)); put(stand, 1.75, .5, -90, 0, rx(-14)); put(stand, 3.75, .5, -90, 0, rx(16)); put([me], 2.75, -.3, E_, .5, rx(38)); put([lies], 6.1, 0, E_, .26)
+look('sheet-layout.png', (0, 0, 1.5), 14.6, 8)
+put(shot, -6.6, 2.2, E_ - 8); put(ready, -6.4, -2.4, E_ - 4); put([me], -.6, 1.7, E_, 3.0, rx(205)); put([me], 3.7, -.2, E_, .5, rx(38)); put([lies], 5.9, -2.0, 60, .26)
+for i, (x, y) in enumerate(((2.6, .5), (4.9, .4), (6.6, 2.8), (4.2, 3.2), (7.8, .5), (3.0, -3.0), (7.9, -2.4), (5.2, -4.0))): put(stand if i < 2 else runs, x, y, -90 + (i * 37 % 30 - 15), 0, rx((-14, 16)[i]) if i < 2 else Matrix())
+look('in-game-layout.png', (0, -.2, .8), 20, 38)

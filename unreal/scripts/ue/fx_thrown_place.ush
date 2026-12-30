@@ -11,6 +11,7 @@ float turns = Form.w * part, after = saturate((Time - Birth.w - ends) / Falls);
 float slide = 1.0 - (1.0 - after) * (1.0 - after);
 at = lerp(at, Rest.xyz, float3(slide, slide, after * after)) + float3(0, 0, 45.0 * after * (1.0 - after));
 turns = lerp(turns, round(turns), slide);
+local.z = max(local.z - 30.0 * slide * smoothstep(20.0, 65.0, -local.y), min(local.z, -25.0)); // his legs sink to the ground
 float s, c;
 sincos(-6.2832 * turns, s, c); // face first, over his head
 float3 n = Own;
