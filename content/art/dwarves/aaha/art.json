@@ -5,6 +5,61 @@
   "unit": "aaha",
   "name": "Harpy",
   "unitId": "aaha",
+  "steps": {
+    "options": {
+      "done": "2026-12-27T14:01:34.173Z",
+      "by": "owner",
+      "concept": null
+    },
+    "concept": {
+      "done": "2026-12-27T14:55:42.202Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-27T18:36:16.167Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-27T18:36:16.167Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-27T23:11:58.476Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-27T23:11:58.476Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-27T23:22:18.356Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-27T23:30:23.730Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-27T23:41:19.828Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-27T23:53:17.022Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T13:12:36.714Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1213,8 +1268,8 @@
       ]
     },
     "picture/card": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1247,58 +1302,6 @@
         }
       ],
       "title": "Picture on the cards"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-27T14:01:34.173Z",
-      "by": "owner",
-      "concept": null
-    },
-    "concept": {
-      "done": "2026-12-27T14:55:42.202Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-27T18:36:16.167Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-27T18:36:16.167Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-27T23:11:58.476Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-27T23:11:58.476Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "blender": {
-      "done": "2026-12-27T23:22:18.356Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-27T23:30:23.730Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "unreal": {
-      "done": "2026-12-27T23:41:19.828Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "audit": {
-      "done": "2026-12-27T23:53:17.022Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
