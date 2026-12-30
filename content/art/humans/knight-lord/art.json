@@ -996,7 +996,7 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1034,11 +1034,46 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:46.873Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 662159,
+              "sha256": "2c599c47efa56752fde955a16b0841b12dda45141d5629486705ee08ecf195bd"
+            },
+            {
+              "name": "knight-lord-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10369984,
+              "sha256": "13a9c5a96c75671d11c06d4edadecaefdb2eaf7a34b266b949187a3c97562db3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "rig/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1097,11 +1132,67 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.055Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 923518,
+              "sha256": "a88c6730a74fb13d327765352ffcb0d44951cce0a0788c3f686c27d00f88b62b"
+            },
+            {
+              "name": "knight-lord.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10398388,
+              "sha256": "066d8e52aa69ff9e5be85805a1652f2c47d01b938e8946fd9bbe72485949f6d2"
+            },
+            {
+              "name": "SK_KnightLord.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8934316,
+              "sha256": "9aeb82d1d314b567d600688e7a5304654663475ff941bc903afb482bdab9fd77"
+            },
+            {
+              "name": "knight-lord.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10070253,
+              "sha256": "7c212f908381ab7ce720f2b4f8e4899f5caac4834f32dab70840fa7761c55ea1"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 805,
+              "sha256": "a1ab9a0513b10a513e80ec3ed2a0a937f25db0979e77a985f91bfc754d7c6b64"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/idle": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1153,11 +1244,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.506Z",
+          "author": "claude",
+          "note": "sword upright, shield at his left side; the horse breathes, turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 408271,
+              "sha256": "8bdb23edfc0cca0568363930a1e95907ee45fbe7bf8e610b70cfb5896da4a899"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 183249,
+              "sha256": "fd197977a1b2bf6d23c4551c8806ba61cd578f84642c5262d449de8eb26a1556"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1081808,
+              "sha256": "a1eb9b30d2f87fef39194d429c62e3dc713645b1cd410e905b875a9e0002ad22"
+            },
+            {
+              "name": "A_KnightLord_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 416524,
+              "sha256": "f7d116045ebd2f9a8ec0809dc5239fa811a1de0e295e89d5b16a40a1af30add4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/walk": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1216,11 +1356,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.792Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 520039,
+              "sha256": "e828ea4f7c335360ce8c70922cc585958317e1e815288dc1d59451144d902e3f"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 285943,
+              "sha256": "d9ee371256474456a7a4f82e0ee0a64d155dd5d2a40b331fec7d5bc759c1dbbb"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 763996,
+              "sha256": "887e1104a55fdc66eafc0b9e1b34877bb3ea4fc1599cd525f20a75557e38fa4d"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1065504,
+              "sha256": "e5214264b87dc365162c2fa82722b3d6cb749e468805f9757eb53a0f264b3fb4"
+            },
+            {
+              "name": "A_KnightLord_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315660,
+              "sha256": "3c9ea321a63e1f814441cbc4f76a384dfe35397f870cfb76d0045dc6960445ad"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/run": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1272,11 +1468,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.143Z",
+          "author": "claude",
+          "note": "gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 519318,
+              "sha256": "1d52b963effa727e224a1a3c70e4bfa0dd4d1b809810692b7f094d7c0b698d83"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 420996,
+              "sha256": "8939ca80f354126a562528042cb477bbf315bcd5d39cc8b684469657f584ee6f"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1059192,
+              "sha256": "80640133b206c1dba11f7924cbc99581c9d1f690b00616074a0c70b94ed5c84a"
+            },
+            {
+              "name": "A_KnightLord_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272892,
+              "sha256": "635648013258064dc2f5924cb74155241b9afd1b3f271249ad7e2c24e838692b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/attack": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1335,11 +1580,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.425Z",
+          "author": "claude",
+          "note": "sword back over the shoulder, then low and forward beside the horse, as AHEXf; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 512102,
+              "sha256": "e56addfcdf93bd8fc97a3705bda71c13dac57124668adead0ebffa63c946c7c9"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 431869,
+              "sha256": "588380576ed22e308ab5ca3a7717891beaceec0de5adf6fb1db5e79a84bce771"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1303028,
+              "sha256": "2c0472235becada31c47a16151948c8076f042a8dfc100f37bff0b8f637ab9e0"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1067752,
+              "sha256": "d6e59510b482eee9094b7af57081083887a3a68238c870d60cf306b621f695f7"
+            },
+            {
+              "name": "A_KnightLord_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 323196,
+              "sha256": "43564405e6c11c06273a26d6101d9a6899d1e5d12993488b510c158122955e89"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/idle-rear": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1398,11 +1699,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.765Z",
+          "author": "claude",
+          "note": "now and then the horse rears and he lifts the sword, as AHEXa",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 535285,
+              "sha256": "23b082633824b1a2f65d3b0712fee30d8dfb9ad64b2a5df03be112f83ec60d41"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 445309,
+              "sha256": "b25e25c32723c1e3fcb3e939d08bd5b34664e2f11057943972801f99a823695b"
+            },
+            {
+              "name": "IdleRear-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1090968,
+              "sha256": "d22c531c3ddd1251d57bee0795e68f3a5fd985f845c60a849d56af8ae8b735c0"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1075756,
+              "sha256": "ec949fd986ddf0530e443f7f04813424bbbed323be3b6f9b87fd67a343adf9d6"
+            },
+            {
+              "name": "A_KnightLord_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 367388,
+              "sha256": "916fa9d5b6280d1e783b1bcc22015d72bc0fd2187738ffb92e2396a54cc284b0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/death": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1461,6 +1818,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:49.135Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, loses the sword, lands on his shoulder and rolls on his back, the shield over him. The horse rolls on its left side, kicks, lifts its head and lies still. Not after WBC2 (owner, T649)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 469306,
+              "sha256": "cf7efd0d5669febe4bd06b113084d343077ad8e44737ef9f0299b62f2e5f51dc"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 721522,
+              "sha256": "c28ab26c4c69031709851139b8dd46872d98741ee0da4ef63b2dedcfa7c02ccc"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1092340,
+              "sha256": "bd2f68a9e8c1d1f3ae044ee9d841f3aac45a59d68fad7e485eb27cb5003e63f3"
+            },
+            {
+              "name": "A_KnightLord_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 421772,
+              "sha256": "97a043598f3c4a855192f1506369b917580de111e48ab0612334a0af1b9b5c63"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }
