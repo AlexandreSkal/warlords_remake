@@ -362,7 +362,8 @@
    "footprint": {
     "width": 5,
     "depth": 3,
-    "shape": [".####", ".####", ".###."]
+    "shape": [".####", ".####", ".###."],
+    "over": {"front": 0.2, "back": 0.2}
    },
    "trains": [],
    "researches": [],
