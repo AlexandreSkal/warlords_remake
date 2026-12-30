@@ -54,6 +54,7 @@ public:
 	void LookAs(int32 Side);
 	/** The match is over: everything shows. */
 	void Reveal();
+	void ToggleFog();
 	bool IsOn() const { return Kind != EWarFog::None; }
 
 	/** How far a body sees from its edge, in cm. */
@@ -133,6 +134,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UPostProcessComponent> Veil;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Look;
 	UPROPERTY(Transient) TObjectPtr<UTexture2D> Land;
+	EWarFog PreviousFog = EWarFog::Hidden;
 	EWarFog Kind = EWarFog::None;
 	int32 Viewer = 0;
 	float Half = 0.f;

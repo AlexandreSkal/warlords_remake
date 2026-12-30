@@ -21,8 +21,17 @@
       "id": "first-units",
       "name": "The hero and the builder each race begins with",
       "columns": ["Race", "Hero", "Builder"],
-      "rows": [["dwarves", "dwarf-hero", "dwarven-smith"], ["humans", "human-hero", "peasant"], ["orcs", "orc-hero", "kobold"]]
+      "rows": [["dwarves", "dwarf-hero", "dwarven-smith"], ["humans", "human-hero", "peasant"], ["orcs", "orc-hero", "kobold"],
+        ["high-elves", "high-elf-hero", "wisp"],
+        ["wood-elves", "wood-elf-hero", "wisp"],
+        ["dark-elves", "dark-elf-hero", "wisp"],
+        ["minotaurs", "minatour-hero", "thrall"],
+        ["barbarians", "human-hero", "thrall"],
+        ["dark-dwarves", "dwarf-hero", "engineer"],
+        ["daemons", "orc-hero", "quasit"],
+        ["fey", "wood-elf-hero", "oakman"],
+        ["undead", "undead-hero", "zombie"]]
     }
   ],
-  "notes": "Source: mechanics-map match/starting-towers (WBC2, about 7 to 14 cells; owner, T248, 28). In Unreal the start on the map has the switch: AWarStart, Towers. The first units of a race are here because they stand beside the towers (T607); a race without a row cannot be played."
+  "notes": "Source: mechanics-map match/starting-towers (WBC2, about 7 to 14 cells; owner, T248, 28). In Unreal the start on the map has the switch: AWarStart, Towers. The first units of a race are here because they stand beside the towers (T607); Barbarians, Dark Dwarves, Daemons and Fey borrow heroes for tests until their own are available."
 }

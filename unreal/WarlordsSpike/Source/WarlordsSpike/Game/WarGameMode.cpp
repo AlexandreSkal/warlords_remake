@@ -64,6 +64,7 @@ AWarGameMode::AWarGameMode()
 void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool bComputer, const FWarHero* Hero, FName Level, FName Race)
 {
 	AWarSide* Side = Match.AddSide(Number);
+	Side->StartPoint = At;
 	Side->bComputer = bComputer;
 	Side->Level = Level;
 	const bool bPlays = !bComputer && !FirstOf(Race, 1).IsNone(); // the computer has a plan for the Dwarves only

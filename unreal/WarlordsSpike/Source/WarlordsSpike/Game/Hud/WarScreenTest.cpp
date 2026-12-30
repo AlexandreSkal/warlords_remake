@@ -14,6 +14,7 @@
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
 #include "Materials/Material.h"
 #include "Misc/ScopeExit.h"
@@ -111,6 +112,37 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 			}
 			House->GetOwner()->Destroy();
 		}
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenSandboxTest, "Hud.Screen.Sandbox")
+bool FWarScreenSandboxTest::RunTest(const FString&)
+{
+	FScreenWorld Test;
+	AWarScreen& Screen = *Test.Screen;
+	TestNull(TEXT("regular matches reject additions"), Screen.AddTestUnit(TEXT("wisp"), 2));
+	Test.Match->Side(1)->bTest = true;
+	Test.Match->Side(2)->StartPoint = FVector(5000, 0, 0);
+	Screen.PressKey(EKeys::Escape);
+	Screen.TestUnit = TEXT("wisp");
+	UWarSight& Sight = *Test.World->GetSubsystem<UWarSight>();
+	Sight.Begin(EWarFog::Hidden, 8000.f);
+	for (bool bKeys : {false, true})
+	{
+		for (int32 Team : {1, 2})
+		{
+			const int32 Before = Test.Match->Bodies().Num();
+			if (bKeys) Screen.PressKey(Team == 1 ? EKeys::One : EKeys::Two);
+			else Screen.GiveTestUnit(Team);
+			if (!TestEqual(TEXT("one unit added"), Test.Match->Bodies().Num(), Before + 1)) return false;
+			const UWarUnit* Added = Cast<UWarUnit>(Test.Match->Bodies().Last().Get());
+			TestTrue(TEXT("a foreign unit belongs to its chosen side at its base"), Added && Added->GetSide() == Team &&
+				Added->UnitType().Id == TEXT("wisp") && FVector::Dist2D(Added->Place(), Test.Match->Side(Team)->StartPoint) < 1600);
+		}
+		if (bKeys) Screen.PressKey(EKeys::G);
+		else Screen.ToggleTestFog();
+		TestEqual(TEXT("button reveals and key restores fog"), Sight.IsOn(), bKeys);
 	}
 	return true;
 }
