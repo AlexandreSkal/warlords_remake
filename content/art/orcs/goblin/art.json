@@ -35,6 +35,11 @@
       "done": "2026-12-30T13:47:44.376Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T13:56:43.351Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -796,8 +801,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -833,13 +838,18 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The being of the concept with cap, fur, blue flaps, buckle, tusks and black nails; no holes; club in the right hand; 5,908 triangles, one mesh, textures 2048/1024/1024.",
+            "date": "2026-12-30T13:56:42.723Z"
+          }
         }
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -896,7 +906,12 @@
           "sources": [
             "model/assembled@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Inside every limit, the shared bones and weapon_r; shoulders, hips and flaps do not tear in the bent poses or in the clips.",
+            "date": "2026-12-30T13:56:42.839Z"
+          }
         }
       ]
     },
@@ -1020,8 +1035,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1071,7 +1086,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA01"
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Stooped 30 to 34 degrees, close to WBC2; the feet stay still and the loop closes.",
+            "date": "2026-12-30T13:56:42.977Z"
+          }
         }
       ]
     },
@@ -1084,7 +1104,7 @@
           "id": "v001",
           "created": "2026-12-30T13:49:50.589Z",
           "author": "claude",
-          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (CMU)",
+          "note": "Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (Quaternius)",
           "basedOn": null,
           "files": [
             {
