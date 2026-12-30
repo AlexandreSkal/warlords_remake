@@ -59,12 +59,12 @@ struct FFx
 		return lerp(Hash(float2(i, seed)), Hash(float2(i + 1.0, seed)), frac(x)) - 0.5;
 	}
 	float Jag(float x, float seed) { return Zig(x * 6.0, seed) + Zig(x * 15.0, seed + 3.7) * 0.5 + Zig(x * 37.0, seed + 8.1) * 0.2; }
-	// The light of a spell by its warmth, 0 to 1. Hue: 0 blue, 1 gold, 2 violet, 3 embers, 4 white (T662).
+	// The light of a spell by its warmth, 0 to 1. Hue: 0 blue, 1 gold, 2 violet, 3 embers, 4 white (T662), 5 red (T676).
 	float3 Spell(int hue, float heat)
 	{
-		float3 deep = hue == 4 ? float3(0.16, 0.18, 0.20) : hue == 3 ? float3(0.42, 0.05, 0.004) : hue == 2 ? float3(0.12, 0.01, 0.30) : hue == 1 ? float3(0.34, 0.18, 0.03) : float3(0.01, 0.08, 0.42);
-		float3 mid = hue == 4 ? float3(0.85, 0.88, 0.85) : hue == 3 ? float3(1.6, 0.42, 0.05) : hue == 2 ? float3(0.55, 0.10, 1.15) : hue == 1 ? float3(1.15, 0.78, 0.28) : float3(0.14, 0.50, 1.3);
-		float3 pale = hue == 4 ? float3(1.9, 1.9, 1.75) : hue == 3 ? float3(2.6, 1.5, 0.45) : hue == 2 ? float3(1.5, 0.85, 2.2) : hue == 1 ? float3(2.0, 1.8, 1.25) : float3(1.2, 1.7, 2.2);
+		float3 deep = hue == 5 ? float3(0.40, 0.004, 0.004) : hue == 4 ? float3(0.16, 0.18, 0.20) : hue == 3 ? float3(0.42, 0.05, 0.004) : hue == 2 ? float3(0.12, 0.01, 0.30) : hue == 1 ? float3(0.34, 0.18, 0.03) : float3(0.01, 0.08, 0.42);
+		float3 mid = hue == 5 ? float3(1.6, 0.07, 0.03) : hue == 4 ? float3(0.85, 0.88, 0.85) : hue == 3 ? float3(1.6, 0.42, 0.05) : hue == 2 ? float3(0.55, 0.10, 1.15) : hue == 1 ? float3(1.15, 0.78, 0.28) : float3(0.14, 0.50, 1.3);
+		float3 pale = hue == 5 ? float3(2.8, 0.9, 0.55) : hue == 4 ? float3(1.9, 1.9, 1.75) : hue == 3 ? float3(2.6, 1.5, 0.45) : hue == 2 ? float3(1.5, 0.85, 2.2) : hue == 1 ? float3(2.0, 1.8, 1.25) : float3(1.2, 1.7, 2.2);
 		return lerp(lerp(deep, mid, saturate(heat * 2.0)), pale, saturate(heat * 2.0 - 1.0));
 	}
 	// Lightning is white in its heart, blue around it and violet where it dies.
@@ -162,7 +162,7 @@ if (kind == 7)
 }
 if (kind == 12)
 {
-	// Magic of a mage (T607): a torn wisp round a pale heart. Strength is its colour (0 blue, 1 white, 2 black) and how strong it is.
+	// Magic of a mage (T607): a torn wisp round a pale heart. Strength is its colour (0 blue, 1 white, 2 black, 3 the red and 4 the pale of a gaze, T676) and how strong it is.
 	float2 on = UV * 2.0 - 1.0;
 	float r = length(on), strong = frac(Strength), turn = atan2(on.y, on.x);
 	if (r >= 1.0) return 0.0;
@@ -170,9 +170,9 @@ if (kind == 12)
 	float body = saturate(((1.0 - r) * 1.5 + torn - 0.95 - age * 0.6) * 1.9), heart = exp(-r * r * 11.0) * (1.0 - age);
 	float heat = saturate(body * 0.55 + heart * 0.9 - age * 0.25);
 	int hue = int(Strength);
-	float3 deep = hue == 1 ? float3(0.42, 0.20, 0.03) : hue == 2 ? float3(0.05, 0.004, 0.13) : float3(0.01, 0.06, 0.42);
-	float3 mid = hue == 1 ? float3(1.25, 0.86, 0.30) : hue == 2 ? float3(0.42, 0.05, 1.05) : float3(0.12, 0.46, 1.3);
-	float3 pale = hue == 1 ? float3(2.3, 2.1, 1.6) : hue == 2 ? float3(1.5, 0.75, 2.3) : float3(1.2, 1.7, 2.3);
+	float3 deep = hue == 4 ? float3(0.20, 0.17, 0.14) : hue == 3 ? float3(0.42, 0.004, 0.004) : hue == 1 ? float3(0.42, 0.20, 0.03) : hue == 2 ? float3(0.05, 0.004, 0.13) : float3(0.01, 0.06, 0.42);
+	float3 mid = hue == 4 ? float3(0.95, 0.88, 0.76) : hue == 3 ? float3(1.7, 0.07, 0.03) : hue == 1 ? float3(1.25, 0.86, 0.30) : hue == 2 ? float3(0.42, 0.05, 1.05) : float3(0.12, 0.46, 1.3);
+	float3 pale = hue == 4 ? float3(2.2, 2.1, 1.9) : hue == 3 ? float3(2.9, 0.95, 0.6) : hue == 1 ? float3(2.3, 2.1, 1.6) : hue == 2 ? float3(1.5, 0.75, 2.3) : float3(1.2, 1.7, 2.3);
 	float seen = saturate(body + heart) * saturate(Room / 15.0) * saturate((1.0 - age) * 2.5) * strong;
 	Opacity = seen * (hue == 2 ? 0.8 : 0.2); // the black one darkens what is behind it
 	return lerp(lerp(deep, mid, saturate(heat * 2.0)), pale, saturate(heat * 2.2 - 1.0)) * Glow * seen;

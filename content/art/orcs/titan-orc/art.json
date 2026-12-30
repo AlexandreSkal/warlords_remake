@@ -843,6 +843,53 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "vfx/concept": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T16:41:55.753Z",
+          "author": "claude",
+          "note": "The approved gaze of the Basilisk, larger: the eyes of the lizard flare red as the rider hauls up the grip, a narrow pale streak of light and stone dust strikes, who is killed turns to stone and falls apart. WBC2 gives both units the same bolt and the same stones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1979391,
+              "sha256": "c17b17263a7bb81554b67b743b065286f4a95873c8e3f2cc94d2fef292fdddc5"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2836943,
+              "sha256": "8db3da4de3714979bab7374cc028e4cc4adaa5584def72c78cc84b01481b2b18"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/orcs/titan-orc/vfx/*.txt"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The gaze of the Basilisk (approved, vfx/concept v001 there) thrown by the mount of the Titan"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same gaze as the approved Basilisk, colours of WBC2, right origin and one target; remarks: bright core up to the hit, heap no wider than the victim, glow only at the eyes, front seen travelling",
+            "date": "2026-12-30T16:44:33.351Z"
+          }
+        }
+      ]
     }
   }
 }
