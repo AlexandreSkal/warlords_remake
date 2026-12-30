@@ -276,6 +276,149 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:33.813Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 841916,
+              "sha256": "72dbcfd5bccd2f254788019da950f142bb0c0963ced5cbc33cbeb86267945477"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1300827,
+              "sha256": "1099721c8ed87ac1b99f62530426608924e2661dae07406345936b6f7a28bb0a"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 53374024,
+              "sha256": "bdb54e8c706a1b3e60839404ea8b6bd47e6945ff7b2ab920670d086bde4d8c87"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4bd-8e1a-75a8-9c85-938a68e6c0d9"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss lowered and colours brought back to the views"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/staff": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:34.027Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "staff-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 389757,
+              "sha256": "0f6ac70753aa26ef650bbc6a69870623ede92374e50ca337054e2c98cf438b7e"
+            },
+            {
+              "name": "staff-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12344332,
+              "sha256": "7b01345df7127ff7f59de736946aab54e6a9598a78ac28b80a31a960c53c0302"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c4-df47-7b20-99ac-16154bb903fc"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Skull, rings and gnarled wood of the approved views"
+          },
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:35.353Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1223218,
+              "sha256": "bba5043a672749be8c0c4c29e517c5b6a2380ed8f99d0d130a4a6cc4eda1f311"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15311224,
+              "sha256": "92e46c0c662d8785e31b4715eadd2555fc22bd678c18d5791653efc3dbe4ca1a"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4539424,
+              "sha256": "98171deefd29b2a66c5beb5f6180df517b4d0202454d838f2f2a4cbf57373ed7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,848 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/staff@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

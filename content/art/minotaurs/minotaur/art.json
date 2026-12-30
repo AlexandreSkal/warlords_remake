@@ -774,7 +774,7 @@
     },
     "model/body": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -820,12 +820,55 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:34:32.506Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 844696,
+              "sha256": "d28e74f1f7d44de6347950dfe92c6a8307949dddd64ec93089d2d6268f596824"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1309154,
+              "sha256": "ec73e805fc4983a64cd2b184a297434ebd731b761efa225afb7b6b954a56b9c6"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 53423652,
+              "sha256": "aabee18332600c8afafb965e399c8e7fb4776fcd3f429f069df6dca07d83c414"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4bd-5b39-7058-b58a-4d6f69b05f38"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss lowered and colours brought back to the views"
+          },
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "model/flail": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -869,13 +912,48 @@
             "views/flail@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:34:32.714Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "flail-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 416020,
+              "sha256": "1b8b8fe771cdd5ce41ff6c0f494847bf1fa6e917b3520c6903218adb4a9f2cea"
+            },
+            {
+              "name": "flail-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6062164,
+              "sha256": "4fbf70fca33ba1f1825a512334aafe5eff68af7a98e14174fac7d2d444773f6d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Measures and paint of the approved views; spikes in even rings"
+          },
+          "sources": [
+            "views/flail@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Flail"
     },
     "model/light": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -955,6 +1033,49 @@
             "model/flail@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T12:34:34.845Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1263143,
+              "sha256": "a3a905a431144747d68479d69d881cfa306db634c2af4248d81f1953f3b49498"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14823156,
+              "sha256": "eb14f58d4f6e5d3200a5ad53102059ae267167bdec2fbc9c573d7abf574bec68"
+            },
+            {
+              "name": "flail-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3052980,
+              "sha256": "c254e1b61318b9bebc61a77bb849ec0593acf6ac1f1dfc578aebe8e896ba7b78"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,855 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v002",
+            "model/flail@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
