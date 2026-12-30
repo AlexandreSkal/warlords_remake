@@ -1,0 +1,178 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "scorpion",
+  "name": "Scorpion",
+  "unitId": "scorpion",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:15.878Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3322450,
+              "sha256": "2d3322ad94f46a395791575f00e710197adb214297a2c44c8b5dd19977916972"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2920228,
+              "sha256": "8dff4db317aa4d839a02d878cc99b77fe145f20131f54c905b94a231d87e7755"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: rack of bolts, spring arms, winch and lever. The views show seven bolts in a row: the model gets four rows of six, as on the sheet"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Vinte e Quatro Virotes"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:15.969Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3068447,
+              "sha256": "57f6204da2bbad87828202678a80f98ffbc4474264ff27da336913658c3a1787"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3322450,
+              "sha256": "2d3322ad94f46a395791575f00e710197adb214297a2c44c8b5dd19977916972"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2920228,
+              "sha256": "8dff4db317aa4d839a02d878cc99b77fe145f20131f54c905b94a231d87e7755"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: rack of bolts, spring arms, winch and lever. The views show seven bolts in a row: the model gets four rows of six, as on the sheet"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.111Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 962777,
+              "sha256": "563496298aa70c37582280c6d8cd652756b16a75002f15410d9c44d16893a030"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.161Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 962777,
+              "sha256": "563496298aa70c37582280c6d8cd652756b16a75002f15410d9c44d16893a030"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1452131,
+              "sha256": "3db2ea8fc294d5455e3a036cb642ce4dbf1a36d297969220a4749ddde155aa21"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 907396,
+              "sha256": "b1849cdc4d60d1b5cb64bd74d0135dda1a27660d985f65a10a5bd6ed45224c9f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1367570,
+              "sha256": "c592d4b4d5384e00b61303d7fcaa0dccb0ec1c59fb115571d397473038d73a90"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

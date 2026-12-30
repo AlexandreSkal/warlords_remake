@@ -1,7 +1,7 @@
 ---
 id: T632
 title: High Elves, concepts, T-poses, views and buildings
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T632-high-elves-concepts-views
@@ -36,3 +36,18 @@ models start. No 3D in this task.
 
 - Tech tree: 33 of 33 upgrade cards of the High Elves have a picture (`upgrade-cli.js list high-elves`), all 12 races 365 of 365.
 - Owner, 2026-12-29 (chat): the first seven and the base prompt approved ("Aprovo todos"); go on with the rest.
+
+## Report (claude, 2026-12-29)
+
+- 13 units and 9 buildings of the High Elves are in the Hub (`content/art/high-elves/<id>`): `concept/option-a` and `concept/character`
+  (sheet and a scene of the game), T-pose or neutral pose with views, loose gear each in its own slot, four sides of every building.
+- Approved by the owner: High Elf Hero, Longbow, Iceguard, Wyvern, Tree of Gold, Healer, Merchant, the base prompt. In review: the other 15.
+- Drawn on the page of Tripo Studio with free pictures; no credits. Prompts and scripts: `art/concepts/high-elves/` (`write_*.py` write
+  the prompts, `cut.py` cuts, `publish.py` adds as review). Drawings: `~/Projects/warlords-media/high-elves-concepts/`; `-1` and `-2` are refused.
+- Shared parts (T645): the horse of the Dragon Knight has mask, mail, saddle and cloth apart (`horse-mask`, `horse-mail`, `saddle`,
+  `horse-cloth`), the Unicorn `horn`, `collar` and `beard`, all for the one bare horse. The views of the dressed animals show how it looks.
+- Known faults: the views of the Scorpion show seven bolts in a row, the generator cannot count them; the model gets four rows of six, as on
+  the sheet. Its back view is mirrored by us, so that the lever is on the right side. The crescent on the back of the standard of the
+  Hero was mended with the one of the front. Several scenes of battle are darker than asked.
+- Not done: construction stages, levels 2 to 5 of the White Tower, walls and rampart, all 3D.
+- Tests: art tests of the Hub and `art-cli.js validate`. No independent reviewer ran.
