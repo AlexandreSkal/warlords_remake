@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T705 in review: melee reservations and room during attacks, 42 tests passed. T701 comparison in `~/Projects/warlords-media/shorts/04/Compare.mp4`. See `tasks/T705-melee-reservations.md`.
 - T701 in review: gradual combat turns, free melee approaches, contact recovery and last-step speed. 40 tests passed. T698 comparison in `~/Projects/warlords-media/shorts/03/Compare.mp4`. See `tasks/T701-melee-spacing.md`.
 
 - T697 (2026-12-30): choose any of 12 races for a base layout. Esc in a test adds units at either base (1 and 2) and toggles fog (G). Six targeted Unreal tests and independent review passed. Primary validation pending. See `tasks/T697-test-menu.md`.
