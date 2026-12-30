@@ -1352,8 +1352,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1397,7 +1397,12 @@
           "sources": [
             "model/light@v004",
             "animation/construction@v004"
-          ]
+          ],
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the concept reads in the match, both sides told apart, three versions by distance, five simple shapes, work follows Progress; nothing blocking",
+            "date": "2026-12-30T18:39:28.416Z"
+          }
         }
       ]
     }
