@@ -43,9 +43,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T15:24:34.997Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1003,8 +1000,8 @@
       "title": "Construção"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1110,7 +1107,12 @@
             "provider": "unreal",
             "model": "Unreal 5.9, BP_Battleyard, camera of the match"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "In a real match: every part of the concept and WBC2 is there, on its plot (Buildings.Works green), clean log ends, stages on one footprint, work in the right order, own ruin, card in the panel; 12,897 / 6,449 / 2,322 triangles, one material.",
+            "date": "2026-12-30T18:15:59.022Z"
+          }
         }
       ],
       "title": "Battleyard in a match, on its plot"
