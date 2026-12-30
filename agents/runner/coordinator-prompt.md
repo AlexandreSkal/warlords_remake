@@ -48,7 +48,8 @@ Portuguese in your final message; files and commits are in English.
 7. Approve and gates green: in the main checkout,
    `git merge --no-ff origin/<branch>` with the Codex trailer, set the task
    `status: done`, update `PROGRESS.md` in the same commit, push `main`,
-   `systemctl --user restart warlords-hub`, remove `/tmp/wl-<id>`. Non-blocking notes go into an existing
+   `systemctl --user restart warlords-hub`, remove `/tmp/wl-<id>`,
+   then `agents/finish-task.py <id>` there; if it keeps something, write why in the task file. Non-blocking notes go into an existing
    follow-up task or a new `todo` task, with the number of
    `agents/new-task.sh codex <slug> --no-worktree`.
 8. Request changes: write the findings into the task file as a numbered

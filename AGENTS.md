@@ -27,6 +27,7 @@ one for a whole race, after which the Hub opens its chats one by one (T654;
 timer `warlords-codex` (units in `agents/runner/systemd/`).
 Every owner request becomes a task file in `tasks/` before work starts. Its number,
 branch and worktree come from `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
+When a task is `done`, merged and pushed, clean it with `agents/finish-task.py T<n>` (owner, 2026-12-30; "When a task is done" there).
 
 - Tasks live in `tasks/` (one file each, from `tasks/TEMPLATE.md`); the
   flow, statuses and parallel-work rules are in `agents/README.md`.
