@@ -47,9 +47,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T14:21:32.084Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1604,6 +1601,95 @@
             "rig/body@v004"
           ],
           "code": "VA06"
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-30T18:42:00.992Z",
+          "author": "claude",
+          "note": "As v006; the damage of the blow comes with the cut now, frame 15 of 36 (new blow picture and film). Not seen by the reviewer: v005 and v006 were refused, so the owner decides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4009510,
+              "sha256": "f274fb7f67c4cae91321158b4e3d98f09da1de4149b24744dc7fe0e6761ac3f6"
+            },
+            {
+              "name": "in-match-attack.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3570484,
+              "sha256": "e1a415de847c79a028ede926c431af05f70c6454b2af1a75289b5b8ba853571e"
+            },
+            {
+              "name": "in-match-death.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1817833,
+              "sha256": "b82adc9f6e2ed0a17900ce9a46b176bc4c038d213cda21bb2a3ad88417158b8c"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3851747,
+              "sha256": "3030494aab8602bd10a4b8603ada3731e49f7acc9a9d41da7d2835cf2d9f6ac7"
+            },
+            {
+              "name": "in-match-sides-near.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3831879,
+              "sha256": "420026ab26f86a2edcbbbdd5232c4983de374c790fade88c2ab52320e59a8610"
+            },
+            {
+              "name": "in-match-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3694505,
+              "sha256": "604386db5199b6be3bfeb796ef5caeb6139c0fc9e7fc7c8a46f3b803ff10caf0"
+            },
+            {
+              "name": "in-match-walk.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1838049,
+              "sha256": "2045377e86c4b5edfb7b3ba0246ddcccbf3f8f849ee4108064f2b78030ae7b7f"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 10190958,
+              "sha256": "6a46ca11cb65810e60bb19d656dd98d9779d991a96e443362f40739d4ca2d4c5"
+            },
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3184481,
+              "sha256": "6b7737fc251b16ce397900485fcdb4bca21a616ac863a4df69434d7412ef081d"
+            },
+            {
+              "name": "wolfrider-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11312732,
+              "sha256": "8ffaa7bdcf4fc67df880022da3dcbe6776195e3dd4158a087e73ad0aa8eb25fb"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "script": "unreal/scripts/play_match.sh --steps"
+          },
+          "verdict": null,
+          "sources": [
+            "model/light@v004",
+            "rig/body@v004"
+          ],
+          "code": "VA07"
         }
       ]
     },
