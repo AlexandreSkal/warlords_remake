@@ -340,3 +340,70 @@ def make(level):
         x, y = math.cos(a) * FAR, math.sin(a) * FAR
         b.hull((x - 1.9, x + 1.9), (y - 1.9, y + 1.9), (LOW, 8.0), .3)
     return b
+
+
+def laid(b, first, turn, shift, share=1.0):
+    """The pieces of b from number `first` on, turned (degrees about x, y, z) and moved. For the ruin."""
+    x, y, z = (math.radians(v) for v in turn)
+    rx = np.array(((1, 0, 0), (0, math.cos(x), -math.sin(x)), (0, math.sin(x), math.cos(x))))
+    ry = np.array(((math.cos(y), 0, math.sin(y)), (0, 1, 0), (-math.sin(y), 0, math.cos(y))))
+    rz = np.array(((math.cos(z), -math.sin(z), 0), (math.sin(z), math.cos(z), 0), (0, 0, 1)))
+    m = rz @ ry @ rx * share
+    for p in b.pieces[first:]:
+        p.faces = [Face(f.co @ m.T + shift, f.uv, None if f.no is None else f.no @ m.T / share, f.mat) for f in p.faces]
+
+
+def ruin():
+    """What is left of a destroyed Prison: the ragged foot of the tower, its logs across each other, two cages that fell, the rocks and some spikes."""
+    b, thick, wide = Building("Prison"), .75, 21.0 / SIDES
+    top = lambda i: 1.5 + 1.25 * math.sin(i * .42 + 1.2) + .55 * math.sin(i * 1.9) + (0 if i % 7 else -.5)  # noqa: E731
+    faces = []
+    for i in range(SIDES):
+        a0, a1, h0, h1 = angle(i), angle(i + 1), max(.35, top(i)), max(.35, top(i + 1 if i + 1 < SIDES else 0))
+        if i in (0, 1, SIDES - 1):
+            h0, h1 = min(h0, .5), min(h1, .5)
+        f = [skin(a0, 0), skin(a1, 0), skin(a1, h1), skin(a0, h0)]
+        g = [np.array((*(p[:2] * (1 - thick / math.hypot(*p[:2]))), p[2])) for p in f]
+        uv = np.array([(i * wide, 0), ((i + 1) * wide, 0), ((i + 1) * wide, h1), (i * wide, h0)])
+        faces += [*halves(Face(f, uv, None, "brick")), *halves(Face(g[::-1], uv[::-1], None, "brick")), *halves(Face([f[3], f[2], g[2], g[3]], [(0, 0), (wide, 0), (wide, thick), (0, thick)], None, "clay"))]
+    b.put("brick", faces)
+    floor = [vec(math.cos(a) * 3.2, math.sin(a) * 3.2, .10) for a in np.arange(14) * math.tau / 14]
+    b.put("earth", [polygon(floor)])
+    for i in range(3):                            # the lower half of the stair
+        z, y, w = DOOR[0] * (i + 1) / 6, -7.0 + 3.5 * i / 6, 1.95 - .10 * i
+        b.box("brick", (-w, w), (y, -3.5), (z - .46, z), solid=False)
+    for x, y, s, h in ((-2.95, -4.45, 1.05, 2.5), (2.95, -4.45, 1.05, 2.5), (2.72, -4.65, .66, 2.9), (-2.95, -5.85, .8, 1.5), (2.95, -5.85, .8, 1.9), (3.95, -3.3, .95, 1.9), (-3.95, -3.3, .95, 1.9)):
+        rock(b, x, y, s, h)
+    for i in range(0, 19, 2):
+        a, g = math.radians(-28 + i * 236 / 18), rnd(i, 5)
+        s = g.uniform(.5, 1.05)
+        rock(b, math.cos(a) * 4.3, math.sin(a) * 4.3, s, s * g.uniform(1.0, 1.7), 6)
+    for i, (x, y, z, turn, lean, long) in enumerate(((-.6, .6, .8, 20, 12, 4.6), (1.0, 1.2, 1.3, 75, 20, 4.4), (-1.6, -.8, 1.5, 118, 9, 4.8), (.9, -1.4, 1.0, 160, 24, 4.2), (-4.6, 2.2, .75, 65, 5, 4.6),
+                                                     (.4, 4.9, .7, 8, 4, 4.4), (4.9, 1.0, .8, 100, 6, 4.0), (-.4, -.3, 2.3, 48, 14, 4.6), (1.5, 2.6, 2.3, -35, 17, 4.0))):
+        d = vec(math.cos(math.radians(turn)) * math.cos(math.radians(lean)), math.sin(math.radians(turn)) * math.cos(math.radians(lean)), math.sin(math.radians(lean)))
+        c = vec(x, y, z)
+        b.log(c - d * long / 2, c + d * (long / 2 - 1.2), .52, 1.3, ((long * .55, 2),) if i % 2 else (), n=7)
+    for i in range(16):                           # loose lumps of the wall
+        g = rnd(i, 77)
+        a, r = g.uniform(0, math.tau), g.uniform(.4, 5.6)
+        if math.sin(a) * r < -4.6 and abs(math.cos(a) * r) < 2.2:
+            continue
+        s = g.uniform(.35, .75)
+        b.stone((math.cos(a) * r, math.sin(a) * r, .0 if r > 3.6 else .2), (s, s * .8, s), "brick", "base", None, 6)
+    first = len(b.pieces)
+    cage(b, 0.0, True, 0)
+    laid(b, first, (0, 0, 0), vec(-FAR, 0, -LOW))
+    b.pieces[first].faces = [f for f in b.pieces[first].faces if f.co[:, 2].min() < HIGH - LOW + .5]      # its chains are torn off
+    laid(b, first, (14, 21, 33), vec(-4.7, -1.6, .75))
+    first = len(b.pieces)
+    cage(b, 0.0, True, 0)
+    laid(b, first, (0, 0, 0), vec(-FAR, 0, -LOW))
+    b.pieces[first].faces = [f for f in b.pieces[first].faces if f.co[:, 2].min() < HIGH - LOW + .5]
+    laid(b, first, (96, 8, -20), vec(5.0, -1.4, 1.75))
+    for i, (x, y, dx, dy, dz) in enumerate(((-2.0, 3.2, -1.5, 2.2, .5), (3.6, 3.6, 2.4, .6, .7), (1.9, -2.4, 2.0, -1.6, .6), (-3.4, -2.9, -.9, -2.0, 1.2), (.2, 2.2, .5, 1.6, 2.4))):
+        b.horn((x, y, .5), (x + dx, y + dy, .4 + dz), .42, (0, 0, .3), 6, 4)
+    for x, y in ((-5.6, -4.0), (-4.6, -5.4), (5.3, -4.4), (4.4, -5.6), (6.2, -3.6)):
+        b.horn((x, y, 0), (x * 1.03, y * 1.03, 1.6), .36, n=6, k=3, sink=.28)
+    for p in b.pieces:
+        p.faces = [g for g in (f.cut(f.co[:, 2] + .02) for f in p.faces) if g is not None]
+    return b
