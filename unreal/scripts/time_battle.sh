@@ -6,6 +6,7 @@
 # ground seen across the screen in cm (6000); LOOK_PLACE "x y" the middle.
 # LOOK_MARCH "dx dy": the armies do not fight, both walk that far (part march).
 # LOOK_OPTIONS="?Fog=hidden": more of the address of the map, here with the fog of war.
+# LOOK_SHOOTER="troll": who stands in every second row, in place of the crossbows (T679).
 # Nothing else should use the machine, or the numbers are too high.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

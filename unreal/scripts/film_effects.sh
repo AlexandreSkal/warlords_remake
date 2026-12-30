@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Film the effects of T280 on real units, without a window.
-#   film_effects.sh <out-dir> <blood|death|fireball|stone|breath> [frames] [cm across]
+#   film_effects.sh <out-dir> <blood|death|fireball|stone|troll|breath> [frames] [cm across]
 # Leaves <scene>.mp4 and the frames in <out-dir>/<scene>/. FX_AT="x y" moves it;
 # FX_LOOK="-650 -190" turns the camera away from its middle, there to the mouth of the Dragon;
 # LOOK_FPS=60 films what is fast, with twice the frames;

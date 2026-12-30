@@ -1,6 +1,6 @@
 """The materials of the effects (T280): M_FxPuff draws fire, smoke, dust,
 drops and sparks, M_FxStain what stays on the ground, M_FxTrail
-the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxIce shards of ice (T662), M_FxThrown the goblin of the Gobshooter (T675), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
+the air behind an arrow (T290), M_FxShaft the arrow itself (T611), M_FxStone rocks (T640), M_FxIce shards of ice (T662), M_FxThrown the goblin of the Gobshooter (T675), M_FxBoulder the boulder of a Troll (T679), M_FxShock lightning on the ground (T582). The breath and burning bodies play the
 fire-*.png films of content/effects (T536). Their looks are the
 fx_*.ush files beside this one. Run by scripts/headless.sh after a change.
 The numbers of each instance are those of Game/Effects/WarEffects.cpp."""
@@ -273,6 +273,26 @@ def ice():
     matgraph.finish(m)
 
 
+def boulder():
+    """What a Troll throws (T679): his own boulder with its own picture. The processor moves it: there are few."""
+    m = matgraph.material(FOLDER + "M_FxBoulder")
+    m.set_editor_property("used_with_instanced_static_meshes", True)
+    g = matgraph.Graph(m)
+    path = os.path.realpath(os.path.join(HERE, "../../../content/effects/boulder.png"))
+    skin = matgraph.import_textures({"T_FxBoulder": (path, "color")}, FOLDER[:-1])["T_FxBoulder"]
+    unreal.EditorAssetLibrary.save_loaded_asset(skin)
+    # painted as M_LightUnit paints the one in his hand, or it changes colour as it leaves
+    look = g.hlsl(code("light_unit_color.ush"), {
+        "Paint": (g.node(unreal.MaterialExpressionTextureSample, texture=skin), "RGB"),
+        "Team": (g.vector("Team", (0.0, 0.0, 0.0)), ""),
+        "Bump": (g.vector("Bump", (0.0, 0.0, 1.0)), ""),
+        "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), ""),
+    }, {"return": 3})
+    g.out(look, MP.MP_BASE_COLOR)
+    g.out(g.scalar("Rough", 0.85), MP.MP_ROUGHNESS)
+    matgraph.finish(m)
+
+
 def thrown():
     """Somebody who is shot out of a machine (T675): his own picture, his cloth in the colour of the side as M_LightUnit
     draws it. The card moves and turns him all the way and lays him down, like the arrows."""
@@ -311,7 +331,7 @@ def thrown():
 
 
 def shape(name, look):
-    """A mesh of scripts/blender/make_arrows.py, make_rocks.py, make_ice.py or make_goblin.py."""
+    """A mesh of scripts/blender/make_arrows.py, make_rocks.py, make_ice.py, make_boulder.py or make_goblin.py."""
     task, ui = unreal.AssetImportTask(), unreal.FbxImportUI()
     for key, value in dict(import_mesh=True, import_as_skeletal=False, mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH,
                            import_materials=False, import_textures=False, import_animations=False).items():
@@ -355,6 +375,7 @@ stone()
 ice()
 thrown()
 shock()
-for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone"), ("SM_FxIce", "M_FxIce"), ("SM_FxGoblin", "M_FxThrown")):
+boulder()
+for each, wears in (("SM_FxArrow", "M_FxShaft"), ("SM_FxBolt", "M_FxShaft"), ("SM_FxSpear", "M_FxShaft"), ("SM_FxBand", "M_FxTrail"), ("SM_FxRock", "M_FxStone"), ("SM_FxIce", "M_FxIce"), ("SM_FxBoulder", "M_FxBoulder"), ("SM_FxGoblin", "M_FxThrown")):
     shape(each, wears)
 print("effects made")
