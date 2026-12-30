@@ -30,6 +30,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   ride      1 = hold goes with the chest, 0 = it stays where it is in the world (a spear on the ground); ride2 for hold2
   trace     1 = the hand with the piece goes where the captured hand goes, hold no longer counts; up and rune still turn the piece. trace2: the other piece
   own2      1 = the other piece turns as the captured hand does, up2 and rune2 no longer count
+  other     (clip) keys of its own for the other piece, at other frames than those of the first
   lock      (clip) the standing foot of a run stays on its spot of the ground
   spread    degrees the captured arms go further from the trunk (left, right)
   loose     the arm goes as captured, not along ru and rf
@@ -53,6 +54,7 @@ M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '
 BARE, TWO = not U.get('piece'), bool(U.get('other'))
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
 SIDES = (('_l', 1), ('_r', -1))
+SECOND = ('hold2', 'up2', 'rune2', 'loose2', 'ride2', 'trace2', 'own2') + (('el',) if TWO else ())
 MIDDLE = ('pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head')
 smooth = lambda t: (lambda t: t * t * (3 - 2 * t))(min(max(t, 0), 1))
 
@@ -125,9 +127,9 @@ def main():
 
     for name, clip in CLIPS.items():
         if only and name not in only: continue
-        keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
+        keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; keys2 = {k: {**REST, **v} for k, v in clip.get('other', clip['keys']).items()}; xs2 = sorted(keys2); source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
-        aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); aimed2 = path(keys, xs, lambda k: basis(W(*k['up2']), W(*k['rune2']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
+        aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune']))); aimed2 = path(keys2, xs2, lambda k: basis(W(*k['up2']), W(*k['rune2']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
         free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, -O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + F, 'lu'), ('lowerarm' + F, 'lf'))}
         fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + M, 'ru'), ('lowerarm' + M, 'rf'))}
         wrist = lambda m, M=M: m['upperarm' + M] @ (H['lowerarm' + M] - H['upperarm' + M]) + m['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M])      # the captured one, seen from the shoulder
@@ -136,7 +138,7 @@ def main():
         middle2 = sum((wrist(source(f)[0], F) for f in range(1, last)), Vector()) / (last - 1) if source else None
 
         def solve(f, lift=0):
-            k = {c: [curve(xs, [keys[x][c][i] for x in xs], f) for i in range(len(REST[c]))] for c in REST}; m, move = source(f) if source else ({}, {})
+            k = {c: [curve(x_, [k_[x][c][i] for x in x_], f) for i in range(len(REST[c]))] for c in REST for x_, k_ in [(xs2, keys2) if c in SECOND else (xs, keys)]}; m, move = source(f) if source else ({}, {})
             have = 1 if m else 0
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
             R, P = {'root': Matrix.Identity(3)}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]]))

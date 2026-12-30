@@ -10,7 +10,7 @@ REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), f
 STAND = Mocap(LEG, 'strong-stand-long', frames=96, head=6); STAND.press = True
 WALK = Mocap(LEG, 'heavyset-walk', 'swing-shoulders-walk', mix=.4, frames=28, reach=1.08, lift=1.1, head=6, open=10)
 RUN = Mocap(LEG, 'easy-run', frames=17, head=8, open=10)
-HOOK = Take(LEG, STAND, 'big-hook', [(1, 0), (7, 3), (11, 4.4), (13, 5), (15, 5.6), (17, 6.2), (19, 6.9), (21, 7.8), (25, 11), (30, 15), (37, 21), (44, 25)], into=(1, 10), out=(32, 44), open=8)
+HOOK = Take(LEG, STAND, 'big-hook', [(1, 0), (7, 3), (11, 4.4), (13, 5), (15, 5.6), (17, 6.2), (19, 6.9), (21, 7.8), (25, 11), (30, 15), (37, 21), (44, 25)], into=(1, 10), out=(32, 44), open=8, wide=(.6, .2, .6), step=.06)
 FALL = Take(LEG, STAND, 'slip-back', [(1, 4), (6, 11), (14, 20), (20, 26), (28, 34), (36, 42), (48, 50)], into=(1, 6), open=12)
 LIMITS = {'Attack': dict(arm=.40), 'Death': dict(trunk=.30)}      # metres between two frames: a real blow
 on = lambda c: {1: {}, c.frames + 1: {}}
