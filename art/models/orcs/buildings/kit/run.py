@@ -60,6 +60,26 @@ def seen(faces, tree):
             w = mix[:, :len(f.co)]
             spots = w / w.sum(1, keepdims=True) @ f.co + n * .008
             keep[i] = any(tree.ray_cast(Vector(q), r)[0] is None for q in spots for r in (up, Vector(n)))
+    import math
+    for turn in range(0, 360, 30):            # what a camera meets first stays, however little of it shows (T684)
+        for tilt in (4, 38, 60):
+            a, e = math.radians(turn + 7), math.radians(tilt)
+            look = np.array((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), -math.sin(e)))
+            x = np.array((-math.sin(a), math.cos(a), 0))
+            y, way = np.cross(x, look), Vector(look)
+            for u in np.arange(-16, 16, .13):
+                for v in np.arange(-9, 9, .13):
+                    i = tree.ray_cast(Vector((0, 0, 5) + x * u + y * v - look * 40), way)[2]
+                    if i is not None and i < len(keep):
+                        keep[i] = True
+    twins = {}                                # a strand seen from one side keeps its other side too: the rays are few, the match has many cameras
+    for i, f in enumerate(faces):
+        if len(f.co) == 3:
+            twins.setdefault(tuple(sorted(map(tuple, f.co.round(4)))), []).append(i)
+    for same in twins.values():
+        if len(same) > 1 and any(keep[i] for i in same):
+            for i in same:
+                keep[i] = True
     return keep
 
 
