@@ -26,6 +26,21 @@
       "done": "2026-12-30T16:59:20.078Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T17:57:30.354Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T17:57:30.501Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T17:57:30.666Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -687,8 +702,8 @@
       "title": "Picture on the cards"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -773,14 +788,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, loose tan straw in place of the grey discs, one material, inside 15,000 triangles, no holes",
+            "date": "2026-12-30T17:57:29.982Z"
+          }
         }
       ],
       "title": "Beast Pit: sólido"
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -886,14 +906,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the approved concept is there, loose tan straw in place of the grey discs, one material, inside 15,000 triangles, no holes",
+            "date": "2026-12-30T17:57:30.043Z"
+          }
         }
       ],
       "title": "Beast Pit pronto para o jogo"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -978,14 +1003,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the approved stage drawing: ring, ramp and posts where the finished building has them, scaffold, crane and stock, inside the limits",
+            "date": "2026-12-30T17:57:30.109Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1070,14 +1100,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Matches the approved stage drawing: ring, ramp and posts where the finished building has them, scaffold, crane and stock, inside the limits",
+            "date": "2026-12-30T17:57:30.174Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "animation/construction": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1141,7 +1176,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Empty ground to the finished model, one progress number checked over 300 moments (0.02 mm), both faults of v001 gone",
+            "date": "2026-12-30T17:57:30.232Z"
+          }
         }
       ],
       "title": "Construção"

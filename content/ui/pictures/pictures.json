@@ -377,6 +377,10 @@
     "battleyard": {
       "art": "orcs/battleyard",
       "painted": true
+    },
+    "shamans-hut": {
+      "art": "orcs/shamans-hut",
+      "painted": true
     }
   }
 }
