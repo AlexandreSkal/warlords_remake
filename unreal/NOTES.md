@@ -1314,6 +1314,10 @@ timed by itself.
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
   moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next
   spells: rows of `Magic` wisps look like beads. Scenes `heal-group`, `cure`, `ring-of-fire`, `resist-fire`, `hand-of-ice`, `drain-mana`.
+- Magic of the Goblin Shaman (T680): his shot is the blue `magic`, drawn out of the head of his staff (`UWarEffects::SeenAt`; cm ahead of him and over the ground
+  under `magic`, `staffs` in `content/effects/settings.json`); the rules still fly it from his hands. In `UWarSpells`: Lightning (`Smite`, a bent bolt from the sky on
+  each enemy), Berserker (`Enrage`, a column of embers, then a few on him while `Berserk` holds), Light/Darkness (a column, gold or violet as the sky turned).
+  Scenes `shaman`, `lightning`, `berserker`, `light-darkness`.
 - The gaze that turns to stone (T676): `UWarGaze` (`Effects/WarGaze.h`), for the units in `gaze` of `content/effects/settings.json` (size, how far each eye is
   from the middle, where the eyes are while the head is drawn back). For the rules it is plain `magic`; `UWarEffects` leaves out its wisps for them. Red eyes
   from `OnWindUp`, a streak of `Ribbon` from the eyes to the shot. `UWarStones::Petrify` hides who dies of the rule `petrify` and drops his stones. Scene `gaze`.
