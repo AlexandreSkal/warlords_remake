@@ -27,13 +27,15 @@ result approved by a new `art-reviewer`.
 | Part of the approved concept | Proposal | From |
 |---|---|---|
 | Body with moss back, stone lumps, tusks, ears, blue cloth (one drawn piece in the approved views) | new | one Tripo run; `green-hunched` in `shared-parts.json` and `styles/orcs.md` say a mesh of his own, only bones and clips of the Kobold |
-| Boulder | adapt | shape of `dwarves/asca model/ball@v001`, made uneven and painted with the approved `views/boulder`, in Blender, no credits |
+| Boulder | adapt | shape of `dwarves/asca model/ball@v001`, made uneven and painted with the approved `views/boulder`, brown-grey, no metal shine, in Blender, no credits; the same boulder is what flies |
 | Weapon, shield, headgear, mount | none | the unit has none |
-| Skeleton | reuse | `art/pipeline/skeletons/humanoid.json`, kit `art/models/humans/kit`, with `weapon_r` as the bone of the boulder |
-| Clips | adapt | captured motion of `art/pipeline/mocap/`, first the takes of `orcs/kobold` |
+| Skeleton | reuse | `art/pipeline/skeletons/humanoid.json`, kit `art/models/humans/kit`, with `weapon_l` under `hand_l` as the bone of the boulder (`hand='l'`, as `orcs/giant`) |
+| Clips | adapt | captured motion of `art/pipeline/mocap/`, the takes of `orcs/kobold` for Idle, Walk, Run and Death with the left arm round the boulder; the throw from `overhand-throw`, mirrored to the left arm |
 
 ## State
 
 - [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [ ] voice  - [ ] picture  - [ ] VFX
 
 ## Reviews (`art-reviewer`)
+
+- Reuse check: refused once, the list had the boulder on the right hand; it is in the left one, as in the concept and in WBC2.
