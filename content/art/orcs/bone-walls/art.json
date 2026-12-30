@@ -619,8 +619,8 @@
       "title": "Picture on the cards"
     },
     "model/stage-1": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -649,14 +649,19 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Earth core on the finished footprint, scaffold clear of the wall, no light through the joints",
+            "date": "2026-12-30T22:02:04.033Z"
+          }
         }
       ],
       "title": "Fundação"
     },
     "model/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -685,14 +690,19 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved stage 2 v003, nothing crosses at the block or the gate",
+            "date": "2026-12-30T22:02:04.154Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -721,7 +731,12 @@
             "provider": "blender",
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the WBC2 list on all sides, no holes or melted parts",
+            "date": "2026-12-30T22:02:03.929Z"
+          }
         }
       ],
       "title": "Muro de ossos: sólido"
@@ -765,9 +780,80 @@
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:13:04.948Z",
+          "author": "claude",
+          "note": "The bones and ropes across the leaves of the gate are solids now and no longer split in the bake; light-gate.png shows the closed gate from both sides. The aslant wall is a file of its own, not in this line",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5607678,
+              "sha256": "70de7aefb8fb7f0cab05bd2aed0d23d05ab0f73a61cc5a6401c6017d3c260d5a"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1400118,
+              "sha256": "e90401b5259eee39a923d0202b759a150301689c462026c153d351f9b05a1881"
+            },
+            {
+              "name": "light-gate.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8170044,
+              "sha256": "89ea8113daf31cc385077724be32924308aa307840e3de6b8b1d409bea153676"
+            },
+            {
+              "name": "bone-walls-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12602300,
+              "sha256": "1388fbc2bff6763be48f325b8eedfe7a40ac2396353139eba4f4651f5f0225e0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
         }
       ],
       "title": "Muro de ossos pronto para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:13:05.332Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1030805,
+              "sha256": "69e602ca5a29abb4469616830267f9f0914eceb7e26749ea64f123d456e1d6b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   }
 }

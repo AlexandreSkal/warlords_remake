@@ -457,6 +457,23 @@ def gate():
     return made, site + fill
 
 
+def leaf_bone(long):
+    """The bone across a leaf with its knobs and two ropes, in the middle of its length at 0. A solid of its own: painted on the planks it broke in two."""
+    half = long / 2
+
+    def make():
+        ks = [i / 16 for i in range(17)]
+        stained(solid.tube("bone", [(-half + .08 + (long - .16) * k, 0, 0) for k in ks], [.10 + .05 * abs(2 * k - 1) ** 5 for k in ks], 18), lambda c: .1)
+        for e in (-1, 1):
+            for s in (-1, 1):
+                solid.lumps("bone", [((e * (half - .12), 0, s * .10), .125)], rough=.03, detail=3)
+            for i in range(3):
+                x = e * long * .18 + .062 * (i - 1)
+                solid.tube("rope", [(x + .01 * math.sin(q), .125 * math.cos(q / 16 * math.tau), .125 * math.sin(q / 16 * math.tau)) for q in range(17)], .034, 8)
+    rows = [((x, 0, 0), r) for x, r in ((-half, .10), (-half + .06, .20), (-half + .20, .20), (-half + .32, .125), (-.12 * long - .09, .115), (.12 * long + .09, .115), (half - .32, .125), (half - .20, .20), (half - .06, .20), (half, .10))]
+    return part("leaf-bone", [tuple((x, y * (.7 if abs(x) > half - .3 else 1), z) for x, y, z in f) for f in low_bar(rows, 8, (True, True))], make, True)
+
+
 def leaf():
     """Dark planks held by three long bones, the blue band across them; hinge and size of the leaf of the stone gate."""
     w, h, t = OPEN - .02, UNDER - .08, .14
@@ -467,19 +484,10 @@ def leaf():
             a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
             solid.box("tar" if i % 3 else "log", (a + .012, b - .012), (-t + random.uniform(-.012, .012), 0), (.03, h), grain=(0, 0, 1), bevel=.02, uneven=.03)
             solid.box("wornblue", (a + .013, b - .013), (-t - .02, -.02), (FOOT, BAND + random.uniform(-.04, .04)), grain=(0, 0, 1), bevel=.01, uneven=.02)
-        for z in (.30, 2.35, h - .45):
-            ks = [i / 16 for i in range(17)]
-            stained(solid.tube("bone", [(x0 + .12 + (x1 - x0 - .24) * k, -t - .06, z) for k in ks], [.10 + .05 * abs(2 * k - 1) ** 5 for k in ks], 18), lambda c: .1)
-            for x in (x0 + .16, x1 - .16):
-                for s in (-1, 1):
-                    solid.stud("bone", (x, -t - .02, z + s * .11), (0, -1, 0), .12, .9)
-            for x in (x0 + (x1 - x0) * .32, x0 + (x1 - x0) * .68):
-                for i in range(3):
-                    solid.tube("rope", [(x - .06 + .06 * i + .16 * math.cos(q / 12 * math.tau) * .1, -t - .06 - .15 * math.sin(q / 12 * math.pi), z - .15 + .3 * q / 12) for q in range(13)], .03, 8)
     f = part("bone-leaf", [((0, -t, .03), (w, -t, .03), (w, -t, h), (0, -t, h))], lambda: make(.02, w))
     back = part("bone-leaf-back", [((-w, -t, .03), (0, -t, .03), (0, -t, h), (-w, -t, h))], lambda: make(-w, -.02))
     edge = part("bone-leaf-edge", low_box((0, w), (-t, t), (.03, h), "XZ"), lambda: solid.box("tar", (0, w), (-t, t), (.03, h), bevel=.01))
-    return [Placed(f, None, .94), Placed(back, move(turn=180), .945), Placed(edge, None, .95)], []
+    return [Placed(f, None, .94), Placed(back, move(turn=180), .945), Placed(edge, None, .95)] + [Placed(leaf_bone(w - .24), m @ move(w / 2, -t - .06, z), .96) for m in (move(), move(0, 0, 0, turn=180) @ move(-w)) for z in (.30, 2.35, h - .45)], []
 
 
 def broken_band(name, a, b):

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Bone Walls in the Hub, for review (the reviewer or the owner approves, never this script), T692:
-#   publish.sh <folder of look_light.py> <stages|models|film>        models also wants HIGH=<folder of make_high.py> and look.py's picture in it
+#   publish.sh <folder of look_light.py> <stages|models|film>        models also wants light-gate.png (views gate:shut-25 and gate:shut155), and HIGH=<folder of make_high.py> with the picture of look.py in it, or it leaves the detailed model out
 # STAGES=2: only that one. Pictures: look_light.py <light> <folder> bone sheet:-45,sheet:0,sheet:135,yard:-25 2000 <moment>, and sides 5600 <moment>.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../../.." && pwd); h=$1 what=$2; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -26,9 +26,9 @@ for s in ${STAGES-1 2}; do
 done
 case $what in
   models)
-    flat "$HIGH/bone-sheet_-45.png" "$tmp/high-sheet.png"; cp "$HIGH/walls-bone-high.glb" "$tmp/bone-walls-high.glb"
-    new model body "Muro de ossos: sólido" "The pieces with all their detail, by script. Not from Tripo: no credit spent; the skull is the one of the Totem" "$tmp/high-sheet.png" "$tmp/bone-walls-high.glb"
-    cp "$h/light-bone-yard_-25.png" "$tmp/light-game-angle.png"; flat "$h/light-bone-sheet_-45.png" "$tmp/light-sheet.png"; cp "$h/walls-bone-light.glb" "$tmp/bone-walls-light.glb"
-    new model light "Muro de ossos pronto para o jogo" "Block, wall, aslant wall and gate with one picture set of 4096" "$tmp/light-game-angle.png" "$tmp/light-sheet.png" "$tmp/bone-walls-light.glb" ;;
+   if [ -n "${HIGH:-}" ]; then flat "$HIGH/bone-sheet_-45.png" "$tmp/high-sheet.png"; cp "$HIGH/walls-bone-high.glb" "$tmp/bone-walls-high.glb"
+    new model body "Muro de ossos: sólido" "The pieces with all their detail, by script. Not from Tripo: no credit spent; the skull is the one of the Totem" "$tmp/high-sheet.png" "$tmp/bone-walls-high.glb"; fi
+    cp "$h/light-bone-yard_-25.png" "$tmp/light-game-angle.png"; flat "$h/light-bone-sheet_-45.png" "$tmp/light-sheet.png"; cp "$h/light-gate.png" "$tmp/"; cp "$h/walls-bone-light.glb" "$tmp/bone-walls-light.glb"
+    new model light "Muro de ossos pronto para o jogo" "${NOTE:-Block, wall and gate with one picture set of 4096; the aslant wall is a file of its own and not in this line}" "$tmp/light-game-angle.png" "$tmp/light-sheet.png" "$tmp/light-gate.png" "$tmp/bone-walls-light.glb" ;;
   film) cp "$h/construction.mp4" "$tmp/"; new animation construction "Construção" "One number drives the work: it stops anywhere and runs backwards" "$tmp/construction.mp4" ;;
 esac
