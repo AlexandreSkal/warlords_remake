@@ -41,6 +41,7 @@ import { pictures, upgrades } from './picture-setup.js';
 import { voices } from './voice-setup.js';
 import { createRuns } from './runs.js';
 import { oneDay, sendBody, sendFile } from './send.js';
+import { loadShared } from './shared-parts.js';
 import { loadStandards } from './unit-standard.js';
 import { aoe2Sections, loadAoe2, loadAoe2Overview, loadAoe2Ui, serveAoe2Asset } from './aoe2.js';
 
@@ -551,7 +552,13 @@ createServer({ requireHostHeader: false }, async (request, response) => {
       }
       if (pathname === '/api/unit-standard') {
         const { unit: report, building } = await loadStandards(content);
+        if (report) delete report.shared; // it has its own page and address
+        if (building) delete building.shared;
         return report ? json(response, 200, { ...report, building }) : json(response, 404, { error: 'No unit standard.' });
+      }
+      if (pathname === '/api/shared-parts') {
+        const shared = await loadShared(content);
+        return shared ? json(response, 200, shared) : json(response, 404, { error: 'No list of shared parts.' });
       }
       if (pathname === '/api/navigation') return json(response, 200, await navigationCounts());
       if (['/api/world/neutrals', '/api/world/provinces'].includes(pathname) || pathname.startsWith('/world-assets/') || pathname.startsWith('/model-assets/neutral/')) return await worldRoute(response, pathname, content, json);

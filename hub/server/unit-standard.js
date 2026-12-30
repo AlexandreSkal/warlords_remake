@@ -3,6 +3,7 @@
 // content/art/unreal-units.json what ue_unit_audit.py found in Unreal.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { loadShared } from './shared-parts.js';
 
 const count = value => value.toLocaleString('en-US');
 
@@ -166,8 +167,8 @@ export async function loadBuildingStandard(content) {
   return { summary, steps, levels, limits, limitsNote };
 }
 
-// `screen`: the steps of a screen of the game (T538).
+// `screen`: the steps of a screen of the game (T538). `shared`: what units and buildings have in common (T645).
 export async function loadStandards(content) {
-  const [unit, building, screen] = await Promise.all([loadUnitStandard(content), loadBuildingStandard(content), readJson(join(content, 'art/screen-standard.json'))]);
-  return { unit, building, screen };
+  const [unit, building, screen, shared] = await Promise.all([loadUnitStandard(content), loadBuildingStandard(content), readJson(join(content, 'art/screen-standard.json')), loadShared(content)]);
+  return { unit: unit && { ...unit, shared }, building: building && { ...building, shared }, screen };
 }

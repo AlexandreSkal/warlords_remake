@@ -37,5 +37,7 @@ export function stepChecklist(progress, { expanded, toggle, setStep }) {
     el('div', { id: 'art-steps-list', ...(expanded ? {} : { hidden: '' }) }, expanded ? [
       el('p', { class: 'muted' }, 'In this order. The rules are in the ', link('Art flow', standardUrl), '.'),
       progress.converting ? el('p', {}, el('strong', {}, 'Converts buildings. '), progress.converting.replaceAll('`', '')) : null,
+      progress.reuse ? el('div', {}, el('p', {}, el('strong', {}, 'Reuse. '), link('What units share', '/production/shared-parts')),
+        el('ul', {}, progress.reuse.map(line => el('li', {}, line.replaceAll('`', ''))))) : null,
       el('ol', { class: 'art-steps' }, progress.steps.map(item)), errorBox] : null));
 }

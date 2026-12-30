@@ -447,6 +447,13 @@ shown. Unit pages link to it from the Art pipeline panel.
   in-game picture. The cards with dropdown and buttons are in Concept and
   Model. Compare offers the WBC2 portrait as a side.
 
+## Shared parts
+
+`/production/shared-parts` shows `content/art/shared-parts.json` (T645): each group with its base and state, who shares it and
+what stays its own, the units several civilizations have, and the units with a model of their own. `server/shared-parts.js`
+joins it with the balance and the art; `/api/shared-parts`. The steps of a unit carry `reuse`, shown on its art page, by
+`art-cli.js step` and in the prompts of the Flow.
+
 ## Speed
 
 The Hub is Node and plain browser modules, without a build step. What was heavy
