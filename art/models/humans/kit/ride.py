@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../pipeline/tools')]
 import horse, join_unit as ju
 
-unit, src, mount, out = sys.argv[sys.argv.index('--') + 1:][:4]; M_ = runpy.run_path(os.path.join(HERE, '..', unit, 'rig/unit.py')); U, D = M_['U'], M_['RIDE']; J = D['J']; os.makedirs(out, exist_ok=True)
+unit, src, mount, out = sys.argv[sys.argv.index('--') + 1:][:4]; M_ = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py')); U, D = M_['U'], M_['RIDE']; J = D['J']; os.makedirs(out, exist_ok=True)
 SIZE, SMALL = (512, 512) if '--draft' in sys.argv else (2048, 1024); bpy.ops.wm.open_mainfile(filepath=os.path.join(src, unit + '.blend')); rig0, o = bpy.data.objects['Armature'], bpy.data.objects[U['name']]
 H = {b.name: b.head_local.copy() for b in rig0.data.bones}; AX = {b.name: b.matrix_local.to_3x3() for b in rig0.data.bones}; S = Vector((0, *D['seat'])); me = o.data; n = len(me.vertices)
 names = {g.index: g.name for g in o.vertex_groups}; W = {k: np.zeros(n) for k in names.values()}
